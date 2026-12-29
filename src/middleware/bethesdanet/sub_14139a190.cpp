@@ -14,7 +14,7 @@ struct Text {
     size_t length;                      // 08
 };
 extern "C" Operation* bnet_MakeSocketTerminatedError(UserData* self, Operation* result, Argument* unk1, Argument* unk2);  // 1413977f0: an operation that has failed
-extern "C" Operation* sub_14139ab10(Connection* self, Operation* result, unsigned short kind, unsigned short command, const Text* body, Argument* unk1,
+extern "C" Operation* bnet_Connection_SendMessage(Connection* self, Operation* result, unsigned short kind, unsigned short command, const Text* body, Argument* unk1,
                                     Argument* unk2);
 
 extern "C" Operation* sub_14139a190(UserData* self, Operation* result, unsigned short kind, unsigned short command, const Text* body, Argument* unk1,
@@ -22,7 +22,7 @@ extern "C" Operation* sub_14139a190(UserData* self, Operation* result, unsigned 
     msvc::SharedPointer connection = bnet::AtomicLoad(&self->connection);
     if (connection.object) {
         Text copy = *body;
-        sub_14139ab10((Connection*)connection.object, result, kind, command, &copy, unk1, unk2);
+        bnet_Connection_SendMessage((Connection*)connection.object, result, kind, command, &copy, unk1, unk2);
     } else {
         bnet_MakeSocketTerminatedError(self, result, unk1, unk2);
     }

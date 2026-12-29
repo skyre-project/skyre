@@ -46,7 +46,7 @@ extern "C" void GHashSetBase_CheckExpand_8f930(void* self, void*);  // 140d8f930
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" unsigned long long GStringLH_CopyConstructHelper(void* out /* src: GUESS (low) */, void* src /* src: GUESS (low) */);  // 140cfe4b0: GFx::String::Assign
 extern "C" void GString_assign_fd1f0(void* self /* src: GUESS (low) */, void* src /* src: GUESS (low) */);  // 140cfd1f0
-extern "C" unsigned long long* sub_140d8c630(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */);  // BSScaleform::RecordCopyCtor
+extern "C" unsigned long long* GHashsetCachedNodeEntry_ctor(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */);  // 140d8c630: BSScaleform::RecordCopyCtor
 
 extern "C" unsigned long long sub_140d8c110(u64* table /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */, Struct_140d8c110_src* src /* src: GUESS (low) */, u64 mask /* src: GUESS (medium) */) {
     unsigned long long ret = 0;  // src: GUESS (low)
@@ -75,7 +75,7 @@ extern "C" unsigned long long sub_140d8c110(u64* table /* src: GUESS (medium) */
         } while (*(unsigned long long*)(buckets + probeOff + 0x10) != 0xFFFFFFFFFFFFFFFEull);
         unsigned long long headSlot = entry->unk18;  // src: GUESS (medium)
         if (headSlot == slot) {
-            sub_140d8c630(buckets + probeOff + 0x10, &entry->unk10);
+            GHashsetCachedNodeEntry_ctor(buckets + probeOff + 0x10, &entry->unk10);
             GString_assign_fd1f0((unsigned long long*)entry + 4, src);
             Struct_140d8c110_cell* cell = (Struct_140d8c110_cell*)src->unk08;  // src: GUESS (medium)
             if (cell)
@@ -90,7 +90,7 @@ extern "C" unsigned long long sub_140d8c110(u64* table /* src: GUESS (medium) */
             u64* prev = (u64*)(buckets + 0x10 + (headSlot << 5));  // src: GUESS (medium)
             while (*prev != slot)
                 prev = (u64*)(buckets + 0x10 + (*prev << 5));
-            sub_140d8c630(buckets + probeOff + 0x10, &entry->unk10);
+            GHashsetCachedNodeEntry_ctor(buckets + probeOff + 0x10, &entry->unk10);
             *prev = probe;
             GString_assign_fd1f0((unsigned long long*)entry + 4, src);
             Struct_140d8c110_cell* cell = (Struct_140d8c110_cell*)src->unk08;  // src: GUESS (medium)

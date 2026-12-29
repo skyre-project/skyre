@@ -463,7 +463,7 @@ struct Ptr37Guard {
 };
 
 }
-extern "C" void sub_14071e7c0(void*, void*);
+extern "C" void BSTEventSource_TESPackageEvent_Notify(void*, void*);  // 14071e7c0
 extern "C" char* sub_140498810(void*, void*);
 namespace {
 struct Pend {
@@ -504,9 +504,9 @@ static_assert(sizeof(Struct_1406fdae0_item) == 0x2A0, "Struct_1406fdae0_item lay
 // Opaque_140273420_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140273420_arg;
 extern "C" char* TESLevSpell_GetLeveledSpells_72cb0(TESLevSpell*, void*);  // 140272cb0
-extern "C" void sub_140273420(void*, void*, Opaque_140273420_arg*);
+extern "C" void BSSimpleList_SpellItem_RemoveAll(void*, void*, Opaque_140273420_arg*);
 extern "C" void operator_delete_sized(void*, unsigned);  // 1415a743c
-extern "C" void sub_140273280(void*, int);
+extern "C" void BSSimpleList_SpellItem_dtor(void*, int);  // 140273280
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -563,7 +563,7 @@ extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* p1, Actor* p2, lo
 extern "C" char DAT_141b5be28[];
 namespace {
 }
-extern "C" void sub_14017fcd0(TESObjectREFR* self, void* a, bool b);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* self, void* a, bool b);  // 14017fcd0
 extern "C" long long TESForm_SetInGameFormFlags(TESForm* self, unsigned short mask, bool set);  // 1401e6b60
 extern "C" bool TESObjectREFR_GetRefPersists(char* a);  // 1402e4ac0
 extern "C" void TESObjectREFR_ActivateRef(void* self, void* a2, void* a3, void* a4, int a5, bool a6);  // 1402f11b0
@@ -644,7 +644,7 @@ extern "C" long long* GuardUtils_FindActorToWarn_ctor(long long* self, Actor* a,
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" unsigned GuardUtils_FindActorToWarn_call(char* a1, unsigned a2, void* a3);  // 140447490
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
-extern "C" char sub_1406a03b0(Actor* self);
+extern "C" char Actor_IsImmobile(Actor* self);  // 1406a03b0
 extern "C" unsigned int PackageTarget_GetTargValue(char* a);  // 1404a5ba0
 extern "C" bool Actor_IsPathingComplete(Actor* a1);  // 1406a6940
 extern "C" bool Actor_DidPathingFail(void* self);  // 1406a69e0
@@ -696,7 +696,7 @@ static_assert(sizeof(ObjectstoAcquire) == 0x28, "ObjectstoAcquire layout");
 extern "C" TESBoundObject* DAT_1431df270;
 extern "C" const float DAT_14209fe90;
 extern "C" const float DAT_14209fe78;
-extern "C" bool sub_1402e8440(Actor* actor, unsigned int formID);
+extern "C" bool TESObjectREFR_HasObjectId(Actor* actor, unsigned int formID);  // 1402e8440
 extern "C" InventoryEntryData* TESObjectREFR_GetInventoryItem(Actor* actor, TESBoundObject* object, unsigned int unused);  // 1402e88f0
 extern "C" bool TESPackage_GetIsCreated(TESPackage* package);  // 140497360
 extern "C" int PackageTarget_GetTargObjectType(PackageTarget* target);  // 1404a5b40
@@ -723,7 +723,7 @@ const int kLastKindDeliverAll = 0x14;
 __forceinline Actor* AsActor(TESObjectREFR* reference) { return reference->formType == FormType::kActorCharacter ? static_cast<Actor*>(reference) : nullptr; }
 
 __forceinline bool IsUsableTarget(Actor* actor, TESObjectREFR* target) {
-    return target && (AsActor(target) || sub_1402e8440(actor, target->formID));
+    return target && (AsActor(target) || TESObjectREFR_HasObjectId(actor, target->formID));
 }
 
 __forceinline void NextProcedure(AIProcess* process, Actor* actor) {
@@ -792,7 +792,7 @@ __forceinline void Deliver(AIProcess* process, Actor* actor, TESPackage* package
     ((bool (*)(unsigned int* handle, refhandle::ReferencePointer* reference))BSPointerHandleManagerInterface_GetSmartPointer)(&process->arrestTarget, &told);
     if (!container)
         container = told.object;
-    if (container && container->GetCalcLevel()) {
+    if (container && container->GetContainer()) {
         TESBoundObject* const object = item->object;  // src: GUESS (high)
         actor->PutItemInReference(object, (BaseExtraList*)extra, container, package->GetInitialTargetCount(), ownerID);
         process->high->stop = 0;
@@ -817,7 +817,7 @@ __forceinline void Deliver(AIProcess* process, Actor* actor, TESPackage* package
             if (process->acquireObject)
                 ((void (*)(void* block, unsigned long long size))operator_delete_sized)(process->acquireObject, sizeof(ObjectstoAcquire));
             process->acquireObject = nullptr;
-            if (container && container->GetCalcLevel()) {
+            if (container && container->GetContainer()) {
                 TESBoundObject* const object = entry->object;  // src: GUESS (high)
                 actor->PutItemInReference(object, (BaseExtraList*)extra, container, package->GetInitialTargetCount(), ownerID);
             } else {
@@ -1288,7 +1288,7 @@ void AIProcess::ChangePackage(Actor* refSource /* src: GUESS (low) */, TESPackag
         int id = package->formID;  // src: GUESS (medium) -- same bits as the int read
         ScriptEventSourceHolder* mgr = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) -- singleton manager, +0x948 tracker
         Pend pendingRec(refHolder.p, id);  // src: GUESS (medium) -- pending handle record
-        sub_14071e7c0(&mgr->__vftable_BSTEventSource__948, &pendingRec);
+        BSTEventSource_TESPackageEvent_Notify(&mgr->__vftable_BSTEventSource__948, &pendingRec);
     }
     bool hasOwner = false;  // src: GUESS (medium) -- set when this has a high-process owner
     if (this->high) {
@@ -1363,12 +1363,12 @@ char* AIProcess::GetLeveledSpells(TESObjectREFR* ref /* src: GUESS (high) */, bo
                     *(char**)&pItem->item = 0;
                     Struct_140272cb0* d = list->unk08;
                     if (d) {
-                        sub_140273420(list->unk08, 0, 0);
+                        BSSimpleList_SpellItem_RemoveAll(list->unk08, 0, 0);
                         operator_delete_sized(d, 0x10);
                     }
                 }
                 list->unk00 = 0;
-                sub_140273280(list, 1);
+                BSSimpleList_SpellItem_dtor(list, 1);
             }
         }
     }
@@ -1540,7 +1540,7 @@ bool AIProcess::FadeUpdate(Actor* apActor /* name src: FO4_PDB */, float afFadeD
         if (0.0f > this->high->fadeAlpha) {
             if (apActor->Get3D2()) {
                 *(int*)&this->high->fadeAlpha = 0;
-                sub_14017fcd0(apActor, nullptr, false);
+                TESObjectREFR_TrySet3D(apActor, nullptr, false);
                 apActor->SetDelete(true);
                 if (TESObjectREFR_GetRefPersists((char*)apActor))
                     TESForm_SetInGameFormFlags(apActor, 1, true);
@@ -1747,9 +1747,9 @@ float AIProcess::GetDataBlockFloat() {
     return dataBlock ? dataBlock->voiceRecoveryTime : 0.0f;  // src: GUESS (low) null check guards the float read
 }
 
-// sub_140701250  name: AIProcess::GetHighProcessInfo  // src: GUESS (confidence: low) (null-checks the high process pointer at +0x10, forwards +0xF0 sub-data to a helper, returns presence)
+// sub_140701250  name: AIProcess::GetCachedMovementType  // src: GUESS (confidence: high) (Copies the movement type data cached in the high process to the caller and tells whether there is one)
 // sub_140701250: if this->+0x10 is non-null, call sub_14071cc20(out, p+0xF0); return whether p was non-null.
-bool AIProcess::GetHighProcessInfo(Struct_14071cc20* outParam /* src: GUESS (low) */) {
+bool AIProcess::GetCachedMovementType(Struct_14071cc20* outParam /* src: GUESS (low) */) {
     SKD_FN(140701250);
     HighProcessData* highData = this->high;  // src: GUESS (medium) HighProcessData is only forward-declared here
     bool hasHigh = highData != 0;  // src: GUESS (high)
@@ -1908,7 +1908,7 @@ void AIProcess::ProcessGuard(Actor* actor /* src: GUESS (high) */) {
     ReferencePointer warned;
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&warnedHandle, (char**)&warned.object);
     FindSuspect(this, actor, package, guarded, data, &place.x, warned.object);
-    if (!sub_1406a03b0(actor)) GoBackIfAway(this, actor, package, guarded, data);
+    if (!Actor_IsImmobile(actor)) GoBackIfAway(this, actor, package, guarded, data);
     if (this->high) {
         if (data->state == kGoToPost) {
             AIProcess_ProcessGuardStartTravelToLocation(this, actor, (char*)data);

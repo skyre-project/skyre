@@ -71,7 +71,7 @@ static_assert(sizeof(Struct_141460900_a1) == 0xFF8, "Struct_141460900_a1 layout"
 extern "C" char* std_vector_ctor_09fe0(char* a);  // 141309fe0
 extern "C" void std_vector_dtor_0a340();  // 14130a340
 extern "C" void* bnet_TaskList_ctor(void* self);  // 141382570
-extern "C" void** sub_141390450(void** self);
+extern "C" void** bnet_Subscription_ctor(void** self);  // 141390450
 extern "C" unsigned long long* FixedString_60_FixedString_Move(unsigned long long* a1, unsigned long long* a2);  // 1414603d0
 extern "C" void* FixedString_ctor_605e0(void* a1, void* a2);  // 1414605e0
 extern "C" void* FixedString_Assign_Wide_6c3c0(void* a1, uint64_t a2, uint64_t a3);  // 14146c3c0
@@ -124,7 +124,7 @@ extern "C" void* sub_141460900(
     EHVectorConstructorIterator(&self->unkF0, 0x18, 2, (void(__cdecl*)(void*))std_vector_ctor_09fe0, (void(__cdecl*)(void*))std_vector_dtor_0a340);
     self->unk00 = vtbl_141ae88c0;
     self->unk18 = vtbl_141ae8910;
-    sub_141390450(&self->unk120);
+    bnet_Subscription_ctor(&self->unk120);
     self->unk00 = vtbl_141b1cbb8;
     self->unk18 = vtbl_141b1cc08;
     self->unk120 = vtbl_141b1cc18;

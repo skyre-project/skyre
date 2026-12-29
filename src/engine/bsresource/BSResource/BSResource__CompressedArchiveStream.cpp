@@ -63,7 +63,7 @@ extern "C" char vtbl_141a43c88[];
 extern "C" char vtbl_141a43cf8[];
 extern "C" void BSFixedString_ctor_b1040(void*, void*);  // 140eb1040
 extern "C" void BSResource_ArchiveStream_ctor_c6990(void* self, void* src);  // 140ec6990
-extern "C" unsigned sub_140ecbf70(void* win, void* outPtr, void* ioSize, unsigned long long pos);
+extern "C" unsigned BSResource_MappedWindow_Lookup(void* win, void* outPtr, void* ioSize, unsigned long long pos);  // 140ecbf70
 extern "C" long long LZ4F_decompress(void* ctx, void* dst, void* pDstCap, void* src, void* pSrcLen, const void* opts);  // 1415ae000
 extern "C" unsigned long long LZ4F_isError(unsigned long long code);  // 1415aebb0
 extern "C" const char* LZ4F_getErrorName(long long res);  // 1415aeae0
@@ -219,7 +219,7 @@ unsigned BSResource__CompressedArchiveStream::Read(char* dst, size_t n, unsigned
         Sleep(0);
     _mm_mfence();
     wc = (Struct_140ec7380_wc*)(ref.p + 0x28);
-    rc = sub_140ecbf70(wc, &cur, &winSize, pos);
+    rc = BSResource_MappedWindow_Lookup(wc, &cur, &winSize, pos);
     err = rc;
     span = remain;
     if (winSize < remain)

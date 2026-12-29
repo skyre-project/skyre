@@ -1,4 +1,4 @@
-// name: hkbAttachmentUtil_ComputeBlendedFrame  // src: GUESS (confidence: low) (builds the transform of a local frame, or of two blended by t, relative to its root; hand IK, attachments and the handle modifier use it)
+// name: hkbHandle::getExtrapolatedWorldFromHandle  // src: GUESS (confidence: high) (computes the handle's world transform moved on by a time step, as the library declares)
 // sub_140b1e810: builds a 4x4 transform block into a2 from a1's optional sub-objects, blended by t.
 #include "types/Struct_140afbaa0.h"
 #include "types/hkpRigidBody.h"

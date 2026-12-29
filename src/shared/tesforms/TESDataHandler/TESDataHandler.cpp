@@ -457,7 +457,7 @@ int TESDataHandler::GetNextID() {
     return old;
 }
 
-// sub_1401bdb30  name: ProcessLists::RegisterObject  // src: GUESS (confidence: low) (dedupes against two arrays at manager+0xd70/0xd88, appends via ReserveSlot, stores index on object)
+// sub_1401bdb30  name: TESDataHandler::AddCompiledFile  // src: GUESS (confidence: high) (appends file to compiledFileCollection.files or smallFiles and sets its compile index 0xfe for small)
 // sub_1401bdb30 -- register an object with the manager's two tracking lists.  Does nothing
 // if it is already in either; otherwise appends it to the first list (index stored back on
 // the object, marker 0) or, for objects the classifier says are "special", to the second

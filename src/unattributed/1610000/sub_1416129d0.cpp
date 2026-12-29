@@ -5,7 +5,7 @@
 #include "skd_ints.h"
 struct InfiniteList;
 extern "C" void* crt_memmove(void*, const void*, unsigned long long);  // 1415a97f2
-extern "C" void sub_141612f70(InfiniteList*, int);
+extern "C" void InfiniteList_SetFocusedIndex(InfiniteList*, int);  // 141612f70
 
 extern "C" void sub_1416129d0(InfiniteList* self /* src: GUESS (medium) */, unsigned long long first /* src: GUESS (medium) */, u64 last /* src: GUESS (medium) */) {
     if (first <= last) {
@@ -36,7 +36,7 @@ extern "C" void sub_1416129d0(InfiniteList* self /* src: GUESS (medium) */, unsi
             }
             long long size = ((char*)base->unk60 - (char*)base->unk58) >> 3;  // src: GUESS (medium)
             if ((unsigned long long)(long long)(int)first >= (unsigned long long)size)
-                sub_141612f70(self, size - 1);
+                InfiniteList_SetFocusedIndex(self, size - 1);
         }
     }
 }

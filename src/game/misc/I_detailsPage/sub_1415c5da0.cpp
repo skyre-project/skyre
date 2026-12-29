@@ -61,7 +61,7 @@ extern "C" void* std_vector_EmplaceReallocate_2f9c0(Vec3* v, char* where, void**
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
-extern "C" void sub_1415c5530(char* a1);
+extern "C" void I_detailsPage_OnPromptDeclined(char* a1);  // 1415c5530
 extern "C" void* sub_1415c5660(char* a1);
 extern "C" void UI_DialogYesNo_InitChildWidgets(char* a1, long long a2, long long a3, char* a4, char* a5);  // 1415e8080
 extern "C" void* UI_Dialog_ctor(void* self);  // 141607fb0
@@ -179,7 +179,7 @@ extern "C" void sub_1415c5da0(Struct_1415c5da0_page* page /* src: GUESS (low) ow
     FuncStorage noCallback;  // src: GUESS (medium) callback storage for yes handler
     FuncStorage yesCallback;  // src: GUESS (medium) callback storage for no handler
     noCallback.slots[0] = vtbl_141b58418;
-    noCallback.slots[1] = (void*)&sub_1415c5530;
+    noCallback.slots[1] = (void*)&I_detailsPage_OnPromptDeclined;
     noCallback.slots[2] = page;
     noCallback.slots[7] = &noCallback;
 

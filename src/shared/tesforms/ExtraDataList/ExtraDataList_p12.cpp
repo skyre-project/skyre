@@ -92,9 +92,9 @@ void ExtraDataList::RemoveExtraDataIfPresent() {
     if (extra) ExtraDataList_RemoveExtra(this, extra, true);
 }
 
-// sub_14016eca0  name: ExtraDataList::RemoveExtraIfPresent  // src: GUESS (confidence: low) (locks list+0x18, finds extra type 0x2e, removes it only if found; called from RemoveItem)
+// sub_14016eca0  name: ExtraDataList::RemoveLevelItemExtra  // src: LE_MAP (matched by reading the code, confidence: high: removes extra 0x2E, the leveled item; the LE map function has the same body)
 // sub_14016eca0 -- under the list lock, remove extra type 0x2e if present.
-void ExtraDataList::RemoveExtraIfPresent_14016eca0() {
+void ExtraDataList::RemoveLevelItemExtra() {
     SKD_FN(14016eca0);
     ListLock lk((char*)&this->_lock);
     ExtraPersistentCell* extraData = (ExtraPersistentCell*)BaseExtraList_GetExtraByType(this, 0x2e);  // src: GUESS (medium) extra entry of type 0x2e, null if absent

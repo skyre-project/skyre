@@ -12,7 +12,7 @@ struct ImageSpaceShaderParam;
 struct NiCamera;
 
 extern "C" unsigned long long NiCamera_WorldPtToScreenPtNoClip(NiCamera* param_1, void* param_2, void* param_3, void* param_4, void* param_5, float param_6);  // 140ef0fb0
-extern "C" void sub_14152b0e0(ImageSpaceShaderParam* param_1, int param_2, float param_3, float param_4, float param_5, float param_6);
+extern "C" void ImageSpaceShaderParam_SetVertexConstant(ImageSpaceShaderParam* param_1, int param_2, float param_3, float param_4, float param_5, float param_6);  // 14152b0e0
 
 extern "C" float* DAT_143435c48;
 extern "C" ShadowSceneNode* DAT_1420d68b0;
@@ -150,7 +150,7 @@ extern "C" bool sub_14152f7e0(Struct_14152ff50* flare /* src: GUESS (medium) */,
         return false;
     }
 
-    sub_14152b0e0((ImageSpaceShaderParam*)&flare->unk1A8[0], 1, outX, outY, depth, 0.0f);
+    ImageSpaceShaderParam_SetVertexConstant((ImageSpaceShaderParam*)&flare->unk1A8[0], 1, outX, outY, depth, 0.0f);
     flare->unk288 = atan2f(
         ((outY - 0.5f) * (float)(int64_t)g_BSGraphics_Renderer_Init_07b70_int_34) / (float)(int64_t)g_BSGraphics_Renderer_Init_07b70_int_33,
         outX - 0.5f);

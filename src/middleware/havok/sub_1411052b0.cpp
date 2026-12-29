@@ -13,10 +13,10 @@ struct CharacterInfo {  // what the client remembers for each character
 static_assert(offsetof(CharacterInfo, poseModel) == 0xF0, "CharacterInfo layout");
 }  // namespace
 
-extern "C" const CharacterInfo* sub_141104fb0(const hkbBehaviorClient* self, unsigned long long characterId);  // finds a character
+extern "C" const CharacterInfo* hkbBehaviorClient_getCharacterStateById(const hkbBehaviorClient* self, unsigned long long characterId);  // 141104fb0: finds a character
 
 extern "C" void sub_1411052b0(const hkbBehaviorClient* self, unsigned long long characterId, unsigned short bone, clib::hkQsTransformf* worldFromBone) {
-    const CharacterInfo* character = sub_141104fb0(self, characterId);
+    const CharacterInfo* character = hkbBehaviorClient_getCharacterStateById(self, characterId);
     havok::Store(*worldFromBone, {_mm_setzero_ps(), _mm_setr_ps(0.0f, 0.0f, 0.0f, 1.0f), _mm_set1_ps(1.0f)});
     if (!character || bone >= character->poseModel.size) return;
     const havok::QsValue worldFromModel = havok::Load(character->worldFromModel);

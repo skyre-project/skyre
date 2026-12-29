@@ -10,7 +10,7 @@ struct TESObjectREFR;
 // Opaque_140a480d0_arg2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a480d0_arg2;
 
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 struct PlayerCharacter;
 extern "C" float InventoryChanges_RemoveAllItems(InventoryChanges*, void*, TESObjectREFR*, unsigned char, unsigned char, unsigned char, int);  // 140239e60
 extern "C" void PlayerCharacter_CheckForQuestTargetUpdate(PlayerCharacter* self, TESObjectREFR* target);  // 14074ad20
@@ -19,7 +19,7 @@ extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void sub_140a480d0(BSScript__Internal__VirtualMachine* arg1 /* src: GUESS (low) */, Opaque_140a480d0_arg2* arg2 /* src: GUESS (low) */, TESObjectREFR* self /* src: GUESS (high) */, TESObjectREFR* otherActor /* src: GUESS (low) */, unsigned char stealFlag /* src: GUESS (low) */, unsigned char silentFlag /* src: GUESS (low) */) {
     typedef float (*F7)(void*, void*, void*, unsigned char, unsigned char, unsigned char, unsigned char);
     if ((&self->extraList) != nullptr) {
-        InventoryChanges* inventoryOwner = (InventoryChanges*)ExtraDataList_GetSeedIndex(&self->extraList);  // src: GUESS (high)
+        InventoryChanges* inventoryOwner = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&self->extraList);  // src: GUESS (high)
         if (inventoryOwner) {
             unsigned char zeroArg = 0;  // src: GUESS (low)
             ((F7)(void*)&InventoryChanges_RemoveAllItems)(inventoryOwner, self, otherActor, 0, stealFlag, zeroArg, silentFlag);

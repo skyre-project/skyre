@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_140f964c0_curQuat) == 0x40, "Struct_140f964c0_curQua
 struct Opaque_140f964c0_endPtr;
 
 extern "C" char* NiQuaternion_ctor_f8a30(char* a, float b, float c, float d, float e);  // 140ef8a30
-extern "C" __m128* sub_140ef8ad0(const void* a1, void* a2, const void* a3);
+extern "C" __m128* NiQuaternion_plus(const void* a1, void* a2, const void* a3);  // 140ef8ad0
 extern "C" __m128* NiQuaternion_minus(const void* a1, void* a2, const void* a3);  // 140ef8af0
 extern "C" __m128* NiQuaternion_UnitInverse(void* a1, const void* a2);  // 140ef8d30
 extern "C" void* NiQuaternion_Log(void* a1, float* a2);  // 140ef8d70
@@ -107,7 +107,7 @@ extern "C" void sub_140f964c0(Struct_140f964c0_a1* rotKey /* src: GUESS (low) */
                     logNext.m128_f32[1] * nextScale,
                     logNext.m128_f32[2] * nextScale,
                     logNext.m128_f32[3] * nextScale);
-                sub_140ef8ad0(&weightedNext, &blendSum, &weightedPrev);
+                NiQuaternion_plus(&weightedNext, &blendSum, &weightedPrev);
                 __m128* prevDelta = NiQuaternion_minus(&blendSum, &prevBlendDiff, &logNext);
                 NiQuaternion_ctor_f8a30(
                     (char*)&halfPrevBlend,
@@ -141,7 +141,7 @@ extern "C" void sub_140f964c0(Struct_140f964c0_a1* rotKey /* src: GUESS (low) */
                     logNext.m128_f32[1] * tailNextScale,
                     logNext.m128_f32[2] * tailNextScale,
                     logNext.m128_f32[3] * tailNextScale);
-                sub_140ef8ad0(&nextWeightedNext, &nextBlendSum, &nextWeightedPrev);
+                NiQuaternion_plus(&nextWeightedNext, &nextBlendSum, &nextWeightedPrev);
                 __m128* nextDelta = NiQuaternion_minus(&logPrev, &nextBlendDiff, &nextBlendSum);
                 NiQuaternion_ctor_f8a30(
                     (char*)&halfNextBlend,

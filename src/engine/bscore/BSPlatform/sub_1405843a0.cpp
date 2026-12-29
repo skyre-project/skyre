@@ -17,7 +17,7 @@ struct Struct_1405843a0_owner {
 static_assert(offsetof(Struct_1405843a0_owner, contents) == 0x28, "Struct_1405843a0_owner layout");
 }  // namespace
 
-extern "C" bool sub_14125d340(const UserContent* content);  // src: GUESS (low) (whether it is to be listed)
+extern "C" bool BSPlatform_BSUserContent_IsDownloaded(const UserContent* content);  // 14125d340: src: GUESS (low) (whether it is to be listed)
 extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* size, BSTArrayAllocatorFunctorImage* functor, void* data, unsigned capacity, unsigned index, unsigned itemSize);  // 140ce0ab0: BSTArrayBase: room at index
 extern "C" UserContent* BSPlatform_BSUserContent_ctor_84ba0(UserContent* self, const UserContent* other);  // 140584ba0: copy constructor
 extern "C" void BSTArray_AppendAndInitElement(BSTArray<UserContent>* self, const UserContent* content);  // 140585a50: push_back
@@ -58,7 +58,7 @@ __forceinline void InsertAt(BSTArray<UserContent>* list, unsigned index, const U
 }  // namespace
 
 extern "C" void sub_1405843a0(Struct_1405843a0_owner* self /* src: GUESS (high) */, const UserContent* content /* src: GUESS (high) */) {
-    if (!sub_14125d340(content) && !content->unk259)
+    if (!BSPlatform_BSUserContent_IsDownloaded(content) && !content->unk259)
         return;
     if (IsListed(self, content))
         return;

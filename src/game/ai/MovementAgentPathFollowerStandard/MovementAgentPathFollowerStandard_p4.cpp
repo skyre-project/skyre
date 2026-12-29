@@ -111,10 +111,10 @@ extern "C" void sub_1417b60a0();
 extern "C" bool BSNavmeshMath_FindPointOnCircleAtGivenOffsetFromLine(float* pos, float* q, float* vec, float* pt, float dist, float* out);  // 1411fd0e0
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" char* PathIdleData_ctor(char* a1);  // 1411d26a0
-extern "C" volatile long** sub_1411d28e0(volatile long** a1, volatile long* a2);
-extern "C" char* sub_1411d2950(char* a1, char* a2);
+extern "C" volatile long** BSTSmartPointer_PathIdleData_assign(volatile long** a1, volatile long* a2);  // 1411d28e0
+extern "C" char* IdleResultMovementData_assign(char* a1, char* a2);  // 1411d2950
 extern "C" long long BSPathingSolution_FindClosestPointOnPath(void* a1, void* a2, float a3, void* a4, void* a5);  // 1411d9020
-extern "C" void sub_141218a40(char* a1, void* a2, float* a3, float* a4, float* a5, float* a6);
+extern "C" void MovementCorrection_SetupCorrectionTargetPosVelAndIdle(char* a1, void* a2, float* a3, float* a4, float* a5, float* a6);  // 141218a40
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" char DAT_143350a30[];
 extern "C" char DAT_14331c458[];
@@ -285,8 +285,8 @@ bool MovementAgentPathFollowerStandard::PickPathEndIdle() {
 
     void* const memory = MemoryManager_Allocate_0b9f0(0xF8);
     char* const made = memory ? PathIdleData_ctor((char*)memory) : nullptr;
-    sub_1411d28e0((volatile long**)&this->storedIdle, (volatile long*)made);
-    sub_1411d2950((char*)((Struct_1411d0630_storedIdle*)this->storedIdle)->unk90, (char*)&idle);
+    BSTSmartPointer_PathIdleData_assign((volatile long**)&this->storedIdle, (volatile long*)made);
+    IdleResultMovementData_assign((char*)((Struct_1411d0630_storedIdle*)this->storedIdle)->unk90, (char*)&idle);
 
     Point3 idleStart = idleEnd - offset, onPath = {0.0f, 0.0f, 0.0f};
     float startOnPath = 0.0f;
@@ -300,7 +300,7 @@ bool MovementAgentPathFollowerStandard::PickPathEndIdle() {
     const float kMaximalCorrection = ((Struct_1411d0630_DAT_1420d3f00_v*)Setting_fMinFrictionSpeed_Pathfinding)->unk08;  // a setting: how fast one may be moved sideways
     this->nextActionParameter = Length(correction) > kMaximalCorrection ? startOnPath : endOfPath;
     this->nextActionSpeed = Length(idle.velocity);
-    sub_141218a40((char*)((Struct_1411d0630_storedIdle*)this->storedIdle)->unk04, &idle, &idleEnd.x, &wantedAngles.x, (float*)NiPoint3_ZERO, (float*)NiPoint3_ZERO);
+    MovementCorrection_SetupCorrectionTargetPosVelAndIdle((char*)((Struct_1411d0630_storedIdle*)this->storedIdle)->unk04, &idle, &idleEnd.x, &wantedAngles.x, (float*)NiPoint3_ZERO, (float*)NiPoint3_ZERO);
     return true;
 }
 

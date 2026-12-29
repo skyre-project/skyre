@@ -16,7 +16,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
 extern "C" void GMatrix2D_Transform(const void* mat, void* outPt, const void* inPt);  // 140d03e90
 extern "C" GFxDrawingContext* GFxDrawingContext_ctor(GFxDrawingContext* a1);  // 140e06900
-extern "C" void sub_140e06d70(void* self);
+extern "C" void GFxDrawingContext_PackPath(void* self);  // 140e06d70
 extern "C" void GFxDrawingContext_LineTo(void* self, float a2, float a3);  // 140e07070
 extern "C" void GFxDrawingContext_MoveTo(void* self, float a2, float a3);  // 140e070a0
 extern "C" int GFxDrawingContext_SetFill(void* a1, int a2);  // 140e07370
@@ -106,7 +106,7 @@ extern "C" void sub_140e325f0(
         GFxDrawingContext_LineTo(self->unk100, maxX, maxY);
         GFxDrawingContext_LineTo(self->unk100, minX, maxY);
         GFxDrawingContext_LineTo(self->unk100, minX, minY);
-        sub_140e06d70(self->unk100);
+        GFxDrawingContext_PackPath(self->unk100);
         break;
 
     case 3:
@@ -132,7 +132,7 @@ extern "C" void sub_140e325f0(
                 GFxDrawingContext_LineTo(self->unk100, span + pt.x, maxY);
                 GFxDrawingContext_LineTo(self->unk100, pt.x, maxY);
                 GFxDrawingContext_LineTo(self->unk100, pt.x, minY);
-                sub_140e06d70(self->unk100);
+                GFxDrawingContext_PackPath(self->unk100);
                 minX = span2 + fx;
             } while (maxX > minX);
         }
@@ -163,7 +163,7 @@ extern "C" void sub_140e325f0(
                     GFxDrawingContext_LineTo(self->unk100, pt.x + cellStep, pt.y + height);
                     GFxDrawingContext_LineTo(self->unk100, pt.x, pt.y + height);
                     GFxDrawingContext_LineTo(self->unk100, pt.x, pt.y);
-                    sub_140e06d70(self->unk100);
+                    GFxDrawingContext_PackPath(self->unk100);
                     curX = cellStep2 + fx;
                 } while (maxX > curX);
             }

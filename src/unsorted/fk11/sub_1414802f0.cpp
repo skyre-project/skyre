@@ -117,7 +117,7 @@ struct UniquePtr {
 }  // namespace
 
 extern "C" void* (*DAT_143356368)(size_t);
-extern "C" bool sub_14147b3c0(void* a1);
+extern "C" bool bnet_SocketHolder_IsClosed(void* a1);  // 14147b3c0
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void** bnet_AsyncOperationProxy_ctor_b3440(void** a1, void** a2);  // 1412b3440
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
@@ -149,7 +149,7 @@ extern "C" void** sub_1414802f0(Struct_1414802f0_a1* captures /* src: GUESS (med
     int flags = 0;
     (void)flags;
     Struct_1414802f0_v9* unk00 = (Struct_1414802f0_v9*)captures->unk00;
-    if (unk00 && !unk00->unk1250 && !sub_14147b3c0(((Struct_1414802f0_v9_2*)unk00)->unk1A0)) {
+    if (unk00 && !unk00->unk1250 && !bnet_SocketHolder_IsClosed(((Struct_1414802f0_v9_2*)unk00)->unk1A0)) {
         Struct_1414802f0_v10_2* context = (Struct_1414802f0_v10_2*)captures->unk00;
         volatile unsigned char dummy = context->unk1268;
         (void)dummy;

@@ -47,7 +47,7 @@ extern "C" long long BNETRequester_OnFileData(int a1, void* a2, void** a3, void*
 extern "C" long long sub_141257bb0(void*, unsigned, unsigned, void*, void*);
 extern "C" void BNETRequestList_SetCallback(char*, unsigned long long, void*);  // 1405f74e0
 extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
-extern "C" void sub_1405f7140(char* self, unsigned id, void* a, void* b);
+extern "C" void BNETRequestList_Add(char* self, unsigned id, void* a, void* b);  // 1405f7140
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 
 namespace {
@@ -74,7 +74,7 @@ extern "C" unsigned long long sub_1405f63a0(Struct_1405f63a0_a1* self /* src: GU
         if (result == -1) {
             BNETRequester_QueueRequestResponse((long long)self, a2, a3, 2);
         } else {
-            sub_1405f7140((char*)&self->unk08, a2, a3, (void*)result);
+            BNETRequestList_Add((char*)&self->unk08, a2, a3, (void*)result);
             Struct_1405f63a0_r* r = (Struct_1405f63a0_r*)object->unk08;
             if (r) {
                 _InterlockedIncrement((volatile long*)&r->unk08);

@@ -1,4 +1,4 @@
-// name: TES::FlushPendingExteriorEntries  // src: GUESS (confidence: low) (copies a lock-guarded hash table at owner+0xc8, then calls sub_140292990 per packed 16-bit grid key;)
+// name: BGSLargeRefData::DemoteAllLargeRefs  // src: GUESS (confidence: medium) (copies the promoted-cell table, then demotes the large references of each cell; on worldspace change and shutdown)
 // sub_140291f50: iterates a scatter table under a critical section lock via a temporary scrap-allocated copy and invokes sub_140292990 on each entry.
 #include "types/MemoryManager.h"
 #include "types/Struct_140291f50.h"

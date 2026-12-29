@@ -1,4 +1,4 @@
-// name: NavMeshBuilder::CommitPendingBlock  // src: GUESS (confidence: medium) (applies a pending-changes block to mesh triangle flags, border records and id tables; always returns)
+// name: BSNavmeshObstacleCutter::UndoNavMeshFromObstacleUndoData  // src: LE_MAP (matched by reading the code, confidence: high: puts triangle flags, borders and links back from the undo data)
 // sub_14124c220: commits an edited navmesh-triangle batch (block = pending-changes block) into the mesh owned by builder
 // (builder+0x40 = mesh, builder+0x50 = block).  Steps: clear/restore per-triangle flag bits from the block records, merge the
 // block's edge entries (0x38 bytes, walked back to front) into the two border-record arrays of borders (borders+0 / borders+0x18) with

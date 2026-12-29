@@ -469,7 +469,7 @@ extern "C" void* ImageSpaceShaderParam_ctor(char* self);  // 14152ae10
 extern "C" void ImageSpaceShaderParam_SetPixelConstant_2b1b0(ImageSpaceShaderParam* self, unsigned int a2, void* a3, unsigned int a4);  // 14152b1b0
 extern "C" void sub_14152eeb0(NiAVObject* a1);
 extern "C" char sub_14152ff50(char* a1, char* a2, char* a3);
-extern "C" long long sub_141553df0(char* a1, unsigned n);
+extern "C" long long ImageSpaceEffect_SetEffectCount(char* a1, unsigned n);  // 141553df0
 extern "C" __int64 ImageSpaceEffect_SetEffect(char* a1, unsigned int a2, __int64 a3, ImageSpaceShaderParam* a4, unsigned int a5);  // 141554150
 extern "C" unsigned long long ImageSpaceTexture_SetTextureDepthBuffer(void* self, unsigned a2);  // 141554f90
 extern "C" void sub_141555130(char* a, unsigned int b);
@@ -514,7 +514,7 @@ __forceinline void SetFirst(Parameters* list, ImageSpaceShaderParam* parameter) 
 }
 
 __forceinline void SetUp(FlareEffect* flare) {
-    sub_141553df0((char*)flare, 2);
+    ImageSpaceEffect_SetEffectCount((char*)flare, 2);
     NiTArray_SetSize((PtrArr16*)&flare->effectTextures, 3);
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     void* const memory = ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x80, 0, false);
@@ -626,7 +626,7 @@ extern "C" void BSGraphics_DispatchVolumetricLightingCompute(void* a1, void* a2,
 extern "C" void BSGraphics_FillVolumetricLightingNoise(Struct_1415312d0* a1, long long a2, long long a3);  // 141532730
 extern "C" unsigned long long BSGraphics_VolumetricLightingUpdateConstants(void* a1, NiCamera* a2);  // 141531b30
 extern "C" long long BSGraphics_Renderer_SetComputeConstants(void* a1, const void* a2, unsigned int a3);  // 141010570
-extern "C" void sub_14100f6e0(void* self, unsigned int idx, void* p);
+extern "C" void BSGraphics_Renderer_CSSetBufferUAV(void* self, unsigned int idx, void* p);  // 14100f6e0
 extern "C" void BSGraphics_UpdateCachedShaderConstant(void* self, unsigned int idx, int v);  // 14100f8b0
 extern "C" void BSGraphics_Renderer_SetCSTextureMode(void* self, unsigned int a, int b, int c);  // 14100f850
 extern "C" void sub_14100f760(void* self, unsigned int idx, BSGraphicsMappedResource* v);
@@ -697,7 +697,7 @@ extern "C" char DAT_1433363a0[];
 extern "C" float DAT_141b436b4;
 extern "C" float DAT_141b436b0;
 extern "C" char* sub_14101d730(void* a, void* b);
-extern "C" void sub_14101d5d0(void* a, float x, float y);
+extern "C" void BSGraphics_State_SetViewDepthRange(void* a, float x, float y);  // 14101d5d0
 extern "C" __declspec(dllimport) float fminf(float, float);
 struct BSImagespaceShaderISApplyVolumetricLighting;
 extern "C" unsigned int Return1_157a0();  // 1410157a0
@@ -1544,9 +1544,9 @@ int BSGraphics::VolumetricLightingNoiseBlur(Struct_1415312d0* self /* src: GUESS
     ((void (*)(void* unused, int a2, int a3, int a4))BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget)(BSGraphics_gRenderTargetManager, -1, 3, 0);
     BSGraphics_VolumetricLightingUpdateConstants(self, ctx);
     *(char**)&self->unk68 = g_BSGraphics_VolumetricLightingNoiseBlur_data;
-    sub_14100f6e0(BSGraphics_gRenderer, 0, g_BSGraphics_VolumetricLightingNoiseBlur_data);
+    BSGraphics_Renderer_CSSetBufferUAV(BSGraphics_gRenderer, 0, g_BSGraphics_VolumetricLightingNoiseBlur_data);
     *(char**)&self->unk70 = g_BSGraphics_VolumetricLightingNoiseBlur_data_2;
-    sub_14100f6e0(BSGraphics_gRenderer, 1, g_BSGraphics_VolumetricLightingNoiseBlur_data_2);
+    BSGraphics_Renderer_CSSetBufferUAV(BSGraphics_gRenderer, 1, g_BSGraphics_VolumetricLightingNoiseBlur_data_2);
     BSGraphics_UpdateCachedShaderConstant(BSGraphics_gRenderer, 0, 2);
     BSGraphics_UpdateCachedShaderConstant(BSGraphics_gRenderer, 1, 3);
     BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 0, 0, 0);
@@ -1573,7 +1573,7 @@ int BSGraphics::VolumetricLightingNoiseBlur(Struct_1415312d0* self /* src: GUESS
     for (unsigned step = 1; step < self->unk38; step += 2) {
         g_BSGraphics_VolumetricLightingNoiseBlur_int = step;
         BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, g_BSGraphics_float, 0x14);
-        sub_14100f6e0(BSGraphics_gRenderer, 0, (void*)self->unk70);
+        BSGraphics_Renderer_CSSetBufferUAV(BSGraphics_gRenderer, 0, (void*)self->unk70);
         BSGraphics_Renderer_CSSetBufferSRV(BSGraphics_gRenderer, 0, (void*)self->unk68);
         vdraw((char*)self->unk58, self->unk30 >> 5, self->unk34 >> 5, 1);
         BSGraphics_State_SetShaderResourceSlot((BSGraphics__State*)BSGraphics_gRenderer, 0, 0);
@@ -1581,7 +1581,7 @@ int BSGraphics::VolumetricLightingNoiseBlur(Struct_1415312d0* self /* src: GUESS
         g_BSGraphics_VolumetricLightingNoiseBlur_int = step + 1;
         BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, g_BSGraphics_float, 0x14);
         BSGraphics_Renderer_CSSetBufferSRV(BSGraphics_gRenderer, 0, (void*)self->unk70);
-        sub_14100f6e0(BSGraphics_gRenderer, 0, (void*)self->unk68);
+        BSGraphics_Renderer_CSSetBufferUAV(BSGraphics_gRenderer, 0, (void*)self->unk68);
         vdraw((char*)self->unk58, self->unk30 >> 5, self->unk34 >> 5, 1);
         BSGraphics_State_SetShaderResourceSlot((BSGraphics__State*)BSGraphics_gRenderer, 0, 0);
         BSGraphics_State_FlushDeferredState(1);
@@ -1685,7 +1685,7 @@ void BSGraphics::UpdateCameraProjection() {
                 g_BSGraphics_float_3 = result->unk00;
                 g_BSGraphics_float_4 = result->unk04;
                 float clampedY = fminf(result->unk04, kFloat_0p999998);  // src: GUESS (medium) (clamped second component)
-                sub_14101d5d0(g_BSGraphics_ShadowSampleSet, g_BSGraphics_float_3, clampedY);
+                BSGraphics_State_SetViewDepthRange(g_BSGraphics_ShadowSampleSet, g_BSGraphics_float_3, clampedY);
             }
         }
     }
@@ -1703,7 +1703,7 @@ void BSGraphics::RefreshCameraViewport() {
             float fov = sceneGraph->cameraFOV;  // src: GUESS (medium)
             float nearDistance = sceneGraph->GetNearDistance();  // src: GUESS (high)
             camera->SetPerspectiveFrustum(fov, nearDistance, g_BSGraphics_float_2, (*(unsigned*)&g_BSGraphics_Renderer_Init_07b70_int_33), (*(unsigned*)&g_BSGraphics_Renderer_Init_07b70_int_34), false, false, kFloat_80);
-            sub_14101d5d0(g_BSGraphics_ShadowSampleSet, g_BSGraphics_float_3, g_BSGraphics_float_4);
+            BSGraphics_State_SetViewDepthRange(g_BSGraphics_ShadowSampleSet, g_BSGraphics_float_3, g_BSGraphics_float_4);
         }
     }
 }
@@ -1755,7 +1755,7 @@ void BSGraphics::DispatchVolumetricLightingCompute(void* ppTarget__p, Struct_141
     vec4[3] = 0.0f;
     vec4[2] = sizeZ;
     BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, vec4, 0x10u);
-    sub_14100f6e0(BSGraphics_gRenderer, 0, ctx);
+    BSGraphics_Renderer_CSSetBufferUAV(BSGraphics_gRenderer, 0, ctx);
     BSImagespaceShader* target = (BSImagespaceShader*)ppTarget->unk00;  // src: GUESS (medium) object whose vtable is dispatched
     // vtable slot 0x60: dispatch with X/Y sizes scaled down by 32 (32-thread groups)
     target->DispatchComputeShader(sizeX >> 5, sizeY >> 5, sizeZ);

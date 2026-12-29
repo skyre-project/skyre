@@ -72,20 +72,20 @@ extern "C" long long TESObjectREFR_RefreshInventoryScripts(char* a);  // 1402e74
 extern "C" long long sub_1406247a0(char* a);
 extern "C" long long BGSSaveLoadManager_WriteSaveFile(char* a, int* id);  // 1406236e0
 extern "C" long long* BGSSaveLoadManager_GetSaveFileList(char* a);  // 1406239f0
-extern "C" char sub_140614900(char* ref);
+extern "C" char BGSSaveLoadFileEntry_IsCorrupt(char* ref);  // 140614900
 extern "C" long long AppResourceCaching_Pause(void);  // 14063bf40
 extern "C" void Main_DoBeforeNewOrLoad(void);  // 14065c000
 extern "C" long long BGSSaveLoadManager_PostLoadEntryRequest(char* a, BGSSaveLoadFileEntry* ref);  // 140625a10
 extern "C" unsigned long long TES_ShowLoadingMenu(char freeze, BGSLocation* arg, unsigned char arg3, char flag4);  // 1401a6540
-extern "C" void*** sub_14159de50(void);
-extern "C" char sub_14095a8f0(long long a);
+extern "C" void*** BSStreamSystemUtility_QInstance(void);  // 14159de50
+extern "C" char MainMenu_OpenMainMenu(long long a);  // 14095a8f0
 extern "C" long long UI_ProcessMessages(char* a);  // 141169d20
 extern "C" void* TESDataHandler_SetMasterFileLargeBuffer(char* a, unsigned b);  // 1401c21e0
 extern "C" unsigned MoviePlayer_WaitForSequenceToEnd(char* a);  // 1411b2650
 extern "C" void MoviePlayer_Play(char* a, void* b, long long c, long long d, int e, int f, int g, int h, int i, int j);  // 1411b3b50
 extern "C" void sub_140eb7490(void);
-extern "C" void* sub_140662e10(void);
-extern "C" int sub_1406629f0(BSTEventSource* a, int* b);
+extern "C" void* BSTSingletonImplicit_StageEventSource_QInstance(void);  // 140662e10
+extern "C" int BSTEventSource_MainStatus_StageEvent_Notify(BSTEventSource* a, int* b);  // 1406629f0
 
 extern "C" SceneGraph* DAT_143230740;
 extern "C" PlayerCamera* DAT_1431a5478;
@@ -190,7 +190,7 @@ extern "C" int sub_140654030(char popStack /* src: GUESS (medium) */) {
         if (stackCount) {
             BGSSaveLoadFileEntry* savedRef = (BGSSaveLoadFileEntry*)((char**)stack->unk00)[(unsigned)(stackCount - 1)];  // src: GUESS (medium) top entry
             if (savedRef) {
-                if (!sub_140614900((char*)savedRef)) {
+                if (!BGSSaveLoadFileEntry_IsCorrupt((char*)savedRef)) {
                     AppResourceCaching_Pause();
                     Main_DoBeforeNewOrLoad();
                     Main_bGameSystemsShouldUpdate = 1;
@@ -214,8 +214,8 @@ extern "C" int sub_140654030(char popStack /* src: GUESS (medium) */) {
     sub_140eb7490();
     if (modeActive) {
         TESDataHandler_SetMasterFileLargeBuffer(g_pTESDataHandler, 0xFFFFFFFFu);
-        if (((Struct_140654030_ret*)(sub_14159de50()))->unk08) {
-            sub_14095a8f0(1);
+        if (((Struct_140654030_ret*)(BSStreamSystemUtility_QInstance()))->unk08) {
+            MainMenu_OpenMainMenu(1);
             UI_ProcessMessages(UI_pInstance);
             SendUIMessage_6eb60((char*)&g_pInterfaceStrings->loadWaitSpinner, 3, 1);
         }
@@ -226,6 +226,6 @@ extern "C" int sub_140654030(char popStack /* src: GUESS (medium) */) {
         MoviePlayer_WaitForSequenceToEnd(pMoviePlayer);
     }
     int flagValue = 1;  // src: GUESS (low) passed by address to the HUD refresh
-    BSTEventSource* hudState = (BSTEventSource*)sub_140662e10();  // src: GUESS (low) HUD/UI state object
-    return sub_1406629f0(hudState, &flagValue);
+    BSTEventSource* hudState = (BSTEventSource*)BSTSingletonImplicit_StageEventSource_QInstance();  // src: GUESS (low) HUD/UI state object
+    return BSTEventSource_MainStatus_StageEvent_Notify(hudState, &flagValue);
 }

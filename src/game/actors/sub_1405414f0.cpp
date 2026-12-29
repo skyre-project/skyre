@@ -1,4 +1,4 @@
-// name: BSTHashMap_LookupRefValue  // src: GUESS (confidence: low) (hashes key, probes bucket chain to sentinel, swaps intrusive ref with refcounting and destructor on )
+// name: BSTHashMapBase<BSFixedString,BSTSmartPointer<ClipGeneratorData>>::GetAt  // src: LE_MAP (matched by reading the code, confidence: high: copies the counted value of clipGeneratorData for a project name; LE map has this instance)
 // sub_1405414f0 -- hash-map lookup (buckets +0x28, mask count +0xc, sentinel +0x18, 0x18-byte entries): find *key; if found, assign the
 // intrusive-ref value (entry+8) into *out (AddRef new, release old: on last ref run 3 member dtors + free 0x68 block). Returns found.
 #include "types/_nested.h"

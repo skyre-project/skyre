@@ -50,11 +50,11 @@ struct Rec {
 
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" unsigned char InstalledContent_HasEntry(void* a1, void* a2);  // 1406081b0
-extern "C" int* sub_140a68d70(char* a1, int* a2, Rec* a3, __int64 aw4);
+extern "C" int* GetInstalledContentVersion(char* a1, int* a2, Rec* a3, __int64 aw4);  // 140a68d70
 extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
 extern "C" unsigned char sub_140ce82f0(void* a, void* b);
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
-extern "C" unsigned long long sub_141254ab0(const void* a1, void* a2, void* a3);
+extern "C" unsigned long long BSPlatform_BSBethesdaPlatform_RequestContentDetails(const void* a1, void* a2, void* a3);  // 141254ab0
 extern "C" void BSPlatform_InvokeCompletionCallback(void* a1, int a2);  // 1406496c0
 
 extern "C" char vtbl_14190de08[];
@@ -94,7 +94,7 @@ extern "C" void sub_1406498c0(Struct_140648d70* self /* src: GUESS (medium) */, 
                         Rec keyCopy;  // src: GUESS (low)
                         BSPlatform_ContentId_ContentId_Copy(&keyCopy, (char*)rec - 0x35);
                         StrObj nameStr;  // src: GUESS (low)
-                        sub_140a68d70(g_Main_Init_ptr, (int*)nameStr.buf, &keyCopy, 0);
+                        GetInstalledContentVersion(g_Main_Init_ptr, (int*)nameStr.buf, &keyCopy, 0);
                         StrObj nameStr2;  // src: GUESS (low)
                         Rec_ctor_e7ac0(nameStr2.buf, (char*)rec - 0x6D);
                         sub_140ce82f0(nameStr.buf, nameStr2.buf);
@@ -107,7 +107,7 @@ extern "C" void sub_1406498c0(Struct_140648d70* self /* src: GUESS (medium) */, 
                 fn[7] = fn;
                 Rec reqKey;  // src: GUESS (low)
                 BSPlatform_ContentId_ContentId_Copy(&reqKey, (char*)rec - 0x35);
-                if (sub_141254ab0(g_pBSPlatform_BSBethesdaPlatform, &reqKey, fn) == -1) {
+                if (BSPlatform_BSBethesdaPlatform_RequestContentDetails(g_pBSPlatform_BSBethesdaPlatform, &reqKey, fn) == -1) {
                     BSPlatform_InvokeCompletionCallback(self, 1);
                     break;
                 }

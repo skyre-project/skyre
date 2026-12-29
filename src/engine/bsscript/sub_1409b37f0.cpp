@@ -48,7 +48,7 @@ extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" long long sub_1409b5d90(void* a1, int a2, void* a3);
+extern "C" long long SkyrimScript_FragmentSystem_GetOrCreateSceneFragments(void* a1, int a2, void* a3);  // 1409b5d90
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 struct BSStringPool__Entry;
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
@@ -76,7 +76,7 @@ extern "C" unsigned sub_1409b37f0(Struct_1409b37f0_self* self /* src: GUESS (med
     TagScope tag((unsigned*)&threadLocals[g_tls_index]->allocTag);  // src: GUESS (medium) RAII tag set now, restored on return
     BSRecursiveLock_Lock(&self->unkA0, 0);
     Struct_1409b37f0_ref* ref = nullptr;  // src: GUESS (medium) pair holder filled by sub_1409b5d90
-    sub_1409b5d90(self, flags, &ref);
+    SkyrimScript_FragmentSystem_GetOrCreateSceneFragments(self, flags, &ref);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_1409b37f0_newBlock* newBlock = (Struct_1409b37f0_newBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium) refcounted block

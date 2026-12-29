@@ -17,7 +17,7 @@ struct Struct_14147b0d0_p {
 static_assert(sizeof(Struct_14147b0d0_p) == 0x100, "Struct_14147b0d0_p layout");
 }
 extern "C" long long bnet_Socket_StartConnect(void* self, void* rec, unsigned short n);  // 14147bcf0
-extern "C" long long sub_14147b5e0(void* self, void* v, const char* name);
+extern "C" long long ConnectOperation_Fail(void* self, void* v, const char* name);  // 14147b5e0
 extern "C" void* bnet_ErrorFromLastWinSockError(void);  // 1413e2fe0
 extern "C" char DAT_141b1f4e8[];
 
@@ -26,7 +26,7 @@ extern "C" long long sub_14147b0d0(void* object /* src: GUESS (low) */) {
     Struct_14147b0d0_p* p = (Struct_14147b0d0_p*)object;
     if (p->unkF8 == 0) {
         void* v2 = bnet_ErrorFromLastWinSockError();
-        return sub_14147b5e0(object, v2, str_CreateEvent);
+        return ConnectOperation_Fail(object, v2, str_CreateEvent);
     } else {
         long long unk48 = p->unk48;
         unsigned short unkE8 = p->unkE8;

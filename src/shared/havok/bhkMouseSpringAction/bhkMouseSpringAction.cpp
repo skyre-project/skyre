@@ -57,7 +57,7 @@ extern "C" int DAT_143338790;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" void sub_141090d30(bhkSerializable* self, void** obj, void* a2);
+extern "C" void bhkUnaryAction_CopyMembers(bhkSerializable* self, void** obj, void* a2);  // 141090d30
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" int DAT_14369a278;
@@ -121,7 +121,7 @@ struct TagScope_14109f550 {
 extern "C" long long bhkUnaryAction_LoadBinary(bhkUnaryAction* a1, NiStream* a2);  // 141090a30
 extern "C" long long bhkUnaryAction_SaveBinary(bhkUnaryAction* self /* src: GUESS (high) */, NiStream* stream /* src: GUESS (high) */);  // 141090af0
 struct MemoryManager;
-extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);
+extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
 namespace {
 extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
 
@@ -175,7 +175,7 @@ bhkMouseSpringAction* bhkMouseSpringAction::CreateClone(void* cloning /* src: GU
         obj = nullptr;
     }
     SpinLock_Acquire();
-    sub_141090d30(this, (void**)obj, cloning);
+    bhkUnaryAction_CopyMembers(this, (void**)obj, cloning);
     SpinLock_Release();
     return (bhkMouseSpringAction*)obj;
 }

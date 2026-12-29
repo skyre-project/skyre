@@ -1,4 +1,4 @@
-// name: std::_Destroy_range<0x5768>_1413f4550  // src: GUESS (confidence: low) (goes over the elements and frees the strings of each)
+// name: std::_Destroy_range  // src: GUESS (confidence: medium) (destroys a first/last range of 0xE0-byte items holding three strings; callers are vector reallocations)
 #include "global_names.h"  // global names
 
 namespace {

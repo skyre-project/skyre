@@ -20,14 +20,14 @@ extern "C" void MagicCaster_PrepareCastingSounds(ActorMagicCaster* self, void* a
 extern "C" void AIProcess_FinishCurrentShout(char* self, char flag);  // 1406fff70
 extern "C" int AIProcess_GetCurrentVoiceState(AIProcess* a);  // 140700020
 extern "C" void AIProcess_SetCurrentVoiceState(char* a, char* b);  // 140700040
-extern "C" char* sub_140700060(char* a);
+extern "C" char* AIProcess_GetCurrentShout(char* a);  // 140700060
 extern "C" void AIProcess_SetHigh_CurrentShoutVariation(char* a, char* b);  // 1407000a0
 extern "C" float sub_1407000c0(char* a);
 extern "C" void AIProcess_SetHigh_VoiceTimeElapsed(char* a, float b);  // 1407000e0
 extern "C" void sub_140700250(char* a, char* b);
 extern "C" unsigned char AIProcess_GetStopShoutAudioManually(char* a);  // 140700270
 extern "C" unsigned char AIProcess_GetDialogueQueueEmpty(char* a);  // 140700de0
-extern "C" unsigned char sub_1407ae0c0(char* a);
+extern "C" unsigned char PlayerControls_IsShoutButtonHeld(char* a);  // 1407ae0c0
 extern "C" void ActorEquipManager_ClearEquipSlot(char* self);  // 140a66ff0
 extern "C" float DAT_1420ab918;
 extern "C" float DAT_1420ab930;
@@ -52,12 +52,13 @@ struct Struct_1406d8eb0_process_a {
 
 // sub_1406d8eb0  name: Actor::UpdateShout  // src: LE_MAP (?UpdateShout@Actor@@QAEXM@Z, matched by unique string "Voice Powers:  Timeout occurred while shouting. ...")
 // sub_1406d8eb0 -- actor voice/shout timer update and state machine
+// sub_1407ae0c0  name: PlayerControls::IsShoutButtonHeld  // src: GUESS (confidence: high) (reads isShoutButtonHeld at +0x11 of the shout handler at +0x1B0; UpdateShout waits on it)
 void Actor::UpdateShout(float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(1406d8eb0);
     TESShout* process = 0;  // src: GUESS (low) [retyped process -> TESShout: GUESS (confidence: medium), read off the code]
     AIProcess* process_ = this->currentProcess;  // src: GUESS (low)
     if (process_) {
-        process = (TESShout*)sub_140700060((char*)process_);  // src: GUESS (low)
+        process = (TESShout*)AIProcess_GetCurrentShout((char*)process_);  // src: GUESS (low)
         process_ = this->currentProcess;
     }
     char* shoutWord = 0;  // src: GUESS (low)
@@ -80,7 +81,7 @@ void Actor::UpdateShout(float deltaTime /* src: GUESS (medium) */) {
 
     case 1:
         if (updatedTime < fShoutTime1) {
-            if ((void*)this != TESObjectREFR_pPlayerRefr || sub_1407ae0c0(PlayerControls_pInstance)) {
+            if ((void*)this != TESObjectREFR_pPlayerRefr || PlayerControls_IsShoutButtonHeld(PlayerControls_pInstance)) {
                 return;
             }
         }
@@ -100,7 +101,7 @@ void Actor::UpdateShout(float deltaTime /* src: GUESS (medium) */) {
 
     case 2: {
         if (updatedTime < fShoutTime2) {
-            if ((void*)this != TESObjectREFR_pPlayerRefr || sub_1407ae0c0(PlayerControls_pInstance)) {
+            if ((void*)this != TESObjectREFR_pPlayerRefr || PlayerControls_IsShoutButtonHeld(PlayerControls_pInstance)) {
                 return;
             }
         }
@@ -174,7 +175,7 @@ void Actor::UpdateShout(float deltaTime /* src: GUESS (medium) */) {
     }
 
     case 5:
-        if ((void*)this == TESObjectREFR_pPlayerRefr && sub_1407ae0c0(PlayerControls_pInstance)) {
+        if ((void*)this == TESObjectREFR_pPlayerRefr && PlayerControls_IsShoutButtonHeld(PlayerControls_pInstance)) {
             return;
         }
     LABEL_43:

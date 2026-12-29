@@ -56,14 +56,14 @@ struct Struct_140824260_item {
 };
 static_assert(sizeof(Struct_140824260_item) == 0x28, "Struct_140824260_item layout");
 }
-extern "C" void* BGSEquipType_GetEquipSlotForForm(void* p);
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);
-extern "C" TESBoundObject* AIProcess_GetEquippedItem(char* self, void* key);
-extern "C" void CombatInventory_UpdateInventory(CombatInventory* self);
-extern "C" void CombatInventory_DetermineEquipment(void* self);
-extern "C" int sub_14082a100(void* a, void* b);
-extern "C" void QuickSortPointerArray_2a320(void* arr, void* cmp, unsigned int lo, unsigned int hi);
-extern "C" void BSTArray_NiPointer_EraseRange(void* arr, unsigned int idx, unsigned int count);
+extern "C" void* BGSEquipType_GetEquipSlotForForm(void* p);  // 1401d7470
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
+extern "C" TESBoundObject* AIProcess_GetEquippedItem(char* self, void* key);  // 1406eaf60
+extern "C" void CombatInventory_UpdateInventory(CombatInventory* self);  // 140825f10
+extern "C" void CombatInventory_DetermineEquipment(void* self);  // 1408283a0
+extern "C" int CompareCombatInventoryItems(void* a, void* b);  // 14082a100
+extern "C" void QuickSortPointerArray_2a320(void* arr, void* cmp, unsigned int lo, unsigned int hi);  // 14082a320
+extern "C" void BSTArray_NiPointer_EraseRange(void* arr, unsigned int idx, unsigned int count);  // 14082c610
 extern "C" void* DAT_1431df2c0;
 extern "C" float DAT_14324430c;
 namespace {
@@ -101,14 +101,14 @@ extern "C" int DAT_14219deb8;
 extern "C" char DAT_14219d180[];
 extern "C" char DAT_14219dd57;
 extern "C" long long DAT_14219d258;
-extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
+extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void dtor_14173c080(void);
-extern "C" bool CombatInventory_CheckSlot(void* a, const BGSEquipSlot* b);
-extern "C" CombatInventoryItemMagicT* CombatInventory_CreateMagicInventoryItem(void* a, unsigned int k, TESForm* b, MagicItem* c);
-extern "C" bool CombatInventory_AddItem_269a0(void* a, void* b, BGSEquipSlot* c);
+extern "C" bool CombatInventory_CheckSlot(void* a, const BGSEquipSlot* b);  // 140825220
+extern "C" CombatInventoryItemMagicT* CombatInventory_CreateMagicInventoryItem(void* a, unsigned int k, TESForm* b, MagicItem* c);  // 140828180
+extern "C" bool CombatInventory_AddItem_269a0(void* a, void* b, BGSEquipSlot* c);  // 1408269a0
 
 // sub_140824260  name: CombatInventory::PeriodicUpdate  // src: GUESS (confidence: low) (dirty flag reset, interval timer at 1.0s, sorts 7 groups, then prunes stale entries via handle looku)
 // Reconstruct sub_140824260: periodic update, sort, and entry validation pass
@@ -137,7 +137,7 @@ void CombatInventory::PeriodicUpdate() {
                     elem->CalculateScore(self->combatController);
                 ++idx;
             }
-            Opaque_140824260_cmp* cmp = (Opaque_140824260_cmp*)&sub_14082a100;  // src: GUESS (medium)
+            Opaque_140824260_cmp* cmp = (Opaque_140824260_cmp*)&CompareCombatInventoryItems;  // src: GUESS (medium)
             // Sort the group by the refreshed keys
             if (count > 1) {
                 QuickSortPointerArray_2a320(sizePtr - 4, &cmp, 0, count - 1);

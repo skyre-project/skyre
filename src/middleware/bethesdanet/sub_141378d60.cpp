@@ -1,4 +1,4 @@
-// name: bnet::TelemetryBody::TelemetryBody  // src: GUESS (confidence: low) (moves a text of 4096 bytes and a small vector, which a telemetry request consists of)
+// name: JsonWriter::operator=  // src: GUESS (confidence: medium) (moves text and nesting list of a freshly constructed JsonWriter into the writer kept in the request)
 // Takes over the text and the items of another object, which is empty afterwards. The blocks of this one are empty already.
 #include "bnet_b_fixed_string_move.h"
 

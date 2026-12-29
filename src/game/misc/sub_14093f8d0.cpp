@@ -1,4 +1,4 @@
-// name: ReleaseEntryRange  // src: GUESS (confidence: low) (loops count 0x20-byte entries releasing refcounted +0x10 slot; the Inventory3DManager destructor cal)
+// name: BSTSmallArray<LoadedInventoryModel,7>::DestroyItems  // src: GUESS (confidence: medium) (from index for count, releases each loaded model's node and its created potion; used on Inventory3DManager::loadedModels)
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include "global_names.h"  // global names

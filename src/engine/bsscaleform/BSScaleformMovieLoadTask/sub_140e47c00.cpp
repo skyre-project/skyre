@@ -68,7 +68,7 @@ struct Struct_140e47c00_src {
 static_assert(sizeof(Struct_140e47c00_src) == 0x110, "Struct_140e47c00_src layout");
 }
 extern "C" {
-void sub_140d4fb80(void*);
+void GFxFontHandle_Release(void*);
 void GRefCountNTSImpl_Release(void*);
 void GFxTextParagraph_CharacterInfo_assign(void*, void*);
 }
@@ -81,7 +81,7 @@ extern "C" Struct_140e47c00* sub_140e47c00(Struct_140e47c00* self, Struct_140e47
         ++*rc;
     Struct_140d4fb80* oldA = (Struct_140d4fb80*)(self->unk08);
     if (oldA)
-        sub_140d4fb80(oldA);
+        GFxFontHandle_Release(oldA);
     self->unk08 = src->unk08;
 
     self->unk10 = src->unk10;

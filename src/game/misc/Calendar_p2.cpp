@@ -66,22 +66,22 @@ extern "C" const char* DAT_14207a170;
 extern "C" const char* DAT_14207a188;
 extern "C" const char* DAT_14207a200;
 extern "C" const char* DAT_14207a218;
-extern "C" bool BSString_Set_0d710(clib::BSString* self, const char* text, unsigned int capacity);
-extern "C" int FormatString_27190(clib::BSString* self, const char* format, ...);
-extern "C" void* sub_140222cc0(void* self);
-extern "C" void EmptyFunction_22d50(void* self);
+extern "C" bool BSString_Set_0d710(clib::BSString* self, const char* text, unsigned int capacity);  // 14010d710
+extern "C" int FormatString_27190(clib::BSString* self, const char* format, ...);  // 140127190
+extern "C" void* Date_ctor(void* self);  // 140222cc0
+extern "C" void EmptyFunction_22d50(void* self);  // 140222d50
 extern "C" unsigned short sub_140222d70(const void* self);
-extern "C" unsigned short GameDate_DayOfYearToMonthDay(const void* self);
-extern "C" unsigned int GetMonthFromDayOfYear(const void* self);
-extern "C" unsigned short GetU16ModSeven(const void* self);
-extern "C" void Calendar_GetDateFromDaysPassed(void* date, float daysPassed);
+extern "C" unsigned short GameDate_DayOfYearToMonthDay(const void* self);  // 140222e80
+extern "C" unsigned int GetMonthFromDayOfYear(const void* self);  // 140222ee0
+extern "C" unsigned short GetU16ModSeven(const void* self);  // 140222f20
+extern "C" void Calendar_GetDateFromDaysPassed(void* date, float daysPassed);  // 140646470
 // 140646470: Calendar::GetDateFromDaysPassed
 namespace {
 struct Date {
     unsigned int days;  // src: GUESS (confidence: low)
 
     __forceinline explicit Date(float daysPassed) {
-        sub_140222cc0(this);
+        Date_ctor(this);
         Calendar_GetDateFromDaysPassed(this, daysPassed);
     }
     __forceinline ~Date() { EmptyFunction_22d50(this); }

@@ -1,4 +1,4 @@
-// name: InitRecordRange  // src: GUESS (confidence: low) (zeroes a dword and runs BSFixedString ctor on +8 of each 16-byte record in a range)
+// name: BSTArray<BSBoneLODTuple,BSTArrayHeapAllocator>::ConstructItems  // src: GUESS (confidence: high) (constructs distance 0 and an empty bone name per 16-byte item; BSBoneLODExtraData's array resize uses it)
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 

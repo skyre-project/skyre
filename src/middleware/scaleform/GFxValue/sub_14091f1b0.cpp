@@ -84,7 +84,7 @@ extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(CraftingSu
 extern "C" void** BSTSmartPointer_IMessageBoxCallback_assign(void** self, void* other);  // 14091c770
 extern "C" long long CraftingSubMenus_EnchantConstructMenu_ClearSelections(void* a1);  // 14091f8e0
 extern "C" unsigned int CraftingEquipSlots_ToggleItem(void* a1, void* a2);  // 140925130
-extern "C" long long sub_1409262d0(CraftingSubMenus__EnchantConstructMenu* a1, char* a2, char* a3 = nullptr);
+extern "C" long long CraftingSubMenus_EnchantConstructMenu_SetItemPreview(CraftingSubMenus__EnchantConstructMenu* a1, char* a2, char* a3 = nullptr);  // 1409262d0
 extern "C" __int64 CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment(char* a1);  // 1409272d0
 extern "C" void CraftingSubMenus_EnchantConstructMenu_SetFilter(CraftingSubMenus__EnchantConstructMenu* a1, int a2, char a3);  // 140927750
 extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateIngredientList(CraftingSubMenus__EnchantConstructMenu* a1);  // 1409280e0
@@ -221,7 +221,7 @@ extern "C" void sub_14091f1b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
             ItemChange_SetWorn(v16, false, false, true);
         }
     }
-    sub_1409262d0(self, v16);
+    CraftingSubMenus_EnchantConstructMenu_SetItemPreview(self, v16);
     CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment((char*)self);
 
     if (((char*)effectEntry)[0x10]) {

@@ -1,4 +1,4 @@
-// name: ReleaseMenuEntryArray  // src: GUESS (confidence: low) (walks 0x18-byte records, releases GFx-style objects flagged bit 6, frees storage, zeroes count; call)
+// name: BSTArray<GFxValue,BSTArrayHeapAllocator>::~BSTArray  // src: GUESS (confidence: high) (releases managed GFxValue elements of 0x18 bytes, frees the buffer and destroys the array parts)
 // sub_14093b930: tear down a counted array of 0x18-byte records at a1[0] (count at a1+0x10): records with
 // bit 6 set in their flags dword (+8) get finalized and their first slot cleared; then free storage,
 // zero the count, run the two trailing teardown helpers (second is a tail call).

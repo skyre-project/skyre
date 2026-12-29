@@ -20,7 +20,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" u64 DAT_1431ec9d0;
 extern "C" u64 DAT_1431ec960;
-extern "C" void* sub_14045adc0(void);  // 14045adc0
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" unsigned long long BSTScatterTable_Lookup_5d070(void* self, void* keyPtr);  // 14045d070
 extern "C" PathingStreamLoadGame* PathingStreamLoadGame_ctor(PathingStreamLoadGame* a, void* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void* a);  // 1407abb00
@@ -98,7 +98,7 @@ void BGSProcedurePatrolExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS 
     buf->LoadDataEndian(&hasSub1, 1);
     if (hasSub1) {
         u64 sub1 = 0;  // src: GUESS (medium) (sub-object created by factory lookup)
-        void* mgr = sub_14045adc0();  // src: GUESS (medium) (manager singleton)
+        void* mgr = BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium) (manager singleton)
         u64 fac = BSTScatterTable_Lookup_5d070(mgr, &BGSProcedureTyped_kProcedureUseIdleMarkerParamTypes_ProcedureTypeName);  // src: GUESS (medium) (factory looked up by key)
         if (fac)
             sub1 = (*(u64(**)(u64))(*(u64*)fac + 8))(fac);
@@ -110,7 +110,7 @@ void BGSProcedurePatrolExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS 
     buf->LoadDataEndian(&hasSub2, 1);
     if (hasSub2) {
         u64 sub2 = 0;  // src: GUESS (medium) (sub-object created by factory lookup)
-        void* mgr = sub_14045adc0();  // src: GUESS (medium) (manager singleton)
+        void* mgr = BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium) (manager singleton)
         u64 fac = BSTScatterTable_Lookup_5d070(mgr, &BGSTypedItem_BGSProcedureSitSleepExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (medium) (factory looked up by key)
         if (fac)
             sub2 = (*(u64(**)(u64))(*(u64*)fac + 8))(fac);

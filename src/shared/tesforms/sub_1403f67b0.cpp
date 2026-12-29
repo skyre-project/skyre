@@ -1,4 +1,4 @@
-// name: ClearIntrusiveNodeList  // src: GUESS (confidence: low) (walks a circular node list, releases refcounted payloads, frees nodes via MemoryManager, resets head)
+// name: BSTList<NiPointer<bhkEntity>,BSTListHeapAllocator>::~BSTList  // src: GUESS (confidence: medium) (releases every tracked object, frees nodes and sentinel; member destructor of the Havok listeners)
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>

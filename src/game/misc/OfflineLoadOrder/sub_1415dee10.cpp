@@ -33,14 +33,14 @@ static_assert(sizeof(Struct_1415dee10_state) == 0x98, "Struct_1415dee10_state la
 }
 
 // sub_1415c1cc0: DispatchUIEvent; the tail call passes code, payload and state in rcx, rdx, r8; src: GUESS (confidence: low) (callers are UI input and native code)
-extern "C" unsigned long long sub_1415c1cc0(unsigned int code /* src: GUESS (high) */, void* payload /* src: GUESS (high) */, Struct_1415dee10_state* state /* src: GUESS (high) */);
+extern "C" unsigned long long SendMarketplaceEvent_c1cc0(unsigned int code /* src: GUESS (high) */, void* payload /* src: GUESS (high) */, Struct_1415dee10_state* state /* src: GUESS (high) */);  // 1415c1cc0
 
 extern "C" unsigned long long sub_1415dee10(Struct_1415dee10_self* self /* src: GUESS (high) */) {
     Struct_1415dee10_state* state = self->state;
     const unsigned int cursor = state->cursor;
     if ((int)cursor < state->count && cursor != 0) {
         void* payload = state->entries[cursor]->payload;
-        return sub_1415c1cc0(0x10, payload, state);
+        return SendMarketplaceEvent_c1cc0(0x10, payload, state);
     }
     return cursor;
 }

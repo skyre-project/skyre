@@ -1,4 +1,4 @@
-// name: BSShaderProperty_CountMatchingSlotPasses  // src: GUESS (confidence: low) (loops 10 slots masked by owner+0x1C, counts unique objects passing vtable predicates; called from Ge)
+// name: BSShaderLightData::CountShadowLights  // src: GUESS (confidence: medium) (counts distinct active shadow lights in the mask that can affect the property; caller stores it as shadowLightCount)
 // Counts slots (0..9, mask-selected by a1+0x1c) whose object passes vtable predicates and sub_1414e8350; returns count.
 #include "types/ShadowSceneNode.h"
 #include "types/BSShaderLightData.h"

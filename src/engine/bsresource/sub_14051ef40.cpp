@@ -19,7 +19,7 @@ struct Struct_14051ef40_entry {
 static_assert(sizeof(Struct_14051ef40_entry) == 0x28, "Struct_14051ef40_entry layout");
 }
 
-extern "C" long long* sub_14051e690(void* a1, void* a2);
+extern "C" long long* BSResource_EntryDB_AssignHandle(void* a1, void* a2);  // 14051e690
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" unsigned int BSResource_AcquireCachedResource(void* a1, void* a2, void* a3, void* a4, void* a5);  // 14051f660
 extern "C" void ReadBitArrayFromStream(void* a1, unsigned long long a2, unsigned long long a3, void* a4);  // 14051d2a0
@@ -89,7 +89,7 @@ extern "C" __int64 __fastcall sub_14051ef40(
             if (stateBits == 0 || stateBits == 0x50000000 || stateBits == 0x20000000 || stateBits == 0x10000000)
                 break;
             if (((stateBits - 0x30000000) & 0xEFFFFFFF) == 0) {
-                sub_14051e690(ctx, entry);
+                BSResource_EntryDB_AssignHandle(ctx, entry);
                 return result;
             }
             if (stateBits == 0x70000000) {
@@ -141,7 +141,7 @@ extern "C" __int64 __fastcall sub_14051ef40(
             cur = ownedRef;
             if (!cur) {
                 result = 1;
-                sub_14051e690(ctx, entry);
+                BSResource_EntryDB_AssignHandle(ctx, entry);
                 return result;
             }
         }
@@ -204,6 +204,6 @@ extern "C" __int64 __fastcall sub_14051ef40(
         } while (true);
     }
 
-    sub_14051e690(ctx, entry);
+    BSResource_EntryDB_AssignHandle(ctx, entry);
     return result;
 }

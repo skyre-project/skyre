@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1405fa780_DAT_1432049c0) == 0x10, "Struct_1405fa780_
 
 extern "C" char DAT_1432049c0[];
 extern "C" void BSStringRecord_InitEmpty(void* out);  // 1405fbe40
-extern "C" unsigned char sub_1405f7950(void* self, void* key, void* out);
+extern "C" unsigned char BNETRequestList_Take(void* self, void* key, void* out);  // 1405f7950
 extern "C" void sub_1405f95e0(void* self, int id, void* out, void* ctx);
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
@@ -38,7 +38,7 @@ extern "C" void sub_1405fa780(int a1, void* a2, void* a3) {
     } rec7;
     int& v7 = rec7.v7;
     BSStringRecord_InitEmpty(&v7);
-    if (sub_1405f7950(((Struct_1405fa780_DAT_1432049c0*)g_pRequester)->unk00 == 0 ? (void*)&((Struct_1405fa780_DAT_1432049c0*)g_pRequester)->unk08[0] : (void*)&((Struct_1405fa780_DAT_1432049c0*)g_pRequester)->unk08[0], a2, &v7)) {
+    if (BNETRequestList_Take(((Struct_1405fa780_DAT_1432049c0*)g_pRequester)->unk00 == 0 ? (void*)&((Struct_1405fa780_DAT_1432049c0*)g_pRequester)->unk08[0] : (void*)&((Struct_1405fa780_DAT_1432049c0*)g_pRequester)->unk08[0], a2, &v7)) {
         sub_1405f95e0(*(void**)g_pRequester, a1, &v7, a3);
     }
 }

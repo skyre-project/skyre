@@ -23,6 +23,7 @@ extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 extern "C" void* crt_memmove(void* dst, const void* src, unsigned int n);  // 1415a97f2: memmove
 
+// sub_140ecca80  name: BSResource::BPlusTree::ShiftEntriesUp  // src: GUESS (confidence: medium) (moves the 12-byte keys and 8-byte values one place up; callers then insert a key there)
 extern "C" void sub_140ecca80(long long base /* src: GUESS (medium) */, unsigned int start /* src: GUESS (medium) */, int end /* src: GUESS (medium) */) {
     end = end - (int)start;  // end now holds the element count
     if (end == 0)

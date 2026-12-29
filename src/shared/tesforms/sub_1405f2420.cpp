@@ -1,4 +1,4 @@
-// name: QueueLike::~QueueLike  // src: GUESS (confidence: low) (scalar deleting dtor, queue list at +0x18)
+// name: MenuTopic::DeletingDtor  // src: GUESS (confidence: medium) (frees the response list and the 0x58-byte topic that CreateMenuTopic returns; class name from LE map)
 // sub_1405f2420 -- scalar deleting destructor of a queue-like object: while the pending list (head ptr at +0x18, free-list
 // at +0x20) is non-empty, destroy+delete the current 0x40-byte item and pop the next 0x10-byte link node; then tear down
 // the list head and base, deleting the 0x58-byte object itself when (flags & 1).

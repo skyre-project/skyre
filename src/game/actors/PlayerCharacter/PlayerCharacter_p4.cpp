@@ -279,15 +279,15 @@ extern "C" {
 void BSSimpleList_Clear_7f6b0(void* list, void* cb, void* arg);
 void BSSimpleList_Clear_7f760(void* self, void* cb, void* arg);
 bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);
-void* sub_140385470(void* a1, void* (*a2)(void*, unsigned long long), unsigned long long a3);
+void* BSSimpleList_TESQuestStageItem_RemoveAll(void* a1, void* (*a2)(void*, unsigned long long), unsigned long long a3);
 void BSPointerHandleManagerInterface_Destroy(unsigned int* a1);
 void TESFileCollection_Clear(char* self);
 bool TESAudio_StopPlayerHeartbeatSound();
 void Actor_ClearCachedFactionFightReaction_9cf00(void* self, char param_2);
-void sub_14073f430(void* a1, long long a2);
+void SetAlternateTintingTextureArray(void* a1, long long a2);
 void PlayerCharacter_Show1stPerson(char* self, unsigned char b);
-DWORD sub_14075b3f0(void* self);
-long long sub_140763f20(void* a1);
+DWORD PlayerCharacter_ClearMapMarkerArray(void* self);
+long long PlayerCharacter_ResetFlyingMountState(void* a1);
 unsigned int SetCollisionOwnerRecursive(void* a1, void* a2);
 void EmptyFunction_6b140(void* a1, void* a2);
 void EmptyFunction_6b150(void* a1, void* a2);
@@ -474,7 +474,7 @@ extern "C" char DAT_1420b7468;
 extern "C" void BSTEventSource_Event_SendEvent_6e430(void*, float*);  // 14076e430
 struct ProcessLists;
 extern "C" bool IsSurvivalModeEnabled();  // 1409924d0
-extern "C" bool sub_14078e250(void* p);
+extern "C" bool CharacterProgression_IsReadyToLevelUp(void* p);  // 14078e250
 extern "C" void Actor_RestoreFullHealthAndConditions(Actor* self);  // 140679bc0
 extern "C" __int64 BSTEventSource_Event_SendEvent_6e1f0(void* self, char* p);  // 14076e1f0
 extern "C" __int64 BSTEventSource_Event_SendEvent_6e670(void* self, char* p);  // 14076e670
@@ -554,7 +554,7 @@ extern "C" char* DAT_1431a5720;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
-extern "C" void sub_1401e6230(TESObjectREFR* self, bool a2);
+extern "C" void TESForm_SetFireOff(TESObjectREFR* self, bool a2);  // 1401e6230
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
 extern "C" void InventoryEntryData_SetCountDelta(char* a, unsigned int b);  // 14022a560
 extern "C" void* TESObjectCELL_GetOwner(char* self);  // 1402be530
@@ -928,16 +928,16 @@ extern "C" Holder* DAT_1431e0b70;
 extern "C" void* DAT_143244ca8;
 extern "C" int DAT_143244cb8;
 extern "C" void ExtraRoomRefDataBlock_BSSimpleList_ClearNodes(char* self);  // 14017b8e0
-extern "C" void* sub_140383770(void** a1);
+extern "C" void* BSSimpleList_TESQuestStageItem_dtor(void** a1);  // 140383770
 extern "C" void BSTEventSource_UnregisterSink(char* a1, void* a2);  // 1403cd9e0
 extern "C" void Holder_dtor(Holder* a1);  // 140409f20
 extern "C" void TeleportPath_dtor(char* self);  // 1404e6b80
-extern "C" void sub_1405ebbd0(char* a1, void* a2);
+extern "C" void BSTEventSource_MenuModeChangeEvent_UnregisterSink(char* a1, void* a2);  // 1405ebbd0
 extern "C" void AIProcess_dtor(long long* param_1);  // 1406f00a0
 extern "C" void ActorHandleHolder_dtor(long long a1);  // 14073b040
 extern "C" void* PlayerCharacter_Set3D(char* a1, NiAVObject* a2, bool a4);  // 140747b90
 extern "C" void PlayerCharacter_RemovePlayerMapMarker(PlayerCharacter* a1);  // 14074cd90
-extern "C" void* sub_140767230(void** a1);
+extern "C" void* BSSimpleList_dtor_67230(void** a1);  // 140767230
 extern "C" void PlayerCharacter_ThreeArrays_dtor(void* a1);  // 140768000
 extern "C" long long sub_1407680c0(char* a1);
 extern "C" void sub_140768180(char* a1);
@@ -946,7 +946,7 @@ extern "C" void sub_140768350(char* a1);
 extern "C" void sub_140768410(char* a1);
 extern "C" void ClearTableAndFree(char* self);  // 1407684d0
 extern "C" long long BSTArrayBase_Destroy_68590(char* a1);  // 140768590
-extern "C" __int64 sub_14076a620(int* a1, char a2);
+extern "C" __int64 BSTSmallArray_NiPointer_bhkMouseSpringAction_4_Clear(int* a1, char a2);  // 14076a620
 extern "C" void* sub_14076f700(TESObjectREFR* a1);
 extern "C" long long NiTMapBase_DFALL_unsigned_int_unsigned_char_RemoveAll(void* p);  // 1407721d0
 extern "C" void sub_1407749c0(char* a1, unsigned long long a2);
@@ -1221,9 +1221,9 @@ extern "C" TESObjectREFR* TESObjectREFR_ctor(void* param_1, Struct_1407e16e0* pa
 extern "C" unsigned long long TESWorldSpace_GetPersistentCell(char* a);  // 140310820
 extern "C" void BGSInstancedQuestObjective_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 140391ce0
 extern "C" bool sub_140391da0(char* a);
-extern "C" void sub_1403c14a0(void* key);
+extern "C" void TESNPC_ClearHead(void* key);  // 1403c14a0
 extern "C" void* TESQuest_FindStage(TESQuest* a1, uint16_t a2);  // 1403d1b00
-extern "C" BGSQuestObjective* sub_1403e1610(void* a1, uint8_t a2);
+extern "C" BGSQuestObjective* TESQuestStage_GetStageItem(void* a1, uint8_t a2);  // 1403e1610
 extern "C" void sub_140558c50(float a, float b);
 extern "C" unsigned int sub_1405c16f0(BGSLoadGameBuffer* a1);
 extern "C" void AIProcess_Set3DUpdateFlag(char* a, char* b);  // 140724600
@@ -1500,7 +1500,7 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
         *next_ptr = nullptr;
         void* cur = this->questLog.next;
         if (cur) {
-            sub_140385470(cur, nullptr, 0);
+            BSSimpleList_TESQuestStageItem_RemoveAll(cur, nullptr, 0);
             operator_delete_sized(cur, 0x10);
         }
     }
@@ -1618,7 +1618,7 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
     this->playerMapMarker = BSUntypedPointerHandle_16_10_hNull;
 
     TESFileCollection_Clear((char*)this->playerMarkerPath);
-    sub_14075b3f0(this);
+    PlayerCharacter_ClearMapMarkerArray(this);
 
     this->autoAimActor = BSUntypedPointerHandle_16_10_hNull;
     this->bulletAutoAim.x = NiPoint3_ZERO;
@@ -1780,7 +1780,7 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
     this->lightTarget = BSUntypedPointerHandle_16_10_hNull;
     this->charGenRace = nullptr;
 
-    sub_14073f430(container, 0);
+    SetAlternateTintingTextureArray(container, 0);
 
     if (this->runesCast.data) {
         BSTArrayHeapAllocator_Deallocate(&this->runesCast);
@@ -1808,14 +1808,14 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
     this->lockedTargetHandle = BSUntypedPointerHandle_16_10_hNull;
     this->targetCycleDirection = 0;
 
-    return (void)(sub_140763f20(buf));
+    return (void)(PlayerCharacter_ResetFlyingMountState(buf));
 }
 
-// sub_1406ae5c0  name: PlayerCharacter::TryGetHandleData  // src: GUESS (confidence: low) (resolves a handle via self+0x38 vfunc, locks and looks up a slot, then tests the resolved object int)
+// sub_1406ae5c0  name: Actor::ComputeCurrentMovementType  // src: GUESS (confidence: high) (takes the graph's motion state, finds its BGSMovementType and computes the Movement::TypeData; ForceUpdateCachedMovementType caches it)
 // locals: src: GUESS (confidence: low) (named from their use)
 // sub_1406ae5c0: fetch a ref-counted handle via vfunc[2] on a1+0x38, look up a slot in its table under a recursive
 // lock + TLS alloc tag 0x3a, release the handle, then (if the lookup flagged success) resolve and test the object.
-bool PlayerCharacter::TryGetHandleData(unsigned* outValue /* src: GUESS (low) */) {
+bool PlayerCharacter::ComputeCurrentMovementType(unsigned* outValue /* src: GUESS (low) */) {
     SKD_FN(1406ae5c0);
     bool result = false;  // src: GUESS (high)
     HandleGuard key;  // src: GUESS (medium)
@@ -1963,7 +1963,7 @@ __int64 PlayerCharacter::WakeUp(char allowFastPath /* src: GUESS (low) */) {
     bool notBusy = ((char)this->playerFlags.goToJailQueued & 1) == 0;  // src: GUESS (medium)
     this->sleepSeconds = 0;
     // Fast path: idle actor, UI message ready, nothing else pending.
-    if (notBusy && g_PlayerCharacter_flag && allowFastPath && sub_14078e250(g_pPlayer->skills) && IsSurvivalModeEnabled()) {
+    if (notBusy && g_PlayerCharacter_flag && allowFastPath && CharacterProgression_IsReadyToLevelUp(g_pPlayer->skills) && IsSurvivalModeEnabled()) {
         g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->statsMenu, 1, 0);
         return 0;
     }
@@ -2283,9 +2283,9 @@ long long PlayerCharacter::UpdateControllerSprint() {
     return retval;  // src: GUESS (low)
 }
 
-// sub_140763f20  name: PlayerCharacter::ResetTransientState  // src: GUESS (confidence: low) (copies a saved location, clears state flags, releases a refcounted object; called from PlayerCharact)
+// sub_140763f20  name: PlayerCharacter::ResetFlyingMountState  // src: GUESS (confidence: medium) (clears the patrol position, flags and timers that the flying mount update uses; called on Reset and Revert)
 // static
-long long PlayerCharacter::ResetTransientState() {
+long long PlayerCharacter::ResetFlyingMountState() {
     SKD_FN(140763f20);
     PlayerCharacter* cfg = g_pPlayer;  // src: GUESS (medium) (global holds the reference whose location is copied)
     (*(float*)&g_PlayerCharacter_FastTravel_float) = cfg->data.location.x;
@@ -2441,7 +2441,7 @@ void** PlayerCharacter::Destruct_140740690() {
         *nextSlot = nullptr;
         void** cur = (void**)this->questLog.next;
         if (cur) {
-            sub_140383770(cur);
+            BSSimpleList_TESQuestStageItem_dtor(cur);
             ((void (*)(__int64 aw1))operator_delete_sized)((__int64)cur);
         }
     }
@@ -2546,7 +2546,7 @@ void** PlayerCharacter::Destruct_140740690() {
         *nextSlot = nullptr;
         void** cur = (void**)this->unusedNote2;
         if (cur) {
-            sub_140767230(cur);
+            BSSimpleList_dtor_67230(cur);
             ((void (*)(__int64 aw1))operator_delete_sized)((__int64)cur);
         }
     }
@@ -2554,7 +2554,7 @@ void** PlayerCharacter::Destruct_140740690() {
 
     sub_140778b30(this);
     sub_140778b70(this);
-    ((DWORD(*)(PlayerCharacter * self)) sub_14075b3f0)(this);
+    ((DWORD(*)(PlayerCharacter * self)) PlayerCharacter_ClearMapMarkerArray)(this);
     PlayerCharacter_RemovePlayerMapMarker(this);
 
     Struct_140740690_v22* pathData = (Struct_140740690_v22*)*(char**)&this->playerMarkerPath;
@@ -2581,7 +2581,7 @@ void** PlayerCharacter::Destruct_140740690() {
     }
     if (UI_pInstance) {
         BSTEventSource_UnregisterSink(UI_pInstance + 8, &((Struct_140740690_a1*)this)->unk2B8);
-        sub_1405ebbd0(UI_pInstance + 0x60, &((Struct_140740690_a1*)this)->unk2C0);
+        BSTEventSource_MenuModeChangeEvent_UnregisterSink(UI_pInstance + 0x60, &((Struct_140740690_a1*)this)->unk2C0);
     }
     if ((*(ControlMap**)&ControlMap_pInstance)) {
         MenuEventSource_RemoveListener((char*)&(*(ControlMap**)&ControlMap_pInstance)->sinks, &((Struct_140740690_a1*)this)->unk2C8);
@@ -2729,7 +2729,7 @@ void** PlayerCharacter::Destruct_140740690() {
         ((void (*)(__int64 aw1))operator_delete_sized)((__int64)animSet);
     }
 
-    sub_14076a620((int*)&this->grabSpring, 1);
+    BSTSmallArray_NiPointer_bhkMouseSpringAction_4_Clear((int*)&this->grabSpring, 1);
     BSTArrayBase_dtor_e0ca0(&this->grabSpringsSize);
 
     ReleaseRefObj((char*)this->unk738);
@@ -2756,7 +2756,7 @@ void** PlayerCharacter::Destruct_140740690() {
     sub_140768350((char*)SCATTER_BODY(&this->questTargets));
 
     ClearBSTArray((char*)arr590);
-    sub_140383770((void**)&this->questLog);
+    BSSimpleList_TESQuestStageItem_dtor((void**)&this->questLog);
     ClearBSTArray((char*)&this->imageSpaceModifierAnims2);
     ClearBSTArray((char*)&this->imageSpaceModifierAnims1);
     ClearBSTArray((char*)&this->runesCast);
@@ -2766,7 +2766,7 @@ void** PlayerCharacter::Destruct_140740690() {
     ClearBSTArray((char*)arr4D8);
     ClearBSTArray((char*)arr4C0);
 
-    sub_140767230((void**)&this->unusedNote);
+    BSSimpleList_dtor_67230((void**)&this->unusedNote);
     ClearTableAndFree((char*)SCATTER_BODY(&this->factionOwnerFriendsMap));
     BSTArrayBase_Destroy_68590((char*)SCATTER_BODY(&this->stolenItemValueMap));
     sub_140768410((char*)SCATTER_BODY(&this->crimeGoldMap));
@@ -2916,7 +2916,7 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /
     *(uint8_t*)&this->playerFlags.aiControlledFromPos |= (bTmp & 1) << 6;
 
     if (this->Get3D2()) {
-        sub_1403c14a0(self_->data.objectReference);
+        TESNPC_ClearHead(self_->data.objectReference);
         AIProcess_Set3DUpdateFlag((char*)self_->currentProcess, (char*)8);
     }
 
@@ -3157,7 +3157,7 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /
             if (quest) {
                 Struct_1403546c0* questStage = (Struct_1403546c0*)TESQuest_FindStage(quest, wVal);
                 if (questStage) {
-                    BGSQuestObjective* questObjective = sub_1403e1610(questStage, bVal);
+                    BGSQuestObjective* questObjective = TESQuestStage_GetStageItem(questStage, bVal);
                     if (questObjective) {
                         Struct_14074e600_newNode* node = (Struct_14074e600_newNode*)&this->questLog;
                         for (Struct_14074e600_next* next = (Struct_14074e600_next*)node->unk08; next; next = next->unk08)

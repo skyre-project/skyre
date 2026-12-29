@@ -3,10 +3,10 @@
 #include "global_names.h"  // global names
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
-extern "C" long long sub_141443200(void*);
+extern "C" long long bnet_Catalog_ItemDetails_ctor(void*);  // 141443200
 
 extern "C" long long sub_141442ea0() {
     void* p = g_bnet_ModDetails_dtor_pItem(0x1598);
     crt_memset(p, 0, 0x1598);
-    return sub_141443200(p);
+    return bnet_Catalog_ItemDetails_ctor(p);
 }

@@ -45,27 +45,27 @@ extern "C" char vtbl_141afa730[];
 extern "C" char vtbl_141afa7b8[];
 extern "C" uint64_t DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
-extern "C" void JsonWriter_WriteTextMember(void* self, const void* a, const void* b);
-extern "C" void* FixedString_Append_8b8d0(void* self, const char* s);
-extern "C" void* bnet_GetLibrarySettings(void);
+extern "C" void JsonWriter_WriteTextMember(void* self, const void* a, const void* b);  // 14128ab20
+extern "C" void* FixedString_Append_8b8d0(void* self, const char* s);  // 14128b8d0
+extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
 extern "C" unsigned int sub_1412fe180(void* a);
-extern "C" void* JsonWriter_ctor_ffec0(void* self);
-extern "C" void* JsonText_FromUInt64(void* a1, unsigned long long a2, int a3, int a4);
-extern "C" void JsonWriter_WriteKey(void* out, const void* mid);
-extern "C" void JsonWriter_BeginMember(void* self);
-extern "C" void JsonWriter_BeginObject(void* self);
-extern "C" void JsonWriter_EndObject(void* self);
-extern "C" unsigned long long* FixedString_assign_Move_28600(void* a1, void* a2);
-extern "C" void bnet_Request_AddHeader_49740(void* self, const void* /*unused*/, void* src);
-extern "C" void* bnet_Request_AddAgentHeader_73540(void* a1);
-extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);
-extern "C" void* sub_1413d3e40(void* a1);
-extern "C" void* bnet_Request_AddNumberHeader(void* a1);
-extern "C" long long sub_1413d3f00(void* a1, void* a2);
-extern "C" void bnet_Request_AddStandardHeaders(void* req);
-extern "C" void bnet_Request_AddHeader_d4050(void* a, const void* b);
+extern "C" void* JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
+extern "C" void* JsonText_FromUInt64(void* a1, unsigned long long a2, int a3, int a4);  // 1413003d0
+extern "C" void JsonWriter_WriteKey(void* out, const void* mid);  // 1413005b0
+extern "C" void JsonWriter_BeginMember(void* self);  // 1413006c0
+extern "C" void JsonWriter_BeginObject(void* self);  // 141301070
+extern "C" void JsonWriter_EndObject(void* self);  // 1413010b0
+extern "C" unsigned long long* FixedString_assign_Move_28600(void* a1, void* a2);  // 141328600
+extern "C" void bnet_Request_AddHeader_49740(void* self, const void* /*unused*/, void* src);  // 141349740
+extern "C" void* bnet_Request_AddAgentHeader_73540(void* a1);  // 141373540
+extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
+extern "C" void* bnet_Request_AddGameSessionHeader(void* a1);  // 1413d3e40
+extern "C" void* bnet_Request_AddNumberHeader(void* a1);  // 1413d3e90
+extern "C" long long bnet_Request_AddPersistentUserIdHeader(void* a1, void* a2);  // 1413d3f00
+extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
+extern "C" void bnet_Request_AddHeader_d4050(void* a, const void* b);  // 1413d4050
 extern "C" void sub_1413d4070(void* a1);
-extern "C" void bnet_Request_AddSessionToken(Client* self, SP* sp, bool flag);
+extern "C" void bnet_Request_AddSessionToken(Client* self, SP* sp, bool flag);  // 1413d48b0
 
 // sub_141372c80  name: UGCModsPurchaseRequest::UGCModsPurchaseRequest  // src: GUESS (confidence: medium) (builds the "/ugcmods/v2/purchase" request, sets vtables twice, fills a JSON body with catalog_id and)
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -106,7 +106,7 @@ uint64_t* UGCModsPurchaseRequest::Construct_141372c80(void* a2__p, uint64_t* ent
 
     sub_1413d4070(owner);
     bnet_Request_AddNumberHeader(owner);
-    sub_1413d3e40(owner);
+    bnet_Request_AddGameSessionHeader(owner);
 
     SP sessionRef = {nullptr, nullptr};
     uint64_t refCtrl = clientPtr->unk08;
@@ -116,7 +116,7 @@ uint64_t* UGCModsPurchaseRequest::Construct_141372c80(void* a2__p, uint64_t* ent
     }
     sessionRef.p = (void*)clientPtr->unk00;
     sessionRef.ctrl = (void*)refCtrl;
-    sub_1413d3f00(owner, &sessionRef);
+    bnet_Request_AddPersistentUserIdHeader(owner, &sessionRef);
 
     bnet_Request_AddHeader_d4050(owner, "application/json");
     JsonWriter_BeginObject(body);

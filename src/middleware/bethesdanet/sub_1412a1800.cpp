@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1412a1800_v5) == 0x420, "Struct_1412a1800_v5 layout"
 }
 extern "C" void bnet_FixedVector_0x60_dtor(void*);  // 1412a1970
 extern "C" void std_vector_dtor_a1c70(void*);  // 1412a1c70
-extern "C" void sub_1412a2660(void*, int);
+extern "C" void bnet_Catalog_BundlePreviewBundleItem_dtor(void*, int);  // 1412a2660
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
@@ -64,7 +64,7 @@ extern "C" void sub_1412a1800(long long* self) {
         char* p = (char*)first;
         do {
             if (p)
-                sub_1412a2660(p, 0);
+                bnet_Catalog_BundlePreviewBundleItem_dtor(p, 0);
             p += 0x900;
         } while (p != (char*)last);
         self[1] = self[0];

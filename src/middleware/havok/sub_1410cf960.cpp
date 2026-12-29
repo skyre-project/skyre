@@ -1,4 +1,4 @@
-// name: hkConstraintCinfo_CreateOfType  // src: GUESS (confidence: medium) (allocates 0x28 bytes under allocation tag 0x32 and sets the vtable for a constraint type)
+// name: bhkConstraintManager::GetInfo  // src: GUESS (confidence: medium) (makes the construction info of a constraint for its type)
 // sub_1410cf960: constraint-cinfo factory: allocate a 0x28-byte cinfo object (under alloc tag 0x32) for constraint type a1 and set its vtable.
 #include <stddef.h>
 

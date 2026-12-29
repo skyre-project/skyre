@@ -191,7 +191,7 @@ extern "C" bool bhkWorld_SetCollisionGroup(void* obj, int id, unsigned char flag
 extern "C" long long NiNode_FindCollisionObject(char* self);  // 141052030
 extern "C" __int64 bhkRigidBodyCinfo_ctor(char* a1);  // 141055d90
 extern "C" void bhkRigidBody_AddLinkedObject(char* self, char* obj);  // 141059220
-extern "C" void sub_141059330(bhkRigidBody* self, bhkWorld* a2);
+extern "C" void bhkRigidBody_AddActConToWorld(bhkRigidBody* self, bhkWorld* a2);  // 141059330
 extern "C" void bhkSphereShape_Init(char* self, char* cinfo);  // 141089d10
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -254,7 +254,7 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
             Struct_1403f8790_world* world = (Struct_1403f8790_world*)((bhkRigidBody*)horseBody)->GetWorld1();
             bhkWorld* worldPtr = (bhkWorld*)(world ? world->unk430 : nullptr);
             if (worldPtr)
-                sub_141059330((bhkRigidBody*)horseBody, worldPtr);
+                bhkRigidBody_AddActConToWorld((bhkRigidBody*)horseBody, worldPtr);
         }
     }
 

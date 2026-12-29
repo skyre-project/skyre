@@ -50,8 +50,8 @@ extern "C" void* MovementTweenerArbiter_GetSingleton();  // 141230c40
 extern "C" void* MovementPostUpdateArbiter_GetArbiterType_1b970();  // 14121b970
 extern "C" void* MovementPathManagerArbiter_GetStaticName();  // 1411d34e0
 extern "C" void* MovementPlannerAgentKeepOffset_GetAgentType_a8690();  // 1407a8690: GetPlannerKeepOffsetName
-extern "C" void sub_1407a2010(void* self, void* rec);
-extern "C" void sub_1407a20d0(void* self, void* rec);
+extern "C" void BSTArray_Add_a2010(void* self, void* rec);  // 1407a2010
+extern "C" void BSTArray_Add_a20d0(void* self, void* rec);  // 1407a20d0
 extern "C" char DAT_1417ff7a0[];
 extern "C" char DAT_1417e1408[];
 extern "C" char DAT_14192fac8[];
@@ -178,7 +178,7 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
     F.v49 = str_Empty_6;
     F.v50 = 4;
     try {
-        sub_1407a2010(self, &F.v47);
+        BSTArray_Add_a2010(self, &F.v47);
     } catch (...) { throw; }
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);
@@ -195,7 +195,7 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
     F.v49 = str_Empty_6;
     F.v50 = 4;
     try {
-        sub_1407a2010(self, &F.v47);
+        BSTArray_Add_a2010(self, &F.v47);
     } catch (...) { throw; }
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);
@@ -212,7 +212,7 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
     F.v49 = subBuf;
     F.v50 = 0x100;
     try {
-        sub_1407a2010(self, &F.v47);
+        BSTArray_Add_a2010(self, &F.v47);
     } catch (...) { throw; }
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);
@@ -229,7 +229,7 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
     F.v49 = str_Empty_6;
     F.v50 = 4;
     try {
-        sub_1407a2010(self, &F.v47);
+        BSTArray_Add_a2010(self, &F.v47);
     } catch (...) { throw; }
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);
@@ -246,7 +246,7 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
     F.v49 = str_Empty_6;
     F.v50 = 4;
     try {
-        sub_1407a2010(self, &F.v47);
+        BSTArray_Add_a2010(self, &F.v47);
     } catch (...) { throw; }
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);
@@ -263,7 +263,7 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
     F.v49 = str_Empty_6;
     F.v50 = 4;
     try {
-        sub_1407a20d0(self->unk110, &F.v47);
+        BSTArray_Add_a20d0(self->unk110, &F.v47);
     } catch (...) { throw; }
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);
@@ -280,7 +280,7 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
     F.v49 = str_Empty_6;
     F.v50 = 4;
     try {
-        sub_1407a20d0(self->unk110, &F.v47);
+        BSTArray_Add_a20d0(self->unk110, &F.v47);
     } catch (...) { throw; }
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);
@@ -297,7 +297,7 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
     F.v49 = str_Empty_6;
     F.v50 = 4;
     try {
-        sub_1407a20d0(self->unk110, &F.v47);
+        BSTArray_Add_a20d0(self->unk110, &F.v47);
     } catch (...) { throw; }
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);
@@ -314,7 +314,7 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
     F.v49 = str_Empty_6;
     F.v50 = 4;
     try {
-        sub_1407a20d0(self->unk110, &F.v47);
+        BSTArray_Add_a20d0(self->unk110, &F.v47);
     } catch (...) { throw; }
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);
@@ -331,7 +331,7 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
     F.v49 = str_Empty_6;
     F.v50 = 4;
     try {
-        sub_1407a20d0(self->unk110, &F.v47);
+        BSTArray_Add_a20d0(self->unk110, &F.v47);
     } catch (...) { throw; }
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);

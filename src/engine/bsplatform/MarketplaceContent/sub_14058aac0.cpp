@@ -20,13 +20,13 @@ struct BSStr {
 
 extern "C" char DAT_141b58020[];
 
-extern "C" void sub_14058a1c0(MarketplaceContent* a1, MarketplaceContentRecord* a2);
+extern "C" void MarketplaceContent_UpdateFromUserContent(MarketplaceContent* a1, MarketplaceContentRecord* a2);  // 14058a1c0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self) noexcept;  // 1415bdb80
 extern "C" void* MarketplaceContent_ctor_bde20(char* p1, long long* p2, void* p3, void* p4);  // 1415bde20
-extern "C" bool sub_1415bd060(void* self);
-extern "C" void sub_14058b1d0(void* a2, void* scrap);
-extern "C" void sub_14058c530(MarketplaceContent* scrap);
+extern "C" bool MarketplaceContent_RefreshFromLookup(void* self);  // 1415bd060
+extern "C" void BSPlatform_BSUserContent_FillMarketplaceContent(void* a2, void* scrap);  // 14058b1d0
+extern "C" void MarketplaceContent_NotifyChanged(MarketplaceContent* scrap);  // 14058c530
 
 namespace {
 struct Scrap {
@@ -37,7 +37,7 @@ struct Scrap {
 
 extern "C" void sub_14058aac0(MarketplaceContent* self /* src: GUESS (high) */, MarketplaceContentRecord* out /* src: GUESS (low) */) {
     Scrap scrap;  // src: GUESS (medium)
-    sub_14058a1c0(self, out);
+    MarketplaceContent_UpdateFromUserContent(self, out);
     const char* str = (char*)self->unk20;  // src: GUESS (medium)
     const char* text = str ? str : str_Empty_19;  // src: GUESS (medium)
     struct {
@@ -51,8 +51,8 @@ extern "C" void sub_14058aac0(MarketplaceContent* self /* src: GUESS (high) */, 
     Opaque_14058aac0_ctxA* ctxA;  // src: GUESS (low)
     Opaque_14058aac0_ctxB* ctxB;  // src: GUESS (low)
     MarketplaceContent_ctor_bde20(scrap.d, &strBuf, ctxA, ctxB);
-    if (sub_1415bd060(scrap.d)) {
-        sub_14058b1d0(out, scrap.d);
-        sub_14058c530((MarketplaceContent*)scrap.d);
+    if (MarketplaceContent_RefreshFromLookup(scrap.d)) {
+        BSPlatform_BSUserContent_FillMarketplaceContent(out, scrap.d);
+        MarketplaceContent_NotifyChanged((MarketplaceContent*)scrap.d);
     }
 }

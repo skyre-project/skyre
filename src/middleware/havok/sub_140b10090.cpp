@@ -146,7 +146,7 @@ __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned 
 unsigned long long hkbRagdollDriver_getRagdoll(char* a);
 void hkbRagdollDriver_scalePose(unsigned char param_1, int param_2, void* param_3, void* param_4, float param_5);
 __m128* hkbContext_getWorldUpWS(void* a1);
-void sub_140ad8670(void* a1, void* a2, void* a3);
+void hkbLodUtils_computeFullPoseModelFromPartialPoseLocal_d8670(void* a1, void* a2, void* a3);
 void hkbUtils_alignLocalAxis(__m128* a1, __m128* a2, __m128* a3, void* a4, __m128* a5, float a6, float a7);
 void hkaSkeletonMapper_mapPose_ecaa0(void* a1, void* a2, void* a3, void* a4, int a5);
 __int64 hkaSkeletonUtils_transformLocalPoseToModelPose(int a1, __int64 a2, __int64 a3, __int64 a4);
@@ -201,7 +201,7 @@ extern "C" __int64 sub_140b10090(__m128* a1, hkbContext* context /* src: FO4_PDB
                     else
                         lifo1->stack.cur = next1;
 
-                    sub_140ad8670(v5, v13, v16);
+                    hkbLodUtils_computeFullPoseModelFromPartialPoseLocal_d8670(v5, v13, v16);
 
                     int32_t v19 = v8->bones.size;
                     hkMemoryRouter* lifo2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

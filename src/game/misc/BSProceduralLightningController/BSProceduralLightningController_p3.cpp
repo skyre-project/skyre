@@ -51,7 +51,7 @@ extern "C" char DAT_14331c460[];
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
-extern "C" void sub_1410054a0(NiTimeController* self);
+extern "C" void BSProceduralGeometry_Geometry_Clear(NiTimeController* self);  // 1410054a0
 
 // sub_140ffdc30  name: BSProceduralLightningController::UpdateSubObjects  // src: GUESS (confidence: medium) (Four null-checked sub-object virtual calls at +0x148 with the same time argument, called from Update)
 // Calls four sub-object virtual methods (slot +0x148) at this+0x130/0x138/0x140/0x148 with a float, each with an output slot pointer.
@@ -122,7 +122,7 @@ void BSProceduralLightningController::Destruct_140ffe280() {
         }
         BSTArrayBase_dtor_e0ca0(&this->sinks.capacity);
         BSTArrayHeapAllocator_dtor(&this->next);
-        sub_1410054a0(self_);
+        BSProceduralGeometry_Geometry_Clear(self_);
     } catch (...) {
         throw;
     }

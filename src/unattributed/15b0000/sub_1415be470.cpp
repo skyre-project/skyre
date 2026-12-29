@@ -21,7 +21,7 @@ struct BSStr {
 };
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" long long sub_1415becb0(void* s);
+extern "C" long long FindMarketplaceCollection(void* s);  // 1415becb0
 extern "C" NamedObjectRecord* GetOrCreateNamedRecord(void* s);  // 1415be800
 extern "C" char DAT_141b58020[];
 
@@ -37,7 +37,7 @@ extern "C" void sub_1415be470(Opaque_1415be470_ctx* ctx /* src: GUESS (low) */, 
     if (obj->name)
         name = (char*)obj->name;
     BSString_Set_0d710(&s, name, 0);
-    NamedObjectRecord* result = (NamedObjectRecord*)sub_1415becb0(&s);  // src: GUESS (medium)
+    NamedObjectRecord* result = (NamedObjectRecord*)FindMarketplaceCollection(&s);  // src: GUESS (medium)
     if (!result) {
         // fall back to the name at obj+0x60, or Default if it is unset
         char* nameAtOffset = (char*)obj->name;  // src: GUESS (medium)

@@ -41,15 +41,15 @@ static_assert(sizeof(Struct_1406c82d0_owner) == 0x120, "Struct_1406c82d0_owner l
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void TaskQueueInterface_QueueNodeAttach(void* a, NiAVObject* p1, NiNode* p2, unsigned char b, unsigned char c);  // 140667a80
-extern "C" unsigned int sub_14068ab20(Actor* self, TESAmmo* extra);
+extern "C" unsigned int Actor_GetAmmoCount(Actor* self, TESAmmo* extra);  // 14068ab20
 extern "C" NiNode* AIProcess_GetWeaponBone_21400(AIProcess* self, void* p);  // 140721400
-extern "C" NiNode* AIProcess_GetQuiverBone(AIProcess* self, void* pp);  // 140721640
+extern "C" NiNode* AIProcess_GetRightHandMagicNode(AIProcess* self, void* pp);  // 140721640
 extern "C" unsigned int GetGlobal_4a4d0();  // 14074a4d0
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" long long BSFixedString_length(void* self);  // 140eb1380
 extern "C" InventoryEntryData* AIProcess_GetBothHands(AIProcess* self);  // 1407206a0
-extern "C" NiAVObject* sub_140721520(AIProcess* self, void* p);
+extern "C" NiAVObject* AIProcess_GetQuiverBone_21520(AIProcess* self, void* p);  // 140721520
 
 extern "C" char DAT_141b58020[];
 extern "C" MemoryManager DAT_14369a810;
@@ -64,11 +64,11 @@ extern "C" char sub_1406c82d0(Actor* shooter /* src: GUESS (low) */, void** sear
     long long result = (long long)AIProcess_GetBothHands(self->currentProcess);
     if (result) {
         TESAmmo* owner = (TESAmmo*)*(long long*)result;  // src: GUESS (low)
-        NiAVObject* handler = sub_140721520(self->currentProcess, searchState);  // src: GUESS (low)
+        NiAVObject* handler = AIProcess_GetQuiverBone_21520(self->currentProcess, searchState);  // src: GUESS (low)
         AIProcess* userData = self->currentProcess;  // src: GUESS (high) (NiNode::userData at +0xF8)
         result = ((char)owner->data_110.flags & 4) != 0
                      ? (long long)AIProcess_GetWeaponBone_21400(userData, searchState)
-                     : (long long)AIProcess_GetQuiverBone(userData, searchState);
+                     : (long long)AIProcess_GetRightHandMagicNode(userData, searchState);
         NiNode* node = (NiNode*)result;  // src: GUESS (medium)
         if (handler) {
             if (node) {
@@ -85,7 +85,7 @@ extern "C" char sub_1406c82d0(Actor* shooter /* src: GUESS (low) */, void** sear
                             if ((char*)self == (char*)TESObjectREFR_pPlayerRefr) {
                                 result = (unsigned char)GetGlobal_4a4d0();
                                 if (!(unsigned char)result) {
-                                    int arrowIndex = sub_14068ab20(self, owner);  // src: GUESS (medium)
+                                    int arrowIndex = Actor_GetAmmoCount(self, owner);  // src: GUESS (medium)
                                     result = arrowIndex;
                                     if (arrowIndex != 1) {
                                         if (arrowIndex > iMaxArrowsInQuiver)

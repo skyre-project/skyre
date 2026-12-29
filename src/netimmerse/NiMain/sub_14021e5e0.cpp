@@ -60,8 +60,8 @@ struct Struct_14021e5e0_seq {
 };
 static_assert(sizeof(Struct_14021e5e0_seq) == 0x30, "Struct_14021e5e0_seq layout");
 }
-extern "C" void sub_14020c650(void* p);
-extern "C" long long BlockPool_AllocateSlot(void* p);
+extern "C" void BSModelDB_ReleaseEntry(void* p);  // 14020c650
+extern "C" long long BlockPool_AllocateSlot(void* p);  // 14021fd70
 
 extern "C" void sub_14021e5e0(Struct_14021e5e0_seq* seq /* src: GUESS (low) */, Struct_14021fd70* container /* src: GUESS (low) */) {
     Struct_14021fd70* containerBytes = container;  // container bytes, accessed by raw offset (src: GUESS (low))
@@ -73,7 +73,7 @@ extern "C" void sub_14021e5e0(Struct_14021e5e0_seq* seq /* src: GUESS (low) */, 
         headNode = (void**)containerBytes->unk00;
     } else {
         do {
-            sub_14020c650(*(void**)(containerBytes->unk28));  // release entry at cursor
+            BSModelDB_ReleaseEntry(*(void**)(containerBytes->unk28));  // release entry at cursor
             headNode = (void**)containerBytes->unk00;
             containerBytes->unk28 = ((Struct_14021e5e0_unk28*)containerBytes->unk28)->unk08;
             void** linkField = headNode + 0x10;  // node's +0x80 link field (src: GUESS (medium))

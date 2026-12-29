@@ -1,4 +1,4 @@
-// name: UpdateCachedStateAndDispatch  // src: GUESS (confidence: low) (clears cached global and frees it, then branches to sub_140607700 or dispatches a functor via sub_14)
+// name: DownloadAll::OnDownloadListReady  // src: GUESS (confidence: medium) (Result callback: closes the waiting box, finishes on error or zero items, otherwise starts download all)
 // sub_140606890: clear cached global; if (a1 || !a2) call sub_140607700(1,1); else build no-alloc functor, call sub_140605880, then sub_140607700(0,0) on success. (src: GUESS (low))
 #include "types/MessageBoxData.h"
 #include "types/Struct_140352f10.h"

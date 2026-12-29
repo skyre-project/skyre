@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140bc6940_globalBase) == 0x22C, "Struct_140bc6940_gl
 }
 
 struct BSStringPool__Entry;
-extern "C" void sub_140bc8620(void* base, void* val, unsigned int param3);
+extern "C" void BSResource_EntryQueue_Push_c8620(void* base, void* val, unsigned int param3);  // 140bc8620
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" char* DAT_1432045f0;
 
@@ -39,7 +39,7 @@ extern "C" __int64 sub_140bc6940(__int64* self /* src: GUESS (medium) */) {
             }
             refCount = _InterlockedCompareExchange((volatile long*)&target->unk0C, 0x40000000, 0x30000001);
         } while (refCount != 0x30000001);
-        return ((__int64 (*)(char*, char*, unsigned int))sub_140bc8620)(
+        return ((__int64 (*)(char*, char*, unsigned int))BSResource_EntryQueue_Push_c8620)(
             (char*)&globalBase->unk1F8, (char*)target, globalBase->unk228 + 1);
     }
     return ret;

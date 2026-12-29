@@ -118,7 +118,7 @@ struct Struct_14132eb40_sharedPtr {
 }  // namespace
 
 extern "C" bool BSPlatform_BSBethesdaPlatform_IsAvailable(void* platform);  // 141252f90
-extern "C" long long sub_14133d920(void* params);
+extern "C" long long bnet_Mods_SearchParams_SetDefaults(void* params);  // 14133d920
 extern "C" void* bnet_Optional_value_841e0(void* optionalBool);  // 1412841e0
 extern "C" char bnet_ReportAssert(const void* expr, const void* message, const void* file, unsigned int line);  // 14128e9d0
 extern "C" void MemoryManager_OneTimeInit(MemoryManager* memoryManager, void* once);  // 140cde810
@@ -191,7 +191,7 @@ extern "C" unsigned long long sub_14132eb40(Struct_14132eb40_self* self /* src: 
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08)) {
         Struct_14132eb40_params params;
         InitParams(params);
-        sub_14133d920(&params);
+        bnet_Mods_SearchParams_SetDefaults(&params);
         if (params.unk358.has)
             *(unsigned char*)bnet_Optional_value_841e0(&params.unk358) = 1;
         else

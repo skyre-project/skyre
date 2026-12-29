@@ -352,7 +352,7 @@ extern "C" float DAT_14209ff08;
 extern "C" float DAT_14209ff20;
 extern "C" long long DAT_1431df300;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" unsigned char sub_1406bdf20(Actor* self);
+extern "C" unsigned char Actor_HasInteraction(Actor* self);  // 1406bdf20
 extern "C" bool TESObjectREFR_GetInteraction(Actor* self, long long* p);  // 1402e6710
 extern "C" bool RefrInteraction_IsInteractionTarget_8c670(char* self, TESObjectREFR* handle);  // 14078c670
 extern "C" unsigned char AIProcess_QTalkingtoPC(char* a);  // 1406f5180
@@ -899,7 +899,7 @@ __forceinline bool SharesAct(Actor* actor, TESObjectREFR* target) {
         return true;
     ReferenceHolder bound;
     BSPointerHandleManagerInterface_GetSmartPointer(&actor->cartHandle, &bound.p);
-    return (char*)target == bound.p || (sub_1406bdf20(actor) && TESObjectREFR_GetInteraction(actor, &interaction.p) && RefrInteraction_IsInteractionTarget_8c670((char*)interaction.p, target));
+    return (char*)target == bound.p || (Actor_HasInteraction(actor) && TESObjectREFR_GetInteraction(actor, &interaction.p) && RefrInteraction_IsInteractionTarget_8c670((char*)interaction.p, target));
 }
 
 __forceinline bool IsTracked(Actor* actor, TESObjectREFR* target) {

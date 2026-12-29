@@ -160,7 +160,7 @@ struct bhkRagdollController : public hkaRaycastInterface {
     SKD_METHOD bhkRagdollController* Construct_14106c040(NiNode* source /* src: GUESS (low) */, void* actor /* src: GUESS (low) */, void* extra /* src: GUESS (low) */); // sub_14106c040
     SKD_METHOD bhkRagdollController* DeletingDtor(unsigned flags /* src: GUESS (medium) */);       // sub_14107b110
     SKD_METHOD void ActivateBodies();                   // sub_141072ae0
-    SKD_METHOD void SetRagdollState();                  // sub_141073500
+    SKD_METHOD void SetDynamicWithoutCollisions();                  // sub_141073500
     SKD_METHOD bhkRagdollController* Construct_141073930(void* src /* src: GUESS (medium) */, unsigned short value /* src: GUESS (low) */); // sub_141073930
     SKD_METHOD void SetFullyDynamic(unsigned char mode /* src: GUESS (medium) */); // sub_141074bc0
     SKD_METHOD void UpdateConstraintsWorld(char enable /* src: GUESS (medium) */); // sub_141076180

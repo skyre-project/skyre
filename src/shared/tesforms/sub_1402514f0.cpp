@@ -1,4 +1,4 @@
-// name: BSSimpleList_Clear  // src: GUESS (confidence: low) (walks a linked list freeing 0x10-byte nodes, then zeroes the head slot)
+// name: BSSimpleList<TESRegionData *>::~BSSimpleList  // src: GUESS (confidence: medium) (frees remaining nodes; called at the end of a drain that deletes virtual region data when owned)
 // sub_1402514f0: recursive linked-list teardown (frees nodes via sub_1415a743c, clears head/tail slots)
 #include "types/Struct_140205ff0.h"
 #include "types/Struct_140250e80.h"

@@ -127,7 +127,7 @@ struct TagScope {
 };
 }
 typedef unsigned long long u64;
-extern "C" void* sub_14045adc0(void);
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" unsigned char Actor_DoesFly(char* a);  // 140673b40
 extern "C" void Actor_StartFlight(long long param_1, int param_2);  // 1406a4530
@@ -224,7 +224,7 @@ void BGSProcedurePatrolExecState::RecycleChildren() {
     this->patrolData = 0;
     if (slot18) {
         u64* keyA = (u64*)((void* (*)(void*))(*(const IProcedureTreeExecState_vtbl**)slot18)->QType)(slot18);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-        Opaque_14047be40_tableA* tableA = (Opaque_14047be40_tableA*)sub_14045adc0();  // src: GUESS (low)
+        Opaque_14047be40_tableA* tableA = (Opaque_14047be40_tableA*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
         u64 entryA = BSTScatterTable_Lookup_5d070((char*)tableA, keyA);  // src: GUESS (low)
         if (entryA)
             (*(void (**)(void*, void*))(*(char**)entryA + 0x10))((void*)entryA, slot18);
@@ -233,7 +233,7 @@ void BGSProcedurePatrolExecState::RecycleChildren() {
     this->useIdleMarkerExecState = 0;
     if (slot20) {
         u64* keyB = (u64*)((void* (*)(void*))(*(const IProcedureTreeExecState_vtbl**)slot20)->QType)(slot20);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-        Opaque_14047be40_tableB* tableB = (Opaque_14047be40_tableB*)sub_14045adc0();  // src: GUESS (low)
+        Opaque_14047be40_tableB* tableB = (Opaque_14047be40_tableB*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
         u64 entryB = BSTScatterTable_Lookup_5d070((char*)tableB, keyB);  // src: GUESS (low)
         if (entryB)
             (*(void (**)(void*, void*))(*(char**)entryB + 0x10))((void*)entryB, slot20);
@@ -324,7 +324,7 @@ void BGSProcedurePatrolExecState::InitLoadGame() {
             char* pendingRef = (char*)this->sitSleepExecState;  // src: GUESS (medium)
             if (pendingRef) {
                 char* keyBuf = (char*)((void* (*)(void*))(*(const IProcedureTreeExecState_vtbl**)pendingRef)->QType)(pendingRef);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-                Opaque_14047c390_mgr* mgr = (Opaque_14047c390_mgr*)sub_14045adc0();  // src: GUESS (low)
+                Opaque_14047c390_mgr* mgr = (Opaque_14047c390_mgr*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
                 char* found = (char*)BSTScatterTable_Lookup_5d070((char*)mgr, (unsigned long long*)keyBuf);  // src: GUESS (low)
                 if (found)
                     (*(void (**)(void*, void*))(*(char**)found + 0x10))(found, pendingRef);
@@ -367,7 +367,7 @@ struct FurnTargetRelease_14047c9b0 {
 void ReleaseProcedureState_14047c9b0(void* state) {
     if (state) {
         void* key = ((void* (*)(void*))(*(const IProcedureTreeExecState_vtbl**)state)->QType)(state);  // src: GUESS (low)
-        char* reg = (char*)BSTScatterTable_Lookup_5d070((char*)sub_14045adc0(), (u64*)key);  // src: GUESS (low)
+        char* reg = (char*)BSTScatterTable_Lookup_5d070((char*)BGSProcedureTreeExecStateFactory_QInstance(), (u64*)key);  // src: GUESS (low)
         if (reg)
             ((IBSTCreator*)reg)->Destroy(state);
     }

@@ -128,7 +128,7 @@ extern "C" unsigned int TESObjectCELL_GetDataX(char* a);  // 1402bc620
 extern "C" unsigned int TESObjectCELL_GetDataY(char* a);  // 1402bc640
 extern "C" char BGSSaveLoadChangesMap_GetChanges(char* self, int key, void* arg);  // 1406132c0
 extern "C" void SaveGameWarning(void* a, ...);  // 140614100
-extern "C" unsigned char sub_1406160b0(__int64 a1, TESObjectREFR* a2);
+extern "C" unsigned char BGSSaveLoadGame_LoadForm_160b0(__int64 a1, TESObjectREFR* a2);  // 1406160b0
 extern "C" unsigned char ReferenceInitialData_GetOriginalLocationCellAndWorld(char* a1, void** a2, void** a3);  // 140620450
 extern "C" int BGSSaveLoadInitialData_GetInitialDataType(unsigned int a1, unsigned int a2, int a3);  // 1406205b0
 extern "C" long long BGSSaveLoadInitialData_LoadInitialDataStruct_208f0(void* a1, int a2, void* a3);  // 1406208f0
@@ -244,7 +244,7 @@ __forceinline void LoadReference(FormID id, Struct_1401fb790* loaded) {
     if (type == kCreated) {
         TESObjectREFR* const reference = BGSSaveLoadInitialData_CreateReference(id, (char*)&initial, nullptr);
         if (reference)
-            sub_1406160b0((__int64)pSaveLoadGame, reference);
+            BGSSaveLoadGame_LoadForm_160b0((__int64)pSaveLoadGame, reference);
         return;
     }
     TESObjectCELL* cell = nullptr;
@@ -362,7 +362,7 @@ struct Struct_140631740_self {
 static_assert(sizeof(Struct_140631740_self) == 0x90, "Struct_140631740_self layout");
 }
 extern "C" void sub_140632550(void* a1);
-extern "C" long long BSTHashMap_dtor_93b10(void*);
+extern "C" long long BSTHashMap_dtor_93b10(void*);  // 140293b10
 
 // sub_14061b640  name: BGSSaveLoadReferencesMap::RemoveMovedReference  // src: FO4_PDB (?RemoveMovedReference@BGSSaveLoadReferencesMap@@QEAA_NI@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.3, 2.1 above the next one)
 // sub_14061b640 -- BSTScatterTable<u32 key, ...>::erase(key) for 0x10-byte entries {key, next} (capacity +0xc, free
@@ -600,7 +600,7 @@ void BGSSaveLoadReferencesMap::LoadChangedReference(unsigned int formId /* src: 
                 if (dispatchType == 5) {
                     TESObjectREFR* target = (TESObjectREFR*)((TESForm * (*)(unsigned int a1, void* a2, TESForm* a3)) BGSSaveLoadInitialData_CreateReference)(cellKey, b.v11, 0);  // src: GUESS (low)
                     if (target)
-                        ((unsigned char (*)(void* self, TESObjectREFR* p))sub_1406160b0)(pSaveLoadGame, target);
+                        ((unsigned char (*)(void* self, TESObjectREFR* p))BGSSaveLoadGame_LoadForm_160b0)(pSaveLoadGame, target);
                 } else {
                     pcell = 0;
                     pworld = 0;

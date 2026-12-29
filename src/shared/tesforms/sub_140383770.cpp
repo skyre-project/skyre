@@ -1,4 +1,4 @@
-// name: BSSimpleList<TESQuestStageItem *>::~BSSimpleList<TESQuestStageItem *>  // src: FO4_PDB (??1?$BSSimpleList@PEAVTESQuestStageItem@@@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 13.7, 7.1 above the next one)
+// name: BSSimpleList<TESQuestStageItem *>::~BSSimpleList  // src: GUESS (confidence: medium) (frees following 0x10-byte nodes and clears item; used on quest log and stage item lists)
 #include <windows.h>
 struct Opaque_140383770_nextSlot;
 

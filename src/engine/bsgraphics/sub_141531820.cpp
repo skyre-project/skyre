@@ -7,7 +7,7 @@ struct BSGraphicsMappedResource;
 struct BSGraphics__State;
 struct NiCamera;
 extern "C" unsigned long long BSGraphics_VolumetricLightingUpdateConstants(void* a1, NiCamera* a2);  // 141531b30
-extern "C" void sub_14100f6e0(void* self, unsigned int idx, void* p);
+extern "C" void BSGraphics_Renderer_CSSetBufferUAV(void* self, unsigned int idx, void* p);  // 14100f6e0
 extern "C" void BSGraphics_UpdateCachedShaderConstant(void* self, unsigned int idx, int v);  // 14100f8b0
 extern "C" void BSGraphics_Renderer_SetCSTextureMode(void* self, unsigned int a, int b, int c);  // 14100f850
 extern "C" void sub_14100f760(void* self, unsigned int idx, BSGraphicsMappedResource* v);
@@ -26,9 +26,9 @@ extern "C" int sub_141531820(Struct_1415312d0* owner /* src: GUESS (low) */, NiC
     BSGraphics_VolumetricLightingUpdateConstants(owner, unk);
     *(void**)&self_->unk68 = g_BSGraphics_VolumetricLightingNoiseBlur_data;
     // DAT_143331f40 is the global clustered-lighting state object, configured entry by entry below.
-    sub_14100f6e0(BSGraphics_gRenderer, 0, g_BSGraphics_VolumetricLightingNoiseBlur_data);
+    BSGraphics_Renderer_CSSetBufferUAV(BSGraphics_gRenderer, 0, g_BSGraphics_VolumetricLightingNoiseBlur_data);
     *(void**)&self_->unk70 = g_BSGraphics_VolumetricLightingNoiseBlur_data_2;
-    sub_14100f6e0(BSGraphics_gRenderer, 1, g_BSGraphics_VolumetricLightingNoiseBlur_data_2);
+    BSGraphics_Renderer_CSSetBufferUAV(BSGraphics_gRenderer, 1, g_BSGraphics_VolumetricLightingNoiseBlur_data_2);
     BSGraphics_UpdateCachedShaderConstant(BSGraphics_gRenderer, 0, 2);
     BSGraphics_UpdateCachedShaderConstant(BSGraphics_gRenderer, 1, 3);
     BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 0, 0, 0);

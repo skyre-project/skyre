@@ -7,7 +7,7 @@
 struct AIProcess;
 
 extern "C" bool Actor_GetFreezeGraphLocomotionChannel(Actor* o);  // 1406adea0
-extern "C" void sub_1406f3110(AIProcess* o, void* p);
+extern "C" void AIProcess_QueueAnimationAction(AIProcess* o, void* p);  // 1406f3110
 
 extern "C" void sub_1407c6be0(float* prevAngle /* src: GUESS (medium) */, __int64 unusedArg /* src: GUESS (high) */, bool notifyChange /* src: GUESS (low) */, Actor* actor /* src: GUESS (medium) */, float* newAngle /* src: GUESS (medium) */) {
     if (Actor_GetFreezeGraphLocomotionChannel(actor)) {
@@ -31,7 +31,7 @@ extern "C" void sub_1407c6be0(float* prevAngle /* src: GUESS (medium) */, __int6
         }
         {
             AIProcess* process = actor->currentProcess;  // src: GUESS (medium)
-            if (process) sub_1406f3110(process, &eventCode);
+            if (process) AIProcess_QueueAnimationAction(process, &eventCode);
         }
     store:
         *(unsigned*)prevAngle = *(unsigned*)newAngle;

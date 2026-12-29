@@ -88,7 +88,7 @@ struct LoadOrder : public UI_page {
     SKD_METHOD long long UpdateSelectedEntryInfo();     // sub_1415f7c00
     SKD_METHOD void* Initialize(MenuPageHost* parent /* src: GUESS (low) */); // sub_1415f7d60
     SKD_METHOD void FillBottomBars();                   // sub_1415f7330
-    SKD_METHOD void CompareMenuRecordLists();           // sub_1415f88c0
+    SKD_METHOD void ApplyIfChanged();           // sub_1415f88c0
     SKD_METHOD void RefreshList();                      // sub_1415f8a10
 };
 

@@ -1,4 +1,4 @@
-// name: BSScaleform_DrawTransformedQuad  // src: GUESS (confidence: low) (builds a 2x3 transform, clamps extent to int16, issues vtable draw calls with white color and quad v)
+// name: GFxTextLineBuffer::DrawMask  // src: GUESS (confidence: medium) (draws the text rectangle between begin and end submit mask of the renderer; only the line buffer's Display calls it)
 // sub_140e323a0: renders a transformed 2D quad with extent clamping
 #include "types/Struct_140e323a0.h"
 #include <stdint.h>

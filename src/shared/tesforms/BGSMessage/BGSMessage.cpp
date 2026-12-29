@@ -189,7 +189,7 @@ extern "C" char DAT_1420e7200[];
 extern "C" char DAT_1420de418[];
 extern "C" long DAT_14332dedc;
 extern "C" unsigned int DAT_14369a278;
-extern "C" void** sub_1403246a0(Struct_1403241f0* list, long long (*callback)(void*, long long), s64 arg);
+extern "C" void** BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll(Struct_1403241f0* list, long long (*callback)(void*, long long), s64 arg);  // 1403246a0
 namespace {
 struct SizedDeleter_140324570 {
     static __forceinline void free10(void* p) noexcept {
@@ -496,7 +496,7 @@ void BGSMessage::ClearData() {
             *(void**)&this->menuButtons.next = next->next;
             this->menuButtons.item = next->data;
             next->next = 0;
-            sub_1403246a0((Struct_1403241f0*)next, 0, 0);
+            BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll((Struct_1403241f0*)next, 0, 0);
             operator_delete_sized(next, 0x10);
         } else {
             this->menuButtons.item = 0;
@@ -523,7 +523,7 @@ long long BGSMessage::ClearMenuButtons() {
             *(char**)&this->menuButtons.next = (char*)next->next;
             this->menuButtons.item = next->data;
             next->next = 0;
-            sub_1403246a0((Struct_1403241f0*)next, 0, 0);
+            BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll((Struct_1403241f0*)next, 0, 0);
             result = ((long long (*)(char*, unsigned))operator_delete_sized)((char*)next, 0x10);
         } else {
             this->menuButtons.item = nullptr;
@@ -706,12 +706,12 @@ long long BGSMessage::RemoveMenuButton(void* node__p) {
             self->unk58 = tailNode->unk08;
             *listHeadSlot = tailNode->unk00;
             tailNode->unk08 = 0;
-            ((void (*)(Struct_1403241f0* node, void*, long long))sub_1403246a0)(tailNode, 0, 0);
+            ((void (*)(Struct_1403241f0* node, void*, long long))BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll)(tailNode, 0, 0);
             ((FreeFn)operator_delete_sized)(tailNode, 16);
         } else {
             prev[1] = (char*)cur->unk08;
             cur->unk08 = 0;
-            ((void (*)(Struct_1403241f0* node, void*, long long))sub_1403246a0)(cur, 0, 0);
+            ((void (*)(Struct_1403241f0* node, void*, long long))BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll)(cur, 0, 0);
             ((FreeFn)operator_delete_sized)(cur, 16);
         }
     }

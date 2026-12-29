@@ -10,7 +10,7 @@ struct BSStr {
     unsigned n;
 };
 
-extern "C" void* sub_1405869a0(char* obj);
+extern "C" void* FindMarketplaceContent(char* obj);  // 1405869a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" void* BNETRequester_StartRequest_f55d0(void* mgr, unsigned id, void* key, const char* a, const char* b, int c);  // 1405f55d0
@@ -23,7 +23,7 @@ struct KeyCleanup {
 }
 
 extern "C" unsigned long long sub_1405ab580(char* a1) {
-    MarketplaceContent* obj = (MarketplaceContent*)sub_1405869a0(a1);
+    MarketplaceContent* obj = (MarketplaceContent*)FindMarketplaceContent(a1);
     if (!obj || !obj->vf5())
         return -1;
 

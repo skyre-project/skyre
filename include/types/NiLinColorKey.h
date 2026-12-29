@@ -14,5 +14,5 @@ struct NiLinColorKey {
     static SKD_METHOD unsigned long long* CreateArray(unsigned int count /* src: GUESS (high) */); // sub_140f90360
     static SKD_METHOD char Insert(float key /* src: GUESS (medium) */, long long* arrRef /* src: GUESS (medium) */, unsigned* countPtr /* src: GUESS (medium) */); // sub_140f90470
     static SKD_METHOD void Interpolate(float t /* src: GUESS (medium) */, const char* a /* src: GUESS (medium) */, const char* b /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */); // sub_140f90640
-    SKD_METHOD char* Construct_1402a8ae0();             // sub_1402a8ae0
+    SKD_METHOD char* ctor();             // sub_1402a8ae0
 };

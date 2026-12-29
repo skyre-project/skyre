@@ -361,7 +361,7 @@ extern "C" bool TESWorldSpace_TestFlagsBit2(TESWorldSpace* self);  // 14030dc30
 extern "C" bool TESWorldSpace_IsPointInBorderRegion(TESWorldSpace* self, const NiPoint3* position);  // 140312f10
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* buffer, void* target, unsigned size, unsigned wordSize);  // 140637e70
 extern "C" long long PlayerCharacter_ClearCellsIfTargetNotLoaded(PlayerCharacter* self, TESObjectCELL* cell, TESWorldSpace* worldSpace);  // 1407450b0
-extern "C" void sub_140eec730(bool unk);
+extern "C" void FlushDeferredReleaseQueue(bool unk);  // 140eec730
 extern "C" void* BSTArrayHeapAllocator_ctor(void* allocator);  // 140ce0cb0
 extern "C" void* BSTArrayBase_ctor(void* size);  // 140ce0970
 extern "C" void sub_141792620();
@@ -1393,7 +1393,7 @@ void BGSSaveLoadGlobalData::LoadLocationData(BGSLoadGameBuffer* buffer) {
         MoveToStart(&place.position);
     g_tes->ClearAllCells(true, false);
     g_pGarbageCollector->ClearAll(false);
-    sub_140eec730(false);
+    FlushDeferredReleaseQueue(false);
     TESWaterSystem_pInstance->SetUnderwaterVariables(false, 0.0f);
     BGSDynamicPersistenceManager_RunQueuedTasks(BGSDynamicPersistenceManager_pInstance);
 }

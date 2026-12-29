@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_140d63e00_a2) == 0x10, "Struct_140d63e00_a2 layout")
 }
 
 extern "C" int sub_140d1edf0(void*);
-extern "C" unsigned char sub_140d63150(void*, void*, unsigned int);
+extern "C" unsigned char GFxMovieRoot_IsKeyboardFocused(void*, void*, unsigned int);  // 140d63150
 
 #pragma pack(push, 1)
 namespace {
@@ -80,7 +80,7 @@ extern "C" unsigned char sub_140d63e00(void** self, Struct_140d63e00_a2* id, uns
         }
     }
     movieRoot = (Struct_140d63e00_v10*)(*(void* (**)(void*))((char*)*self + 0xA8))(self);
-    if (sub_140d63150(movieRoot, self, (signed char)(char)id->unk0B)) {
+    if (GFxMovieRoot_IsKeyboardFocused(movieRoot, self, (signed char)(char)id->unk0B)) {
         c = id->unk08;
         if (c == 0xD || c == 0x20) {
             if ((*(unsigned char (**)(void*))((char*)*self + 0x1B0))(self))

@@ -41,8 +41,8 @@ extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
 extern "C" unsigned long long* GString_ctor_fc640(GString* self, void* src);  // 140cfc640
 extern "C" unsigned long long* GFxValue_ctor_fcc30(void* self, GMemoryHeap* heap);  // 140cfcc30
 extern "C" long long Utf8Length(const void* s, long long maxBytes);  // 140d05b60
-extern "C" void sub_140d4fb80(void* self);
-extern "C" long long sub_140d8de50(void* a1);
+extern "C" void GFxFontHandle_Release(void* self);  // 140d4fb80
+extern "C" long long GArray_GFxStyledText_HTMLImageTagInfo_dtor(void* a1);  // 140d8de50
 extern "C" void GFxTextParagraphFormat_FreeTabStops(void* self);  // 140dfeaf0
 extern "C" float GFxTextDocView_GetTextHeight(void* self);  // 140e4de60
 extern "C" float GFxTextDocView_GetTextWidth(GFxTextDocView* self);  // 140e4dea0
@@ -180,13 +180,13 @@ extern "C" float* sub_141182040(Struct_141181d70* self /* src: GUESS (high) */,
     out[0] = (w / kFloat_20) + kFloat_4;
     out[1] = (h / kFloat_20) + kFloat_4;
 
-    sub_140d8de50(&arr.data);
+    GArray_GFxStyledText_HTMLImageTagInfo_dtor(&arr.data);
     if (field)
         GRefCountNTSImpl_Release(field);
     ReleaseStr(cfg.str);
     GFxTextParagraphFormat_FreeTabStops(&extra);
     if (base.f30)
-        sub_140d4fb80(base.f30);
+        GFxFontHandle_Release(base.f30);
     if (base.f28)
         GRefCountNTSImpl_Release(base.f28);
     ReleaseStr(base.s2[0]);

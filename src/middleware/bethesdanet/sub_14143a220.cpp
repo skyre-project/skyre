@@ -28,7 +28,7 @@ extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
-extern "C" void* sub_141326480(void* a1, const char* a2);
+extern "C" void* bnet_Entitlements_ParseStatus(void* a1, const char* a2);  // 141326480
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
 extern "C" int bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long long* out);  // 1413e71d0
@@ -83,7 +83,7 @@ extern "C" bool sub_14143a220(const char* a1, Struct_14143a220_a2* a2, uint64_t*
     if (!(uint8_t)ReadJsonEnum_38460(
             &ctx0.fn,
             "status",
-            reinterpret_cast<long long (*)(char*, char*)>(sub_141326480),
+            reinterpret_cast<long long (*)(char*, char*)>(bnet_Entitlements_ParseStatus),
             reinterpret_cast<int*>(a2),
             false) ||
         !ReadJsonObject_38350(

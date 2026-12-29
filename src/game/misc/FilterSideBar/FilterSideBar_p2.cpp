@@ -74,7 +74,7 @@ static_assert(sizeof(Struct_14161e830_frame) == 0x1C, "Struct_14161e830_frame la
 }
 // Opaque_1415c1cc0_extraArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415c1cc0_extraArg;
-extern "C" void sub_1415c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
 extern "C" char DAT_141b59b80[];
 extern "C" char DAT_141b58fa0[];
 extern "C" char DAT_141b5be00[];
@@ -357,13 +357,13 @@ struct Rect_14161eac0 {
     __m128 v;
 };
 }
-extern "C" void sub_1415e6c50(void* self, MenuPageHost* arg);
+extern "C" void UI_bottomBar_Initialize(void* self, MenuPageHost* arg);  // 1415e6c50
 extern "C" void* UI_bottomBar_ctor(char* self, void* parent);  // 1415e6cf0
-extern "C" void sub_1415e7770(char* a, unsigned char b);
+extern "C" void UI_element_SetVisible(char* a, unsigned char b);  // 1415e7770
 extern "C" void* UI_element_ctor_e7a50(void* self, void* parent, unsigned arg3, const float* rect);  // 1415e7a50
 extern "C" void UIFrame_InitLayout(char* self, u32 mode);  // 1415ec240
 extern "C" char* UI_image_ctor(char* self, void* a2);  // 1415f5e30
-extern "C" void sub_1415e7b50(void* self, unsigned int a2);
+extern "C" void UI_element_SetRect(void* self, unsigned int a2);  // 1415e7b50
 extern "C" void* DAT_14369aea8;
 extern "C" char DAT_1420db890[];
 extern "C" float DAT_1420db8b0[];
@@ -481,10 +481,10 @@ struct Struct_14161d150_entry {
 };
 static_assert(sizeof(Struct_14161d150_entry) == 0x10, "Struct_14161d150_entry layout");
 }
-extern "C" void sub_1415e4c80(int a, int b, void* c);
-extern "C" void sub_141615970(SearchResultsPage* a, const char* b, void* c);
-extern "C" long long sub_1415c2260(unsigned int a, unsigned int b, void* c);
-extern "C" void SearchResultsPage_UpdateSortLabel(SearchResultsPage* a, int b, int c);
+extern "C" void SortContentList(int a, int b, void* c);  // 1415e4c80
+extern "C" void SearchResultsPage_SetItems(SearchResultsPage* a, const char* b, void* c);  // 141615970
+extern "C" long long GetSortedSearchResults(unsigned int a, unsigned int b, void* c);  // 1415c2260
+extern "C" void SearchResultsPage_UpdateSortLabel(SearchResultsPage* a, int b, int c);  // 141614e30
 
 // sub_14161d650  name: FilterSideBar::UpdateFocusIndex  // src: GUESS (confidence: medium) (updates unk9C focus index, toggles focus flags via virtual calls, resets smoothed scroll values; cal)
 // 2026-11-16 fix: a virtual call written `(*(R (**)(A))(slot value))(..)` cast the slot VALUE to a pointer-to-function-
@@ -509,7 +509,7 @@ void** FilterSideBar::UpdateFocusIndex() {
         } else {
             (*(void* (**)(char*, unsigned int)) & ((*(void***)focusFlagB)[5]))(focusFlagB, flagOn);
         }
-        sub_1415c1cc0(3u, str_UIMenuFocus_copy2, 0, 0);  // retail sets only ecx / rdx (+71 .. +7d); the callee reads two arguments
+        SendMarketplaceEvent_c1cc0(3u, str_UIMenuFocus_copy2, 0, 0);  // retail sets only ecx / rdx (+71 .. +7d); the callee reads two arguments
         ret = 0;
     } else {
         char* flagC = (char*)this->unkD0;  // src: GUESS (low)
@@ -814,7 +814,7 @@ void* FilterSideBar::Construct_14161eac0(MenuPageHost* parent /* src: GUESS (hig
 
     Obj90A* headerWidget = new Obj90A(((char*)this));  // src: GUESS (medium)
     this->unk58 = headerWidget;
-    sub_1415e6c50(headerWidget, parent);
+    UI_bottomBar_Initialize(headerWidget, parent);
 
     this->vf11();
 
@@ -963,10 +963,10 @@ void* FilterSideBar::Construct_14161eac0(MenuPageHost* parent /* src: GUESS (hig
     return this->InitSortOptions();
 }
 
-// sub_14161d150  name: FilterSideBar::UpdateSelectedEntry  // src: GUESS (confidence: low) (indexes entry by unk9C, copies its id into record, refreshes the label via UpdateSortLabel, then sen)
+// sub_14161d150  name: FilterSideBar::ApplySelectedSort  // src: GUESS (confidence: medium) (copies the chosen entry's sort mode and direction to the results page, sorts its list, updates the sort label)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14161d150: refresh UI menu record from a1->...; release buffer; tail-call UIMenuOK helper.
-void* FilterSideBar::UpdateSelectedEntry() {
+void* FilterSideBar::ApplySelectedSort() {
     SKD_FN(14161d150);
     struct Tmp {
         long long a;
@@ -980,22 +980,22 @@ void* FilterSideBar::UpdateSelectedEntry() {
     record->unkC8 = idLow;
     record->unkCC = idHigh;
     if (((char*)record)[0x71]) {
-        sub_1415e4c80(idLow, idHigh, record->unk78 + 0x20);
+        SortContentList(idLow, idHigh, record->unk78 + 0x20);
         char* nameData = record->unkA8 + 0x58;  // src: GUESS (low)
         if (((Struct_14161d150_unkA8*)record->unkA8)->unk70 >= 0x10)
             nameData = *(char**)nameData;
-        sub_141615970((SearchResultsPage*)record, nameData, record->unk78 + 0x20);
+        SearchResultsPage_SetItems((SearchResultsPage*)record, nameData, record->unk78 + 0x20);
     } else {
         Tmp tmp;  // src: GUESS (low)
         tmp.a = 0;
         tmp.b = 0;
         tmp.c = 0;
-        sub_1415c2260(idLow, idHigh, &tmp);
+        GetSortedSearchResults(idLow, idHigh, &tmp);
         ((char*)record)[0x71] = 0;
         char* nameData = record->unkA8 + 0x58;  // src: GUESS (low)
         if (((Struct_14161d150_unkA8*)record->unkA8)->unk70 >= 0x10)
             nameData = *(char**)nameData;
-        sub_141615970((SearchResultsPage*)record, nameData, &tmp);
+        SearchResultsPage_SetItems((SearchResultsPage*)record, nameData, &tmp);
         long long buf = tmp.a;  // src: GUESS (low)
         if (tmp.a) {
             if (((tmp.c - tmp.a) & 0xFFFFFFFFFFFFFFF8ULL) >= 0x1000) {
@@ -1011,5 +1011,5 @@ void* FilterSideBar::UpdateSelectedEntry() {
     ((Struct_14161d150_unk60*)this->unk60)->unk08 -= 4;
     ((Struct_14161d150_unk60*)this->unk60)->unk70 = (long long)((Struct_14161d150_unk60*)this->unk60)->unk20;
     typedef void* (*fn_t)(unsigned, const char*);
-    return ((fn_t)sub_1415c1cc0)(3u, "UIMenuOK");
+    return ((fn_t)SendMarketplaceEvent_c1cc0)(3u, "UIMenuOK");
 }

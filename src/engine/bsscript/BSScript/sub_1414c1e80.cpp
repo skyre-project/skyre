@@ -69,8 +69,8 @@ static_assert(sizeof(Struct_1414c1e80_mgr) == 0x9318, "Struct_1414c1e80_mgr layo
 struct Stream;
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
 extern "C" int BSStream_WriteUInt32(void* self, unsigned int value);  // 1409b0ce0
-extern "C" unsigned int sub_1414c3d80(void* a, void* b);
-extern "C" int sub_1414c3be0(void* a, void* b);
+extern "C" unsigned int BSScript_Internal_WriteSuspendedStackQueue(void* a, void* b);  // 1414c3d80
+extern "C" int BSTArray_ForEach(void* a, void* b);  // 1414c3be0
 extern "C" char DAT_141b2b5f0[];
 
 extern "C" unsigned char sub_1414c1e80(Struct_1414c1e80_mgr* mgr /* src: GUESS (low) */, BSStorage* akStorage /* name src: FO4_PDB */) {
@@ -107,8 +107,8 @@ extern "C" unsigned char sub_1414c1e80(Struct_1414c1e80_mgr* mgr /* src: GUESS (
 
     success = (err == 0);
     if (err == 0) {
-        sub_1414c3d80(mgr->unk9308, &ctx);
-        sub_1414c3be0(mgr->unk9310, &ctx);
+        BSScript_Internal_WriteSuspendedStackQueue(mgr->unk9308, &ctx);
+        BSTArray_ForEach(mgr->unk9310, &ctx);
         success = ok;
     }
 
@@ -118,8 +118,8 @@ extern "C" unsigned char sub_1414c1e80(Struct_1414c1e80_mgr* mgr /* src: GUESS (
                                     mgr->unk9300->unk10 + mgr->unk92F8->unk810)) {
         result = 0;
     } else {
-        sub_1414c3d80(mgr->unk92F8, &ctx);
-        sub_1414c3be0(mgr->unk9300, &ctx);
+        BSScript_Internal_WriteSuspendedStackQueue(mgr->unk92F8, &ctx);
+        BSTArray_ForEach(mgr->unk9300, &ctx);
         result = ok;
         if (result)
             return result;

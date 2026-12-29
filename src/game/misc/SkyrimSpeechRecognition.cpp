@@ -41,7 +41,7 @@ extern "C" int TESShout_GetHighestUnlockedVariation(void* a);  // 140387df0
 extern "C" unsigned long long Actor_GetEquippedShout(char* a);  // 1406d7070
 extern "C" unsigned long long Actor_GetEquippedPower(char* a);  // 1406d7090
 extern "C" char Actor_Shout(char* a1, char* a2, int a3, char* a4);  // 1406d8df0
-extern "C" unsigned int sub_1406d9250(char* a);
+extern "C" unsigned int Actor_GetCurrentVoiceState(char* a);  // 1406d9250
 extern "C" void ActorEquipManager_EquipShout(void* a, void* b, void* c);  // 1406dc5d0
 extern "C" void Menu_SendUserEvent(void* a1, unsigned char a2);  // 14098e7b0
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
@@ -193,7 +193,7 @@ BSEventNotifyControl SkyrimSpeechRecognition::ProcessEvent(Opaque_140a66b80_even
                         } while (!foundForm);
 
                         bool ok = false;  // src: GUESS (medium)
-                        if (foundForm && (((Struct_140a66b80_DAT_1431a5690*)ControlMap_pInstance)->unk120 & 0x840) == 0x840 && *(uint8_t*)&g_pMenuControls->beastForm == 0 && (*((uint8_t*)foundForm->variations[0].word + 0x12) & 1) != 0 && sub_1406d9250(g_pPlayer) == 0) {
+                        if (foundForm && (((Struct_140a66b80_DAT_1431a5690*)ControlMap_pInstance)->unk120 & 0x840) == 0x840 && *(uint8_t*)&g_pMenuControls->beastForm == 0 && (*((uint8_t*)foundForm->variations[0].word + 0x12) & 1) != 0 && Actor_GetCurrentVoiceState(g_pPlayer) == 0) {
                             ctx->unk18 = foundForm;
                             int level = -1;  // src: GUESS (medium)
                             if (power == 1)

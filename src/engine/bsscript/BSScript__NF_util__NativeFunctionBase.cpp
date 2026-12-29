@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_1414a9b10_this) == 0x3C, "Struct_1414a9b10_this layo
 // Opaque_1414a9fc0_docSrc: an object the code only passes on; src: SHAPE (class not known)
 struct BSStringPool__Entry;
 struct Opaque_1414a9fc0_docSrc;
-extern "C" void** sub_1414aa440();
+extern "C" void** BSScript_GetEmptyParamInfo();  // 1414aa440
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_1421a3cb8;
@@ -160,7 +160,7 @@ long long BSScript__NF_util__NativeFunctionBase::GetParam_a9a10(unsigned int aui
     long long* entry;  // src: GUESS (medium)
     // out-of-range index falls back to the shared default entry
     if (auiParam >= ((Struct_1414a9a10_this*)this)->unk38)
-        entry = (long long*)sub_1414aa440();
+        entry = (long long*)BSScript_GetEmptyParamInfo();
     else
         entry = (long long*)ARRAY_ELEMENT(Struct_Holder_cap_el, (*(char**)&this->_descTable), auiParam);
     BSFixedString_assign_b11e0((char**)arsParamName, (char**)entry);
@@ -186,7 +186,7 @@ unsigned int BSScript__NF_util__NativeFunctionBase::GetVarName(unsigned int auiI
         if (auiIndex < ((Struct_1414a9b10_this*)this)->unk3A)
             src = (char**)(*(char**)&this->_descTable + 0x10ull * auiIndex);
         else
-            src = (char**)sub_1414aa440();
+            src = (char**)BSScript_GetEmptyParamInfo();
     } else {
         // Lazy init of the shared empty BSFixedString, guarded by DAT_1421a3cb8.
         if (BSFixedString_QEmptyString_guard > *(int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x2A08)) {

@@ -1,4 +1,4 @@
-// name: hkbGeneratorOutputUtils::getPoseModelSpaceBone  // src: GUESS (confidence: low) (reads the pose track with its valid mask and calls sub_140ad8530 for a bone)
+// name: hkbLodUtils::computeFullPoseModelFromPartialPoseLocal  // src: GUESS (confidence: high) (output, skeleton, transforms: fills missing bones and turns the local pose into a model pose)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ad8670: cloned from sub_140ad87b0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_140ad8670: builds an out-record {ptr, lo, ctl} and dispatches sub_140ad8530 then vtbl[4] on DAT_1420bce08.
@@ -27,7 +27,7 @@ struct Struct_140ad8670_v3 {
 };
 static_assert(sizeof(Struct_140ad8670_v3) == 0x38, "Struct_140ad8670_v3 layout");
 }
-extern "C" void* hkbGeneratorOutput_ComputeBoneModelSpace(char* p, int idx, void* a2, void* outp, void* a3);  // 140ad8530
+extern "C" void* hkbLodUtils_computeFullPoseModelFromPartialPoseLocal(char* p, int idx, void* a2, void* outp, void* a3);  // 140ad8530
 extern "C" char DAT_1420bce08[];
 
 namespace {
@@ -52,7 +52,7 @@ extern "C" void* sub_140ad8670(Struct_140ad84b0** a1, hkaSkeleton* skeleton, Opa
     o.lo = (unk32 + 0x20) >> 5;
     o.p = (char*)ARRAY_ELEMENT(Struct_hkbBehaviorGraph_rootGenerator_el_2, v6, unk32);
     o.ctl = o.lo | 0x80000000;
-    void* result = hkbGeneratorOutput_ComputeBoneModelSpace(v6, unk32, skeleton, &o, a3);
+    void* result = hkbLodUtils_computeFullPoseModelFromPartialPoseLocal(v6, unk32, skeleton, &o, a3);
     o.lo = 0;
     if (o.ctl >= 0)
         return ((void* (*)(hkMemoryAllocator*, char*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, o.p, (unsigned)(o.ctl & 0x3fffffff) << 2);

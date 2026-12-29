@@ -1,4 +1,4 @@
-// name: TESNPC::ProcessChildNodes  // src: GUESS (confidence: low) (recursive walk over a child array at +0x10/+0x0, resolving each child and recursing on child+0x70)
+// name: TESNPC::HideExtraHeadParts  // src: GUESS (confidence: medium) (the recursion of HideHeadPartFunctor over the extra parts of a head part)
 // Recursive visitor: for each non-null child in a1's array, resolve via sub_140fddac0, call sub_1403cc770, then recurse on child+0x70 with a copied context.
 #include "types/NiNode.h"
 #include "types/NiAVObject.h"
@@ -37,7 +37,7 @@ struct Struct_1403c9f60_node {
 static_assert(sizeof(Struct_1403c9f60_node) == 0x18, "Struct_1403c9f60_node layout");
 }
 struct Obj;
-extern "C" void sub_1403cc770(void* self, TESRace* other, unsigned char flag);
+extern "C" void HideHeadPartGeometry_cc770(void* self, TESRace* other, unsigned char flag);  // 1403cc770
 extern "C" NiNode* BSUtilities_GetObjectByName(void* obj, void* key, bool fallback);  // 140fddac0
 extern "C" long long sub_1403c9f60(Struct_1403c9f60_node* a1, Struct_1403c9f60_ctx* a2);
 
@@ -62,7 +62,7 @@ extern "C" long long sub_1403c9f60(Struct_1403c9f60_node* node /* src: GUESS (lo
         if (child) {
             bool fallback = true;  // src: GUESS (medium) lookup fallback flag
             NiNode* resolved = BSUtilities_GetObjectByName(ctx->unk00, &child->unk118, fallback);  // src: GUESS (medium)
-            sub_1403cc770(resolved, (TESRace*)ctx->unk08, ctx->unk10);
+            HideHeadPartGeometry_cc770(resolved, (TESRace*)ctx->unk08, ctx->unk10);
             CtxCopy childCtx;  // src: GUESS (medium) copied context for recursion
             childCtx.p = ctx->unk00;
             childCtx.q = ctx->unk08;

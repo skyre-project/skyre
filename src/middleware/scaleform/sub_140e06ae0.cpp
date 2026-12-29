@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140e06ae0_v5) == 0x60, "Struct_140e06ae0_v5 layout")
 }
 
 extern "C" char* sub_140e247a0(char* a);
-extern "C" void sub_140e27050(void* p);
+extern "C" void GFxPathPacker_ClosePath(void* p);  // 140e27050
 extern "C" void GFxPathPacker_Pack(void* a, void* b, void* c);  // 140e29220
 extern "C" void GFxShapeBase_ResetCache(void* p);  // 140e2b4d0
 extern "C" void GFxPathPacker_SetMoveTo(void* p, unsigned a, unsigned b, int c);  // 140e2b620
@@ -36,7 +36,7 @@ extern "C" char sub_140e06ae0(GFxDrawingContext* self, char newShapeFlag) {
     if (self->PathPacker_EdgesIndex == 0)
         return 0;
     if (self->PathPacker_Fill0)
-        sub_140e27050(&self->PathPacker_Fill0);
+        GFxPathPacker_ClosePath(&self->PathPacker_Fill0);
     if (((char*)self)[0xb8]) {
         Struct_140e06ae0_v4* shapes = (Struct_140e06ae0_v4*)(*(char**)&self->Shapes);
         // splitlocal_fix: retail stack record rsp+0x20..0x66 {v7 +0x0, v8 +0x20, v9 +0x45} as ONE object (were separate locals)

@@ -130,7 +130,7 @@ struct NiTimeController : public NiObject {
     SKD_METHOD void dtor() noexcept;                    // sub_140ef82c0
     SKD_METHOD void StartAnimations();                  // sub_140ef84e0
     SKD_METHOD NiTimeController* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept;       // sub_140ef8940
-    SKD_METHOD void ResetBuffers();                     // sub_1410054a0
+    SKD_METHOD void Clear();                     // sub_1410054a0
     SKD_METHOD long long CopyMembers(NiTimeController* dst /* src: GUESS (medium) */, clib::BSTScatterTable* table /* src: GUESS (medium) */); // sub_140ef7cf0
     static SKD_METHOD long long StopAnimations(void* self__p); // sub_140ef85d0
 };

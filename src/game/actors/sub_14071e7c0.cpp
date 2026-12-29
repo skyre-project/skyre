@@ -1,4 +1,4 @@
-// name: ActorSet::Visit  // src: GUESS (confidence: low) (recursive lock, deferred add/remove merge, and a vfunc[1] visitor dispatch over a pointer array)
+// name: BSTEventSource<TESPackageEvent>::Notify  // src: GUESS (confidence: high) (locked sink loop; all callers pass the holder's source at 948 TESPackageEvent on package start, change, end)
 // sub_14071e7c0 - dispatch a visit over a set with deferred add/remove lists.
 // Under a recursive lock (+0x48) the entries pending add (+0x18/+0x28) are merged into the main
 // array (+0x00/+0x10) first, then each main entry not in the pending-remove list (+0x30/+0x40) has

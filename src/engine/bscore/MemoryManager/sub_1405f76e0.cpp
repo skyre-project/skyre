@@ -20,7 +20,7 @@ struct Opaque_1405f76e0_a3;
 struct BSStr;
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" char sub_1405fd110(int a2 /* src: GUESS (low) */, const char* a3 /* src: GUESS (low) */, void* a1 /* src: GUESS (low) */, void* out /* src: GUESS (low) */, void* a1p8 /* src: GUESS (low) */);
+extern "C" char BNETRequestList_CancelRequest(int a2 /* src: GUESS (low) */, const char* a3 /* src: GUESS (low) */, void* a1 /* src: GUESS (low) */, void* out /* src: GUESS (low) */, void* a1p8 /* src: GUESS (low) */);  // 1405fd110
 extern "C" char DAT_141b58020[];
 
 namespace {
@@ -41,7 +41,7 @@ extern "C" long long sub_1405f76e0(Struct_1405f76e0_a1* a1 /* src: GUESS (low) *
     StrGuard& guard = scratch.guard;  // src: GUESS (medium)
     CRITICAL_SECTION* lock = (CRITICAL_SECTION*)&a1->unk10;  // src: GUESS (medium)
     EnterCriticalSection(lock);
-    unsigned char found = sub_1405fd110(a2, (const char*)keyName, a1, &scratch, &a1->unk08);  // src: GUESS (medium)
+    unsigned char found = BNETRequestList_CancelRequest(a2, (const char*)keyName, a1, &scratch, &a1->unk08);  // src: GUESS (medium)
     if (lock)
         LeaveCriticalSection(lock);
     if (found) {

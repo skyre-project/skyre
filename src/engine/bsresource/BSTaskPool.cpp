@@ -57,12 +57,12 @@ struct Struct_140fca770_slotBase {
 };
 static_assert(sizeof(Struct_140fca770_slotBase) == 0x38, "Struct_140fca770_slotBase layout");
 }
-extern "C" void sub_14020b8d0(void* pool, unsigned long long obj);
-extern "C" void BSResource_DAP_Deallocate(void* p);
-extern "C" long long BSResource_EntryDB_ClearEntries(void* a1);
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
-extern "C" void EmptyFunction_caa10(void*);
-extern "C" void EmptyFunction_caa40(void*);
+extern "C" void BSResource_EntryDB_FreeLoadRequest(void* pool, unsigned long long obj);  // 14020b8d0
+extern "C" void BSResource_DAP_Deallocate(void* p);  // 140ecf9a0
+extern "C" long long BSResource_EntryDB_ClearEntries(void* a1);  // 140fca510
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void EmptyFunction_caa10(void*);  // 140fcaa10
+extern "C" void EmptyFunction_caa40(void*);  // 140fcaa40
 // 140fcaa40
 namespace {
 struct BaseGuard {
@@ -121,7 +121,7 @@ __int64 BSTaskPool::Destruct_140fca770() {
 
             unsigned long long payload = node->unk10;  // src: GUESS (medium) payload pointer
             node->unk10 = 0;
-            sub_14020b8d0(&self->unk168, payload);
+            BSResource_EntryDB_FreeLoadRequest(&self->unk168, payload);
 
             long refState = *(volatile long*)node->unk0C;  // src: GUESS (medium) refcount/state word
             long prev;
@@ -178,7 +178,7 @@ __int64 BSTaskPool::Destruct_140fca770() {
 
             unsigned long long payload = node->unk10;  // src: GUESS (medium) payload pointer
             node->unk10 = 0;
-            sub_14020b8d0(&self->unk168, payload);
+            BSResource_EntryDB_FreeLoadRequest(&self->unk168, payload);
 
             long refState = *(volatile long*)node->unk0C;  // src: GUESS (medium) refcount/state word
             long prev;

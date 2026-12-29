@@ -15,7 +15,7 @@ struct Rec {
 
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" void sub_1405ae7b0(void* fallbackArr /* src: GUESS (low) */, void* pendingArr /* src: GUESS (low) */);
+extern "C" void CollectEnabledContent(void* fallbackArr /* src: GUESS (low) */, void* pendingArr /* src: GUESS (low) */);  // 1405ae7b0
 extern "C" unsigned int* sub_1405aeaf0(void* pendingArr /* src: GUESS (low) */, void* fn /* src: GUESS (low) */);
 extern "C" void sub_1405aeed0(void* pendingRec /* src: GUESS (low) */);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: name: MemoryManager::GetThreadScrapHeap
@@ -95,7 +95,7 @@ extern "C" char sub_1405aed00(Rec* request /* src: GUESS (medium) */) {
     if (BSPlatform_ContentId_IsSet_AndRelease(pending)) {
         Arr12 arr12;  // src: GUESS (low) fallback array, destroyed at scope end
         Arr10 arr10;  // src: GUESS (low) pending array with per-entry cleanup
-        sub_1405ae7b0(&arr12, &arr10);
+        CollectEnabledContent(&arr12, &arr10);
         if (arr10.count) {
             FuncStorage fn;  // src: GUESS (low) holds the dispatched callable
             BSPlatform_ContentId_ContentId_Copy(&copy, request);

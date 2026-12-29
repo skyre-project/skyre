@@ -1,4 +1,4 @@
-// name: TableSlot::Release  // src: GUESS (confidence: low) (locks table, frees slot, updates free-list head)
+// name: MapMarker::DeletePlayerMarker  // src: LE_MAP (matched by reading the code, confidence: high: removes the reference behind the player marker handle; directly after CreatePlayerMarker; LE map and FO4 PDB)
 // Releases the current table slot under lock: detaches its ref, updates the free-list head, then unlocks.
 #include "types/NiRefObject.h"
 #include <windows.h>

@@ -229,8 +229,8 @@ struct Entry {
 }
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
 extern "C" unsigned int DAT_14369a278;
-extern "C" bool sub_1409f1c30(clib::BSTArray<void>* heap, char* elem);
-extern "C" unsigned int sub_1409e36f0(SkyrimVM* a1);
+extern "C" bool SkyrimVM_PushWaitCall(clib::BSTArray<void>* heap, char* elem);  // 1409f1c30
+extern "C" unsigned int SkyrimVM_GetTimeOutsideMenus(SkyrimVM* a1);  // 1409e36f0
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 namespace {
 struct TagScope_1409d8e40 {
@@ -341,7 +341,7 @@ struct TagScope_1409d92a0 {
     ~TagScope_1409d92a0() { ((ModuleTls*)tb)->allocTag = old; }
 };
 }
-extern "C" unsigned int sub_1409eb820(void* heap, void* entry);
+extern "C" unsigned int SkyrimVM_RemoveQueuedUpdateEvent(void* heap, void* entry);  // 1409eb820
 namespace {
 struct TagScope_1409d95b0 {
     unsigned old;
@@ -384,7 +384,7 @@ extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 extern "C" float DAT_1418d56d0;
 extern "C" float DAT_1419929d0;
-extern "C" unsigned sub_1409e37f0(SkyrimVM* a1);
+extern "C" unsigned SkyrimVM_GetCurrentVMDaysPassed(SkyrimVM* a1);  // 1409e37f0
 namespace {
 struct TagScope_1409d96a0 {
     unsigned saved;
@@ -1518,9 +1518,9 @@ void SkyrimVM::RemoveHashEntry(uint64_t* key /* src: GUESS (medium) */) {
     }
 }
 
-// sub_1409d8e40  name: SkyrimVM::SendEventAndWait  // src: GUESS (confidence: low) (Timed lock-guarded submit with a 24h default timeout; non-positive timeout forwards to a vtable call)
+// sub_1409d8e40  name: SkyrimVM::WaitRealTime  // src: GUESS (confidence: medium) (what Papyrus Utility.Wait calls: resumes the stack after the given seconds)
 // sub_1409d8e40: timed lock-guarded submit with TLS tag save/restore; non-positive timeout forwards via vtable+0x158.
-__int64 SkyrimVM::SendEventAndWait(float timeoutSeconds /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */, volatile long* refObj /* src: GUESS (low) */) {
+__int64 SkyrimVM::WaitRealTime(float timeoutSeconds /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */, volatile long* refObj /* src: GUESS (low) */) {
     SKD_FN(1409d8e40);
     // Non-positive timeout: forward to the object's vtable slot 0x158 with the default argument.
     if (timeoutSeconds <= 0.0f) {
@@ -1532,7 +1532,7 @@ __int64 SkyrimVM::SendEventAndWait(float timeoutSeconds /* src: GUESS (medium) *
     int clampedMs = 0x5265c00;  // src: GUESS (medium) (24h default cap)
     if ((unsigned)timeoutMsRaw < 0x5265c00u)
         clampedMs = timeoutMsRaw;
-    int totalTimeoutMs = clampedMs + (int)sub_1409e36f0(this);  // src: GUESS (low)
+    int totalTimeoutMs = clampedMs + (int)SkyrimVM_GetTimeOutsideMenus(this);  // src: GUESS (low)
     // Per-thread TLS block; the tag slot at +0x768 is saved and restored around the call.
     char* tlsBlock = ((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     TagScope_1409d8e40 tag((unsigned*)(tlsBlock + 0x768), 0x14);
@@ -1545,7 +1545,7 @@ __int64 SkyrimVM::SendEventAndWait(float timeoutSeconds /* src: GUESS (medium) *
     if (refObj) {
         _InterlockedIncrement(refObj + 2);
     }
-    sub_1409f1c30(&this->queuedWaitCalls, (char*)&args);
+    SkyrimVM_PushWaitCall(&this->queuedWaitCalls, (char*)&args);
     if (args.p) {
         if (_InterlockedExchangeAdd(args.p + 2, -1) == 1)
             ((PolymorphicObject*)args.p)->DeletingDtor(1);
@@ -1576,7 +1576,7 @@ void SkyrimVM::QueueDelayedEvent(float delaySec /* src: GUESS (medium) */, unsig
         TagScope_1409d9120 tagScope /* src: GUESS (low) */ (0x14);
         SpinLockGuard_1409d9120 lockGuard /* src: GUESS (low) */ ((unsigned*)&this->queuedWaitEventLock);
         QueuedItem item /* src: GUESS (medium) */ (timeMs, eventType, target);
-        sub_1409f1c30(&this->queuedWaitGameCalls, (char*)&item);
+        SkyrimVM_PushWaitCall(&this->queuedWaitGameCalls, (char*)&item);
     } else {
         // zero or negative delay: dispatch right away on the target
         Struct_1409d9120_vtbl* vtbl /* src: GUESS (high) */ = (Struct_1409d9120_vtbl*)target->vtbl;
@@ -1636,7 +1636,7 @@ unsigned int SkyrimVM::RegisterQueuedWait(float timeoutSec /* src: GUESS (medium
             entryOwned = found;
         }
         entry->unk0C = timeoutMs;
-        entry->unk08 = timeoutMs + sub_1409e36f0(this);
+        entry->unk08 = timeoutMs + SkyrimVM_GetTimeOutsideMenus(this);
         unsigned int n = this->queuedOnUpdateEvents.size;  // src: GUESS (medium) -- reread count
         for (unsigned int i = 0; i < n; ++i) {
             if (slot != 0xFFFFFFFF)
@@ -1654,7 +1654,7 @@ unsigned int SkyrimVM::RegisterQueuedWait(float timeoutSec /* src: GUESS (medium
         Struct_1409d92a0_newEntry* newEntry = (Struct_1409d92a0_newEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) -- new 0x18-byte entry
         callArgs[0] = newEntry;
         if (newEntry) {
-            unsigned int timeBase = sub_1409e36f0(this);  // src: GUESS (medium)
+            unsigned int timeBase = SkyrimVM_GetTimeOutsideMenus(this);  // src: GUESS (medium)
             newEntry->unk00 = 0;
             newEntry->unk04 = flag;
             newEntry->unk08 = timeoutMs + timeBase;
@@ -1702,28 +1702,28 @@ unsigned int SkyrimVM::RegisterQueuedWait(float timeoutSec /* src: GUESS (medium
     return oldTag;  // src: GUESS (low)
 }
 
-// sub_1409d95b0  name: SkyrimVM::UnregisterObjectBindings  // src: GUESS (confidence: low) (looks up a2 in a locked table at a1+0x730, then calls a virtual on a1+0x338 when found)
+// sub_1409d95b0  name: SkyrimVM::UnregisterForUpdate  // src: GUESS (confidence: high) (takes the handle out of queuedOnUpdateEvents and releases it; the three Papyrus UnregisterForUpdate natives call it)
 // sub_1409d95b0: queries table at a1+0x730 under lock a1+0x724 and invokes vfunc +0x50 on a1+0x338 if flagged
-void SkyrimVM::UnregisterObjectBindings(void* key /* src: GUESS (low) */) {
+void SkyrimVM::UnregisterForUpdate(void* key /* src: GUESS (low) */) {
     SKD_FN(1409d95b0);
     TagScope_1409d95b0 tagScope /* src: GUESS (medium) */ (0x14);
     SpinLockGuard_1409d95b0 lockGuard /* src: GUESS (medium) */ ((unsigned*)&this->queuedOnUpdateEventLock);
     QueryPair query;  // src: GUESS (medium)
     query.ptr = key;
     query.flag = false;
-    sub_1409eb820(&this->queuedOnUpdateEvents, &query);
+    SkyrimVM_RemoveQueuedUpdateEvent(&this->queuedOnUpdateEvents, &query);
     if (query.flag) {
         BSScript__IObjectHandlePolicy* subObj = (BSScript__IObjectHandlePolicy*)&this->handlePolicy;  // src: GUESS (low)
         subObj->ReleaseHandle((uint64_t)key);  // class: GUESS (confidence: medium) (read, not recorded)
     }
 }
 
-// sub_1409d96a0  name: SkyrimVM::RegisterSleepEvent  // src: GUESS (confidence: medium) (Refreshes or appends timed entries in registeredSleepEvents array keyed by a3; notifies a1+0x338 on )
+// sub_1409d96a0  name: SkyrimVM::RegisterForUpdateGameTime  // src: GUESS (confidence: medium) (adds or renews an entry of queuedOnUpdateGameEvents)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1409d96a0: add-or-refresh a timer/entry keyed by a3 in the refcounted record array at a1+0x748.
 // Under tag 0x14 and the lock at a1+0x724: if an entry with key a3 exists, update its duration (+0xc) and expiry (+8);
 // otherwise allocate a 0x18-byte record {rc, flag a4, expiry, duration, key}, append it, and notify a1+0x338 (vslot 0x48).
-void SkyrimVM::RegisterSleepEvent(float seconds /* src: GUESS (medium) */, long long key /* src: GUESS (high) */, char flag /* src: GUESS (medium) */) {
+void SkyrimVM::RegisterForUpdateGameTime(float seconds /* src: GUESS (medium) */, long long key /* src: GUESS (high) */, char flag /* src: GUESS (medium) */) {
     SKD_FN(1409d96a0);
     float mx = seconds > kFloat_0p01666667 ? seconds : kFloat_0p01666667;  // src: GUESS (medium)
     int dur = (int)(long long)(mx * kFloat_41p66667);  // src: GUESS (medium)
@@ -1748,7 +1748,7 @@ void SkyrimVM::RegisterSleepEvent(float seconds /* src: GUESS (medium) */, long 
         if (e)
             ref.set(e);
         ref.p->duration = dur;
-        ref.p->expiry = dur + (int)sub_1409e37f0(this);
+        ref.p->expiry = dur + (int)SkyrimVM_GetCurrentVMDaysPassed(this);
         unsigned entryCount = ((*(clib::BSSpinLock*)&this->queuedOnUpdateGameEvents.pad0C)).lockCount;  // src: GUESS (medium)
         unsigned found = 0xFFFFFFFFu;  // src: GUESS (medium)
         for (unsigned i = 0; i < entryCount; ++i) {
@@ -1763,7 +1763,7 @@ void SkyrimVM::RegisterSleepEvent(float seconds /* src: GUESS (medium) */, long 
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
         Entry_1409d96a0* e = (Entry_1409d96a0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
         if (e) {
-            int t = sub_1409e37f0(this);  // src: GUESS (medium)
+            int t = SkyrimVM_GetCurrentVMDaysPassed(this);  // src: GUESS (medium)
             e->rc = 0;
             e->flag = flag;
             e->expiry = dur + t;
@@ -1986,7 +1986,7 @@ unsigned SkyrimVM::UnregisterObjectHandle(void* key /* src: GUESS (medium) */) {
         Req req1;  // src: GUESS (medium) (request for first set)
         req1.key = key;
         req1.flag = 0;
-        sub_1409eb820(&this->queuedOnUpdateEvents, &req1);
+        SkyrimVM_RemoveQueuedUpdateEvent(&this->queuedOnUpdateEvents, &req1);
         if (req1.flag)
             Notify((char*)this, key);
     }
@@ -1996,7 +1996,7 @@ unsigned SkyrimVM::UnregisterObjectHandle(void* key /* src: GUESS (medium) */) {
         Req req2;  // src: GUESS (medium) (request for second set)
         req2.key = key;
         req2.flag = 0;
-        sub_1409eb820(&this->queuedOnUpdateGameEvents, &req2);
+        SkyrimVM_RemoveQueuedUpdateEvent(&this->queuedOnUpdateGameEvents, &req2);
         if (req2.flag)
             Notify((char*)this, key);
     }

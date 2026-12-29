@@ -75,7 +75,7 @@ extern "C" long long bnet_Mods_MapError(int status, int code, void* ctx);  // 14
 extern "C" void* bnet_Mods_MediaInfo_ctor(char* a1);  // 14134ddb0
 extern "C" void* bnet_Mods_DeleteContentResponse(char* a1);  // 14134f2d0
 extern "C" char* std_vector_ctor_4f4c0(char* a);  // 14134f4c0
-extern "C" char* bnet_ContentDetails_ctor(char* a1);  // 14134f4e0
+extern "C" char* bnet_Mods_ContentBase_ctor(char* a1);  // 14134f4e0
 extern "C" void* bnet_Mods_ContentRequest_StoreErrorMessage(unsigned long long* a1, char* a2);  // 141350950
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
@@ -114,7 +114,7 @@ extern "C" void** sub_14136c7c0(unsigned long long* a1, void** a2, char* a3) {
     } else {
         Struct_14136c7c0_v7* v7 = (Struct_14136c7c0_v7*)g_bnet_ModDetails_dtor_pItem(0xAB58);
         memset(v7, 0, 0xAB58);
-        bnet_ContentDetails_ctor((char*)v7);
+        bnet_Mods_ContentBase_ctor((char*)v7);
         memset(&v7->unk5750, 0, 0x5A8);
         bnet_Mods_MediaInfo_ctor((char*)&v7->unk5750);
         v7->unk5CF8 = 0;

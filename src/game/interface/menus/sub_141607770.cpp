@@ -1,4 +1,4 @@
-// name: UIMenu::AddButton  // src: GUESS (confidence: low) (registers new button in two parent vectors)
+// name: UI_Dialog::AddButton  // src: GUESS (confidence: high) (creates a UI_button2 with text and action, adds it to children and button list, returns its index)
 // sub_141607770: allocates and constructs a UI_button2, registers it in parent vectors, and returns its index.
 #include "types/UI_Dialog.h"
 #include "types/MemoryManager.h"

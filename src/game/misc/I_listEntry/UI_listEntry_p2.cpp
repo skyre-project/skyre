@@ -55,7 +55,7 @@ __forceinline float UpdatePicture(UI_listEntry* entry) {
     const float right = width + ui::TileRect(entry).left;
     const float bottom = top + (float&)entry->unk8C;
 
-    UIImageTextureSlot* picture = sub_1415e3c30(ui::Content(entry)->unk100);
+    UIImageTextureSlot* picture = RecordCache_GetTexture(ui::Content(entry)->unk100);
     if (sub_1415e3a50(ui::Content(entry)->unk100)) {
         ui::ShowImage(entry->unkC8, picture, left, top, right, bottom);
         ui::Slots(entry->unkD0)->Show(false);
@@ -65,7 +65,7 @@ __forceinline float UpdatePicture(UI_listEntry* entry) {
     const float middleX = (right + left) * 0.5f;
     const float innerTop = (top + bottom) * 0.5f - height * 0.5f;
     ui::ShowImage(entry->unkC8, ui::FindPicture(ui::kPicture_Loading), left, top, right, bottom);
-    ui::ShowImage(entry->unkD0, sub_1415e3c30(ui::Content(entry)->unk100), middleX - 450.0f, innerTop, middleX + 450.0f, innerTop + height);
+    ui::ShowImage(entry->unkD0, RecordCache_GetTexture(ui::Content(entry)->unk100), middleX - 450.0f, innerTop, middleX + 450.0f, innerTop + height);
     return bottom;
 }
 
@@ -91,7 +91,7 @@ __forceinline float UpdateFrame(UI_listEntry* entry, float pictureBottom) {
         }
         picture = ui::FindPicture(ui::kPicture_OwnedFrame);
     }
-    sub_1415f5aa0(entry->unkD8, picture);
+    UI_image_SetTexture(entry->unkD8, picture);
     UI_image* frame = entry->unkD8;
     frame->unk6C = 100.0f;
     frame->unk74 = 240.0f;
@@ -178,7 +178,7 @@ extern "C" void* vtbl_141b5bb88[];
 extern "C" UI_Text* UI_Text_ctor_f4e80(void* room, UI_element* parent, msvc::String* text, void* unused, const float* rect);  // 1415f4e80
 extern "C" UI_listEntry__OnSale* UI_listEntry_OnSale_ctor(void* room, UI_element* parent);  // 1401450b0
 extern "C" unsigned long long* StringInternMap_GetOrInsert(const char* key);  // 1415c0f90
-extern "C" long long sub_141624330(UI_listEntry* entry, UI_Text* label, const char* text, int fontSize, const void* rect, int alignment);
+extern "C" long long UI_listEntry_SetupText(UI_listEntry* entry, UI_Text* label, const char* text, int fontSize, const void* rect, int alignment);  // 141624330
 namespace {
 
 enum { kKind_Tile = 3 };  // src: GUESS (confidence: medium)
@@ -247,7 +247,7 @@ __forceinline void AddBundleLabel(UI_listEntry* entry) {
     ui::SetColor(label, 0xFFFFFFFF);
     const ui::Rect rect = {-357.0f, 300.0f, 507.0f, 397.0f};
     const char* text = (const char*)StringInternMap_GetOrInsert("Bundle");
-    sub_141624330(entry, entry->unkA8, text, 53, &rect, 0);
+    UI_listEntry_SetupText(entry, entry->unkA8, text, 53, &rect, 0);
 }
 
 }

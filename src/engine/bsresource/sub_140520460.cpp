@@ -7,7 +7,7 @@
 struct StreamEntry;
 
 extern "C" int sub_1405207b0(void* self, void* entry, void* isNew);  // takes a reference; what it returns is a status
-extern "C" long long* sub_14051e690(void* target, void* entry);  // assigns a counted pointer
+extern "C" long long* BSResource_EntryDB_AssignHandle(void* target, void* entry);  // 14051e690: assigns a counted pointer
 extern "C" void* MergeSortLinkedList_1d8d0(void* unused, void* list);  // 14051d8d0: sorts a list of entries
 extern "C" void sub_14051fc10(void* self, void* entry);  // lets an entry go, which gives its node back
 extern "C" void* BSFixedString_ctor_b0f90(void* string, const char* text);  // 140eb0f90
@@ -130,7 +130,7 @@ __forceinline void EmptyOldestQueue(StreamQueues* self) {
 extern "C" int sub_140520460(StreamQueues* self, const char* path, StreamEntry* entry, StreamEntry** result, int priority) {
     int isNew = 0;
     const int status = sub_1405207b0(self, entry, &isNew);
-    sub_14051e690(result, entry);
+    BSResource_EntryDB_AssignHandle(result, entry);
     if (isNew != 1)
         return status;
     for (;;) {

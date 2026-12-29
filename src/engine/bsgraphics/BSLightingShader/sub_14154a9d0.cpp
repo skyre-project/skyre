@@ -1,4 +1,4 @@
-// name: BSLightingShader::ResolveTechniqueID  // src: GUESS (confidence: low) (two chained ID lookups, then a fallback call when the result is not 1 or 0x401)
+// name: BSLightingShader::AddTechniqueReference  // src: GUESS (confidence: medium) (looks the technique up and adds a reference to its pixel shader; 14154acd0 releases it)
 // sub_14154a9d0: r = lookup2(lookup1(a2)); if (((r-1) & ~0x400) != 0) return sub_14154aa10(a1, r); return r;
 #include "types/BSLightingShader.h"
 extern "C" unsigned int BSLightingShader_func_896d0(void* id /* src: GUESS (low) */);  // 1415896d0

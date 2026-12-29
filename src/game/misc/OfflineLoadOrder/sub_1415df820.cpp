@@ -3,14 +3,14 @@
 #include "types/LoadOrderBox.h"
 #include "types/OfflineLoadOrder.h"
 extern "C" long long ScrollBar_ScrollToNextStep(void* p);  // 1415ea640
-extern "C" void sub_1415df9a0(OfflineLoadOrder* p);
+extern "C" void OfflineLoadOrder_FocusLoadOrderBox(OfflineLoadOrder* p);  // 1415df9a0
 
 extern "C" long long sub_1415df820(OfflineLoadOrder* self) {
     unsigned int tag = (unsigned int)self->unk70;  // src: GUESS (high)
     if (tag == 1)
         return ScrollBar_ScrollToNextStep(self->unk80);
     if (self->unk74) {  // flag byte at +0x74
-        sub_1415df9a0(self);
+        OfflineLoadOrder_FocusLoadOrderBox(self);
         return self->loadOrderBox->MoveSelectedEntryDown();
     } else if (!tag) {  // src: GUESS (low)
         self->loadOrderBox->MoveFocusNext();

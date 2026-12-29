@@ -37,7 +37,7 @@ struct Struct_141081a20_victim {
 };
 static_assert(sizeof(Struct_141081a20_victim) == 0x18, "Struct_141081a20_victim layout");
 }
-extern "C" void sub_1403f67b0(void*);
+extern "C" void BSTList_NiPointer_bhkEntity_BSTListHeapAllocator_dtor(void*);  // 1403f67b0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_141823fe8[];
 extern "C" MemoryManager DAT_14369a810;
@@ -72,7 +72,7 @@ struct Node {
 bhkEntityListener* bhkEntityListener::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */) {
     SKD_FN(1403f69d0);
     // Base-class destructor runs on the subobject at +0x10.
-    sub_1403f67b0(&this->trackedObjects);  // src: GUESS (low)
+    BSTList_NiPointer_bhkEntity_BSTListHeapAllocator_dtor(&this->trackedObjects);  // src: GUESS (low)
     (*(void**)this) = hkpEntityListener_vftable;
     // Bit 0 of the flags requests freeing the object itself (sized delete, 0x18 bytes).
     if ((deleteFlags & 1) != 0)

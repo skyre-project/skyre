@@ -1,4 +1,4 @@
-// name: NiAVObject::ScalePhysicsRecursive  // src: GUESS (confidence: low) (walks children at node+0x118 recursively, scales a payload scalar by caller float, pushes via vtable)
+// name: ScaleDynamicMassRecursive  // src: GUESS (confidence: high) (multiplies the mass of each rigid body below a node; ScaleDynamicMass starts it)
 // sub_141054670 -- recursive scaled-float update: for a node found in the sentinel list at p1+0x40 that resolves
 // to a sub-object with payload +0x10, the payload's scalar (via sub_140b4f4b0 over +0x150 or the sub_140b4d460
 // override) is multiplied by the caller's float and pushed through sub_140b4cdd0 / vt[3]. Children are folded

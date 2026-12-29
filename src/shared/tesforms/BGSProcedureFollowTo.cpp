@@ -128,7 +128,7 @@ static_assert(sizeof(Struct_14046f1f0_outData) == 0x48, "Struct_14046f1f0_outDat
 // sub_14046f130: resolve DAT_1431ec800 via sub_14045d070 and tail-dispatch vfunc[1] on the result, else return 0.
 typedef unsigned long long u64;
 extern "C" char vtbl_1418c8e50[];
-extern "C" void* sub_14045adc0(void);  // 14045adc0
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" char DAT_1431ec800[];
 struct Struct_14044bcd0;
@@ -228,7 +228,7 @@ struct StrTmp {
 // sub_14046f130: resolve DAT_1431ec800 via sub_14045d070 and tail-dispatch vfunc[1] on the result, else return 0.
 unsigned long long BGSProcedureFollowTo::CreateExecState_14046f130() {
     SKD_FN(14046f130);
-    Opaque_14046f130_manager* manager = (Opaque_14046f130_manager*)sub_14045adc0();  // src: GUESS (low)  // AIProcedureManager::GetSingleton
+    Opaque_14046f130_manager* manager = (Opaque_14046f130_manager*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)  // AIProcedureManager::GetSingleton
     u64 resolved = BSTScatterTable_Lookup_5d070((char*)manager, (u64*)BGSTypedItem_BGSProcedureFollowExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (medium)  // BSTScatterTable::Lookup
     // vfunc slot 1 (offset 8) of the resolved object is the tail call
     if (resolved)

@@ -1,5 +1,5 @@
 // name: hkpRayCastQueryJobQueueUtils::registerWithJobQueue  // src: GUESS (confidence: medium) (fills the job type table with its pop and finish functions and registers it for job type 8)
-extern "C" __int64 sub_140bf9680(__int64, int, void*);
+extern "C" __int64 hkJobQueue_registerJobHandler(__int64, int, void*);  // 140bf9680
 extern "C" void hkpRayCastQueryJobQueueUtils_popRayCastQueryJob();  // 141124990
 extern "C" int hkpRayCastQueryJobQueueUtils_finishRayCastQueryJob(void* a1, void* a2, char* a3, char* a4);  // 141124a70
 extern "C" void hkCpuShapeRayCastJob();  // 1411262c0
@@ -41,5 +41,5 @@ extern "C" __int64 sub_14110c760(__int64 a1) {
     DAT_14333adc0[5] = (void*)&hkCpuKdTreeBuildSetupJob;
     DAT_14333adc0[6] = (void*)&hkCpuKdTreeBuildCoordinatorJob;
     DAT_14333adc0[7] = (void*)&hkCpuAutoRayBundleJob;
-    return sub_140bf9680(a1, 3, &v4);
+    return hkJobQueue_registerJobHandler(a1, 3, &v4);
 }

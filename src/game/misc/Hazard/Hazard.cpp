@@ -188,7 +188,7 @@ struct Struct_1407ee770_oldCached {
 };
 static_assert(sizeof(Struct_1407ee770_oldCached) == 0xC, "Struct_1407ee770_oldCached layout");
 }
-extern "C" bool sub_1405c8c10(void*, void*);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_c8c10(void*, void*);  // 1405c8c10
 extern "C" void Hazard_KillNow(void*);  // 1407eec00
 // 1407eec00
 BSA33_DEFINE_REFG20()
@@ -531,7 +531,7 @@ void Hazard::QueuedClear(ShaderReferenceEffect* self) {
     unsigned id = self->_refCount;  // src: GUESS (medium) handle id read at +8
     RefG20 ref;  // src: GUESS (medium) temporary ref filled by the resolver
     ref.p = 0;
-    sub_1405c8c10(&id, &ref.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_c8c10(&id, &ref.p);
     if (ref.p != 0)
         Hazard_KillNow(ref.p);
 }

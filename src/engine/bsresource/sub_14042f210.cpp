@@ -56,8 +56,8 @@ struct Struct_14042f210_table {
 static_assert(sizeof(Struct_14042f210_table) == 0x130, "Struct_14042f210_table layout");
 }
 extern "C" bool BSFaceGenDB_TRI_DBTraits_IsReleasable(void* a, void* b);  // 140427c80
-extern "C" void sub_14042f0b0(BSResourceEntryRecord* p);
-extern "C" void sub_14042ee60(void* tbl, void* ent, unsigned int n);
+extern "C" void BSFaceGenDB_TRI_TriData_Release(BSResourceEntryRecord* p);  // 14042f0b0
+extern "C" void BSResource_EntryQueue_Push_2ee60(void* tbl, void* ent, unsigned int n);  // 14042ee60
 extern "C" void operator_delete_sized(void* p, unsigned long long n);  // 1415a743c
 extern "C" char DAT_1420b06a4[];
 
@@ -67,7 +67,7 @@ struct Ent {
     char* rc;
     BSResourceEntryRecord* p28;
     ~Ent() {
-        sub_14042f0b0(p28);
+        BSFaceGenDB_TRI_TriData_Release(p28);
         if (rc) {
             volatile long* r = (volatile long*)(rc + 0x10);
             long v = *r;
@@ -129,11 +129,11 @@ extern "C" void sub_14042f210(Struct_14042f210_table* table /* src: GUESS (mediu
         BSResourceEntryRecord* held = (BSResourceEntryRecord*)(entry->unk28);  // src: GUESS (low) payload to release
         if (held) {
             entry->unk28 = 0;
-            sub_14042f0b0(held);
+            BSFaceGenDB_TRI_TriData_Release(held);
         }
         delete (Ent*)entry;
     } else {
     L27:
-        sub_14042ee60(&table->unk128, entry, depth + 1);
+        BSResource_EntryQueue_Push_2ee60(&table->unk128, entry, depth + 1);
     }
 }

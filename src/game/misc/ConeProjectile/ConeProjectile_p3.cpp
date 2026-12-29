@@ -81,7 +81,7 @@ extern "C" void BGSWaterCollisionManager_PlaySplashEffects_249c0(float size, flo
 extern "C" void hkpAllRayHitTempCollector_ctor(void* self);  // 1406b9ee0
 extern "C" BGSMaterialType* Projectile_GetMaterialAtImpact(void* a, float* pos, void* body, int material);  // 1407ff170
 extern "C" void Projectile_SpawnCollisionEffects(Projectile* self, TESObjectREFR* a2, float* pos, float* normal, int a5, bool a6);  // 140801a50
-extern "C" Struct_1407e2e50* sub_141051cc0(char* a1);
+extern "C" Struct_1407e2e50* GetCdBodyShapeCollection(char* a1);  // 141051cc0
 extern "C" void bhkCollisionFilter_SetLayerCollisionMask(char* self, int layer, unsigned long long mask);  // 14107cb70
 extern "C" char DAT_1417ed6c0[];
 extern "C" char vtbl_1417fde30[];
@@ -248,7 +248,7 @@ void ConeProjectile::CheckEnvironment(float delta /* src: GUESS (high) */) {
             normal[0] = _mm_cvtss_f32(n);
             normal[1] = _mm_cvtss_f32(_mm_shuffle_ps(n, n, 0x55));
             normal[2] = _mm_cvtss_f32(_mm_shuffle_ps(n, n, 0xaa));
-            Struct_1407e2e50* shape = sub_141051cc0((char*)body);  // src: GUESS (low)
+            Struct_1407e2e50* shape = GetCdBodyShapeCollection((char*)body);  // src: GUESS (low)
             if (shape)
                 material = ((int (*)(void*))(*(const hkpShapeContainer_vtbl**)&shape->unk20)->getFirstKey)(&shape->unk20);  // class: GUESS (confidence: medium) (read, not recorded)
             BGSMaterialType* impact = Projectile_GetMaterialAtImpact(nullptr, hitPos, body, material);  // src: GUESS (low)

@@ -4,7 +4,7 @@
 #include "types/TESBoundAnimObject.h"
 #include "field_vcall_fixed_strings_ref.h"
 #include "global_names.h"  // global names
-extern "C" unsigned short* sub_1402792b0(void);
+extern "C" unsigned short* NiNPShortPoint3_GetZERO(void);  // 1402792b0
 extern "C" char vtbl_141814920[];
 extern "C" char vtbl_141814bc0[];
 extern "C" char DAT_1418146d8[];
@@ -18,11 +18,11 @@ TESBoundAnimObject* TESBoundAnimObject::Construct() {
     ((TESForm*)this)->Construct();
     *(void**)this = vtbl_141814920;
     // sub_1402792b0 returns a shared bounds source (GetSingleton); read it twice for the two triples
-    unsigned short* bounds = sub_1402792b0();  // src: GUESS (medium)
+    unsigned short* bounds = NiNPShortPoint3_GetZERO();  // src: GUESS (medium)
     this->boundData.boundMin.x = bounds[0];
     this->boundData.boundMin.y = bounds[1];
     this->boundData.boundMin.z = bounds[2];
-    bounds = sub_1402792b0();
+    bounds = NiNPShortPoint3_GetZERO();
     this->boundData.boundMax.x = bounds[0];
     this->boundData.boundMax.y = bounds[1];
     this->boundData.boundMax.z = bounds[2];

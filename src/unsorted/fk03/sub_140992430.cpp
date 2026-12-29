@@ -1,4 +1,4 @@
-// name: IsIdInSpecialSubset  // src: GUESS (confidence: low) (pure switch membership test on an int returning bool; no names or context to pin its domain)
+// name: IsLoginError  // src: GUESS (confidence: medium) (true for the result codes that belong to account and login failures; callers show them on the login screen)
 // sub_140992430: checks if an enum/ID value belongs to a specific subset (0x3F..0x9D)
 extern "C" bool sub_140992430(int id /* src: GUESS (medium) */) {
     switch (id) {

@@ -42,7 +42,7 @@ extern "C" void BSScript_Object_ReleaseAndFree(BSScript__Object* a1);  // 140385
 extern "C" void* MemoryManager_GetThreadScrapHeap_e3f00(void* out);  // 140ce3f00
 extern "C" char* AllocateFromScrapHeap(char* a, char* b);  // 140ce3f70
 extern "C" unsigned int BSScript_Object_CountReferencesToTarget(void* a1, const void* a2, void* a3, int a4);  // 14148f100
-extern "C" void sub_14148ff60(void* a1);
+extern "C" void BSTBTree_dtor(void* a1);  // 14148ff60
 extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" void BSScript_Variable_FromObject_90830(void* self, void* param_2);  // 141490830
 extern "C" long long* BSScript_Variable_AsArrayReference(void* a1);  // 1414909a0
@@ -115,7 +115,7 @@ struct ScrapBuf {
     }
 
     __forceinline ~ScrapBuf() {
-        sub_14148ff60(this);
+        BSTBTree_dtor(this);
     }
 };
 
@@ -166,7 +166,7 @@ struct ScrapStream {
     }
 
     __forceinline ~ScrapStream() {
-        sub_14148ff60(this);
+        BSTBTree_dtor(this);
     }
 };
 

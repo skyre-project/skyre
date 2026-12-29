@@ -49,7 +49,7 @@ extern "C" int GFxStream_ReadUInt(void* stream, int nbits);  // 140d79a00
 extern "C" void GFxStream_PopulateBuffer(void* stream, int n);  // 140d78540
 extern "C" void GFxStream_PopulateBuffer1(void* stream);  // 140d78530
 extern "C" void GFxStream_ReadRgba(void* stream, void* rgba);  // 140d79300
-extern "C" void sub_140d795c0(void* stream, long long* str);
+extern "C" void GFxStream_ReadString(void* stream, long long* str);  // 140d795c0
 extern "C" void GFxMovieDataDef_LoadTaskData_GetResourceHandle(long long table, void* out, unsigned* key);  // 140d80f70
 extern "C" void GFxResource_AddRef_077d0(long long p);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(long long p);  // 140d07fb0
@@ -162,9 +162,9 @@ extern "C" void sub_140d982a0(Struct_140d982a0_a1* self, Struct_140d91b00* objec
                                   (int)self->unk74, (double)self->unk50, (double)self->unk54,
                                   (double)self->unk58, (double)self->unk5C);
     }
-    sub_140d795c0(unk3E8, (long long*)&self->unk68);
+    GFxStream_ReadString(unk3E8, (long long*)&self->unk68);
     if (hasFont)
-        sub_140d795c0(unk3E8, (long long*)&self->unk60);
+        GFxStream_ReadString(unk3E8, (long long*)&self->unk60);
     GFxLogBase_LogParse_634c0(unk3E8, "EditTextChar, varname = %s, text = %s\n", (char*)&((GString__DataDesc*)(self->unk68 & ~3ull))->Data[0],
                               (char*)&((GString__DataDesc*)(self->unk60 & ~3ull))->Data[0]);
 }

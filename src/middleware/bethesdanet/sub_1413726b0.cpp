@@ -40,7 +40,7 @@ struct TemporaryAddress : Address {
 }  // namespace
 
 extern "C" Address* BuildImageUrl(Address* result, const Struct_1413726b0_image* image);  // 141372000: the address of the image
-extern "C" Opaque_1413726b0_operation* sub_1412ef760(Opaque_1413726b0_operation* self, const Struct_1413726b0_params* params,
+extern "C" Opaque_1413726b0_operation* bnet_StartStreamDownload(Opaque_1413726b0_operation* self, const Struct_1413726b0_params* params,
                                                      const Opaque_1413726b0_callback* callback);  // starts a request
 extern "C" void bnet_FixedVector_dtor_93bc0(size_t* headers);  // 141293bc0: ~FixedVector
 
@@ -59,7 +59,7 @@ extern "C" Opaque_1413726b0_operation* sub_1413726b0(void* unused /* src: GUESS 
     }
     params.unk10 = image->unk10;
     params.unk18 = image->unk18;
-    sub_1412ef760(self, &params, callback);
+    bnet_StartStreamDownload(self, &params, callback);
     bnet_FixedVector_dtor_93bc0(params.headers);
     return self;
 }

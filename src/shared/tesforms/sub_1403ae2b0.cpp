@@ -1,4 +1,4 @@
-// name: BSTDeferredArray::ProcessDeferredAddsRemoves  // src: GUESS (confidence: low) (spin lock at +0x48, reentrancy flag, queued adds/removes applied around a vfunc-1 visitor loop)
+// name: BSTEventSource<TESScenePhaseEvent>::Notify  // src: GUESS (confidence: high) (sends event to every sink with deferred add and remove; BGSScenePhase::StartPhase passes phase event with callback)
 // Deferred add/remove list dispatch: applies queued adds, calls vfunc 1 on each entry (skipping pending removals), applies queued removals.
 #include "types/BSTEventSink.h"
 #include <intrin.h>

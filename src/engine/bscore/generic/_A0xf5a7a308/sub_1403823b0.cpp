@@ -67,8 +67,8 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(void* a, void* b);  // 140eb1250
 extern "C" void BSScript_IForEachScriptObjectFunctor_dtor(void* a);  // 141496d90
 extern "C" void BSString_Format_85520(void* out, const char* fmt, ...);  // 140385520
-extern "C" bool sub_1409e1f40(SkyrimVM* a, long long b, void* c);
-extern "C" bool sub_1409e2080(SkyrimVM* a, void* b, void* c);
+extern "C" bool SkyrimVM_GetUpdateInterval(SkyrimVM* a, long long b, void* c);  // 1409e1f40
+extern "C" bool SkyrimVM_GetUpdateGameTimeInterval(SkyrimVM* a, void* b, void* c);  // 1409e2080
 extern "C" void* DAT_1431dfb70;
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" char DAT_141840240[];
@@ -124,9 +124,9 @@ extern "C" long long sub_1403823b0(_A0xf5a7a308__PrintPapyrusObjectsOnAliasToCon
     void* regMgr = (*(void* (**)(void*, int, void*))(*(char**)manager + 0x20))(manager, 0x8C, alias);  // src: GUESS (low)
 
     interval = 0.0f;
-    if (sub_1409e1f40(GameVM_pInstance, (long long)regMgr, &interval))
+    if (SkyrimVM_GetUpdateInterval(GameVM_pInstance, (long long)regMgr, &interval))
         ConsoleLog_PrintLine(g_pConsoleLog, "\tRegistered for update every %.2f seconds", (double)interval);
-    if (sub_1409e2080(GameVM_pInstance, regMgr, &interval))
+    if (SkyrimVM_GetUpdateGameTimeInterval(GameVM_pInstance, regMgr, &interval))
         ConsoleLog_PrintLine(g_pConsoleLog, "\tRegistered for game-time update every %.2f hours", (double)interval);
 
     cb.vt = PrintPapyrusObjectsToConsole_vftable;

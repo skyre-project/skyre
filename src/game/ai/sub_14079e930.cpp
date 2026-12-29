@@ -20,8 +20,8 @@ extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
-extern "C" unsigned int sub_1407a2010(void* a1, void* a2);
-extern "C" unsigned int sub_1407a20d0(void* a1, void* a2);
+extern "C" unsigned int BSTArray_Add_a2010(void* a1, void* a2);  // 1407a2010
+extern "C" unsigned int BSTArray_Add_a20d0(void* a1, void* a2);  // 1407a20d0
 extern "C" void* MovementHandlerAgentPlayerControls_GetAgentType_a3f10(void);  // 1407a3f10
 extern "C" void* MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0(void);  // 1407a56f0
 extern "C" void* MovementPathManagerArbiter_GetStaticName(void);  // 1411d34e0
@@ -114,37 +114,37 @@ extern "C" int* sub_14079e930(int* self /* src: GUESS (medium) */) {
     ((StreamInit) * (void**)BSPathingStreamSimpleBufferWrite_vftable_slot4)(&desc, 0);
 
     regProp(&desc, MovementPathManagerArbiter_GetStaticName(), str_Empty_6, 4);
-    sub_1407a2010(self, &desc);  // src: GUESS (low)
+    BSTArray_Add_a2010(self, &desc);  // src: GUESS (low)
     rel(&desc.f1);
     rel(&desc.f0);
 
     regProp(&desc, MovementPlannerArbiter_GetSingleton(), str_Empty_6, 4);
-    sub_1407a2010(self, &desc);  // src: GUESS (low)
+    BSTArray_Add_a2010(self, &desc);  // src: GUESS (low)
     rel(&desc.f1);
     rel(&desc.f0);
 
     regProp(&desc, MovementHandlerArbiter_GetSingleton(), stream + 0x520, 256);
-    sub_1407a2010(self, &desc);  // src: GUESS (low)
+    BSTArray_Add_a2010(self, &desc);  // src: GUESS (low)
     rel(&desc.f1);
     rel(&desc.f0);
 
     regProp(&desc, MovementTweenerArbiter_GetSingleton(), str_Empty_6, 4);
-    sub_1407a2010(self, &desc);  // src: GUESS (low)
+    BSTArray_Add_a2010(self, &desc);  // src: GUESS (low)
     rel(&desc.f1);
     rel(&desc.f0);
 
     regProp(&desc, MovementPostUpdateArbiter_GetArbiterType_1b970(), str_Empty_6, 4);
-    sub_1407a2010(self, &desc);  // src: GUESS (low)
+    BSTArray_Add_a2010(self, &desc);  // src: GUESS (low)
     rel(&desc.f1);
     rel(&desc.f0);
 
     regProp(&desc, MovementHandlerAgentPlayerControls_GetAgentType_a3f10(), stream + 0x620, 8);
-    sub_1407a20d0(propList, &desc);
+    BSTArray_Add_a20d0(propList, &desc);
     rel(&desc.f1);
     rel(&desc.f0);
 
     regProp(&desc, MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0(), str_Empty_6, 4);
-    sub_1407a20d0(propList, &desc);
+    BSTArray_Add_a20d0(propList, &desc);
     rel(&desc.f1);
     rel(&desc.f0);
 

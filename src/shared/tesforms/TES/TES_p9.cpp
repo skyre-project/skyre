@@ -139,7 +139,7 @@ extern "C" void* TESWorldSpace_GetTerrainManager(void*);  // 14030db20
 extern "C" void BGSTerrainManager_RecomputeQuickCullData(void*, void*);  // 140516f50
 extern "C" void BGSTerrainManager_UpdateMultiBoundVisibility(void*, void*);  // 140516960
 extern "C" void* TESObjectCELL_Get3D(void*);  // 1402be360
-extern "C" float sub_1402ad340(void*);
+extern "C" float TESObjectLAND_GetFadeAmount(void*);  // 1402ad340
 extern "C" void sub_1402ad3a0(void*, float);
 extern "C" char UI_GetMenuOpen_69530(void*, void*);  // 141169530
 extern "C" extern ShadowSceneNode* DAT_1420d68b0;
@@ -469,7 +469,7 @@ __forceinline void ForEachChild(NiNode* node, Visit visit) {
 // New land appears bit by bit, but at once behind the loading screen.
 __forceinline void FadeIn(TESObjectLAND* land) {
     const float kVisible = 1.0f;
-    const float now = sub_1402ad340(land);
+    const float now = TESObjectLAND_GetFadeAmount(land);
     if (!(now < kVisible)) return;
     float next = kVisible;
     InterfaceStrings* const names = (InterfaceStrings*)g_pInterfaceStrings;

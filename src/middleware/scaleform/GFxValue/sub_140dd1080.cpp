@@ -11,9 +11,9 @@
 struct Obj;
 extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
-extern "C" long long sub_140d08eb0(long long* a1, char* a2);
+extern "C" long long GASString_assign(long long* a1, char* a2);  // 140d08eb0
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" void GASValue_DropRefs(GASValue* self);
+extern "C" void GASValue_DropRefs(GASValue* self);  // 140d0cd70
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
 extern "C" void sub_140dd1080(GASFnCall* fnCall) {
@@ -25,7 +25,7 @@ extern "C" void sub_140dd1080(GASFnCall* fnCall) {
         ++constStringNode->unk10;
         if (v4) {
             void* manager = (*(void* (**)(void*))(*(char**)v4 + 0x10))(v4);
-            sub_140d08eb0((long long*)&constStringNode, (char*)manager);
+            GASString_assign((long long*)&constStringNode, (char*)manager);
         }
         GASValue* resultValue = fnCall->Result;
         if (resultValue->T >= 5)

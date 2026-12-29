@@ -33,21 +33,21 @@ struct ScrapArray {
     unsigned int pad1c;
 };
 }
-extern "C" Struct_140650a90* sub_1404d45c0(void);
-extern "C" char BSTArray_CopyTo_f3240(void* a1, void* a2);
-extern "C" void CombatRayCastPath_BuildPath_deb50(void* a1, void* a2);
-extern "C" char BSTArray_CopyAssign_e2eb0(void* a1, void* a2);
-extern "C" char* BSTArrayBase_ctor(void* a);
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);
-extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
-extern "C" void BSTArrayHeapAllocator_dtor(void*);
-extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
-extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);
-extern "C" void* BSPathingLocation_ctor_b65c0(void* self);
-extern "C" void BSPathingLocation_dtor_b6ab0(void* self);
-extern "C" void* BSPathingLocation_assign(void* self, const void* src);
-extern "C" unsigned int sub_1411f36e0(void* a1, void* a2, void* a3, void* a4, void* a5, char a6);
+extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
+extern "C" char BSTArray_CopyTo_f3240(void* a1, void* a2);  // 1404f3240
+extern "C" void CombatRayCastPath_BuildPath_deb50(void* a1, void* a2);  // 1408deb50
+extern "C" char BSTArray_CopyAssign_e2eb0(void* a1, void* a2);  // 1408e2eb0
+extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
+extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
+extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
+extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
+extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
+extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
+extern "C" unsigned int BSPathManager_GetRayCastPathToNavMesh(void* a1, void* a2, void* a3, void* a4, void* a5, char a6);  // 1411f36e0
 namespace {
 struct RefObj {
     void (**vtbl)(RefObj*, unsigned int);
@@ -169,11 +169,11 @@ struct Struct_1408deb50_a2 {
 };
 static_assert(sizeof(Struct_1408deb50_a2) == 0x88, "Struct_1408deb50_a2 layout");
 }
-extern "C" BSPathingSearchRayCast* BSPathingSearchRayCast_ctor(void* a);
-extern "C" unsigned int BSPathingSearchRayCast_BuildPath(void* a, void* b, void* c);
-extern "C" char BSTArray_CopyTo_f3370(void* a, void* b);
-extern "C" long long BSPathingSearchRayCast_dtor(void* a);
-extern "C" void PathingRequestClosestGoal_dtor(void* a);
+extern "C" BSPathingSearchRayCast* BSPathingSearchRayCast_ctor(void* a);  // 14123fd30
+extern "C" unsigned int BSPathingSearchRayCast_BuildPath(void* a, void* b, void* c);  // 14123fe30
+extern "C" char BSTArray_CopyTo_f3370(void* a, void* b);  // 1404f3370
+extern "C" long long BSPathingSearchRayCast_dtor(void* a);  // 14123fdd0
+extern "C" void PathingRequestClosestGoal_dtor(void* a);  // 1404f3660
 struct Opaque_1408e3330_self;
 // 140ce0ca0
 namespace {
@@ -223,8 +223,8 @@ bool CombatRayCastPath::BuildPath(char* payload /* src: GUESS (low) */, void* re
         LocalScrapArray localArr;
         {
             SmartPtr sp(((RefObj*)self->unk00));
-            long long* unk = (long long*)sub_1404d45c0();  // src: GUESS (low)
-            self->result = sub_1411f36e0(
+            long long* unk = (long long*)BSPathManager_GetSingleton();  // src: GUESS (low)
+            self->result = BSPathManager_GetRayCastPathToNavMesh(
                 unk,
                 &sp.p,
                 payload,
@@ -292,9 +292,9 @@ bool CombatRayCastPath::GetResult(void* out__p) {
             flags = self->flags;
         }
         bool noFlag2 = (flags & 2) == 0;  // src: GUESS (medium) passed as final flag to sub_1411f36e0
-        Struct_1411f2e50* mgr = (Struct_1411f2e50*)sub_1404d45c0();  // src: GUESS (low) manager singleton
+        Struct_1411f2e50* mgr = (Struct_1411f2e50*)BSPathManager_GetSingleton();  // src: GUESS (low) manager singleton
         // sub_1411f36e0 is FindEntryByKeyAndDispatch
-        self->result = sub_1411f36e0(mgr, &shared, &sa18, field, &sa15, noFlag2);
+        self->result = BSPathManager_GetRayCastPathToNavMesh(mgr, &shared, &sa18, field, &sa15, noFlag2);
         void* sharedCopy = shared;  // src: GUESS (medium) release target
         if (shared && _InterlockedExchangeAdd((volatile long*)&shared->unk08, -1) == 1) {
             ((PolymorphicObject*)sharedCopy)->DeletingDtor(1);

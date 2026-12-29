@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1407da910_self) == 0x40, "Struct_1407da910_self layo
 // Opaque_1407da910_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407da910_self;
 
-extern "C" char sub_1407daac0(void* a, BSAnimationGraphManager* b, unsigned int c, ProcessCallbackAdapter* d);
+extern "C" char BGSAnimationSystemUtils_DemandAnimationSet(void* a, BSAnimationGraphManager* b, unsigned int c, ProcessCallbackAdapter* d);  // 1407daac0
 
 namespace {
 struct OutRef {
@@ -38,6 +38,6 @@ extern "C" unsigned char sub_1407da910(Opaque_1407da910_self* self /* src: GUESS
     OutRef g{(void**)&queryRef};
     char* subObj = (char*)((Struct_1407da910_self*)self)->unk38;  // src: GUESS (medium)
     if ((*(unsigned char (**)(void*, void**))(*(char**)subObj + 0x10))(subObj, (void**)&queryRef))
-        result = sub_1407daac0(target, queryRef, flags, extra);
+        result = BGSAnimationSystemUtils_DemandAnimationSet(target, queryRef, flags, extra);
     return result;
 }

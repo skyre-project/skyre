@@ -1,4 +1,4 @@
-// name: bnet::Session::~Session  // src: GUESS (confidence: medium) (teardown of a ref-counted object (SRW lock, callbacks, refcount release, vptr reset))
+// name: bnet::User::~User  // src: GUESS (confidence: medium) (logs that the user was destroyed)
 // sub_141307f30: teardown of a ref-counted object (SRW lock, callbacks, refcount release, vptr reset).
 #include <windows.h>
 #include <intrin.h>

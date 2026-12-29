@@ -75,7 +75,7 @@ struct Struct_14148c900_node {
 static_assert(sizeof(Struct_14148c900_node) == 0x20, "Struct_14148c900_node layout");
 }
 
-extern "C" void sub_140630200(int* self);
+extern "C" void BSScript_BoundScript_DecRef(int* self);  // 140630200
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSTHashMap_Resize_8d7c0(void* self);  // 14148d7c0
@@ -114,14 +114,14 @@ retry:
                 if (newPtr0 != oldPtr1) {
                     if (newPtr0) _InterlockedIncrement(newPtr0);
                     *(volatile long**)&node->unk08 = newPtr0;
-                    sub_140630200((int*)oldPtr1);
+                    BSScript_BoundScript_DecRef((int*)oldPtr1);
                 }
                 volatile long* newPtr1 = sharedPair[1];  // src: GUESS (low) (new second pointer)
                 volatile long* oldPtr2 = (volatile long*)node->unk10;  // src: GUESS (low) (old second pointer)
                 if (newPtr1 != oldPtr2) {
                     if (newPtr1) _InterlockedIncrement(newPtr1);
                     *(volatile long**)&node->unk10 = newPtr1;
-                    sub_140630200((int*)oldPtr2);
+                    BSScript_BoundScript_DecRef((int*)oldPtr2);
                 }
                 return 1;
             }

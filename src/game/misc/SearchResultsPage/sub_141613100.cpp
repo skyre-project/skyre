@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_141613100_self) == 0x90, "Struct_141613100_self layo
 }
 
 // self stays a byte-offset char* here: the fields at 0x70 and 0x78+ are accessed with mixed int/float/pointer widths that the header types don't match.
-extern "C" void sub_1415c1cc0(unsigned int code, const void* a2, void* a3, void* a4);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const void* a2, void* a3, void* a4);  // 1415c1cc0
 extern "C" char DAT_141b58fa0[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -62,7 +62,7 @@ extern "C" unsigned long long sub_141613100(Struct_141613100_self* self /* src: 
             }
         }
         self->unk70 = focusIndex;
-        sub_1415c1cc0(3u, str_UIMenuFocus_copy2, 0, 0);
+        SendMarketplaceEvent_c1cc0(3u, str_UIMenuFocus_copy2, 0, 0);
         if (self->unk70 >= 0) {
             long long itemsBegin2 = self->unk58;  // src: GUESS (medium)
             unsigned long long index = self->unk70;  // src: GUESS (medium)

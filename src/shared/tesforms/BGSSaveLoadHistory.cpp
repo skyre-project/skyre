@@ -87,7 +87,7 @@ struct PtrArray {
     uint32_t size;
 };
 }
-extern "C" unsigned int sub_14061f980(void* a1, const char* s);
+extern "C" unsigned int BGSSaveLoadHistory_AddNote(void* a1, const char* s);  // 14061f980
 struct IAllocatorFunctor_14061f980;
 namespace {
 // Struct_14061fef0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -100,9 +100,9 @@ struct Struct_14061fef0_a1 {
 };
 static_assert(sizeof(Struct_14061fef0_a1) == 0x18, "Struct_14061fef0_a1 layout");
 }
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
 // sub_14061f740  name: BGSSaveLoadHistory::BGSSaveLoadHistory  // src: LE_MAP (??0BGSSaveLoadHistory@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14061f740: init two sub-objects at a1, then conditionally re-init the array at a1+0x10 with a heap-allocator functor.
@@ -250,7 +250,7 @@ unsigned int BGSSaveLoadHistory::AddHistory(clib::BSTArray<void>* apHistory /* n
         size_t byteOffset = 0;  // src: GUESS (medium) byte offset into the element pointer array
         size_t remaining = lastResult;  // src: GUESS (medium) loop counter
         do {
-            lastResult = sub_14061f980(context, *(const char**)((char*)apHistory->data + byteOffset));  // src: GUESS (low)
+            lastResult = BGSSaveLoadHistory_AddNote(context, *(const char**)((char*)apHistory->data + byteOffset));  // src: GUESS (low)
             byteOffset += 8;
             --remaining;
         } while (remaining);
@@ -258,9 +258,9 @@ unsigned int BGSSaveLoadHistory::AddHistory(clib::BSTArray<void>* apHistory /* n
     return lastResult;  // src: GUESS (low)
 }
 
-// sub_14061f980  name: BGSSaveLoadHistory::AppendFormatted  // src: GUESS (confidence: low) (vsprintf into stack buffer, copy to pool, index into array)
+// sub_14061f980  name: BGSSaveLoadHistory::AddNote  // src: GUESS (confidence: high) (printf-style text appended to the history strings; LE map has the variadic AddNote)
 // Variadic formatter: vsprintf into stack buffer, copy to heap string pool, register index in a1 array.
-int BGSSaveLoadHistory::AppendFormatted(const char* fmt /* src: GUESS (high) */, ...) {
+int BGSSaveLoadHistory::AddNote(const char* fmt /* src: GUESS (high) */, ...) {
     SKD_FN(14061f980);
     clib::BSTArray<void>* stringList /* src: GUESS (low) */ = (clib::BSTArray<void>*)this;
     char* vaList = (char*)&fmt + sizeof(void*);  // src: GUESS (high) (varargs start after fmt)
@@ -295,7 +295,7 @@ int BGSSaveLoadHistory::AppendFormatted(const char* fmt /* src: GUESS (high) */,
     return result;
 }
 
-// sub_14061fef0  name: BGSSaveLoadHistory::SwapEntries  // src: GUESS (confidence: low) (swaps u64 at +0x00 and u32s at +0x08/+0x10 between two records; pure exchange helper)
+// sub_14061fef0  name: BGSSaveLoadHistory::Swap  // src: LE_MAP (matched by reading the code, confidence: high: exchanges data, capacity and size with a local history before loading; LE map name)
 // locals: src: GUESS (confidence: high) (named from their use)
 // Swaps the +0x10 (u32), +0x08 (u32), and +0x00 (u64) fields of two structures.
 void BGSSaveLoadHistory::SwapEntries(void* a2__p) {

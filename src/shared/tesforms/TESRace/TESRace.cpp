@@ -278,7 +278,7 @@ void BSFixedString_ctor_9a7d0(void*);
 void BSFixedString_Release(void*);
 void sub_1403eaf20(void*);
 void BSTArray_Clear_eb2c0(void*);
-void sub_14017b050(void*);
+void NiPointer_ctor_7b050(void*);
 void ReleaseRefCountedPtr_473f0(void*);
 void sub_1403eaf70(void*);
 void sub_1403eb630(void*);
@@ -941,7 +941,7 @@ extern "C" void* vtbl_1417efb40[];
 extern "C" TESRace* TESDataHandler_GetFormOfTypeAtIndex(void* mgr, unsigned char type, void* a3);  // 1401ba840
 extern "C" NPC* TESNPC_ctor(NPC* self);  // 1403bb820
 extern "C" void sub_1403bf560(char* a, char* b);
-extern "C" void sub_1403c39c0(TESNPC* param_1, void** param_2);
+extern "C" void TESNPC_GenerateFlattenedHeadPartArray(TESNPC* param_1, void** param_2);  // 1403c39c0
 extern "C" bool BSFaceGenManager_CreateFaceGenHead(void* a1, char* self, void* b, TESNPC* c, bool d);  // 140432b90
 extern "C" void BSFaceGenManager_PrepareHeadForShaders(void* a1, char* self, void* b, TESNPC* c);  // 140433050
 struct IAllocatorFunctor_1403e7d10;
@@ -1244,7 +1244,7 @@ TESRace* TESRace::Construct() {
     EHVectorConstructorIterator(&self->unk238, 8, 2, BSFixedString_ctor_9a7d0, BSFixedString_Release);
     EHVectorConstructorIterator(&self->unk248, 8, 2, BSFixedString_ctor_9a7d0, BSFixedString_Release);
     EHVectorConstructorIterator(&self->unk280, 0x18, 2, sub_1403eaf20, BSTArray_Clear_eb2c0);
-    EHVectorConstructorIterator(&self->unk2B0, 8, 4, sub_14017b050, ReleaseRefCountedPtr_473f0);
+    EHVectorConstructorIterator(&self->unk2B0, 8, 4, NiPointer_ctor_7b050, ReleaseRefCountedPtr_473f0);
     EHVectorConstructorIterator(&self->unk2D0, 8, 2, sub_1403eaf70, sub_1403eb630);
     self_->formEditorID.data = nullptr;
     EHVectorConstructorIterator(&self->unk310, 8, 0x20, BSFixedString_ctor_9a7d0, BSFixedString_Release);
@@ -2072,9 +2072,9 @@ bool TESRace::GetIsVampire() {
     return false;
 }
 
-// sub_1403e8a20  name: TESRace::IsDefaultActorHandle  // src: GUESS (confidence: low) (compares handle arg against two singleton handles at +0xae8/+0xaf0, gated by flags)
+// sub_1403e8a20  name: TESRace::IsBeastRace  // src: GUESS (confidence: medium) (race equals default objects 0x159 or 0x15a, werewolf and vampire lord; menu code tests the same pair)
 // sub_1403e8a20 -- true when x equals either of two optional handles held in the singleton (+0xae8 gated by +0xd19, +0xaf0 gated by +0xd1a).
-bool TESRace::IsDefaultActorHandle() {
+bool TESRace::IsBeastRace() {
     SKD_FN(1403e8a20);
     Struct_1403e8a20_defaultObjMgr* defaultObjMgr = (Struct_1403e8a20_defaultObjMgr*)BGSDefaultObjectManager_func();  // src: GUESS (medium) singleton returned by BGSDefaultObjectManager::func
     TESForm* handleAE8 = 0;  // src: GUESS (low) optional default-object race at +0xaf0, gated by +0xd1a
@@ -2255,7 +2255,7 @@ unsigned int TESRace::CreateHead(void* nodeOut__p, TESNPC* npc /* src: GUESS (lo
             } while (remaining);
         }
     } else {
-        sub_1403c39c0(npc, &arr.allocator);
+        TESNPC_GenerateFlattenedHeadPartArray(npc, &arr.allocator);
     }
 
     BSFaceGenManager_CreateFaceGenHead(BSFaceGenManager_pInstance, (char*)&arr.allocator, nodeOut->unk00, npc, flagArg);

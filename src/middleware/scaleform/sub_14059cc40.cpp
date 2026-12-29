@@ -60,7 +60,7 @@ extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, s
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" void CreateImageOnBlurredBackground(unsigned long long* a1, void* p, unsigned int a3, int a4, unsigned int a5, int a6);  // 14059ca00
-extern "C" long long* sub_141173510(long long a1, long long* a2, long long a3, int a4, int a5);
+extern "C" long long* BSScaleformImageLoader_CreateImageFromPixels(long long a1, long long* a2, long long a3, int a4, int a5);  // 141173510
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
 extern "C" char* DAT_14369b060;
@@ -135,7 +135,7 @@ extern "C" unsigned long long* sub_14059cc40(unsigned long long* a1, Struct_1405
         if (imageRequest->unk10 && needsResize) {
             CreateImageOnBlurredBackground(a1, g.buf, unk34, imageRequest->unk38, unk14, imageRequest->unk18);
         } else {
-            sub_141173510(((Struct_14059cc40_DAT_14369b060*)BSScaleformManager_pInstance)->unk20, (long long*)a1, (long long)g.buf, unk34, imageRequest->unk38);
+            BSScaleformImageLoader_CreateImageFromPixels(((Struct_14059cc40_DAT_14369b060*)BSScaleformManager_pInstance)->unk20, (long long*)a1, (long long)g.buf, unk34, imageRequest->unk38);
         }
     }
     return a1;

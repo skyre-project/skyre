@@ -72,10 +72,10 @@ extern "C" void* BSString_Append_497e0(void* param_1_, const char* param_2);  //
 extern "C" char BSTArray_BSFixedString_assign(BSTArr* a1, BSTArr* a2);  // 140581c10
 extern "C" unsigned sub_140608820(void* a1, char* a2);
 extern "C" void BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(void* a1, void* a2);  // 14062a670
-extern "C" void sub_14062b9d0(void* a1);
+extern "C" void ConstructMissingContentLists(void* a1);  // 14062b9d0
 extern "C" LoadGameInactiveContentCallBack* LoadGameInactiveContentCallBack_dtor_2e020(char* a1, char a2);  // 14062e020
 extern "C" void* LoadGameMissingContentCallBack_dtor_2e0a0(void* a1, char a2);  // 14062e0a0
-extern "C" void sub_140630bb0(void* a1, BSStr* a2, bool a3);
+extern "C" void FormatContentNamesToBSString(void* a1, BSStr* a2, bool a3);  // 140630bb0
 extern "C" unsigned char MessageBoxMenu_Create_62940(const char** p1, char** p2, bool p3, unsigned int p4, int p5, char* p6);  // 140962940
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -274,7 +274,7 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
         BSStr s_list;
         s_list.data = nullptr;
         s_list.len_cap = 0;
-        sub_140630bb0(&this->inactiveContent, &s_list, true);
+        FormatContentNamesToBSString(&this->inactiveContent, &s_list, true);
 
         BSStr s_msg;
         s_msg.data = nullptr;
@@ -334,7 +334,7 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
             this->unk10 = nullptr;
             callbackObj->unk10 = savedUnk10;
             callbackObj->unk18 = savedUnk18;
-            sub_14062b9d0(((Struct_14062cf00_callbackObj_2*)callbackObj)->unk20);
+            ConstructMissingContentLists(((Struct_14062cf00_callbackObj_2*)callbackObj)->unk20);
             BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&this->missingContent, ((Struct_14062cf00_callbackObj_2*)callbackObj)->unk20);
             BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&this->inactiveContent, ((Struct_14062cf00_callbackObj_2*)callbackObj)->unk38);
             BSTArray_BSFixedString_assign((BSTArr*)&this->unrecognizedContent, (BSTArr*)((Struct_14062cf00_callbackObj_2*)callbackObj)->unk50);
@@ -370,7 +370,7 @@ void LoadGameMissingContentDownloadCallBack::Run(char mode /* src: GUESS (medium
         BSStr s_list;
         s_list.data = nullptr;
         s_list.len_cap = 0;
-        sub_140630bb0(&this->missingContent, &s_list, true);
+        FormatContentNamesToBSString(&this->missingContent, &s_list, true);
 
         BSStr s_msg;
         s_msg.data = nullptr;

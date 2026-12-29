@@ -30,7 +30,7 @@ extern "C" void AIProcess_SetCurrentVoiceState(void* a, void* b);  // 140700040
 extern "C" void AIProcess_SetVoiceRecoveryTime(void* a, float b);  // 140700120
 extern "C" unsigned int AIProcess_GetCurrentVoiceState(AIProcess* a);  // 140700020
 extern "C" int sub_140700080(char* a);
-extern "C" TESShout* sub_140700060(AIProcess* a);
+extern "C" TESShout* AIProcess_GetCurrentShout(AIProcess* a);  // 140700060
 extern "C" void TESShout_Rumble(int v);  // 1403880c0
 extern "C" char* DAT_1431df300;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -50,7 +50,7 @@ char VoiceSpellFireHandler::executeHandler(Actor* self /* src: GUESS (high) */) 
     }
     AIProcess_SetCurrentVoiceState(process, (char*)(intptr_t)5);  // src: GUESS (low)
     long long scaleIndex = sub_140700080((char*)process);  // src: GUESS (medium) index into scale table
-    char* scaleTable = (char*)sub_140700060(process);  // src: GUESS (medium)
+    char* scaleTable = (char*)AIProcess_GetCurrentShout(process);  // src: GUESS (medium)
     float scaleValue;  // src: GUESS (medium)
     if ((unsigned)scaleIndex > 3)
         scaleValue = 0.0f;

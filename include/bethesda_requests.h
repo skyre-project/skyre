@@ -46,7 +46,7 @@ static_assert(offsetof(Requester, pending) == 0x08, "layout");
 // Tells the game that the request has failed.
 extern "C" void BNETRequester_QueueRequestResponse(bethesda::Requester* self, unsigned requestId, const char* name, unsigned error);  // 1405f6f50
 // Keeps the operation's number until its answer is there.
-extern "C" void sub_1405f7140(bethesda::PendingRequests* pending, unsigned requestId, const char* name, long long operation);
+extern "C" void BNETRequestList_Add(bethesda::PendingRequests* pending, unsigned requestId, const char* name, long long operation);  // 1405f7140
 
 namespace bethesda {
 
@@ -60,7 +60,7 @@ __forceinline long long TrackRequest(Requester* self, unsigned requestId, const 
     if (operation == kNoOperation)
         BNETRequester_QueueRequestResponse(self, requestId, name, kRequestNotStarted);
     else
-        sub_1405f7140(self->Pending(), requestId, name, operation);
+        BNETRequestList_Add(self->Pending(), requestId, name, operation);
     return operation;
 }
 

@@ -1,4 +1,4 @@
-// name: GetOrCreatePerThreadSlot  // src: GUESS (confidence: low) (TlsGetValue fast path, then claims an index, allocates via vfunc+8, records thread id, TlsSetValue)
+// name: SynchronizedQueue::GetThreadInterface  // src: GUESS (confidence: high) (Finds or creates this thread's record of the lock-free queue; push and pop call it first)
 // Per-thread slot lookup: TlsGetValue fast path; on miss claim an index, allocate via vfunc+8, record tid/ptr, TlsSetValue.
 #include <windows.h>
 #include <intrin.h>

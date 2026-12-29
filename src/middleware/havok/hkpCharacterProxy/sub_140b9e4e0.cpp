@@ -212,7 +212,7 @@ extern "C" void hkLifoAllocator_slowBlockFree(void* lifo, char* ptr, int size); 
 extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void* alloc, void* arr, int elemSize);  // 140aa3780
 extern "C" void SortRecordArray(void* collector);  // 140b3a110
-extern "C" void* sub_140b3b520(void* self);
+extern "C" void* hkpCollidable_BoundingVolumeData_ctor(void* self);  // 140b3b520
 extern "C" void hkpWorld_LinearCast(void* world, void* input, void* castIn, void* collA, void* collB);  // 140b59d80
 extern "C" void hkpShapePhantom_SetPosition(void* phantom, const __m128* pos, float t);  // 140b65eb0
 extern "C" unsigned int hkpCharacterProxy_findContact(void* self, void* point, void* manifold);  // 140ba06a0
@@ -225,7 +225,7 @@ extern "C" void hkpCharacterProxy_updateNearTriggerVolumes(void* self, void* ptr
 extern "C" void hkpCharacterProxy_addEntityOrPhantom(void* self, uint64_t body, void* a3, void* a4);  // 140ba1640
 extern "C" char addMaxSlopePlane(float f, void* up, int i, void* arr);  // 140ba1790
 extern "C" void sub_140ba91a0(void* self, void* castIn, void* collA, void* collB);
-extern "C" void sub_140c2cf30(void* simplexIn, void* simplexOut);
+extern "C" void hkSimplexSolverSolve(void* simplexIn, void* simplexOut);  // 140c2cf30
 
 namespace {
 struct TrigArr {
@@ -375,7 +375,7 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
             sub->unk04 = 0x7F00;
             sub->unk08 = 0;
             sub->unk06 = 0xFF;
-            sub_140b3b520(&mem->unk30);
+            hkpCollidable_BoundingVolumeData_ctor(&mem->unk30);
             mem->unk68 = 0xBF800000u;
             ((Struct_140b9e4e0_sub_2*)sub)->unk05 = (uint8_t)(uintptr_t)mem - (uint8_t)(uintptr_t)sub;
             mem->unk21 = 8;
@@ -521,7 +521,7 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
             sIn.up = *(__m128*)&a1->up.x;
             hkpCharacterProxy_fireConstraintsProcessed(a1, &a1->manifold, &sIn);
             sOut.planeInteractions = inter;
-            sub_140c2cf30(&sIn, &sOut);
+            hkSimplexSolverSolve(&sIn, &sOut);
 
             Profile("StApplySurf");
             a1->resolveContacts((char*)a2, a3, (char*)a4, (char*)&a1->manifold);

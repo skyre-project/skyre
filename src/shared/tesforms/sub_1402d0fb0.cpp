@@ -1,4 +1,4 @@
-// name: BSTArray<NiPointer<TESObjectREFR>,BSTArrayHeapAllocator>::~BSTArray<NiPointer<TESObjectREFR>,BSTArrayHeapAllocator>  // src: FO4_PDB (??1?$BSTArray@V?$NiPointer@VTESObjectREFR@@@@VBSTArrayHeapAllocator@@@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 20.8, 7.4 above the next one)
+// name: BSTArray<NiPointer<TESObjectREFR>,BSTArrayHeapAllocator>::~BSTArray  // src: GUESS (confidence: medium) (releases every reference, frees the buffer, sets size to 0; bucket is deleted right after)
 // sub_1402d0fb0 -- dtor of a BSTArray<NiPointer-ish> : release every element (counted sub-object at elem+0x20,
 // low 10 bits = strong count; last release calls its vtable slot 1), then free storage, zero the size, destroy
 // members/base.

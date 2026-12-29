@@ -1,4 +1,4 @@
-// name: BSTEventSource<BSPathEvent>::~BSTEventSource<BSPathEvent>  // src: FO4_PDB (??1?$BSTEventSource@UBSPathEvent@@@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 11.9, 4.6 above the next one)
+// name: BSTEventSource<BSPathEvent>::~BSTEventSource  // src: GUESS (confidence: medium) (frees the sink, pending register and pending unregister arrays; member of BSPathEventManager)
 // Tears down three owned slots at +0x30, +0x18, +0x0 (release-or-clear, then finalize).
 #include "types/BSTEventSource.h"
 #include <windows.h>

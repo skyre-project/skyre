@@ -45,7 +45,7 @@ struct Struct_140d11220_v7 {
 static_assert(sizeof(Struct_140d11220_v7) == 0x18, "Struct_140d11220_v7 layout");
 }
 
-extern "C" void* sub_140d27aa0(void* p);
+extern "C" void* GASGlobalContext_GetGC(void* p);  // 140d27aa0
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** p3, void* p4);  // 140d13210
 extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* p3, long long* p4, unsigned long long p5);  // 140d13360
@@ -64,7 +64,7 @@ extern "C" char* sub_140d11220(Struct_140d11220_p* p, long long** stringContext 
     void* unk08;
     unsigned char flags;
     if (*stringContext)
-        unk08 = sub_140d27aa0(*stringContext);
+        unk08 = GASGlobalContext_GetGC(*stringContext);
     else
         unk08 = 0;
     p->unk08 = unk08;

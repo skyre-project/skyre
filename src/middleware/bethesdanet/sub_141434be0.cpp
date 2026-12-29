@@ -94,8 +94,8 @@ static_assert(sizeof(Struct_141434be0_valueText) == 0x730, "Struct_141434be0_val
 }
 
 extern "C" void SessionTokenRequest_ctor(void* self, const char* path, int zero, void* callback, int flags);  // 14145a330
-extern "C" void sub_1413d4330(void* self, const char* name);
-extern "C" void* sub_141305380(void* session);
+extern "C" void bnet_Request_AddMaskedField_d4330(void* self, const char* name);  // 1413d4330
+extern "C" void* bnet_UserRegistry_FindKey(void* session);  // 141305380
 extern "C" void sub_1413d70e0(void* self, void* value);
 extern "C" void JsonWriter_BeginObject(void* writer);  // 141301070
 extern "C" void JsonWriter_WriteTextMember(void* writer, const char* name, const char* text);  // 14128ab20
@@ -139,9 +139,9 @@ extern "C" Struct_141434be0_request* sub_141434be0(Struct_141434be0_request* sel
                                                    void* callback /* src: GUESS (high) */) {
     SessionTokenRequest_ctor(self, str_createQuickAccount, 0, callback, 0x10);
     self->vtbl = vtbl_141b15f70;
-    sub_1413d4330(self, str_username);
-    sub_1413d4330(self, str_emailAddress);
-    sub_1413d70e0(self, sub_141305380(session.object));
+    bnet_Request_AddMaskedField_d4330(self, str_username);
+    bnet_Request_AddMaskedField_d4330(self, str_emailAddress);
+    sub_1413d70e0(self, bnet_UserRegistry_FindKey(session.object));
 
     void* writer = self->writer;
     JsonWriter_BeginObject(writer);

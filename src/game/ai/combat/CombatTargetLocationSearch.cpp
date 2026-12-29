@@ -450,7 +450,7 @@ extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" float NiPoint3_GetUnclampedZAngleFromVector(float* p);  // 140edbe70
 extern "C" void* BSPathingLocation_ctor_b65c0(void* a1);  // 1411b65c0
-extern "C" char* sub_1411b66b0(char* out, char* src);
+extern "C" char* BSPathingLocation_ctor(char* out, char* src);  // 1411b66b0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" bool BSPathingLocation_GetFastNavMeshTriLocation(unsigned* self, long long* out);  // 1411b6fc0
 extern "C" unsigned char BSPathingLocation_HasNavMeshData(char* a);  // 1411b7080
@@ -536,7 +536,7 @@ struct RayGuard {
 struct BigRayGuard {
     BigCollector col;
     __forceinline BigRayGuard(HitInfo* src) {
-        sub_1411b66b0(col.data, (char*)src);
+        BSPathingLocation_ctor(col.data, (char*)src);
     }
     __forceinline ~BigRayGuard() {
         BSPathingLocation_dtor_b6ab0(col.data);

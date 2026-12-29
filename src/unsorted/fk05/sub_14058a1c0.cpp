@@ -1,4 +1,4 @@
-// name: QuestObjectiveEntry::InitFromRecord  // src: GUESS (confidence: low) (copies name string, flags, shared ptrs and array from source record into display fields; class name )
+// name: MarketplaceContent::UpdateFromUserContent  // src: GUESS (confidence: medium) (copies id, flags, images, price and text of a user content record into the marketplace entry)
 // 2026-11-16 fix: the virtual calls written `(*(R (**)(A))obj->vtbl[N])(..)` / `(*(R (**)(A))(*(void***)obj)[N])(..)` cast the
 // slot VALUE to a pointer-to-function-pointer and dereferenced it once more (call [[vtbl+8N]]); now &slot.
 // retail control-block releases: call [rax] (destroy) / call [rax+8] (delete this).
@@ -125,7 +125,7 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunc
 extern "C" Rec* Rec_ctor_e7ac0(Rec* self, const Rec* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
 extern "C" bool sub_141257a00(char* a, const char* b);
-extern "C" void* sub_14125dfb0(char* self, unsigned long long* out, unsigned int idx);
+extern "C" void* BSPlatform_BSUserContent_GetImage(char* self, unsigned long long* out, unsigned int idx);  // 14125dfb0
 extern "C" void* sub_14125e360(char* a1, void** a2);
 
 extern "C" char vtbl_1417e1408[];
@@ -260,7 +260,7 @@ extern "C" void sub_14058a1c0(MarketplaceContent* content /* src: GUESS (medium)
             Struct_14058a1c0_arr* arr = (Struct_14058a1c0_arr*)&content->unkC8;
             for (unsigned int i = 0; i < count; ++i) {
                 SharedPtr sp;
-                uint64_t* src = (uint64_t*)sub_14125dfb0((char*)record, (unsigned long long*)&sp, i);
+                uint64_t* src = (uint64_t*)BSPlatform_BSUserContent_GetImage((char*)record, (unsigned long long*)&sp, i);
                 unsigned int idx;
                 {
                     IAllocatorFunctor func(((char*)arr));

@@ -1,4 +1,4 @@
-// name: TimerBank::Tick  // src: GUESS (confidence: low) (23 countdown timers with enable flags, each advanced by the frame time; callers pass a frame delta)
+// name: UpdateMarketplaceInputRepeat  // src: GUESS (confidence: medium) (per input flag a timer fires at once, then after first delay and repeat delays; run before MarketplaceMenu input)
 // sub_1415ba6e0: advances a bank of 23 countdown timers by the frame time. A disabled timer is cleared; an idle timer loads its initial
 // value and starts; a running timer counts down and reloads when it reaches zero. Each timer raises its done flag when it starts or reloads.
 

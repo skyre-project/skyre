@@ -77,7 +77,7 @@ struct TmpV {
     ~TmpV() { BSScript_Variable_Cleanup(reinterpret_cast<Variant*>(d)); }
 };
 }
-extern "C" unsigned long long sub_1409fdfd0(unsigned long long* self, unsigned int idx, unsigned int tag);
+extern "C" unsigned long long BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame(unsigned long long* self, unsigned int idx, unsigned int tag);  // 1409fdfd0
 namespace {
 struct Tmp {
     unsigned long long v[3];
@@ -274,7 +274,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_Actor_TESObjectREFRBool(int* c
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a11ac0);
     unsigned varIdx = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)(frame));  // src: GUESS (low)
-    unsigned long long addrValue = sub_1409fdfd0((unsigned long long*)frame, 0, varIdx);  // src: GUESS (low)
+    unsigned long long addrValue = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame((unsigned long long*)frame, 0, varIdx);  // src: GUESS (low)
     bool hasHandle = false;  // src: GUESS (low)
     if (frame->size > 1u) {
         Struct_140a11600_slot* entry = (Struct_140a11600_slot*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, (void*)1, varIdx);  // src: GUESS (low)

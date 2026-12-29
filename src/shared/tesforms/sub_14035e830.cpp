@@ -68,7 +68,7 @@ extern "C" char sub_14035e830(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
                 sub_1401dd470(&refBase->unk30, (char*)(unsigned short)slot2);
                 TESActorBaseData_SetFlagBit((TESActorBaseData*)&refBase->unk30, 0x80, 1, 1);
             }
-            TESContainer* ownerNode = refr->GetCalcLevel();  // src: GUESS (low) (owner lookup result)
+            TESContainer* ownerNode = refr->GetContainer();  // src: GUESS (low) (owner lookup result)
             InventoryChanges* handle = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)refr);  // src: GUESS (low) (handle from refr)
             InventoryChanges* handleObj = handle;  // src: GUESS (low) (handle as pointer)
             if (ownerNode && handle) {

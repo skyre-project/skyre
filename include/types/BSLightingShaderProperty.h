@@ -173,7 +173,7 @@ struct BSLightingShaderProperty : public BSShaderProperty {
     SKD_METHOD BSLightingShaderProperty* Construct();           // sub_141518dd0
     SKD_METHOD void** Destruct();                       // sub_141518fc0
     SKD_METHOD void* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_14151d350
-    SKD_METHOD void FlushPendingFlags();                // sub_141519380
+    SKD_METHOD void ReleaseTechniques();                // sub_141519380
     SKD_METHOD __int64 RegisterFlagVariants(unsigned int flags /* src: GUESS (medium) */); // sub_14151d0d0
     static SKD_METHOD void* FindPerPixelLighting(NiNode* self); // sub_1415199b0
     static SKD_METHOD long long* FindPerPixelLighting_Recurse(NiNode* self_141519a90); // sub_141519a90

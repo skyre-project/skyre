@@ -34,7 +34,7 @@ extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src)
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(void* rec);  // 14125b1d0
 extern "C" void* BSPlatform_ContentId_ContentId_Type2(void* self, void* src);  // 14125b4f0
-extern "C" int* sub_140605370(void* rec, void* buf);
+extern "C" int* GetCreationClubEntryContentId(void* rec, void* buf);  // 140605370
 extern "C" __declspec(dllimport) int _stricmp(const char* a, const char* b);
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_143211bb0[];
@@ -51,7 +51,7 @@ extern "C" char sub_140604670(Struct_140604670_altEntry* query /* src: GUESS (me
     BSPlatform_ContentId_ContentId_Type2(queryCopy, filter);
     int index = 0;  // src: GUESS (medium)
     for (;;) {
-        Struct_140604670_altEntry* entry = (Struct_140604670_altEntry*)sub_140605370(g_BSPlatform_ContentId_4 + (long long)index * 0x98, entryBuf);  // src: GUESS (medium)
+        Struct_140604670_altEntry* entry = (Struct_140604670_altEntry*)GetCreationClubEntryContentId(g_BSPlatform_ContentId_4 + (long long)index * 0x98, entryBuf);  // src: GUESS (medium)
         unsigned int flagsNext = flags | 1;  // src: GUESS (low)
         const char* wantName = str_Empty_19;  // src: GUESS (medium)
         if (query->unk08)
@@ -66,7 +66,7 @@ extern "C" char sub_140604670(Struct_140604670_altEntry* query /* src: GUESS (me
         } else if (!filter) {
             matched = false;
         } else {
-            Struct_140604670_altEntry* altEntry = (Struct_140604670_altEntry*)sub_140605370(g_BSPlatform_ContentId_4 + (long long)index * 0x98, altBuf);  // src: GUESS (medium)
+            Struct_140604670_altEntry* altEntry = (Struct_140604670_altEntry*)GetCreationClubEntryContentId(g_BSPlatform_ContentId_4 + (long long)index * 0x98, altBuf);  // src: GUESS (medium)
             flagsNext |= 2u;
             const char* filterName = str_Empty_19;  // src: GUESS (low)
             char* filterText = ((Struct_140604670_queryCopy*)queryCopy)->unk08;  // src: GUESS (low)

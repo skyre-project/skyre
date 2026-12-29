@@ -1,4 +1,4 @@
-// name: ReleaseRefCountedRecord  // src: GUESS (confidence: low) (interlocked decrement on refcount at +0x0, on last release frees two refcounted children and the 0x1)
+// name: BSTSmartPointerIntrusiveRefCount<SkyrimScript::FragmentSystem::BeginEndFragments>::Release  // src: GUESS (confidence: high) (drops a reference on a record of two fragments, used by the scene phase begin and end functions)
 // sub_1409b8f50: release a refcounted record; on last release drop its two refcounted children
 // (+0x10 then +0x8), each destroyed via sub_140eb1100 on two sub-objects, then free the memory.
 #include <intrin.h>

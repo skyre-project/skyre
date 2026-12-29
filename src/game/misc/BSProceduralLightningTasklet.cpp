@@ -25,7 +25,7 @@ struct EhGuard {
     ~EhGuard() {}
 };
 }
-extern "C" void sub_1410054a0(NiTimeController* p);
+extern "C" void BSProceduralGeometry_Geometry_Clear(NiTimeController* p);  // 1410054a0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
@@ -53,7 +53,7 @@ BSProceduralLightningTasklet* BSProceduralLightningTasklet::DeletingDtor(unsigne
     BSTArrayBase_dtor_e0ca0(&this->unk68.size);
     BSTArrayHeapAllocator_dtor(&this->unk68);
     // +0x28 is the controller buffer block (BSProceduralLightningController::ResetBuffers)
-    sub_1410054a0((NiTimeController*)&this->lightningInstance);
+    BSProceduralGeometry_Geometry_Clear((NiTimeController*)&this->lightningInstance);
     // base-class dtor: BSTaskletData::~BSTaskletData
     this->Destruct();
     if (flags & 1)

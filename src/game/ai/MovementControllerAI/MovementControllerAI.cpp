@@ -519,7 +519,7 @@ __forceinline void spill(char* a1 /* src: GUESS (medium) */, unsigned listOff /*
 }
 extern "C" char DAT_141ac41f0[];
 extern "C" void RecordEntries_Clear(void*);  // 141216810
-extern "C" void sub_141216930(void*);
+extern "C" void BSTSmallArray_MovementControllerAI_ActiveAgentSmartPtr_1_dtor(void*);  // 141216930
 extern "C" void ClearRefcountedSlotArray(void*);  // 1412169e0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
@@ -1286,7 +1286,7 @@ void* MovementControllerAI::DeletingDtor(unsigned int flags /* src: GUESS (mediu
     (*(void**)this) = MovementControllerAI_vftable;
     base->DestroyAllAgents();  // MovementControllerAI::DestroyAllAgents  // src: GUESS (low)
     RecordEntries_Clear(&base->interfaceCapacity);  // RecordEntries::Clear  // src: GUESS (low)
-    sub_141216930(&base->agentCapacity);  // BSTSmallArray::Destroy  // src: GUESS (low)
+    BSTSmallArray_MovementControllerAI_ActiveAgentSmartPtr_1_dtor(&base->agentCapacity);  // BSTSmallArray::Destroy  // src: GUESS (low)
     ClearRefcountedSlotArray(&base->arbiterCapacity);  // ClearRefcountedSlotArray  // src: GUESS (low)
     (*(void**)this) = IMovementControllerRegisterInterface_vftable;
     if ((flags & 1) != 0)
@@ -1518,7 +1518,7 @@ phase3:
         keep2.size = 0;
     }
 done2:
-    sub_141216930(&keep2);
+    BSTSmallArray_MovementControllerAI_ActiveAgentSmartPtr_1_dtor(&keep2);
 }
 done:
     ClearRefcountedSlotArray(&keep);
@@ -1582,7 +1582,7 @@ void** MovementControllerAI::Destruct_141213070() {
         (*(void**)this) = MovementControllerAI_vftable;
         this->DestroyAllAgents();
         RecordEntries_Clear(&this->interfaceCapacity);       // +0x48 member block (RecordEntries::Clear)
-        sub_141216930(&this->agentCapacity);             // +0x30 member block
+        BSTSmallArray_MovementControllerAI_ActiveAgentSmartPtr_1_dtor(&this->agentCapacity);             // +0x30 member block
         ClearRefcountedSlotArray(&this->arbiterCapacity);  // +0x10 member block
         // final vtable: IMovementControllerRegisterInterface
         (*(void**)this) = IMovementControllerRegisterInterface_vftable;

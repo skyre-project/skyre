@@ -38,7 +38,7 @@ struct Struct_14064a760_self {
 static_assert(sizeof(Struct_14064a760_self) == 0xF0, "Struct_14064a760_self layout");
 }
 extern "C" bool FileStreamRequests_Cancel(void* p);  // 1405fe6a0
-extern "C" long long sub_14064ade0(void* p, bool b);
+extern "C" long long BSPlatform_ClearUserContentEntries(void* p, bool b);  // 14064ade0
 
 extern "C" long long sub_14064a760(Struct_14064a760_self* self /* src: GUESS (high) */) {
     long long result;
@@ -54,7 +54,7 @@ extern "C" long long sub_14064a760(Struct_14064a760_self* self /* src: GUESS (hi
         }
     }
     self->unkD4 = 0;
-    result = sub_14064ade0(&self->unkD8, true);
+    result = BSPlatform_ClearUserContentEntries(&self->unkD8, true);
     void* owned = self->unk80;  // src: GUESS (medium)
     if (owned) {
         bool notEmbedded = (char*)owned != (char*)&self->unk48;  // src: GUESS (low)

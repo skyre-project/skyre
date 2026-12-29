@@ -1,4 +1,4 @@
-// name: NotifyWorkAvailable  // src: GUESS (confidence: low) (interlocked-increments a counter at +0x20, then signals a semaphore at +0x10; purpose inferred from )
+// name: hkpRayCastQueryJob::atomicIncrementAndReleaseSemaphore  // src: GUESS (confidence: high) (increments the shared done counter and releases the semaphore when a ray cast query job finishes)
 // sub_141124cc0: increment counter at +0x20 and signal semaphore at +0x10
 #include "types/Struct_141124a70.h"
 #include <intrin.h>

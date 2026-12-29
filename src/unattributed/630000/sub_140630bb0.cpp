@@ -1,4 +1,4 @@
-// name: BSString::AssignEntryList  // src: GUESS (confidence: low) (clears or reuses BSString buffer, appends up to 10 entries with newlines, adds "..." when truncated)
+// name: FormatContentNamesToBSString  // src: GUESS (confidence: medium) (Appends up to ten entry names with line breaks, then dots; callers pass missing or inactive content lists)
 // Formats up to 10 entries of a string array into a BSString, separated by newlines.
 #include <stdint.h>
 #include <stddef.h>

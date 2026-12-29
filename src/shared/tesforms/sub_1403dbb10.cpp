@@ -5,7 +5,7 @@
 struct ConditionEvalContext;
 struct TESForm;
 
-extern "C" unsigned int sub_1403deaf0(ConditionEvalContext* a, TESForm* b);
+extern "C" unsigned int CheckRefAgainstConditionsFunc_operator(ConditionEvalContext* a, TESForm* b);  // 1403deaf0
 
 extern "C" int sub_1403dbb10(clib::BSTArray<void>* list /* src: GUESS (medium) */, ConditionEvalContext* ctx /* src: GUESS (low) */) {
     unsigned count = list->size;  // src: GUESS (medium)
@@ -16,7 +16,7 @@ extern "C" int sub_1403dbb10(clib::BSTArray<void>* list /* src: GUESS (medium) *
     if (cur == end)
         return 1;
     do {
-        int status = sub_1403deaf0(ctx, (TESForm*)*cur);  // src: GUESS (low)
+        int status = CheckRefAgainstConditionsFunc_operator(ctx, (TESForm*)*cur);  // src: GUESS (low)
         if (status != 1)
             return status;  // retail +0x3e jne to the epilogue: rax = the visitor's value
         ++cur;

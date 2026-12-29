@@ -1,4 +1,4 @@
-// name: BSGraphics::DeferredBufferUpdate::Flush  // src: GUESS (confidence: low) (spin-waits on a vtable lock call, then clears per-entry dirty flags and resets the state byte)
+// name: BSGraphics::CollectGPUTimerResults  // src: GUESS (confidence: medium) (waits for the disjoint query, then reads begin and end timestamps of each timer in the frame slot)
 // sub_141015100: clear-flag routine that spin-waits on vtable calls via SwitchToThread and flushes per-entry dirty flags.
 #include <windows.h>
 #include "global_names.h"  // global names

@@ -186,7 +186,7 @@ struct Struct_140824f60_p {
 static_assert(sizeof(Struct_140824f60_p) == 0x8, "Struct_140824f60_p layout");
 }
 extern "C" bool CombatInventory_CheckSlot(void* a1, void* slot);  // 140825220
-extern "C" unsigned sub_140825340(Struct_140825340* owner, BGSEquipSlot* node);
+extern "C" unsigned CombatInventory_GetSlot(Struct_140825340* owner, BGSEquipSlot* node);
 namespace {
 // Struct_140826ba0_form_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140826ba0_form_h {
@@ -264,14 +264,14 @@ static_assert(sizeof(Struct_140826ba0_actor) == 0x200, "Struct_140826ba0_actor l
 }
 extern "C" float CombatUtilities_CalculateItemMaxRange(char* actor, char* form, void* a3);  // 14086afe0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" bool sub_14068ac70(char* actor, char* form, bool a3);
+extern "C" bool Actor_CanUseWeapon(char* actor, char* form, bool a3);  // 14068ac70
 extern "C" void* BGSEquipSlot_GetRightHandSlot(void);  // 14038fa40
 extern "C" void* BGSEquipSlot_GetEitherHandSlot(void);  // 14038fa50
 extern "C" void CombatInventory_AddRangedWeapon(char* a1, char* weapon, TESAmmo* ammo);  // 1408277f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* functor, unsigned cap, unsigned elemSize);  // 140ce0a20
 extern "C" int TESShout_GetHighestVariation(char* shout);  // 140387e20
 extern "C" void BGSDefaultObjectManager_ctor(void* p);  // 14031b830
-extern "C" void sub_14173c080(void);
+extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -672,7 +672,7 @@ bool CombatInventory::CheckSlot(BGSEquipSlot* group /* src: GUESS (medium) */) {
     }
 }
 
-// sub_140825340  name: CombatInventory::GetNodeBitMask  // src: GUESS (confidence: low) (recurses over child array; leaf returns 1<<index found in owner's flat list at +0xe0)
+// sub_140825340  name: CombatInventory::GetSlot  // src: GUESS (confidence: high) (returns the bit of an equip slot's index in the slot list, combining the bits of parent slots)
 // sub_140825340 -- bit mask of `node` in the owner's flat list (a1+0xe0: data +0, count +0x10): a leaf (no children,
 // +0x30 == 0) yields 1 << its index in that list (0 when absent); an inner node ORs the masks of its children
 // (+0x20 array, count +0x30).
@@ -684,14 +684,14 @@ BGSEquipSlot* Child_140825340(BGSEquipSlot* node, unsigned i) {
 }
 
 // body: MUDCRAB (unmapped/support/FreeFunction_825340.cpp)
-unsigned CombatInventory::GetNodeBitMask(BGSEquipSlot* node /* src: GUESS (high) */) {
+unsigned CombatInventory::GetSlot(BGSEquipSlot* node /* src: GUESS (high) */) {
     SKD_FN(140825340);
     Struct_140825340* owner /* src: GUESS (medium) */ = (Struct_140825340*)this;
     unsigned mask = 0;  // src: GUESS (medium)
     if (node->parentSlots.size) {
         // inner node: combine the bits of all children
         for (unsigned i = 0; i < node->parentSlots.size; ++i)  // src: GUESS (high)
-            mask |= GetNodeBitMask(Child_140825340(node, i));
+            mask |= GetSlot(Child_140825340(node, i));
     } else {
         // leaf: the index of this node in the owner's flat list, if it is there
         Struct_140825220* flatList = (Struct_140825220*)owner->unkE0;  // src: GUESS (medium)
@@ -774,7 +774,7 @@ bool CombatInventory::AddItem_140826ba0(char* form /* src: GUESS (high) */) {
             return true;
         case 8: {
             ActorRef who((char*)this->combatController);
-            if (sub_14068ac70(who.actor, form, true) && ((TESObjectWEAP*)form)->formEnchanting) {
+            if (Actor_CanUseWeapon(who.actor, form, true) && ((TESObjectWEAP*)form)->formEnchanting) {
                 void* slot = BGSEquipType_GetEquipSlotForForm(form);
                 if (((((Struct_140826ba0_unk1F8*)(((Struct_140826ba0_actor*)who.actor)->unk1F8))->unk108 >> 0x1e) & 1) && slot == BGSEquipSlot_GetRightHandSlot())
                     slot = BGSEquipSlot_GetEitherHandSlot();
@@ -799,7 +799,7 @@ bool CombatInventory::AddItem_140826ba0(char* form /* src: GUESS (high) */) {
             crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
             if (Papyrus_ObjectReference_Say_guard == -1) {
                 BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-                crt_atexit(sub_14173c080);
+                crt_atexit(DestroyDefaultObjectManagerAtExit);
                 crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
             }
         }

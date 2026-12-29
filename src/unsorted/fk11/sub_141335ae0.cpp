@@ -1,4 +1,4 @@
-// name: FaceGenKeyframeMultiple::FaceGenKeyframeMultiple  // src: GUESS (confidence: low) (constructor returning this; builds BSFixedString name, two arrays, and a morph-name list from a3)
+// name: bnet::Mods::PagedSearch::PagedSearch  // src: GUESS (confidence: medium) (constructor of a search with pages: text, page size and the two result arrays)
 // Reconstruct sub_141335ae0: BNet / FixedVector & BSTArray composite constructor
 #include <stdint.h>
 #include <stddef.h>

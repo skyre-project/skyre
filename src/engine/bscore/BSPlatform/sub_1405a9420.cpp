@@ -65,9 +65,9 @@ extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void BSString_Clear(void* self);  // 14010c3b0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void FreeBlockAndNull(void* self);  // 14010d6a0
-extern "C" void sub_140588950(void* byValueCopy, void* out);
+extern "C" void GetContentIdPath(void* byValueCopy, void* out);  // 140588950
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* value);  // 14011a950
-extern "C" void sub_1415bb460(unsigned int event, void* arguments, unsigned int unk);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int event, void* arguments, unsigned int unk);  // 1415bb460
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 
@@ -124,14 +124,14 @@ extern "C" bool sub_1405a9420(Struct_1405a9420_sharedEvent* event /* src: GUESS 
     copy.second.data = nullptr;
     copy.second.unk08 = 0;
     BSString_Set_0d710(&copy.second, OrEmpty(content.second.data), 0);
-    sub_140588950(&copy, &text);
+    GetContentIdPath(&copy, &text);
 
     Struct_1405a9420_string* argument = &text;
     Struct_1405a9420_vector arguments;
     arguments.first = nullptr;
     _mm_storeu_si128((__m128i*)&arguments.last, _mm_setzero_si128());
     vector_void_ptr_Emplace_reallocate(&arguments, nullptr, &argument);
-    sub_1415bb460(8, &arguments, dispatchFlag);
+    BSPlatform_DispatchListenerEvent(8, &arguments, dispatchFlag);
     FreeVector(arguments);
 
     FreeBlockAndNull(&text);

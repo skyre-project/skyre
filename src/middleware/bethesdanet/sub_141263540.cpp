@@ -1,4 +1,4 @@
-// name: bnet::ModRecord_CopyConstruct  // src: GUESS (confidence: low) (copies the strings and numbers of a record into new memory)
+// name: bnet::Catalog::CurrencyInfo::CurrencyInfo  // src: GUESS (confidence: high) (copies texts at 0, 30, 68 and the number at 60, the layout ConvertCurrencyInfo fills; the price's currency)
 
 namespace {
 // Struct_141263540_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)

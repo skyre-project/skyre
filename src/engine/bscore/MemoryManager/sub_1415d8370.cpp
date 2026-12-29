@@ -1,4 +1,4 @@
-// name: BufferedReader::MatchSignature8  // src: GUESS (confidence: low) (8-byte compare loop over buffered stream)
+// name: stbi__check_png_header  // src: GUESS (confidence: high) (stb_image: compares the next eight bytes with the PNG signature)
 // sub_1415d8370 -- buffered stream reader: read 8 bytes (refilling the buffer through the callback at +0x10) and compare them with
 // an 8-byte signature table; returns 1 when all match.
 #include "types/Struct_1415d5db0.h"

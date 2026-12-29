@@ -1,4 +1,4 @@
-// name: bnet::Entitlements::CombinedItem::~CombinedItem  // src: GUESS (confidence: low) (release four owned slots (free-fn via DAT_370 when DAT_368 set), call bnet::Entitlements::CatalogPart::~CatalogPart on +0x70)
+// name: bnet::Entitlements::CombinedItem::~CombinedItem  // src: GUESS (confidence: medium) (destroys one 0x760-byte item of the vector that the ListCombinedRequest answer fills)
 // sub_1413cf970: release four owned slots (free-fn via DAT_370 when DAT_368 set), call sub_1413cfa80 on +0x70.
 #include "global_names.h"  // global names
 

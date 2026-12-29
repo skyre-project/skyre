@@ -52,11 +52,11 @@ static_assert(sizeof(Struct_141599310_self) == 0x120, "Struct_141599310_self lay
 }
 extern "C" BSSysInfoSystemUtility* BSSysInfoSystemUtility_QInstance(int a);  // 14159dfc0
 extern "C" void BSSysInfoSystemUtility_Destroy(BSSysInfoSystemUtility* a);  // 14159e080
-extern "C" BSDiscBootSystemUtility* sub_14159efb0(void);
-extern "C" void* sub_14159db80(void);
+extern "C" BSDiscBootSystemUtility* BSDiscBootSystemUtility_QInstance(void);  // 14159efb0
+extern "C" void* BSSystemUtilitiesStrings_QInstance(void);  // 14159db80
 extern "C" BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 extern "C" void sub_141599b80(BSGameDataSystemUtility* a);
-extern "C" BSCacheDriveSystemUtility* sub_14159edf0(void);
+extern "C" BSCacheDriveSystemUtility* BSCacheDriveSystemUtility_QInstance(void);  // 14159edf0
 extern "C" void BSCacheDriveSystemUtility_Destroy(BSCacheDriveSystemUtility* a);  // 14159ef00
 struct BSCacheDriveSystemUtility_141599110;
 struct BSGameDataSystemUtility;
@@ -172,15 +172,15 @@ long long BSSystemUtility::Destroy_141599310() {
     Struct_141599310_self* self /* src: GUESS (medium) */ = (Struct_141599310_self*)this;
     BSSysInfoSystemUtility* ctx = BSSysInfoSystemUtility_QInstance((int)self);  // src: GUESS (low)
     BSSysInfoSystemUtility_Destroy(ctx);
-    BSDiscBootSystemUtility* step3 = sub_14159efb0();  // src: GUESS (low)
+    BSDiscBootSystemUtility* step3 = BSDiscBootSystemUtility_QInstance();  // src: GUESS (low)
     step3->Destroy();
     BSWin32SaveDataSystemUtility* utility = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium) singleton accessor
     utility->Unk_04();
-    void* step6 = sub_14159db80();  // src: GUESS (low)
+    void* step6 = BSSystemUtilitiesStrings_QInstance();  // src: GUESS (low)
     (*(void (**)(void*))(*(char**)step6 + 0x10))(step6);
     BSGameDataSystemUtility* step8 = BSGameDataSystemUtility_QInstance();  // src: GUESS (low)
     sub_141599b80(step8);
-    BSCacheDriveSystemUtility* step9 = sub_14159edf0();  // src: GUESS (low)
+    BSCacheDriveSystemUtility* step9 = BSCacheDriveSystemUtility_QInstance();  // src: GUESS (low)
     BSCacheDriveSystemUtility_Destroy(step9);
     // reset the component's state block before the tail call
     memset(&self->unk60, 0, 0x80);
@@ -202,14 +202,14 @@ __int64 BSSystemUtility::Initialize(const char* name /* src: GUESS (medium) */, 
     Struct_141599110_self* self = (Struct_141599110_self*)objectAddr;
     void* obj;
     BSSysInfoSystemUtility_Destroy(BSSysInfoSystemUtility_QInstance(0x768));
-    obj = sub_14159efb0();
+    obj = BSDiscBootSystemUtility_QInstance();
     ((BSDiscBootSystemUtility*)obj)->Destroy();  // class: GUESS (confidence: medium) (read, not recorded)
     obj = BSWin32SaveDataSystemUtility::GetSingleton();
     ((BSSaveDataSystemUtility*)obj)->Unk_04();  // class: GUESS (confidence: medium) (read, not recorded)
-    obj = sub_14159db80();
+    obj = BSSystemUtilitiesStrings_QInstance();
     ((BSSystemUtilitiesStrings*)obj)->Destroy();  // class: GUESS (confidence: medium) (read, not recorded)
     sub_141599b80(BSGameDataSystemUtility_QInstance());
-    ((void (*)(BSCacheDriveSystemUtility_141599110* a))BSCacheDriveSystemUtility_Destroy)(((BSCacheDriveSystemUtility_141599110 * (*)()) sub_14159edf0)());
+    ((void (*)(BSCacheDriveSystemUtility_141599110* a))BSCacheDriveSystemUtility_Destroy)(((BSCacheDriveSystemUtility_141599110 * (*)()) BSCacheDriveSystemUtility_QInstance)());
     ((void* (*)(void*, int, unsigned long long))crt_memset)(&self->unk60, 0, 0x80);
     self->unk11C = 0;
     self->unk118 = 0;
@@ -232,13 +232,13 @@ __int64 BSSystemUtility::Initialize(const char* name /* src: GUESS (medium) */, 
     self->unkE8 = ctx8;
     BSSysInfoSystemUtility_Initialize((BSSysInfoSystemUtility*)((void* (*)(void))BSSysInfoSystemUtility_QInstance)());
     BSGameDataSystemUtility_QInstance()->PreReleaseAndRelease();
-    obj = sub_14159efb0();
+    obj = BSDiscBootSystemUtility_QInstance();
     ((void (*)(void*, long long, unsigned int, unsigned int))(*(const BSDiscBootSystemUtility_vtbl**)obj)->Initialize)(obj, extra3, flags, mode);  // class: GUESS (confidence: medium) (read, not recorded)
     obj = BSWin32SaveDataSystemUtility::GetSingleton();
     ((BSSaveDataSystemUtility*)obj)->Unk_03();  // class: GUESS (confidence: medium) (read, not recorded)
-    obj = sub_14159db80();
+    obj = BSSystemUtilitiesStrings_QInstance();
     ((BSSystemUtilitiesStrings*)obj)->Initialize();  // class: GUESS (confidence: medium) (read, not recorded)
-    BSCacheDriveSystemUtility_Initialize(((BSCacheDriveSystemUtility_141599110 * (*)()) sub_14159edf0)(), flag);
+    BSCacheDriveSystemUtility_Initialize(((BSCacheDriveSystemUtility_141599110 * (*)()) BSCacheDriveSystemUtility_QInstance)(), flag);
     s64 dispatchResult /* src: GUESS (low) */ = ((__int64 (*)(void*, const char*, __int64, unsigned int, unsigned char, unsigned char))(*(const BSSystemUtility_vtbl**)self)->Unk_05)(self, name, extra3, flags, mode, flag);  // class: GUESS (confidence: medium) (read, not recorded)
     return dispatchResult;  // src: GUESS (low)
 }

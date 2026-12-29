@@ -69,7 +69,7 @@ extern "C" char DAT_14207bf48[];
 extern "C" int DebugPrintf(char* Format, ...);  // 14031c530
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* BGSAudio_GetSoundDescriptor_59a10(unsigned a1);  // 140559a10
-extern "C" char* sub_14031c080();
+extern "C" char* DefaultObjectsReadyEvent_QEventSource();  // 14031c080
 extern "C" void BSTEventSource_Event_SendEvent_1be40(char* a, char* b);  // 14031be40
 extern "C" char DAT_141830808[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -255,7 +255,7 @@ void BGSDefaultObjectManager::InitItemImpl(Opaque_14031bad0_arg2* arg2 /* src: G
       ++doneFlag;
     } while (index < 0x174);
     TESForm_SetInitialized((char*)self, (char*)1);
-    char* label = sub_14031c080();  // src: GUESS (low) (string returned for final call)
+    char* label = DefaultObjectsReadyEvent_QEventSource();  // src: GUESS (low) (string returned for final call)
     char scratch;  // src: GUESS (low) (out-buffer for sub_14031be40)
     BSTEventSource_Event_SendEvent_1be40(label, &scratch);
   }
@@ -272,7 +272,7 @@ BGSDefaultObjectManager* BGSDefaultObjectManager::DeletingDtor(unsigned int flag
     return this;
 }
 
-// sub_14031c080  name: BGSDefaultObjectManager::GetStaticTable  // src: GUESS (confidence: low) (thread-local guard then one-time construction of static sub-objects, atexit teardown, returns static)
+// sub_14031c080  name: DefaultObjectsReadyEvent::QEventSource  // src: LE_MAP (matched by reading the code, confidence: high: static event source notified after InitItemImpl, UIBlurManager registers there; LE map)
 // sub_14031c080: function-local static init guard (TLS epoch check), constructs static sub-objects, returns &DAT_1431df5a0
 // static
 char* BGSDefaultObjectManager::GetStaticTable() {

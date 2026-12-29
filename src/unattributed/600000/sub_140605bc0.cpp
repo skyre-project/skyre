@@ -1,4 +1,4 @@
-// name: ScriptDelegate::MoveAssign  // src: GUESS (confidence: low) (moves two callable slots from sources into self, resets self state, destroys source slots)
+// name: DownloadAll::SetCallbacks  // src: GUESS (confidence: medium) (Copies two std::function arguments into the DownloadAll object, refreshes its texts, destroys the arguments)
 // Moves two held callable slots from srcA/srcB into self (+0x8 / +0x48 lists), clears self state, then destroys the source slots.
 #include "public_slots.h"
 #include "types/Struct_140605670.h"
@@ -17,8 +17,8 @@ struct Struct_140605bc0_slotListA {
 static_assert(sizeof(Struct_140605bc0_slotListA) == 0x40, "Struct_140605bc0_slotListA layout");
 }
 
-extern "C" void sub_1406075d0(void* dst, void* src);
-extern "C" void sub_140607640(void* dst, void* src);
+extern "C" void std_Func_class_Reset_move_075d0(void* dst, void* src);  // 1406075d0
+extern "C" void std_Func_class_Reset_move_07640(void* dst, void* src);  // 140607640
 extern "C" long long sub_140606460(Struct_140605670* self);
 
 namespace {
@@ -74,8 +74,8 @@ extern "C" long long sub_140605bc0(Struct_140605670* self /* src: GUESS (medium)
             held = nullptr;
         }
     }
-    sub_1406075d0(tmpBuf, slotListA);
-    sub_1406075d0(slotListA, tmpBuf2);
+    std_Func_class_Reset_move_075d0(tmpBuf, slotListA);
+    std_Func_class_Reset_move_075d0(slotListA, tmpBuf2);
     if (disposeLater) {
         destroy_slot(disposeLater, tmpBuf2);
     }
@@ -114,8 +114,8 @@ LABEL_15:
             held = nullptr;
         }
     }
-    sub_140607640(tmpBuf, &self->unk48[0]);
-    sub_140607640(&self->unk48[0], tmpBuf2);
+    std_Func_class_Reset_move_07640(tmpBuf, &self->unk48[0]);
+    std_Func_class_Reset_move_07640(&self->unk48[0], tmpBuf2);
     if (disposeLater) {
         destroy_slot(disposeLater, tmpBuf2);
     }

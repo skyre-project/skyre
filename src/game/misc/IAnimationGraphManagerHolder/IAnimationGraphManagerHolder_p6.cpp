@@ -24,15 +24,15 @@ struct Struct_1405537e0_entry {
 };
 static_assert(sizeof(Struct_1405537e0_entry) == 0x110, "Struct_1405537e0_entry layout");
 }
-extern "C" void BSTArrayBase_ctor(void*);  // BSTArrayBase ctor
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // BSTArrayBase dtor
-extern "C" void BSTArrayBase_InitialReserve(void*, void*, unsigned, unsigned);  // reserve
-extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, unsigned);
-extern "C" void BSScrapArrayAllocator_Deallocate(void*);  // scrap allocator free
-extern "C" bool BShkbAnimationGraph_InitImpl(void*, const char*, bool);
+extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970: BSTArrayBase ctor
+extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0: BSTArrayBase dtor
+extern "C" void BSTArrayBase_InitialReserve(void*, void*, unsigned, unsigned);  // 140ce09f0: reserve
+extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, unsigned);  // 140ce0a20
+extern "C" void BSScrapArrayAllocator_Deallocate(void*);  // 140ce11f0: scrap allocator free
+extern "C" bool BShkbAnimationGraph_InitImpl(void*, const char*, bool);  // 140bcd240
 extern "C" void sub_140bc0b20(void*, void*);
-extern "C" void sub_140554060(void*, void*);
-extern "C" void BSAnimationGraphManager_Activate(void*);
+extern "C" void IAnimationGraphManagerHolder_SetAnimationGraphManager(void*, void*);  // 140554060
+extern "C" void BSAnimationGraphManager_Activate(void*);  // 140bc0480
 extern "C" extern char DAT_1417efb40[];  // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::vftable
 extern "C" extern char DAT_1417e1408[];  // BSTArrayBase::IAllocatorFunctor::vftable
 extern "C" extern char DAT_141b58020[];  // ""
@@ -146,7 +146,7 @@ bool IAnimationGraphManagerHolder::CreateAnimationGraphManager_1405537e0(void* s
         extra.reserve(0x40);
         if (CallSlot<bool>(&IAnimationGraphManagerHolder_vtbl::CreateAnimationChannels, ((Loader*)this), &extra) && group.p) sub_140bc0b20(group.p, &extra);  // class: GUESS (confidence: medium) (read, not recorded)
         CallSlot<void>(&IAnimationGraphManagerHolder_vtbl::PostCreateAnimationGraphManager, ((Loader*)this), &group);  // class: GUESS (confidence: medium) (read, not recorded)
-        sub_140554060(((Loader*)this), &group);
+        IAnimationGraphManagerHolder_SetAnimationGraphManager(((Loader*)this), &group);
         BSAnimationGraphManager_Activate(group.p);
         ok = true;
     }

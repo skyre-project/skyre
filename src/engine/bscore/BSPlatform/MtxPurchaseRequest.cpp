@@ -51,24 +51,24 @@ struct SP {
     void* ctrl;
 };
 }
-extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);
-extern "C" Buf* FixedString_Append_8b8d0(Buf* self, const char* s);
-extern "C" void* JsonWriter_ctor_ffec0(char* self);
-extern "C" void* JsonText_FromUInt64(void* a1, unsigned long long a2, void* a3, void* a4);
-extern "C" void JsonWriter_WriteKey(void* out, const void* mid);
-extern "C" void JsonWriter_BeginMember(char* self);
-extern "C" void JsonWriter_BeginObject(char* self);
-extern "C" void JsonWriter_EndObject(Q* self);
-extern "C" unsigned long long* FixedString_assign_Move_28600(unsigned long long* a1, unsigned long long* a2);
-extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);
-extern "C" void* bnet_Request_AddAgentHeader_73540(char* a1);
-extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);
-extern "C" void* sub_1413d3e40(void* a1);
-extern "C" void* bnet_Request_AddNumberHeader(void* a1);
-extern "C" long long sub_1413d3f00(void* a1, SP* a2);
-extern "C" void bnet_Request_AddStandardHeaders(void* req);
-extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);
-extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);
+extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
+extern "C" Buf* FixedString_Append_8b8d0(Buf* self, const char* s);  // 14128b8d0
+extern "C" void* JsonWriter_ctor_ffec0(char* self);  // 1412ffec0
+extern "C" void* JsonText_FromUInt64(void* a1, unsigned long long a2, void* a3, void* a4);  // 1413003d0
+extern "C" void JsonWriter_WriteKey(void* out, const void* mid);  // 1413005b0
+extern "C" void JsonWriter_BeginMember(char* self);  // 1413006c0
+extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
+extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
+extern "C" unsigned long long* FixedString_assign_Move_28600(unsigned long long* a1, unsigned long long* a2);  // 141328600
+extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
+extern "C" void* bnet_Request_AddAgentHeader_73540(char* a1);  // 141373540
+extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
+extern "C" void* bnet_Request_AddGameSessionHeader(void* a1);  // 1413d3e40
+extern "C" void* bnet_Request_AddNumberHeader(void* a1);  // 1413d3e90
+extern "C" long long bnet_Request_AddPersistentUserIdHeader(void* a1, SP* a2);  // 1413d3f00
+extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
+extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
+extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  // 1413d48b0
 extern "C" char vtbl_141afa730[];
 extern "C" char vtbl_141b018b0[];
 extern "C" long long DAT_143356368;
@@ -170,7 +170,7 @@ void* MtxPurchaseRequest::Construct_1413a0860(void* a2__p, uint64_t* entry /* sr
     }
 
     bnet_Request_AddNumberHeader(owner);
-    sub_1413d3e40(owner);
+    bnet_Request_AddGameSessionHeader(owner);
 
     {
         SP sessionRef = {nullptr, nullptr};
@@ -181,7 +181,7 @@ void* MtxPurchaseRequest::Construct_1413a0860(void* a2__p, uint64_t* entry /* sr
         }
         sessionRef.p = clientPtr->p;
         sessionRef.ctrl = c;
-        sub_1413d3f00(owner, &sessionRef);
+        bnet_Request_AddPersistentUserIdHeader(owner, &sessionRef);
     }
 
     bnet_Request_AddHeader_d4050(owner, "application/json");

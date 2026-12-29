@@ -66,13 +66,13 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420bca38[];
-extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-extern "C" void operator_delete_sized(void* p, unsigned size);
-extern "C" char sub_1409cb510(char* self, int* key, void** out);
-extern "C" bool BSTScatterTable_InsertOrAssign_ca870(char* self, int* key, void** out, void** out2);
+extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" void operator_delete_sized(void* p, unsigned size);  // 1415a743c
+extern "C" char SkyrimScript_QuestCallbackMgr_GetQuestStageCallbacks(char* self, int* key, void** out);  // 1409cb510
+extern "C" bool BSTScatterTable_InsertOrAssign_ca870(char* self, int* key, void** out, void** out2);  // 1409ca870
 extern "C" unsigned char sub_1409c88f0(void* obj, unsigned a, unsigned b, unsigned long long c);
-extern "C" void ScatterTable_Clear_cae60(void* p);
+extern "C" void ScatterTable_Clear_cae60(void* p);  // 1409cae60
 // 1409cae60
 namespace {
 struct Guard {
@@ -96,7 +96,7 @@ long long GameScript__QuestCallbackMgr::WaitForQuestStage(int key /* src: GUESS 
     Struct_1409c6480_found* found = nullptr;  // src: GUESS (medium) refcounted entry lookup result
     int keyCopy = key;  // src: GUESS (medium) key copy passed by address
     unsigned int arg3Copy = stageIndex;  // src: GUESS (low) copy of stageIndex
-    char hit = sub_1409cb510((char*)&self->questStageCallbacks, &keyCopy, (void**)&found);  // src: GUESS (low)
+    char hit = SkyrimScript_QuestCallbackMgr_GetQuestStageCallbacks((char*)&self->questStageCallbacks, &keyCopy, (void**)&found);  // src: GUESS (low)
     long* entry = &found->unk00;  // src: GUESS (medium) current entry
     if (hit && found)
         goto LABEL_20;

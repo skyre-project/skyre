@@ -204,7 +204,7 @@ extern "C" BSWin32TaskletManager* BSTaskletManager_DestroyTaskGroup(BSWin32Taskl
 extern "C" void* BSTaskletManager_QInstance(void);  // 140ec3870
 extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHolder);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void sub_1410054a0(NiTimeController* self);
+extern "C" void BSProceduralGeometry_Geometry_Clear(NiTimeController* self);  // 1410054a0
 extern "C" void NiTimeController_dtor_f82c0(void** self) noexcept;  // 140ef82c0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr /* src: GUESS (low) */, unsigned long long size /* src: GUESS (low) */, unsigned long long count /* src: GUESS (low) */, void (*dtor)(void*) /* src: GUESS (low) */);  // 1415a7e5c
 namespace {
@@ -291,7 +291,7 @@ struct SubF8 {
 struct MemberA8Base {
     char data[0x40];
     __forceinline ~MemberA8Base() noexcept {
-        sub_1410054a0((NiTimeController*)data);
+        BSProceduralGeometry_Geometry_Clear((NiTimeController*)data);
     }
 };
 
@@ -569,7 +569,7 @@ void BSProceduralLightningController::Destruct_140ffcd80() {
         BSTArrayBase_dtor_e0ca0(&base->unkA0[11]);
     }
     BSTArrayHeapAllocator_dtor(&base->unkA0[9]);
-    sub_1410054a0((NiTimeController*)&base->unkA0[1]);
+    BSProceduralGeometry_Geometry_Clear((NiTimeController*)&base->unkA0[1]);
     NiRefObject* rcA0 = (NiRefObject*)base->unkA0[0];  // src: GUESS (low) (refcounted, release on last ref)
     if (rcA0 && _InterlockedExchangeAdd((volatile long*)&rcA0->_refCount, -1) == 1)
         rcA0->DeleteThis();

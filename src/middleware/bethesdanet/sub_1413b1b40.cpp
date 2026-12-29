@@ -62,9 +62,9 @@ extern "C" void DestroyObject_b2110(void*** a);  // 1413b2110
 extern "C" void* bnet_DeleteObject_0b720(void* a1);  // 14130b720
 extern "C" void* bnet_Session_ExternalAuthRequest_ctor(void* a1, void* a2, void* a3, void* a4);  // 141435330
 extern "C" void bnet_DeleteSessionTokenRequest_b1960(char* a1);  // 1413b1960
-extern "C" void** sub_1413e55a0(void** out, void** target, void* arg);
+extern "C" void** bnet_MakeHttpTask(void** out, void** target, void* arg);  // 1413e55a0
 extern "C" long long* bnet_unknown_GetShared(void* self, void* out);  // 141305a60
-extern "C" void sub_141382d60(char* thisAdj, void* h);
+extern "C" void bnet_TaskList_AddTask(char* thisAdj, void* h);  // 141382d60
 
 namespace {
 struct Pair {
@@ -136,7 +136,7 @@ extern "C" char* sub_1413b1b40(Struct_1413b1b40_a1* self, void** a2, void* a3, l
     long long unusedTask = 0, unusedDeleter = 0;
     (void)unusedTask;
     (void)unusedDeleter;
-    void** httpTask = sub_1413e55a0((void**)&v27, (void**)&v21, 0);
+    void** httpTask = bnet_MakeHttpTask((void**)&v27, (void**)&v21, 0);
     Pair taskHolder;
     taskHolder.obj = httpTask[0];
     taskHolder.fn = (void (*)(void*))httpTask[1];
@@ -151,7 +151,7 @@ extern "C" char* sub_1413b1b40(Struct_1413b1b40_a1* self, void** a2, void* a3, l
         v26.fn = taskHolder.fn;
         taskHolder.obj = 0;
         taskHolder.fn = 0;
-        sub_141382d60((char*)&self->unk18, &v26);
+        bnet_TaskList_AddTask((char*)&self->unk18, &v26);
         if (taskHolder.fn) {
             taskHolder.fn(taskHolder.obj);
             taskHolder.obj = 0;

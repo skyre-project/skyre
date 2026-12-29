@@ -12,8 +12,8 @@ static_assert(sizeof(Struct_140581ba0_args) == 0x8, "Struct_140581ba0_args layou
 
 extern "C" unsigned int GetSetting_bCheckForMissingContentOnStartup_Gameplay();  // 140623d80
 extern "C" void SetSetting_bCheckForMissingContentOnStartup_Gameplay(unsigned char a);  // 140623d90
-extern "C" void sub_14095b0d0(char a1);
-extern "C" void sub_140581b00(char a, unsigned int b);
+extern "C" void SetMenuMusicEnabled(char a1);  // 14095b0d0
+extern "C" void BSPlatform_DispatchBoolEvent(char a, unsigned int b);  // 140581b00
 extern "C" unsigned char DAT_1420b4298;
 
 extern "C" void sub_140581ba0(int opcode /* src: GUESS (low) */, Struct_140581ba0_args* args /* src: GUESS (low) */) {
@@ -24,7 +24,7 @@ extern "C" void sub_140581ba0(int opcode /* src: GUESS (low) */, Struct_140581ba
     opcode -= 1;
     if (opcode == 0) {
         bMusicOn_CreationsMenu = *(unsigned char*)args->unk00 != 0;
-        sub_14095b0d0(bMusicOn_CreationsMenu);
+        SetMenuMusicEnabled(bMusicOn_CreationsMenu);
         goto L8;
     }
     opcode -= 1;
@@ -38,9 +38,9 @@ extern "C" void sub_140581ba0(int opcode /* src: GUESS (low) */, Struct_140581ba
     }
 L26: {
     unsigned char result = GetSetting_bCheckForMissingContentOnStartup_Gameplay();  // src: GUESS (low)
-    sub_140581b00(result, 0x12);
+    BSPlatform_DispatchBoolEvent(result, 0x12);
 }
     return;
 L8:
-    sub_140581b00(bMusicOn_CreationsMenu, 0x11);
+    BSPlatform_DispatchBoolEvent(bMusicOn_CreationsMenu, 0x11);
 }

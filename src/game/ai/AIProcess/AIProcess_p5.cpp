@@ -315,7 +315,7 @@ extern "C" float TESPackage_GetPackageRadiusActorToRefTarget(long long param_1, 
 extern "C" bool Actor_RefreshEquippedActorValueCharge_a58b0(Actor* self, TESObjectREFR* a, float f, Opaque_1406a58b0_loc* d);
 extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* p1, Actor* p2, Actor* p3, long long p4);  // 1406f5520
 extern "C" void AIProcess_ClearTarget_MiddleHigh(char* self);  // 140720580
-extern "C" void sub_140741580(char* a);
+extern "C" void PlayerCharacter_InterruptSleep(char* a);  // 140741580
 extern "C" float DAT_141b5bf7c;
 extern "C" unsigned int DAT_14219e55c;
 namespace {
@@ -829,7 +829,7 @@ __forceinline void ResetHigherProcess(AIProcess* process, Actor* actor) {
 }
 }
 struct IAnimationGraphManagerHolder;
-extern "C" void sub_1406b7c40(IAnimationGraphManagerHolder*, void*);
+extern "C" void IAnimationGraphManagerHolder_HasRagdoll(IAnimationGraphManagerHolder*, void*);  // 1406b7c40
 extern "C" void DoGetUp(Actor*, unsigned char);  // 140735c20
 struct AIProcess;
 struct Actor;
@@ -1589,7 +1589,7 @@ bool AIProcess::ProcessActivate_Low(Actor* subjectActor /* src: GUESS (low) */, 
             bool ok = PlayerCharacter_IsSleepingorResting((char*)playerPtr);
             playerPtr = ((PlayerCharacter*)g_pPlayer);
             if (ok && ((uint8_t)playerPtr->playerFlags.escaping & 2) == 0) {
-                sub_140741580((char*)playerPtr);
+                PlayerCharacter_InterruptSleep((char*)playerPtr);
                 return false;
             }
         }
@@ -1642,7 +1642,7 @@ bool AIProcess::ProcessActivate_Low(Actor* subjectActor /* src: GUESS (low) */, 
     if (targetRef == playerCopy && PlayerCharacter_IsSleepingorResting((char*)playerCopy)) {
         playerCopy = ((PlayerCharacter*)g_pPlayer);
         if (((uint8_t)playerCopy->playerFlags.escaping & 2) == 0) {
-            sub_140741580((char*)playerCopy);
+            PlayerCharacter_InterruptSleep((char*)playerCopy);
             return false;
         }
     }
@@ -2056,9 +2056,9 @@ bool AIProcess::HasValidAnimatedHandIndex() {
     return obj && (short)obj->requestedRightHandEquipType != -1;
 }
 
-// sub_1406f3110  name: AIProcess::AddToSmallArray  // src: GUESS (confidence: low) (appends *srcValue into a BSTSmallArray at this->[0x10]+0x400, growing via ReserveSlot)
+// sub_1406f3110  name: AIProcess::QueueAnimationAction  // src: GUESS (confidence: high) (Appends a default object action number to queuedAnimationActions of the high process)
 // sub_1406f3110: insert *a2 into small-array slot at this->[0x10]+0x400 (grow via sub_140ce0a20)
-void AIProcess::AddToSmallArray(unsigned* srcValue /* src: GUESS (high) */) {
+void AIProcess::QueueAnimationAction(unsigned* srcValue /* src: GUESS (high) */) {
     SKD_FN(1406f3110);
     try {
         HighProcessData* subBlock = this->high;  // src: GUESS (medium) (pointer at this+0x10)
@@ -2299,10 +2299,10 @@ HighProcessData* AIProcess::QueueDeathDialogue(Actor* apActor /* name src: FO4_P
     return high;
 }
 
-// sub_1406f4be0  name: AIProcess::GetCurrentDialogueRef  // src: GUESS (confidence: low) (copies a refcounted pointer from high-process +0x360 into out param; callers are dialogue and sound )
+// sub_1406f4be0  name: AIProcess::GetGreetingInfo  // src: GUESS (confidence: medium) (Returns the counted DialogueItem greetTopic of the high process; callers read the response being spoken)
 // sub_1406f4be0: *a2 = a1->+0x10->+0x360 (counted pointer, refcount at +0 incremented for the stored copy); a temp
 // reference taken on the way is released again. Returns a2.
-volatile long** AIProcess::GetCurrentDialogueRef(volatile long** outRef /* src: GUESS (medium) */) {
+volatile long** AIProcess::GetGreetingInfo(volatile long** outRef /* src: GUESS (medium) */) {
     SKD_FN(1406f4be0);
     HighProcessData* highData = this->high;  // src: GUESS (medium)
     volatile long* refPtr = 0;  // src: GUESS (medium)
@@ -2481,7 +2481,7 @@ void AIProcess::GetUpFromKnock(Actor* obj /* src: GUESS (low) */) {
     PackageProcedureContext* ctx /* src: GUESS (low) */ = (PackageProcedureContext*)this;
     unsigned char scratch[24];  // src: GUESS (medium) only scratch[0] is used as an out-byte
     scratch[0] = 0;
-    sub_1406b7c40(&static_cast<IAnimationGraphManagerHolder&>(*obj), scratch);
+    IAnimationGraphManagerHolder_HasRagdoll(&static_cast<IAnimationGraphManagerHolder&>(*obj), scratch);
     DoGetUp(obj, scratch[0]);
 }
 

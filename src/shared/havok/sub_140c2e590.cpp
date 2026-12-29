@@ -1,4 +1,4 @@
-// name: bhkWorld::InitWorldSubsystems  // src: GUESS (confidence: low) (sequential setup calls on one state object, invoked from bhkWorld::Unk_2E, registers callbacks)
+// name: hkpAgentRegisterUtil::registerAllAgents  // src: LE_MAP (matched by reading the code, confidence: high: registers every agent family with one collision dispatcher during world setup; LE map)
 #include "types/hkpCollisionDispatcher.h"
 #include "global_names.h"  // global names
 extern "C" void sub_140b3c790(hkpCollisionDispatcher*);

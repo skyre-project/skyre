@@ -34,8 +34,8 @@ extern "C" void* CombatPathDestinationLocation_SaveGame(CombatPathT* self, BGSSa
 extern "C" void CombatPath_Queue(void* self);  // 1408d8fd0
 extern "C" void CombatPathDestinationLocation_LoadGame(CombatPathT* self, BGSLoadGameBuffer* r);  // 1408db940
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" void sub_1408f0eb0(void* self, BGSSaveGameBuffer* w);
-extern "C" void sub_1408f0c90(void* slot, BGSLoadGameBuffer* src);
+extern "C" void CombatPathRequest_CombatPathingRequestStandard_SaveGame(void* self, BGSSaveGameBuffer* w);  // 1408f0eb0
+extern "C" void CombatPathRequest_CombatPathingRequestStandard_LoadGame(void* slot, BGSLoadGameBuffer* src);  // 1408f0c90
 extern "C" void CombatPath_dtor_d8c20(CombatPath* self) throw(...);  // 1408d8c20
 extern "C" char DAT_141969e68[];
 
@@ -44,7 +44,7 @@ extern "C" char DAT_141969e68[];
 void* CombatPathT_RotatePath_Location::SaveGame_1408eb730(BGSSaveGameBuffer* serializer /* src: GUESS (medium) */) {
     SKD_FN(1408eb730);
     ((CombatPath*)this)->CombatPath::SaveGame(serializer);
-    sub_1408f0eb0(&this->request, serializer);
+    CombatPathRequest_CombatPathingRequestStandard_SaveGame(&this->request, serializer);
     return CombatPathDestinationLocation_SaveGame((CombatPathT*)((Struct_1408eb730_this*)this)->unk48, serializer);
 }
 // sub_1408eb770  name: CombatPathT<CombatPathRequestRotatePath,CombatPathDestinationLocation>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 48 of 48 other sourced functions in this slot have the name)
@@ -53,7 +53,7 @@ void* CombatPathT_RotatePath_Location::SaveGame_1408eb730(BGSSaveGameBuffer* ser
 void CombatPathT_RotatePath_Location::LoadGame_1408eb770(BGSLoadGameBuffer* r /* src: GUESS (medium) */) {
     SKD_FN(1408eb770);
     ((CombatPath*)this)->CombatPath::LoadGame(r);
-    sub_1408f0c90(&this->request, r);
+    CombatPathRequest_CombatPathingRequestStandard_LoadGame(&this->request, r);
     CombatPathDestinationLocation_LoadGame((CombatPathT*)((Struct_1408eb730_this*)this)->unk48, r);
     if ((int)this->state == 6)  // state field at +0x14
         CombatPath_Queue(this);

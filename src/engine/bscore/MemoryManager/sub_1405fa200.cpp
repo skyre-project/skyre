@@ -57,10 +57,10 @@ extern "C" void* DAT_1432049c0;
 extern "C" char DAT_141b58020[];
 
 extern "C" void* BSStringRecord_InitEmpty(void* p);  // 1405fbe40
-extern "C" bool sub_1405f7950(void* a, void* b, void* c);
+extern "C" bool BNETRequestList_Take(void* a, void* b, void* c);  // 1405f7950
 extern "C" unsigned long long* BNETRequester_UInt32ListRequestResponse_make_shared(void* out, const void* k, const void* name, const void* v, const void* a5);  // 1405fba10
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" void sub_1405f7ea0(void* a, void* b);
+extern "C" void BNETRequester_QueueResponse(void* a, void* b);  // 1405f7ea0
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -93,7 +93,7 @@ extern "C" __int64 sub_1405fa200(int recordId /* src: GUESS (low) */, void* keyN
     void* pairCopy[2];  // src: GUESS (low) pair passed to the publish call
 
     BSStringRecord_InitEmpty(&o);
-    if (sub_1405f7950(((Struct_1405fa200_DAT_1432049c0*)g_pRequester)->unk08, keyName, &o)) {
+    if (BNETRequestList_Take(((Struct_1405fa200_DAT_1432049c0*)g_pRequester)->unk08, keyName, &o)) {
         id = recordId;
         Opaque_1405f81a0_self* registry = (Opaque_1405f81a0_self*)g_pRequester;  // src: GUESS (medium) registry, publish target at +0x48
         const char* nameText = str_Empty_19;  // src: GUESS (low) default empty string
@@ -116,7 +116,7 @@ extern "C" __int64 sub_1405fa200(int recordId /* src: GUESS (low) */, void* keyN
         }
         pairCopy[0] = pair[0];
         pairCopy[1] = pair[1];
-        sub_1405f7ea0(((Struct_1405fa200_registry*)registry)->unk48, pairCopy);
+        BNETRequester_QueueResponse(((Struct_1405fa200_registry*)registry)->unk48, pairCopy);
         if (refHolder) {
             // drop the extra reference taken above; destroy when last one goes
             if (_InterlockedExchangeAdd((volatile long*)((Struct_1405fa200_DAT_1432049c0*)refHolder)->unk08, -1) == 1) {

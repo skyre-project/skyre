@@ -4,15 +4,15 @@
 // sub_1414ae520: loads *a1 and returns sub_1414af1d0(*a1) (EH-state wrapper thunk).
 namespace {
 }
-extern "C" void sub_1414af1d0(void* p);
+extern "C" void BSScript_Internal_ReadableTypeTable_ReleaseType(void* p);  // 1414af1d0
 
-// sub_1414ae520  name: StackPointerHolder::~StackPointerHolder  // src: GUESS (confidence: medium) (releases the held BSScript::Stack)
+// sub_1414ae520  name: BSScript::TypeTableEntryHolder::~TypeTableEntryHolder  // src: GUESS (confidence: medium) (releases the held record of the type table)
 // sub_1414ae520: loads *a1 and returns sub_1414af1d0(*a1) (EH-state wrapper thunk).
-void StackPointerHolder::Destruct_1414ae520() {
+void StackPointerHolder::dtor() {
     SKD_FN(1414ae520);
     StackPointerHolder* slot /* src: GUESS (low) */ = this;
     try {
-        sub_1414af1d0(slot->unk00);
+        BSScript_Internal_ReadableTypeTable_ReleaseType(slot->unk00);
     } catch (...) {
         throw;
     }

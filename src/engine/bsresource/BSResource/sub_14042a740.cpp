@@ -12,14 +12,14 @@ static_assert(sizeof(Struct_14042a740_self) == 0x10, "Struct_14042a740_self layo
 
 // Opaque_14042a740_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14042a740_self;
-extern "C" long long sub_1404297f0(void* self, void* out, char flag);
+extern "C" long long BSResource_EntryDB_Clear(void* self, void* out, char flag);  // 1404297f0
 extern "C" long long BSResource_ClearEntryArray_2a470(void* self);  // 14042a470
 
 extern "C" long long sub_14042a740(Opaque_14042a740_self* self /* src: GUESS (medium) */) {
     try {
         char* inner = (char*)((Struct_14042a740_self*)self)->unk08;  // src: GUESS (medium) sub-object at offset 8
         char outByte;  // src: GUESS (low) out-param for sub_1404297f0, value unused
-        sub_1404297f0(inner, &outByte, 0);
+        BSResource_EntryDB_Clear(inner, &outByte, 0);
         return BSResource_ClearEntryArray_2a470(inner);
     } catch (...) {
         throw;

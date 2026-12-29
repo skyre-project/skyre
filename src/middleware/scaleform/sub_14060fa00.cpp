@@ -8,12 +8,12 @@ extern "C" char DAT_1418efac8[];
 extern "C" void BNetLogin_OnResult_Thunk();  // 14060f9f0
 extern "C" bool ReturnFalse_74e20();  // 141274e20
 extern "C" long long sub_141253100(void*, void*);
-extern "C" void sub_14060f8d0(int);
+extern "C" void BNetLogin_NotifyWaiters(int);  // 14060f8d0
 
 extern "C" void sub_14060fa00() {
     DAT_1420b5240 = -1;
     if (ReturnFalse_74e20()) {
-        sub_14060f8d0(0);
+        BNetLogin_NotifyWaiters(0);
         return;
     }
     s64 v0[9];
@@ -23,5 +23,5 @@ extern "C" void sub_14060fa00() {
     s64 r = sub_141253100(g_pBSPlatform_BSBethesdaPlatform, v0);
     DAT_1420b5240 = r;
     if (r == -1)
-        sub_14060f8d0(0x1e);
+        BNetLogin_NotifyWaiters(0x1e);
 }

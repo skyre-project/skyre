@@ -22,7 +22,7 @@ struct NiColorData;
 struct NiObject;
 
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
-extern "C" char* sub_1402a8ae0(char* self);
+extern "C" char* NiLinColorKey_ctor(char* self);  // 1402a8ae0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
@@ -60,7 +60,7 @@ struct ScrapBuf {
 struct ColorKey {
     char data[0x14];
     ColorKey() {
-        sub_1402a8ae0(data);
+        NiLinColorKey_ctor(data);
     }
     ~ColorKey() {}
     static void* operator new[](size_t size) {

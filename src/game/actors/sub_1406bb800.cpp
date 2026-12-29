@@ -65,7 +65,7 @@ extern "C" char* DAT_1431df300;
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" P TESObjectREFR_FindReferenceFor3D(P node);  // 1402eece0
-extern "C" unsigned long long sub_1403fca90(char* a1);
+extern "C" unsigned long long bhkNiCollisionObject_Getbhk(char* a1);  // 1403fca90
 extern "C" float TESHavokUtilities_GetDamageForImpact(float a1, float a2);  // 140405310
 extern "C" bool TESHavokUtilities_IsNonSelfDamagingThrownObject(char* a1);  // 140405c30
 extern "C" void Actor_HitMe(char* self, float* hd);  // 1406ca640
@@ -114,7 +114,7 @@ extern "C" int sub_1406bb800(Struct_1406bb800_hitData* sourceRef /* src: GUESS (
     bhkCharacterController* hitShape = nullptr;  // src: GUESS (low)
     NiAVObject* hitRef;  // src: GUESS (low)
     Struct_1406bb800_hitRefHandle* hitRefHandle;  // src: GUESS (low)
-    if (hitData->unk00 && (hitRefHandle = (Struct_1406bb800_hitRefHandle*)sub_1403fca90(((Struct_1406bb800_unk00*)hitData->unk00)->unk10)) != 0)
+    if (hitData->unk00 && (hitRefHandle = (Struct_1406bb800_hitRefHandle*)bhkNiCollisionObject_Getbhk(((Struct_1406bb800_unk00*)hitData->unk00)->unk10)) != 0)
         hitRef = (NiAVObject*)hitRefHandle->unk10;
     else
         hitRef = nullptr;

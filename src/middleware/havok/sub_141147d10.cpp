@@ -2,7 +2,7 @@
 // Takes a triangle out of the mesh: its neighbours lose it.
 #include "havok_gp_mesh.h"
 
-extern "C" void sub_141157e20(void* triangles, havok::GpTriangle* triangle);  // gives the triangle back to its pool
+extern "C" void hkgpAbstractMeshDefinitions_List_release_57e20(void* triangles, havok::GpTriangle* triangle);  // 141157e20: gives the triangle back to its pool
 
 extern "C" void sub_141147d10(havok::GpMesh* self, havok::GpTriangle* triangle) {
     for (uintptr_t& link : triangle->links) {
@@ -10,5 +10,5 @@ extern "C" void sub_141147d10(havok::GpMesh* self, havok::GpTriangle* triangle) 
             neighbour->links[havok::IndexOfLink(link)] = 0;
         link = 0;
     }
-    sub_141157e20(&self->triangleBlocks, triangle);
+    hkgpAbstractMeshDefinitions_List_release_57e20(&self->triangleBlocks, triangle);
 }

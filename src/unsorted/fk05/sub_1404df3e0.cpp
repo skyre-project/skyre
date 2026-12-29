@@ -1,4 +1,4 @@
-// name: ContainsFormIdRecursive  // src: GUESS (confidence: low) (recursive walk over id list at node+0x18 comparing to target id, visited set via sorted BSScrapArray)
+// name: CheckNavmeshesConnectedRecursive  // src: GUESS (confidence: high) (searches connected navmesh infos for the target id with a visited array; Pathing::CheckNavmeshesConnected calls it)
 // sub_1404df3e0: recursive dependency search with sorted BSScrapArray visited set
 #include "types/BSNavmeshInfoMap.h"
 #include "types/Struct_1404df3e0.h"

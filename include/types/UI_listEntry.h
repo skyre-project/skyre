@@ -110,7 +110,7 @@ struct UI_listEntry : public UI_element {
     SKD_METHOD long long SetSelected(bool active /* src: GUESS (medium) */); // sub_1416243f0
     SKD_METHOD void UpdateEntryText();                  // sub_141624510
     SKD_METHOD Struct_141624510* GetField58();          // sub_140145260
-    SKD_METHOD bool fk04_HitTestBounds(const float* pt, void* out__p); // sub_141622de0
+    SKD_METHOD bool HitTest(const float* pt, void* out__p); // sub_141622de0
     SKD_METHOD long long SetValue(UI_Text* self /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */, int newFloatVal /* src: GUESS (low) */, void* srcKey__p, int newIntVal /* src: GUESS (low) */); // sub_141624330
     SKD_METHOD void MoveCenterTo(float x /* src: GUESS (high) */, float y /* src: GUESS (high) */); // sub_141622d50
     SKD_METHOD void Update(float seconds /* src: GUESS (high) */); // sub_141622e20

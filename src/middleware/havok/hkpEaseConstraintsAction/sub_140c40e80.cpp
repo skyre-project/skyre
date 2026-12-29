@@ -13,7 +13,7 @@ struct Struct_140c40e80_140c40e80 {
 }
 
 extern "C" void hkpWorld_removeAction(char* w, void* arg);  // 140b55e20
-extern "C" void sub_140c40e50(char* self, float v);
+extern "C" void hkpEaseConstraintsAction_restoreConstraints(char* self, float v);  // 140c40e50
 extern "C" int hkpEaseConstraintsAction_partiallyRestoreConstraint(void* obj, void* p, float t);  // 140c41290
 
 extern "C" void sub_140c40e80(hkpEaseConstraintsAction* a1, hkStepInfo* a2) {
@@ -36,7 +36,7 @@ extern "C" void sub_140c40e80(hkpEaseConstraintsAction* a1, hkStepInfo* a2) {
                 } while (i < a1->originalConstraints.size);
             }
         } else {
-            sub_140c40e50((char*)a1, 0.0f);
+            hkpEaseConstraintsAction_restoreConstraints((char*)a1, 0.0f);
             char* o = (char*)a1->entities.data;
             hkpWorld_removeAction(((Struct_140c40e80_140c40e80*)(*(char**)o))->unk10, a1);
         }

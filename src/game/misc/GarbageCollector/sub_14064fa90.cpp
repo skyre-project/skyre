@@ -39,13 +39,13 @@ struct Struct_14064fa90_self {
 static_assert(sizeof(Struct_14064fa90_self) == 0xE8, "Struct_14064fa90_self layout");
 }
 
-extern "C" Struct_140650a90* sub_1404d45c0(void);
+extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" bool BSReadWriteLock_TryLockForWrite_On(long long);  // 1411c07c0
 extern "C" void BSReadWriteLock_UnlockForWrite_On(long long);  // 1411c07e0
-extern "C" bool sub_1411f3b10(void* a);
+extern "C" bool BSPathManager_QPaused(void* a);  // 1411f3b10
 extern "C" void sub_140650780(void* self, unsigned int a, unsigned int b);
-extern "C" bool sub_1411f3b30(void* a);
+extern "C" bool BSPathManager_Resume(void* a);  // 1411f3b30
 extern "C" void BSPathManager_RequestPause(void* a);  // 1411f39b0
 extern "C" void* DAT_1431ec8d8;
 
@@ -74,13 +74,13 @@ extern "C" long long sub_14064fa90(Struct_14064fa90_self* self /* src: GUESS (me
         return 1;
     }
     if (self->unkE0 != 0) {
-        Struct_140650a90* singleton = sub_1404d45c0();  // src: GUESS (low)
-        if (!sub_1411f3b10(singleton))
+        Struct_140650a90* singleton = BSPathManager_GetSingleton();  // src: GUESS (low)
+        if (!BSPathManager_QPaused(singleton))
             return 1;
         sub_140650780(holder, 0, 1);
         self->unkE0 = 0;
-        Struct_1411f2e50* singleton2 = (Struct_1411f2e50*)sub_1404d45c0();  // src: GUESS (low)
-        sub_1411f3b30(singleton2);
+        Struct_1411f2e50* singleton2 = (Struct_1411f2e50*)BSPathManager_GetSingleton();  // src: GUESS (low)
+        BSPathManager_Resume(singleton2);
         return 1;
     }
     if (((bool (*)(void*))BSReadWriteLock_TryLockForWrite_On)(BSPathing_pInstance)) {
@@ -90,7 +90,7 @@ extern "C" long long sub_14064fa90(Struct_14064fa90_self* self /* src: GUESS (me
     }
     if ((unsigned)self->unkD8 < 0x32u)
         return 0;
-    Struct_1411f2e50* singleton3 = (Struct_1411f2e50*)sub_1404d45c0();  // src: GUESS (low)
+    Struct_1411f2e50* singleton3 = (Struct_1411f2e50*)BSPathManager_GetSingleton();  // src: GUESS (low)
     BSPathManager_RequestPause(singleton3);
     self->unkE0 = 1;
     return 1;

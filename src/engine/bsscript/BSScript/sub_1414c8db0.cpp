@@ -1,4 +1,4 @@
-// name: BSScript::ParserCursor_AdvanceNode  // src: GUESS (confidence: low) (pops or allocates a 0x80 node from a free list, links it as cursor, then calls sub_1414c46f0 and ret)
+// name: BSTBTree::Insert  // src: GUESS (confidence: medium) (makes the root node if missing, inserts recursively, adds a new root on split, raises the count)
 // sub_1414c8db0: lazy node refill around sub_1414c46f0 (list-cursor step), returns parser flag.
 #include "types/Struct_141499650.h"
 #include "types/Struct_141498fc0.h"

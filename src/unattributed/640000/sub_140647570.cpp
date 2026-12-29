@@ -1,4 +1,4 @@
-// name: BuildManifestPath  // src: GUESS (confidence: low) (formats "<dir>/<name>-<n>.<ext>.manifest" via sprintf, forwards the result to a sink, then cleans up)
+// name: BuildManifestPath  // src: GUESS (confidence: medium) (Formats the staging directory, folder, name, number and version into a .manifest path for the caller)
 // Builds "<dir>/<name>-<n>.<ext>.manifest" path into a buffer and forwards it to a sink, then cleans up.
 #include "types/BSGameDataSystemUtility.h"
 #include "global_names.h"  // global names

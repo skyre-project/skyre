@@ -1,4 +1,4 @@
-// name: BSThreadLocalStorage::GetOrCreateThreadData  // src: GUESS (confidence: low) (TlsGetValue fast path, interlocked slot claim, vtable factory call, records thread id then TlsSetVal)
+// name: SynchronizedQueue::GetThreadInterface  // src: GUESS (confidence: high) (returns this thread's queue interface from TLS, making one with AllocateInterface at first use)
 // sub_14019cd20 -- per-thread slot lookup: TlsGetValue(idx); if null, claim the next slot with an interlocked increment,
 // create the value via vtable slot 1, record {thread id, value} in the slot table and TlsSetValue.
 #include "types/SynchronizedQueue.h"

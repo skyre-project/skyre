@@ -60,7 +60,7 @@ struct Struct_141124a70_v10 {
 };
 static_assert(sizeof(Struct_141124a70_v10) == 0x78, "Struct_141124a70_v10 layout");
 }
-extern "C" void sub_141124cc0(Struct_141124a70* obj, void* rc);
+extern "C" void hkpRayCastQueryJob_atomicIncrementAndReleaseSemaphore(Struct_141124a70* obj, void* rc);  // 141124cc0
 
 extern "C" int sub_141124a70(void* self, void* queue /* src: GUESS (medium) */, Struct_141124a70* data /* src: GUESS (medium) */, Struct_141124a70_a4* jobIn /* src: GUESS (medium) */) {
     int* unk18 = (int*)data->unk18;
@@ -69,20 +69,20 @@ extern "C" int sub_141124a70(void* self, void* queue /* src: GUESS (medium) */, 
     case 1:
     case 4:
         if (--*unk18 == 0)
-            sub_141124cc0(data, unk18);
+            hkpRayCastQueryJob_atomicIncrementAndReleaseSemaphore(data, unk18);
         return 1;
     case 2:
-        sub_141124cc0(data, unk18);
+        hkpRayCastQueryJob_atomicIncrementAndReleaseSemaphore(data, unk18);
         return 1;
     case 3:
         if (data->unk60 < 8)
-            sub_141124cc0(data, unk18);
+            hkpRayCastQueryJob_atomicIncrementAndReleaseSemaphore(data, unk18);
         return 1;
     case 5:
         if (unk18)
             --*unk18;
         if (!*(int*)&data->unk88) {
-            sub_141124cc0(data, unk18);
+            hkpRayCastQueryJob_atomicIncrementAndReleaseSemaphore(data, unk18);
             return 1;
         }
         if (*unk18)
@@ -115,7 +115,7 @@ extern "C" int sub_141124a70(void* self, void* queue /* src: GUESS (medium) */, 
         return 0;
     case 6:
         if (*unk18 == 0)
-            sub_141124cc0(data, unk18);
+            hkpRayCastQueryJob_atomicIncrementAndReleaseSemaphore(data, unk18);
         return 1;
     case 7: {
         Struct_141124a70_v10* unk10 = (Struct_141124a70_v10*)(&jobIn->unk10);

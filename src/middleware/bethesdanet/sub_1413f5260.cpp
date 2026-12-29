@@ -15,7 +15,7 @@ struct Struct_1413f5260_v12 {
 static_assert(sizeof(Struct_1413f5260_v12) == 0xAC80, "Struct_1413f5260_v12 layout");
 }
 
-extern "C" void sub_1413f8540(char* a, char* b, char* c, void* d);
+extern "C" void std_Uninitialized_move(char* a, char* b, char* c, void* d);  // 1413f8540
 extern "C" void std_allocator_construct_0xAC78(void* a, char* b);  // 1413f9000
 extern "C" void std_Destroy_range_0xAC78(char* a, char* b, void* c);  // 1413f42c0
 extern "C" void std_vector_Xlen_041e0(long long a);  // 1414041e0
@@ -53,11 +53,11 @@ extern "C" __int64 sub_1413f5260(__int64* object /* src: GUESS (low) */, __int64
         __int64 oldEnd = object[1];
         __int64 v14 = object[0];
         if (a2 == oldEnd) {
-            sub_1413f8540((char*)v14, (char*)oldEnd, newBuffer, object);
+            std_Uninitialized_move((char*)v14, (char*)oldEnd, newBuffer, object);
         } else {
-            sub_1413f8540((char*)v14, (char*)a2, newBuffer, object);
+            std_Uninitialized_move((char*)v14, (char*)a2, newBuffer, object);
             v17 = newBuffer;
-            sub_1413f8540((char*)a2, (char*)object[1], (char*)&newElement->unkAC78, object);
+            std_Uninitialized_move((char*)a2, (char*)object[1], (char*)&newElement->unkAC78, object);
         }
     } catch (...) {
         sub_1414028a0(object, v17, (char*)&newElement->unkAC78);

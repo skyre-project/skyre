@@ -5,7 +5,7 @@
 #include <new>
 #include "global_names.h"  // global names
 
-extern "C" void sub_141305700(__int64 a, void* out);
+extern "C" void bnet_SharedOperation_GetUser(__int64 a, void* out);  // 141305700
 extern "C" unsigned long long crt_Xtime_get_ticks();  // 1415a6ede
 extern "C" void bnet_StartSessionRequest_f5e40(__int64 a1, long long, void* p, void* blob, unsigned long long ticks, unsigned long long a3);  // 1412f5e40
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
@@ -51,7 +51,7 @@ struct Rel {
 
 extern "C" __int64 sub_1412f7310(__int64 a1, __int64 a2, unsigned long long a3) {
     Sp sp;
-    sub_141305700(a2, &sp);
+    bnet_SharedOperation_GetUser(a2, &sp);
     Rel rel(sp.ctrl);
     Blob b;
     b.v13.m128i_u64[0] = 0;

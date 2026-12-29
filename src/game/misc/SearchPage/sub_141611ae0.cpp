@@ -29,11 +29,11 @@ struct Opaque_141611ae0_r8Arg;
 
 // Opaque_141611ae0_r9Arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141611ae0_r9Arg;
-extern "C" void sub_1415c1c10(unsigned int code);
-extern "C" void sub_1415c1cc0(unsigned int code, const void* a2, void* a3, void* a4);
+extern "C" void SendMarketplaceEvent(unsigned int code);  // 1415c1c10
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const void* a2, void* a3, void* a4);  // 1415c1cc0
 
 extern "C" char sub_141611ae0(Struct_141611ae0_self* self /* src: GUESS (high) */) {
-    sub_1415c1c10(0x17);
+    SendMarketplaceEvent(0x17);
     Struct_141611ae0_strBuf* strBuf = (Struct_141611ae0_strBuf*)&self->unk68;  // src: GUESS (medium) std::string at 0x68, kept as raw bytes (not in header)
     strBuf->unk30 = 0;
     unsigned long long capacity = strBuf->unk18;  // src: GUESS (medium)
@@ -43,6 +43,6 @@ extern "C" char sub_141611ae0(Struct_141611ae0_self* self /* src: GUESS (high) *
     *(char*)strBuf = 0;
     Opaque_141611ae0_r8Arg* r8Arg;  // src: GUESS (low) uninitialised register argument
     Opaque_141611ae0_r9Arg* r9Arg;  // src: GUESS (low) uninitialised register argument
-    sub_1415c1cc0(3, "UIMenuCancel", r8Arg, r9Arg);
+    SendMarketplaceEvent_c1cc0(3, "UIMenuCancel", r8Arg, r9Arg);
     return 0;
 }

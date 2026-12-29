@@ -87,7 +87,7 @@ extern "C" void dtor_14178b390();
 extern "C" void dtor_14178b3a0();
 extern "C" void dtor_14178b3b0();
 extern "C" char* BSTSingletonImplicit_QInstance();  // 140449860
-extern "C" char* sub_14045adc0();  // 14045adc0
+extern "C" char* BGSProcedureTreeExecStateFactory_QInstance();  // 14045adc0
 extern "C" char* sub_14045ae70();
 extern "C" void BSTScatterTable_Insert_56560(void* mgr, void* key, void** creator, void* out);  // 140456560
 extern "C" void BSTScatterTable_Insert_56710(void* mgr, void* key, void** creator, void* out);  // 140456710
@@ -389,6 +389,6 @@ extern "C" void  // The start of the AI packages: registers what makes the parts
     BGSProcedureUseWeapon::InitSDM();
     BGSProcedureWander::InitSDM();
     BGSProcedureWait_InitSDM();
-    for (const Factory& factory : kStates) Register(factory, sub_14045adc0, BSTScatterTable_Insert_56710);
+    for (const Factory& factory : kStates) Register(factory, BGSProcedureTreeExecStateFactory_QInstance, BSTScatterTable_Insert_56710);
     g_BGSPackageProcedureSDM_InitSDM_flag = 1;
 }

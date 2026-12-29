@@ -27,7 +27,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710: BSString::Set
-extern "C" long long sub_1415becb0(void* s);  // FindHandleByName
+extern "C" long long FindMarketplaceCollection(void* s);  // 1415becb0: FindHandleByName
 
 extern "C" __int64 sub_1415be240(Struct_1415be240_ownedStr* ownedStr /* src: GUESS (medium) */) {
     StrTmp tmp;  // src: GUESS (medium)
@@ -36,7 +36,7 @@ extern "C" __int64 sub_1415be240(Struct_1415be240_ownedStr* ownedStr /* src: GUE
     try {
         char* text = ownedStr->unk00 ? (char*)ownedStr->unk00 : str_Empty_19;  // src: GUESS (medium)
         BSString_Set_0d710(&tmp, text, 0);
-        __int64 result = sub_1415becb0(&tmp);  // src: GUESS (low)
+        __int64 result = FindMarketplaceCollection(&tmp);  // src: GUESS (low)
         char* owned = (char*)ownedStr->unk00;  // src: GUESS (medium)
         if (owned) {
             // one-time init of the memory manager before freeing

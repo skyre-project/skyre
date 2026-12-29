@@ -1,4 +1,4 @@
-// name: ReleaseRefCountedHolder  // src: GUESS (confidence: low) (atomic decrement at +8, on last ref calls slot 0x10 of the first field then frees the block; generic)
+// name: BSGraphics::Renderer::DecRef  // src: FO4_PDB (matched by reading the code, confidence: high: takes the renderer and drops one reference of altIndexBuffer; FO4 PDB has DecRef for IndexBuffer)
 #include <intrin.h>
 
 namespace {

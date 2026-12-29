@@ -78,7 +78,7 @@ extern "C" char DAT_141a29650[];
 
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" long long GFxDisasm_Log(long long* a1, long long a2, ...);  // 140d2b7d0
-extern "C" void sub_140d2b8f0(char* a, char* s, ...);
+extern "C" void GFxLogBase_LogParseAction_2b8f0(char* a, char* s, ...);  // 140d2b8f0
 extern "C" unsigned long long GFxStream_GetPLog(char* a);  // 140d78110
 extern "C" int GFxStream_GetTagEndPosition(char* a);  // 140d78120
 extern "C" bool GFxStream_TestParseFlagsBit1(char* a);  // 140d782b0
@@ -140,7 +140,7 @@ extern "C" long long sub_140d2d340(Struct_140d2d340_a1* actionBuffer /* src: GUE
             opcodePosition = currentPosition + 1;
             if (ch < 0)
                 opcodePosition = ((unsigned long long)*(unsigned char*)(unk10 + opcodePosition) | ((unsigned long long)((Struct_140d2d340_unk10*)((char*)unk10 + currentPosition))->unk02 << 8)) + currentPosition + 3;
-            sub_140d2b8f0(unk3E8, DAT_141a2935c, (unsigned int)currentPosition);
+            GFxLogBase_LogParseAction_2b8f0(unk3E8, DAT_141a2935c, (unsigned int)currentPosition);
             DisasmLogCtx s;
             s.p = GFxStream_GetPLog(unk3E8);
             s.n = 0x33;

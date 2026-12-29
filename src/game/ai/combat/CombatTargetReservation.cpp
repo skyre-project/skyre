@@ -22,13 +22,13 @@ static_assert(sizeof(Struct_14085aad0_target) == 0x18, "Struct_14085aad0_target 
 }
 struct IAllocatorFunctor;
 struct ScrapArray;
-extern "C" void sub_14085f090(char* a1, unsigned int a2);
-extern "C" char BSTArray_CombatSector_Assign_5f470(__int64* a1, char* a2);
-extern "C" char* BSTArrayBase_ctor(char* a);
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
-extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);
-extern "C" void BSTArrayBase_dtor_e0ca0();
-extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);
+extern "C" void CombatTargetReservationUtilities_ClearReservation(char* a1, unsigned int a2);  // 14085f090
+extern "C" char BSTArray_CombatSector_Assign_5f470(__int64* a1, char* a2);  // 14085f470
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
+extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417efb40[];
 namespace {
@@ -123,9 +123,9 @@ namespace {
 struct IAllocatorFunctor_14085b170;
 struct ScrapArray_14085b170;
 }
-extern "C" void CombatTargetReservation_ReserveArc(void* a1, void* a2, unsigned int a3);
-extern "C" char BSTArray_CombatSector_Assign_5f630(char* a1, char* a2);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
+extern "C" void CombatTargetReservation_ReserveArc(void* a1, void* a2, unsigned int a3);  // 14085b980
+extern "C" char BSTArray_CombatSector_Assign_5f630(char* a1, char* a2);  // 14085f630
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char vtbl_1417fffb8[];
 extern "C" char vtbl_1419546c8[];
 extern "C" float DAT_1417ed6a0;
@@ -315,7 +315,7 @@ struct Struct_14085b980_arrHeader {
 };
 static_assert(sizeof(Struct_14085b980_arrHeader) == 0x18, "Struct_14085b980_arrHeader layout");
 }
-extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);
+extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
 extern "C" void* vtbl_1417e16e8[];
 extern "C" float DAT_141b5bdd0;
 extern "C" float DAT_141b5be14;
@@ -364,7 +364,7 @@ struct Struct_14085aa80_self {
 };
 static_assert(sizeof(Struct_14085aa80_self) == 0x10, "Struct_14085aa80_self layout");
 }
-extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 // sub_14085b4b0: linear search of 0x18-byte entries (key at +0x10); calls sub_14085f280(this+8) on hit; returns count==0
 namespace {
 // Struct_14085b4b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -377,7 +377,7 @@ struct Struct_14085b4b0_self {
 };
 static_assert(sizeof(Struct_14085b4b0_self) == 0x20, "Struct_14085b4b0_self layout");
 }
-extern "C" void MergeAngularSectors(void* arr, unsigned int index);
+extern "C" void MergeAngularSectors(void* arr, unsigned int index);  // 14085f280
 namespace {
 struct Struct_14085bcc0_entry;
 }
@@ -426,7 +426,7 @@ bool CombatTargetReservation::FindTargetReservations(unsigned int* targetIdPtr /
         while (true) {
             Struct_14085aad0_target* target = (Struct_14085aad0_target*)tempArr.data[idx].target;  // src: GUESS (medium)
             if (target && target->unk10 == targetId) {
-                sub_14085f090((char*)&tempArr, idx);
+                CombatTargetReservationUtilities_ClearReservation((char*)&tempArr, idx);
                 count = tempArr.base.size;
                 break;
             }
@@ -533,7 +533,7 @@ void* CombatTargetReservation::ReserveTarget(int* targetIdPtr /* src: GUESS (med
         while (true) {
             Struct_14085b170_t* t = (Struct_14085b170_t*)data[idx].target;
             if (t && t->unk10 == targetId) {
-                sub_14085f090(reinterpret_cast<char*>(&arr), idx);
+                CombatTargetReservationUtilities_ClearReservation(reinterpret_cast<char*>(&arr), idx);
                 count = arr.base.size;
                 data = arr.data;
                 break;
@@ -714,7 +714,7 @@ char CombatTargetReservation::GetUnreservedAngle(uint32_t* targetId /* src: GUES
     }
 
     // AngularRing::UpdateElement: refresh the entry matched by target id
-    ((void (*)(void* a1, unsigned int a2))sub_14085f090)(&arr, idx);
+    ((void (*)(void* a1, unsigned int a2))CombatTargetReservationUtilities_ClearReservation)(&arr, idx);
     count = arr.size;
     entries = arr.data;
 
@@ -902,7 +902,7 @@ long long CombatTargetReservation::ClearReservation(Struct_14085bcc0* table /* s
             if (index >= count)
                 return keyVal;  // src: GUESS (low)
         }
-        return ((long long (*)(Struct_14085bcc0* a2, unsigned int idx))sub_14085f090)(table, index);
+        return ((long long (*)(Struct_14085bcc0* a2, unsigned int idx))CombatTargetReservationUtilities_ClearReservation)(table, index);
     }
     return keyVal;  // src: GUESS (low)
 }

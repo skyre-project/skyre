@@ -70,16 +70,16 @@ struct SStr {
 extern "C" char DAT_141b58020[];
 extern "C" char* DAT_1431e09f0;
 extern "C" void* sub_14019b980(BSAutoQueuedResourceCollection* self);
-extern "C" bool BSString_Assign_9ebc0(void* self, const char* src, unsigned int want);
-extern "C" volatile int* AnimationClipDataSingleton_GetBehaviorProjectFilenames(void* self, void* key);
-extern "C" void BShkbHkxDB_QueuedHandles_AddRequest_c5800(BShkbHkxDB__QueuedHandles* self, const char* path, unsigned char a3, char a4, char a5);
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" void BSFixedString_Release(void* self);
-extern "C" char* BSFixedString_MoveAssign(void* a, void* b);
-extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* p2, void* p3);
-extern "C" unsigned short SplitPathAtLastSeparator(void* src, void* p2, void* p3);
-extern "C" bool SplitPathExtension(const char* path, void* out1, void* out2);
-extern "C" bool BSResource_NormalizePath(const char* src, void* dst, char flag);
+extern "C" bool BSString_Assign_9ebc0(void* self, const char* src, unsigned int want);  // 14019ebc0
+extern "C" volatile int* AnimationClipDataSingleton_GetBehaviorProjectFilenames(void* self, void* key);  // 14053fbb0
+extern "C" void BShkbHkxDB_QueuedHandles_AddRequest_c5800(BShkbHkxDB__QueuedHandles* self, const char* path, unsigned char a3, char a4, char a5);  // 140bc5800
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
+extern "C" char* BSFixedString_MoveAssign(void* a, void* b);  // 140eb1250
+extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* p2, void* p3);  // 140ec0e50
+extern "C" unsigned short SplitPathAtLastSeparator(void* src, void* p2, void* p3);  // 140ec0f70
+extern "C" bool SplitPathExtension(const char* path, void* out1, void* out2);  // 140ec10e0
+extern "C" bool BSResource_NormalizePath(const char* src, void* dst, char flag);  // 140ec1280
 // 140ec1280
 namespace {
 
@@ -140,12 +140,12 @@ struct Struct_1405483d0_self {
 static_assert(sizeof(Struct_1405483d0_self) == 0x40, "Struct_1405483d0_self layout");
 }
 struct ScrapArray;
-extern "C" unsigned long long AnimationClipDataSingleton_GetClipInformation(void* self, void* name, void* key, void* out);
-extern "C" unsigned char BSAnimationGraphManager_QueryAnimations(void* self, float f, void* a3, void* a4, int a5);
-extern "C" char* BSTArrayBase_ctor(void* a);
-extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);
-extern "C" void BSTArrayBase_dtor_e0ca0();
-extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
+extern "C" unsigned long long AnimationClipDataSingleton_GetClipInformation(void* self, void* name, void* key, void* out);  // 14053fa80
+extern "C" unsigned char BSAnimationGraphManager_QueryAnimations(void* self, float f, void* a3, void* a4, int a5);  // 140bc1770
+extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
+extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void* vtbl_1417efb40;
 extern "C" float DAT_141829400;
 struct ScrapArray {
@@ -226,7 +226,7 @@ struct ScrapVector {
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" long long NiMatrix3_ToEulerAnglesZXY(void* obj, void* a, void* b, void* out);
+extern "C" long long NiMatrix3_ToEulerAnglesZXY(void* obj, void* a, void* b, void* out);  // 140edf800
 namespace {
 struct ScrapArray_1405486e0 {
     void* allocator;
@@ -237,10 +237,10 @@ struct ScrapArray_1405486e0 {
     uint32_t pad1C;
 };
 }
-extern "C" void NiQuaternion_ToRotation(float* param_1, float* param_2);
-extern "C" void sub_14053ff70(void* clip, float time, float* outPos);
-extern "C" void sub_14053ffc0(void* clip, float time, float* outRot);
-extern "C" void NiQuaternion_multiply_49fa0(float* q1, float* q2);
+extern "C" void NiQuaternion_ToRotation(float* param_1, float* param_2);  // 1402fbdf0
+extern "C" void BoundAnimationData_GetTranslationAtTime(void* clip, float time, float* outPos);  // 14053ff70
+extern "C" void BoundAnimationData_GetRotationAtTime(void* clip, float time, float* outRot);  // 14053ffc0
+extern "C" void NiQuaternion_multiply_49fa0(float* q1, float* q2);  // 140549fa0
 extern "C" float DAT_1420cf010;
 extern "C" float DAT_1420cf014;
 extern "C" float DAT_1420cf018;
@@ -322,11 +322,11 @@ struct ScrapClipArray {
 }
 // Opaque_140549640_driverObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140549640_driverObj;
-extern "C" void* InputEvent_QUserEvent_7eed0(void);
-extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
+extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
+extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void sub_1417901d0(void);
 extern "C" char DAT_143204608[];
 extern "C" char DAT_143204618[];
@@ -356,7 +356,7 @@ extern "C" char DAT_143204658[];
 extern "C" void* DAT_143204650;
 extern "C" int DAT_143204660;
 extern "C" char DAT_1418e9918[];
-extern "C" void NiQuaternion_FromEulerAnglesXYZ(void*, float, float, float);
+extern "C" void NiQuaternion_FromEulerAnglesXYZ(void*, float, float, float);  // 140ef9110
 namespace {
 // Struct_140548290_record: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140548290_record {
@@ -387,7 +387,7 @@ struct Struct_MovementWeightedPoseTrack_poseData_el {
 }
 // Opaque_1405481b0_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405481b0_entry;
-extern "C" unsigned char BoundAnimationData_GetBoundAnimationEvent(void*, void*, void*);
+extern "C" unsigned char BoundAnimationData_GetBoundAnimationEvent(void*, void*, void*);  // 14053ff20
 // 14053ff20
 static const unsigned kMaxBits = 0x7f7fffffu;
 struct BSResourceNiBinaryStream;
@@ -413,12 +413,12 @@ struct RCObj;
 struct IAllocatorFunctor;
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
-extern "C" unsigned int BSResource_OpenFileAtLocation(const void* loc, void* pout, bool flag, void* p4);
-extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResourceNiBinaryStream* param_1, void* param_2, char param_3, char param_4);
-extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* param_1);
-extern "C" char* StripTrailingWhitespace(void* p);
-extern "C" unsigned int BSResourceNiBinaryStream_GetLine(BSResourceNiBinaryStream* a, void* b, int c, int d);
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" unsigned int BSResource_OpenFileAtLocation(const void* loc, void* pout, bool flag, void* p4);  // 140eceac0
+extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResourceNiBinaryStream* param_1, void* param_2, char param_3, char param_4);  // 140f012f0
+extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* param_1);  // 140f014c0
+extern "C" char* StripTrailingWhitespace(void* p);  // 140ce7730
+extern "C" unsigned int BSResourceNiBinaryStream_GetLine(BSResourceNiBinaryStream* a, void* b, int c, int d);  // 140f01720
 
 // sub_1405466d0  name: AnimationSystemUtils::QueueAnimationsForProject  // src: LE_MAP (?QueueAnimationsForProject@AnimationSystemUtils@@YA_NPBDAAV?$BSAutoQueuedResourceCollection@VQueuedHandles@BShkbHkxDB@@@@AAVBSFixedString@@@Z, grow rv6 G3)
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -626,8 +626,8 @@ bool AnimationSystemUtils::GetDeltaTransform(Actor* self /* src: GUESS (high) */
                         posCur.y = posPrev.y;
                         posCur.z = posPrev.z;
 
-                        sub_14053ff70(outPair[1], pIter[0] - dt * pIter[-3], &posPrev.x);
-                        sub_14053ff70(outPair[1], pIter[0], &posCur.x);
+                        BoundAnimationData_GetTranslationAtTime(outPair[1], pIter[0] - dt * pIter[-3], &posPrev.x);
+                        BoundAnimationData_GetTranslationAtTime(outPair[1], pIter[0], &posCur.x);
 
                         float weight = pIter[-1];
                         posCur.x = (posCur.x - posPrev.x) * weight;
@@ -645,8 +645,8 @@ bool AnimationSystemUtils::GetDeltaTransform(Actor* self /* src: GUESS (high) */
                         rotCur.y = rotPrev.y;
                         rotCur.z = rotPrev.z;
 
-                        sub_14053ffc0(outPair[1], pIter[0] - dt * pIter[-3], &rotPrev.w);
-                        sub_14053ffc0(outPair[1], pIter[0], &rotCur.w);
+                        BoundAnimationData_GetRotationAtTime(outPair[1], pIter[0] - dt * pIter[-3], &rotPrev.w);
+                        BoundAnimationData_GetRotationAtTime(outPair[1], pIter[0], &rotCur.w);
 
                         rotPrev.w = -rotPrev.w;
                         Quat rotDelta = rotPrev;
@@ -836,7 +836,7 @@ long long AnimationSystemUtils::GetAnimationDataAtTime(MovementWeightedPoseTrack
             if (0.0f < ((Struct_140547cf0_entries*)((char*)entries + entryOff))->unk14) {
                 long long target = ((Struct_140547cf0_entries*)((char*)entries + entryOff))->unk08;  // src: GUESS (medium)
                 if (target != 0) {
-                    ((unsigned long long (*)(void*, float, void*))sub_14053ff70)((void*)target, dt * ((Struct_140547cf0_entries*)((char*)entries + entryOff))->unk10, trans);
+                    ((unsigned long long (*)(void*, float, void*))BoundAnimationData_GetTranslationAtTime)((void*)target, dt * ((Struct_140547cf0_entries*)((char*)entries + entryOff))->unk10, trans);
                     scaleC = ((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->unk14;
                     scaleB = trans[1] * scaleC;
                     trans[0] = scaleC * trans[0];
@@ -848,7 +848,7 @@ long long AnimationSystemUtils::GetAnimationDataAtTime(MovementWeightedPoseTrack
                     pos[1] = scaleB + pos[1];
                     pos[2] = trans[2] + pos[2];
                     float quat[4];  // src: GUESS (medium)
-                    ((long long (*)(void*, float, void*))sub_14053ffc0)((void*)((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->unk08, dt * ((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->unk10, quat);
+                    ((long long (*)(void*, float, void*))BoundAnimationData_GetRotationAtTime)((void*)((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->unk08, dt * ((Struct_140547cf0_poseData*)((char*)accum->poseData + entryOff))->unk10, quat);
                     float euler[3];  // src: GUESS (medium)
                     euler[0] = 0.0f;
                     euler[1] = 0.0f;
@@ -923,11 +923,11 @@ float AnimationSystemUtils::GetAnimationEndTime(MovementWeightedPoseTrack* self 
     return best;
 }
 
-// sub_1405481b0  name: AnimationSystemUtils::GetEventTimeFromClipData  // src: LE_MAP (?GetEventTimeFromClipData@AnimationSystemUtils@@YA_NABV?$BSScrapArray@UUtilsClipData@AnimationSystemUtils@@@@ABVBSFixedStringCI@@AAM@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.1, 4.2 above the next one)
+// sub_1405481b0  name: AnimationSystemUtils::GetEventTimeFromClipData  // src: GUESS (confidence: high) (earliest time of the named event over the clips, scaled by weight; used for pathTweenerStart and pathTweenerEnd)
 // sub_1405481b0 -- minimum over the 32-byte entries (array at +8, count at +0x18) of the per-entry result of
 // sub_14053ff20(entry, p2, &t), scaled by 1/weight (+0x10) when weight > epsilon; *out = min, returns whether any hit.
 // static
-bool AnimationSystemUtils::GetEventTimeFromClipData(MovementWeightedPoseTrack* self /* src: GUESS (medium) */, void* query /* src: GUESS (low) */, float* out /* src: GUESS (medium) */) {
+bool AnimationSystemUtils::GetEventTimeFromClipData_481b0(MovementWeightedPoseTrack* self /* src: GUESS (medium) */, void* query /* src: GUESS (low) */, float* out /* src: GUESS (medium) */) {
     SKD_FN(1405481b0);
     float bestValue = *(const float*)&kMaxBits;  // src: GUESS (medium) running minimum, starts at FLT_MAX
     float entryValue = *(const float*)&kMaxBits;  // src: GUESS (medium) per-entry result written by sub_14053ff20

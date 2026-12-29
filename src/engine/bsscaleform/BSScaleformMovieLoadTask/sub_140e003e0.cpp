@@ -31,7 +31,7 @@ constexpr size_t kUnknownLength = ~(size_t)0;
 
 }  // namespace
 
-extern "C" void sub_140d4fb80(void* handle);  // GRefCountBase::Release
+extern "C" void GFxFontHandle_Release(void* handle);  // 140d4fb80: GRefCountBase::Release
 extern "C" unsigned long long GString_GetLength(void* string);  // 140cfeb40: GString::GetLength, in characters
 extern "C" int StrNICmp(const char* left, const char* right, long long length);  // 140cfe300: compares without regard to case
 extern "C" void GString_Clear(void* string);  // 140cfe280: GString::Clear
@@ -47,7 +47,7 @@ extern "C" void sub_140e003e0(TextFormat* self, const char* names, size_t length
     bool hasHandle = (self->presence & kHasFontHandle) != 0;
     if (hasHandle && (GString_GetLength(&self->fontList) != length || StrNICmp(self->fontList.Text(), names, length) != 0)) {
         if (self->fontHandle)
-            sub_140d4fb80(self->fontHandle);
+            GFxFontHandle_Release(self->fontHandle);
         self->fontHandle = nullptr;
         self->presence &= ~kHasFontHandle;
     }

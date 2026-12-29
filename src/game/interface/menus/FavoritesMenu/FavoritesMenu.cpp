@@ -269,7 +269,7 @@ extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
 extern "C" void** TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" unsigned int TESObjectREFR_GetRaceShieldBipedObject(char* a);  // 1402e5ba0
 extern "C" unsigned long long Actor_GetEquippedShout(char* a);  // 1406d7070
-extern "C" unsigned int sub_1406d9250(char* a);
+extern "C" unsigned int Actor_GetCurrentVoiceState(char* a);  // 1406d9250
 extern "C" void ActorEquipManager_EquipSpell(void* a, void* b, void* c, long long d);  // 1406dc4f0
 extern "C" void ActorEquipManager_EquipShout(void* a, void* b, void* c);  // 1406dc5d0
 extern "C" void ActorEquipManager_ToggleEquipItem(char* a1, long long a2, long long* a3, long long a4, bool a5);  // 1406dd100
@@ -633,7 +633,7 @@ bool FavoritesMenu::UseHotkeyItem(unsigned char hotkeySlot /* src: GUESS (medium
                     return true;
                 }
             } else if (formType == 0x77) {
-                if (Actor_GetEquippedShout((*(char**)&g_pPlayer)) != (unsigned long long)boundForm && !sub_1406d9250((*(char**)&g_pPlayer))) {
+                if (Actor_GetEquippedShout((*(char**)&g_pPlayer)) != (unsigned long long)boundForm && !Actor_GetCurrentVoiceState((*(char**)&g_pPlayer))) {
                     ActorEquipManager_EquipShout(ActorEquipManager_pInstance, (*(char**)&g_pPlayer), boundForm);
                     UIUtils_PlayMenuSound_920a0("UIFavorite");
                     return true;

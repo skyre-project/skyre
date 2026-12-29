@@ -1,4 +1,4 @@
-// name: GetStaticSingleton  // src: GUESS (confidence: low) (function-local static guard with TLS fast path, one-time init, atexit dtor registration)
+// name: BGSPackageDataTypeCheck<BGSPackageDataInt,BGSPackageDataInt>::GetInstance  // src: GUESS (confidence: high) (Returns the guarded function static whose vtable is this type check template instance)
 // sub_1404912f0: function-local static guard with TLS fast path; initializes object at DAT_1431ec660 once and registers atexit dtor.
 #include <intrin.h>
 #include "global_names.h"  // global names

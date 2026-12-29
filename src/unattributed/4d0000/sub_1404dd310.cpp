@@ -1,4 +1,4 @@
-// name: `anonymous namespace'::ForEachConnectedNavmeshWithinRadiusRecursive<`anonymous namespace'::FetchConnectedNavmeshPtrFunctor<BSTObjectArena<BSTSmartPointer<BSNavmesh,BSTSmartPointerIntrusiveRefCount>,BSTObjectArenaScrapAlloc,32> > >  // src: FO4_PDB (??$ForEachConnectedNavmeshWithinRadiusRecursive@U?$FetchConnectedNavmeshPtrFunctor@V?$BSTObjectArena@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTObjectArenaScrapAlloc@@$0CA@@@@?A0x8ca002e4@@@?A0x8ca002e4@@YA_NPEBVBSNavmeshInfo@@AEBVNiPoint3@@1AEAU?$FetchConnectedNavmeshPtrFunctor@V?$BSTObjectArena@V?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTObjectArenaScrapAlloc@@$0CA@@@@0@@Z, best candidate within its source file (tools: small pool), confidence: low: score 20.5, 7.2 above the next one)
+// name: CollectConnectedNavmeshesInBox  // src: GUESS (confidence: medium) (Recurses over connected navmeshes that overlap box minimum and maximum, adding each one once to the array)
 // Recursive walk over a sub-object table: resolves each entry and visits it, returning whether all visits succeeded.
 #include "polymorphic_object.h"
 #include "types/BSNavmesh.h"

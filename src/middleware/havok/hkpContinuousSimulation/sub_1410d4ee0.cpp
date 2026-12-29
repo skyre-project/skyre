@@ -141,7 +141,7 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" void hkpEntityAabbUtil_entityBatchRecalcAabb(void* world, void** entityPtr, int count);  // 140b67210
-extern "C" void sub_140c03d90(PairArr* added, PairArr* removed);
+extern "C" void hkpTypedBroadPhaseDispatcher_removeDuplicates(PairArr* added, PairArr* removed);  // 140c03d90
 extern "C" void sub_140c1efb0(char* a);
 extern "C" void sub_140c1efd0(char* a);
 
@@ -254,7 +254,7 @@ extern "C" void sub_1410d4ee0(void* a1, void** entities, unsigned int numEntitie
             c2->unk08 = __rdtsc();
             ts2->cur = (char*)&c2->unk10;
         }
-        sub_140c03d90(added, removed);
+        hkpTypedBroadPhaseDispatcher_removeDuplicates(added, removed);
     }
 
     TimerStream* ts3 = (TimerStream*)TlsGetValue(hkMonitorStream_m_instance);

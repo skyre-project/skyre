@@ -145,7 +145,7 @@ extern "C" void bhkShapePhantom_dtor_873b0(bhkSimpleShapePhantom*);  // 1410873b
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" void sub_141047be0(bhkSerializable* self, void* obj, __int64 arg);
+extern "C" void bhkWorldObject_CopyMembers(bhkSerializable* self, void* obj, __int64 arg);  // 141047be0
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
@@ -264,7 +264,7 @@ NiObject* bhkSimpleShapePhantom::CreateClone(void* setupArg__p /* src: GUESS (lo
         result = 0;
     }
     SpinLock_Acquire();
-    sub_141047be0(this, result, (__int64)setupArg);
+    bhkWorldObject_CopyMembers(this, result, (__int64)setupArg);
     SpinLock_Release();
     return result;
 }

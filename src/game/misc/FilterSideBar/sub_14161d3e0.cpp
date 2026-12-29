@@ -8,7 +8,7 @@ struct Opaque_1415c1cc0_extraArg;
 extern "C" char DAT_141b59b80[];
 extern "C" char DAT_141b58fa0[];
 extern "C" float DAT_141b5bdf8;
-extern "C" void sub_1415c1cc0(unsigned int code, const void* a2, void* a3, void* a4);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const void* a2, void* a3, void* a4);  // 1415c1cc0
 
 extern "C" void** sub_14161d3e0(FilterSideBar* self /* src: GUESS (high) */) {
     float edge = self->unkA0 + self->unk88;  // src: GUESS (low)
@@ -29,7 +29,7 @@ extern "C" void** sub_14161d3e0(FilterSideBar* self /* src: GUESS (high) */) {
         } else {
             (*(void (**)(void*, bool))(*(char**)subD0 + 0x28))(subD0, true);
         }
-        retVal = ((void** (*)(unsigned, void*))sub_1415c1cc0)(3u, str_UIMenuFocus_copy2);
+        retVal = ((void** (*)(unsigned, void*))SendMarketplaceEvent_c1cc0)(3u, str_UIMenuFocus_copy2);
     } else {
         char* subD0 = (char*)self->unkD0;  // src: GUESS (low)
         edge = 0.0f;

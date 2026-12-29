@@ -51,9 +51,9 @@ static_assert(sizeof(Struct_140c0f3a0_axis) == 0x10, "Struct_140c0f3a0_axis layo
 }
 
 extern "C" char DAT_1420bce08[];  // hkContainerHeapAllocator instance
-extern "C" long long sub_140c10cd0(char* a1, char* a2, int a3, char* a4, char* a5);
+extern "C" long long hkp3AxisSweep_beginOverlapCheckMarker(char* a1, char* a2, int a3, char* a4, char* a5);  // 140c10cd0
 extern "C" long long hkp3AxisSweep_endOverlapCheckMarker(char* a1, char* a2, int a3, char* a4, char* a5);  // 140c10da0
-extern "C" long long hkp3AxisSweep_addPair_10e90(char* a1, char* a2, char* a3);  // 140c10e90
+extern "C" long long hkp3AxisSweep_beginOverlap(char* a1, char* a2, char* a3);  // 140c10e90
 extern "C" long long hkp3AxisSweep_addPair_10f10(long long a1, long long a2, char* a3);  // 140c10f10
 
 namespace {
@@ -95,9 +95,9 @@ __forceinline bool overlap(Node* me, Node* n) {
 template <int A>
 __forceinline void addPair(char* self, Node* me, unsigned id, Node* n, char* out) {
     if (A == 0)
-        sub_140c10cd0(((Struct_addPair_a0*)self)->unkF8, (char*)me, (int)id, (char*)n, out);
+        hkp3AxisSweep_beginOverlapCheckMarker(((Struct_addPair_a0*)self)->unkF8, (char*)me, (int)id, (char*)n, out);
     else
-        hkp3AxisSweep_addPair_10e90((char*)me, (char*)n, out);
+        hkp3AxisSweep_beginOverlap((char*)me, (char*)n, out);
 }
 
 template <int A>

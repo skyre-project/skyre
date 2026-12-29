@@ -226,9 +226,9 @@ char AnimationStreamLoadGame::TryRegisterWithRegistry(void* reg__p) {
     return flag;
 }
 
-// sub_140bea4f0  name: AnimationStreamLoadGame::LoadRecordList  // src: GUESS (confidence: low) (reads count from stream, reserves a scrap array, then fills 12-byte records via stream vtable calls)
+// sub_140bea4f0  name: AnimationFileManagerSingleton::LoadAnimationIDs  // src: GUESS (confidence: medium) (reads a flag, a count and 12 byte resource ids from the stream into the array; true if any)
 // sub_140bea4f0: deserializes a list of 12-byte records into a BSScrapArray via stream vtable calls
-bool AnimationStreamLoadGame::LoadRecordList(void* scrapArray__p, void* context__p) {
+bool AnimationStreamLoadGame::LoadAnimationIDs(void* scrapArray__p, void* context__p) {
     SKD_FN(140bea4f0);
     Struct_140bea4f0_scrapArray* scrapArray /* src: GUESS (medium) */ = (Struct_140bea4f0_scrapArray*)scrapArray__p;
     Opaque_140bea4f0_context* context /* src: GUESS (low) */ = (Opaque_140bea4f0_context*)context__p;

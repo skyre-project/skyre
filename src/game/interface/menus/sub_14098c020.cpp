@@ -1,4 +1,4 @@
-// name: ShadowSceneNode_CreateLightFromRecord  // src: GUESS (confidence: low) (builds NiPointLight from record, registers via sub_14150c810 AddLight, swaps refcounted result at +0)
+// name: MenuLight::AddLights  // src: LE_MAP (matched by reading the code, confidence: high: creates point lights from colour, position, radius and adds them, linked entry first; LE map name)
 // sub_14098c020: build a light/effect node from the record (recursing into the child at +0x30 first) under
 // alloc tag 0x46: allocate a 0x150-byte object from the pool (DAT_14369a810), construct it (sub_140efe4e0),
 // copy the record's transform/colour fields into it, attach it to the renderer's manager

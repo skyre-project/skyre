@@ -12,7 +12,7 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" long long sub_140810930(void* p, unsigned long long v);
-extern "C" void sub_1417a12e0(void);
+extern "C" void DestroyCombatBlackboardKeyTables(void);  // 1417a12e0
 
 extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_1432543a0;
@@ -46,7 +46,7 @@ extern "C" long long sub_1408bb9a0(s64* outResult /* src: GUESS (medium) */, BGS
             CombatBlackboardKey_ctor_f3270_static_int_2 = 0;
             CombatBlackboardKey_ctor_f3270_static_ptr_4 = 0;
             // InitStaticObjectPair is registered at exit via atexit
-            crt_atexit(sub_1417a12e0);
+            crt_atexit(DestroyCombatBlackboardKeyTables);
             crt_Init_thread_footer(&CombatBlackboardKey_ctor_f3270_guard);
         }
     }

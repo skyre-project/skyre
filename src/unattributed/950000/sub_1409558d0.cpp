@@ -1,4 +1,4 @@
-// name: BSTArray_ClearAndFree  // src: GUESS (confidence: low) (releases populated 0x20-byte slots, frees array via memory manager, resets count and pointer; caller)
+// name: BSTHashMap<InventoryItem<MagicItemData> *,BSTTuple<MagicItem *,ActiveEffect *>>::~BSTHashMap  // src: GUESS (confidence: medium) (frees a table with two-pointer values; second map of the magic menu's active effect visitor)
 // sub_1409558d0: clear the 0x20-byte element array at self+0x20 (count at +4): release each populated slot,
 // free the storage via the memory manager, then reset the header fields.
 #include "types/_nested.h"

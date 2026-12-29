@@ -4,7 +4,7 @@
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
 
-extern "C" long long sub_140b893d0(void* a1, unsigned int edx, unsigned int r8, void* out);
+extern "C" long long hkpConstraintSolverSetup_calcBufferOffsetsForSolve(void* a1, unsigned int edx, unsigned int r8, void* out);  // 140b893d0
 extern "C" char DAT_1420bce08[];
 
 namespace {
@@ -43,7 +43,7 @@ extern "C" long long sub_140b89320(Opaque_140b89320_a1* a1) {
     c.v14 = 0;
     c.v15 = 0;
     c.v16 = 0;
-    long long result = sub_140b893d0(a1, 0, 0, &c);
+    long long result = hkpConstraintSolverSetup_calcBufferOffsetsForSolve(a1, 0, 0, &c);
     unsigned int v2 = result;
     if (c.v10 >= 0) {
         unsigned int sz = ((unsigned int)c.v10 & 0x3fffffffu) << 3;

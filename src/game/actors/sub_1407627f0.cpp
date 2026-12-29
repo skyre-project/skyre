@@ -1,4 +1,4 @@
-// name: ActorManager_GetCountScaledFactor  // src: GUESS (confidence: low) (lerps between two constants by total-count/total from a global manager's counters; 1.5f fallback)
+// name: GetFlyingMountSpeedMult  // src: GUESS (confidence: medium) (blends to fFlyingMountSlowestSpeedMult by queued reference count, 1.5 when idle; callers multiply the mount's base target speed)
 // sub_1407627f0: returns a float (in xmm0) scaled by the ratio of two counters, or 1.5f on the failure path.
 #include <intrin.h>
 #include <string.h>

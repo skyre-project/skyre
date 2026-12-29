@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_1415c55d0_page) == 0x98, "Struct_1415c55d0_page layo
 }
 
 // sub_1415c1930: sends the event with the given id for the given source; src: GUESS (confidence: low) (see sub_1415c1930 in the callee list)
-extern "C" void sub_1415c1930(unsigned int eventId /* src: GUESS (high) */, Struct_1415c55d0_source* source /* src: GUESS (low) */);
+extern "C" void SendMarketplaceItemEvent(unsigned int eventId /* src: GUESS (high) */, Struct_1415c55d0_source* source /* src: GUESS (low) */);  // 1415c1930
 
 extern "C" void sub_1415c55d0(Struct_1415c55d0_page* page /* src: GUESS (high) */) {
     Struct_1415c55d0_source* source = page->source;
@@ -34,5 +34,5 @@ extern "C" void sub_1415c55d0(Struct_1415c55d0_page* page /* src: GUESS (high) *
 
     page->needsRefresh = 1;
     page->currentValue = flagSet ? source->unkD0 : source->unkC8;
-    sub_1415c1930((flagSet ? 1u : 0u) + 0x26u, source);
+    SendMarketplaceItemEvent((flagSet ? 1u : 0u) + 0x26u, source);
 }

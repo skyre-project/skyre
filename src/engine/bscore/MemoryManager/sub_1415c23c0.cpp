@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1415c23c0_outHandles) == 0x18, "Struct_1415c23c0_out
 struct BSStr;
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" unsigned long long sub_1415e2970(const void* name);
+extern "C" unsigned long long FindMarketplaceItem(const void* name);  // 1415e2970
 extern "C" void* VectorPtr_EmplaceReallocate(void* self, void* pos, void* val);  // 140117b60
 
 extern "C" char DAT_1420db6d0[];
@@ -55,7 +55,7 @@ extern "C" bool sub_1415c23c0(long long* dst /* src: GUESS (medium) */, Struct_1
             if (name)
                 cstr = name;
             BSString_Set_0d710(&nameObj, cstr, 0);
-            unsigned long long handle = sub_1415e2970(&nameData);  // src: GUESS (medium)
+            unsigned long long handle = FindMarketplaceItem(&nameData);  // src: GUESS (medium)
             Opaque_1415c23c0_tmpData* tmpData = (Opaque_1415c23c0_tmpData*)nameData;  // src: GUESS (medium)
             if (tmpData) {
                 if (MemoryManager_Instance_uiinitFence != 2)

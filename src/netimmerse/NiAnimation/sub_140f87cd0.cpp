@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140f87cd0_block) == 0x10, "Struct_140f87cd0_block la
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void __cdecl sub_140f879f0(void* p);
-extern "C" void __cdecl sub_140f72890(void* p);
+extern "C" void __cdecl NiPointer_NiTransformController_dtor(void* p);  // 140f72890
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
@@ -37,6 +37,6 @@ extern "C" void* sub_140f87cd0(unsigned int count /* src: GUESS (medium) */) {
         return nullptr;
     block->unk00 = n;
     char* elements = (char*)&block->unk08;  // src: GUESS (high) first slot after count header
-    EHVectorConstructorIterator(elements, 8, n, sub_140f879f0, sub_140f72890);  // src: GUESS (low)
+    EHVectorConstructorIterator(elements, 8, n, sub_140f879f0, NiPointer_NiTransformController_dtor);  // src: GUESS (low)
     return elements;  // src: GUESS (low)
 }

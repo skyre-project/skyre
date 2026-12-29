@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_14020c050_ringEntry) == 0x18, "Struct_14020c050_ring
 }
 extern "C" __declspec(dllimport) void Sleep(unsigned long);
 extern "C" unsigned int sub_14020bed0(void*, void*, const char*, BSResourceOpenContext*, int);
-extern "C" void sub_14020b8d0(void*, unsigned long long);
+extern "C" void BSResource_EntryDB_FreeLoadRequest(void*, unsigned long long);  // 14020b8d0
 extern "C" void sub_14020c320(void*, void*);
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 
@@ -122,7 +122,7 @@ extern "C" unsigned long long sub_14020c050(Struct_14020c050_self* self, Struct_
     BSResourceOpenContext* block = (BSResourceOpenContext*)obj->unk10;  // src: GUESS (medium)
     obj->unk10 = 0;
     int finalizeOk = sub_14020bed0(self, obj, (const char*)block->blockData, block, state);  // src: GUESS (medium)
-    sub_14020b8d0(((Struct_14020c050_self_2*)self)->unk168, (unsigned long long)block);
+    BSResource_EntryDB_FreeLoadRequest(((Struct_14020c050_self_2*)self)->unk168, (unsigned long long)block);
     if (finalizeOk) {
         long cur = *flagWord, prev;  // src: GUESS (medium)
         do {

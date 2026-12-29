@@ -30,8 +30,8 @@ static_assert(sizeof(Struct_140246ef0_table) == 0x20, "Struct_140246ef0_table la
 struct Table;
 
 extern "C" void BSTScatterTable_Rehash_471b0(void* t) throw(...);  // 1402471b0
-extern "C" long long sub_140247b40(void* a, void* k, void* c) throw(...);
-extern "C" char* sub_140ec7e70(void* self);
+extern "C" long long BSResource_EntryDB_LipSynchAnimDB_DBTraits_FindEntrySlot(void* a, void* k, void* c) throw(...);  // 140247b40
+extern "C" char* BSResource_ScopedTableAccess_ctor(void* self);  // 140ec7e70
 extern "C" void sub_140ec7ee0(void*);
 extern "C" void BSResource_Table_FindOrCreateRecord(void* a1, void* a2, void* a3) throw(...);  // 140ec83d0
 extern "C" char DAT_142079f40[];
@@ -39,7 +39,7 @@ extern "C" char DAT_142079f40[];
 namespace {
 struct Scratch {
     char buf[192];
-    Scratch() { sub_140ec7e70(buf); }
+    Scratch() { BSResource_ScopedTableAccess_ctor(buf); }
     ~Scratch() { sub_140ec7ee0(buf); }
 };
 }
@@ -47,7 +47,7 @@ struct Scratch {
 // the way from the resource tree's root down to one record
 struct RecordPath_140246ef0 {
     char data[0xC0];
-    RecordPath_140246ef0() { ((void (*)(void*))sub_140ec7e70)(data); }
+    RecordPath_140246ef0() { ((void (*)(void*))BSResource_ScopedTableAccess_ctor)(data); }
     ~RecordPath_140246ef0() { ((void (*)(void*))sub_140ec7ee0)(data); }
     void Refresh(void* key, void* source) { BSResource_Table_FindOrCreateRecord(data, key, source); }
 };
@@ -77,7 +77,7 @@ struct LockedEntryTable_140246ef0 {
     }
     void Remove(void* key, void* mark) {
         Acquire();
-        void** slot = (void**)sub_140247b40(this, key, mark);
+        void** slot = (void**)BSResource_EntryDB_LipSynchAnimDB_DBTraits_FindEntrySlot(this, key, mark);
         if (slot && mark != *slot) {
             *slot = mark;
             ++removedCount;

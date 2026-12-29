@@ -1,4 +1,4 @@
-// name: scePad_CalcReportCrc  // src: GUESS (confidence: low) (check number of an input report, which Bluetooth reports carry; ReadInputReport uses it)
+// name: ExtractBits  // src: GUESS (confidence: high) (reads a bit field at a bit position, optionally sign extended; used for 12-bit touch coordinates)
 #include <stdint.h>
 #include <intrin.h>
 

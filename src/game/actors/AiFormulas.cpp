@@ -417,10 +417,10 @@ float AiFormulas::ComputeRandomSandboxSubProcessDuration(float scale /* src: GUE
     return BSRandom_Float((one - rangeMult) * v, (rangeMult + one) * v);
 }
 
-// sub_14041db80  name: AiFormulas::AVDeriveRegenRate  // src: LE_MAP (?AVDeriveRegenRate@AiFormulas@@SAMPBVActorValueOwner@@W4Index@ActorValue@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.9, 2.3 above the next one)
+// sub_14041db80  name: AiFormulas::AVDeriveRegenRate  // src: GUESS (confidence: high) (derive function of HealRate, MagickaRate and StaminaRate; returns the race's regen values)
 // sub_14041db80: float accessor keyed by a2 (0x1b/0x1c/0x1d) on the object at a1-0xB8, with a gated check path
 // static
-float AiFormulas::AVDeriveRegenRate(char* subobjectPtr /* src: GUESS (medium) */, int key /* src: GUESS (medium) */) {
+float AiFormulas::AVDeriveRegenRate_1db80(char* subobjectPtr /* src: GUESS (medium) */, int key /* src: GUESS (medium) */) {
     SKD_FN(14041db80);
     Actor* actor = (Actor*)(subobjectPtr ? subobjectPtr - 0xB8 : 0);  // src: GUESS (high) (Actor sits at -0xB8 from the subobject)
     if (key == 0x1b) {
@@ -462,11 +462,11 @@ float AiFormulas::GetIndexedFloatSetting(int settingIndex /* src: GUESS (high) *
     }
 }
 
-// sub_14041d4d0  name: AiFormulas::ComputeScaledOrOffsetMax  // src: GUESS (confidence: low) (returns max of a1*scale and a1-offset; no class context visible)
+// sub_14041d4d0  name: AiFormulas::GetFollowRadiusStop  // src: GUESS (confidence: medium) (larger of radius times fFollowStopZoneMinMult and radius less fFollowSlowdownZoneWidth; first of the GetFollowRadius functions)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14041d4d0: computes max(a1 - DAT_1420a0d48, a1 * DAT_1420a0d60)
 // static
-float AiFormulas::ComputeScaledOrOffsetMax(float base /* src: GUESS (medium) */) {
+float AiFormulas::GetFollowRadiusStop(float base /* src: GUESS (medium) */) {
     SKD_FN(14041d4d0);
     float scaled = base * fFollowStopZoneMinMult;
     float lowered = base - fFollowSlowdownZoneWidth;

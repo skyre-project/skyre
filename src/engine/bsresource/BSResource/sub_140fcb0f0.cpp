@@ -23,7 +23,7 @@ struct Struct_140fcb0f0_self {
 static_assert(sizeof(Struct_140fcb0f0_self) == 0x15C, "Struct_140fcb0f0_self layout");
 }
 
-extern "C" void sub_14019d710(void* base, void* val, unsigned int param3);
+extern "C" void BSResource_EntryDB_QueueReleasedEntry(void* base, void* val, unsigned int param3);  // 14019d710
 
 // body: MUDCRAB (unmapped/support/FreeFunction_fcb0f0.cpp)
 // the queue at +0x128 and its count
@@ -41,7 +41,7 @@ extern "C" void sub_140fcb0f0(Struct_140fcb0f0_self* self /* src: GUESS (high) *
             observed = _InterlockedCompareExchange(state, 0x40000000, previous);
             if (observed == previous) {
                 JobQueue_140fcb0f0& queue = *(JobQueue_140fcb0f0*)((Struct_140fcb0f0_self_2*)self)->unk128;
-                sub_14019d710(&queue, node, queue.count + 1);
+                BSResource_EntryDB_QueueReleasedEntry(&queue, node, queue.count + 1);
                 return;
             }
             changed = false;

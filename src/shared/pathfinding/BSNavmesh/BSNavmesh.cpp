@@ -663,8 +663,8 @@ extern "C" unsigned BSNavmesh_RemoveObstacleUndoData(BSNavmesh* a1, unsigned a2)
 extern "C" char* sub_14124b080(char* a1);
 extern "C" void sub_14124b240(void* self_);
 extern "C" void BSNavmeshObstacleManager_ApplyObstacle(char* self, char* a2, void* a3, void* a4);  // 14124b440
-extern "C" void NavMeshBuilder_CommitPendingBlock(char* self, char* a2, char* a3, void* a4);  // 14124c220
-extern "C" char sub_14124cc60(char* self, BSNavmesh* a2, char* a3);
+extern "C" void BSNavmeshObstacleCutter_UndoNavMeshFromObstacleUndoData(char* self, char* a2, char* a3, void* a4);  // 14124c220
+extern "C" char BSNavmeshObstacleCutter_ResetNavMeshFromObstacleUndoData(char* self, BSNavmesh* a2, char* a3);  // 14124cc60
 namespace {
 struct TagScope_1411e6050 {
     unsigned int* p;
@@ -1701,9 +1701,9 @@ char BSNavmesh::RemoveObstacle(unsigned int index /* src: GUESS (medium) */, voi
     if (index == this->obstacles.size - 1) {
         HelperObj helper;  // src: GUESS (medium)
         if ((entry->applyState) == 1) {
-            NavMeshBuilder_CommitPendingBlock(helper.buf, (char*)this, (char*)entry, ctx);
+            BSNavmeshObstacleCutter_UndoNavMeshFromObstacleUndoData(helper.buf, (char*)this, (char*)entry, ctx);
         }
-        sub_14124cc60(helper.buf, this, (char*)entry);
+        BSNavmeshObstacleCutter_ResetNavMeshFromObstacleUndoData(helper.buf, this, (char*)entry);
         BSNavmesh_RemoveObstacleUndoData(this, index);
     } else {
         unsigned int tier = 0;  // src: GUESS (low) max of 3-bit fields
@@ -1740,7 +1740,7 @@ char BSNavmesh::RemoveObstacle(unsigned int index /* src: GUESS (medium) */, voi
         if (!tier) {
             HelperObj helper;  // src: GUESS (medium)
             if ((entry->applyState) == 1) {
-                NavMeshBuilder_CommitPendingBlock(helper.buf, (char*)this, (char*)entry, ctx);
+                BSNavmeshObstacleCutter_UndoNavMeshFromObstacleUndoData(helper.buf, (char*)this, (char*)entry, ctx);
             }
         } else {
             PtrScrapArray pending;  // src: GUESS (medium)
@@ -1753,13 +1753,13 @@ char BSNavmesh::RemoveObstacle(unsigned int index /* src: GUESS (medium) */, voi
                     do {
                         Struct_1411e1ee0_cell* item = (Struct_1411e1ee0_cell*)((char**)this->obstacles.data)[j];  // src: GUESS (medium)
                         if (item->unk10 == 1) {
-                            NavMeshBuilder_CommitPendingBlock(helper.buf, (char*)this, (char*)item, ctx);
+                            BSNavmeshObstacleCutter_UndoNavMeshFromObstacleUndoData(helper.buf, (char*)this, (char*)item, ctx);
                             if (j > index) {
                                 Struct_1411e6050_item2* item2 = (Struct_1411e6050_item2*)((char**)this->obstacles.data)[j];  // src: GUESS (medium)
                                 pending.push_back(*(RefObj**)&item2->unk18);
                             }
                         }
-                        sub_14124cc60(helper.buf, this, ((char**)this->obstacles.data)[j]);
+                        BSNavmeshObstacleCutter_ResetNavMeshFromObstacleUndoData(helper.buf, this, ((char**)this->obstacles.data)[j]);
                         BSNavmesh_RemoveObstacleUndoData(this, j);
                         --j;
                     } while (j != stop);
@@ -1769,7 +1769,7 @@ char BSNavmesh::RemoveObstacle(unsigned int index /* src: GUESS (medium) */, voi
                     if (cur->unk10 != 3) {
                         break;
                     }
-                    sub_14124cc60(helper.buf, this, (char*)cur);
+                    BSNavmeshObstacleCutter_ResetNavMeshFromObstacleUndoData(helper.buf, this, (char*)cur);
                     BSNavmesh_RemoveObstacleUndoData(this, j);
                     --j;
                 }
@@ -1809,7 +1809,7 @@ unsigned BSNavmesh::RemoveObstacleUndoData(unsigned index /* src: GUESS (medium)
     return tagGuard.old;
 }
 
-// sub_1411e6810  name: PathingCache_LookupRefByKey  // src: GUESS (confidence: low) (hashes a ushort key into a bucket table, walks the chain, and swaps a refcounted object into outRef)
+// sub_1411e6810  name: BSNavmesh::GetObstacleForTriangle  // src: LE_MAP (matched by reading the code, confidence: high: triangle key in triangleToObstacleMap gives the obstacle data pointer; LE map, same parameters)
 bool BSNavmesh::sub_1411e6810(unsigned short key /* src: GUESS (medium) */, void** outRef /* src: GUESS (medium) */) {
     SKD_FN(1411e6810);
     NavMeshKeyTable* table = this->triangleToObstacleMap;  // src: GUESS (medium)
@@ -2245,7 +2245,7 @@ BSNavmesh* BSNavmesh::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high)
     return this;
 }
 
-// sub_1411df2c0  name: BSNavmesh::AppendRecord  // src: GUESS (confidence: medium) (appends 3-dword record to BSTArray at +0x10 via ReserveSlot; called from BuildNavcutQuad)
+// sub_1411df2c0  name: BSNavmesh::AddVertex  // src: GUESS (confidence: medium) (adds a vertex record to the mesh)
 // sub_1411df2c0: appends the 3-dword record *a2 to the heap BSTArray {data +0x10, cap +0x18, size +0x20} of this,
 // under allocation tag 0x4c (heap functor vtbl 0x1417e16e8). Returns the slot index (0xffffffff on failure).
 unsigned BSNavmesh::AppendRecord(unsigned* record /* src: GUESS (medium) */) {

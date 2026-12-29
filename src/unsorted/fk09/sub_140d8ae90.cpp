@@ -95,7 +95,7 @@ extern "C" char* GASFnCall_Arg(Struct_140d0c7f0* self, int depth);
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" char* GASValue_ToObject(char* a1, char* a2);  // 140d0e3b0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
-extern "C" unsigned long long* sub_140d8c630(unsigned long long* a1, unsigned long long* a2);
+extern "C" unsigned long long* GHashsetCachedNodeEntry_ctor(unsigned long long* a1, unsigned long long* a2);  // 140d8c630
 extern "C" unsigned long long GHashsetCachedNodeEntry_GStringLH_HashNode_GStringLH_HashNode_NodeHashF_Clear(void* self);  // 140d8fa70
 extern "C" void* GFxTextDocView_CreateImageSubstitutor(char* self);  // 140d90780
 extern "C" char* GFxShapeWithStyles_ctor_249e0(void* a1, unsigned int a2);  // 140e249e0
@@ -242,7 +242,7 @@ extern "C" void sub_140d8ae90(Struct_140d0c7f0* call /* src: GUESS (medium) */) 
                                         if (nextIdx != -1) {
                                             HashEntry* nextEntry = &tbl2->entries[nextIdx];
                                             GHashsetCachedNodeEntry_GStringLH_HashNode_GStringLH_HashNode_NodeHashF_Clear(removeEntry);
-                                            sub_140d8c630((unsigned long long*)removeEntry, (unsigned long long*)nextEntry);
+                                            GHashsetCachedNodeEntry_ctor((unsigned long long*)removeEntry, (unsigned long long*)nextEntry);
                                             removeEntry = nextEntry;
                                         }
                                     } else {

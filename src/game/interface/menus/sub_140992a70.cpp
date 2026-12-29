@@ -1,4 +1,4 @@
-// name: UIMessageQueue::PopMessage  // src: GUESS (confidence: medium) (locks a1, unlinks head node from list at a1+8, returns payload +0x10, frees node)
+// name: ConsoleCommandQueue::Pop  // src: GUESS (confidence: medium) (takes the first entry of the queue of console commands under its lock)
 // Pops the head node from an intrusive list at a1+8 under a recursive lock; returns its payload (+0x10) or 0.
 #include "types/_nested.h"
 #include "types/UIMessageQueueNode.h"

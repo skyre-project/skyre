@@ -14,7 +14,7 @@ struct Struct_140e5f350_a1 {
 };
 static_assert(sizeof(Struct_140e5f350_a1) == 0x30, "Struct_140e5f350_a1 layout");
 }
-extern "C" long long sub_140e5f8c0(void* arr, unsigned long long);
+extern "C" long long GArrayData_Resize(void* arr, unsigned long long);  // 140e5f8c0
 
 extern "C" long long sub_140e5f350(Struct_140e5f350_a1* a1, void** a2) {
     unsigned int d;
@@ -37,7 +37,7 @@ extern "C" long long sub_140e5f350(Struct_140e5f350_a1* a1, void** a2) {
 
     d = 0;
     (*(void (**)(void*, void*, unsigned int))(*(char**)a2 + 0x50))(a2, &d, 4);
-    result = sub_140e5f8c0(&a1->unk20, d);
+    result = GArrayData_Resize(&a1->unk20, d);
 
     i = 0;
     if (a1->unk28) {

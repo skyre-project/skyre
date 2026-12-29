@@ -42,7 +42,7 @@ extern "C" unsigned int DAT_14369adc0;
 extern "C" void* std_vector_ctor_1cc90(void* a1, const void* a2);  // 14011cc90
 extern "C" void CollectAndReportEntryNames(unsigned int a1, void* a2);  // 1415c17a0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
-extern "C" unsigned long long sub_1415ee420(const void* a1, int a2, long long a3, char a4);
+extern "C" unsigned long long UIPageManager_NavigateToPage_ee420(const void* a1, int a2, long long a3, char a4);  // 1415ee420
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 
 namespace {
@@ -101,8 +101,8 @@ done:
     int* base = (int*)s[0];
     unsigned long long n = ((char*)s[1] - (char*)base) >> 2;
     if (n > 1) {
-        return sub_1415ee420(s, base[n - 2], 0, 1);
+        return UIPageManager_NavigateToPage_ee420(s, base[n - 2], 0, 1);
     } else {
-        return sub_1415ee420(s, 0, 0, 1);
+        return UIPageManager_NavigateToPage_ee420(s, 0, 0, 1);
     }
 }

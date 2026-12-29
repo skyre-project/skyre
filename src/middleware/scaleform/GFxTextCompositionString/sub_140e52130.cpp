@@ -50,8 +50,8 @@ struct Struct_140e52130_self {
 static_assert(sizeof(Struct_140e52130_self) == 0x100, "Struct_140e52130_self layout");
 }
 extern "C" void* Scaleform_Render_Text_DocView_CreateHighlighterManager(void*);  // 140e48c80
-extern "C" BSScaleformMovieLoadRecord* sub_140e76f30(void*, unsigned int);
-extern "C" void sub_140e503d0(void*);
+extern "C" BSScaleformMovieLoadRecord* Scaleform_Render_Text_Highlighter_GetHighlighterPtr(void*, unsigned int);  // 140e76f30
+extern "C" void GFxTextDocView_InvalidateHighlighter(void*);  // 140e503d0
 extern "C" void GFxTextEditorKit_ScrollToPosition(void*, unsigned long long, int, bool);  // 140e53520
 
 extern "C" void sub_140e52130(GFxTextCompositionString* self, unsigned long long baseOffset /* src: GUESS (low) */, unsigned long long size /* src: GUESS (low) */, int slot /* src: GUESS (medium) */) {
@@ -61,7 +61,7 @@ extern "C" void sub_140e52130(GFxTextCompositionString* self, unsigned long long
         unsigned char idx = self->HighlightIdsUsed;  // src: GUESS (medium)
         unsigned int queueId = ((unsigned int*)(&self->unkD0))[idx];  // src: GUESS (low)
         self->HighlightIdsUsed = idx + 1;
-        BSScaleformMovieLoadRecord* record = sub_140e76f30(loader, queueId);  // src: GUESS (medium)
+        BSScaleformMovieLoadRecord* record = Scaleform_Render_Text_Highlighter_GetHighlighterPtr(loader, queueId);  // src: GUESS (medium)
         record->movieHandle = (unsigned long long)((self->String_StartIndex));
         Struct_140e52130_src* src = (Struct_140e52130_src*)&((Struct_140d8f7e0_unk28_el*)self)[(long long)slot];  // src: GUESS (low)
         record->loadState = baseOffset;
@@ -70,7 +70,7 @@ extern "C" void sub_140e52130(GFxTextCompositionString* self, unsigned long long
         record->flags = src->unk80;
         record->readCount = src->unk84;
         record->isCached = src->unk88;
-        sub_140e503d0(*(void**)&((GFxTextEditorKit*)((void*)self->pEditorKit))->pDocView);
+        GFxTextDocView_InvalidateHighlighter(*(void**)&((GFxTextEditorKit*)((void*)self->pEditorKit))->pDocView);
         if (size) {
             GFxTextEditorKit_ScrollToPosition(((void*)self->pEditorKit),
                                               (unsigned long long)((self->String_StartIndex)) + baseOffset + size,

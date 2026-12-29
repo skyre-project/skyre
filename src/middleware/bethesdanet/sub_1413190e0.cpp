@@ -11,7 +11,7 @@ struct Struct_1413190e0_cb {
 static_assert(sizeof(Struct_1413190e0_cb) == 0xC, "Struct_1413190e0_cb layout");
 }
 extern "C" char DAT_143356368[];
-extern "C" void sub_1413a47b0();
+extern "C" void bnet_Legal_ListUnacceptedLegalDocumentsRequest_ctor();  // 1413a47b0
 extern "C" void* bnet_DeleteObject_193b0(void* p);  // 1413193b0
 extern "C" void** sub_1413190e0(void** a1, void** a2, int a3, unsigned char* includeAccepted /* src: GUESS (medium) */, long long a5, long long a6) {
     void* obj = (*(void* (**)(unsigned)) & g_bnet_ModDetails_dtor_pItem)(0x170);
@@ -25,7 +25,7 @@ extern "C" void** sub_1413190e0(void** a1, void** a2, int a3, unsigned char* inc
     }
     tmp[0] = a2[0];
     tmp[1] = cb;
-    void* r = ((void* (*)(void*, void*, int, unsigned char, long long, long long))sub_1413a47b0)(obj, tmp, a3, *includeAccepted, a5, a6);
+    void* r = ((void* (*)(void*, void*, int, unsigned char, long long, long long))bnet_Legal_ListUnacceptedLegalDocumentsRequest_ctor)(obj, tmp, a3, *includeAccepted, a5, a6);
     a1[0] = r;
     a1[1] = (void*)bnet_DeleteObject_193b0;
     return a1;

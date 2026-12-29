@@ -209,7 +209,7 @@ static_assert(sizeof(Struct_1402a78a0_owner) == 0x28, "Struct_1402a78a0_owner la
 }
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);  // 14010ba30
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
-extern "C" void __cdecl sub_1402a8ae0(void* p);
+extern "C" void __cdecl NiLinColorKey_ctor(void* p);  // 1402a8ae0
 extern "C" void __cdecl EmptyFunction_a8ba0(void* p);  // 1402a8ba0
 extern "C" void* crt_memcpy(void* d, const void* s, unsigned long long n);  // 1415a97ec
 extern "C" unsigned char NiAnimationKey_OkayToInsert(float step, char* data, int count, unsigned int* outIdx, unsigned char flag);  // 140f60810
@@ -224,10 +224,10 @@ struct Struct_1402a83e0_self {
 static_assert(sizeof(Struct_1402a83e0_self) == 0x30, "Struct_1402a83e0_self layout");
 }
 struct ImageSpaceManager;
-extern "C" void ImageSpaceManager_ApplyModDataLimited(ImageSpaceManager* self, void* firstArg, void* sharedArg, void* secondArg, float f);
-extern "C" __int64 ImageSpaceManager_GetRadialBlurCenterFromWorldBound(__int64 a1, __int64 a2);
-extern "C" __int64 ImageSpaceManager_GetDepthOfFieldParamsFromPoint(__int64 a1, __int64 a2);
-extern "C" char* ImageSpaceBaseData_ctor(char* s);
+extern "C" void ImageSpaceManager_ApplyModDataLimited(ImageSpaceManager* self, void* firstArg, void* sharedArg, void* secondArg, float f);  // 1414eeca0
+extern "C" __int64 ImageSpaceManager_GetRadialBlurCenterFromWorldBound(__int64 a1, __int64 a2);  // 1414eed20
+extern "C" __int64 ImageSpaceManager_GetDepthOfFieldParamsFromPoint(__int64 a1, __int64 a2);  // 1414eed40
+extern "C" char* ImageSpaceBaseData_ctor(char* s);  // 141536a40
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5be14;
 extern "C" float DAT_14181fe50;
@@ -564,7 +564,7 @@ char TESImageSpaceModifier::RemoveKeyAtStep(void* ownerHolder__p) {
     if (alloc) {
         alloc->unk00 = n;
         elems = (char*)&alloc->unk08;
-        EHVectorConstructorIterator(elems, 0x14, n, sub_1402a8ae0, EmptyFunction_a8ba0);
+        EHVectorConstructorIterator(elems, 0x14, n, NiLinColorKey_ctor, EmptyFunction_a8ba0);
     } else {
         elems = 0;
     }

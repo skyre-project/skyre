@@ -21,7 +21,7 @@ extern "C" bool BSTArrayBase_SetAllocSize(unsigned int* size, void* functor, uns
 extern "C" bool BSTArrayHeapAllocator_Allocate(EntryArray* array, unsigned int count, int elementSize);  // 140ce0cd0: BSTArrayHeapAllocator::Allocate
 extern "C" bool BSTArrayHeapAllocator_Reallocate(EntryArray* array, unsigned int count, unsigned int numFront, unsigned int gap, unsigned int numBack, int elementSize);  // 140ce0d50: the same for an array that has a block
 extern "C" Entry* BSPlatform_ContentId_assign(Entry* to, const Entry* from);  // 14058ef50: the copy assignment of an entry
-extern "C" unsigned int sub_14058f0e0(EntryArray* array, const Entry* entry);  // push_back
+extern "C" unsigned int BSTArray_BSPlatform_ContentId_push_back(EntryArray* array, const Entry* entry);  // 14058f0e0: push_back
 extern "C" Entry* BSPlatform_ContentId_ctor_5ac80(Entry* self);  // 14125ac80: the constructor of an empty entry
 extern "C" void BSPlatform_ContentId_dtor(Entry* self);  // 14125ad10: its destructor
 
@@ -82,7 +82,7 @@ extern "C" bool sub_1405ac640(const EntryArray* from /* src: GUESS (high) */, En
         if (index < oldSize)
             BSPlatform_ContentId_assign(&to->items[index++], entry);
         else
-            sub_14058f0e0(to, entry);
+            BSTArray_BSPlatform_ContentId_push_back(to, entry);
     }
     return true;
 }

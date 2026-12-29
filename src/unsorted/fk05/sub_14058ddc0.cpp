@@ -54,13 +54,13 @@ struct BSStr {
 extern "C" char DAT_141b58020[];
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" MarketplaceContent* sub_1405869a0(void* obj);
-extern "C" void sub_14058c530(MarketplaceContent* a1);
-extern "C" bool sub_1415bd060(void* a1);
-extern "C" void sub_1415bd7c0(MarketplaceContentEntry* a, unsigned long long b);
+extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
+extern "C" void MarketplaceContent_NotifyChanged(MarketplaceContent* a1);  // 14058c530
+extern "C" bool MarketplaceContent_RefreshFromLookup(void* a1);  // 1415bd060
+extern "C" void MarketplaceContentEntry_SetSize(MarketplaceContentEntry* a, unsigned long long b);  // 1415bd7c0
 extern "C" void sub_1415bd860(void* a, unsigned char b);
-extern "C" void sub_1415bd8a0(MarketplaceContentEntry* a, unsigned char b);
-extern "C" void sub_1415bd8d0(MarketplaceContentEntry* a, unsigned char b);
+extern "C" void MarketplaceContentEntry_SetInstalled(MarketplaceContentEntry* a, unsigned char b);  // 1415bd8a0
+extern "C" void MarketplaceContentEntry_SetOwned(MarketplaceContentEntry* a, unsigned char b);  // 1415bd8d0
 extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self) noexcept;  // 1415bdb80
 extern "C" void* MarketplaceContent_ctor_bde20(char* p1, long long* p2, Opaque_1415bde20_arg3* p3, Opaque_1415bde20_arg4* p4);
 
@@ -92,7 +92,7 @@ struct ScopedRec {
 extern "C" void sub_14058ddc0(MarketplaceContent* content /* src: GUESS (low) */, char* outputBuf /* src: GUESS (low) */) {
     ScopedRec rec(
         content->unk20 ? (const char*)content->unk20 : str_Empty_19);
-    bool ok = sub_1415bd060(rec.buf);
+    bool ok = MarketplaceContent_RefreshFromLookup(rec.buf);
     char* target;
     if (outputBuf) {
         target = outputBuf;
@@ -113,7 +113,7 @@ extern "C" void sub_14058ddc0(MarketplaceContent* content /* src: GUESS (low) */
         do {
             char* base = (char*)content->unkE0.data;
             size_t off = (size_t)i * 0x28;
-            MarketplaceContent* item = sub_1405869a0(base + off);
+            MarketplaceContent* item = FindMarketplaceContent(base + off);
             if (item) {
                 void** vtbl = *(void***)item;
                 if (!((bool (*)(void*))vtbl[4])(item)) {
@@ -127,7 +127,7 @@ extern "C" void sub_14058ddc0(MarketplaceContent* content /* src: GUESS (low) */
                 char* arr = (char*)content->unkE0.data;
                 const char* subStr = *(const char**)(arr + off + 0x18);
                 ScopedRec subRec(subStr ? subStr : str_Empty_19);
-                if (sub_1415bd060(subRec.buf) && !subRec.buf[0xE1]) {
+                if (MarketplaceContent_RefreshFromLookup(subRec.buf) && !subRec.buf[0xE1]) {
                     flagE1 = 0;
                 }
             }
@@ -137,15 +137,15 @@ extern "C" void sub_14058ddc0(MarketplaceContent* content /* src: GUESS (low) */
 
     bool changed = ((content->unk70) != totalSize);
     if (changed) {
-        sub_1415bd7c0((MarketplaceContentEntry*)target, totalSize);
+        MarketplaceContentEntry_SetSize((MarketplaceContentEntry*)target, totalSize);
         (content->unk70) = totalSize;
     }
     if (flagDE != (uint8_t)target[0xDE]) {
-        sub_1415bd8a0((MarketplaceContentEntry*)target, flagDE);
+        MarketplaceContentEntry_SetInstalled((MarketplaceContentEntry*)target, flagDE);
         changed = true;
     }
     if (flagDB != (uint8_t)target[0xDB]) {
-        sub_1415bd8d0((MarketplaceContentEntry*)target, flagDB);
+        MarketplaceContentEntry_SetOwned((MarketplaceContentEntry*)target, flagDB);
         changed = true;
     }
     if (flagE1 != (uint8_t)target[0xE1]) {
@@ -161,6 +161,6 @@ extern "C" void sub_14058ddc0(MarketplaceContent* content /* src: GUESS (low) */
     }
 
     if (!outputBuf) {
-        sub_14058c530((MarketplaceContent*)rec.buf);
+        MarketplaceContent_NotifyChanged((MarketplaceContent*)rec.buf);
     }
 }

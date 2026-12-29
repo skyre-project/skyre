@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <intrin.h>
 
-extern "C" void sub_140630200(void* self) throw(...);
+extern "C" void BSScript_BoundScript_DecRef(void* self) throw(...);  // 140630200
 
 namespace {
 struct Variant {
@@ -16,7 +16,7 @@ struct Variant {
 struct Guard_14148d120 {
     volatile long* pPtr;
     explicit Guard_14148d120(volatile long* p) : pPtr(p) {}
-    ~Guard_14148d120() { sub_140630200((int*)pPtr); }
+    ~Guard_14148d120() { BSScript_BoundScript_DecRef((int*)pPtr); }
 };
 }
 
@@ -31,7 +31,7 @@ extern "C" Variant* sub_14148d120(Variant* dst /* src: GUESS (high) */, const Va
                 if (incoming)
                     _InterlockedIncrement(incoming);
                 dst->ptr = incoming;
-                sub_140630200((void*)old);
+                BSScript_BoundScript_DecRef((void*)old);
             }
         } else {
             dst->ptr = src->ptr;

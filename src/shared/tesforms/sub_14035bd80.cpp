@@ -13,7 +13,7 @@ extern "C" void ExtraDataList_RemoveLastFinishedSequence(void* a);  // 14016eda0
 extern "C" void BaseExtraList_RemoveExtraByType_0x41(void* a);  // 14016ff80
 extern "C" bool BGSOpenCloseForm_SetOpenState(void* self, char a, char b);  // 1401d9eb0
 extern "C" bool TESObjectREFR_GetAction(TESObjectREFR* a, unsigned int op);  // 1402e7a20
-extern "C" long long sub_1402e7a40(TESObjectREFR* self, int op);
+extern "C" long long TESObjectREFR_SetAction(TESObjectREFR* self, int op);  // 1402e7a40
 extern "C" void TESObjectREFR_ClearAction(TESObjectREFR* self, int op);  // 1402e7ac0
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" char BGSSaveLoadGame_GetChange(char* a, char* b, int op);  // 140616dc0
@@ -33,7 +33,7 @@ extern "C" char sub_14035bd80(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     if (apRefObject) {
         unsigned char wasOpen = TESObjectREFR_GetAction(apRefObject, 8);
         if (openFlag)
-            sub_1402e7a40(apRefObject, 8);
+            TESObjectREFR_SetAction(apRefObject, 8);
         else
             TESObjectREFR_ClearAction(apRefObject, 8);
         unsigned char isOpen = TESObjectREFR_GetAction(apRefObject, 8);

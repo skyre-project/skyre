@@ -98,7 +98,7 @@ extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c
 extern "C" void* crt_memcpy(void* dst, const void* src, size_t size);  // 1415a97ec
 extern "C" void MarketplaceContent_CopyStringsToScrapArray(void* self, ScrapArray* arr);  // 1415bcc00
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
-extern "C" unsigned long long sub_1415e2970(const char** name);
+extern "C" unsigned long long FindMarketplaceItem(const char** name);  // 1415e2970
 extern "C" void DescriptionBox_SetContent(char* self, Str* text, char** tags, bool reset, bool noLegal);  // 1415eaa20
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 
@@ -162,7 +162,7 @@ extern "C" void sub_1415ca830(Struct_1415c5d40* self /* src: GUESS (high) */) {
                         s = (const char*)cur->data;
                     }
                     BSString_Set_0d710(&tmp, s, 0);
-                    Struct_1415ca830_child* child = (Struct_1415ca830_child*)sub_1415e2970((const char**)&tmp.data);
+                    Struct_1415ca830_child* child = (Struct_1415ca830_child*)FindMarketplaceItem((const char**)&tmp.data);
                     Opaque_1415ca830_p* p = (Opaque_1415ca830_p*)tmp.data;
                     if (p) {
                         if (MemoryManager_Instance_uiinitFence != 2) {

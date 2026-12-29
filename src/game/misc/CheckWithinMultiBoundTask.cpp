@@ -163,7 +163,7 @@ __forceinline TESObjectREFR* ReferenceOf(NiAVObject* object) {
     return fadeNode ? fadeNode->userData : nullptr;
 }
 }
-extern "C" HandleMap* sub_1402fb710();
+extern "C" HandleMap* SAttach_QAttachMap();  // 1402fb710
 namespace {
 // Struct_1402f6d40_curParent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402f6d40_curParent {
@@ -366,7 +366,7 @@ void CheckWithinMultiBoundTask::PostProcess() {
     const unsigned int loadedHandle = handle;  // src: GUESS (low)
     if (sub_1402c9b00(&loadedHandle)) {
         const unsigned int multiBoundHandle = this->refHandle;  // src: GUESS (medium)
-        sub_1402fb710()->SetAt(handle, multiBoundHandle);
+        SAttach_QAttachMap()->SetAt(handle, multiBoundHandle);
     }
 }
 
@@ -376,7 +376,7 @@ void CheckWithinMultiBoundTask::PostProcess() {
 // static
 void CheckWithinMultiBoundTask::DoAttachments() {
     SKD_FN(1402f6d40);
-    Struct_1402f6d40_handleMap* handleMap = (Struct_1402f6d40_handleMap*)((long long* (*)())sub_1402fb710)();  // src: GUESS (medium) handle map from global accessor
+    Struct_1402f6d40_handleMap* handleMap = (Struct_1402f6d40_handleMap*)((long long* (*)())SAttach_QAttachMap)();  // src: GUESS (medium) handle map from global accessor
     unsigned int bucketIdx = 0;  // src: GUESS (medium) current bucket scan index
     unsigned int bucketCount = handleMap->unk08;  // src: GUESS (medium) number of buckets
     if (bucketCount) {
@@ -464,5 +464,5 @@ void CheckWithinMultiBoundTask::DoAttachments() {
     }
 
 done:
-    NiTMap_RemoveAll_fbbf0((char*)((long long* (*)())sub_1402fb710)());
+    NiTMap_RemoveAll_fbbf0((char*)((long long* (*)())SAttach_QAttachMap)());
 }

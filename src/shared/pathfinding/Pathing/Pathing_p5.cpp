@@ -330,7 +330,7 @@ struct Struct_1404dac70_rhs {
 static_assert(sizeof(Struct_1404dac70_rhs) == 0x24, "Struct_1404dac70_rhs layout");
 }
 struct ScrapArray_1404dac70;
-extern "C" bool sub_1404df3e0(void* a, void* b, void* c);
+extern "C" bool CheckNavmeshesConnectedRecursive(void* a, void* b, void* c);  // 1404df3e0
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
 namespace {
@@ -473,9 +473,9 @@ struct Opaque_1404db8d0_user;
 struct FitSphere;
 struct Search;
 struct Pt_1404db8d0;
-extern "C" NavMeshSearchFitSphere* NavMeshSearchFitSphere_ctor(NavMeshSearchFitSphere* self);
-extern "C" void NavMeshSearchFitSphere_dtor_ea9e0(void* self);
-extern "C" bool NavMeshSearchFitSphere_FindClosestLocationForSphere(NavMeshSearchFitSphere* self, void* loc, float radius, float maxDist, void* outLoc, void* user, bool flagA, bool flagB);
+extern "C" NavMeshSearchFitSphere* NavMeshSearchFitSphere_ctor(NavMeshSearchFitSphere* self);  // 1404ea8a0
+extern "C" void NavMeshSearchFitSphere_dtor_ea9e0(void* self);  // 1404ea9e0
+extern "C" bool NavMeshSearchFitSphere_FindClosestLocationForSphere(NavMeshSearchFitSphere* self, void* loc, float radius, float maxDist, void* outLoc, void* user, bool flagA, bool flagB);  // 1404eaa20
 // 1404eaa20
 namespace {
 struct ReleaseGuard {
@@ -1131,7 +1131,7 @@ char Pathing::CheckNavmeshesConnected(Struct_1404dab30* lhs /* src: GUESS (mediu
     args[1] = scrap;
     ((char (*)(void* /*unused*/, void* obj, unsigned int n, unsigned int a))BSTArrayBase_InitialReserve)(scrapHeader, args, 0x20, 8);
     args[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-    char result = sub_1404df3e0(lhs, rhs, scrap);  // src: GUESS (medium)
+    char result = CheckNavmeshesConnectedRecursive(lhs, rhs, scrap);  // src: GUESS (medium)
     if (scrap[1]) {
         // sub_140ce11f0 is BSScrapArray::Clear; releases the scrap buffer when it was filled
         BSScrapArrayAllocator_Deallocate(scrap);
@@ -1250,7 +1250,7 @@ bool Pathing::CompareWrappedObjects(void* a2__p, void* a3__p) {
             AllocFunctor func(&arr.base);
             ((char (*)(void* /*unused*/, void* obj, unsigned int n, unsigned int a))BSTArrayBase_InitialReserve)(&arr.size, &func, 0x20, 8);
         }
-        containsFormIdRecursive = sub_1404df3e0(locationForm, unk10, &arr.base);
+        containsFormIdRecursive = CheckNavmeshesConnectedRecursive(locationForm, unk10, &arr.base);
     }
     return containsFormIdRecursive;
 }

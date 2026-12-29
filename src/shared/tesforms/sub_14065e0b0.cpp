@@ -46,7 +46,7 @@ extern "C" TESForm* TESForm_GetFormByEditorID(const char* name);  // 1401e5a30
 extern "C" void GridCellArray_AttachAllLand3D(void* a1);  // 140227510
 extern "C" void TESObjectCELL_GetWorldXandY(TESObjectCELL* cell, void* x, void* y);  // 1402bc6d0
 extern "C" void Main_DoBeforeNewOrLoad();  // 14065c000
-extern "C" void sub_140935710();
+extern "C" void HUDMenu_ShowHUD();  // 140935710
 
 extern "C" float DAT_1417f6ba4;
 extern "C" float DAT_1418215d8;
@@ -166,7 +166,7 @@ found_cell:
         Main_DoBeforeNewOrLoad();
         Main_bGameSystemsShouldUpdate = 1;
         if (result->unk00 != nullptr) {
-            sub_140935710();
+            HUDMenu_ShowHUD();
             Struct_14065e0b0_cell* cell = (Struct_14065e0b0_cell*)result->unk00;
             if ((*(char*)&((TESObjectCELL*)cell)->cellFlags & 1) != 0) {
                 g_tes->LoadInterior((TESObjectCELL*)cell, &pos.x);

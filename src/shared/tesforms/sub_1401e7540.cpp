@@ -1,4 +1,4 @@
-// name: TESForm::ClearEntryArray  // src: GUESS (confidence: low) (frees 0x18-byte entry array at +0x20, zeroes count at +4 and capacity at +0xc, releases via MemoryMa)
+// name: BSTHashMap<unsigned int,TESForm *>::~BSTHashMap  // src: LE_MAP (matched by reading the code, confidence: high: clears entries and frees the table of the all-forms map; LE map has it in TESForm.obj)
 // Clears the entry array at this+0x20 (count at +4), resets header fields, releases the pool via sub_140cde6a0.
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names

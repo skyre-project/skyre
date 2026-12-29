@@ -12,14 +12,14 @@ struct Struct_140128090_p {
 static_assert(sizeof(Struct_140128090_p) == 0x28, "Struct_140128090_p layout");
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void sub_1415d4d00(void** slot);
+extern "C" void ReleaseMenuTexture(void** slot);  // 1415d4d00
 
 // Resets the object's state fields when the flag at +0xC is clear, then calls sub_1415a743c(this, 0x28); returns this.
 extern "C" void* sub_140128090(void* a1) {
   Struct_140128090_p* p = (Struct_140128090_p*)a1;
   if (!((char*)p)[0xC]) {
     p->unk18 = 0;
-    sub_1415d4d00((void**)&p->unk10);
+    ReleaseMenuTexture((void**)&p->unk10);
     p->unk20 = 0;
   }
   operator_delete_sized(a1, 0x28);

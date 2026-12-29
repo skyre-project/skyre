@@ -1,4 +1,4 @@
-// name: bnet::ServiceUrl::~ServiceUrl  // src: GUESS (confidence: low) (Conditionally releases the two owned pointers at this+0x220 and this+0 via the global release hook, then clears their slots)
+// name: bnet::ServerAddress::~ServerAddress  // src: GUESS (confidence: high) (destroys one of the ServerTable's twenty 0x448 entries, whose constructor is ServerAddress's; frees two texts)
 // Conditionally releases the two owned pointers at this+0x220 and this+0 via the global release hook, then clears their slots.
 #include "global_names.h"  // global names
 

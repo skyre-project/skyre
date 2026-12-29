@@ -38,7 +38,7 @@ extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long lon
 extern "C" void GFxValue_ctor_75550(void*);  // 140575550
 extern "C" void GFxValue_Release(void*);  // 140575960
 extern "C" bgs__saveload__Request* BGSSaveLoadRequest_ctor(bgs__saveload__Request* a1, int a2, int a3);  // 140632b30
-extern "C" void sub_1406259e0(BGSSaveLoadManager* global, void* pp);
+extern "C" void BGSSaveLoadManager_QueueRequest(BGSSaveLoadManager* global, void* pp);  // 1406259e0
 extern "C" void MainMenu_FillCharacterList(char* a1, Struct_14098f170* a3);  // 14098f600
 extern "C" void UISaveLoadManager_RequestSaveList(UISaveLoadManager* a1, void* a3, int flag);  // 14098f910
 extern "C" void UISaveLoadManager_PopulateEntryList(UISaveLoadManager* a1, Struct_14098f170* a3);  // 14098fb90
@@ -107,7 +107,7 @@ char UISaveLoadManager::UISaveLoadManager_Menu_HandleUIResponse(BSUIMessageData*
         ref = handle;
         if (handle)
             _InterlockedIncrement((volatile long*)&handle->_refCount);
-        sub_1406259e0(pSaveLoadManager, &ref);
+        BGSSaveLoadManager_QueueRequest(pSaveLoadManager, &ref);
         released = ref;
         if (!ref || _InterlockedExchangeAdd((volatile long*)((Struct_14098f170_ref*)ref)->unk08, -1) != 1) {
             handled = 1;
@@ -127,7 +127,7 @@ char UISaveLoadManager::UISaveLoadManager_Menu_HandleUIResponse(BSUIMessageData*
     return handled;  // src: GUESS (low)
 }
 
-// sub_14098f390  name: UISaveLoadManager::Reset  // src: GUESS (confidence: low) (zeroes state fields, releases GFxValue at +0x30 when flag bit set; callers are menu destructors)
+// sub_14098f390  name: UISaveLoadManager::Shutdown  // src: LE_MAP (matched by reading the code, confidence: high: clears screenshot, list and loading state from menu destructors; LE map places it just before ResetSaveList)
 // sub_14098f390: reset object state at +0x30..+0x61, run init calls, release +0x30 if bit 6 of +0x38 set.
 long long UISaveLoadManager::Reset() {
     SKD_FN(14098f390);

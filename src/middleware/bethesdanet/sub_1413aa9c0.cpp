@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_1413aa9c0_v5) == 0x1D0, "Struct_1413aa9c0_v5 layout"
 }
 
 extern "C" void* bnet_DownloadParams_DownloadParams_Move(char* self, char* src) noexcept;  // 1412eea70
-extern "C" void sub_1414250e0(char* a1, int a2, unsigned long long a3, char* a4);
+extern "C" void bnet_SetStepResult(char* a1, int a2, unsigned long long a3, char* a4);  // 1414250e0
 
 namespace {
 
@@ -94,7 +94,7 @@ extern "C" void sub_1413aa9c0(Struct_1413aa9c0_a1* self /* src: GUESS (medium) *
             if (!fn(unk198)) {
                 Struct_1413aa9c0_sub* sub = (Struct_1413aa9c0_sub*)unk08->unk198;
                 sub->unk90 = local.f18;
-                sub_1414250e0(unk08->unk198 + 0x98, 1, local.f18, local.f20);
+                bnet_SetStepResult(unk08->unk198 + 0x98, 1, local.f18, local.f20);
             }
         }
     }

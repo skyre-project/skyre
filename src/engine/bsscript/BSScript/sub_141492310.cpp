@@ -11,14 +11,14 @@ struct Struct_141492310_key {
 static_assert(sizeof(Struct_141492310_key) == 0x8, "Struct_141492310_key layout");
 }
 
-extern "C" const char* sub_141496600(const void* self /* src: GUESS (low) */, const char* key /* src: GUESS (medium) */);
+extern "C" const char* BSScript_ObjectTypeInfo_FindLinkedProperty(const void* self /* src: GUESS (low) */, const char* key /* src: GUESS (medium) */);  // 141496600
 extern "C" unsigned int sub_141491ea0(Struct_141491ea0* self, void* arg3, bool allowFlag);
 
 extern "C" bool sub_141492310(Struct_141491ea0* self /* src: GUESS (medium) */, Struct_141492310_key* key /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */, bool allowFlag /* src: GUESS (medium) */) {
     unsigned int flags = self->unk20 & 3;  // src: GUESS (medium)
     if (flags != 3 && (allowFlag || flags != 2))
         return false;
-    Struct_141492310* record = (Struct_141492310*)sub_141496600(self, (const char*)key->unk00);  // src: GUESS (medium)
+    Struct_141492310* record = (Struct_141492310*)BSScript_ObjectTypeInfo_FindLinkedProperty(self, (const char*)key->unk00);  // src: GUESS (medium)
     if (!record)
         return false;
     unsigned int mask = record->unk3C;  // src: GUESS (medium)

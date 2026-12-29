@@ -208,7 +208,7 @@ extern "C" void hkQuaternion_setAxisAngle(float* out, const __m128* axis, float 
 extern "C" void hkpPrismaticConstraintData_setInBodySpace(void* cinfoData, const __m128* pivotA, const __m128* pivotB, const __m128* axisA, const __m128* axisB, const __m128* perpA, const __m128* perpB);  // 140b4fba0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void bhkRigidBody_AddLinkedObject(char* self, char* obj);  // 141059220
-extern "C" void sub_141059330(void* a1, void* a2);
+extern "C" void bhkRigidBody_AddActConToWorld(void* a1, void* a2);  // 141059330
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
 extern "C" void hkConstraintCinfo_SetData(char* a, char* b);  // 141091250
 extern "C" void hkPrismaticConstraintCinfo_CreateData(void* self);  // 141092b80
@@ -464,7 +464,7 @@ void bhkCollisionObject::ConstrainCartToHorse(bhkCollisionObject* ownerB /* src:
         if (bodyData && bodyData->unk10) {
             if (nodeB)
                 ((bhkRigidBody*)nodeB)->MoveToWorld(targetRef);
-            sub_141059330(nodeA, targetRef);
+            bhkRigidBody_AddActConToWorld(nodeA, targetRef);
         }
     }
 }

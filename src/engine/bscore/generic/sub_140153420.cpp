@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140153420_a2) == 0x48, "Struct_140153420_a2 layout")
 }
 extern "C" long long TES_GetLODMult(void* p);  // 1401aa120
 extern "C" char* BSAutoQueuedResourceCollection_arrow_52160(BSAutoQueuedResourceCollection* self);  // 140152160
-extern "C" void sub_1401d1790(TESModelDB__TESQueuedHandles* self, TESModel* obj, void* x);
+extern "C" void TESModelDB_TESQueuedHandles_AddRequest(TESModelDB__TESQueuedHandles* self, TESModel* obj, void* x);  // 1401d1790
 
 // Packs a record {sub_1401aa120(a2), 3, 0x1010001} and forwards it to sub_1401d1790 with obj = a2 ? a2+0x40 : 0.
 namespace {
@@ -32,5 +32,5 @@ extern "C" void sub_140153420(_A0x569cf5d7__PreloadModelsVisitor* owner /* src: 
     record.unk04 = 3;
     record.unk08 = 0x1010001;
     void** inner = (void**)BSAutoQueuedResourceCollection_arrow_52160(*(BSAutoQueuedResourceCollection**)&owner->queued);
-    sub_1401d1790((TESModelDB__TESQueuedHandles*)*inner, form ? (TESModel*)&form->unk40 : nullptr, (int*)&record);
+    TESModelDB_TESQueuedHandles_AddRequest((TESModelDB__TESQueuedHandles*)*inner, form ? (TESModel*)&form->unk40 : nullptr, (int*)&record);
 }

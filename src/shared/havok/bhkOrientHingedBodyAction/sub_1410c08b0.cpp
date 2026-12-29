@@ -35,11 +35,11 @@ struct Struct_1410c08b0_dst {
 static_assert(sizeof(Struct_1410c08b0_dst) == 0x38, "Struct_1410c08b0_dst layout");
 }
 
-extern "C" long long sub_141090fa0(bhkRefObject* a1, void* a2);
+extern "C" long long bhkUnaryAction_CopyCinfo(bhkRefObject* a1, void* a2);  // 141090fa0
 
 extern "C" unsigned int sub_1410c08b0(bhkRefObject* self, Struct_1410c08b0_dst* dest /* src: GUESS (low) (written at offsets 0x10-0x34) */) {
     Struct_141093370* dst = (Struct_141093370*)dest;  // src: GUESS (medium) (byte-offset view of dest)
-    sub_141090fa0(self, dest);
+    bhkUnaryAction_CopyCinfo(self, dest);
     // referencedObject is hkReferencedObject*; its layout is not in the headers, so use byte offsets
     Struct_1410c08b0_refObj* refObj = (Struct_1410c08b0_refObj*)self->referencedObject;  // src: GUESS (medium) (source of the copied fields)
     _mm_storeu_ps((float*)&dst->unk10, _mm_loadu_ps(&((Struct_1410c08b0_refObj_2*)refObj)->unk40));

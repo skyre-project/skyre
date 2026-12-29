@@ -73,7 +73,7 @@ struct Struct_1407c0430_self {
 static_assert(sizeof(Struct_1407c0430_self) == 0x38, "Struct_1407c0430_self layout");
 }
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
-extern "C" unsigned int sub_14028c260(TESObjectWEAP* obj);
+extern "C" unsigned int TESObjectWEAP_GetCombatWeaponType(TESObjectWEAP* obj);  // 14028c260
 extern "C" float DAT_1420a0220;
 extern "C" float DAT_1420a0238;
 extern "C" float DAT_1420a0250;
@@ -186,7 +186,7 @@ void SpectatorThreatInfo::Update() {
 
     TESObjectWEAP* weap = objA ? objA->GetCurrentWeapon(0) : 0;  // src: GUESS (medium) (lookup result, drives the enum map)
     if (weap) {
-        int kind = sub_14028c260(weap);  // src: GUESS (medium) (5-way enum value)
+        int kind = TESObjectWEAP_GetCombatWeaponType(weap);  // src: GUESS (medium) (5-way enum value)
         float stateValue;  // src: GUESS (low) (float written to self+0x18)
         bool hasValue = true;  // src: GUESS (medium) (false for out-of-range enum values)
         switch (kind) {

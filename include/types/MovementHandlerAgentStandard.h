@@ -8,6 +8,6 @@
 
 struct MovementHandlerAgentStandard {
     SKD_METHOD unsigned char LoadGame(void** visitor /* src: GUESS (medium) */); // sub_1412351c0
-    SKD_METHOD char AIProcess_ApplyRotatedOffsetPose(void* target__p, void* owner__p); // sub_141236100
-    SKD_METHOD char PathSegment_FillLinkRecord(void* record__p); // sub_141236380
+    SKD_METHOD char BuildCorrectionData(void* target__p, void* owner__p); // sub_141236100
+    SKD_METHOD char BuildSelectionData(void* record__p); // sub_141236380
 };

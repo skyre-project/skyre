@@ -1,4 +1,4 @@
-// name: MenuManager::UnregisterMenuPointer  // src: GUESS (confidence: low) (locks self, removes item from up to three pointer arrays, called from menu destructors)
+// name: BSTEventSource<BSGamerProfileEvent>::UnregisterSink  // src: LE_MAP (matched by reading the code, confidence: high: removes a sink, or queues the removal while notifying; callers pass BSGamerProfileEvent sinks; LE map method name)
 // sub_1405b9bd0: under the object's lock, remove pointer a2 from the 8-byte-element arrays of a scene-like container.
 // Layout: +0x00 arrA{data,_,count@+0x10}, +0x18 arrB{data,_,count@+0x28}, +0x30 arrC{data,_,count@+0x40}, +0x48 lock, +0x50 flag.
 // If flag: add a2 to arrC when absent; else remove from arrA. Always remove from arrB.

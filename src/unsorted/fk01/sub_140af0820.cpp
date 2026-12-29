@@ -1,4 +1,4 @@
-// name: fk01_ScaleProductClamp01  // src: GUESS (confidence: low) (multiplies two floats, scales by 30, clamps result to [0,1]; no callers named, folder gives no class)
+// name: ScaleGainForTimestep  // src: GUESS (confidence: medium) (gain times timestep times 30, clamped to 0..1; hkbFootIkDriver::doFootIk applies it to every foot IK gain)
 // sub_140af0820: scale product of two floats by 30.0f and clamp to [0.0f, 1.0f]
 #include <intrin.h>
 

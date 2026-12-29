@@ -9,12 +9,12 @@ struct Struct_14148d0f0_pair {
 };
 static_assert(sizeof(Struct_14148d0f0_pair) == 0x10, "Struct_14148d0f0_pair layout");
 }
-extern "C" void sub_140630200(void* self);
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 
 extern "C" void sub_14148d0f0(Struct_14148d0f0_pair* pair /* src: GUESS (low) */) {
     try {
-        sub_140630200(pair->unk08);
-        sub_140630200(pair->unk00);
+        BSScript_BoundScript_DecRef(pair->unk08);
+        BSScript_BoundScript_DecRef(pair->unk00);
     } catch (...) {
         throw;
     }

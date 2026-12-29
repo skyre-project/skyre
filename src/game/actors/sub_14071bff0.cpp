@@ -1,4 +1,4 @@
-// name: ActorHavokData::~ActorHavokData  // src: GUESS (confidence: low) (deleting-dtor pattern flag 1, destroys member at +0x10, then base cleanup; owner class unclear)
+// name: BSTArray<BSTSmartPointer<BSResource::Entry<BShkbHkxDB::DBData*>>>::~BSTArray  // src: GUESS (confidence: medium) (gives every BShkbHkxDB entry back to its database, frees the array; ProjectDBData's handles member uses it)
 // sub_14071bff0 -- destructor body: run sub_1406bd610(this, true), destroy the member at +0x10
 // (sub_140ce0ca0), then tail into the base cleanup sub_140ce0f30(this).
 #include "types/_nested.h"

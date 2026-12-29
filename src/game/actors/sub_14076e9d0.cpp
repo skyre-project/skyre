@@ -1,4 +1,4 @@
-// name: GetStaticRecordTable  // src: GUESS (confidence: low) (thread-safe guarded init of a static table, atexit-registered teardown, returns table address; calle)
+// name: DaysJailed::GetEventSource  // src: GUESS (confidence: high) (static event source; ServePrisonTime sends jailSentence, DaysJailedToMiscStatHandler registers on it)
 // Thread-safe lazy init of the static record table at DAT_143245130 (three pointer/value pairs); returns its address.
 #include <intrin.h>
 #include "global_names.h"  // global names

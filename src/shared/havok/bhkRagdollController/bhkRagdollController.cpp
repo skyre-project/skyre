@@ -145,11 +145,11 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" void* vtbl_1418e9d00[];
 extern "C" clib::BSTScatterTableBody DAT_1420d1e78;
 extern "C" clib::BSTScatterTableBody DAT_1420d1f50;
-extern "C" void sub_140bf0ed0(void* self);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* base);
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* array);
-extern "C" void BSTArrayHeapAllocator_dtor(void* array);
-extern "C" int BSCRC32_GenerateCRC_e2240(unsigned int* hash, const char* name, int unk2);
+extern "C" void hkaRagdollRigidBodyController_dtor(void* self);  // 140bf0ed0
+extern "C" void BSTArrayBase_dtor_e0ca0(void* base);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* array);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* array);  // 140ce0f30
+extern "C" int BSCRC32_GenerateCRC_e2240(unsigned int* hash, const char* name, int unk2);  // 140ce2240
 extern "C" bool sub_141079790(clib::BSTScatterTableBody* table, void* entries, unsigned int hash, const char* const* key, void* functor);
 extern "C" bool sub_141079900(clib::BSTScatterTableBody* table, void* entries, unsigned int hash, const char* const* key, void* functor);
 extern "C" void* Obj14107b2e0_dtor(void* self, unsigned int flags);
@@ -277,11 +277,11 @@ struct bhkCollisionFilter;
 struct bhkWorld;
 struct hkpCachingShapePhantom;
 extern "C" bhkCollisionFilter* DAT_1421a3e00;
-extern "C" void bhkCollisionFilter_SetLayerCollisionMask(bhkCollisionFilter* self, int layer, unsigned long long mask);
-extern "C" void bhkWorld_LockForRead(bhkWorld* self);
-extern "C" void bhkWorld_UnlockForRead(bhkWorld* self);
-extern "C" clib::hkQsTransformf* hkaPose_calculateBoneModelSpace(void* pose, int bone);
-extern "C" void hkVector4_setTransformedPos_a7390(__m128* result, const clib::hkQsTransformf* transform, const void* point);
+extern "C" void bhkCollisionFilter_SetLayerCollisionMask(bhkCollisionFilter* self, int layer, unsigned long long mask);  // 14107cb70
+extern "C" void bhkWorld_LockForRead(bhkWorld* self);  // 14104fca0
+extern "C" void bhkWorld_UnlockForRead(bhkWorld* self);  // 14104fcc0
+extern "C" clib::hkQsTransformf* hkaPose_calculateBoneModelSpace(void* pose, int bone);  // 140aa0650
+extern "C" void hkVector4_setTransformedPos_a7390(__m128* result, const clib::hkQsTransformf* transform, const void* point);  // 140aa7390
 // 140aa7390: hkVector4::setTransformedPos
 namespace {
 using namespace hksimd;
@@ -462,8 +462,8 @@ __forceinline bool CastInPhantom(Struct_141071ad0_controller* self, unsigned int
     return true;
 }
 }
-extern "C" void hkQuaternion_RotatePointAboutAxis(void* result, void* transform, void* point);
-extern "C" bool* hkaTwoJointsIkSolver_solve(void* result, const void* setup, void* pose);
+extern "C" void hkQuaternion_RotatePointAboutAxis(void* result, void* transform, void* point);  // 140aa7430
+extern "C" bool* hkaTwoJointsIkSolver_solve(void* result, const void* setup, void* pose);  // 140aa0a10
 extern "C" const float DAT_1420d1cf8;
 // how much of the way a weight goes in one step
 namespace {
@@ -810,7 +810,7 @@ void bhkRagdollController::Destruct_14106c670() {
         FreeBones(self->bones);
         if (self->unk58) {
             void* object = self->unk58;  // src: GUESS (high)
-            sub_140bf0ed0(object);
+            hkaRagdollRigidBodyController_dtor(object);
             havok::ThreadRouter()->heap->blockFree(object, 0x70);
         }
         if (self->unk50)

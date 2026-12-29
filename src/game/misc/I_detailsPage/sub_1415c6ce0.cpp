@@ -45,7 +45,7 @@ struct Struct_1415c6ce0_self {
 static_assert(sizeof(Struct_1415c6ce0_self) == 0x198, "Struct_1415c6ce0_self layout");
 }
 
-extern "C" void sub_1415f2070(UI_Button3* self, char flag);
+extern "C" void UI_Button3_SetHighlighted(UI_Button3* self, char flag);  // 1415f2070
 extern "C" __int64 I_detailsPage_SetFocusedSlot(DetailsPageSlot* self, int idx);  // 1415c51c0
 
 extern "C" __int64 sub_1415c6ce0(Struct_1415c6ce0_self* self /* src: GUESS (medium) */) {
@@ -65,7 +65,7 @@ extern "C" __int64 sub_1415c6ce0(Struct_1415c6ce0_self* self /* src: GUESS (medi
     unsigned slot = self->unkD0;  // src: GUESS (medium)
     self->unk88 = 1;
     // Puts the current list entry into component mode via UI_Button3::SetComponentMode.
-    sub_1415f2070((UI_Button3*)*(char**)((char*)self->unk70 + 8 * slot), 0);
+    UI_Button3_SetHighlighted((UI_Button3*)*(char**)((char*)self->unk70 + 8 * slot), 0);
     Struct_1415c6ce0_item* item = (Struct_1415c6ce0_item*)self->unk100;  // src: GUESS (medium)
     float newValue = 1.0f;  // src: GUESS (medium)
     float fadeTime = 0.1f;  // src: GUESS (low)

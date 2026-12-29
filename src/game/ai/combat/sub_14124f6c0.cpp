@@ -20,7 +20,7 @@ struct Struct_14124f6c0_bounds {
 static_assert(sizeof(Struct_14124f6c0_bounds) == 0x98, "Struct_14124f6c0_bounds layout");
 }
 extern "C" bool BSNavmeshMath_IsPointInsideTriangle(void* a, void* b, void* c, void* p, void* outDz, float above, float below);  // 1411fa5f0
-extern "C" bool sub_1411f27c0(void* a1, void* a2, float a3, float a4);
+extern "C" bool IsPointInBox(void* a1, void* a2, float a3, float a4);  // 1411f27c0
 extern "C" float DAT_1420d4d68;  // setting values (128.0 / -16.0)
 extern "C" float DAT_1420d4d80;
 
@@ -65,5 +65,5 @@ extern "C" bool sub_14124f6c0(Struct_14124b080* ctx /* src: GUESS (low) */, unsi
         if (recZ >= bounds->unk84 - fMaxHeightFromNavmeshToObstacleBoxBottom_Pathfinding)
             return false;
     }
-    return !sub_1411f27c0(centroid, &ctx->unk48, fMaxHeightFromNavmeshToObstacleBoxBottom_Pathfinding, fMaxHeightFromObstacleBoxToToNavmesh_Pathfinding);
+    return !IsPointInBox(centroid, &ctx->unk48, fMaxHeightFromNavmeshToObstacleBoxBottom_Pathfinding, fMaxHeightFromObstacleBoxToToNavmesh_Pathfinding);
 }

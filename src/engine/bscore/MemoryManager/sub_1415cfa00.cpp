@@ -1,4 +1,4 @@
-// name: FindGlobalEntryByName  // src: GUESS (confidence: low) (scans global table at DAT_14369adb0 comparing BSString-like names case-insensitively via tolower; re)
+// name: FindMarketplaceCategory  // src: GUESS (confidence: medium) (case-insensitive name search in the global category array; callers create one when missing or pass it to ShowCategory)
 // sub_1415cfa00: case-insensitive search of global entry table by name; returns matching entry or nullptr.
 #include <windows.h>
 #include <stdint.h>

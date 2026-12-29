@@ -1,4 +1,4 @@
-// name: BSResource_PushDeferredNode  // src: GUESS (confidence: low) (spinlocked two-bucket tail push of node; callers are Scaleform file open/close paths)
+// name: BSResource::EntryQueue::Push  // src: GUESS (confidence: medium) (locks one of two queues of the Scaleform file database and appends the released entry at its tail)
 // sub_141177120 -- if node: lock bucket (base + (idx&1)*0x18) via cmpxchg spin, push node onto its tail list (tail=node, next-tail=node+0x18), unlock.
 #include "types/Struct_1411760b0.h"
 #include "array_element.h"

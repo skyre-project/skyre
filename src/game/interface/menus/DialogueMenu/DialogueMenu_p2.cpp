@@ -349,7 +349,7 @@ extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  /
 extern "C" unsigned int BSAudioUtil_ClampFadeTimeSeconds(float x);  // 140cd4860
 extern "C" unsigned BSAudioUtil_ClampAttenDecibels(float x);  // 140cd48c0
 extern "C" char* InitPointerHolder(void* a, void* b);  // 140cd48e0
-extern "C" void sub_140cd4a70(void* a1, void* a2, unsigned short a3);
+extern "C" void BSSoundCategoryHandle_FadeTo(void* a1, void* a2, unsigned short a3);  // 140cd4a70
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
@@ -685,7 +685,7 @@ void DialogueMenu::ShowMenu(BSUIMessageData* eventData /* src: GUESS (low) */) {
     Opaque_14092b7f0_posBuf* posBuf;  // src: GUESS (low) scratch slot for subtitle position object
     if (g_DialogueMenu_ShowMenu_flag && g_DialogueMenu_ShowMenu_ptr) {
         InitPointerHolder(&posBuf, g_DialogueMenu_ShowMenu_ptr + 0x30);
-        sub_140cd4a70(&posBuf, (void*)(uintptr_t)yPosA, xPosA);
+        BSSoundCategoryHandle_FadeTo(&posBuf, (void*)(uintptr_t)yPosA, xPosA);
     }
 
     unsigned short xPosB = BSAudioUtil_ClampFadeTimeSeconds(fNonDialogVoiceDuckingFadeOut_Audio);  // src: GUESS (low)
@@ -694,6 +694,6 @@ void DialogueMenu::ShowMenu(BSUIMessageData* eventData /* src: GUESS (low) */) {
     EnsureSingletonInit();
     if (g_DialogueMenu_ShowMenu_flag_2 && g_DialogueMenu_ShowMenu_ptr_2) {
         InitPointerHolder(&posBuf, g_DialogueMenu_ShowMenu_ptr_2 + 0x30);
-        sub_140cd4a70(&posBuf, (void*)(uintptr_t)yPosB, xPosB);
+        BSSoundCategoryHandle_FadeTo(&posBuf, (void*)(uintptr_t)yPosB, xPosB);
     }
 }

@@ -83,9 +83,9 @@ static_assert(sizeof(Struct_1415ee050_p5) == 0xA8, "Struct_1415ee050_p5 layout")
 
 extern "C" char* std_vector_Emplace_reallocate_2fcf0(char** a1, char* a2, int* a3);  // 14012fcf0
 extern "C" void ClearOwnedElementVector(char** v);  // 140131400
-extern "C" void sub_1415c1c10(unsigned code);
-extern "C" void* sub_1415cfa00(const char* Src);
-extern "C" long long sub_1415e00f0(char* a1);
+extern "C" void SendMarketplaceEvent(unsigned code);  // 1415c1c10
+extern "C" void* FindMarketplaceCategory(const char* Src);  // 1415cfa00
+extern "C" long long OfflineLoadOrder_ResetView(char* a1);  // 1415e00f0
 extern "C" void MenuList_ShowNoContentPlaceholder(char* self);  // 1415e0c60
 extern "C" void I_bottomBar_ResetButtonComponentModes(char* a1);  // 1415e4f90
 extern "C" long long LoadOrder_UpdateSelectedEntryInfo(char* a1);  // 1415f7c00
@@ -147,7 +147,7 @@ extern "C" void sub_1415ee050(char** mgr /* src: GUESS (low) */, int pageId /* s
                 if (p->unk08 != 0) {
                     mgr[4][0x71] = 0;
                 } else {
-                    Struct_1415cfa00* res = (Struct_1415cfa00*)sub_1415cfa00((const char*)p->unk00);  // src: GUESS (low)
+                    Struct_1415cfa00* res = (Struct_1415cfa00*)FindMarketplaceCategory((const char*)p->unk00);  // src: GUESS (low)
                     if (res) {
                         SearchResultsPage_ShowCategory(mgr[4], res, v_rbp, v_r15);
                         mgr[14] = mgr[4];
@@ -201,7 +201,7 @@ extern "C" void sub_1415ee050(char** mgr /* src: GUESS (low) */, int pageId /* s
             (*(uint64_t*)&loadingPage->unk0C) = 0;
             loadingPage->unk14 = 0x45700000;
             loadingPage->unk18 = f * 2160.0f;
-            sub_1415c1c10(22);
+            SendMarketplaceEvent(22);
             loadingPage->unkA1 = 0;
             Struct_1415ee050_str* str = (Struct_1415ee050_str*)&loadingPage->unk68;  // src: GUESS (low)
             str->unk30 = 0;
@@ -215,7 +215,7 @@ extern "C" void sub_1415ee050(char** mgr /* src: GUESS (low) */, int pageId /* s
         }
         case 9:
             MenuList_ShowNoContentPlaceholder(mgr[9]);
-            sub_1415e00f0(mgr[9]);
+            OfflineLoadOrder_ResetView(mgr[9]);
             mgr[14] = mgr[9];
             break;
         default:

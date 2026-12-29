@@ -17,7 +17,7 @@ struct Struct_140602200_arr {
 static_assert(sizeof(Struct_140602200_arr) == 0x20, "Struct_140602200_arr layout");
 }
 
-extern "C" void sub_1406039d0(void* self, unsigned int idx, unsigned int count);
+extern "C" void BSTArray_DestroyItems(void* self, unsigned int idx, unsigned int count);  // 1406039d0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" long DAT_143211b60;
 extern "C" long DAT_143211b64;
@@ -67,12 +67,12 @@ extern "C" DWORD sub_140602200(Struct_140602200_arr* self /* src: GUESS (high) *
         if (arr->unk18 == 1) {
             if (arr->unk08) {
                 // sub_1406039d0 = ReleaseEntryRange
-                sub_1406039d0(&arr->unk08, 0, 1);
+                BSTArray_DestroyItems(&arr->unk08, 0, 1);
                 arr->unk18 = 0;
             }
         } else {
             // sub_1406039d0 = ReleaseEntryRange
-            sub_1406039d0(&arr->unk08, matchIdx, 1);
+            BSTArray_DestroyItems(&arr->unk08, matchIdx, 1);
             // sub_140ce0980 = ArrayBase::MoveElements (close the gap left by the removed entry)
             BSTArrayBase_MoveItems(&arr->unk18, arr->unk08, matchIdx, matchIdx + 1,
                                    arr->unk18 - matchIdx - 1, 0x70);

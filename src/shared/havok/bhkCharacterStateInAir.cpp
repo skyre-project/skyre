@@ -23,7 +23,7 @@ extern "C" char* bhkWorld_GetGravity(bhkSerializable* a1);  // 141049b50
 extern "C" float bhkCharacterController_GetFallDistance(long long* self);  // 141064a70
 extern "C" void bhkCharacterController_SwitchState(char* a);  // 141065f00
 extern "C" float bhkCharacterController_UpdateFalling(char* a);  // 141065f30
-extern "C" void sub_1411033f0(void* ctx, void* vel);
+extern "C" void hkpCharacterMovementUtil_calculateMovement(void* ctx, void* vel);  // 1411033f0
 extern "C" float DAT_1417f423c;
 extern "C" __m128 DAT_1419ba4b0;
 extern "C" float DAT_141b5bde4;
@@ -108,7 +108,7 @@ void bhkCharacterStateInAir::Update(char* self__p /* src: GUESS (medium) */) {
             _mm_unpacklo_ps(v11_y, _mm_setzero_ps()),
             _mm_unpacklo_ps(v11_x, _mm_setzero_ps()));
 
-        sub_1411033f0(&ctx, velPtr);
+        hkpCharacterMovementUtil_calculateMovement(&ctx, velPtr);
 
         __m128 upComponent = _mm_mul_ps(_mm_loadu_ps(velPtr), bhkCharacterController_UpVecSC);
         __m128 ctxVelAfter = ctx.f30;

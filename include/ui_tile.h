@@ -7,10 +7,10 @@
 #include "ui_tween.h"
 
 extern "C" void AnimatedFloat_Update(ui::Tween* tween, float seconds);  // 1415ed0f0: Tween::Update
-extern "C" void sub_1415f5aa0(UI_image* image, UIImageTextureSlot* picture);       // SetPicture, not inlined
+extern "C" void UI_image_SetTexture(UI_image* image, UIImageTextureSlot* picture);  // 1415f5aa0: SetPicture, not inlined
 extern "C" float UIText_MeasureSelectedString_f50e0(UI_Text* text);  // 1415f50e0: the width of the text
 extern "C" bool sub_1415e3a50(unsigned long long key);                             // whether a downloaded picture is there
-extern "C" UIImageTextureSlot* sub_1415e3c30(unsigned long long key);              // the picture, or one that stands in for it
+extern "C" UIImageTextureSlot* RecordCache_GetTexture(unsigned long long key);  // 1415e3c30: the picture, or one that stands in for it
 extern "C" ui::PictureRecord* DAT_14369aff8;                                       // a second list of the menu's own pictures: the icons
 
 namespace ui {
@@ -91,7 +91,7 @@ __forceinline void PlaceTile(UI_listEntry* entry, float width, float height) {
 }
 
 __forceinline void ShowImage(UI_image* image, UIImageTextureSlot* picture, float left, float top, float right, float bottom) {
-    sub_1415f5aa0(image, picture);
+    UI_image_SetTexture(image, picture);
     SetRect(image, left, top, right, bottom);
     Slots(image)->Show(true);
 }

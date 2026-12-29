@@ -122,7 +122,7 @@ extern "C" void Actor_ResetAIProcessFlags(void*);  // 140692580
 extern "C" void Actor_CalculateGuard(void*);  // 1406acc90
 extern "C" void Actor_CalculateMount(void*);  // 1406acd20
 extern "C" char* Actor_GetActorBase(void*);  // 14069dcd0
-extern "C" void sub_1406a0380(void*, bool);
+extern "C" void Actor_SetNotShowOnStealthMeter(void*, bool);  // 1406a0380
 extern "C" void TESObjectREFR_InitInventoryIfRequired(void*, int);  // 14022b060
 extern "C" void Actor_SwitchRace(void*, void*, int);  // 1406ad970
 extern "C" void Actor_ClearCachedActorValues(void*, bool);  // 1406c57f0
@@ -348,7 +348,7 @@ unlocked:
             Actor_CalculateGuard(actor);
             Actor_CalculateMount(actor);
             bool b = Actor_GetActorBase(actor) && ((unsigned char)(((Struct_1401dcba0_actor*)(Actor_GetActorBase(actor)))->unk38 >> 6) & 1);
-            sub_1406a0380(actor, b);
+            Actor_SetNotShowOnStealthMeter(actor, b);
         }
         TESObjectREFR_InitInventoryIfRequired(ref, 0);  // TESObjectREFR::InitInventoryIfRequired
     }

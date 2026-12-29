@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_1404696e0_rec) == 0x10, "Struct_1404696e0_rec layout
 
 typedef unsigned long long u64;
 extern "C" char DAT_1431ec978[];
-extern "C" void* sub_14045adc0(void);
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" void Actor_GetCurrentPathingRequest(Actor* self, void* b);  // 1406a5bc0
 extern "C" void AIProcess_SetActorsAnimation(long long param_1, unsigned long long param_2, int param_3, char param_4);  // 1406f5b00
@@ -225,7 +225,7 @@ void BGSProcedureFlee::Process(char** arContext /* name src: FO4_PDB */) {
                             goto LABEL_15;
                         }
                         BGSProcedureTravelExecState* newChild = 0;  // src: GUESS (low)
-                        Opaque_1404696e0_factory* factory = (Opaque_1404696e0_factory*)sub_14045adc0();  // src: GUESS (low)
+                        Opaque_1404696e0_factory* factory = (Opaque_1404696e0_factory*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
                         u64 created = BSTScatterTable_Lookup_5d070((char*)factory, (u64*)BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (low)
                         if (created) {
                             newChild = (BGSProcedureTravelExecState*)((unsigned long long (*)(char*))(*(const AutoRegisterCreator_vtbl**)created)->Create)((char*)created);
@@ -324,7 +324,7 @@ void* BGSProcedureFlee::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (medium)
             !((bool (*)(char*, char*))(*(const IAIWorldLocation_vtbl**)((char*)holder->unk08))->IsInSameSpaceAs)((char*)holder->unk08, (char*)obj)) {
             if (holder->unk10 == 0) {
                 BGSProcedureTravelExecState* created = 0;  // src: GUESS (medium)
-                Opaque_140469c20_mgr* mgr = (Opaque_140469c20_mgr*)sub_14045adc0();  // src: GUESS (low)
+                Opaque_140469c20_mgr* mgr = (Opaque_140469c20_mgr*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
                 u64 found = BSTScatterTable_Lookup_5d070((char*)mgr, (u64*)BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (low)
                 if (found) {
                     created = (BGSProcedureTravelExecState*)((void* (*)(char*))(*(const AutoRegisterCreator_vtbl**)found)->Create)((char*)found);
@@ -461,7 +461,7 @@ void* BGSProcedureFlee::ProcessLow(Struct_1404696e0* ctx /* src: GUESS (medium) 
             if (slots->unk10)
                 goto LABEL_9;
             BGSProcedureTravelExecState* newObj = 0;  // src: GUESS (medium)
-            Opaque_140469db0_factory* factory = (Opaque_140469db0_factory*)sub_14045adc0();  // src: GUESS (medium)
+            Opaque_140469db0_factory* factory = (Opaque_140469db0_factory*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium)
             void* created = (void*)((unsigned long long (*)(void* self, void* keyPtr))BSTScatterTable_Lookup_5d070)(factory, BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (medium)
             if (created)
                 newObj = (BGSProcedureTravelExecState*)(*(void* (**)(void*))(*(char**)created + 8))(created);

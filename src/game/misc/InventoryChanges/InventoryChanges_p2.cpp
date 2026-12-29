@@ -298,10 +298,10 @@ extern "C" float ExtraDataList_GetScale(char* list);  // 140164a10
 extern "C" unsigned* ExtraDataList_GetContainerReferenceHandle(char* list, unsigned* out);  // 140164c80
 extern "C" TESForm* ExtraDataList_GetLevCreaOriginalBase(char* extraList);  // 140169670
 extern "C" void ExtraDataList_RemoveOwnership(char* list);  // 14016e800
-extern "C" void sub_14016e830(char* list, bool value);
+extern "C" void ExtraDataList_RemoveWorn(char* list, bool value);  // 14016e830
 extern "C" void BaseExtraList_RemoveExtraByType_0x2f(char* list);  // 14016e920
-extern "C" void sub_14016e960(char* list);
-extern "C" void sub_14016eca0(char* list);
+extern "C" void ExtraDataList_RemoveReferenceHandle(char* list);  // 14016e960
+extern "C" void ExtraDataList_RemoveLevelItemExtra(char* list);  // 14016eca0
 extern "C" void ExtraDataList_SetStartingWorldOrCellForRef(char* list, char* ref);  // 140170840
 extern "C" void* ExtraDataList_GetStartingWorldOrCell(char* list);  // 1401708d0
 extern "C" void ExtraDataList_GetUniqueID(char* list, unsigned short* outCount, unsigned* outValue);  // 140171e90
@@ -332,7 +332,7 @@ extern "C" bool ExtraDataList_HasExtra(char* list, unsigned type);  // 1402410c0
 extern "C" void BSTEventSource_SendEvent_41620(char* source, ItemSoldEvent* event);  // 140241620
 extern "C" void TESObjectREFR_SetScale(char* ref, float scale);  // 1402e6f80
 extern "C" bool TESObjectREFR_RemoveWornItem(char* ref, char* item, int count, char* list);  // 1402e8300
-extern "C" TESContainer* TESObjectREFR_GetCalcLevel_e8660(TESObjectREFR* self);  // 1402e8660
+extern "C" TESContainer* TESObjectREFR_GetContainer(TESObjectREFR* self);  // 1402e8660
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* ref, unsigned* out);  // 1402f60c0
 extern "C" TESForm* TESObjectREFR_GetOwner(char* ref);  // 140300440
 extern "C" void* TESObjectREFR_GetExtraOwnerForm_ExtraList(char* ref);  // 140300730
@@ -530,7 +530,7 @@ __forceinline void RefreshListOwner(char* list) {
     char* r = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h, &r);
     if (r)
-        sub_14016e960(ExtraOf(r));
+        ExtraDataList_RemoveReferenceHandle(ExtraOf(r));
     if (r)
         RefRelease(r);
 }
@@ -545,8 +545,8 @@ extern "C" void TESContainer_CollectUniqueInventoryObjects(long long, void*);  /
 extern "C" int InventoryEntryData_NormalizeAndCountNonStackableExtraLists(long long*);  // 14022ad60
 extern "C" long long ItemChange_GetItemOwnership(long long*);  // 140228900
 extern "C" int BSSimpleList_CountItems(long long*);  // 140241140
-extern "C" void sub_1402409f0(long long, long long*, int, Opaque_1402409f0_arg*);
-extern "C" void sub_140240a90(long long, long long*, void*, void*);
+extern "C" void BSSimpleList_AddHead(long long, long long*, int, Opaque_1402409f0_arg*);
+extern "C" void BSSimpleList_AddTail(long long, long long*, void*, void*);  // 140240a90
 extern "C" char TESContainer_HasItem(long long, long long);  // 1401e0a10
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
@@ -559,7 +559,7 @@ struct ScrapArr {
     unsigned pad;
     unsigned size;
 };
-static inline ll ctxOf(ll* p1) { return *(ll*)&((InventoryChanges*)p1)->owner ? (long long)((TESObjectREFR*)*(ll*)&((InventoryChanges*)p1)->owner)->GetCalcLevel() : 0; }
+static inline ll ctxOf(ll* p1) { return *(ll*)&((InventoryChanges*)p1)->owner ? (long long)((TESObjectREFR*)*(ll*)&((InventoryChanges*)p1)->owner)->GetContainer() : 0; }
 static inline ll* newPair() {  // 0x10 node {0,0}
     ll* n = (ll*)MemoryManager_Allocate_0b9f0(0x10);
     if (n) {
@@ -924,7 +924,7 @@ unsigned* InventoryChanges::RemoveItem(unsigned* outHandle, char* ref, char* ite
         SetFormFlag((char*)changes->owner, 0x20);
     if (moveToRef)
         SetFormFlag(moveToRef, 0x20);
-    char* container = changes->owner ? (char*)changes->owner->GetCalcLevel() : nullptr;
+    char* container = changes->owner ? (char*)changes->owner->GetContainer() : nullptr;
     entry = FindEntry((InvChanges*)changes, item);
 
     if (ref == g_pPlayer) {
@@ -1069,7 +1069,7 @@ unsigned* InventoryChanges::RemoveItem(unsigned* outHandle, char* ref, char* ite
                         ExtraDataList_SetCount(xl, left);
                         moved = NewExtraListMM();
                         ExtraDataList_MoveExtraTypes(moved, xl, false);
-                        sub_14016eca0(moved);
+                        ExtraDataList_RemoveLevelItemExtra(moved);
                         ExtraDataList_SetCount(moved, requested);
                         if ((LockedDataCount(moved) == 1 && ExtraDataList_GetCount_648f0(moved) > 1) || !LockedDataCount(moved)) {
                             if (moved)
@@ -1083,7 +1083,7 @@ unsigned* InventoryChanges::RemoveItem(unsigned* outHandle, char* ref, char* ite
                     if (moved) {
                         bool keep = true;
                         if (ExtraDataList_IsWorn(moved, true, false)) {
-                            sub_14016e830(moved, false);
+                            ExtraDataList_RemoveWorn(moved, false);
                             if (!ExtraData(moved)) {
                                 DeleteExtraList(moved);
                                 moved = nullptr;
@@ -1111,11 +1111,11 @@ unsigned* InventoryChanges::RemoveItem(unsigned* outHandle, char* ref, char* ite
                                 char* r = result;
                                 NotifyChange((InvChanges*)changes, r, BaseObject(r), movedCount, source ? source : moved, false);
                                 ((TESObjectREFR*)r)->SetDelete(false);  // class: GUESS (confidence: medium) (read, not recorded)
-                                sub_14016e960(moved);
+                                ExtraDataList_RemoveReferenceHandle(moved);
                                 TESObjectREFR_SetScale(r, ExtraDataList_GetScale(moved));
                                 ExtraDataList_MoveExtraTypes(ExtraOf(r), moved, source == nullptr);
                                 BaseExtraList_RemoveExtraByType_0x2f(ExtraOf(r));
-                                sub_14016e960(ExtraOf(r));
+                                ExtraDataList_RemoveReferenceHandle(ExtraOf(r));
                                 if (!ExtraDataList_GetStartingWorldOrCell(ExtraOf(r))) {
                                     ExtraDataList_SetStartingWorldOrCellForRef(ExtraOf(r), r);
                                     SetFormFlag(r, 0x400);
@@ -1417,7 +1417,7 @@ unsigned* InventoryChanges::RemoveItem(unsigned* outHandle, char* ref, char* ite
                             ExtraDataList_SetCount(xl, left);
                             moved = NewExtraListMM();
                             ExtraDataList_MoveExtraTypes(moved, xl, false);
-                            sub_14016eca0(moved);
+                            ExtraDataList_RemoveLevelItemExtra(moved);
                             ExtraDataList_SetCount(moved, c >= count ? count : c);
                             const int took = count >= c ? c : count;
                             c = took;
@@ -1526,11 +1526,11 @@ unsigned* InventoryChanges::RemoveItem(unsigned* outHandle, char* ref, char* ite
                                     char* r = result;
                                     NotifyChange((InvChanges*)changes, r, item, c, ExtraOf(r), false);
                                     ((TESObjectREFR*)r)->SetDelete(false);  // class: GUESS (confidence: medium) (read, not recorded)
-                                    sub_14016e960(moved);
+                                    ExtraDataList_RemoveReferenceHandle(moved);
                                     TESObjectREFR_SetScale(r, ExtraDataList_GetScale(moved));
                                     ExtraDataList_MoveExtraTypes(ExtraOf(r), moved, xl == nullptr);
                                     BaseExtraList_RemoveExtraByType_0x2f(ExtraOf(r));
-                                    sub_14016e960(ExtraOf(r));
+                                    ExtraDataList_RemoveReferenceHandle(ExtraOf(r));
                                     ExtraDataList_SetUniqueID(ExtraOf(r), 0, 0);
                                     if (!ExtraDataList_GetStartingWorldOrCell(ExtraOf(r))) {
                                         ExtraDataList_SetStartingWorldOrCellForRef(ExtraOf(r), r);
@@ -1704,7 +1704,7 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
 
     int reserveCount = 0;
     if (chg->owner != nullptr) {
-        if (TESObjectREFR_GetCalcLevel_e8660(chg->owner) != nullptr) reserveCount = ((Struct_140238940_unk88*)(TESObjectREFR_GetCalcLevel_e8660(chg->owner)))->unk10;
+        if (TESObjectREFR_GetContainer(chg->owner) != nullptr) reserveCount = ((Struct_140238940_unk88*)(TESObjectREFR_GetContainer(chg->owner)))->unk10;
     }
 
     ScrapArr arr;
@@ -1720,7 +1720,7 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
     functor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
 
     if (chg->owner != nullptr) {
-        if (TESObjectREFR_GetCalcLevel_e8660(chg->owner) != 0) TESContainer_CollectUniqueInventoryObjects(ctxOf((ll*)chg), &arr);
+        if (TESObjectREFR_GetContainer(chg->owner) != 0) TESContainer_CollectUniqueInventoryObjects(ctxOf((ll*)chg), &arr);
     }
 
     ll ctxList = ctxOf((ll*)chg);
@@ -1796,7 +1796,7 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
                                 }
                                 if (ownershipList) {
                                     while (*ownershipList) {
-                                        sub_1402409f0(*(ll*)&((Struct_14022da70_newRec_n*)nr)->unk08[0], ownershipList, 0, 0);
+                                        BSSimpleList_AddHead(*(ll*)&((Struct_14022da70_newRec_n*)nr)->unk08[0], ownershipList, 0, 0);
                                         ownershipList = (ll*)*(ll*)&((Struct_140238940_a1*)ownershipList)->unk08[0];
                                         if (!ownershipList) break;
                                     }
@@ -1872,7 +1872,7 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
                                                         pairHead = newPair();
                                                         *(ll*)&((Struct_14022da70_newRec_n*)nr)->unk08[0] = (ll)pairHead;
                                                     }
-                                                    sub_140240a90((ll)pairHead, jj, 0, 0);
+                                                    BSSimpleList_AddTail((ll)pairHead, jj, 0, 0);
                                                 }
                                             }
                                             done138 = true;
@@ -1898,14 +1898,14 @@ long long* InventoryChanges::GetInventoryItemAt(unsigned int linearIdx /* src: G
             if (!flatEntry || found) break;
             int calcCount = 0;
             if (chg->owner) {
-                if (TESObjectREFR_GetCalcLevel_e8660(chg->owner)) calcCount = TESContainer_GetObjectCount(ctxOf((ll*)chg), (const TESBoundObject*)*flatEntry);
+                if (TESObjectREFR_GetContainer(chg->owner)) calcCount = TESContainer_GetObjectCount(ctxOf((ll*)chg), (const TESBoundObject*)*flatEntry);
             }
             bool go = true;
             if (((Struct_14022da70_newRec_n*)flatEntry)->unk10 <= 0 && calcCount >= 0) go = false;
             if (go) {
                 ll* firstExtraList = (ll*)*(ll*)&((InventoryEntryData*)flatEntry)->extraLists;
                 bool proc = (firstExtraList && *firstExtraList && ExtraDataList_HasLeveledItem((BaseExtraList*)*firstExtraList)) || calcCount < 0 || chg->owner == nullptr ||
-                            !TESObjectREFR_GetCalcLevel_e8660(chg->owner) || !TESContainer_HasItem(ctxOf((ll*)chg), *flatEntry);
+                            !TESObjectREFR_GetContainer(chg->owner) || !TESContainer_HasItem(ctxOf((ll*)chg), *flatEntry);
                 if (proc) {
                     int nonStackTotal = 0;
                     for (ll* i = (ll*)*(ll*)&((InventoryEntryData*)flatEntry)->extraLists; i; i = (ll*)*(ll*)&((Struct_140238940_x*)i)->unk08[0]) {
@@ -2136,7 +2136,7 @@ bool InventoryChanges::HasObjectId(int id /* src: GUESS (medium) */) {
     SKD_FN(1402343b0);
     int weightSum = 0;  // src: GUESS (medium) running sum of entry weights
     TESObjectREFR* owner = this->owner;  // src: GUESS (medium) owner object at this+8
-    TESContainer* entryArray = (TESContainer*)(owner ? (char*)owner->GetCalcLevel() : nullptr);  // src: GUESS (medium) entry array of owner
+    TESContainer* entryArray = (TESContainer*)(owner ? (char*)owner->GetContainer() : nullptr);  // src: GUESS (medium) entry array of owner
     unsigned entryCount = entryArray->numContainerObjects;  // src: GUESS (medium)
     char** entries = (char**)entryArray->containerObjects;  // src: GUESS (medium)
     unsigned idx = 0;  // src: GUESS (high)
@@ -2205,7 +2205,7 @@ bool InventoryChanges::ContainerHasObjects(long long* targetItem /* src: GUESS (
     }
 
     TESObjectREFR* extra = (TESObjectREFR*)*(void**)&this->owner;  // src: GUESS (medium)
-    TESContainer* extraArr = (TESContainer*)(extra ? (char*)extra->GetCalcLevel() : nullptr);  // src: GUESS (medium)
+    TESContainer* extraArr = (TESContainer*)(extra ? (char*)extra->GetContainer() : nullptr);  // src: GUESS (medium)
 
     unsigned int itemCount = extraArr->numContainerObjects;  // src: GUESS (medium)
     filterId = itemCount;  // reused as loop bound below
@@ -2325,7 +2325,7 @@ bool InventoryChanges::ContainerHasObjects(long long* targetItem /* src: GUESS (
 TESBoundObject* InventoryChanges::GetObjectbyPackObjType(int key, int* outCount) {
     SKD_FN(140234e50);
     Owner* self = (Owner*)this;
-    Array* sourceArr = self->source ? (Array*)((void* (*)(void*))TESObjectREFR_GetCalcLevel_e8660)(self->source) : nullptr;  // src: GUESS (medium)
+    Array* sourceArr = self->source ? (Array*)((void* (*)(void*))TESObjectREFR_GetContainer)(self->source) : nullptr;  // src: GUESS (medium)
     unsigned int count = sourceArr->size;  // src: GUESS (medium)
     Entry** entries = sourceArr->data;  // src: GUESS (medium)
     TESBoundObject* form = nullptr;
@@ -2346,7 +2346,7 @@ TESBoundObject* InventoryChanges::GetObjectbyPackObjType(int key, int* outCount)
     for (Node* node = self->records; node && !form; node = node->next) {  // src: GUESS (medium)
         Record* rec = (Record*)node->item;  // src: GUESS (low)
         if (rec && (form = (TESBoundObject*)rec->form) != nullptr && TESPackage::FormMatchesPackageObjectType(form, key)) {
-            InventoryChanges* sourceForm = (InventoryChanges*)(self->source ? ((void* (*)(void*))TESObjectREFR_GetCalcLevel_e8660)(self->source) : nullptr);  // src: GUESS (low)
+            InventoryChanges* sourceForm = (InventoryChanges*)(self->source ? ((void* (*)(void*))TESObjectREFR_GetContainer)(self->source) : nullptr);  // src: GUESS (low)
             if (!((bool (*)(void*, void*))TESContainer_HasItem)(sourceForm, form) && ((Record*)node->item)->count > 0)  // src: GUESS (low)
                 *outCount = ((Record*)node->item)->count;
         } else {
@@ -2498,7 +2498,7 @@ void* InventoryChanges::GetBestFood() {
     TagScope tagScope(0x62);
 
     TESObjectREFR* ownerRef = (TESObjectREFR*)invChanges->owner;
-    TESContainer* calcContainer = ownerRef ? ownerRef->GetCalcLevel() : nullptr;
+    TESContainer* calcContainer = ownerRef ? ownerRef->GetContainer() : nullptr;
 
     unsigned int containerCount = calcContainer->numContainerObjects;
     char** containerCursor = (char**)calcContainer->containerObjects;
@@ -2572,7 +2572,7 @@ void* InventoryChanges::GetBestFood() {
         if (ingredientForm && (*(unsigned char (**)(void*))(*(uintptr_t*)ingredientForm + 0x2e8))(ingredientForm)) {
         check_entry:
             TESObjectREFR* calcOwner = (TESObjectREFR*)invChanges->owner;
-            InventoryChanges* calcLevel = (InventoryChanges*)(calcOwner ? calcOwner->GetCalcLevel() : nullptr);
+            InventoryChanges* calcLevel = (InventoryChanges*)(calcOwner ? calcOwner->GetContainer() : nullptr);
             if (!((unsigned char (*)(InventoryChanges* self, TESBoundObject* key))TESContainer_HasItem)(calcLevel, boundItem)) {
                 Struct_1402398b0_v14* bestEntry = (Struct_1402398b0_v14*)chainHead->entryList;
                 if (bestEntry->unk10 > 0)

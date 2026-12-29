@@ -589,7 +589,7 @@ struct Ev {
 }
 extern "C" void* DAT_1420d1710;
 extern "C" void* PTR_FUN_1420d1738;
-extern "C" void sub_141048340(Node1402fa190* node /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */);
+extern "C" void bhkWorldObject_EnableCollision(Node1402fa190* node /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */);  // 141048340
 extern "C" void sub_141051e40(NiAVObject* self, unsigned char flag);
 namespace {
 struct Node1402fa190_1410527f0 {
@@ -660,7 +660,7 @@ struct IAllocatorFunctor_141052e20 {
 };
 }
 extern "C" unsigned long long* hkpResponseModifier_enableConstraint(void* a1, void* a2);  // 140b87570
-extern "C" void sub_141059170(char* self, long long value);
+extern "C" void bhkRigidBody_RemoveActCon(char* self, long long value);  // 141059170
 extern "C" void bhkUtilFunctions_RemoveSpringConstraints(NiAVObject*);  // 141052e20
 namespace {
 struct ArrayBaseGuard {
@@ -1769,7 +1769,7 @@ void NiAVObject::ApplyCollisionFlagRecursive(unsigned char flag /* src: GUESS (l
         refFlags = refPtr->unk4C;
       int kind = refFlags & 0x7F;  // src: GUESS (low)
       if (kind == 8 || (unsigned int)(kind - 0x20) <= 1)
-        sub_141048340((Node1402fa190*)obj, flag);
+        bhkWorldObject_EnableCollision((Node1402fa190*)obj, flag);
     }
   }
   NiNode* childHost = this->AsNode();  // src: GUESS (medium)

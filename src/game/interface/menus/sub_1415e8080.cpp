@@ -73,13 +73,13 @@ extern "C" void UI_panel_Init(char* self, long long);  // 1416079a0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* UI_Text2_Init(void* mem);  // 141608cd0: background widget ctor
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270: release cached state
-extern "C" void sub_141608c20(char* widget, long long a);
+extern "C" void UI_Text2_SetText_08c20(char* widget, long long a);  // 141608c20
 extern "C" void std_vector_void_Reallocate_insert_2cb60(void* vec, void* where, void* val);  // 14012cb60: vector grow-insert
 extern "C" char* UI_image2_ctor(void* mem);  // 14160a6e0: image widget ctor
-extern "C" void sub_14160a660(char* widget, UIImageTextureSlot* a);
+extern "C" void UI_image2_SetTexture(char* widget, UIImageTextureSlot* a);  // 14160a660
 extern "C" char* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
 // Retail: slot 5 is unused, the label is slot 6 and the closure slot 7.
-extern "C" void sub_141607770(char* self, float x, float y, float z, long long unused5, void* str, void* closure);
+extern "C" void UI_Dialog_AddButton(char* self, float x, float y, float z, long long unused5, void* str, void* closure);  // 141607770
 extern "C" void UIListMenu_SetSelectedIndex(char* self, int a);  // 141607460
 extern "C" void std_function_assign_2d340(void* dst, void* src);  // 14012d340: copy callback
 extern "C" MemoryManager DAT_14369a810;
@@ -175,7 +175,7 @@ extern "C" void sub_1415e8080(Struct_1415e8080_self* self /* src: GUESS (high) *
         ResetField((char*)w, 0xE0);
         w->unkE0 = 0;
     }
-    sub_141608c20((char*)self->unkA8, labelText);
+    UI_Text2_SetText_08c20((char*)self->unkA8, labelText);
     AppendChild((char*)self, (char*)self->unkA8);
 
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -190,7 +190,7 @@ extern "C" void sub_1415e8080(Struct_1415e8080_self* self /* src: GUESS (high) *
             break;
         }
     }
-    sub_14160a660(img, key);
+    UI_image2_SetTexture(img, key);
 
     Struct_1415e8080_im* im = (Struct_1415e8080_im*)self->unkB0;  // src: GUESS (medium)
     float t = im->unk10;  // src: GUESS (low)
@@ -222,7 +222,7 @@ extern "C" void sub_1415e8080(Struct_1415e8080_self* self /* src: GUESS (high) *
     Opaque_1415e8080_s1* yesLabel = (Opaque_1415e8080_s1*)StringInternMap_GetOrInsert(str_Yes);  // src: GUESS (medium)
     float f1x = leftInset + 220.0f;  // src: GUESS (low)
     float f1y = bottomInset - 240.0f;  // src: GUESS (low)
-    sub_141607770((char*)self, f1x, f1y, 200.0f, 0, yesLabel, &cl);
+    UI_Dialog_AddButton((char*)self, f1x, f1y, 200.0f, 0, yesLabel, &cl);
 
     cl.vt = std_DialogYesNo_Ptr_void_vftable;
     cl.fn = (void*)&sub_1415e7eb0;
@@ -230,7 +230,7 @@ extern "C" void sub_1415e8080(Struct_1415e8080_self* self /* src: GUESS (high) *
     cl.impl = &cl;
     Opaque_1415e8080_s2* noLabel = (Opaque_1415e8080_s2*)StringInternMap_GetOrInsert(str_No);  // src: GUESS (medium)
     float f2x = rightInset - 420.0f;  // src: GUESS (low)
-    sub_141607770((char*)self, f2x, f1y, 200.0f, 0, noLabel, &cl);
+    UI_Dialog_AddButton((char*)self, f2x, f1y, 200.0f, 0, noLabel, &cl);
 
     if (g_UIPageManager_SetPageState_flag)
         UIListMenu_SetSelectedIndex((char*)self, 0);

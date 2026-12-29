@@ -1,4 +1,4 @@
-// name: RemoveRefFromList  // src: GUESS (confidence: low) (walks a doubly linked list of ref-counted nodes, erases by iterator or by matching ref, add-ref/rele)
+// name: NiTListBase::Remove  // src: GUESS (confidence: medium) (finds the element in the light's geomList and removes its node; takes an optional position)
 // sub_141569cc0 -- remove from the ref-counted pointer list `list`: with an iterator `iter`, erase that node;
 // otherwise locate the node holding `ref` (add-ref'd for the duration) and erase it via sub_141569e80.
 #include <intrin.h>
@@ -33,13 +33,13 @@ struct Held {
 };
 }
 
-extern "C" Ref** sub_141569e80(List*, Ref**, Node**);
+extern "C" Ref** NiTListBase_RemovePos(List*, Ref**, Node**);  // 141569e80
 
 extern "C" void sub_141569cc0(List* list /* src: GUESS (medium) */, Ref* ref /* src: GUESS (medium) */,
                               Node* iter /* src: GUESS (medium) */) {
     if (iter) {
         Held h;
-        sub_141569e80(list, &h.r, &iter);
+        NiTListBase_RemovePos(list, &h.r, &iter);
         return;
     }
     if (ref) addref(ref);
@@ -57,7 +57,7 @@ extern "C" void sub_141569cc0(List* list /* src: GUESS (medium) */, Ref* ref /* 
     Held h;
     if (found) {
         Node* it = found;
-        erased = *sub_141569e80(list, &h.r, &it);
+        erased = *NiTListBase_RemovePos(list, &h.r, &it);
     } else {
         if (ref) addref(ref);
         h.r = ref;

@@ -33,7 +33,7 @@ struct bgs__saveload__LoadRequest : public bgs__saveload__Request {
     unsigned char _pad_26[0x2];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bgs__saveload__LoadRequest* BGSObjectTaker(void** srcPtr /* src: GUESS (medium) */, int value /* src: GUESS (low) */, bool flag24 /* src: GUESS (low) */, bool flag25 /* src: GUESS (low) */); // sub_14062b950
+    SKD_METHOD bgs__saveload__LoadRequest* ctor(void** srcPtr /* src: GUESS (medium) */, int value /* src: GUESS (low) */, bool flag24 /* src: GUESS (low) */, bool flag25 /* src: GUESS (low) */); // sub_14062b950
     SKD_METHOD bgs__saveload__LoadRequest* Destruct_14062e200(unsigned int freeMemory /* src: GUESS (medium) */); // sub_14062e200
 };
 

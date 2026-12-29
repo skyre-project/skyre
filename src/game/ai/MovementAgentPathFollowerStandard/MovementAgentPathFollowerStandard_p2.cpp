@@ -233,14 +233,14 @@ extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
 extern "C" void** MovementAgentPathFollowerStandard_ctor_d25d0(void** a1);  // 1411d25d0
 extern "C" char* ZeroInit_0x78(char* a);  // 141218830
 extern "C" void EmptyDtor(char* a);  // 141218890
-extern "C" int* sub_141218990(int* a1, int* a2);
+extern "C" int* MovementCorrection_assign(int* a1, int* a2);  // 141218990
 extern "C" bool sub_141234bd0(void* a1, IMovementSelectIdle* a2, void* a3, void* a4, void* a5);
 struct MemoryManager;
 extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* PathIdleData_ctor(char* a1);  // 1411d26a0
-extern "C" volatile long** sub_1411d28e0(volatile long** a1, volatile long* a2);
-extern "C" char* sub_1411d2950(char* a1, char* a2);
+extern "C" volatile long** BSTSmartPointer_PathIdleData_assign(volatile long** a1, volatile long* a2);  // 1411d28e0
+extern "C" char* IdleResultMovementData_assign(char* a1, char* a2);  // 1411d2950
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" bool MovementAgentPathFollowerStandard_IsReadyToPlayEndIdle(MovementAgentPathFollowerStandard* self);  // 1411d11e0
 extern "C" bool MovementAgentPathFollowerStandard_ShouldRotateTowardsPath(MovementAgentPathFollowerStandard* self);  // 1411d1240
@@ -548,9 +548,9 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* deltaTime /* src
                         char* p = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xf8, 0, false);  // src: GUESS (medium) new object
                         if (p)
                             p = PathIdleData_ctor(p);
-                        sub_1411d28e0((volatile long**)&(*(char**)&follower->state), (volatile long*)p);
-                        sub_1411d2950((*(char**)&follower->state) + 0x90, idleRequest);
-                        sub_141218990((int*)((*(char**)&follower->state) + 4), (int*)idleResult);
+                        BSTSmartPointer_PathIdleData_assign((volatile long**)&(*(char**)&follower->state), (volatile long*)p);
+                        IdleResultMovementData_assign((*(char**)&follower->state) + 0x90, idleRequest);
+                        MovementCorrection_assign((int*)((*(char**)&follower->state) + 4), (int*)idleResult);
                     }
                     EmptyDtor(idleResult);
                     BSFixedString_Release((clib::BSFixedString*)(idleRequest + 0x58));

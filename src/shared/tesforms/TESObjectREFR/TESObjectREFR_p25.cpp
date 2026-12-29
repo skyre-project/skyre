@@ -10,7 +10,7 @@ struct TESWorldSpace;
 struct TES;
 extern "C" const float DAT_1417ed6a8;
 extern "C" char TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
-extern "C" void sub_1406683b0(void* mgr, void* ref);
+extern "C" void TaskQueueInterface_QueueInitHavok(void* mgr, void* ref);  // 1406683b0
 extern "C" void TaskQueueInterface_QueueHavokDetach(void* mgr, TESObjectREFR* ref);  // 1406686c0
 extern "C" void sub_140669410(void* mgr, void* ref, void*, TESWorldSpace* b);
 extern "C" TES* DAT_1432303b8;
@@ -67,7 +67,7 @@ void TESObjectREFR::UpdateHavokAttachmentState() {
                 if (!refData || !(*(unsigned char*)&refData->flags & 1)) {
                     if (this->Get3D2()) {
                         if (TaskQueueInterface_ShouldUseTaskQueue())
-                            sub_1406683b0(TaskQueueInterface_pInstance, this);
+                            TaskQueueInterface_QueueInitHavok(TaskQueueInterface_pInstance, this);
                         else
                             this->InitHavok();
                     }

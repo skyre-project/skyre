@@ -33,7 +33,7 @@ struct Owner {
     char pad[0x10];
 };
 }
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
 extern "C" void InventoryChanges_VisitItems(void* self, void* fn, void* ctx, unsigned int arg4);  // 14023e550
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
@@ -204,7 +204,7 @@ void BGSProcedureEatExecState::ProcessHigh(char** ctxPtr /* src: GUESS (low) */)
     if (!this->createFakeFood && !this->ateRealFood) {
         {
             OwnerGuard ownerGuard;
-            Opaque_140464cf0_container* container = (Opaque_140464cf0_container*)ExtraDataList_GetSeedIndex(&actor->extraList);  // src: GUESS (low)
+            Opaque_140464cf0_container* container = (Opaque_140464cf0_container*)ExtraDataList_GetInventoryChanges(&actor->extraList);  // src: GUESS (low)
             if (container) {
                 SearchCtx ctx;  // src: GUESS (medium)
                 ctx.a1 = (char*)this;

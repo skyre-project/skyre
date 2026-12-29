@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_141378090_a3) == 0x30, "Struct_141378090_a3 layout")
 
 extern "C" void bnet_DownloadRequest_ctor_76c50(void* self, void* a2, void* v7);  // 141376c50
 extern "C" void* JsonWriter_ctor_07e40(void* buf, void* a3);  // 141407e40
-extern "C" void sub_141378d60(void* self, void* v8);
+extern "C" void JsonWriter_assign(void* self, void* v8);  // 141378d60
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" unsigned long long DAT_1420da488;
@@ -54,7 +54,7 @@ extern "C" void** sub_141378090(Struct_141378090_a1* self, void* download /* src
     self->unk00 = off_141AFBAB8;
     if (!object->unk08 && object->unk28) {
         jsonWriter = JsonWriter_ctor_07e40(writerStorage, object);
-        sub_141378d60(&self->unk21FB8, jsonWriter);
+        JsonWriter_assign(&self->unk21FB8, jsonWriter);
         bnet_TextBuffers_Clear(writerStorage);
     }
     if (s.v11)

@@ -12,13 +12,13 @@
 #include "types/StyledTextContextRecord.h"
 #include "types/BSScaleformMovieLoadTask.h"
 
-extern "C" void* sub_140dfef80(GFxTextFormatRecord* obj /* src: GUESS (medium) */);
+extern "C" void* GFxTextFormat_GetImageDesc_fef80(GFxTextFormatRecord* obj /* src: GUESS (medium) */);  // 140dfef80
 extern "C" StyledTextContextRecord* GFxStyledText_GetAllocator(BSScaleformMovieLoadTask* self /* src: GUESS (high) */);  // 140e3e8f0
 extern "C" void* GFxTextAllocator_AllocateTextFormat(void* h, void* desc);  // 140dfe290
 extern "C" void GStringDH_CopyConstructHelper(void* dst, void* src, void* ctx);  // 140cfe3d0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GFxTextFormat_dtor(void* p);  // 140d403b0
-extern "C" void sub_140d4fb80(void* p);
+extern "C" void GFxFontHandle_Release(void* p);  // 140d4fb80
 extern "C" void** DAT_143275ae0;  // allocator object (vtable[12] = free)
 
 #include <intrin.h>
@@ -78,7 +78,7 @@ struct Desc {  // 0x48 bytes, built on the stack
 
 extern "C" void sub_140e45180(BSScaleformMovieLoadTask* self /* src: GUESS (medium) */,
                               GFxTextFormatRecord* src /* src: GUESS (medium) */) {
-    if (sub_140dfef80(src) != 0) {
+    if (GFxTextFormat_GetImageDesc_fef80(src) != 0) {
         Desc d;  // src: GUESS (medium) temporary descriptor
         d.mode = 1;
         GStringDH_CopyConstructHelper(d.s1, &src->unk08, src->unk10);
@@ -108,7 +108,7 @@ extern "C" void sub_140e45180(BSScaleformMovieLoadTask* self /* src: GUESS (medi
         void* h = GFxStyledText_GetAllocator(self);  // src: GUESS (medium) owner handle
         void* n = GFxTextAllocator_AllocateTextFormat(h, &d);  // src: GUESS (medium) new result
         SetResult(self, n);
-        if (d.h30) sub_140d4fb80(d.h30);
+        if (d.h30) GFxFontHandle_Release(d.h30);
         if (d.h28) GRefCountNTSImpl_Release(d.h28);
         ReleaseStr(d.s2[0]);
         ReleaseStr(d.s1[0]);

@@ -61,7 +61,7 @@ extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int6
 extern "C" void hkRefPtr_Release(void* a);  // 140c5aa10
 extern "C" void sub_140c5aec0(char* a, char* b);
 extern "C" void hkDataArray_Value_assign_5af00(char* a, float b);  // 140c5af00
-extern "C" void sub_140c5af50(char* a, void* b);
+extern "C" void hkDataArray_Value_assign(char* a, void* b);  // 140c5af50
 extern "C" void hkDataArray_Value_assign_const_char(char* a, void* b);  // 140c5af70
 extern "C" void hkDataArray_Value_asInt(char* a);  // 140c5afb0
 extern "C" void hkDataArray_Value_asReal(char* a);  // 140c5aff0
@@ -213,7 +213,7 @@ void hkDataWorldCloner::copyArray(void* a2__p, void* a3__p, int a4) {
             char* str = hkDataArray_Value_asObject(s, (char*)&v53);
             Opaque_140cbdcf0_res* res = (Opaque_140cbdcf0_res*)hkDataWorldCloner_cloneObject((long long*)((Opaque_140cbdcf0_a1*)this), &v54, (long long*)str);
             char* d = hkDataArray_at((char*)a2, (char*)&arr, (char*)(uintptr_t)m);
-            sub_140c5af50(d, res);
+            hkDataArray_Value_assign(d, res);
             hkRefPtr_Release(&v54);
             hkRefPtr_Release(&v53);
         }

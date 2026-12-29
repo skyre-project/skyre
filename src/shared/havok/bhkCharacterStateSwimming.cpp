@@ -29,10 +29,10 @@ static_assert(sizeof(Struct_1410c88b0_v3) == 0xC, "Struct_1410c88b0_v3 layout");
 }
 // Opaque_1410c88b0_p11: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410c88b0_p11;
-extern "C" char* bhkWorld_GetGravity(bhkWorld* a1);
-extern "C" void bhkCharacterController_SwitchState(void* a);
-extern "C" void bhkCharacterController_ApplyVelocityMod(bhkCharacterController* a1);
-extern "C" void sub_1411033f0(void* a1, void* a2);
+extern "C" char* bhkWorld_GetGravity(bhkWorld* a1);  // 141049b50
+extern "C" void bhkCharacterController_SwitchState(void* a);  // 141065f00
+extern "C" void bhkCharacterController_ApplyVelocityMod(bhkCharacterController* a1);  // 141066020
+extern "C" void hkpCharacterMovementUtil_calculateMovement(void* a1, void* a2);  // 1411033f0
 extern "C" __m128 DAT_143337700;
 extern "C" float DAT_141a928d0;
 namespace {
@@ -51,7 +51,7 @@ namespace {
 }
 extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
-extern "C" void crt_global_delete(void* block, int size);
+extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 
 // sub_1410c88b0  name: bhkCharacterStateSwimming::Update  // src: LE_MAP (by vtable slot, confidence: high: slot 0x8 of bhkCharacterState; the LE vtable of the class has the same number of slots and this function there)
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -82,7 +82,7 @@ void bhkCharacterStateSwimming::Update(bhkCharacterController* controller /* src
     else
         sp.v50 = gZero;
 
-    sub_1411033f0(&sp.v30, outVelocity);
+    hkpCharacterMovementUtil_calculateMovement(&sp.v30, outVelocity);
 
     __m128 position;
     controller->GetPositionImpl(&position, 0);

@@ -29,7 +29,7 @@ struct Struct_140765b00_self {
 static_assert(sizeof(Struct_140765b00_self) == 0x40, "Struct_140765b00_self layout");
 }
 
-extern "C" bool sub_140765930(void* self, unsigned int idx, void* out);
+extern "C" bool GetAnimationGraphEventSource(void* self, unsigned int idx, void* out);  // 140765930
 
 namespace {
 struct RefHold {
@@ -56,6 +56,6 @@ extern "C" bool sub_140765b00(Struct_140765b00_self* self /* src: GUESS (medium)
             objIdx = ((Struct_140765b00_p*)ref.p)->unkB0;
         idx = objIdx;
     }
-    bool forwarded = sub_140765930(&ref.p, idx, out);  // src: GUESS (low)
+    bool forwarded = GetAnimationGraphEventSource(&ref.p, idx, out);  // src: GUESS (low)
     return forwarded;  // src: GUESS (low)
 }

@@ -1,4 +1,4 @@
-// name: CombatTarget_ReleaseRefs  // src: GUESS (confidence: low) (tears down sub-object at +0x28, then decrements two refcounted members at +0x18 and +0x10)
+// name: CombatPathingSearchPolicyFlank::~CombatPathingSearchPolicyFlank  // src: GUESS (confidence: high) (clears the hash map and releases the two counted references of the flank policy)
 #include <intrin.h>
 #include "types/NiRefObject.h"
 

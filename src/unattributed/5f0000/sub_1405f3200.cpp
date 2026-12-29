@@ -50,7 +50,7 @@ extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
-extern "C" void* sub_14125c3c0(void* dst, const void* src);
+extern "C" void* BSPlatform_BSLegalDocument_ctor(void* dst, const void* src);  // 14125c3c0
 
 extern "C" char* sub_1405f3200(Struct_1405f3200_record* record /* src: GUESS (medium) */, int id /* src: GUESS (medium) */,
                                const char* name /* src: GUESS (medium) */, int flags /* src: GUESS (low) */,
@@ -84,7 +84,7 @@ extern "C" char* sub_1405f3200(Struct_1405f3200_record* record /* src: GUESS (me
                                                                   record->unk40, 0x40);  // src: GUESS (medium) (returned index)
                     addArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                     if (slot != 0xFFFFFFFF)
-                        sub_14125c3c0((char*)record->unk38 + ((unsigned long long)slot << 6), srcCur);  // src: GUESS (low)
+                        BSPlatform_BSLegalDocument_ctor((char*)record->unk38 + ((unsigned long long)slot << 6), srcCur);  // src: GUESS (low)
                     srcCur += 0x40;
                 } while (srcCur != srcEnd);
             }

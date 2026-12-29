@@ -17,7 +17,7 @@ struct ScrapArray;
 extern "C" void* DAT_1431e09f8;
 extern "C" void* DAT_1431e0b30;
 
-extern "C" unsigned char sub_140543cd0(void* self, BSAnimationGraphManager* p2, void* p3, void* p4);  // Actor::VisitWithScratchNameList
+extern "C" unsigned char AnimationSetDataSingleton_GetAnimationSet(void* self, BSAnimationGraphManager* p2, void* p3, void* p4);  // 140543cd0: Actor::VisitWithScratchNameList
 extern "C" void* AnimationFileManagerSingleton_RequestAnimationSet_e7410(AnimationFileManagerSingleton* self, int a, void* src, int key, IAnimationSetCallbackFunctor* b, void* c, bool limited);  // 140be7410: Actor_CreateAndRegisterMapEntry
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
@@ -37,7 +37,7 @@ extern "C" void* sub_1407da400(char* ctxA /* src: GUESS (low) */, BSAnimationGra
     int& scrapCap = scrapObj.cap;  // src: GUESS (medium)
     unsigned int(&scrapCount)[4] = scrapObj.n;  // src: GUESS (medium)
     BSTArrayBase_ctor(scrapCount);
-    sub_140543cd0(g_AnimationSetDataSingleton_ctor_ptr, ctxB, ctxA, scrapData);
+    AnimationSetDataSingleton_GetAnimationSet(g_AnimationSetDataSingleton_ctor_ptr, ctxB, ctxA, scrapData);
     Opaque_140795350_res78* result = (Opaque_140795350_res78*)AnimationFileManagerSingleton_RequestAnimationSet_e7410((AnimationFileManagerSingleton*)g_pAnimationFileManagerSingleton, slot, scrapData, key, argA, argB, limited);  // src: GUESS (medium)
     if (scrapData[1]) {
         // block was populated by the first stage; release it

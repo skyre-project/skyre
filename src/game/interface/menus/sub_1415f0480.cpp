@@ -1,4 +1,4 @@
-// name: MenuDataHolder::~MenuDataHolder  // src: GUESS (confidence: low) (wrapper calls ~Obj which frees vectors, polymorphic members and a counted array; owning class unknow)
+// name: UIPageManager::~UIPageManager  // src: GUESS (confidence: medium) (runs the destructor of the global 0xE8 object holding the page stack and pages, before its delete)
 // sub_1415f0480: destructor for composite container/object at rva 0x15f0480
 #include <stdint.h>
 #include <stddef.h>

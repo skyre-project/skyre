@@ -1,4 +1,4 @@
-// name: UpdateAdaptiveBucketOffset  // src: GUESS (confidence: low) (copies a3+0x34 into a4+0x34, then conditionally overwrites it with a2+0x28 when span and threshold t)
+// name: hkpMoppDefaultAssembler::checkAndAddProperties  // src: LE_MAP (matched by reading the code, confidence: high: passes on the properties and adds the ones that changed)
 #include <stdint.h>
 
 namespace {

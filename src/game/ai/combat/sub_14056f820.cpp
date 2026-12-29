@@ -2,7 +2,7 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 extern "C" int DAT_1432049a4;
-extern "C" bool sub_14056cbd0(void* p, float* q);
+extern "C" bool CombatMathUtilities_CheckIntersection(void* p, float* q);  // 14056cbd0
 
 namespace {
 struct Rec {
@@ -35,5 +35,5 @@ extern "C" unsigned int sub_14056f820(float* origin /* src: GUESS (low) */, floa
     r.z1 = originZ;
     r.len2 = (ny * ny + nx * nx) + nz * nz;
     r.last = w;
-    return (unsigned int)(bool)(sub_14056cbd0(&r, dir + 1));
+    return (unsigned int)(bool)(CombatMathUtilities_CheckIntersection(&r, dir + 1));
 }

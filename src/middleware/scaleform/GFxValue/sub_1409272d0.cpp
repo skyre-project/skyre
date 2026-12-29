@@ -68,7 +68,7 @@ extern "C" EnchantmentItem* BGSCreatedObjectManager_AddWeaponEnchantment(void* s
 extern "C" EnchantmentItem* BGSCreatedObjectManager_AddArmorEnchantment(void* self, void* effects);  // 14063f1d0: AddArmorEnchantment
 extern "C" float GamePlayFormulas_CalculateEnchantingCost(float cost, float skill);  // 1404218b0: the cost for somebody with this skill
 extern "C" void CraftingSubMenus_EnchantConstructMenu_CreateEffectFunctor_Reset(Functor* self);  // 14091f720: forgets the effects
-extern "C" void sub_1409262d0(Menu* self, InventoryEntryData* item);  // SetItemPreview
+extern "C" void CraftingSubMenus_EnchantConstructMenu_SetItemPreview(Menu* self, InventoryEntryData* item);  // 1409262d0: SetItemPreview
 
 static __forceinline Functor* FunctorOf(Menu* menu) { return (Functor*)menu->createEffectFunctor; }
 static __forceinline const Selection* SelectionOf(Menu* menu) { return (const Selection*)&menu->selected; }
@@ -165,7 +165,7 @@ static __forceinline void ShowPreview(Menu* self) {
         extraList->SetEnchantmentData((unsigned long long)functor->enchantment, (unsigned short)(int)self->chargeAmount, false);
         ItemChange_AddExtraDataHead(self->craftItemPreview, extraList, true);
     }
-    sub_1409262d0(self, self->craftItemPreview);
+    CraftingSubMenus_EnchantConstructMenu_SetItemPreview(self, self->craftItemPreview);
 }
 
 extern "C" void sub_1409272d0(Menu* self) {

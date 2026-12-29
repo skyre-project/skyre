@@ -28,12 +28,12 @@ extern "C" void TESObjectCELL_Lock(TESObjectCELL* cell);  // 1402cbed0: locks th
 extern "C" void BSRecursiveLock_Unlock_cbef0(TESObjectCELL* cell);  // 1402cbef0: and unlocks them
 extern "C" bool BSTScatterTable_Insert_dc2d0(clib::BSTScatterTableBody* table, TESObjectREFR** key, TESObjectREFR** reference, void* result);  // 1402dc2d0
 extern "C" void BSTSmartPointer_TESObjectREFR_assign(TESForm** pointer, TESObjectREFR* reference);  // 14017be10: assigns a smart pointer
-extern "C" void sub_1402db7c0(clib::BSTArray<TESObjectREFR*>* list, TESObjectREFR* reference);
+extern "C" void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add(clib::BSTArray<TESObjectREFR*>* list, TESObjectREFR* reference);  // 1402db7c0
 extern "C" void ExtraDataList_SetPersistentCell(clib::ExtraDataList* extraList, TESObjectCELL* cell);  // 140161ed0: remembers the persistent cell
 extern "C" void BSRecursiveLock_Lock(clib::BSSpinLock* lock, const char* name);  // 1401b4d80
 extern "C" NiNode* TESObjectCELL_Get3D(TESObjectCELL* cell);  // 1402be360
 extern "C" bool PlayerCharacter_IsSleepingorResting(PlayerCharacter* player);  // 140741350: is asleep or waits
-extern "C" void sub_140296650(void* loadedReferences, TESObjectREFR* reference);  // adds it to the lists by type
+extern "C" void BGSLoadedReferenceCollection_AddReference(void* loadedReferences, TESObjectREFR* reference);  // 140296650: adds it to the lists by type
 extern "C" bool TESObjectREFR_IsActivatingChildren(TESObjectREFR* reference);  // 140302bc0
 extern "C" bool ExtraDataList_HasExtra(clib::ExtraDataList* extraList, int type);  // 1402410c0: has extra data of the type
 extern "C" void BSTArray_int_PushBackUnique(void* array, const unsigned int* handle);  // 1402db830: adds it if it is not in there yet
@@ -110,7 +110,7 @@ __forceinline void AddToTable(TESObjectCELL* cell, TESObjectREFR* reference) {
         BSTSmartPointer_TESObjectREFR_assign(&cell->firstReference, reference);
     const void* base = reference->data.objectReference;
     if (base == pBoundMarker || base == pRoomMarker)
-        sub_1402db7c0(&cell->objectList, reference);
+        BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add(&cell->objectList, reference);
 }
 
 __forceinline void AddPersistent(TESObjectCELL* cell, TESObjectREFR* reference) {
@@ -263,7 +263,7 @@ void TESObjectCELL::AddReference(TESObjectREFR* reference, unsigned char unk3) {
     }
     MoveFromOldCell(this, reference);
     if (this->cellState == kAttached)
-        sub_140296650(pLoadedReferenceCollection, reference);
+        BGSLoadedReferenceCollection_AddReference(pLoadedReferenceCollection, reference);
     AddToLoadedData(this, reference, handle);
     if (!(reference->formFlags & kDisabled) && reference->Get3D2() && !AsActor(reference))
         reference->InitHavok();

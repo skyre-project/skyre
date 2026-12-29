@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_141147180_a1) == 0x58, "Struct_141147180_a1 layout")
 }
 
 extern "C" char DAT_141a98fc0[];
-extern "C" void sub_14113bf30(void* a, void* b, void* c);
+extern "C" void hkAabbTreeQueryUtils_queryAabb(void* a, void* b, void* c);  // 14113bf30
 
 namespace {
 struct TriCtx {
@@ -55,6 +55,6 @@ extern "C" unsigned char sub_141147180(Struct_141147180_a1* self /* src: GUESS (
     ctx.flag = 0;
     ctx.f2 = a4;
     void* container = (*(void* (**)(void*, void*))shapeVtable->unk18)(a2, buf);
-    sub_14113bf30(&self->unk50, container, &ctx);
+    hkAabbTreeQueryUtils_queryAabb(&self->unk50, container, &ctx);
     return ctx.flag;
 }

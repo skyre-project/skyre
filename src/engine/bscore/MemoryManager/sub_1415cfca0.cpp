@@ -18,7 +18,7 @@ extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned GenerateUnusedFormId(void);  // 1415cff60
-extern "C" MemoryManager* sub_1415d11f0(MemoryManager* self /* src: GUESS (medium) */, const char* s /* src: GUESS (medium) */, int a /* src: GUESS (low) */, int b /* src: GUESS (low) */);
+extern "C" MemoryManager* MarketplaceCategory_ctor(MemoryManager* self /* src: GUESS (medium) */, const char* s /* src: GUESS (medium) */, int a /* src: GUESS (low) */, int b /* src: GUESS (low) */);  // 1415d11f0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size /* src: GUESS (low) */, void* alloc /* src: GUESS (low) */, unsigned int cap /* src: GUESS (low) */, unsigned int arg /* src: GUESS (low) */);  // 140ce0a20
 
 namespace {
@@ -39,7 +39,7 @@ extern "C" MemoryManager* sub_1415cfca0(long long nameHandle /* src: GUESS (low)
         char* node = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (medium)
         if (node) {
             unsigned ticket = GenerateUnusedFormId();  // src: GUESS (low)
-            result = sub_1415d11f0((MemoryManager*)node, (const char*)nameHandle, ticket, 0x3c);
+            result = MarketplaceCategory_ctor((MemoryManager*)node, (const char*)nameHandle, ticket, 0x3c);
         } else {
             result = 0;
         }
@@ -49,7 +49,7 @@ extern "C" MemoryManager* sub_1415cfca0(long long nameHandle /* src: GUESS (low)
         char* node = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (medium)
         if (node) {
             unsigned ticket = GenerateUnusedFormId();  // src: GUESS (low)
-            result = sub_1415d11f0((MemoryManager*)node, (const char*)nameHandle, ticket, 0x3b);
+            result = MarketplaceCategory_ctor((MemoryManager*)node, (const char*)nameHandle, ticket, 0x3b);
         } else {
             result = 0;
         }

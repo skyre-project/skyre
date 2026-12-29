@@ -89,10 +89,10 @@ struct Vec;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" char* vector_Emplace_reallocate_1de30(void* v, MarketplaceContent* where, MarketplaceContent* val);  // 14011de30
-extern "C" char* sub_14011e4b0(MarketplaceContent* self, const char* src);
+extern "C" char* MarketplaceContent_ctor(MarketplaceContent* self, const char* src);  // 14011e4b0
 extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self) noexcept;  // 1415bdb80
 extern "C" void* MarketplaceContent_ctor_bde20(char* p1, long long* p2, void* p3, void* p4);  // 1415bde20
-extern "C" bool sub_1415bd060(void* a1);
+extern "C" bool MarketplaceContent_RefreshFromLookup(void* a1);  // 1415bd060
 extern "C" char DAT_141b58020[];
 // Sentinel head node of the registry's in-order tree; the walk stops when it is reached again.
 extern "C" char* DAT_143210e88;
@@ -139,7 +139,7 @@ extern "C" long long sub_14058ce10(Struct_14058ce10_records* records /* src: GUE
             Opaque_14058ce10_arg3* arg3;  // src: GUESS (low)
             Opaque_14058ce10_arg4* arg4;  // src: GUESS (low)
             MarketplaceContent_ctor_bde20(rec.d, (long long*)&nameStr, arg3, arg4);
-            if (sub_1415bd060(rec.d) && rec.d[0xD5]) {
+            if (MarketplaceContent_RefreshFromLookup(rec.d) && rec.d[0xD5]) {
                 dupFound = 0;
                 recIt = records->unk00;
                 recEnd = (char*)records->unk08;
@@ -169,7 +169,7 @@ extern "C" long long sub_14058ce10(Struct_14058ce10_records* records /* src: GUE
                     if ((char*)records->unk10 == recEnd) {
                         vector_Emplace_reallocate_1de30(records, (MarketplaceContent*)recEnd, (MarketplaceContent*)rec.d);
                     } else {
-                        sub_14011e4b0((MarketplaceContent*)recEnd, rec.d);
+                        MarketplaceContent_ctor((MarketplaceContent*)recEnd, rec.d);
                         records->unk08 += 0x170;
                     }
                 }

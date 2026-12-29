@@ -711,7 +711,7 @@ extern "C" void BSShaderProperty_RenderPassArray_ClearAfter(clib::BSShaderProper
 // Sets up the old pass, or appends a new one if that is null.
 extern "C" BSRenderPass* BSShaderProperty_RenderPassArray_Replace(clib::BSShaderProperty__RenderPassArray* passes, BSRenderPass* old, void* shader, BSShaderProperty* property, BSGeometry* geometry, unsigned int technique);  // 1414e79f0
 extern "C" void BSRenderPass_SetLights(BSRenderPass* pass, unsigned char count, BSLight* const* lights);  // 141555390: sets its lights
-extern "C" int sub_141569380(BSShaderLightData* lightData, BSShaderProperty* property);  // the number of lamps that cast shadows on it
+extern "C" int BSShaderLightData_CountShadowLights(BSShaderLightData* lightData, BSShaderProperty* property);  // 141569380: the number of lamps that cast shadows on it
 // Lists the lights for a pass, the sun first, and returns their number.
 extern "C" unsigned int sub_141569550(BSShaderLightData* lightData, BSLight** lights, unsigned int maxCount, unsigned int* shadowLightCount, ShadowSceneNode* scene, BSShaderProperty* property, bool withShadows, bool* sunShadows, bool firstPerson, unsigned int firstPersonMask);
 // How much of something is left at a distance between `start` and `end`; false if nothing. The second one resets the
@@ -1176,7 +1176,7 @@ void* BSLightingShaderProperty::GetRenderPasses(BSGeometry* geometry, uint32_t r
     const int modeState = renderMode << 8;
     const int state = LightData(this)->renderPassFlags | modeState;
     const bool changedLights = LightData(this)->lightState != 0;
-    const int shadowLightCount = sub_141569380(LightData(this), this);
+    const int shadowLightCount = BSShaderLightData_CountShadowLights(LightData(this), this);
     const bool changedShadows = Head(passes) && Head(passes)->shadowLightCount != shadowLightCount;
     if (!changedLOD && !changedLights && state == this->lastRenderPassState && !shadowLightCount && !changedShadows &&
         renderMode != kModeFirstPerson)

@@ -3,13 +3,13 @@
 #include "types/Struct_14011cb40.h"
 struct Vec;
 extern "C" char* vector_Emplace_reallocate_1de30(Vec* v, char* where, const void* val);  // 14011de30
-extern "C" char* sub_14011e4b0(char* self, const char* src);
+extern "C" char* MarketplaceContent_ctor(char* self, const char* src);  // 14011e4b0
 
 extern "C" char* sub_14011cb80(char* a1, const char* a2) {
     Struct_14011cb40* const self_ = (Struct_14011cb40*)a1;
     char* cur = *(char**)&self_->unk08;
     if (*(char**)&self_->unk10 != cur) {
-        char* result = sub_14011e4b0(cur, a2);
+        char* result = MarketplaceContent_ctor(cur, a2);
         self_->unk08 += 0x170;
         return result;
     }

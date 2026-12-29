@@ -95,7 +95,7 @@ extern "C" void* vtbl_141b5a5a8[];
 extern "C" void* vtbl_141b5b570[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void I_bottomBar_ResetButtonComponentModes(char* a1);  // 1415e4f90
-extern "C" void sub_1415e6c50(void* self, void* arg);
+extern "C" void UI_bottomBar_Initialize(void* self, void* arg);  // 1415e6c50
 extern "C" void* UI_bottomBar_ctor(char* self, void* parent);  // 1415e6cf0
 extern "C" void UIContainer_SetContent(long long* self, long long content);  // 1415f1cd0
 extern "C" void UI_Button3_AddCallback(char* self, Fn* src);  // 1415f1e80
@@ -194,7 +194,7 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
 
     Obj90* footerBar = new Obj90(((char*)this));
     this->unk58 = footerBar;
-    sub_1415e6c50(footerBar, owner);
+    UI_bottomBar_Initialize(footerBar, owner);
 
     if (*(void***)this == vtbl_141b5a5a8) {
         CreationsMenu_RebuildBottomBar((char*)this);

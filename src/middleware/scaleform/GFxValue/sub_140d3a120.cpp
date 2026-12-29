@@ -1,4 +1,4 @@
-// name: GHashSetBase<GHashNode<GASString,unsigned char>>::setRawCapacity  // src: GUESS (confidence: low) (frees the table for 0, else makes one of the next power of two and puts the entries in again)
+// name: GHashSetBase<GHashNode<GASString,unsigned char>>::setRawCapacity  // src: GUESS (confidence: medium) (allocates a power of two table, moves the string entries over and frees the old one)
 #include "types/GMemoryHeap.h"
 #include <math.h>
 #include "global_names.h"  // global names

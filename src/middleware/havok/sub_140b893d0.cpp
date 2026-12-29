@@ -1,4 +1,4 @@
-// name: hkpBuildJacobianTask::layoutSolverBuffer  // src: GUESS (confidence: low) (sub_141108a30 calls it with the island, the solver buffer and its size; it lays out the jacobian buffer)
+// name: hkpConstraintSolverSetup::calcBufferOffsetsForSolve  // src: GUESS (confidence: high) (lays out the solver buffer for an island into the jacobian task header; calcBufferSize calls it)
 // sub_140b893d0: splits a solver buffer into its parts and stores the part pointers and the total size in the task header.
 // When a buffer is given it also writes the first schema record and an end marker after the last record. Returns the size.
 #include <cstdint>

@@ -41,12 +41,12 @@ extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void bnet_Operation_dtor_03f90(void** self);  // 141303f90
 extern "C" char bnet_User_ClearSession_IfSame(char* self, void** a2);  // 141306ae0
 extern "C" unsigned char bnet_Session_TestAndSetDestroyed_Locked(char* a1);  // 1413084b0
-extern "C" void sub_1413090b0(char* a1, void** a2);
+extern "C" void bnet_Session_SetAuthInfo_Locked(char* a1, void** a2);  // 1413090b0
 extern "C" void DestroyObject_0f100(void*** a);  // 14130f100
 extern "C" void* bnet_StartSessionResumeTokenRequest(void* a1, char* a2, char* a3);  // 141389400
 
 extern "C" void* std_shared_ptr_shared_ptr_FromAt18(void* self, void* out);  // 141305a30
-extern "C" void* sub_1413056d0(void* self, void* out);
+extern "C" void* std_shared_ptr_shared_ptr_FromAt8(void* self, void* out);  // 1413056d0
 extern "C" void* bnet_Operation_Operation_Copy(void* out, void* src);  // 14130c790
 
 extern "C" char vtbl_141ae7a98[];
@@ -147,7 +147,7 @@ extern "C" void sub_14130d230(char** a1, Struct_14130d230_a2* a2) {
         SharedPtr sp2;
         SharedPtr sp3;
         void** p2 = (void**)std_shared_ptr_shared_ptr_FromAt18(a1 + 1, &sp2);
-        SharedPtr* p3 = (SharedPtr*)sub_1413056d0(a1 + 1, &sp3);
+        SharedPtr* p3 = (SharedPtr*)std_shared_ptr_shared_ptr_FromAt8(a1 + 1, &sp3);
         bnet_User_ClearSession_IfSame(p3->ptr, p2);
         ReleaseRep(sp3.rep);
 
@@ -157,7 +157,7 @@ extern "C" void sub_14130d230(char** a1, Struct_14130d230_a2* a2) {
     } else {
         SharedPtr sp4;
         SharedPtr* p4 = (SharedPtr*)std_shared_ptr_shared_ptr_FromAt18(a1 + 1, &sp4);
-        sub_1413090b0(p4->ptr, (void**)&a2->unk08);
+        bnet_Session_SetAuthInfo_Locked(p4->ptr, (void**)&a2->unk08);
         ReleaseRep(sp4.rep);
 
         ClosureObj c1;

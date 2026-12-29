@@ -14,7 +14,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 #include <math.h>
-extern "C" unsigned int* BSReadWriteLock_ctor(void* p);
+extern "C" unsigned int* BSReadWriteLock_ctor(void* p);  // 140ce3230
 extern "C" char DAT_1420b9d70[];
 namespace {
 struct MemberInit {
@@ -43,15 +43,15 @@ struct Struct_14085be50_node {
 };
 static_assert(sizeof(Struct_14085be50_node) == 0x18, "Struct_14085be50_node layout");
 }
-extern "C" char CombatTargetReservation_FindTargetReservations(void* self, int* key, int a4, void* a5);
-extern "C" char* BSTArrayBase_ctor(void* a);
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);
-extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
-extern "C" void BSTArrayHeapAllocator_dtor();
-extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);
-extern "C" void BSReadWriteLock_LockForRead(void* lock);
-extern "C" void BSReadWriteLock_UnlockForRead(void* p);
+extern "C" char CombatTargetReservation_FindTargetReservations(void* self, int* key, int a4, void* a5);  // 14085aad0
+extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
+extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
+extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
+extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
+extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 // 140ce3510: BSReadWriteLock::UnlockForRead
 namespace {
 struct UnlockGuard {
@@ -72,11 +72,11 @@ struct Struct_14085c1a0_self {
 };
 static_assert(sizeof(Struct_14085c1a0_self) == 0x38, "Struct_14085c1a0_self layout");
 }
-extern "C" CombatTargetLocation* CombatTargetReservation_ReserveTarget_5b170(void* a1, void* a2, const void* a3);
-extern "C" char BSTScatterTable_Insert_5fd60(void* a1, void* a2, void* a3, void* a4);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" void BSReadWriteLock_LockForWrite(void* lock);
-extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);
+extern "C" CombatTargetLocation* CombatTargetReservation_ReserveTarget_5b170(void* a1, void* a2, const void* a3);  // 14085b170
+extern "C" char BSTScatterTable_Insert_5fd60(void* a1, void* a2, void* a3, void* a4);  // 14085fd60
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
+extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 namespace {
@@ -133,8 +133,8 @@ struct Bucket {
 };
 
 }
-extern "C" void MergeAngularSectors(void* arr, unsigned int idx);
-extern "C" void operator_delete_sized(__int64 aw1);
+extern "C" void MergeAngularSectors(void* arr, unsigned int idx);  // 14085f280
+extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" __declspec(dllimport) int* _errno();
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo();
 namespace {
@@ -205,7 +205,7 @@ struct Struct_14085c8c0_node {
 };
 static_assert(sizeof(Struct_14085c8c0_node) == 0x18, "Struct_14085c8c0_node layout");
 }
-extern "C" char CombatTargetReservation_GetUnreservedAngle(void* obj, void* key, float t, void* out);
+extern "C" char CombatTargetReservation_GetUnreservedAngle(void* obj, void* key, float t, void* out);  // 14085b750
 // 14085b750
 namespace {
 struct LockGuard_14085c8c0 {
@@ -249,9 +249,9 @@ static_assert(sizeof(Struct_14085bfa0_p) == 0x18, "Struct_14085bfa0_p layout");
 namespace {
 struct ScrapArray;
 }
-extern "C" void sub_14085f090(void* a1, unsigned int a2);
-extern "C" char BSTArray_CombatSector_Assign_5f470(void* a1, void* a2);
-extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
+extern "C" void CombatTargetReservationUtilities_ClearReservation(void* a1, unsigned int a2);  // 14085f090
+extern "C" char BSTArray_CombatSector_Assign_5f470(void* a1, void* a2);  // 14085f470
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 // 140ce3510
 namespace {
 
@@ -557,7 +557,7 @@ bool CombatTargetMap::CanReserveTarget(unsigned int reserveKey /* src: GUESS (me
                     while (true) {
                         Struct_14085bfa0_p* p = (Struct_14085bfa0_p*)entries[idx].ptr;
                         if (p && p->unk10 == target) {
-                            sub_14085f090(&arr, idx);
+                            CombatTargetReservationUtilities_ClearReservation(&arr, idx);
                             count = arr.alloc.size;
                             entries = arr.data;
                             break;

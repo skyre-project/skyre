@@ -7,7 +7,7 @@ extern "C" void BSPlatform_LegalDocument_dtor(void* p);  // 1412ac7e0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" unsigned long long bnet_Legal_ListUnacceptedLegalDocuments(void* a1, void* f);  // 1412a5760
 extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  // 1412b2be0
-extern "C" unsigned char sub_1412904a0(void* p);
+extern "C" unsigned char bnet_Account_IsLoggedIn(void* p);  // 1412904a0
 extern "C" char DAT_141ad8698[];
 extern "C" void* DAT_1433516e0;
 
@@ -41,7 +41,7 @@ extern "C" unsigned sub_1412a5670(void* a1, Arr* a2) {
     char* obj = *(char**)a1;
     if (!obj || !obj[0xa])
         return 5;
-    if (!sub_1412904a0(DAT_1433516e0))
+    if (!bnet_Account_IsLoggedIn(DAT_1433516e0))
         return 5;
     alignas(8) unsigned char f_ff[0x40];  // frame_fix: retail frame object v10 (f), class 25
     typedef Impl f_ff_t;

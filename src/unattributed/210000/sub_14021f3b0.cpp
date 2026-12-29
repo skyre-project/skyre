@@ -1,4 +1,4 @@
-// name: BipedAnim::AttachEquipmentNode  // src: GUESS (confidence: low) (attaches node to biped slot via slot table, toggles flags, posts render-task message, uses equipped-)
+// name: BipedAnim::AttachEquipmentNode  // src: GUESS (confidence: medium) (finds the parent node by Prn extra data or biped slot and attaches the equipment; BipedAnim's load functions call it)
 // Reconstruct sub_14021f3b0 (attach/setup weapon or equipment 3D node on actor biped) (src: GUESS (low))
 #include "types/TESForm.h"
 #include "types/ShadowSceneNode.h"

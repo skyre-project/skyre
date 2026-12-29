@@ -1,4 +1,4 @@
-// name: InitSlotDataAndId  // src: GUESS (confidence: low) (zeroes two qwords at +0x58/+0x60, stores a2 at +0x68 and a3 at +0x70, returns 0)
+// name: hkbClosestLocalFrameCollector::setCharacterAndBone  // src: GUESS (confidence: high) (stores character and bone index, clears rigid body and frame on the same collector)
 // sub_140b27b70: initializes fields at +0x58..+0x70 and returns 0
 #include <stdint.h>
 #include "skd_ints.h"

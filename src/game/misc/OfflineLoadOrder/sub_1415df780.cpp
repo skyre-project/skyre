@@ -2,7 +2,7 @@
 // sub_1415df780: clears a1+0x70, then dispatches on a1+0x74 to a pair of callee chains.
 #include "types/LoadOrderBox.h"
 #include "types/OfflineLoadOrder.h"
-extern "C" void sub_1415df9a0(OfflineLoadOrder* self);
+extern "C" void OfflineLoadOrder_FocusLoadOrderBox(OfflineLoadOrder* self);  // 1415df9a0
 
 extern "C" long long sub_1415df780(OfflineLoadOrder* self /* src: GUESS (high) */) {
     bool zf = (self->unk74 == 0);  // src: GUESS (low)
@@ -11,7 +11,7 @@ extern "C" long long sub_1415df780(OfflineLoadOrder* self /* src: GUESS (high) *
         self->loadOrderBox->MoveFocusNext();
         return self->ToggleSelectedMod();
     } else {
-        sub_1415df9a0(self);
+        OfflineLoadOrder_FocusLoadOrderBox(self);
         return self->loadOrderBox->MoveSelectedEntryDown();
     }
 }

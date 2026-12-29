@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 // sub_1412f6ee0: builds a 0x38-byte out-block, calls sub_141305700/sub_1412f5e40, releases the refcounted result, runs optional cleanup hook; /GS-style cookie check.
-extern "C" void sub_141305700(void* a, void* out);
+extern "C" void bnet_SharedOperation_GetUser(void* a, void* out);  // 141305700
 extern "C" long long crt_Xtime_get_ticks(void);  // 1415a6ede
 extern "C" void bnet_StartSessionRequest_f5e40(void* self, long long, long long h, void* out, long long ticks, void* a3);  // 1412f5e40
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
@@ -39,7 +39,7 @@ extern "C" void* sub_1412f6ee0(void* object /* src: GUESS (low) */, void* a2, vo
     b.b80 = 0;
     b.w68 = 0;
     b.w58 = 2;
-    sub_141305700(a2, &result);
+    bnet_SharedOperation_GetUser(a2, &result);
     long long ticks = crt_Xtime_get_ticks();
     bnet_StartSessionRequest_f5e40(object, 1, result, &b, ticks, a3);
     controlBlock = (Obj*)b.p;

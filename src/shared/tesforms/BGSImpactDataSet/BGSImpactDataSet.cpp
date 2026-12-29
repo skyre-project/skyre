@@ -103,7 +103,7 @@ extern "C" char vtbl_1417e2c48[];
 extern "C" char vtbl_1417e2ce8[];
 extern "C" char vtbl_1417e2dc8[];
 extern "C" char vtbl_1417e2e68[];
-extern "C" void sub_1401d1790(void* self, void* obj, void* x);
+extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void* self, void* obj, void* x);  // 1401d1790
 extern "C" void TESModel_QueueChildData(void* self, void* a2, unsigned int a3);  // 1401eb580
 extern "C" void** BSScrapMap_BGSImpactData_bool_dtor(char* a1);  // 14031f1f0
 extern "C" void** BSScrapMap_BGSTextureSet_bool_dtor(char* a1);  // 14031f2b0
@@ -466,7 +466,7 @@ void BGSImpactDataSet::QueueModelsImpl(Struct_14031e890* queuedModels /* src: GU
             TESModel_QueueChildData(model, queueContext, priority);
             if (!queuedModels->unk08) queuedModels->unk08 = NewHandles(queuedModels);
             unsigned int request[3] = {1, 3, 0x01010001};  // src: GUESS (low) (what they are: kept as retail has them)
-            sub_1401d1790(queuedModels->unk08, model, request);
+            TESModelDB_TESQueuedHandles_AddRequest(queuedModels->unk08, model, request);
             modelsDone.Add(impact);
         }
         void* const textures = impact->decalTextureSet;

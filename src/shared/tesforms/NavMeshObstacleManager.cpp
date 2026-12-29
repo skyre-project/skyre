@@ -202,7 +202,7 @@ struct Struct_1404cb000_bucket {
 };
 static_assert(sizeof(Struct_1404cb000_bucket) == 0x18, "Struct_1404cb000_bucket layout");
 }
-extern "C" void sub_1404d20b0(void* self, void* elem);
+extern "C" void RemoveFirstEqual(void* self, void* elem);  // 1404d20b0
 extern "C" void NavMeshObstacleManager_ReallyRemoveObstaclesForReference(NavMeshObstacleManager* self, unsigned key);  // 1404ceea0
 struct Struct_1404cdfb0;
 namespace {
@@ -370,15 +370,15 @@ static __forceinline bool Contains(char* tblArg /* src: GUESS (medium) */, unsig
 }
 }
 extern "C" float DAT_143275608;
-extern "C" Struct_140650a90* sub_1404d45c0(void);
-extern "C" bool sub_1411f3b10(char* a);
+extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
+extern "C" bool BSPathManager_QPaused(char* a);  // 1411f3b10
 extern "C" unsigned int sub_1404d4510(char* a1);
-extern "C" unsigned int sub_1404d3f50(char* a1);
+extern "C" unsigned int NavMeshObstacleManager_GetBackgroundTaskCount(char* a1);  // 1404d3f50
 extern "C" long long NavMeshObstacleManager_ProcessClosedDoors(char* a1);  // 1404cd090
 extern "C" unsigned char NavMeshObstacleManager_SwapNavmeshes(char* a1);  // 1404cbc60
 extern "C" char NavMeshObstacleManager_DeleteCurrentTasks(void* a1);  // 1404cd150
 extern "C" void NavMeshObstacleManager_QueueTasks(char* a1);  // 1404cb8f0
-extern "C" bool sub_1411f3b30(char** a1);
+extern "C" bool BSPathManager_Resume(char** a1);  // 1411f3b30
 extern "C" void NavMeshObstacleManager_ProcessRemovedReferences(char* a1);  // 1404cb000
 extern "C" void NavMeshObstacleManager_ProcessNewReferences(char* a1);  // 1404cade0
 extern "C" void sub_1404cd200(char* a1);
@@ -409,7 +409,7 @@ struct LockGuard_1404c9e50 {
     }
 };
 }
-extern "C" void sub_1411f3a00(void* a1);
+extern "C" void BSPathManager_Pause(void* a1);  // 1411f3a00
 namespace {
 
 struct TagScope_1404ca020 {
@@ -456,7 +456,7 @@ __forceinline unsigned ReadLocked(unsigned* lock, volatile unsigned* val) {
 __forceinline void WaitIdle(char* mgr /* src: GUESS (medium) */) {
     unsigned countA = sub_1404d4510(mgr);  // src: GUESS (low)
     unsigned spins = 0;  // src: GUESS (medium) loop iteration count
-    if (countA != sub_1404d3f50(mgr)) {
+    if (countA != NavMeshObstacleManager_GetBackgroundTaskCount(mgr)) {
         unsigned* lock = (unsigned*)(mgr + 0x208);  // src: GUESS (medium)
         unsigned v8, v9;  // src: GUESS (low) counter snapshots
         do {
@@ -1017,8 +1017,8 @@ extern "C" void EmptyFunction_d4580();  // 1404d4580
 extern "C" void EmptyFunction_d45a0();  // 1404d45a0
 extern "C" void EmptyFunction_d45b0();  // 1404d45b0
 extern "C" void sub_1404d1ce0(char* p, char* out, bool b);
-extern "C" void sub_1404d1b00(char* p, void* fn, bool b);
-extern "C" void sub_1404d1bf0(char* p, void* fn, bool b);
+extern "C" void BSTScatterTableBase_KillTable_d1b00(char* p, void* fn, bool b);  // 1404d1b00
+extern "C" void BSTScatterTableBase_KillTable_d1bf0(char* p, void* fn, bool b);  // 1404d1bf0
 // 140ce3520: BSReadWriteLock::UnlockForWrite
 namespace {
 struct Unlock {
@@ -1413,7 +1413,7 @@ long long NavMeshObstacleManager::ProcessRemovedReferences() {
                         entryGuard.p = (char*)listEntry;
                     }
                     for (unsigned idx = 0; idx < entry->unk28; idx++)  // src: GUESS (medium) iterates entry elements
-                        sub_1404d20b0(&this->obstaclesUpdates, ARRAY_ELEMENT(void*, entry->unk18, idx));
+                        RemoveFirstEqual(&this->obstaclesUpdates, ARRAY_ELEMENT(void*, entry->unk18, idx));
                     break;
                 }
                 bucket = (Struct_1404cb000_bucket*)bucket->unk10;
@@ -1724,7 +1724,7 @@ void NavMeshObstacleManager::ReallyRemoveObstaclesForReference(unsigned key /* s
         }
 
     after_remove:
-        ((bool (*)(char* a1, __int64* a2))sub_1404d20b0)((char*)&this->obstaclesUpdates, itemSlot);
+        ((bool (*)(char* a1, __int64* a2))RemoveFirstEqual)((char*)&this->obstaclesUpdates, itemSlot);
 
         Struct_1404ceea0_item* item = (Struct_1404ceea0_item*)(*itemSlot);  // src: GUESS (medium)
         unsigned subCount = item->unkB0;  // src: GUESS (medium)
@@ -1744,7 +1744,7 @@ void NavMeshObstacleManager::ReallyRemoveObstaclesForReference(unsigned key /* s
     }
 }
 
-// sub_1404d4510  name: GetValueLocked  // src: GUESS (confidence: low) (acquires a recursive spinlock at +0x208, reads dword at +0x200, then releases it)
+// sub_1404d4510  name: NavMeshObstacleManager::GetProcessedTaskCount  // src: LE_MAP (matched by reading the code, confidence: high: returns processedTasks.size under the task lock; LE map name)
 // sub_1404d4510: recursive-lock release helper; returns the dword at obj+0x200.
 unsigned int NavMeshObstacleManager::sub_1404d4510() {
     SKD_FN(1404d4510);
@@ -1810,7 +1810,7 @@ void NavMeshObstacleManager::Update() {
         }
         ::NavMeshObstacleManager_ProcessMovingReferences(this);
         unsigned int idA = ::sub_1404d4510((char*)this);  // src: GUESS (low)
-        unsigned int idB = sub_1404d3f50((char*)this);  // src: GUESS (low)
+        unsigned int idB = NavMeshObstacleManager_GetBackgroundTaskCount((char*)this);  // src: GUESS (low)
         if (this->currentNavMeshTaskMap.capacity == this->currentNavMeshTaskMap.free) {
             if (!idB || idB != idA)
                 return;
@@ -1819,20 +1819,20 @@ void NavMeshObstacleManager::Update() {
                 return;
         }
         if ((*(float*)&this->timeToNextSwap) <= 0.0f) {
-            BSPathManager_RequestPause((__int64*)sub_1404d45c0());
+            BSPathManager_RequestPause((__int64*)BSPathManager_GetSingleton());
             this->state = 1;
         }
     } else if (state == 1) {
-        if (sub_1411f3b10((char*)sub_1404d45c0())) {
+        if (BSPathManager_QPaused((char*)BSPathManager_GetSingleton())) {
             ::sub_1404d4510((char*)this);
-            if (sub_1404d3f50((char*)this)) {
+            if (NavMeshObstacleManager_GetBackgroundTaskCount((char*)this)) {
                 this->LinkOpenEdges();
                 ::NavMeshObstacleManager_ProcessClosedDoors((char*)this);
                 NavMeshObstacleManager_SwapNavmeshes((char*)this);
                 NavMeshObstacleManager_DeleteCurrentTasks(this);
             }
             NavMeshObstacleManager_QueueTasks((char*)this);
-            sub_1411f3b30((char**)sub_1404d45c0());
+            BSPathManager_Resume((char**)BSPathManager_GetSingleton());
             this->state = 0;
             this->timeToNextSwap = 0x3F000000;  // resets timer to 0.5f
         }
@@ -1848,7 +1848,7 @@ void NavMeshObstacleManager::ForceUpdateAllObstacles() {
 
     WaitIdle((char*)this);
 
-    sub_1411f3a00(sub_1404d45c0());
+    BSPathManager_Pause(BSPathManager_GetSingleton());
     this->LinkOpenEdges();
     ((long long (*)(NavMeshObstacleManager* a1))::NavMeshObstacleManager_ProcessClosedDoors)(this);
     ((unsigned char (*)(NavMeshObstacleManager* a1))NavMeshObstacleManager_SwapNavmeshes)(this);
@@ -1878,11 +1878,11 @@ void NavMeshObstacleManager::ForceUpdateAllObstacles() {
     NavMeshObstacleManager_DeleteCurrentTasks(this);
 
     if (this->state == 1) {
-        sub_1411f3b30((char**)sub_1404d45c0());
+        BSPathManager_Resume((char**)BSPathManager_GetSingleton());
     }
     this->state = 0;
     this->timeToNextSwap = 0x3f000000;  // 0x3f000000 is 0.5f as raw bits
-    sub_1411f3b30((char**)sub_1404d45c0());
+    BSPathManager_Resume((char**)BSPathManager_GetSingleton());
 }
 
 // sub_1404ca890  name: NavMeshObstacleManager::AddObstacleToUpdateList  // src: FO4_PDB (?AddObstacleToUpdateList@NavMeshObstacleManager@@AEAAXPEBVbhkNPCollisionObject@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.3, gap 3.1)
@@ -2004,7 +2004,7 @@ unsigned long NavMeshObstacleManager::FlushPendingEntries() {
                                 prevRef->DeleteThis();
                         }
                         ((void (*)(NavMeshObstacleManager* self, void* ref))NavMeshObstacleManager_UpdateObstacle)(this, &heldRef);
-                        sub_1404d20b0(&this->obstaclesUpdates, &heldRef);
+                        RemoveFirstEqual(&this->obstaclesUpdates, &heldRef);
                         break;
                     }
                     entry = (Struct_1404cb340_entry*)entry->unk10;
@@ -2516,7 +2516,7 @@ void NavMeshObstacleManager::UpdateObstaclesForReference(unsigned int key /* src
                 }
             }
         after_remove:
-            ((bool (*)(char* a1, __int64* a2))sub_1404d20b0)((char*)&this->obstaclesUpdates, (__int64*)elemSlot);  // src: GUESS (low)
+            ((bool (*)(char* a1, __int64* a2))RemoveFirstEqual)((char*)&this->obstaclesUpdates, (__int64*)elemSlot);  // src: GUESS (low)
             ++i;
             list = (Struct_1404ce230_list*)ref.p;
         } while (i < list->unk28);
@@ -2589,8 +2589,8 @@ void NavMeshObstacleManager::RemoveActivationListener(bhkRefObject* owner /* src
     }
 }
 
-// sub_1404d3f50  name: NavMeshObstacleManager::ReadFieldAndUnlock  // src: GUESS (confidence: low) (acquires spin lock at +0x208, reads +0x1E8, then releases one recursion level)
-unsigned int NavMeshObstacleManager::ReadFieldAndUnlock() {
+// sub_1404d3f50  name: NavMeshObstacleManager::GetBackgroundTaskCount  // src: LE_MAP (matched by reading the code, confidence: high: returns backgroundTasks.size under the task lock; LE map name)
+unsigned int NavMeshObstacleManager::GetBackgroundTaskCount() {
     SKD_FN(1404d3f50);
     volatile long* lockWords = (volatile long*)&this->processedTaskLock;  // src: GUESS (medium) lock: [0]=owner thread, [1]=recursion count
     BSRecursiveLock_Lock((unsigned*)&this->processedTaskLock, 0);
@@ -2691,9 +2691,9 @@ void NavMeshObstacleManager::ClearAllObstacles() {
     *tlsTag = 0x4f;
     char outBuf;  // src: GUESS (low)
     sub_1404d1ce0((char*)&self->unk18, &outBuf, true);
-    sub_1404d1b00((char*)&self->unk138, (void*)EmptyFunction_d45a0, true);
-    sub_1404d1b00((char*)&self->unk168, (void*)EmptyFunction_d45a0, true);
-    sub_1404d1bf0((char*)&self->unkC0, (void*)EmptyFunction_d45b0, true);
+    BSTScatterTableBase_KillTable_d1b00((char*)&self->unk138, (void*)EmptyFunction_d45a0, true);
+    BSTScatterTableBase_KillTable_d1b00((char*)&self->unk168, (void*)EmptyFunction_d45a0, true);
+    BSTScatterTableBase_KillTable_d1bf0((char*)&self->unkC0, (void*)EmptyFunction_d45b0, true);
     // Clear each count only when its owning pointer is set.
     if (self->unkE8) self->unkF8 = 0;
     if (self->unk100) self->unk110 = 0;

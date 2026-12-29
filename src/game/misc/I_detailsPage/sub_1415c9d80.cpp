@@ -5,10 +5,10 @@
 #include "marketplace_scrap_strings.h"
 #include "global_names.h"  // global names
 
-extern "C" bool sub_1401189f0(const MarketplaceItem* item, BSStringRaw* id);  // is this its id? Frees the string
+extern "C" bool MarketplaceItem_HasID(const MarketplaceItem* item, BSStringRaw* id);  // 1401189f0: is this its id? Frees the string
 extern "C" const char* StringInternMap_GetOrInsert(const char* key);  // 1415c0f90: the text of the player's language
 extern "C" void* UIMessageManager_CreateDialogMessage(const float* rect, const char* text);  // 1415f90c0: shows a message box
-extern "C" void sub_1415c1930(int command, MarketplaceItem* item);  // sends a command to the game
+extern "C" void SendMarketplaceItemEvent(int command, MarketplaceItem* item);  // 1415c1930: sends a command to the game
 extern "C" void* DAT_14369acd8;  // the message box that is open
 
 namespace {
@@ -38,7 +38,7 @@ __forceinline int Price(const MarketplaceItem* item) { return item->unkE8 ? item
 
 __forceinline void CheckPrice(Struct_1415c9d80_page* page, const MarketplaceItem* item) {
     if (page->unk94 == Price(item)) {
-        sub_1415c1930(kCommand_Buy, page->unk68);
+        SendMarketplaceItemEvent(kCommand_Buy, page->unk68);
     } else {
         const char* text = StringInternMap_GetOrInsert("CreationPriceChange");  // src: GUESS (high)
         const float rect[4] = {1220.0f, 680.0f, 2620.0f, 1480.0f};  // src: GUESS (high)
@@ -59,7 +59,7 @@ extern "C" void sub_1415c9d80(Struct_1415c9d80_page* page /* src: GUESS (high) *
 
     BSStringRaw id;  // src: GUESS (high)
     id.Construct(item->id.data);
-    if (sub_1401189f0(page->unk68, &id)) {
+    if (MarketplaceItem_HasID(page->unk68, &id)) {
         if (page->unk93)
             CheckPrice(page, item);
         UI_detailsPage_SetItem(page, item);
@@ -70,6 +70,6 @@ extern "C" void sub_1415c9d80(Struct_1415c9d80_page* page /* src: GUESS (high) *
         ScrapStrings ids;  // src: GUESS (medium)
         MarketplaceContent_CopyStringsToScrapArray(page->unk68, &ids);
         if (ids.Contains(item->id.data))
-            sub_1415c1930(kCommand_AskForDetails, page->unk68);
+            SendMarketplaceItemEvent(kCommand_AskForDetails, page->unk68);
     }
 }

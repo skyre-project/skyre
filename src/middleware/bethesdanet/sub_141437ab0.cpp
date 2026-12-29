@@ -34,7 +34,7 @@ extern "C" char DAT_141b16250[];
 extern "C" char DAT_141afaa60[];
 extern "C" char DAT_141a398c0[];
 extern "C" void SessionTokenRequest_ctor(void* self, const char* s, bool b, long long c, int d);  // 14145a330
-extern "C" void sub_1413d4330(long long param_1, void* param_2);
+extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* param_2);  // 1413d4330
 extern "C" void sub_1413d70e0(char* a, unsigned long long b);
 extern "C" void bnet_Request_AddHeader_d4890(long long a, long long b);  // 1413d4890
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
@@ -48,7 +48,7 @@ extern "C" unsigned long long* sub_141437ab0(unsigned long long* object /* src: 
     char* p4 = (char*)providerPtr;
     SessionTokenRequest_ctor(self, str_gameAccountExternalLogin, true, a6, 0x10);
     self->unk00 = DAT_141b16d00;
-    sub_1413d4330((long long)object, str_token);
+    bnet_Request_AddMaskedField_d4330((long long)object, str_token);
     sub_1413d70e0((char*)self, a5);
     if (a3)
         bnet_Request_AddHeader_d4890((long long)object, a3);

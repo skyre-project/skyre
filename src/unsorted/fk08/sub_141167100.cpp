@@ -46,7 +46,7 @@ extern "C" const __m128 DAT_1419ba7e0;
 extern "C" const __m128 DAT_1419ba670;  // zero
 extern "C" const __m128 DAT_14325a860;  // the direction to start in when the shapes are at the same place
 
-extern "C" void sub_141167a60(Simplex* simplex, const SupportPoint* point);  // adds the point
+extern "C" void AddSimplexPoint(Simplex* simplex, const SupportPoint* point);  // 141167a60: adds the point
 extern "C" void MinkowskiSupport(Simplex* simplex, const __m128* direction, SupportPoint* result);  // 141167ab0
 // The farther of the points in the direction and against it, seen from `origin`.
 extern "C" __m128* GetFartherSupport(Simplex* simplex, __m128* distance, const __m128* direction, const __m128* origin, SupportPoint* result);  // 141167ba0
@@ -107,7 +107,7 @@ __forceinline void AddSecondCorner(Simplex* simplex) {
     __m128 back = Negate(*corner);
     MinkowskiSupport(simplex, &back, &behind);
     __m128 toBehind = _mm_sub_ps(behind.difference, simplex->differences[0]);
-    sub_141167a60(simplex, distanceAhead < Dot3(toBehind, toBehind) ? &behind : &ahead);
+    AddSimplexPoint(simplex, distanceAhead < Dot3(toBehind, toBehind) ? &behind : &ahead);
 }
 
 __forceinline void AddThirdCorner(Simplex* simplex, __m128 edge) {
@@ -118,7 +118,7 @@ __forceinline void AddThirdCorner(Simplex* simplex, __m128 edge) {
     SupportPoint support1, support2;
     GetFartherSupport(simplex, &distance1, &direction1, simplex->differences, &support1);
     GetFartherSupport(simplex, &distance2, &direction2, simplex->differences, &support2);
-    sub_141167a60(simplex, IsNegative(_mm_sub_ps(distance2, distance1)) ? &support1 : &support2);
+    AddSimplexPoint(simplex, IsNegative(_mm_sub_ps(distance2, distance1)) ? &support1 : &support2);
 }
 }  // namespace
 
@@ -134,7 +134,7 @@ extern "C" int sub_141167100(Simplex* simplex, Contact* contact, unsigned int* s
                 direction = g_StaticInit_Mat4Global_vector;
             SupportPoint support;
             MinkowskiSupport(simplex, &direction, &support);
-            sub_141167a60(simplex, &support);
+            AddSimplexPoint(simplex, &support);
             if (Dot3(simplex->differences[0], simplex->differences[0]) <= simplex->smallestSquare) {
                 SetPointContact(contact, simplex, direction, support);
                 *status = kDone;
@@ -191,7 +191,7 @@ extern "C" int sub_141167100(Simplex* simplex, Contact* contact, unsigned int* s
                 *status = kDone;
                 return true;
             }
-            sub_141167a60(simplex, &support);
+            AddSimplexPoint(simplex, &support);
             size = 4;
             break;
         }

@@ -41,7 +41,7 @@ static __forceinline void ClearArray(clib::BSTArray<BGSDialogueBranch*>& array) 
         array.size = 0;
     }
 }
-extern "C" void sub_14053bfc0(BGSStoryTeller* p, int a, void* b);
+extern "C" void BGSStoryTeller_BuildDialogueMenuTopicArrays(BGSStoryTeller* p, int a, void* b);  // 14053bfc0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" void* RTDynamicCast_a97da(void* obj, long off, void* from, void* to, int isref);  // 1415a97da
@@ -59,8 +59,8 @@ unsigned long MenuTopicManager::Shutdown() {
     if (this->topLevelBranches.size || this->blockingBranches.size) {
         ClearArray(this->blockingBranches);
         ClearArray(this->topLevelBranches);
-        sub_14053bfc0(BGSStoryTeller_pInstance, 0, 0);
-        sub_14053bfc0(BGSStoryTeller_pInstance, 1, 0);
+        BGSStoryTeller_BuildDialogueMenuTopicArrays(BGSStoryTeller_pInstance, 0, 0);
+        BGSStoryTeller_BuildDialogueMenuTopicArrays(BGSStoryTeller_pInstance, 1, 0);
     }
     spinlock::Unlock(&g_MenuTopicManager_data);
     return 0;  // nobody uses it

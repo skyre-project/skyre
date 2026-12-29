@@ -191,7 +191,7 @@ __forceinline void DropRef(void** slot /* src: GUESS (high) */) {
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1417ff478[];
-extern "C" void* sub_140efb480(void** self, unsigned n, int a3);
+extern "C" void* NiGeometryData_AllocateVertices(void** self, unsigned n, int a3);  // 140efb480
 extern "C" void* NiGeometryData_AllocateColors(void** self, unsigned n, int a3);  // 140efb560
 extern "C" void* NiGeometryData_AllocateTextures(void** self, unsigned n, int a3);  // 140efb5f0
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
@@ -239,7 +239,7 @@ __forceinline void setFade(char* holder, char* xoff, float w) {
 }
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" long long Calendar_GetDaysPassed(void*);
+extern "C" long long Calendar_GetDaysPassed(void*);  // 140646000
 extern "C" void* DAT_1421a05d0;
 namespace {
 // Struct_14040e8b0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -250,8 +250,8 @@ struct Struct_14040e8b0_v9 {
 };
 static_assert(sizeof(Struct_14040e8b0_v9) == 0x108, "Struct_14040e8b0_v9 layout");
 }
-extern "C" void AllocateFromScrapHeap(void* a, void* b);
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
+extern "C" void AllocateFromScrapHeap(void* a, void* b);  // 140ce3f70
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 
 // sub_14040d500  name: Moon::Moon  // src: LE_MAP (??0Moon@@QAE@PBDMMMMMI@Z, matched by unique string "Data/Textures/Sky/%s_%s.dds")
 // sub_14040d500: Moon::Moon constructor
@@ -306,7 +306,7 @@ struct Square {
 
     __forceinline Square() {
         const int kAlignment = 4;
-        sub_140efb480((void**)&places, kNumVertices, kAlignment);
+        NiGeometryData_AllocateVertices((void**)&places, kNumVertices, kAlignment);
         NiGeometryData_AllocateColors((void**)&colors, kNumVertices, kAlignment);
         NiGeometryData_AllocateTextures((void**)&textures, kNumVertices, kAlignment);
     }

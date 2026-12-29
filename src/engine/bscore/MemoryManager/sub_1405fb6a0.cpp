@@ -91,7 +91,7 @@ extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
-extern "C" void* sub_14125c3c0(void* a1, const void* a2);
+extern "C" void* BSPlatform_BSLegalDocument_ctor(void* a1, const void* a2);  // 14125c3c0
 
 extern "C" void* sub_1405fb6a0(Struct_1405fb6a0_outPair* outPair /* src: GUESS (medium) */,
                                unsigned* srcId /* src: GUESS (low) */,
@@ -137,7 +137,7 @@ extern "C" void* sub_1405fb6a0(Struct_1405fb6a0_outPair* outPair /* src: GUESS (
                     unsigned idx = BSTArrayBase_AddUninitialized(&innerVec->unk10, functorB, innerVec->unk08, 0x40);  // src: GUESS (low)
                     functorB[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                     if (idx != 0xFFFFFFFF)
-                        sub_14125c3c0(*(char**)innerVec + ((unsigned long long)idx << 6), cur);
+                        BSPlatform_BSLegalDocument_ctor(*(char**)innerVec + ((unsigned long long)idx << 6), cur);
                     cur += 0x40;
                 } while (cur != end);
             }

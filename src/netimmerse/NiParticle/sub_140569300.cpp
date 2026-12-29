@@ -1,4 +1,4 @@
-// name: CapsuleSupportPoint  // src: GUESS (confidence: medium) (projects direction off capsule axis, picks farther end cap point, GJK caller)
+// name: CombatUtilities::GetConeSupportPoint  // src: GUESS (confidence: medium) (computes the point of a cone that is farthest in a direction)
 // sub_140569300: support point of a capsule/cylinder-like shape in direction a3.
 // a2 layout: +4 origin (3f), +0x10 axis vector (3f), +0x20 / +0x24 end radii. The direction a3 is projected off the axis,
 // renormalised to a radial unit vector u, and the farther (along a3) of the two end points

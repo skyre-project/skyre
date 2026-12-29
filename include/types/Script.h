@@ -144,7 +144,7 @@ struct Script : public TESForm {
     SKD_METHOD char FindVariable(const char* varName /* name src: FO4_PDB */, int* auiID /* name src: FO4_PDB */);      // sub_140344430
     SKD_METHOD void InitItem(Script* other);               // sub_140344770
     SKD_METHOD ScriptVariableEntry* GetVariable(unsigned index /* src: GUESS (high) */, ScriptLocals* context /* src: GUESS (medium) */); // sub_140344b80
-    SKD_METHOD __int64 ReleaseRefObjects();             // sub_140346560
+    SKD_METHOD __int64 ClearRefObjects();             // sub_140346560
     SKD_METHOD void ClearVariables();                   // sub_140346630
     static SKD_METHOD char ToggleGrassFunction();       // sub_140371260
     static SKD_METHOD bool ShowGlobalVarsFunction();    // sub_140373f80

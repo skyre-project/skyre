@@ -45,7 +45,7 @@ extern "C" void hkpMoppCodeGenerator_resize(void* p);  // 14112b220
 extern "C" void hkpMoppCodeGenerator_addCommand16(void* p, int code, unsigned int v);  // 14112ea80
 extern "C" void hkpMoppCodeGenerator_addCommand24(hkpMoppCodeGenerator* p, int code, unsigned int v);  // 14112eb20
 extern "C" void hkpMoppCodeGenerator_addCommand32(void* p, int code, unsigned int v);  // 14112ebf0
-extern "C" void sub_14112e540(hkpMoppDefaultAssembler* self, int idx, int v);
+extern "C" void hkpMoppDefaultAssembler_addProperty(hkpMoppDefaultAssembler* self, int idx, int v);  // 14112e540
 
 extern "C" int sub_14112e420(hkpMoppDefaultAssembler* self /* src: GUESS (medium) */, Struct_14112e420_a2* leftNode /* src: GUESS (medium) */, Struct_14112e420_a3* rightNode /* src: GUESS (medium) */, Struct_14112e420_a4* parentNode /* src: GUESS (medium) */) {
     hkpMoppCodeGenerator* unk20 = (hkpMoppCodeGenerator*)self->unk20;
@@ -71,7 +71,7 @@ extern "C" int sub_14112e420(hkpMoppDefaultAssembler* self /* src: GUESS (medium
         int* p = &rightNode->unk44;
         do {
             if (*(int*)((char*)p + leftOffset - 0x10) && *p)
-                sub_14112e540(self, r, *(int*)((char*)p + leftOffset - 0x10));  // retail r8d = the tested value
+                hkpMoppDefaultAssembler_addProperty(self, r, *(int*)((char*)p + leftOffset - 0x10));  // retail r8d = the tested value
             ++r;
             ++p;
         } while (r < *lim);

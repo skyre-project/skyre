@@ -40,7 +40,7 @@ extern "C" float DAT_1417ed6a8;
 
 extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
 extern "C" void GMatrix2D_TransformByInverse(void* a1, void* a2, const void* a3);  // 140d03ee0
-extern "C" void sub_140d4fb80(void* self);
+extern "C" void GFxFontHandle_Release(void* self);  // 140d4fb80
 extern "C" long long* GFxTextLineBuffer_Line_Begin(void* src, void* dst);  // 140e087c0
 extern "C" float* ClosestPointOnRectangle(void* a1, void* a2, void* a3);  // 140e08970
 extern "C" void* sub_140e32b10(void* a1, void* a2, void* a3);
@@ -207,7 +207,7 @@ extern "C" unsigned int sub_140e09640(Struct_140e09640_blocks* blocks /* src: GU
     if (iter.ptr_88)
         GRefCountNTSImpl_Release(iter.ptr_88);
     if (iter.ptr_80)
-        sub_140d4fb80(iter.ptr_80);
+        GFxFontHandle_Release(iter.ptr_80);
 
     return result;
 }

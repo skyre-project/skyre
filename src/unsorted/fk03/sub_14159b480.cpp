@@ -1,4 +1,4 @@
-// name: SaveDataEntry::SaveDataEntry  // src: GUESS (confidence: low) (moves a pointer out of an argument, copies a 24-byte block and two words into a 0x28 record; callers)
+// name: BSSaveDataRequest::BSSaveDataRequest  // src: GUESS (confidence: medium) (fills a request from key block, two words and a moved file pointer; save system queues it)
 // Reconstruct sub_14159b480: initializes a 0x28-byte record by moving a pointer and copying a 24-byte block and two words.
 #include <stdint.h>
 

@@ -20,7 +20,7 @@ extern "C" void bnet_Log_BDK_User(int level, const char* text, ...);  // 14131a5
 extern "C" void bnet_ReportLog_bdk_user(int level, const char* text, ...);  // 14131a580: report, the same channel
 extern "C" const char* BNetErrorCodeToString(long long error);  // 141326980: the error's name
 extern "C" bnet::InlineString<250>* FixedString_ctor_03900(bnet::InlineString<250>* self, const char* format, ...);  // 141303900
-extern "C" void sub_1412fd760(int event, long long error, const char* message);  // tells the service
+extern "C" void bnet_Library_AddEvent(int event, long long error, const char* message);  // 1412fd760: tells the service
 
 extern "C" void sub_141387b30(const Callable* self, const Params* params) {
     if (params->error == 0) {
@@ -29,7 +29,7 @@ extern "C" void sub_141387b30(const Callable* self, const Params* params) {
         const char* message = params->message.Get();
         bnet::InlineString<250> text;
         const char* report = FixedString_ctor_03900(&text, "NotificationHeartbeat: Heartbeat send error %s: %s", BNetErrorCodeToString(params->error), message)->text;
-        sub_1412fd760(kHeartbeatFailed, params->error, report);
+        bnet_Library_AddEvent(kHeartbeatFailed, params->error, report);
     }
     _InterlockedExchange8(self->isRunning, 0);
 }

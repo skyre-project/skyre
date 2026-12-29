@@ -10,7 +10,7 @@
 struct BSStringPool__Entry;
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" bool sub_1409af400(void* p, void* k, void* o);
+extern "C" bool SkyrimScript_AnimCallbackMgr_AddEvent(void* p, void* k, void* o);  // 1409af400
 extern "C" void* DAT_143258ee8;
 extern "C" char str_141992db0[];
 
@@ -30,7 +30,7 @@ extern "C" char sub_140a138e0(BSScript__Internal__VirtualMachine* self /* src: G
         static_assert(sizeof(slf_v13_t1) <= 0x28, "splitlocal_fix: v14 overruns its retail slot");
         eventKeyVal = srcRecord->formID;
         BSFixedString_ctor_b1040(scratch, &outer);
-        char registered = sub_1409af400(GameScript_AnimCallbackMgr_pInstance, &eventKeyVal, eventHandle);  // src: GUESS (medium)
+        char registered = SkyrimScript_AnimCallbackMgr_AddEvent(GameScript_AnimCallbackMgr_pInstance, &eventKeyVal, eventHandle);  // src: GUESS (medium)
         BSFixedString_Release(scratch);
         BSFixedString_Release(&outer);
         return registered;  // src: GUESS (low)

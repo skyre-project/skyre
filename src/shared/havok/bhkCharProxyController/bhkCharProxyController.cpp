@@ -329,7 +329,7 @@ extern "C" unsigned DAT_143338748;
 extern "C" int DAT_1420d2430;
 extern "C" long long DAT_1420d2438;
 extern "C" void bhkCharacterController_ctor(void* self, bhkCharacterControllerCinfo* a2);  // 141063880
-extern "C" bhkCharacterPointCollector* sub_1410dd3d0(char* a1, char* a2);
+extern "C" bhkCharacterPointCollector* bhkCharacterPointCollector_ctor(char* a1, char* a2);  // 1410dd3d0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg) throw(...);  // 140ce0a20
 namespace {
 struct LockExit {
@@ -360,7 +360,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
 extern "C" void* hkArrayBase_hkpConstraintChainInstance_pushBack(ahkpCharacterProxy* a1, bhkCharProxyController* a2);  // 140b9e410
-extern "C" char sub_141064b30(char* a1, unsigned a2, long long a3);
+extern "C" char bhkCharacterController_SetBSReference(char* a1, unsigned a2, long long a3);  // 141064b30
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420bce08[];
@@ -408,12 +408,12 @@ extern "C" void hkpCharacterProxy_integrateWithCollectors(void* a /* src: GUESS 
 namespace {
 struct Hold {
     char buf[0x240];  // src: GUESS (low)
-    Hold(char* src /* src: GUESS (low) */) { sub_1410dd3d0(buf, src); }
+    Hold(char* src /* src: GUESS (low) */) { bhkCharacterPointCollector_ctor(buf, src); }
     ~Hold() { bhkCharacterPointCollector_dtor_dd460(buf); }
 };
 }
 extern "C" float DAT_1417f423c;
-extern "C" int sub_1406c0470(void* self, void* vec);
+extern "C" int BSTEventSource_bhkCharacterMoveFinishEvent_SendEvent(void* self, void* vec);  // 1406c0470
 namespace {
 union Vec4U {
     __m128 v;
@@ -426,7 +426,7 @@ extern "C" char DAT_143337710[];
 namespace {
 struct Holder {
     char buf[576];
-    Holder(char* src) { sub_1410dd3d0(buf, src); }
+    Holder(char* src) { bhkCharacterPointCollector_ctor(buf, src); }
     ~Holder() { bhkCharacterPointCollector_dtor_dd460(buf); }
 };
 }
@@ -506,7 +506,7 @@ bhkCharProxyController* bhkCharProxyController::Construct_141097260(bhkCharProxy
     blk->Construct();
     self_->unk358 = 0;
     self_->unk340 = bhkCharacterProxy_vftable;
-    sub_1410dd3d0((char*)&self->unk360, nullptr);
+    bhkCharacterPointCollector_ctor((char*)&self->unk360, nullptr);
     ++bhkCharacterProxy_iCount;
     self_->unk5A0 = 0;
     self_->unk5A8 = 0;
@@ -680,7 +680,7 @@ void bhkCharProxyController::CreateCachingShapePhantom(char* ctorInfo /* src: GU
         }
     }
 
-    sub_141064b30((char*)((Struct_1410980a0_this*)this)->unk10, 0x3ea, (long long)((Struct_1410980a0_this*)this)->unk10);
+    bhkCharacterController_SetBSReference((char*)((Struct_1410980a0_this*)this)->unk10, 0x3ea, (long long)((Struct_1410980a0_this*)this)->unk10);
 
     info.arrSize = 0;
     if ((int)info.arrCapFlags >= 0) {
@@ -975,7 +975,7 @@ int bhkCharProxyController::PostIntegrateImpl() {
     vec.f[2] = scaledZ;
     vec.f[0] = scaledX;
     vec.f[1] = scaledY;
-    return sub_1406c0470(&self->sinks, &vec);
+    return BSTEventSource_bhkCharacterMoveFinishEvent_SendEvent(&self->sinks, &vec);
 }
 
 // sub_141098e90  name: bhkCharProxyController::CheckSupportImpl  // src: COMMONLIB (vtable slot 0xd: virtual void CheckSupportImpl() = 0)

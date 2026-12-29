@@ -1,4 +1,4 @@
-// name: MenuElement::SetTargetRef  // src: GUESS (confidence: low) (stores src at +0xb0, copies src's x/y at +8/+0xc, then sets position or calls a virtual slot)
+// name: UI_image2::SetTexture  // src: GUESS (confidence: high) (stores the texture slot and resizes the image to its width and height, 50 by default)
 #include "types/UIImageTextureSlot.h"
 #include <windows.h>
 #include <stdint.h>

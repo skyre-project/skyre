@@ -23,7 +23,7 @@ struct Struct_140d91fe0_a2 {
 static_assert(sizeof(Struct_140d91fe0_a2) == 0x10, "Struct_140d91fe0_a2 layout");
 }
 
-extern "C" unsigned char sub_140e511a0(void* a, long long b, void* c, void* d, void* e, unsigned char f, void* g);  // 7th: retail passes 0
+extern "C" unsigned char GFxTextEditorKit_CalcCursorRectOnScreen(void* a, long long b, void* c, void* d, void* e, unsigned char f, void* g);  // 140e511a0: 7th: retail passes 0
 extern "C" unsigned int GFxTextDocView_GetHScrollOffset(void* p);  // 140e4d5c0
 extern "C" unsigned int GFxTextDocView_GetVScrollOffset(void* p);  // 140e4dee0
 
@@ -31,7 +31,7 @@ extern "C" void* sub_140d91fe0(GFxEditTextCharacter* self, Struct_140d91fe0_a2* 
     void* unk180 = ((Struct_140d91fe0_unk118*)self->unk118)->unk180;
     if (unk180) {
         __m128i v10 = _mm_setzero_si128();
-        if (sub_140e511a0(unk180, a3, &v10, 0, 0, 0, 0)) {
+        if (GFxTextEditorKit_CalcCursorRectOnScreen(unk180, a3, &v10, 0, 0, 0, 0)) {
             if (a4)
                 *a4 = GFxTextDocView_GetHScrollOffset(self->unk118);
             if (a5)

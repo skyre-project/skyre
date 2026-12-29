@@ -49,7 +49,7 @@ extern "C" char DAT_1418250f8[];
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void sub_1402dc4a0(void* self);
+extern "C" void QueuedAttachRecord_dtor(void* self);  // 1402dc4a0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -100,7 +100,7 @@ void NiTMap::DeleteItem(char* self /* src: GUESS (medium) */) {
         }
         ((Struct_1402dca60_self*)self)->unk28 = 0;
         if (self) {
-            sub_1402dc4a0((char*)&((Struct_1402dca60_self*)self)->unk10);
+            QueuedAttachRecord_dtor((char*)&((Struct_1402dca60_self*)self)->unk10);
             ((void (*)(void*, unsigned long long))operator_delete_sized)(self, 0x30);
         }
     } catch (...) {

@@ -133,7 +133,7 @@ extern "C" unsigned Crime_CalculateValueofStolenItem(void*);  // 1407b7de0
 extern "C" unsigned short Actor_CalculateCrimeGold(void*, unsigned, void*, unsigned);  // 14069dab0
 extern "C" void Actor_AddCrimeTrackingFactionCrimeGold(void*, void*);  // 14069d730
 extern "C" void AIProcess_CallforHelp(void*, void*, void*);  // 1406f5820
-extern "C" char sub_1406be290(void*);
+extern "C" char IsActorUnsetOrAlive(void*);  // 1406be290
 extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void*);  // 140ce11f0
@@ -487,7 +487,7 @@ extern "C" char DAT_141b58020[];
 extern "C" const char* DAT_1420af9c8;
 extern "C" char str_14191c528[];
 extern "C" void AIProcess_SetEndAlarm(void*, int);  // 1406eb4f0
-extern "C" bool sub_1407b7810(void*);
+extern "C" bool Crime_IsCrimeViolent(void*);  // 1407b7810
 extern "C" void TESFaction_SetPCAnEnemy(void*, bool);  // 1403b4b40
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);  // 140991a30
@@ -598,7 +598,7 @@ void Actor::TrespassAlarm(TESObjectREFR* target /* src: GUESS (medium) */, char*
             unsigned h = crime->unk0C;  // src: GUESS (low)
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h, &tmpRef);
             tmpMade = true;
-            if (sub_1406be290(&tmpRef)) {
+            if (IsActorUnsetOrAlive(&tmpRef)) {
                 report = true;
                 goto checked;
             }
@@ -1107,7 +1107,7 @@ void Actor::AddCrimeTrackingFactionCrimeGold(Struct_14068fb70* crime /* src: GUE
         if (criminalRef == ((void*)TESObjectREFR_pPlayerRefr)) {
             // player is the criminal: store and apply the bounty
             unsigned short bounty = Actor_CalculateCrimeGold(this, crime->unk04, ((void*)crime->crimeFaction), Crime_CalculateValueofStolenItem(crime));  // src: GUESS (medium)
-            bool violent = sub_1407b7810(crime);  // src: GUESS (medium)
+            bool violent = Crime_IsCrimeViolent(crime);  // src: GUESS (medium)
             crime->unk58 = bounty;
             ((Vf5b0)(((void**)criminalRef->unk00))[0x5b0 / 8])(criminalRef, faction, violent, bounty);
             if (violent) TESFaction_SetPCAnEnemy(faction, true);

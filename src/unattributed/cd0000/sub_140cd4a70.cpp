@@ -1,4 +1,4 @@
-// name: ReleaseAudioObjectAndQueueMessage  // src: GUESS (confidence: low) (calls a vtable slot on the held object, then queues a message with it to BSAudioManager)
+// name: BSSoundCategoryHandle::FadeTo  // src: GUESS (confidence: high) (sets the category attenuation and asks the audio manager for a category fade over the given time; dialogue ducking uses it)
 // sub_140cd4a70: if (*a1) { (*a1)->vfunc[7](*a1); sub_140ccbd30(sub_140cca610(), *a1, a3, 0); }
 #include "types/BSISoundCategory.h"
 #include "types/BSAudioManager.h"

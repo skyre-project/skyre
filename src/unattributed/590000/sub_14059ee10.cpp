@@ -1,4 +1,4 @@
-// name: PruneNodeListAgainstOwnerArray  // src: GUESS (confidence: low) (walks list at +0x20, frees nodes not found in a scratch copy of the owner's array)
+// name: SynchronizedQueue::ReclaimRetiredNodes  // src: GUESS (confidence: medium) (Snapshots all hazard pointers, frees retired nodes not among them, keeps the rest; runs at the threshold)
 // flags: -Ot -EHs
 // sub_14059ee10: rebuild a singly-linked node list (+0x20 head, +0x18 count) keeping only the
 // nodes that appear in a scratch copy of the owner's pointer array, freeing the others.

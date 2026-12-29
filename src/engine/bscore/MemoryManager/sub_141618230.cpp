@@ -39,12 +39,12 @@ struct Vec;
 
 extern "C" char DAT_141b58020[];
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" unsigned long long sub_1415e2cc0(void* self);
+extern "C" unsigned long long FindMarketplaceItem_e2cc0(void* self);  // 1415e2cc0
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" char* vector_Emplace_reallocate_1de30(void* v, MarketplaceContent* where, MarketplaceContent* val);  // 14011de30
-extern "C" char* sub_14011e4b0(MarketplaceContent* self, const char* src);
+extern "C" char* MarketplaceContent_ctor(MarketplaceContent* self, const char* src);  // 14011e4b0
 extern "C" void LoadOrderArchive_ApplyOrder(void* self);  // 141618410
-extern "C" void sub_1415e14c0(void* p);
+extern "C" void SubmitLoadOrder(void* p);  // 1415e14c0
 
 extern "C" void sub_141618230(Struct_141617420* self, Struct_141618230_nameSrc* nameSrc /* src: GUESS (medium) */) {
     const char* nameStr;  // src: GUESS (medium)
@@ -76,7 +76,7 @@ extern "C" void sub_141618230(Struct_141617420* self, Struct_141618230_nameSrc* 
             nameCStr = nameStr;
         // build a temporary BSString for the lookup key
         BSString_Set_0d710(&tmpName, nameCStr, 0);
-        srcEntry = (Struct_141618230_srcEntry*)sub_1415e2cc0(&tmpName);
+        srcEntry = (Struct_141618230_srcEntry*)FindMarketplaceItem_e2cc0(&tmpName);
         if (srcEntry) {
             tableVecPtr = (long long*)&self->unk80;
             tableBegin = self->unk80;
@@ -118,7 +118,7 @@ extern "C" void sub_141618230(Struct_141617420* self, Struct_141618230_nameSrc* 
                 if (self->unk90 == self->unk88) {
                     vector_Emplace_reallocate_1de30(&self->unk80, (MarketplaceContent*)self->unk88, (MarketplaceContent*)srcEntry);
                 } else {
-                    sub_14011e4b0((MarketplaceContent*)self->unk88, (char*)srcEntry);
+                    MarketplaceContent_ctor((MarketplaceContent*)self->unk88, (char*)srcEntry);
                     *(long long*)&self->unk88 += 0x170LL;
                 }
             }
@@ -128,7 +128,7 @@ extern "C" void sub_141618230(Struct_141617420* self, Struct_141618230_nameSrc* 
     if (!self->unkE0) {
         LoadOrderArchive_ApplyOrder(self);
         if (self->unk68 != self->unk70)
-            sub_1415e14c0(&self->unk68);
+            SubmitLoadOrder(&self->unk68);
         self->unkE0 = -1;
     }
 }

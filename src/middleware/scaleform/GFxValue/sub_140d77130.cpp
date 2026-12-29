@@ -46,14 +46,14 @@ struct HeldCharacter {
 }  // namespace
 
 extern "C" char* GFxCharacterHandle_ResolveCharacter(void* characterHandle, GFxMovieRoot* root);  // 140d37030: GFxCharacterHandle::ResolveCharacter
-extern "C" void* sub_140d48630(GFxMovieRoot* root, int level);  // GetLevelMovie
+extern "C" void* GFxMovieRoot_GetLevelMovie(GFxMovieRoot* root, int level);  // 140d48630: GetLevelMovie
 extern "C" void GASFunctionRefBase_Assign(gfx::FunctionRef* self, const gfx::FunctionRef* other);  // 140d16820: GASFunctionRefBase::Assign
 extern "C" char** GPtr_GFxCharacterHandle_assign(gfx::WeakPtrProxy** pointer, char** character);  // 140d405a0: the character with a new reference, or null
 
 static __forceinline gfx::Environment* EnvironmentOf(void* character) {
     return (*(gfx::Environment * (***)(void*)) character)[0x1C](character);
 }
-static __forceinline gfx::Environment* EnvironmentOfLevel0(GFxMovieRoot* root) { return EnvironmentOf(sub_140d48630(root, 0)); }
+static __forceinline gfx::Environment* EnvironmentOfLevel0(GFxMovieRoot* root) { return EnvironmentOf(GFxMovieRoot_GetLevelMovie(root, 0)); }
 
 // Finds the object that has the method; returns its interface, or null.
 static __forceinline void* HoldOwner(IntervalTimer* self, HeldObject* object, HeldCharacter* character) {

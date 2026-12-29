@@ -1,4 +1,4 @@
-// name: GFx_CopyMatrices_140e68270  // src: GUESS (confidence: low) (an array of matrices at +B8 gets the size of another array and a matrix from each of its items)
+// name: GFxMeshSet::SetImgAdjustMatrices  // src: GUESS (confidence: high) (makes the matrix array if missing and copies the scale9 grid's image adjustment matrices)
 // Copies the matrix of every item of a list into an array of the object, which is made when it is needed for the first time.
 #include "gfx_array.h"
 #include "gfx_bounds.h"

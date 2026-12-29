@@ -5,7 +5,7 @@
 // Opaque_1409169d0_source: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409169d0_source;
 extern "C" long long* ItemCrafted_GetEventSource(void* a, long long b);  // 140924920
-extern "C" long long sub_1409242d0(BSTEventSource* a, void* rec);
+extern "C" long long BSTEventSource_ItemCrafted_Event_Notify(BSTEventSource* a, void* rec);  // 1409242d0
 
 namespace {
 struct Rec {
@@ -23,5 +23,5 @@ extern "C" long long sub_1409169d0(Opaque_1409169d0_source* source /* src: GUESS
     r.b1 = flagA;
     r.b2 = flagB;
     BSTEventSource* eventSource = (BSTEventSource*)ItemCrafted_GetEventSource(source, eventId);  // src: GUESS (medium)
-    return sub_1409242d0(eventSource, &r);
+    return BSTEventSource_ItemCrafted_Event_Notify(eventSource, &r);
 }

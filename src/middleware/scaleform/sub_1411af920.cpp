@@ -5,7 +5,7 @@
 #include <windows.h>
 
 extern "C" long long png_check_keyword(Struct_141196a30* a1, const char* a2, void** out);  // 1411aba10
-extern "C" void sub_1411ad380(char* a1, const char* s, unsigned int len);
+extern "C" void png_write_chunk_start(char* a1, const char* s, unsigned int len);  // 1411ad380
 extern "C" void png_calculate_crc(char* self, const unsigned char*, unsigned);  // 141196a30
 extern "C" void png_write_data_a1850(char* a1, const void* buf, long long len);  // 1411a1850
 extern "C" void png_write_chunk_data_ad2e0(char* a1, const char* buf, long long len);  // 1411ad2e0
@@ -25,7 +25,7 @@ extern "C" void sub_1411af920(Struct_141196a30* a1, const char* a2, const char* 
         } else {
             rbx = 0;
         }
-        sub_1411ad380((char*)a1, "tEXt", (unsigned int)(r14 + 1) + (unsigned int)rbx);
+        png_write_chunk_start((char*)a1, "tEXt", (unsigned int)(r14 + 1) + (unsigned int)rbx);
         void* buffer = v10;
         r14 += 1;
         if (a1 && v10 && r14) {

@@ -30,7 +30,7 @@ extern "C" float ExtraDataList_GetTimeLeft(void* list);  // 140164920
 extern "C" void BaseExtraList_RemoveExtraByType_0x25(void* a);  // 14016e860
 extern "C" void BaseExtraList_RemoveExtraByType_0x27(void* a);  // 14016e880
 extern "C" void BaseExtraList_RemoveExtraByType_0x28(void* a);  // 14016e890
-extern "C" float sub_14016e830(BaseExtraList* a, unsigned char b);
+extern "C" float ExtraDataList_RemoveWorn(BaseExtraList* a, unsigned char b);  // 14016e830
 extern "C" long long* ExtraDataList_dtor_c6f30(void* list, unsigned int flag) noexcept;  // 1401c6f30
 
 extern "C" void sub_14023ce60(Struct_14023ce60_cur* self) {
@@ -50,7 +50,7 @@ extern "C" void sub_14023ce60(Struct_14023ce60_cur* self) {
 
     owner = (TESObjectREFR*)self->unk08;
     if (owner)
-        ownerData = owner->GetCalcLevel();
+        ownerData = owner->GetContainer();
     else
         ownerData = 0;
     entryCount = ownerData->numContainerObjects;
@@ -95,7 +95,7 @@ extern "C" void sub_14023ce60(Struct_14023ce60_cur* self) {
             if (fabsf(ExtraDataList_GetTimeLeft(item)) > 0.0001f)
                 BaseExtraList_RemoveExtraByType_0x27(item);
             if (fabsf((float)(unsigned char)ExtraDataList_IsWorn(item, 1, 0)) > 0.0001f)
-                sub_14016e830((BaseExtraList*)item, 0);
+                ExtraDataList_RemoveWorn((BaseExtraList*)item, 0);
             if (item->unk08) {
                 cur = (Struct_14023ce60_cur*)cur->unk08;
             } else {

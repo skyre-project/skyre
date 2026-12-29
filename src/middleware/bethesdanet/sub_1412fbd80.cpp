@@ -60,7 +60,7 @@ extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 
 extern "C" void bnet_Log_BDK_Engine_State(void* a1, char* a2, ...);  // 1412f8130
 extern "C" void bnet_ReportLog_bdk_engine_state(void* a1, const char* a2, ...);  // 1412f81b0
 extern "C" void bnet_Service_Update(void* a);  // 1412fd140
-extern "C" void sub_141348890(void* a);
+extern "C" void bnet_Network_SignalStop(void* a);  // 141348890
 extern "C" void EmptyFunction_88ef0();  // 141388ef0
 extern "C" long long crt_Query_perf_counter();  // 1415a6ee4
 extern "C" long long crt_Query_perf_frequency();  // 1415a6eea
@@ -141,7 +141,7 @@ extern "C" int sub_1412fbd80(Struct_1412fbd80_a1* a1) {
         if (!_InterlockedExchange8((char*)&s2->unk11, 1))
             (*(void (**)(void*))(*(char**)s2 + 0x20))(s2);
         v11->unkB960 = 5;
-        sub_141348890(v11);
+        bnet_Network_SignalStop(v11);
     }
 
     EmptyFunction_88ef0();

@@ -24,13 +24,13 @@ struct Struct_14161c4d0_v3 {
 static_assert(sizeof(Struct_14161c4d0_v3) == 0x68, "Struct_14161c4d0_v3 layout");
 }
 extern "C" unsigned long long UI_Button3_Activate(UIButtonControl* a1);  // 1415f1da0
-extern "C" void* sub_14161d150(FilterSideBar* a1);
+extern "C" void* FilterSideBar_ApplySelectedSort(FilterSideBar* a1);  // 14161d150
 
 extern "C" void* sub_14161c4d0(FilterSideBar* filterSideBar, Struct_14161c4d0_a2* hit /* src: GUESS (medium) */) {
     Struct_14161c4d0_v3* unk00 = (Struct_14161c4d0_v3*)hit->unk00;
     if (unk00 && unk00->unk50 == 0xE)
         return (void*)UI_Button3_Activate((UIButtonControl*)unk00->unk60);
     if (hit->unk14 == 0xB)
-        return sub_14161d150(filterSideBar);
+        return FilterSideBar_ApplySelectedSort(filterSideBar);
     return filterSideBar;
 }

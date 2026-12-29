@@ -1,4 +1,4 @@
-// name: BSPlatform::BuildModItemData  // src: GUESS (confidence: low) (fills an output object from self fields, checks "Work-In-Progress" tag, queries mod manager singleto)
+// name: BSPlatform::BSUserContent::FillMarketplaceContent  // src: GUESS (confidence: medium) (copies description, title, author, tags, images, prices and install state from the user content into the MarketplaceContent)
 // Reconstruct sub_14058b1d0: populates UI/mod item data from source record and queries mod manager state
 #include "types/MarketplaceContentEntry.h"
 #include <stdint.h>
@@ -125,12 +125,12 @@ extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, 
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
-extern "C" long long sub_14058a840(char* a1, unsigned char c, Str* out);
+extern "C" long long MakeContentImageName(char* a1, unsigned char c, Str* out);  // 14058a840
 extern "C" char sub_140604670(char* a1, char* a2);
 extern "C" unsigned char InstalledContent_HasEntry(char* a1, char* a2);  // 1406081b0
-extern "C" int* sub_140a68d70(char* a1, int* a2, Rec* a3);
+extern "C" int* GetInstalledContentVersion(char* a1, int* a2, Rec* a3);  // 140a68d70
 extern "C" void* sub_140a68f30(char* a1, Rec* a2);
-extern "C" __int64 sub_140a69070(char* a1, char* a2);
+extern "C" __int64 IsContentEnabled(char* a1, char* a2);  // 140a69070
 extern "C" long long sub_140a691e0(char* a1, char* a2);
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
@@ -139,7 +139,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
 extern "C" Rec* Rec_ctor_e7ac0(Rec* self, const Rec* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
-extern "C" bool sub_140ce8260(char* a, char* b);
+extern "C" bool IsVersionNewer(char* a, char* b);  // 140ce8260
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" void sub_14125d8d0(char* a1, void* a2);
 extern "C" void CopyPlatformEntries_AtOffset_0x240(char* a1, void* a2);  // 14125df30
@@ -153,15 +153,15 @@ extern "C" char AddUniqueStringToVector(MarketplaceContentEntry* self, const cha
 extern "C" void sub_1415bd790(char* a, unsigned char b);
 extern "C" void sub_1415bd7a0(char* a, unsigned long long b);
 extern "C" void sub_1415bd7b0(char* a, unsigned long long b);
-extern "C" void sub_1415bd7c0(char* a, unsigned long long b);
+extern "C" void MarketplaceContentEntry_SetSize(char* a, unsigned long long b);  // 1415bd7c0
 extern "C" void sub_1415bd7d0(MarketplaceContentEntry* a1, char a2);
 extern "C" void sub_1415bd840(char* a, unsigned char b);
 extern "C" void sub_1415bd860(char* a, unsigned char b);
 extern "C" void sub_1415bd870(char* a, unsigned char b);
-extern "C" void sub_1415bd8a0(char* a, unsigned char b);
+extern "C" void MarketplaceContentEntry_SetInstalled(char* a, unsigned char b);  // 1415bd8a0
 extern "C" void sub_1415bd8b0(char* a, unsigned char b);
 extern "C" void sub_1415bd8c0(char* a, unsigned char b);
-extern "C" void sub_1415bd8d0(char* a, unsigned char b);
+extern "C" void MarketplaceContentEntry_SetOwned(char* a, unsigned char b);  // 1415bd8d0
 extern "C" void sub_1415bd8e0(char* a, unsigned char b);
 extern "C" void sub_1415bd8f0(char* a, unsigned long long b);
 extern "C" void sub_1415bd900(char* a, unsigned char b);
@@ -252,7 +252,7 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
 
     sub_1415bd8e0((char*)out, self->unk104);
     uint8_t v_104_105 = (self->unk298 > 0) ? self->unk105 : self->unk104;  // src: GUESS (low)
-    sub_1415bd8d0((char*)out, v_104_105);
+    MarketplaceContentEntry_SetOwned((char*)out, v_104_105);
 
     if (self->unk258 != 0) {
         sub_1415bd9d0((char*)out, self->unk280);
@@ -287,7 +287,7 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
         tmp.s2.data = nullptr;
         tmp.s2.len_cap = 0;
         BSString_Set_0d710(&tmp.s2, base_rec.s2.data ? base_rec.s2.data : empty_s, 0);
-        sub_14058a840((char*)&tmp, j, &s_loop);
+        MakeContentImageName((char*)&tmp, j, &s_loop);
         void* p_loop = &s_loop;  // src: GUESS (low)
         if (s_loop.cap >= 0x10) p_loop = s_loop.ptr;
         sub_1415bd4e0(out, p_loop);
@@ -309,7 +309,7 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
         tmp.s2.data = nullptr;
         tmp.s2.len_cap = 0;
         BSString_Set_0d710(&tmp.s2, base_rec.s2.data ? base_rec.s2.data : empty_s, 0);
-        sub_14058a840((char*)&tmp, 0x50, &s_loop);
+        MakeContentImageName((char*)&tmp, 0x50, &s_loop);
         void* p_loop = &s_loop;  // src: GUESS (low)
         if (s_loop.cap >= 0x10) p_loop = s_loop.ptr;
         sub_1415bd590(out, p_loop);
@@ -331,7 +331,7 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
         tmp.s2.data = nullptr;
         tmp.s2.len_cap = 0;
         BSString_Set_0d710(&tmp.s2, base_rec.s2.data ? base_rec.s2.data : empty_s, 0);
-        sub_14058a840((char*)&tmp, 0x42, &s_loop);
+        MakeContentImageName((char*)&tmp, 0x42, &s_loop);
         void* p_loop = &s_loop;  // src: GUESS (low)
         if (s_loop.cap >= 0x10) p_loop = s_loop.ptr;
         sub_1415bd560(out, p_loop);
@@ -341,19 +341,19 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
         Rec tmp1;  // src: GUESS (low)
         BSPlatform_ContentId_ContentId_Copy(&tmp1, fileRecord);
         if (InstalledContent_HasEntry(g_pInstalledContent, (char*)&tmp1)) {
-            sub_1415bd8a0((char*)out, 1);
+            MarketplaceContentEntry_SetInstalled((char*)out, 1);
             Rec tmp2;  // src: GUESS (low)
             BSPlatform_ContentId_ContentId_Copy(&tmp2, fileRecord);
             char buf_130[24];  // src: GUESS (low)
-            sub_140a68d70(g_Main_Init_ptr, (int*)buf_130, &tmp2);
+            GetInstalledContentVersion(g_Main_Init_ptr, (int*)buf_130, &tmp2);
             char buf_118[24];  // src: GUESS (low)
             Rec_ctor_e7ac0((Rec*)buf_118, (const Rec*)((Struct_14058b1d0_self_2*)self)->unk98);
-            bool eq = sub_140ce8260(buf_118, buf_130);  // src: GUESS (low)
+            bool eq = IsVersionNewer(buf_118, buf_130);  // src: GUESS (low)
             sub_1415bd870((char*)out, eq ? 1 : 0);
             FreeBlockAndNull_Member08(buf_118);
             FreeBlockAndNull_Member08(buf_130);
         } else {
-            sub_1415bd8a0((char*)out, 0);
+            MarketplaceContentEntry_SetInstalled((char*)out, 0);
         }
         sub_1415bcd00((char*)out);
     } else {
@@ -417,7 +417,7 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
     Rec tmp_198;  // src: GUESS (low)
     BSPlatform_ContentId_ContentId_Copy(&tmp_198, fileRecord);
     uint8_t flag_860 = 0;  // src: GUESS (low)
-    if ((uint8_t)sub_140a69070(g_Main_Init_ptr, (char*)&tmp_198)) {
+    if ((uint8_t)IsContentEnabled(g_Main_Init_ptr, (char*)&tmp_198)) {
         Rec tmp_1c0;  // src: GUESS (low)
         BSPlatform_ContentId_ContentId_Copy(&tmp_1c0, fileRecord);
         if (!(uint8_t)sub_140a691e0(g_Main_Init_ptr, (char*)&tmp_1c0)) {
@@ -427,13 +427,13 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
     sub_1415bd860((char*)out, flag_860);
 
     sub_1415bd840((char*)out, self->unk101);
-    sub_1415bd7c0((char*)out, self->unk138);
+    MarketplaceContentEntry_SetSize((char*)out, self->unk138);
 
     Rec tmp_1e8;  // src: GUESS (low)
     BSPlatform_ContentId_ContentId_Copy(&tmp_1e8, fileRecord);
     Opaque_14058b1d0_res_f30* res_f30 = (Opaque_14058b1d0_res_f30*)sub_140a68f30(g_Main_Init_ptr, &tmp_1e8);  // src: GUESS (low)
     if (res_f30) {
-        sub_1415bd7c0((char*)out, (uint64_t)res_f30);
+        MarketplaceContentEntry_SetSize((char*)out, (uint64_t)res_f30);
     }
 
     sub_1415bd900((char*)out, self->unk10B);
@@ -456,7 +456,7 @@ extern "C" void sub_14058b1d0(BSPlatform__BSUserContent* self /* src: GUESS (med
     }
     out->unkE5 = enabledFlag;
     if (enabledFlag && out->unkDB == 0 && out->unkC8 == 0) {
-        sub_1415bd8d0((char*)out, 1);
+        MarketplaceContentEntry_SetOwned((char*)out, 1);
     }
 
     if (ref2) {

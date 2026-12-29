@@ -36,7 +36,7 @@ static_assert(offsetof(MeshSet, meshes) == 0x38 && offsetof(MeshSet, strips) == 
 extern "C" void GArrayDataBase_GFxMeshSet_MeshSubShape_Resize(gfx::ArrayData* array, size_t size);  // 140e680f0: Resize
 extern "C" void sub_140e67fd0(gfx::ArrayData* array, size_t size);  // Resize, for meshes
 extern "C" void GArrayData_Resize_67f50(gfx::ArrayData* array, size_t size);  // 140e67f50: Resize, for indices
-extern "C" void sub_140e67c30(gfx::ArrayData* array, void* heapOwner, size_t capacity);  // Reserve, for strips
+extern "C" void GArrayDataBase_GFxMeshSet_MeshSubShape_Reserve_67c30(gfx::ArrayData* array, void* heapOwner, size_t capacity);  // 140e67c30: Reserve, for strips
 
 extern "C" void sub_140e673d0(MeshSet* self, gfx::File* file) {
     self->unk08 = file->ReadFloat();
@@ -56,7 +56,7 @@ extern "C" void sub_140e673d0(MeshSet* self, gfx::File* file) {
     }
 
     const unsigned numStrips = file->ReadUInt32();
-    gfx::ResizeArrayAndConstruct<Strip>(&self->strips, &self->strips, numStrips, sub_140e67c30, [](Strip* strip) {
+    gfx::ResizeArrayAndConstruct<Strip>(&self->strips, &self->strips, numStrips, GArrayDataBase_GFxMeshSet_MeshSubShape_Reserve_67c30, [](Strip* strip) {
         strip->unk00 = strip->unk04 = strip->unk08 = strip->unk0C = 0;
     });
     for (unsigned i = 0; i < numStrips; ++i) {

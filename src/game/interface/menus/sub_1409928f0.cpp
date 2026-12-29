@@ -29,12 +29,12 @@ struct Struct_1409928f0_refA {
 static_assert(sizeof(Struct_1409928f0_refA) == 0x30, "Struct_1409928f0_refA layout");
 }
 
-extern "C" UIMessageQueueNode* UIMessageQueue_PopMessage(void* self);
+extern "C" UIMessageQueueNode* ConsoleCommandQueue_Pop(void* self);  // 140992a70
 extern "C" int Script_CompileAndRun(void* a, void* b, unsigned int c, TESForm* d);  // 140343d00
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" UIMessageQueueNode* sub_1409928f0(Struct_140992a70* list /* src: GUESS (medium) */) {
-    UIMessageQueueNode* firstRecord = UIMessageQueue_PopMessage(list);  // src: GUESS (medium)
+    UIMessageQueueNode* firstRecord = ConsoleCommandQueue_Pop(list);  // src: GUESS (medium)
     UIMessageQueueNode* cur = firstRecord;  // src: GUESS (medium)
     // Pop records until the queue reports none left.
     while (firstRecord) {
@@ -55,7 +55,7 @@ extern "C" UIMessageQueueNode* sub_1409928f0(Struct_140992a70* list /* src: GUES
         if (cur->payload)
             ((PolymorphicObject*)cur->payload)->DeletingDtor(1);
         operator_delete_sized(cur, 0x18u);
-        firstRecord = UIMessageQueue_PopMessage(list);  // src: GUESS (low)
+        firstRecord = ConsoleCommandQueue_Pop(list);  // src: GUESS (low)
     }
     return firstRecord;  // src: GUESS (low)
 }

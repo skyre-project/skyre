@@ -75,7 +75,7 @@ extern "C" Entry* sub_1402351b0(InventoryChanges* self, unsigned char bolt /* sr
     TESBoundObject* found = 0;  // src: GUESS (high) (chosen AMMO object) [retyped found -> TESBoundObject: GUESS (confidence: medium), read off the code]
     {
         TESObjectREFR* owner = self->owner;  // src: GUESS (high) (owner ref at +8)
-        TESContainer* cont = owner ? owner->GetCalcLevel() : 0;  // src: GUESS (medium) (base container)
+        TESContainer* cont = owner ? owner->GetContainer() : 0;  // src: GUESS (medium) (base container)
         unsigned n = cont->numContainerObjects;  // src: GUESS (medium) (container entry count)
         int** it = (int**)cont->containerObjects;  // src: GUESS (medium) (container entry cursor)
         for (unsigned long long k = n; k; --k, ++it) {  // src: GUESS (medium) (remaining entries)
@@ -134,7 +134,7 @@ extern "C" Entry* sub_1402351b0(InventoryChanges* self, unsigned char bolt /* sr
         if (e->delta == 0)
             continue;
         TESObjectREFR* owner = self->owner;  // src: GUESS (high) (owner ref at +8)
-        if (TESContainer_HasItem((char*)(owner ? owner->GetCalcLevel() : 0), o))
+        if (TESContainer_HasItem((char*)(owner ? owner->GetContainer() : 0), o))
             continue;
         float v = o->unk11C;  // src: GUESS (high) (sort key)
         if (v < best) {
@@ -206,13 +206,13 @@ extern "C" Entry* sub_1402351b0(InventoryChanges* self, unsigned char bolt /* sr
         } else {
             int d = fe->delta;  // src: GUESS (medium) (change delta)
             TESObjectREFR* owner = self->owner;  // src: GUESS (high) (owner ref at +8)
-            cnt = (int)TESContainer_GetObjectCount(owner ? owner->GetCalcLevel() : 0, found) + d;
+            cnt = (int)TESContainer_GetObjectCount(owner ? owner->GetContainer() : 0, found) + d;
         }
         out->delta = cnt;
     } else if (found) {
         out->obj = (char*)found;
         TESObjectREFR* owner = self->owner;  // src: GUESS (high) (owner ref at +8)
-        int c = TESContainer_GetObjectCount(owner ? owner->GetCalcLevel() : 0, found);  // src: GUESS (medium) (container count)
+        int c = TESContainer_GetObjectCount(owner ? owner->GetContainer() : 0, found);  // src: GUESS (medium) (container count)
         if (c < 0)
             c = -c;
         out->delta = c;

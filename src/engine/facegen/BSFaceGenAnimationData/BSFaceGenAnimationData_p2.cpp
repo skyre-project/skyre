@@ -204,7 +204,7 @@ struct Blk {
 };
 }
 #pragma pack(pop)
-extern "C" void NiQuaternion_FromEulerAnglesXYZ(void* q, float a, float b, float c);
+extern "C" void NiQuaternion_FromEulerAnglesXYZ(void* q, float a, float b, float c);  // 140ef9110
 extern "C" float DAT_1417ed6a8;
 extern "C" char DAT_1420cf010[];
 namespace {
@@ -216,8 +216,8 @@ __forceinline float clamp_w(float x /* src: GUESS (low) */, float lo /* src: GUE
     return hi;
 }
 }
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
-extern "C" bool sub_140243af0(char* anim, float time, float* out);
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
+extern "C" bool LipSynchAnim_SampleFrame(char* anim, float time, float* out);  // 140243af0
 extern "C" bool sub_140243790(char* anim, float time, float* out);
 namespace {
 inline void Unlock(unsigned* lock) {
@@ -275,7 +275,7 @@ __forceinline bool UpdateSpeechModifiers(BSFaceGenAnimationData* face, float sec
     if (!speech)
         return false;
     const float time = seconds + face->modifier1.timer;
-    const bool hasAny = sub_140243af0((char*)speech, time, (float*)face->modifier1.values);
+    const bool hasAny = LipSynchAnim_SampleFrame((char*)speech, time, (float*)face->modifier1.values);
     ((char (*)(void* obj, float v))BSFaceGenKeyframeMultiple_SetTimer)(&face->modifier1, time);
     return hasAny;
 }

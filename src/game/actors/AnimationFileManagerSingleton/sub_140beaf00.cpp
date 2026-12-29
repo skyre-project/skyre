@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140beaf00_refCounted) == 0x10, "Struct_140beaf00_ref
 }
 // sub_140beaf00: release loop over ref-counted entries, then clear and tail-call sub_140ce0f30.
 extern "C" char* DAT_1432045f0;
-extern "C" void sub_140bc8620(void* base, void* p2, unsigned int p3);
+extern "C" void BSResource_EntryQueue_Push_c8620(void* base, void* p2, unsigned int p3);  // 140bc8620
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
@@ -52,7 +52,7 @@ extern "C" long long sub_140beaf00(clib::BSTArray<void>* queue /* src: GUESS (me
                             }
                             observed = _InterlockedCompareExchange((volatile long*)&refCounted->unk0C, 0x40000000, 0x30000001);
                         } while (observed != 0x30000001);
-                        sub_140bc8620(&base->unk1F8, refCounted, base->unk228 + 1);
+                        BSResource_EntryQueue_Push_c8620(&base->unk1F8, refCounted, base->unk228 + 1);
                     }
                 LABEL_9:
                     entry += 0x18;

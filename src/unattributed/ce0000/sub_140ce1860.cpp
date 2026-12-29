@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" void* sub_140ce1760();  // GetLazyStaticTable
+extern "C" void* BSCoreMessage_QInstance();  // 140ce1760: GetLazyStaticTable
 extern "C" unsigned DAT_14369a278;
 
 // Temporarily swaps a thread-local int slot while forwarding varargs to a virtual call.
@@ -14,7 +14,7 @@ extern "C" __int64 sub_140ce1860(int slotValue /* src: GUESS (low) */, __int64 f
     char* argCursor = argList;  // src: GUESS (medium)
     int savedValue = *tlsSlot;  // src: GUESS (medium)  // restored after the call
     *tlsSlot = slotValue;
-    void* owner = sub_140ce1760();  // src: GUESS (low)
+    void* owner = BSCoreMessage_QInstance();  // src: GUESS (low)
     __int64 ret = (*(__int64 (**)(void*, __int64, char**))(*(char**)owner + 8))(owner, format, &argCursor);  // src: GUESS (medium)
     *tlsSlot = savedValue;
     return ret;  // src: GUESS (low)

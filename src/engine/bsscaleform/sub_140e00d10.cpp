@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_140e00d10_tbl) == 0x8, "Struct_140e00d10_tbl layout"
 typedef unsigned long long u64;
 
 extern "C" {
-u64 sub_140dfda60(void*, void*);
+u64 GFxTextFormatPtrWrapper_HashFunctor_operator(void*, void*);
 void BSTScatterTable_Insert_fd3c0(void*, void*, void*, u64);
 float crt_logf(float);
 }
@@ -118,7 +118,7 @@ extern "C" long long sub_140e00d10(Struct_140e00d10_tbl* tbl /* src: GUESS (medi
             do {
                 char* base = (char*)tbl->unk00;  // src: GUESS (medium) current old array
                 if (((Struct_140e00d10_base*)((char*)base + off))->unk10 != (u64)-2) {
-                    u64 h = sub_140dfda60(&flags, off + base + 0x20);  // src: GUESS (low) hash
+                    u64 h = GFxTextFormatPtrWrapper_HashFunctor_operator(&flags, off + base + 0x20);  // src: GUESS (low) hash
                     BSTScatterTable_Insert_fd3c0(&nt, ctx, off + base + 0x20, h);
                     dropStr(((Struct_140e00d10_base*)((char*)base + off))->unk20);
                     ((Struct_140e00d10_base*)((char*)base + off))->unk10 = -2;

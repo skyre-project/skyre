@@ -1,4 +1,4 @@
-// name: KeyedNodeList::RemoveByKey  // src: GUESS (confidence: low) (singly-linked list removes node matching key, then callback or delete; class unknown)
+// name: BSSimpleList<BSPointerHandle<TESObjectREFR>>::Remove  // src: GUESS (confidence: medium) (unlinks the node whose item equals the handle; used on child reference lists in extra data)
 #include "skd_ints.h"
 // Opaque_14017f760_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14017f760_arg;

@@ -43,7 +43,7 @@ namespace {
 struct Owner;
 }
 
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
 extern "C" int InventoryEntryData_GetValue(void** p);  // 1402289c0
 extern "C" char ItemChange_GetWorn(char* self);  // 140228d30
@@ -112,7 +112,7 @@ struct FullObj {
             char* slotPtr = (char*)&((Struct_FullObj_unk_el*)(*(char**)unk))[(int)idx].unk10[0];
 
             if (slotPtr && *(void**)slotPtr && ((Struct_FullObj_slotPtr*)(*(void**)slotPtr))->unk1A == 0x1A) {
-                void* inv = ExtraDataList_GetSeedIndex((char*)&((PlayerCharacter*)g_pPlayer)->extraList);
+                void* inv = ExtraDataList_GetInventoryChanges((char*)&((PlayerCharacter*)g_pPlayer)->extraList);
                 long long* entry = InventoryChanges_GetWornItem((long long*)inv, idx, 0, 0, 0);
                 bool valid = entry && ItemChange_GetWorn((char*)entry);
 
@@ -163,6 +163,7 @@ struct FullObj {
 
 }  // namespace
 
+// sub_1409413c0  name: InventoryListUtils::ItemChangeComparator::ItemChangeComparator  // src: GUESS (confidence: high) (collects worn items' damage, value and slots; the item card builds one to compare items with)
 extern "C" void* sub_1409413c0(Opaque_1409413c0_a1* a1) {
     __assume(a1 != nullptr);
     return new ((void*)a1) FullObj();

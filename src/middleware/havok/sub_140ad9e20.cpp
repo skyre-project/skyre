@@ -88,7 +88,7 @@ static_assert(sizeof(PosesJob) == 0x20 && offsetof(GenerateJob, timestep) == 0x3
 
 extern "C" void hkJobQueue_addJob_f9700(hkJobQueue* self, const havok::jobs::Job* job, int priority);  // 140bf9700: hkJobQueue::addJob
 extern "C" void hkbWorld_applySceneModifiers(World* self, CharacterStep* steps, Work* work, float timestep, int count);  // 140adafb0: applySceneModifiers
-extern "C" void sub_140adb1f0(World* self, CharacterStep* steps, Work* work, float timestep, int count);  // setCharacterPoses
+extern "C" void hkbWorld_copyPoseToCharacters(World* self, CharacterStep* steps, Work* work, float timestep, int count);  // 140adb1f0: setCharacterPoses
 extern "C" void hkbWorld_transferSharedEvents(World* self);  // 140adb4d0: transferSharedEvents
 extern "C" void hkbWorld_deallocateWorkingData(World* self);  // 140adac20: deallocateWorkingData
 
@@ -121,7 +121,7 @@ extern "C" bool sub_140ad9e20(World* self, hkJobQueue* queue) {
         self->hasJobs = false;
         const float timestep = self->step->timestep;
         hkbWorld_applySceneModifiers(self, self->step->steps, self->step->work, timestep, self->step->characterCount);
-        sub_140adb1f0(self, self->step->steps, self->step->work, timestep, self->step->characterCount);
+        hkbWorld_copyPoseToCharacters(self, self->step->steps, self->step->work, timestep, self->step->characterCount);
         hkbWorld_transferSharedEvents(self);
         hkbWorld_deallocateWorkingData(self);
         if (self->state == 2)

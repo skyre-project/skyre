@@ -13,7 +13,7 @@ struct Opaque_1405b1b20_v1;
 
 extern "C" void FormatString_27190(void* a, void* b, void* c, void* d);  // 140127190
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
-extern "C" void sub_140ec0d80(void* a);
+extern "C" void BSSystemDir_MakeDir(void* a);  // 140ec0d80
 extern "C" void* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 
 extern "C" const char* DAT_1420b4760;
@@ -36,10 +36,10 @@ extern "C" void sub_1405b1b20(Opaque_1405b1b20_a1* unusedArg /* src: GUESS (low)
         Opaque_1405b1b20_v1* folderName = (Opaque_1405b1b20_v1*)(g_pszMods);
         BSGameDataSystemUtility* lazyStaticSingleton = (BSGameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
         BSString_Format_c9390(f.v11, "%s%s", (char*)&lazyStaticSingleton->modsStagingDirectory, (char*)folderName);
-        sub_140ec0d80(f.v12 ? (void*)f.v12 : (void*)str_Empty_19);
+        BSSystemDir_MakeDir(f.v12 ? (void*)f.v12 : (void*)str_Empty_19);
         BSGameDataSystemUtility* gameDataSystemUtility = (BSGameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
         BSString_Format_c9390(f.v11, "%sdata", (char*)&gameDataSystemUtility->modsStagingDirectory);
-        sub_140ec0d80(f.v12 ? (void*)f.v12 : (void*)str_Empty_19);
+        BSSystemDir_MakeDir(f.v12 ? (void*)f.v12 : (void*)str_Empty_19);
         Opaque_1405b1b20_v7* v7 = (Opaque_1405b1b20_v7*)(g_pszMods);
         BSGameDataSystemUtility* dataUtility = (BSGameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
         FormatString_27190(DAT_143211208, "%s%s/", &dataUtility->modsStagingDirectory, v7);

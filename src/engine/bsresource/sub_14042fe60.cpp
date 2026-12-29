@@ -1,4 +1,4 @@
-// name: BSResource::EntryDB::AcquireCachedEntry  // src: GUESS (confidence: low) (pops a slot from a lock-free ring at +0x2168, drains 8 recycle buckets on exhaustion, recycles the o)
+// name: BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>::RequestEntry  // src: GUESS (confidence: medium) (hands out the entry and, if not loaded, attaches a request and queues it by priority)
 // A file is wanted. If nobody is loading it yet, it goes into one of eight queues; the queue of the moment is loaded first, the others follow in turn.
 // `priority` says how many turns it can wait. Several threads do this at once.
 // locals: src: GUESS (confidence: high) (named from their use)

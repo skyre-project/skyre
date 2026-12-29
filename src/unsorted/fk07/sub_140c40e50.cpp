@@ -1,4 +1,4 @@
-// name: hkpEaseConstraintsAction::SetEaseTime  // src: GUESS (confidence: low) (stores a float at +0x40, zeroes the int at +0x44, and resets a sub-object only when the float is zer)
+// name: hkpEaseConstraintsAction::restoreConstraints  // src: GUESS (confidence: high) (sets the duration, zeroes the elapsed time and restores the limits at once for duration zero)
 // sub_140c40e50: sets float at +0x40, zeroes +0x44, and calls sub_140c41140 if the float is 0.0f.
 
 namespace {

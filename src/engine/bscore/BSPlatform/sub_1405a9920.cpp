@@ -23,7 +23,7 @@ struct Struct_1405a9920_holder {
 static_assert(sizeof(Struct_1405a9920_holder) == 0x10, "Struct_1405a9920_holder layout");
 }
 
-extern "C" bool sub_140591b80(int);
+extern "C" bool BSPlatform_IsErrorResult(int);  // 140591b80
 extern "C" void BSPlatform_UpdateMarketplaceContent(MarketplaceContentRecord* p);  // 1405882b0
 
 namespace {
@@ -48,7 +48,7 @@ struct ReleaseGuard {
 }
 
 extern "C" char sub_1405a9920(Struct_1405a9920_holder* holder /* src: GUESS (low) */) {
-    if (sub_140591b80(holder->unk00->unk18)) {
+    if (BSPlatform_IsErrorResult(holder->unk00->unk18)) {
         ReleaseGuard guard;  // src: GUESS (medium) releases held ref on early return
         guard.p = (RC*)holder->unk08;
         return 0;

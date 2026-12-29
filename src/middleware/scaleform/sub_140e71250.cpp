@@ -342,7 +342,7 @@ extern "C" void GHighlighterPosIterator_add(char* fmt, unsigned long long n);  /
 extern "C" void* GFxTextHighlighter_GetPosIterator(void* a1, void* a2, void* a3, void* a4);  // 140e76fe0
 extern "C" void GFxTextLineBuffer_Line_Begin(char* src, char* dst);  // 140e087c0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
-extern "C" void sub_140d4fb80(void* p);
+extern "C" void GFxFontHandle_Release(void* p);  // 140d4fb80
 extern "C" void GHashSetBase_GFxFontResource_Set(void* a1, void* a2, unsigned long long* a3);  // 140e6d1c0
 extern "C" void GFxFontResource_AddDisposeHandler(char* a1, char* a2);  // 140e192c0
 extern "C" GFxShapeBase* GFxFontCacheManagerImpl_GetGlyphShape_NoLock(char* a1, unsigned long long a2, unsigned int a3, unsigned int a4, char a5, char a6,
@@ -482,7 +482,7 @@ inline void releaseIter(GlyphIter* it) {
     if (it->p88)
         GRefCountNTSImpl_Release(it->p88);
     if (it->p80)
-        sub_140d4fb80(it->p80);
+        GFxFontHandle_Release(it->p80);
 }
 
 // line visibility test (sub_140e33470 unless the range says "all")

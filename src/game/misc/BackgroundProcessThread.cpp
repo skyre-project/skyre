@@ -59,8 +59,8 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void sub_140fc27d0(long long);
 extern "C" void BSAutoLock_BSSpinLock_ctor(void*, long long);  // 140199fa0
-extern "C" long long sub_14019cdb0(long long);
-extern "C" char sub_14019d160(long long, void*);
+extern "C" long long SynchronizedQueue_GetThreadInterface_9cdb0(long long);  // 14019cdb0
+extern "C" char LockFreeQueue_Pop_9d160(long long, void*);  // 14019d160
 extern "C" void sub_14019d530(long long, void*);
 extern "C" void bhkWorld_GarbageCollectHavokThreadMemory(void);  // 14104be00
 extern "C" IOManager* DAT_14331f570;
@@ -82,8 +82,8 @@ static __forceinline char scanQueues(long long* q, long long** pres) {
             long long lv = ((long long*)*(long long*)&((SynchronizedPriorityQueue*)q)->queues)[i];
             unsigned long* lk = 0;
             BSAutoLock_BSSpinLock_ctor(&lk, lv + 0x34);
-            long long h = sub_14019cdb0(lv);
-            found = sub_14019d160(h, pres);
+            long long h = SynchronizedQueue_GetThreadInterface_9cdb0(lv);
+            found = LockFreeQueue_Pop_9d160(h, pres);
             recUnlock(lk);
             if (found != 0) {
                 ((SynchronizedPriorityQueue*)q)->ReleaseInterface();  // class: GUESS (confidence: medium) (read, not recorded)
@@ -160,7 +160,7 @@ unsigned long long BackgroundProcessThread::ThreadProc_140194e00() {
                                 long long lv = ((long long*)((SynchronizedPriorityQueue*)g)->queues)[((unsigned long long)res->unk10 >> 0x10) & 0xff];
                                 unsigned long* lk = 0;
                                 BSAutoLock_BSSpinLock_ctor(&lk, lv + 0x34);
-                                long long h = sub_14019cdb0(lv);
+                                long long h = SynchronizedQueue_GetThreadInterface_9cdb0(lv);
                                 long long* slot = (long long*)r;
                                 sub_14019d530(h, &slot);
                                 recUnlock(lk);

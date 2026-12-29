@@ -1,4 +1,4 @@
-// name: MemoryManager::InitializeTableEntries  // src: GUESS (confidence: low) (loops a table by count and stride, calls a per-entry worker, returns E_POINTER on null base)
+// name: DirectX::SetAlphaChannelToOpaque  // src: GUESS (confidence: high) (copies every image row onto itself with the set-alpha flag; called when no pixel has alpha; DirectXTex)
 // sub_141025b60: iterate the table at `table` (count at +8, stride at +0x18), call sub_14102c1c0 per entry; E_POINTER if base null
 #include "types/Struct_1410256b0.h"
 #include "skd_ints.h"

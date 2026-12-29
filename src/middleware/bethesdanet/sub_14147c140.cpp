@@ -61,7 +61,7 @@ struct Struct_14147c140_self {
 
 extern "C" char DAT_141b1f400[];  // vtables of the task and of its AsyncOperation
 extern "C" char DAT_141b1f438[];
-extern "C" void sub_141390450(bnet::AsyncOperation* self);  // AsyncOperation's constructor
+extern "C" void bnet_Subscription_ctor(bnet::AsyncOperation* self);  // 141390450: AsyncOperation's constructor
 extern "C" void bnet_DeleteObject_79020(void* task);  // 141479020: deletes a task
 
 extern "C" bnet_task::Operation* sub_14147c140(Struct_14147c140_self* self /* src: GUESS (high) */, bnet_task::Operation* result /* src: GUESS (high) */,
@@ -73,7 +73,7 @@ extern "C" bnet_task::Operation* sub_14147c140(Struct_14147c140_self* self /* sr
     task->vtbl = DAT_141afd3e0;
     task->error = 0;
     task->flags = 0;
-    sub_141390450(&task->operation);
+    bnet_Subscription_ctor(&task->operation);
     task->vtbl = DAT_141b1f400;
     task->operation.vtbl = DAT_141b1f438;
     task->unk40 = unk1A0;

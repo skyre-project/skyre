@@ -64,7 +64,7 @@ extern "C" unsigned long long hkaSplineCompressedAnimation_sampleRotation(void* 
 extern "C" unsigned long long hkaSplineCompressedAnimation_sampleTranslation(void* a1, float a2, int a3, char a4, int a5, unsigned long long* a6, void* a7);  // 140c4d780
 extern "C" unsigned long long hkaSplineCompressedAnimation_sampleScale(char* a1, float a2, int a3, char a4, int a5, unsigned long long* a6, __m128* a7);  // 140c4d800
 extern "C" unsigned __int64 hkaSplineCompressedAnimation_sampleFloat(char* a1, float a2, unsigned char a3, unsigned char a4, int a5, unsigned __int64* a6, float* a7);  // 140c4d880
-extern "C" unsigned long long sub_140c52bd0(unsigned long long a1, char* a2, unsigned int a3, unsigned int a4);
+extern "C" unsigned long long hkaSplineCompressedAnimation_getBlockData(unsigned long long a1, char* a2, unsigned int a3, unsigned int a4);  // 140c52bd0
 extern "C" float DAT_141b5be28;
 
 // sub_140c4ca00  name: hkaSplineCompressedAnimation::sampleTracks  // src: HAVOK_SDK (vtable slot 0x3 of hkaSplineCompressedAnimation, declared by hkaAnimation: void sampleTracks(float time, void* transformTracksOut, void* floatTracksOut, hkaChunkCache* cache))
@@ -121,9 +121,9 @@ void hkaSplineCompressedAnimation::samplePartialTracks_140c4ca40(float a2, unsig
     float localTime = ((float)(unsigned int)frameIdx + frac) * this->frameDuration;
     int knotHint = (int)(long long)(localTime * this->blockInverseDuration * (float)(int)span);
 
-    unsigned long long dataPtr = sub_140c52bd0((unsigned long long)this->data.data, (char*)this->blockOffsets.data, maxBlock, this->maskAndQuantizationSize);
+    unsigned long long dataPtr = hkaSplineCompressedAnimation_getBlockData((unsigned long long)this->data.data, (char*)this->blockOffsets.data, maxBlock, this->maskAndQuantizationSize);
     unsigned long long streamPtr = dataPtr;
-    uint8_t* maskPtr = (uint8_t*)sub_140c52bd0((unsigned long long)this->data.data, (char*)this->blockOffsets.data, maxBlock, 0x80000000u);
+    uint8_t* maskPtr = (uint8_t*)hkaSplineCompressedAnimation_getBlockData((unsigned long long)this->data.data, (char*)this->blockOffsets.data, maxBlock, 0x80000000u);
 
     if (dataPtr && maskPtr) {
         if (a3) {
@@ -213,12 +213,12 @@ void hkaSplineCompressedAnimation::sampleIndividualTransformTracks_140c4cd50(flo
             } else {
                 uint32_t* offsetTable = this->transformOffsets.items;
                 uint32_t dataOffset = offsetTable[(int)trackIdx + (int)(blockIdx * (unsigned int)numTracks)];
-                unsigned long long streamData = sub_140c52bd0(
+                unsigned long long streamData = hkaSplineCompressedAnimation_getBlockData(
                     (unsigned long long)this->data.data,
                     (char*)this->blockOffsets.data,
                     blockIdx,
                     dataOffset);
-                Struct_140c4ca40* header = (Struct_140c4ca40*)sub_140c52bd0(
+                Struct_140c4ca40* header = (Struct_140c4ca40*)hkaSplineCompressedAnimation_getBlockData(
                     (unsigned long long)this->data.data,
                     (char*)this->blockOffsets.data,
                     blockIdx,
@@ -276,12 +276,12 @@ void hkaSplineCompressedAnimation::sampleIndividualFloatTracks_140c4cfe0(float a
             } else {
                 int trackIdx = idx;
                 unsigned int offsetIdx = ((unsigned int*)this->floatOffsets.data)[(trackIdx + (int)blockIdx * this->numberOfFloatTracks)];
-                unsigned __int64 streamPtr = sub_140c52bd0(
+                unsigned __int64 streamPtr = hkaSplineCompressedAnimation_getBlockData(
                     (unsigned long long)this->data.data,
                     (char*)this->blockOffsets.data,
                     blockIdx,
                     offsetIdx);
-                Struct_140c4ca40* fmtPtr = (Struct_140c4ca40*)sub_140c52bd0(
+                Struct_140c4ca40* fmtPtr = (Struct_140c4ca40*)hkaSplineCompressedAnimation_getBlockData(
                     (unsigned long long)this->data.data,
                     (char*)this->blockOffsets.data,
                     blockIdx,

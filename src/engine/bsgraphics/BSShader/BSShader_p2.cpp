@@ -30,7 +30,7 @@ struct Struct_141579120_bucket {
 }
 extern "C" char DAT_143331f40[];
 extern "C" void MemoryManager_FreeRequest(void* cs, void* p);  // 14100fe80
-extern "C" long long sub_141010250(void* cs, void* p);
+extern "C" long long BSGraphics_Renderer_DestroyPixelShader(void* cs, void* p);  // 141010250
 extern "C" void sub_14100fee0(void*, void*);
 extern "C" void BSGraphics_SetPixelShader(void*, void*);  // 141010290
 
@@ -67,7 +67,7 @@ void BSShader::DeleteShaders() {
             do {
                 --pixelRemaining;
                 if (((Struct_BSShader_pixelShaders_entries*)pixelSlots)->unk08) {
-                    sub_141010250(BSGraphics_gRenderer, pixelSlots[0]);
+                    BSGraphics_Renderer_DestroyPixelShader(BSGraphics_gRenderer, pixelSlots[0]);
                     ((Struct_BSShader_pixelShaders_entries*)pixelSlots)->unk08 = 0;
                 }
                 pixelSlots += 2;

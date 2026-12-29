@@ -1,4 +1,4 @@
-// name: ClearNodeChain  // src: GUESS (confidence: low) (iterates head chain via +8 next pointer, deletes each node, zeroes head and count-like field)
+// name: BSSimpleList::~BSSimpleList  // src: GUESS (confidence: medium) (deletes all following nodes and clears the item; run before each list node is freed)
 // sub_140222900 -- intrusive list clear: unlink each node (next at +8), delete the node chain head through the recursive node
 // dtor (this function) + sized free of 0x10, then reset.
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c

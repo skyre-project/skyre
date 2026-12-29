@@ -6,7 +6,7 @@
 extern "C" long long* BSPlatform_InitContentCatalog(void* a1);  // 140a6a810
 extern "C" long long sub_140a6aac0(void* a1, void* a2, unsigned char a3, unsigned char a4, bool a5);
 extern "C" void sub_140a6ae80(void* a1, void* a2);
-extern "C" long long sub_140a6a940(void* a1);
+extern "C" long long RefreshActivePlugins(void* a1);  // 140a6a940
 
 extern "C" long long sub_140a68250(Struct_140a6aac0* self /* src: GUESS (medium) */, clib::BSTArray<void>* items /* src: GUESS (low) */, clib::BSTArray<void>* others /* src: GUESS (low) */) {
     u64 otherIdx;  // src: GUESS (low)
@@ -23,5 +23,5 @@ extern "C" long long sub_140a68250(Struct_140a6aac0* self /* src: GUESS (medium)
             otherIdx = (unsigned int)(otherIdx + 1);
         } while ((unsigned int)otherIdx < others->size);
     }
-    return sub_140a6a940(self);
+    return RefreshActivePlugins(self);
 }

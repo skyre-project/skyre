@@ -1,4 +1,4 @@
-// name: hkbWorld::setCharacterPoses  // src: GUESS (confidence: low) (called by two methods of hkbWorld; gives each character the pose its behaviour put out)
+// name: hkbWorld::copyPoseToCharacters  // src: GUESS (confidence: high) (hands generator outputs to the characters between scene modifiers and shared events; library declares it)
 // Gives each character the position and the pose that its behaviour put out.
 #include "types/hkbCharacter.h"
 #include "types/hkbCharacterSetup.h"
@@ -21,6 +21,6 @@ extern "C" void sub_140adb1f0(WorldFields* self, const hkbContext* contexts, con
         havok::Tracks* tracks = outputs[i].tracks;
         const int numBones = tracks->NumPoseTransforms();
         const clib::hkQsTransformf* pose = tracks->Pose();
-        hkbGeneratorOutput_CopyPoseFillMissing(pose, numBones, skeleton, nullptr, hkbCharacter_accessPoseLocal(character));
+        hkbLodUtils_initPoseFromPartialPoseLocal(pose, numBones, skeleton, nullptr, hkbCharacter_accessPoseLocal(character));
     }
 }

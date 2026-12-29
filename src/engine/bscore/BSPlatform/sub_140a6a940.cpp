@@ -1,4 +1,4 @@
-// name: PluginList::RefreshActivePlugins  // src: GUESS (confidence: low) (collects matched entries into a BSTArray, then calls WritePluginsFile on it; exact owner class is a )
+// name: RefreshActivePlugins  // src: GUESS (confidence: medium) (sets each entry's TESFile checked state, writes the plugins file, sorts the load order and refreshes the marketplace menu)
 // sub_140a6a940: collect matching per-entry objects into a BSTArray, then release temporaries.
 // The array is ONE BSTArray object at [rsp+0x38]: {data +0, capacity +8, size +0x10} (retail passes &arr to the
 // allocator functor / sub_1401c0550 / sub_140ce0ed0 / sub_140ce0f30 and &arr.size = [rsp+0x48] to
@@ -51,7 +51,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" long long BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
-extern "C" char sub_140a77390(void* a1, char a2);
+extern "C" char SetContentEntryEnabled(void* a1, char a2);  // 140a77390
 extern "C" void TESDataHandler_SortFilesByLoadOrder(void* a);  // 140a77130
 extern "C" void sub_14057f8e0();
 
@@ -73,7 +73,7 @@ extern "C" long long sub_140a6a940(char* owner /* src: GUESS (high) */) {
                 flag = 0;
             else
                 flag = 1;
-            sub_140a77390(entry, flag);
+            SetContentEntryEnabled(entry, flag);
             TESFile_SetChecked(match, (void*)entry->unkA9);
             allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             allocFunctor[1] = &arr;

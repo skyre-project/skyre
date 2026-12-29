@@ -247,7 +247,7 @@ typedef long long (*VF)(...);
 extern "C" long _tls_index;
 extern "C" long long ExtraDataList_GetWaterLightRefs_6cfd0(long long*);  // 14016cfd0
 extern "C" float sub_140300250(long long*);
-extern "C" void sub_1401e6230(long long*, int);
+extern "C" void TESForm_SetFireOff(long long*, int);  // 1401e6230
 extern "C" float TESObjectREFR_GetFOV(long long*);  // 1402fff70
 extern "C" float TESObjectREFR_GetRadius(long long*);  // 1402ffd70
 extern "C" void TESObjectLIGH_StopParticlesRecursive(void* node);  // 140274ae0
@@ -658,7 +658,7 @@ long long* TESObjectLIGH::GenDynamic(long long* ref /* src: GUESS (medium) */, l
           (radius = TESObjectREFR_GetRelevantWaterHeight(ref),
            ((Struct_140274390_ref*)ref)->unk5C <= radius && radius != ((Struct_140274390_ref*)ref)->unk5C)))) {
         if (extraDataPayload->unk1A == '\x1f' && (hasAddonNodes = TESObjectREFR::HasAddonNodes((BSFadeNode*)parentNode), hasAddonNodes != '\0'))
-            sub_1401e6230(ref, 1);
+            TESForm_SetFireOff(ref, 1);
         if ((((Struct_140274390_ref*)ref)->unk10 >> 7 & 1) != 0) {
             Struct_140274390_t* t = (Struct_140274390_t*)FixedStrings_GetSingleton();
             t = (Struct_140274390_t*)BSUtilities_GetObjectByName(parentNode, (long long)&t->unk218, 1);

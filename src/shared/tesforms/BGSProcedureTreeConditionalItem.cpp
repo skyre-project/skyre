@@ -20,7 +20,7 @@ struct Node_140458ef0;
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char TESCondition_LoadCompact(void* self, TESFile* other);  // 1404a6980
 typedef unsigned long long u64;
-extern "C" void* sub_14045adc0(void);  // 14045adc0
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" unsigned long long BSTScatterTable_Lookup_5d070(void* self, void* keyPtr);  // 14045d070
 
 // sub_140456f60  name: BGSProcedureTreeConditionalItem::~BGSProcedureTreeConditionalItem  // src: EXE (stores the vtables BGSProcedureTreeConditionalItem -> IProcedureTreeItem into its object in this order (RTTI))
@@ -58,7 +58,7 @@ void BGSProcedureTreeConditionalItem::Load(TESFile* mod /* src: COMMONLIB (vtabl
 unsigned long long BGSProcedureTreeConditionalItem::CreateExecState() {
     SKD_FN(14048a370);
     u64* keyPtr = (u64*)((void* (*)(char*))(*(const BGSProcedureTreeConditionalItem_vtbl**)(this))->QType)((char*)this);  // src: GUESS (medium)
-    Opaque_14048a370_manager* manager = (Opaque_14048a370_manager*)sub_14045adc0();  // src: GUESS (low)
+    Opaque_14048a370_manager* manager = (Opaque_14048a370_manager*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
     u64 lookupResult = BSTScatterTable_Lookup_5d070(manager, keyPtr);  // src: GUESS (medium)
     // A nonzero lookup hit is dispatched through vtable slot 1 of the result.
     if (lookupResult)

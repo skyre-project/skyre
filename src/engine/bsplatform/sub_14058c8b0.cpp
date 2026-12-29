@@ -1,4 +1,4 @@
-// name: GetOrCreateKeyedObject  // src: GUESS (confidence: low) (looks up a keyed cache from a1's int pair and name strings; on miss allocates 0xF8 object and regist)
+// name: MarketplaceContentCollection::GetOrCreate  // src: GUESS (confidence: high) (looks the collection up by id and updates it, else constructs one and inserts it in the map)
 // sub_14058c8b0: keyed lookup of an object from a1's fields; on miss, allocates a 0x48-byte record, copies a name and registers it.
 #include "types/MarketplaceContent.h"
 #include "types/MemoryManager.h"
@@ -35,7 +35,7 @@ extern "C" unsigned long long MemoryManager_AllocAligned_0ec50(unsigned long lon
 #include "global_names.h"  // global names
 struct MarketplaceContent;
 struct MemoryManager;
-extern "C" MarketplaceContent* sub_1405869a0(void* obj);
+extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void* crt_Tree_Insert_nohint(void* g, void* out, bool flags, void* str, void* obj);  // 14058e5b0
@@ -88,7 +88,7 @@ extern "C" long long sub_14058c8b0(Struct_140588720* item /* src: GUESS (low) */
     char* secondText = str_Empty_19;
     if (self_->unkC8) secondText = (char*)self_->unkC8;
     BSString_Set_0d710(&Src, secondText, 0);
-    MarketplaceContent* found = sub_1405869a0(&keyRec);  // src: GUESS (medium) (cache hit object or null)
+    MarketplaceContent* found = FindMarketplaceContent(&keyRec);  // src: GUESS (medium) (cache hit object or null)
     BSPlatform_ContentId_dtor(&keyRec);
     if (found) {
         ((void (*)(void*, void*))(*(MarketplaceContent_vtbl**)found)->vf7)(found, item);

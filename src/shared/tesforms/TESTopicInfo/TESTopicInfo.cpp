@@ -60,8 +60,8 @@ struct BSStringPool__Entry;
 extern "C" char* TESCondition_ctor(char* a);  // 1404a67f0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" void sub_1403f5a10(TESTopicInfo* self, void* arg2);
-extern "C" void TESTopicInfo_UpdateInfoLookupEntry(TESTopicInfo* self, void* arg2);  // 1403f5b80
+extern "C" void TESTopicInfo_SetSpeaker(TESTopicInfo* self, void* arg2);  // 1403f5a10
+extern "C" void TESTopicInfo_SetWalkAwayTopic(TESTopicInfo* self, void* arg2);  // 1403f5b80
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 struct Node;
@@ -264,8 +264,8 @@ TESTopicInfo* TESTopicInfo::Construct() {
         }
     }
 LABEL_16:
-    sub_1403f5a10(this, 0);
-    this->UpdateInfoLookupEntry(0);
+    TESTopicInfo_SetSpeaker(this, 0);
+    this->SetWalkAwayTopic(0);
     return this;
 }
 
@@ -388,7 +388,7 @@ bool TESTopicInfo::Load(TESFile* mod) {
             ReadID(mod, quest);  // only checked, like the next info's
             TESForm_AddCompileIndex(&quest, mod);
             break;
-        case Tag("ANAM"): sub_1403f5a10(this, AsForm(Read<uint32_t>(mod))); break;  // who says it
+        case Tag("ANAM"): TESTopicInfo_SetSpeaker(this, AsForm(Read<uint32_t>(mod))); break;  // who says it
         case Tag("CNAM"): mod->ReadData(&this->favorLevel, 1); break;
         case Tag("DNAM"): ReadFormID(mod, this->dataInfo); break;
         case Tag("ENAM"): ReadData(mod, this->data); break;
@@ -402,7 +402,7 @@ bool TESTopicInfo::Load(TESFile* mod) {
             if (previousInfo) TESForm_AddCompileIndex(&previousInfo, mod);
             break;
         case Tag("RNAM"): ReadPrompt(this, mod); break;
-        case Tag("TWAT"): TESTopicInfo_UpdateInfoLookupEntry(this, AsForm(Read<uint32_t>(mod))); break;  // the info after a walk away
+        case Tag("TWAT"): TESTopicInfo_SetWalkAwayTopic(this, AsForm(Read<uint32_t>(mod))); break;  // the info after a walk away
         case Tag("TCLT"):
             if (const uint32_t topic = Read<uint32_t>(mod)) AddLink(this, topic);
             break;
@@ -597,7 +597,7 @@ void TESTopicInfo::InitItemImpl() {
             cachedPtr = RTDynamicCast_a97da(form2, 0, desc_1420db9f8, desc_1420de3d0, 0);  // src: GUESS (low)
         }
         if (cachedPtr)
-            sub_1403f5a10(this, cachedPtr);
+            TESTopicInfo_SetSpeaker(this, cachedPtr);
     }
 
     if ((&this->objConditions) != nullptr)
@@ -631,7 +631,7 @@ LABEL_83:
             cachedPtr2 = RTDynamicCast_a97da(form3, 0, desc_1420db9f8, desc_1420de338, 0);  // src: GUESS (low)
         }
         if (cachedPtr2)
-            this->UpdateInfoLookupEntry((unsigned long long)cachedPtr2);
+            this->SetWalkAwayTopic((unsigned long long)cachedPtr2);
     }
 
     TESForm_SetInitialized((char*)this, (char*)1);

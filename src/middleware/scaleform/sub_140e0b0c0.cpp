@@ -10,7 +10,7 @@
 
 extern "C" void GFxLogBase_LogParse_2b8b0(void*, void*, ...);  // 140d2b8b0
 extern "C" unsigned short GFxLoadProcess_ReadU16(char* self);  // 140d4faa0
-extern "C" unsigned long long sub_140df9620(char* a, char* b);
+extern "C" unsigned long long GFxLoadStates_GetBindImageCreator(char* a, char* b);  // 140df9620
 extern "C" void GFxStream_SyncFileStream(GFxStream* p);  // 140d79d80
 extern "C" GMemoryHeap* GFxMovieDataDef_LoadTaskData_GetImageHeap(void* p);  // 140d80510
 extern "C" void GFxLogBase_GFxLoadProcess_LogError(void* p, const char* s);  // 140e0ebb0
@@ -31,7 +31,7 @@ extern "C" void sub_140e0b0c0(GFxSwfLoadContext* self /* src: GUESS (high) */) {
     char* loader = (char*)owner->unk48;  // src: GUESS (low)
     if (loader) {
         void* dataSource;  // src: GUESS (low)
-        if (sub_140df9620((char*)owner, (char*)(unsigned long long)self->unk340))
+        if (GFxLoadStates_GetBindImageCreator((char*)owner, (char*)(unsigned long long)self->unk340))
             dataSource = GMemory_pGlobalHeap;
         else
             dataSource = GFxMovieDataDef_LoadTaskData_GetImageHeap(self->inputStream);

@@ -38,7 +38,7 @@ extern "C" long long BSNavmesh_ComputeTriangleZForLocation(BSNavmesh* p1, unsign
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" char* BSPathingLocation_ctor_b6900(void* self, void* key, void* h, unsigned short w);  // 1411b6900
-extern "C" bool sub_14086c310(void* p1, void* p2, void* p3, void* p4);
+extern "C" bool NavmeshStraightLineRayCast(void* p1, void* p2, void* p3, void* p4);  // 14086c310
 
 namespace {
 // 0x28 navmesh hit {mesh p; u16 poly w @8; u32 edge @0x10; point @0x18}: sub_14086c310 writes all of it; retail
@@ -96,7 +96,7 @@ extern "C" char sub_14086d2f0(Struct_14086d2f0_self* self /* src: GUESS (medium)
         ptzRef = 0;
         args[0] = &meshKey;
         args[1] = keyArg;
-        hit = sub_14086c310(args, keyBuf, (void*)ctx, &out);  // src: GUESS (low)
+        hit = NavmeshStraightLineRayCast(args, keyBuf, (void*)ctx, &out);  // src: GUESS (low)
         if (!hit)
             BSNavmesh_ComputeTriangleZForLocation((BSNavmesh*)out.p, out.w, &ptRef, &ptzRef);
         unsigned long long h = BSNavmesh_QNavmeshInfo((char*)out.p);  // src: GUESS (low) hash of mesh

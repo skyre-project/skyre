@@ -15,9 +15,9 @@ struct Opaque_14060cfd0_keyCopy;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void* BSString_Append_497e0(void* param_1_, const char* param_2);  // 1401497e0
-extern "C" bool sub_14159a1f0(void* String2);
-extern "C" unsigned char sub_14159a0a0(const char* String1);
-extern "C" void* sub_1406041b0(void* a1, const char* a2);
+extern "C" bool BSGameDataSystemUtility_IsDLCMasterFile(void* String2);  // 14159a1f0
+extern "C" unsigned char BSGameDataSystemUtility_IsCCFile(const char* String1);  // 14159a0a0
+extern "C" void* GetCreationClubContentId(void* a1, const char* a2);  // 1406041b0
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void* BSPlatform_AddNameValueEntry_08580(InstalledContent* a1, const char* a2, const char* a3);  // 140608580
@@ -70,7 +70,7 @@ extern "C" int sub_14060cfd0(char*** catalog /* src: GUESS (medium) */, char* da
             BSString_Set_0d710(&master, g_pszSkyrim, 0);
             BSString_Append_497e0(&master, ".esm");
             isMaster = !_stricmp(baseName, master.data ? master.data : Default);
-            if (!isMaster) inBuiltin = sub_14159a1f0(baseName);
+            if (!isMaster) inBuiltin = BSGameDataSystemUtility_IsDLCMasterFile(baseName);
         }
         if (!isMaster && !inBuiltin) {
             const char* lookupName = name.data ? name.data : Default;  // src: GUESS (medium)
@@ -80,10 +80,10 @@ extern "C" int sub_14060cfd0(char*** catalog /* src: GUESS (medium) */, char* da
                     const char* nameForBase = name.data ? name.data : Default;  // src: GUESS (medium)
                     char* sepSlash = (char*)strrchr(nameForBase, '/');  // src: GUESS (high)
                     char* fileBase = sepSlash ? sepSlash + 1 : (char*)nameForBase;  // src: GUESS (medium)
-                    if (sub_14159a0a0(fileBase)) {
+                    if (BSGameDataSystemUtility_IsCCFile(fileBase)) {
                         KGuard k;  // src: GUESS (low) guard for the copied key
                         char keyBuf[0x30];  // src: GUESS (low) copied key storage
-                        sub_1406041b0(k.d, path.data ? path.data : Default);
+                        GetCreationClubContentId(k.d, path.data ? path.data : Default);
                         Opaque_14060cfd0_keyCopy* keyCopy = (Opaque_14060cfd0_keyCopy*)BSPlatform_ContentId_ContentId_Copy(keyBuf, k.d);  // src: GUESS (low)
                         sub_140608470((InstalledContent*)**catalog, name.data ? name.data : Default, path.data ? path.data : Default, keyCopy);
                     } else {

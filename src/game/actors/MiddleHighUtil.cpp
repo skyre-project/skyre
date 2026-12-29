@@ -52,7 +52,7 @@ struct Struct_140733ff0_cur {
 };
 static_assert(sizeof(Struct_140733ff0_cur) == 0x48, "Struct_140733ff0_cur layout");
 }
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" unsigned int sub_14023e490(void* a, void* b, void* c);
 extern "C" void ObjectEquipParams_SaveGame(void* a, BGSSaveGameBuffer* b);  // 1406dbfe0
 namespace {
@@ -119,7 +119,7 @@ static_assert(sizeof(Struct_1407341d0_listHead) == 0x8, "Struct_1407341d0_listHe
 extern "C" Actor* BGSLoadFormData_GetActor(void* s);  // 140637520
 extern "C" char QueuedItem_QueueFiles(void* a1, Actor* a2);  // 140734400
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 
 // sub_14071a600  name: MiddleHighUtil::ClearReservation  // src: FO4_PDB (?ClearReservation@MiddleHighUtil@@YAXAEAVAIProcess@@AEAUMiddleHighProcessData@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // static
@@ -165,7 +165,7 @@ unsigned MiddleHighUtil::SaveQueuedItems(void* node__p, BGSSaveGameBuffer* buf /
         unsigned lookupResult = 0xFFFFFFFF;  // src: GUESS (medium) -1 when no lookup happens
         if (cur->unk10) {
             if (actor) {
-                InventoryChanges* extra = (InventoryChanges*)ExtraDataList_GetSeedIndex(&actor->extraList);  // src: GUESS (medium) ExtraDataList of actor
+                InventoryChanges* extra = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&actor->extraList);  // src: GUESS (medium) ExtraDataList of actor
                 if (extra)
                     lookupResult = sub_14023e490(extra, (void*)cur->unk08, (void*)cur->unk10);
             }

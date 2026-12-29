@@ -22,11 +22,11 @@ static_assert(offsetof(Struct_14133cb80_paged, params) == 0x48, "Struct_14133cb8
 extern "C" char DAT_141aefe70[];  // FunctionImpl<...ListBundlesResponse...>::CopyableCallable<lambda>
 extern "C" char vtbl_141aef698[];  // bnet::Callback<bnet::UniquePtr<bnet::Mods::ListBundlesResponse>,bnet::HttpResponseInfo>
 extern "C" void DestroyObject_3b790(void* callable);  // 14133b790: destroys the lambda in its buffer
-extern "C" bnet::AsyncOperationProxy* sub_1412e6530(bnet::AsyncOperationProxy* result, void* client, Struct_14133cb80_params* params,
+extern "C" bnet::AsyncOperationProxy* bnet_Mods_SearchPlayerBundles(bnet::AsyncOperationProxy* result, void* client, Struct_14133cb80_params* params,
                                                     bnet::Callback<bnet::OwnedPointer>* callback);  // bnet::Mods::SearchPlayerBundles
 
 extern "C" unsigned long long sub_14133cb80(content_search::Shared<Struct_14133cb80_paged>* search /* src: GUESS (high) */) {
-    static constexpr content_search::PageRequest<Struct_14133cb80_paged> kRequest = {bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_64, DestroyObject_3b790, vtbl_141aef698, sub_1412e6530,
+    static constexpr content_search::PageRequest<Struct_14133cb80_paged> kRequest = {bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_64, DestroyObject_3b790, vtbl_141aef698, bnet_Mods_SearchPlayerBundles,
                                                                                      "bnet::Mods::SearchPlayerBundles"};
     return content_search::RequestPage(kRequest, search);
 }

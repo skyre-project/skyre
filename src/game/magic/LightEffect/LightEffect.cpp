@@ -47,7 +47,7 @@ extern "C" int DAT_14369a278;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140cde250
 namespace {
 struct TagScope {
@@ -63,11 +63,11 @@ struct NiAVObject;
 struct NiLight;
 struct TESObjectLIGH;
 struct TESObjectREFR;
-extern "C" NiLight* TESObjectLIGH_GenDynamic(TESObjectLIGH* param_1, TESObjectREFR* param_2, NiAVObject* param_3, unsigned char param_4, char param_5, char param_6);
+extern "C" NiLight* TESObjectLIGH_GenDynamic(TESObjectLIGH* param_1, TESObjectREFR* param_2, NiAVObject* param_3, unsigned char param_4, char param_5, char param_6);  // 140274390
 extern "C" void* sub_1402e76f0(void* a);
-extern "C" EffectSetting* ActiveEffect_QEffectSetting(ActiveEffect* a);
-extern "C" NiAVObject* FindAttachNode(LightEffect* a, NiAVObject* b);
-extern "C" void* sub_1405c9ab0(void* a, void* b);
+extern "C" EffectSetting* ActiveEffect_QEffectSetting(ActiveEffect* a);  // 1405bb090
+extern "C" NiAVObject* FindAttachNode(LightEffect* a, NiAVObject* b);  // 1405c9cb0
+extern "C" void* NiPointer_NiRefObject_assign_c9ab0(void* a, void* b);  // 1405c9ab0
 extern "C" int DAT_1420ab150;
 extern "C" int DAT_143211450;
 // Opaque_1405c9810_formPtr: an object the code only passes on; src: SHAPE (class not known)
@@ -250,7 +250,7 @@ void LightEffect::AttachLight() {
                         NiNode* attachParent = (NiNode*)FindAttachNode(this, attachNode);  // src: GUESS (low)
                         if (attachParent) {
                             NiPointLight* dynLight = (NiPointLight*)TESObjectLIGH_GenDynamic((TESObjectLIGH*)baseForm, actor, attachParent, 1, 1, 0);  // src: GUESS (medium) result of TESObjectLIGH::GenDynamic
-                            sub_1405c9ab0(&this->light, dynLight);
+                            NiPointer_NiRefObject_assign_c9ab0(&this->light, dynLight);
                             actor->SetSpellEffectLight(self->light);
                             ++LightEffect_iLightCount;
                         }
@@ -290,7 +290,7 @@ void LightEffect::AttachBestLightEffect(MagicTarget* effect /* src: GUESS (mediu
                             NiNode* attachNode = (NiNode*)FindAttachNode((LightEffect*)hit, niNode);  // src: GUESS (low)
                             if (attachNode) {
                                 NiPointLight* lightObj = (NiPointLight*)lightForm->GenDynamic((long long*)target, (long long*)attachNode, 1, 1, 0);  // src: GUESS (medium)
-                                sub_1405c9ab0(&hit->unk90, lightObj);
+                                NiPointer_NiRefObject_assign_c9ab0(&hit->unk90, lightObj);
                                 target->SetSpellEffectLight((NiPointLight*)hit->unk90);
                                 ++LightEffect_iLightCount;
                             }

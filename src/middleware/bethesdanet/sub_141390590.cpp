@@ -22,7 +22,7 @@ struct StreamHolder {
     Argument* unk08;                    // 08
     Stream* stream;                     // 10
 };
-extern "C" void* sub_141305380(void* session);  // the connection of a session
+extern "C" void* bnet_UserRegistry_FindKey(void* session);  // 141305380: the connection of a session
 
 extern "C" StreamHolder* sub_141390590(StreamHolder* self, msvc::SharedPointer* session, Argument* unk1, Argument* const* unk2, Factory* factory) {
     self->unk00 = unk1;
@@ -30,7 +30,7 @@ extern "C" StreamHolder* sub_141390590(StreamHolder* self, msvc::SharedPointer* 
     factory->vtbl->MakeStream(factory, &self->stream);
     Stream* stream = self->stream;
     auto open = stream->vtbl->Open;
-    open(stream, sub_141305380(session->object), unk1);
+    open(stream, bnet_UserRegistry_FindKey(session->object), unk1);
     if (session->count)
         session->count->Release();
     return self;

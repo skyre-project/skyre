@@ -12,17 +12,17 @@ struct SkyArr32 {
     unsigned long long size;
     unsigned long long cap;
 };
-extern "C" void sub_140dd70b0(void* p, unsigned long long n);
-extern "C" void sub_140ddb050(void* self, void* self2, unsigned long long newcap);
+extern "C" void GConstructorMov_GFxButtonAction_DestructArray(void* p, unsigned long long n);  // 140dd70b0
+extern "C" void GArrayDataBase_GFxButtonAction_Reserve(void* self, void* self2, unsigned long long newcap);  // 140ddb050
 extern "C" void sub_140ddb190(SkyArr32* a, unsigned long long n) {
     unsigned long long sz = a->size;
     if (n < sz) {
-        sub_140dd70b0((char*)&((Struct_140ddb190_data_el*)a->data)[n], sz - n);
+        GConstructorMov_GFxButtonAction_DestructArray((char*)&((Struct_140ddb190_data_el*)a->data)[n], sz - n);
         if (n < (a->cap >> 1)) {
-            sub_140ddb050(a, a, n);
+            GArrayDataBase_GFxButtonAction_Reserve(a, a, n);
         }
     } else if (n >= a->cap) {
-        sub_140ddb050(a, a, n + (n >> 2));
+        GArrayDataBase_GFxButtonAction_Reserve(a, a, n + (n >> 2));
     }
     a->size = n;
     if (n > sz) {

@@ -1,4 +1,4 @@
-// name: BSShaderAccumulator::InitializeFromContext  // src: GUESS (confidence: low) (copies scalar state from a2 into a1, dedups and sorts shader entries, rebuilds pass arrays)
+// name: BSPlatform::BSUserContent::CopyFromContentDetails  // src: GUESS (confidence: medium) (copies the common mod fields, then images, release notes and platforms of the detailed answer; constructor calls it)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14125e910 — initializes shader/pass descriptors, deduplicates & sorts entries, and populates pass arrays
 #include <stdint.h>
@@ -145,7 +145,7 @@ extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 
 extern "C" void* std_shared_ptr_assign_8eec0(void** a1, void** a2);  // 14058eec0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" bool sub_140ce7e10(unsigned int* a1, int a2, const char* a3, __int64 aw4);
+extern "C" bool SetContentVersion(unsigned int* a1, int a2, const char* a3, __int64 aw4);  // 140ce7e10
 extern "C" bool sub_140ce8220(char* a);
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, void* b);  // 14125ac30
 extern "C" char* BSPlatform_ContentId_GetText(char* a);  // 14125b070
@@ -155,7 +155,7 @@ extern "C" void std_Sort_unchecked_681b0(void* first, void* last, int64_t diff, 
 extern "C" void sub_1412698d0(void* a1, void* a2);
 extern "C" void sub_14126cd50(void* a1, void* a2);
 extern "C" long long std_vector_dtor_6e7a0(char* a1);  // 14126e7a0
-extern "C" void sub_14126eab0(char* a1);
+extern "C" void bnet_Mods_ContentBase_dtor(char* a1);  // 14126eab0
 extern "C" void bnet_AccountRecord_dtor(char* self) noexcept;  // 14126ee30
 extern "C" __int64 std_vector_dtor_73d50(__int64* a1);  // 141273d50
 extern "C" __int64 std_vector_dtor_73e60(char* a1);  // 141273e60
@@ -166,7 +166,7 @@ extern "C" void bnet_FixedVector_clear_74840(char* a1);  // 141274840
 extern "C" void GetDownloadInfo_920f0(void* a1, void* a2, int* a3, void* a4, void** a5);  // 1412920f0
 extern "C" void** BSPlatform_ContentVersion_Make(void** a1, Rec* a2, void* a3);  // 141296e60
 extern "C" void sub_141298320(void* a1, void* a2);
-extern "C" unsigned sub_1412b4530(uint64_t a1);
+extern "C" unsigned BSPlatform_GetPlatformFlag(uint64_t a1);  // 1412b4530
 extern "C" void** BSTSmartPointer_assign_MakeShared(void** a1, long long a2);  // 1412ea760
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
@@ -285,7 +285,7 @@ extern "C" void sub_14125e910(char* object /* src: GUESS (low) */, Struct_14125e
 
     for (; srcCursor != j; curSrcCursor = srcCursor) {
         uint64_t category = *srcCursor;
-        categoryFlag = sub_1412b4530(category);
+        categoryFlag = BSPlatform_GetPlatformFlag(category);
         if (category >= 0xC)
             std_vector_Xlen_74340(big.v64);
         const char** first = big.v64[category].first;
@@ -362,7 +362,7 @@ extern "C" void sub_14125e910(char* object /* src: GUESS (low) */, Struct_14125e
                     const char* unk38 = (const char*)entryRecord->unk38;
                     if (!unk38)
                         unk38 = str_Empty_19;
-                    sub_140ce7e10((unsigned int*)&curObject->unk98, entryRecord->unk78, unk38, 0);
+                    SetContentVersion((unsigned int*)&curObject->unk98, entryRecord->unk78, unk38, 0);
                 }
                 release_ref(found.ref);
                 first += 0x39;
@@ -380,6 +380,6 @@ extern "C" void sub_14125e910(char* object /* src: GUESS (low) */, Struct_14125e
     bnet_FixedVector_clear_74700(big.v62);
     std_vector_dtor_73e60(big.v62);
     bnet_AccountRecord_dtor(big.v61);
-    sub_14126eab0(big.v56);
+    bnet_Mods_ContentBase_dtor(big.v56);
     GetDownloadInfo_920f0(source, &curObject->unk88, (int*)&curObject->unk98, &curObject->unkB0, (void**)&curObject->unk138);
 }

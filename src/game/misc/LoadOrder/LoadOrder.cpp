@@ -26,16 +26,16 @@ struct Opaque_1415f6b90_lastEntry;
 // Opaque_1415c1cc0_extraArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415c1cc0_extraArg;
 
-extern "C" void sub_1415c1c10(unsigned code);
-extern "C" void sub_1415c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
-extern "C" void sub_1415e5a00(char* self, unsigned char flag);
+extern "C" void SendMarketplaceEvent(unsigned code);  // 1415c1c10
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
+extern "C" void UI_bottomBar_SetButtonsEnabled(char* self, unsigned char flag);  // 1415e5a00
 extern "C" void ScrollBar_ScrollToNextStep(void* a1);  // 1415ea640
-extern "C" void sub_1415ea740(DescriptionBox* a1);
+extern "C" void DescriptionBox_ScrollUp(DescriptionBox* a1);  // 1415ea740
 extern "C" void ScrollBar_StepForward(void* a1);  // 1415ea7d0
 extern "C" void I_detailsPage_StepToPrevIndex(DescriptionBox* a1);  // 1415ea900
-extern "C" unsigned long long sub_1415ee420(const void** a1, int a2, long long a3, char a4);
+extern "C" unsigned long long UIPageManager_NavigateToPage_ee420(const void** a1, int a2, long long a3, char a4);  // 1415ee420
 extern "C" void LoadOrderMenu_ShowDeleteConfirmPrompt(void* a1);  // 1415f61f0
-extern "C" void sub_1415f88c0(LoadOrder* a1);
+extern "C" void LoadOrder_ApplyIfChanged(LoadOrder* a1);  // 1415f88c0
 extern "C" void LoadOrder_RefreshList(LoadOrder* self);  // 1415f8a10
 namespace {
 // reads and clears a one-shot input flag byte
@@ -46,7 +46,7 @@ __forceinline bool consumeFlag(char* base, int offset) {
 }
 
 __forceinline void playSound(unsigned code, const char* sound) {
-    ((void (*)(unsigned, const char*))sub_1415c1cc0)(code, sound);
+    ((void (*)(unsigned, const char*))SendMarketplaceEvent_c1cc0)(code, sound);
 }
 }
 extern "C" char DAT_141b59e38[];
@@ -106,7 +106,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
-extern "C" long long* sub_1415e49d0(long long* out, unsigned a, long long* b, unsigned c);
+extern "C" long long* MarketplaceEvent_make_EventHandler(long long* out, unsigned a, long long* b, unsigned c);  // 1415e49d0
 extern "C" void* UI_element_ctor_e7a50(void* self, void* parent, unsigned arg3, const float* rect);  // 1415e7a50
 namespace {
 
@@ -214,7 +214,7 @@ __forceinline void RegisterDirectListener(
     fn.obj = self;
     fn.self = &fn;
 
-    Elem16* res = (Elem16*)sub_1415e49d0((long long*)&sharedTmp, eventType, (long long*)&fn, 0);
+    Elem16* res = (Elem16*)MarketplaceEvent_make_EventHandler((long long*)&sharedTmp, eventType, (long long*)&fn, 0);
     BSTArray_EmplaceMove(vec, res);
     if (sharedTmp.cb)
         SharedPtrControlBlock_Decref(sharedTmp.cb);
@@ -245,7 +245,7 @@ static_assert(sizeof(Struct_1415f88c0_keyB) == 0x8, "Struct_1415f88c0_keyB layou
 }
 extern "C" void DestroyElementVector(void* p /* src: GUESS (medium) record array to destroy */);  // 14011d100
 extern "C" void ListMenu_RebuildEntryList(void* v /* src: GUESS (medium) output vector */);  // 1415e1400
-extern "C" void sub_1415e14c0(void* p /* src: GUESS (medium) record array to release */);
+extern "C" void SubmitLoadOrder(void* p /* src: GUESS (medium) record array to release */);  // 1415e14c0
 extern "C" void* LoadOrderBox_BuildEntryNameList(LoadOrderBox* a /* src: GUESS (low) source handle */, void* out /* src: GUESS (medium) output record array */);  // 1416032b0
 extern "C" int crt_memcmp(const void* a /* src: GUESS (low) key A */, const void* b /* src: GUESS (low) key B */, unsigned long long n /* src: GUESS (low) key length */);  // 1415a9804
 // 1415a9804
@@ -468,12 +468,12 @@ void LoadOrder::ProcessInput(Struct_1415f6730* inputState /* src: GUESS (medium)
             this->ToggleModEnabled();
         }
         if (consumeFlag((char*)inputState, 0x178)) {
-            sub_1415f88c0(this);
+            LoadOrder_ApplyIfChanged(this);
             playSound(3, "UIMenuCancel");
             int** items = (int**)this->unk60;  // src: GUESS (low)
             s64 count = items[1] - items[0];  // src: GUESS (low) [retyped count -> s64: GUESS (confidence: low), read off the code]
             int val = (count > 1) ? items[0][count - 2] : 0;  // src: GUESS (low)
-            sub_1415ee420((const void**)items, val, 0, 1);
+            UIPageManager_NavigateToPage_ee420((const void**)items, val, 0, 1);
         }
         if (consumeFlag((char*)inputState, 0x38)) {
             inputState->unk1F0 = false;
@@ -485,22 +485,22 @@ void LoadOrder::ProcessInput(Struct_1415f6730* inputState /* src: GUESS (medium)
             LoadOrderMenu_ShowDeleteConfirmPrompt(this);
         }
         if (consumeFlag((char*)inputState, 0x114)) {
-            sub_1415e5a00((char*)this->unk58, 0);
-            sub_1415f88c0(this);
-            sub_1415ee420((const void**)this->unk60, 7, 0, 0);
+            UI_bottomBar_SetButtonsEnabled((char*)this->unk58, 0);
+            LoadOrder_ApplyIfChanged(this);
+            UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 7, 0, 0);
             playSound(3, "UIMenuOK");
         }
         if (consumeFlag((char*)inputState, 0x128)) {
             this->HandleMenuOK();
         }
         if (consumeFlag((char*)inputState, 0xB0)) {
-            sub_1415c1c10(0x4B);
+            SendMarketplaceEvent(0x4B);
             playSound(3, "UIMenuOK");
         }
         if (consumeFlag((char*)inputState, 0x1DC)) {
-            sub_1415e5a00((char*)this->unk58, 0);
-            sub_1415f88c0(this);
-            sub_1415ee420((const void**)this->unk60, 8, 0, 0);
+            UI_bottomBar_SetButtonsEnabled((char*)this->unk58, 0);
+            LoadOrder_ApplyIfChanged(this);
+            UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 8, 0, 0);
             playSound(3, "UIMenuOK");
         }
     } else {
@@ -541,7 +541,7 @@ void LoadOrder::ProcessInput(Struct_1415f6730* inputState /* src: GUESS (medium)
     while (inputState->unk08 > 0) {
         int mode = this->unk70;
         if (mode == 1) {
-            sub_1415ea740(this->unk98);
+            DescriptionBox_ScrollUp(this->unk98);
         } else if (*(bool*)&this->unk88) {
             this->loadOrderBox->SwapLastTwoEntries();
         } else if (mode == 0) {
@@ -630,7 +630,7 @@ __int64 LoadOrder::UpdateBottomBar(float timeDelta /* src: GUESS (low) */) {
         MenuPageHost* listB = this->unk60;  // src: GUESS (low)
         if (((unsigned long long)listB->entriesEnd - (unsigned long long)listB->unk90) >> 3)
             lastEntry = (Opaque_1415f6b90_lastEntry*)*(char**)((char*)listB->entriesEnd - 8);
-        sub_1415e5a00((char*)this->unk58, lastEntry == 0);
+        UI_bottomBar_SetButtonsEnabled((char*)this->unk58, lastEntry == 0);
         activeChild = (UI_bottomBar*)this->unk58;
     }
     // retail: movaps xmm1,xmm6 (xmm6 = the float parameter timeDelta)
@@ -786,9 +786,9 @@ LoadOrder* LoadOrder::Construct() {
     return this;
 }
 
-// sub_1415f88c0  name: LoadOrder::CompareMenuRecordLists  // src: GUESS (confidence: low) (element-wise compare of two 0x170-byte record arrays, key strings and flag bytes, releases both via )
+// sub_1415f88c0  name: LoadOrder::ApplyIfChanged  // src: GUESS (confidence: medium) (compares the box's entries with the current global records; rebuilds the global records only when they differ)
 // sub_1415f88c0: compares two 0x170-byte record arrays element-wise (key strings, memcmp, two flag bytes).
-void LoadOrder::CompareMenuRecordLists() {
+void LoadOrder::ApplyIfChanged() {
     SKD_FN(1415f88c0);
     int index = 0;  // src: GUESS (high) loop counter, incremented per element
     long long recordsA[3];  // src: GUESS (medium) vector-like record array
@@ -799,7 +799,7 @@ void LoadOrder::CompareMenuRecordLists() {
     Rel guardB{recordsB};  // src: GUESS (low)
     unsigned long long count = (recordsA[1] - recordsA[0]) / 0x170;  // src: GUESS (high) element count
     if (count != (unsigned long long)((recordsB[1] - recordsB[0]) / 0x170)) {
-        sub_1415e14c0(recordsA);
+        SubmitLoadOrder(recordsA);
         return;
     }
     if (count) {
@@ -814,7 +814,7 @@ void LoadOrder::CompareMenuRecordLists() {
                 keyA = *(char**)keyA;
             size_t keyLen = *(size_t*)((long long)cur - 8);  // src: GUESS (medium) key length of A record
             if (keyLen != *(size_t*)(delta + (long long)cur - 8) || crt_memcmp(keyA, keyB, keyLen) || cur->unk69 != *(unsigned char*)(delta + (long long)cur + 0x69) || cur->unk60 != *(unsigned char*)(delta + (long long)cur + 0x60)) {
-                sub_1415e14c0(recordsA);
+                SubmitLoadOrder(recordsA);
                 return;
             }
             ++index;

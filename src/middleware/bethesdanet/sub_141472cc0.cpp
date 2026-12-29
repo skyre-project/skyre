@@ -19,7 +19,7 @@ struct Struct_141472cc0_a2 {
 static_assert(sizeof(Struct_141472cc0_a2) == 0x23C, "Struct_141472cc0_a2 layout");
 }
 extern "C" void bnet_Catalog_FulfillmentItem_FulfillmentItem_Copy(void* a1, void*);  // 141472ec0
-extern "C" void sub_141263540(void* a1, void* a2);
+extern "C" void bnet_Catalog_CurrencyInfo_ctor(void* a1, void* a2);  // 141263540
 
 extern "C" void* sub_141472cc0(Struct_141472cc0_a1* self, Struct_141472cc0_a2* a2) {
     int v = a2->unk238;
@@ -28,7 +28,7 @@ extern "C" void* sub_141472cc0(Struct_141472cc0_a1* self, Struct_141472cc0_a2* a
         if (v == 0) {
             bnet_Catalog_FulfillmentItem_FulfillmentItem_Copy(self, a2);
         } else if (v == 1) {
-            sub_141263540(self, a2);
+            bnet_Catalog_CurrencyInfo_ctor(self, a2);
         }
     }
     return self;

@@ -33,7 +33,7 @@ extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int s
 extern "C" void BSGraphics_Renderer_ApplyState(void* self, char flag);  // 14100a050
 extern "C" void UI_ProcessMessages(void*);  // 141169d20
 extern "C" void UI_AdvanceMenus(void*);  // 14116aa10
-extern "C" void* sub_140992740(void);
+extern "C" void* GetConsoleCommandQueue(void);  // 140992740
 extern "C" UIMessageQueueNode* Console_ProcessConsoleCommandQueue(void*);  // 1409928f0
 extern "C" void BSGraphics_Renderer_Lock(void* a);  // 141009cf0
 extern "C" void sub_14101e2d0(void* p, char v);
@@ -77,7 +77,7 @@ char AILinearTaskThreadManager::DisplayLoadingScreen() {
         } else {
             UI_ProcessMessages(UI_pInstance);
             UI_AdvanceMenus(UI_pInstance);
-            Struct_140992a70* t = (Struct_140992a70*)sub_140992740();  // src: GUESS (low) thread-local instance for script flush
+            Struct_140992a70* t = (Struct_140992a70*)GetConsoleCommandQueue();  // src: GUESS (low) thread-local instance for script flush
             Console_ProcessConsoleCommandQueue(t);
             BSGraphics_Renderer_Lock(self);
             dataIsZero = g_DynamicResolution_Execute_int == 0;

@@ -25,7 +25,7 @@ struct Struct_140e00240_self {
 };
 static_assert(sizeof(Struct_140e00240_self) == 0x48, "Struct_140e00240_self layout");
 }
-extern "C" void sub_140d4fb80(void* p);
+extern "C" void GFxFontHandle_Release(void* p);  // 140d4fb80
 namespace {
 __forceinline bool Bit16(unsigned short v, int n) { return (v >> n) & 1; }
 }
@@ -63,7 +63,7 @@ void GFxTextFormat::SetEnabled(unsigned char enable /* src: GUESS (medium) */) {
     // +0x42 holds the flags word, +0x40 the state byte (bit0 = enabled), +0x30 a cached pointer
     unsigned short flags = self->unk42;  // src: GUESS (medium)
     if (Bit16(flags, 0xB) && (unsigned char)(self->unk40 & 1) != enable) {
-        if (self->unk30 != 0) sub_140d4fb80(self->unk30);
+        if (self->unk30 != 0) GFxFontHandle_Release(self->unk30);
         self->unk30 = 0;
         flags = self->unk42 & 0xF7FF;
     }
@@ -80,7 +80,7 @@ void GFxTextFormat::SetItalic(unsigned char enable /* src: GUESS (medium) */) {
     Struct_140dff030* self = (Struct_140dff030*)this;
     unsigned short flags = self->unk42;  // src: GUESS (medium)
     if (Bit16(flags, 0xB) && (unsigned char)((self->unk40 >> 1) & 1) != enable) {
-        if (self->unk30 != 0) sub_140d4fb80(self->unk30);
+        if (self->unk30 != 0) GFxFontHandle_Release(self->unk30);
         self->unk30 = 0;
         flags = self->unk42 & 0xF7FF;
     }

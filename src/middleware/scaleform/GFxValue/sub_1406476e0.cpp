@@ -13,14 +13,14 @@ struct Struct_1406476e0_d {
 static_assert(sizeof(Struct_1406476e0_d) == 0x20, "Struct_1406476e0_d layout");
 }
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, void* b);  // 14125ac30
-extern "C" void sub_140ce7930(void* self, int a);
+extern "C" void BSPlatform_ContentVersion_ctor(void* self, int a);  // 140ce7930
 extern "C" bool GFxValue_ObjectInterface_GetMember(void* ctx, void* obj, const char* name, void* var, bool flag);  // 140cf5a40
 extern "C" void BSPlatform_ContentId_SetFromPath(void* self, void* v);  // 14125ad40
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(unsigned long long a, void* t, void* p);  // 140cf6890
 extern "C" void FormatIntOrZero(void* self, long long v);  // 140ce7b50
 extern "C" void* Rec_ctor_e7ac0(void* self, void* o);  // 140ce7ac0
 extern "C" void BSString_Set_0d710(void* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void sub_140647570(void* rec, void* b, void* c, void* d);
+extern "C" void BuildManifestPath(void* rec, void* b, void* c, void* d);  // 140647570
 extern "C" void FreeBlockAndNull_Member08(void* self);  // 140ce7b10
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" char DAT_1418eee40[];
@@ -74,7 +74,7 @@ extern "C" void sub_1406476e0(SrcObj* a1, void* a2, void* a3) {
     GA ga;
     BSPlatform_ContentId_ContentId_FromPath(ga.d, 0);
     GB gb;
-    sub_140ce7930(gb.d, 0);
+    BSPlatform_ContentVersion_ctor(gb.d, 0);
     Variant v;
     v.a = 0;
     v.flags = 0;
@@ -103,5 +103,5 @@ extern "C" void sub_1406476e0(SrcObj* a1, void* a2, void* a3) {
     rec.s2.b = 0;
     char* p2 = ((Struct_1406476e0_d*)ga.d)->unk18;
     BSString_Set_0d710(&rec.s2, p2 ? p2 : str_Empty_19, 0);
-    sub_140647570(&rec, r, a2, a3);
+    BuildManifestPath(&rec, r, a2, a3);
 }

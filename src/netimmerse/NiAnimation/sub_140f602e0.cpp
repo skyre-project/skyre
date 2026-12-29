@@ -56,7 +56,7 @@ extern "C" int DAT_14369ac98;  // memory manager init flag
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void EHVectorConstructorIterator(void* p, unsigned long long size, long long count, void (*ctor)(), void (*dtor)());  // 1415a7fc4
-extern "C" void sub_140f60860();
+extern "C" void NiEulerRotKey_ctor();  // 140f60860
 extern "C" void EmptyFunction_608c0();  // 140f608c0
 extern "C" void NiEulerRotKey_CleanUp(void* group);  // 140f6e4c0
 
@@ -86,7 +86,7 @@ extern "C" void sub_140f602e0(
         if (block) {
             *block = 1;
             group = (Struct_140f602e0_groupPtr*)(block + 1);
-            EHVectorConstructorIterator(group, 0x58, 1, sub_140f60860, EmptyFunction_608c0);
+            EHVectorConstructorIterator(group, 0x58, 1, NiEulerRotKey_ctor, EmptyFunction_608c0);
         } else {
             group = 0;
         }

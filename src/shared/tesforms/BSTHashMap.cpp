@@ -7,10 +7,10 @@
 #include "skd_ints.h"
 #include <windows.h>
 #include "global_names.h"  // global names
-extern "C" long long sub_1401fc700(void* a1, void* a2, bool a3);
-extern "C" void TESFormArray_Free(void* self);
-extern "C" void TESFormPtrArray_Clear(void* self);
-extern "C" void operator_delete_sized(__int64 aw1);
+extern "C" long long BSTScatterTableBase_ClearEachImpl(void* a1, void* a2, bool a3);  // 1401fc700
+extern "C" void TESFormArray_Free(void* self);  // 1401fd4f0
+extern "C" void TESFormPtrArray_Clear(void* self);  // 1401fd5b0
+extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 namespace {
@@ -29,7 +29,7 @@ struct Node40 {
     }
     __forceinline ~Node40() {
         char dummy;
-        sub_1401fc700(&inner, &dummy, true);
+        BSTScatterTableBase_ClearEachImpl(&inner, &dummy, true);
     }
 };
 
@@ -100,7 +100,7 @@ struct Struct_140293b10_self {
 };
 static_assert(sizeof(Struct_140293b10_self) == 0x8, "Struct_140293b10_self layout");
 }
-extern "C" void BSTScatterTable_NoOpFunctor(void*, void*);
+extern "C" void BSTScatterTable_NoOpFunctor(void*, void*);  // 140294250
 namespace {
 // Struct_14029c8f0_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14029c8f0_table {
@@ -111,7 +111,7 @@ static_assert(sizeof(Struct_14029c8f0_table) == 0x10, "Struct_14029c8f0_table la
 }
 namespace {
 }
-extern "C" void BSTScatterTableKernel_NoOpFunctor_9d020(void*, void*);
+extern "C" void BSTScatterTableKernel_NoOpFunctor_9d020(void*, void*);  // 14029d020
 namespace {
 struct TableGuard {
     char* s;
@@ -136,8 +136,8 @@ struct Struct_14062bf20_self {
 };
 static_assert(sizeof(Struct_14062bf20_self) == 0x8, "Struct_14062bf20_self layout");
 }
-extern "C" void EmptyFunction_2f260(void*, void*);
-extern "C" void BSFixedString_Release(void* str);
+extern "C" void EmptyFunction_2f260(void*, void*);  // 14062f260
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 namespace {
 struct ArrGuard {
     char* p;
@@ -162,7 +162,7 @@ static_assert(sizeof(Struct_140cfbf10_entries) == 0x18, "Struct_140cfbf10_entrie
 }
 namespace {
 }
-extern "C" void EmptyFunction_fc190(void*, void*);
+extern "C" void EmptyFunction_fc190(void*, void*);  // 140cfc190
 
 // sub_1401f9bb0  name: BSTHashMap::~BSTHashMap  // src: GUESS (confidence: medium) (frees heap nodes per bucket, then the bucket array via MemoryManager::Deallocate; a destructor body)
 // sub_1401f9bb0: hash table destructor freeing 0x40-byte entries and bucket array

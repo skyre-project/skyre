@@ -64,16 +64,16 @@ struct Struct_140734400_owner {
 };
 static_assert(sizeof(Struct_140734400_owner) == 0x48, "Struct_140734400_owner layout");
 }
-extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);
-extern "C" void QueuedFile_ctor(void*, int, void*);
-extern "C" void QueuedFile_QueueMe(void*);
+extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
+extern "C" void QueuedFile_ctor(void*, int, void*);  // 140fc7900
+extern "C" void QueuedFile_QueueMe(void*);  // 140fc7a60
 extern "C" long long DAT_143230778;
-extern "C" int Actor_ClampMovementModeForMount(long long, int);
-extern "C" void IntrusivePtr_Assign(void*, void*);
-extern "C" void ModelLoader_BoundObjectInfo_ctor(void*, TESBoundObject*, TESObjectREFR*);
-extern "C" long long* BSAutoQueuedResourceCollection_arrow_52160(void*);
-extern "C" void sub_1401d1790(long long, TESModel*, void*);
-extern "C" int Actor_GetSex(void*);
+extern "C" int Actor_ClampMovementModeForMount(long long, int);  // 14075e1b0
+extern "C" void IntrusivePtr_Assign(void*, void*);  // 1402b60c0
+extern "C" void ModelLoader_BoundObjectInfo_ctor(void*, TESBoundObject*, TESObjectREFR*);  // 140195780
+extern "C" long long* BSAutoQueuedResourceCollection_arrow_52160(void*);  // 140152160
+extern "C" void TESModelDB_TESQueuedHandles_AddRequest(long long, TESModel*, void*);  // 1401d1790
+extern "C" int Actor_GetSex(void*);  // 140675bc0
 extern "C" char vtbl_1417e34c8[];
 namespace {
 struct Handles {
@@ -113,8 +113,8 @@ struct Struct_140734690_owner {
 };
 static_assert(sizeof(Struct_140734690_owner) == 0x30, "Struct_140734690_owner layout");
 }
-extern "C" Actor* BGSLoadFormData_GetActor(void* s);
-extern "C" char QueuedItem_QueueFiles(void* a1, Actor* a2);
+extern "C" Actor* BGSLoadFormData_GetActor(void* s);  // 140637520
+extern "C" char QueuedItem_QueueFiles(void* a1, Actor* a2);  // 140734400
 struct BGSSaveGameBuffer;
 struct TESForm;
 namespace {
@@ -136,11 +136,11 @@ struct Struct_1407346c0_self {
 };
 static_assert(sizeof(Struct_1407346c0_self) == 0x48, "Struct_1407346c0_self layout");
 }
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);
-extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
+extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
 extern "C" unsigned int sub_14023e490(void* self, void* a, void* b);
-extern "C" void ObjectEquipParams_SaveGame(void* a1, BGSSaveGameBuffer* a2);
+extern "C" void ObjectEquipParams_SaveGame(void* a1, BGSSaveGameBuffer* a2);  // 1406dbfe0
 struct BGSLoadGameBuffer;
 namespace {
 // Struct_140734790_loadBuffer: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -169,11 +169,11 @@ static_assert(sizeof(Struct_140734790_record) == 0x48, "Struct_140734790_record 
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420dba80[];
 extern "C" char DAT_1420e93c8[];
-extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);
-extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);
-extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer*, void*, unsigned int, int);
+extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
+extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
+extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer*, void*, unsigned int, int);  // 140637e70
 extern "C" void* sub_14023e4f0(void* self, void* form, unsigned int id);
-extern "C" void ObjectEquipParams_LoadGame(void* record, BGSLoadGameBuffer* buffer);
+extern "C" void ObjectEquipParams_LoadGame(void* record, BGSLoadGameBuffer* buffer);  // 1406dc0d0
 
 // sub_140734400  name: QueuedItem::QueueFiles  // src: LE_MAP (?QueueFiles@QueuedItem@@QAE_NPAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140734400 -- builds a BSAutoQueuedResourceCollection<TESModelAndAnimationHandles> for the model owner a1 and
@@ -222,7 +222,7 @@ char QueuedItem::QueueFiles(Actor* actor /* src: GUESS (medium) */) {
                     Struct_140734400_handle* handle = (Struct_140734400_handle*)*BSAutoQueuedResourceCollection_arrow_52160(&coll);  // src: GUESS (low)
                     int slot = Actor_GetSex(actor);  // src: GUESS (low)
                     TESModel* slotHandle = entry->GetBipedTESModel(slot);  // src: GUESS (low)
-                    sub_1401d1790((long long)handle, slotHandle, keyLoop);
+                    TESModelDB_TESQueuedHandles_AddRequest((long long)handle, slotHandle, keyLoop);
                 }
                 ++i;
             } while (i < baseForm->unk218);
@@ -234,7 +234,7 @@ char QueuedItem::QueueFiles(Actor* actor /* src: GUESS (medium) */) {
     keyPair[2] = 0x1010001;
     {
         void** pairEntry = (void**)BSAutoQueuedResourceCollection_arrow_52160(&coll);  // src: GUESS (low)
-        sub_1401d1790((long long)*pairEntry, (TESModel*)(rec.a), keyPair);
+        TESModelDB_TESQueuedHandles_AddRequest((long long)*pairEntry, (TESModel*)(rec.a), keyPair);
     }
     {
         TESBoundObject* weaponModel = (TESBoundObject*)owner->unk08->unk110;  // src: GUESS (low)
@@ -247,7 +247,7 @@ char QueuedItem::QueueFiles(Actor* actor /* src: GUESS (medium) */) {
             entryPtr = (void**)BSAutoQueuedResourceCollection_arrow_52160(&coll);
             keyArgs = keyWeapon;
         LABEL_20:
-            sub_1401d1790((long long)*entryPtr, (TESModel*)(rec.a), keyArgs);
+            TESModelDB_TESQueuedHandles_AddRequest((long long)*entryPtr, (TESModel*)(rec.a), keyArgs);
         }
     }
 LABEL_21:
@@ -274,7 +274,7 @@ void QueuedItem::SaveGame(BGSSaveGameBuffer* archive /* src: GUESS (medium) */) 
     unsigned recordIndex = 0xFFFFFFFFu;  // src: GUESS (medium) default record value when lookup fails
     if (self->unk10 != 0) {
         if (archiveOwner) {
-            InventoryChanges* ownerRef = (InventoryChanges*)ExtraDataList_GetSeedIndex(&archiveOwner->unk70);  // src: GUESS (low)
+            InventoryChanges* ownerRef = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&archiveOwner->unk70);  // src: GUESS (low)
             if (ownerRef)
                 recordIndex = sub_14023e490(ownerRef, (void*)self->object, (void*)self->unk10);
         }
@@ -298,7 +298,7 @@ void* QueuedItem::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) 
     loadBuffer->LoadDataEndian(&formId, 4u);
     if (formId != -1) {
         if (entry) {
-            InventoryChanges* holder = (InventoryChanges*)ExtraDataList_GetSeedIndex(&entry->extraList);  // src: GUESS (low)
+            InventoryChanges* holder = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&entry->extraList);  // src: GUESS (low)
             if (holder)
                 record->unk10 = sub_14023e4f0(holder, record->unk08, formId);
         }

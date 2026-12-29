@@ -1,4 +1,4 @@
-// name: ClearLinkedListWithCallback  // src: GUESS (confidence: low) (walks head at list+8, unlinks each node, calls optional callback, zeroes list head; generic list cle)
+// name: BSSimpleList<RANK_DATA *>::RemoveAll  // src: GUESS (confidence: medium) (unlinks and frees every node, optional callback, clears head; used on faction rankData)
 #include "skd_ints.h"
 struct Opaque_1403b66a0_ret;
 // Walks the singly linked list at a1->head, zeroing each link, calling a2(node,a3) or recursively freeing+sub_1415a743c, then clears a1->head/a1->tail.

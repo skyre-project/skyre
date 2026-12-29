@@ -232,7 +232,7 @@ extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void* bnet_CriticalSection_ctor(void* cs);  // 1412ed460
 extern "C" void bnet_CriticalSection_Lock(void* cs);  // 1412ed490
 extern "C" void bnet_CriticalSection_Unlock(void* cs);  // 1412ed4a0
-extern "C" void sub_141382d60(char* thisAdj, Holder* h);
+extern "C" void bnet_TaskList_AddTask(char* thisAdj, Holder* h);  // 141382d60
 extern "C" void* bnet_DeleteObject_5d1c0(void* p);  // 14145d1c0
 extern "C" SharedPair* sub_14145fec0(void* out, void* tag, void* a1, void* z, void* pA1);
 extern "C" SharedPair* sub_1414600a0(void* out, void* tag, void* a1, void* z, void* pA1);
@@ -404,7 +404,7 @@ extern "C" char* sub_141460ce0(Struct_141460ce0_a1* self, const Struct_141460ce0
     Holder holder;
     holder.ptr = ptr;
     holder.deleter = bnet_DeleteObject_5d1c0;
-    sub_141382d60((char*)&self->unk18, &holder);
+    bnet_TaskList_AddTask((char*)&self->unk18, &holder);
 
     return (char*)self;
 }

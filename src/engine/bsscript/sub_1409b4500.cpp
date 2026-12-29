@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_1409b4500_record1) == 0x78, "Struct_1409b4500_record
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
-extern "C" long long sub_1409b8f50(void* a1);
+extern "C" long long BSTSmartPointerIntrusiveRefCount_Release(void* a1);  // 1409b8f50
 extern "C" void ReleaseRefCountedObject_b90e0(void* a1);  // 1409b90e0
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
@@ -82,7 +82,7 @@ struct Ref90e0 {
 struct Ref8f50 {
     char* p;  // src: GUESS (medium)
     __forceinline Ref8f50() : p(nullptr) {}
-    __forceinline ~Ref8f50() { sub_1409b8f50(p); }
+    __forceinline ~Ref8f50() { BSTSmartPointerIntrusiveRefCount_Release(p); }
 };
 
 struct Entry {
@@ -138,7 +138,7 @@ after_first:
                     if (value) {
                         _InterlockedIncrement((volatile long*)value);
                         ref2.p = (char*)value;
-                        sub_1409b8f50(nullptr);
+                        BSTSmartPointerIntrusiveRefCount_Release(nullptr);
                         Struct_1409b4500_innerRec* innerRec = (Struct_1409b4500_innerRec*)value->unk08;  // src: GUESS (medium)
                         if (innerRec) {
                             ok = 1;

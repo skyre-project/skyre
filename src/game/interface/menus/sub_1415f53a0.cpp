@@ -1,4 +1,4 @@
-// name: SetValueAndReleaseHandle  // src: GUESS (confidence: low) (converts int to float, compares with self+0xa8, releases and nulls the handle at self+0xd8 only on c)
+// name: UI_Text::SetFontSize  // src: GUESS (confidence: high) (stores the value in fontSize and drops the cached text object when it changed)
 #include "types/UI_Text.h"
 
 namespace {

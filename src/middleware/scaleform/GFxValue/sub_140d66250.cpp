@@ -266,7 +266,7 @@ extern "C" long long GRefCountNTSImpl_Release(void* o);  // 140cf3270
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(void* o);  // 140cf6c80
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" long long GASValue_dtor(void* v);  // 140d0be30
-extern "C" short sub_140d60db0(void** a2, void* a3);
+extern "C" short GASMovieClipObject_GetButtonEventNameMask(void** a2, void* a3);  // 140d60db0
 extern "C" void GASValue_ToStringImpl(void* a4, long long* out, void* str, unsigned n, unsigned char flag);  // 140d0ead0
 extern "C" long long GASStringManager_CreateStringNode_09c80(void* strMgr, int x);  // 140d09c80
 extern "C" double GASValue_ToNumber(void* v, void* ctx);  // 140d0e090
@@ -336,7 +336,7 @@ extern "C" long long sub_140d66250(GASMovieClipObject* self, void** stringContex
         memberValue.type = 0;
         typedef unsigned char (*EvFn)(char*, void**, long long*, MemVal*);
         if (!(*(EvFn*)((Struct_140d66250_unk20*)(Struct_140d66250_a1_unk20*)self->unk20)->unk58)((char*)(Struct_140d66250_a1_unk20**)&self->unk20, stringContext, (long long*)name, &memberValue)) {
-            short mouseEventMask = sub_140d60db0(stringContext, name);
+            short mouseEventMask = GASMovieClipObject_GetButtonEventNameMask(stringContext, name);
             if (mouseEventMask)
                 self->ButtonEventMask |= mouseEventMask;
         }

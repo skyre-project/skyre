@@ -24,7 +24,7 @@ struct Struct_140573b00_p {
 static_assert(sizeof(Struct_140573b00_p) == 0x160, "Struct_140573b00_p layout");
 }
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
-extern "C" unsigned char sub_140992430(unsigned int);
+extern "C" unsigned char IsLoginError(unsigned int);  // 140992430
 extern "C" long long ContentMenu_ShowEULA(void*, unsigned int);  // 140572190
 extern "C" long long ContentMenu_SetDefaultEmail(void*, void*);  // 140573d40
 extern "C" long long ContentMenu_OnLoginError(void*, unsigned int);  // 1405727a0
@@ -49,7 +49,7 @@ extern "C" long long sub_140573b00(Struct_140573b00_p* a1, unsigned int a2) {
                 return ContentMenu_SetDefaultEmail(a1, DAT_1420bb348);
             }
             return result;
-        } else if (sub_140992430(a2)) {
+        } else if (IsLoginError(a2)) {
             return (*(long long (**)(void*, unsigned int, unsigned long long))(a1->unk00))(a1, a2, 0);
         } else {
             return ContentMenu_OnLoginError(a1, a2);

@@ -25,11 +25,11 @@ struct Struct_14021ece0_self {
 };
 static_assert(sizeof(Struct_14021ece0_self) == 0x78, "Struct_14021ece0_self layout");
 }
-extern "C" void sub_14020c650(void* node);
+extern "C" void BSModelDB_ReleaseEntry(void* node);  // 14020c650
 extern "C" void BSTDeque_Clear(void* self);  // 14021eab0
 
 extern "C" void sub_14021ece0(Struct_14021ece0_self* self) {
-    sub_14020c650(self->unk70);
+    BSModelDB_ReleaseEntry(self->unk70);
     Struct_14021ece0_refA* refA = (Struct_14021ece0_refA*)self->unk60;  // src: GUESS (low)
     if (refA) {
         // Drop one reference; release through the vtable when it was the last.

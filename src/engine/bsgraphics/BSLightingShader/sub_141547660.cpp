@@ -7,10 +7,10 @@ struct BSIStream;
 
 extern "C" void* DAT_1432309e0;
 // sub_141562800 is LoadCountedRecords.
-extern "C" long long sub_141562800(void*, BSIStream*, void*, void*);
+extern "C" long long BSShaderPackageManager_LoadShadersFromStream(void*, BSIStream*, void*, void*);  // 141562800
 
 extern "C" char sub_141547660(BSLightingShader* self /* src: GUESS (high) */, BSIStream* currentPass /* src: GUESS (low) */) {
     // Passes the vertex and pixel shader tables (offsets 0x28 and 0x58) to the callee.
-    sub_141562800(g_BSShaderManager_Free_ptr, currentPass, &self->vertexShaders, &self->pixelShaders);
+    BSShaderPackageManager_LoadShadersFromStream(g_BSShaderManager_Free_ptr, currentPass, &self->vertexShaders, &self->pixelShaders);
     return 1;
 }

@@ -20,7 +20,7 @@ struct MagicItem;
 struct TESForm;
 extern "C" float MagicItem_CalculateTotalGoldValue(MagicItem* self, Actor* p);  // 140151780
 extern "C" EnchantmentItem* TESEnchantableForm_GetFormEnchanting(TESForm* form, void* fallback);  // 1401e1fd0
-extern "C" long long sub_140228cb0(InventoryEntryData* self);
+extern "C" long long InventoryEntryData_GetPoison(InventoryEntryData* self);  // 140228cb0
 extern "C" void sub_140228cf0(InventoryEntryData* self);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141937e30[];
@@ -55,7 +55,7 @@ char ArrowReleaseHandler::executeHandler(Actor* actor /* src: GUESS (medium) */)
             else
                 resolved = 0;
         }
-        long long handle = sub_140228cb0(equipEntry);  // src: GUESS (low)
+        long long handle = InventoryEntryData_GetPoison(equipEntry);  // src: GUESS (low)
         weaponForm->Fire(actor, 0, resolved, (void*)handle);
         actor->actorState1.lifeState = (actor->actorState1.lifeState & 0xFFFFFFFu) | 0xC0000000u;
         actor->DispelAlteredStates(-1);

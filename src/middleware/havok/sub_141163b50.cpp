@@ -46,7 +46,7 @@ __forceinline bool GrewMore(__m128 now, __m128 before, int a, int b) {
 }
 }  // namespace
 
-extern "C" int sub_1411645e0(State* state, const __m128* point, VertexPairs* triangle, __m128* normalOut);
+extern "C" int hkGsk_checkTriangleBoundaries(State* state, const __m128* point, VertexPairs* triangle, __m128* normalOut);  // 1411645e0
 extern "C" int TriangleEdgeSides(State* state, const __m128* point, const VertexPairs* triangle);  // 1411647c0: the same, no flip, no normal
 
 extern "C" int sub_141163b50(State* state /* src: GUESS (low) */, VertexPairs* edge /* src: GUESS (medium) */,
@@ -74,7 +74,7 @@ extern "C" int sub_141163b50(State* state /* src: GUESS (low) */, VertexPairs* e
                 edge->vertex[1] = p0;
                 Swap(edge->support[0], edge->support[1]);
             }
-            if (sub_1411645e0(state, &edge->vertex[0], triangle, &state->direction) == kInsideTriangle) {
+            if (hkGsk_checkTriangleBoundaries(state, &edge->vertex[0], triangle, &state->direction) == kInsideTriangle) {
                 *pointHit = 1;
                 return 0;
             }

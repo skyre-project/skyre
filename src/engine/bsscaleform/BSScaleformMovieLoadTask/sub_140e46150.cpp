@@ -33,9 +33,9 @@ static_assert(sizeof(RunIterator) == 0x48, "run iterator layout");
 
 }  // namespace
 
-extern "C" RunIterator* sub_140e405e0(Paragraph* paragraph, RunIterator* iterator, size_t position);  // makes an iterator
+extern "C" RunIterator* GFxTextParagraph_GetIteratorAt(Paragraph* paragraph, RunIterator* iterator, size_t position);  // 140e405e0: makes an iterator
 extern "C" long long* GFxTextParagraph_StyledTextRun_Set(void* run, long long text, long long start, long long length, void* format);  // 140e45020: GFxTextParagraph::StyledTextRun::Set
-extern "C" void sub_140e45670(void* formats, const void* range);  // sets the format of a range
+extern "C" void GRangeDataArray_SetRange(void* formats, const void* range);  // 140e45670: sets the format of a range
 extern "C" unsigned long long* GFxValue_ctor_fcc30(void* string, GMemoryHeap* heap);  // 140cfcc30: an empty string
 extern "C" void GString_assign_fd1f0(void* string, void* source);  // 140cfd1f0: GString::operator=
 extern "C" TextFormat* GFxTextFormat_Merge(const TextFormat* format, TextFormat* result, const TextFormat* changes);  // 140dffb60: joins two formats
@@ -56,7 +56,7 @@ static __forceinline void Construct(TextFormat* format, GMemoryHeap* heap) {
 
 static __forceinline void Destroy(TextFormat* format) {
     if (format->font)
-        sub_140d4fb80(format->font);
+        GFxFontHandle_Release(format->font);
     if (format->image)
         GRefCountNTSImpl_Release(format->image);
     format->unk18.Release();
@@ -81,7 +81,7 @@ static __forceinline void Assign(TextFormat* format, const TextFormat* source) {
     if (source->font)
         ++source->font->refCount;
     if (format->font)
-        sub_140d4fb80(format->font);
+        GFxFontHandle_Release(format->font);
     format->font = source->font;
     format->color = source->color;
     format->unk3C = source->unk3C;
@@ -129,13 +129,13 @@ static __forceinline void SetFormat(Paragraph* paragraph, size_t start, long lon
     gfx::FormatRange range = {(long long)start, length, format};
     if (format)
         ++format->refCount;
-    sub_140e45670(&paragraph->formats, &range);
+    GRangeDataArray_SetRange(&paragraph->formats, &range);
     gfx::Release(range.format);
 }
 
 extern "C" void sub_140e46150(Paragraph* paragraph, gfx::TextAllocator* allocator, const TextFormat* format, size_t start, size_t end) {
     RunIterator iterator;
-    sub_140e405e0(paragraph, &iterator, start);
+    GFxTextParagraph_GetIteratorAt(paragraph, &iterator, start);
     if (end < start)
         end = start;
     long long remaining = end == kToTheEnd ? kMaxLength : (long long)(end - start);

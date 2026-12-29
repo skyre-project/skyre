@@ -1,4 +1,4 @@
-// name: bnet::Account::RetrieveTask::RetrieveTask  // src: GUESS (confidence: low) (constructor of a bnet account-request object (multiple-inheritance object, vtables at +0, +0x18, +0x120). Builds the base + embedded members)
+// name: bnet::Account::RetrieveTask::RetrieveTask  // src: GUESS (confidence: medium) (sets the vtable of RetrieveTask, stores the callback and starts a RetrieveExternalAccountRequest)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1413b6370: constructor of a bnet account-request object (multiple-inheritance object, vtables at +0, +0x18, +0x120).
 // Builds the base + embedded members, takes ownership of the pair at a5, allocates the 0x4d0-byte response callback and the
@@ -104,8 +104,8 @@ extern "C" void DestroyObject_b6db0(void*);  // 1413b6db0
 extern "C" void bnet_DeleteObject_a8fe0(void*);  // 1412a8fe0
 extern "C" void bnet_DeleteObject_b61e0(void*);  // 1413b61e0
 extern "C" void* bnet_Account_RetrieveExternalAccountRequest_ctor(void* mem, void* a2, void* a3, void* cb);  // 141436220
-extern "C" long long* sub_1413e55a0(void* out, void* in, void*);
-extern "C" void sub_141382d60(void* self, void* pair);
+extern "C" long long* bnet_MakeHttpTask(void* out, void* in, void*);  // 1413e55a0
+extern "C" void bnet_TaskList_AddTask(void* self, void* pair);  // 141382d60
 
 namespace {
 struct FnOwner {
@@ -186,12 +186,12 @@ extern "C" void* sub_1413b6370(Struct_1413b6370_self* self, void* a2, void* a3, 
     Holder holder;
     holder.a = 0;
     holder.b = 0;
-    long long* httpTask = sub_1413e55a0(&holder, &v14, 0);
+    long long* httpTask = bnet_MakeHttpTask(&holder, &v14, 0);
     long long v18[2];
     v18[0] = httpTask[0];
     v18[1] = httpTask[1];
     httpTask[0] = 0;
     httpTask[1] = 0;
-    sub_141382d60(unk18, v18);
+    bnet_TaskList_AddTask(unk18, v18);
     return self;
 }

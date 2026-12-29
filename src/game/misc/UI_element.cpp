@@ -49,7 +49,7 @@ __int64 UI_element::RemovePointerFromArray(void* item /* src: GUESS (medium) */)
     return result;
 }
 
-// sub_1415e7590  name: SetValueAndNotifyElements  // src: GUESS (confidence: low) (stores value at self+0x20, then calls virtual +0x50 with it on each vector element)
+// sub_1415e7590  name: UI_element::SetViewportLayout  // src: GUESS (confidence: medium) (stores the layout record and hands it to all children; the record holds clip rectangle, default comes from UpdateViewportLayout)
 // Stores a2 at a1+0x20 and calls vfunc +0x50 with a2 on each element in vector at a1+0x38.
 void UI_element::sub_1415e7590(uint64_t value /* src: GUESS (medium) */) {
     SKD_FN(1415e7590);

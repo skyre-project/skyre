@@ -44,12 +44,12 @@ struct Struct_140fd3840_manager {
 };
 static_assert(sizeof(Struct_140fd3840_manager) == 0xD8, "Struct_140fd3840_manager layout");
 }
-extern "C" char* BSResource_PrepareName(void*, unsigned long long, const char*, const void*);
-extern "C" char BSTextureDB_IsNameCubeMap(void*);
-extern "C" void* BSResource_ID_ctor(void*, const void*);
-extern "C" char BSResource_ConcurrentCache_FindOrCreateEntry(void*, void*, void*, unsigned);
-extern "C" unsigned int sub_140fd53b0(BSResourceLoaderContext*, const char*, void*, void*, int, void*);
-extern "C" void ReleasePooledNodeRef(NiRefObject*);
+extern "C" char* BSResource_PrepareName(void*, unsigned long long, const char*, const void*);  // 140ecdeb0
+extern "C" char BSTextureDB_IsNameCubeMap(void*);  // 140fd6620
+extern "C" void* BSResource_ID_ctor(void*, const void*);  // 140ed3e80
+extern "C" char BSResource_ConcurrentCache_FindOrCreateEntry(void*, void*, void*, unsigned);  // 140fd4b60
+extern "C" unsigned int BSResource_EntryDB_BSTextureDB_DBTraits_RequestEntry(BSResourceLoaderContext*, const char*, void*, void*, int, void*);  // 140fd53b0
+extern "C" void ReleasePooledNodeRef(NiRefObject*);  // 14024dc20
 extern "C" char str_141a425e0[];
 extern "C" char* DAT_1431a4fb0;
 extern "C" void (*DAT_142079500)();
@@ -70,9 +70,9 @@ struct Struct_140fd39a0_node {
 static_assert(sizeof(Struct_140fd39a0_node) == 0x10, "Struct_140fd39a0_node layout");
 }
 extern "C" void sub_14020c310();
-extern "C" unsigned BSResource_FinishJob(char* a1, char* a2);
-extern "C" int BSQueuedResourceCollection_ProcessDeferredJobs(long long* param_1, long long param_2, long long param_3, long long param_4);
-extern "C" bool ReturnFalse_cdbb0();
+extern "C" unsigned BSResource_FinishJob(char* a1, char* a2);  // 140508860
+extern "C" int BSQueuedResourceCollection_ProcessDeferredJobs(long long* param_1, long long param_2, long long param_3, long long param_4);  // 140ecd910
+extern "C" bool ReturnFalse_cdbb0();  // 140ecdbb0
 extern "C" unsigned sub_140fd4870(char* a1, long long a2, char* a3, long long* a4, long long a5);
 extern "C" char DAT_14331b50c;
 extern "C" __declspec(thread) void* boot_tls888;
@@ -104,14 +104,14 @@ struct Struct_140fd3e10_tab {
 };
 static_assert(sizeof(Struct_140fd3e10_tab) == 0x130, "Struct_140fd3e10_tab layout");
 }
-extern "C" char* sub_140ec7ef0(void* g);
-extern "C" char sub_140ec8eb0(void* g, unsigned* key);
+extern "C" char* BSResource_ScopedGlobalRef_ctor(void* g);  // 140ec7ef0
+extern "C" char BSResource_ArchiveIndex_FindEntry(void* g, unsigned* key);  // 140ec8eb0
 extern "C" void sub_140ec7f60(void* g);
 extern "C" char DAT_1420b6390[];
 namespace {
 struct Guard {
     char b[0xC0];
-    Guard() { sub_140ec7ef0(b); }
+    Guard() { BSResource_ScopedGlobalRef_ctor(b); }
     ~Guard() { sub_140ec7f60(b); }
 };
 }
@@ -125,7 +125,7 @@ struct Struct_140fd4010_cache {
 };
 static_assert(sizeof(Struct_140fd4010_cache) == 0x20, "Struct_140fd4010_cache layout");
 }
-extern "C" long long BSResource_ConcurrentCache_FindSlot(void* tbl, void* key, void* hint);
+extern "C" long long BSResource_ConcurrentCache_FindSlot(void* tbl, void* key, void* hint);  // 140fd5a50
 // sub_140fd42f0: cloned from sub_14050d080 (same instruction shape; address references re-pointed by shapeclone.py)
 // Drains three intrusive node lists rooted at a1+0x8 / a1+0x20 (next at +0x400), then tail-calls sub_140ce3f60(a1).
 namespace {
@@ -158,8 +158,8 @@ struct Struct_140fd42f0_self {
 };
 static_assert(sizeof(Struct_140fd42f0_self) == 0x40, "Struct_140fd42f0_self layout");
 }
-extern "C" void DeallocateFromScrapHeap(void*, void*);
-extern "C" void ScrapHeapAllocator_Dtor(void*);
+extern "C" void DeallocateFromScrapHeap(void*, void*);  // 140ce3f90
+extern "C" void ScrapHeapAllocator_Dtor(void*);  // 140ce3f60
 // 140ce3f60
 typedef void (*RelFn)(char*, char*);
 typedef long long (*TailFn)(char*);
@@ -172,22 +172,22 @@ struct Struct_140fd6400_record {
 };
 static_assert(sizeof(Struct_140fd6400_record) == 0x30, "Struct_140fd6400_record layout");
 }
-extern "C" bool BSTextureDB_GetCached(void* a, void* out);
+extern "C" bool BSTextureDB_GetCached(void* a, void* out);  // 140fd4010
 // Opaque_140fd6550_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fd6550_unused;
 struct RcObj {
     void** vt;
     volatile long rc;
 };
-extern "C" void sub_140fd83c0(void*, bool);
+extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases(void*, bool);  // 140fd83c0
 extern "C" __declspec(thread) unsigned char bootO_tls9e5;
 extern "C" char DAT_141a6b228[];
-extern "C" char* crt_strstr_a97e6(const char* s, const char* needle);
+extern "C" char* crt_strstr_a97e6(const char* s, const char* needle);  // 1415a97e6
 // Opaque_140fd6650_resolved: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fd6650_resolved;
-extern "C" void BSFixedString_Release(void* str);
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" long long NiSourceTexture_Create_f36a0(char** p, void* g, bool b, int c);
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
+extern "C" long long NiSourceTexture_Create_f36a0(char** p, void* g, bool b, int c);  // 140ef36a0
 extern "C" void sub_140fd6350(void* p);
 extern "C" char DAT_1420cefa0[];
 namespace {
@@ -234,15 +234,15 @@ struct BSResource__IEntryDB;
 struct MemoryManager;
 extern "C" void EHVectorConstructorIterator(void* arr, unsigned long long elemSize, unsigned long long count,
                                             void* (*ctor)(void*), void (*dtor)(void*));
-extern "C" void* BSResource_GetLocationRoot(void* out, char create);
-extern "C" void* BSResource_DAP_Allocate(unsigned int size);
-extern "C" BSResource__IEntryDB* IEntryDB_ctor(void* self);
-extern "C" void BSResource_IEntryDB_dtor_cd4c0(void* self);
-extern "C" long long BSResource_RegisterDBForExtension(int id, void* db);
-extern "C" unsigned int BSResource_RegisterLocation_cd6d0(void* db, void* id, void* stream);
-extern "C" char* sub_140fd8670();
+extern "C" void* BSResource_GetLocationRoot(void* out, char create);  // 140ece4c0
+extern "C" void* BSResource_DAP_Allocate(unsigned int size);  // 140ecf950
+extern "C" BSResource__IEntryDB* IEntryDB_ctor(void* self);  // 140ecd450
+extern "C" void BSResource_IEntryDB_dtor_cd4c0(void* self);  // 140ecd4c0
+extern "C" long long BSResource_RegisterDBForExtension(int id, void* db);  // 140ece7f0
+extern "C" unsigned int BSResource_RegisterLocation_cd6d0(void* db, void* id, void* stream);  // 140ecd6d0
+extern "C" char* BSTextureDB_GetExtensionIDs();  // 140fd8670
 extern "C" long long sub_140fd7060(void*);
-extern "C" void BSResourceBlockHolder_dtor_d7580(void*);
+extern "C" void BSResourceBlockHolder_dtor_d7580(void*);  // 140fd7580
 extern "C" void sub_140fd7260(void*);
 extern "C" void sub_140fd7290(void*);
 extern "C" char DAT_1433278e0[];
@@ -422,7 +422,7 @@ int BSTextureDB::Request(const char* name /* src: GUESS (high) */, int64_t* out 
         Struct_140ec9c20* key = (Struct_140ec9c20*)BSResource_ID_ctor(keyBuf, path);  // src: GUESS (low)
         long long cacheEntry = 0;  // src: GUESS (low)
         if (BSResource_ConcurrentCache_FindOrCreateEntry(&manager->unkD0, key, &cacheEntry, reuseCache)) {
-            status = sub_140fd53b0((BSResourceLoaderContext*)&manager->unkD0, path, (void*)cacheEntry, out, loadFlags, &options);  // src: GUESS (low)
+            status = BSResource_EntryDB_BSTextureDB_DBTraits_RequestEntry((BSResourceLoaderContext*)&manager->unkD0, path, (void*)cacheEntry, out, loadFlags, &options);  // src: GUESS (low)
             if (status == 6) BSResource_IEntryDB_QRequestQueuedCB_instance();
         }
         if (status != 0 && status != 6 && (*out)) {
@@ -470,7 +470,7 @@ unsigned int BSTextureDB::Demand(char* Source /* src: GUESS (high) */, volatile 
             unsigned* key = (unsigned*)((Struct_140ec9c20 * (*)(long long* self, const void* arg)) BSResource_ID_ctor)(keyBuf1, path);  // src: GUESS (medium) (hash key)
             void* slot = nullptr;  // src: GUESS (medium) (cache slot out-param)
             if (((bool (*)(char* self, unsigned* key, void** out, bool locked))BSResource_ConcurrentCache_FindOrCreateEntry)(mgr + 0xD0, key, &slot, locked)) {
-                result = ((unsigned (*)(char* a1, const char* a2, char* a3, long long* a4, int a5, char* a6))sub_140fd53b0)(mgr + 0xD0, path, (char*)slot, &guard.p, 1, (char*)&params1);
+                result = ((unsigned (*)(char* a1, const char* a2, char* a3, long long* a4, int a5, char* a6))BSResource_EntryDB_BSTextureDB_DBTraits_RequestEntry)(mgr + 0xD0, path, (char*)slot, &guard.p, 1, (char*)&params1);
                 if (result == 6) {
                     BSResource_IEntryDB_QRequestQueuedCB_instance();
                 }
@@ -620,7 +620,7 @@ char BSTextureDB::GetDBID(const char* Source /* src: GUESS (high) */, unsigned* 
     if (state == 0x60000000) {
         {
             Guard g;  // src: GUESS (medium)
-            if (sub_140ec8eb0(g.b + 8, key)) state = 0;
+            if (BSResource_ArchiveIndex_FindEntry(g.b + 8, key)) state = 0;
         }
         if (state == 0x60000000) return 0;
     }
@@ -810,7 +810,7 @@ void BSTextureDB::CacheClear(unsigned char tlsValue /* src: GUESS (medium) */) {
     SKD_FN(140fd65b0);
     unsigned char savedTls = bootO_tls9e5;  // src: GUESS (high) previous TLS byte, restored after the call
     bootO_tls9e5 = tlsValue;
-    sub_140fd83c0((*(void**)&g_BSTSingletonSDMBase_QInstancePtr_pinstanceS), true);
+    BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases((*(void**)&g_BSTSingletonSDMBase_QInstancePtr_pinstanceS), true);
     bootO_tls9e5 = savedTls;
 }
 
@@ -920,11 +920,11 @@ void BSTextureDB::Initialize() {
         }
     }
     void* db = (*(void**)&g_BSTSingletonSDMBase_QInstancePtr_pinstanceS);
-    BSResource_RegisterDBForExtension(((Struct_140fd5e10_sub_140fd8670*)(sub_140fd8670()))->unk04, db);
+    BSResource_RegisterDBForExtension(((Struct_140fd5e10_sub_140fd8670*)(BSTextureDB_GetExtensionIDs()))->unk04, db);
     db = (*(void**)&g_BSTSingletonSDMBase_QInstancePtr_pinstanceS);
-    BSResource_RegisterDBForExtension(((Struct_140fd5e10_sub_140fd8670*)(sub_140fd8670()))->unk10, db);
+    BSResource_RegisterDBForExtension(((Struct_140fd5e10_sub_140fd8670*)(BSTextureDB_GetExtensionIDs()))->unk10, db);
     db = (*(void**)&g_BSTSingletonSDMBase_QInstancePtr_pinstanceS);
-    BSResource_RegisterDBForExtension(((Struct_140fd5e10_sub_140fd8670*)(sub_140fd8670()))->unk1C, db);
+    BSResource_RegisterDBForExtension(((Struct_140fd5e10_sub_140fd8670*)(BSTextureDB_GetExtensionIDs()))->unk1C, db);
     if (!g_pITextureDB) {
         void* f = new Forwarder();
         g_BSTextureDB_Initialize_ptr = f;

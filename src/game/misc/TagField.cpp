@@ -62,10 +62,10 @@ extern "C" int DAT_14369acb0;
 extern "C" int DAT_14369acb4;
 extern "C" void* DAT_14369ae18;
 extern "C" void* DAT_14369ade0;
-extern "C" void sub_1415d3220(void);
+extern "C" void PopMenuViewport(void);  // 1415d3220
 extern "C" void GFxDrawTextManager_SetDisplayState(void);  // 1415d3370
-extern "C" void sub_1415d3280(void* rcx);
-extern "C" void sub_1415d38f0(void* rcx, void* rdx);
+extern "C" void PushMenuViewport(void* rcx);  // 1415d3280
+extern "C" void DrawMenuImage(void* rcx, void* rdx);  // 1415d38f0
 extern "C" void GFxDrawTextManager_EndDisplay(void* rcx);  // 141181bb0
 extern "C" char DAT_141b59a38[];
 extern "C" void* crt_memmove(void*, const void*, unsigned long long);  // 1415a97f2
@@ -117,10 +117,10 @@ unsigned long long TagField::Update() {
     L8:
         if (!inner->unk08)
             goto L10;
-        sub_1415d3280(inner->unk20);
+        PushMenuViewport(inner->unk20);
         GFxDrawTextManager_SetDisplayState();
         (*(void (**)(void*))(*(char**)(inner->unkD8) + 0x110))(inner->unkD8);
-        sub_1415d3220();
+        PopMenuViewport();
         (*(void (**)(void*))(*(char**)(elem->unk60) + 0x10))(elem->unk60);
         goto L11;
     L10:
@@ -149,7 +149,7 @@ unsigned long long TagField::Update() {
         bounds[1] = minY;
         bounds[2] = maxX;
         bounds[3] = maxY;
-        sub_1415d3280(sceneRoot);
+        PushMenuViewport(sceneRoot);
         // find the first list node tagged 5; its payload at +0x28 is passed on
         listNode = (UIMenuListNode*)g_pListNode_2;
         if (listNode) {
@@ -163,7 +163,7 @@ unsigned long long TagField::Update() {
         L18:
             listData = nullptr;
         }
-        sub_1415d38f0(bounds, listData);
+        DrawMenuImage(bounds, listData);
         if (g_MenuManager_UpdateViewportLayout_int_5) {
             if (g_MenuManager_UpdateViewportLayout_int_5 == 1) {
                 (*(void (**)(void*))(*(char**)g_pGRenderer + 0x68))(g_pGRenderer);

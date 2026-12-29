@@ -37,7 +37,7 @@ extern "C" bool DAT_1431e7760;  // the list is filled
 extern "C" ActorValueInfo* ActorValue_RegisterActorValue(List* list, int index, const char* name, unsigned kind, unsigned flags, BaseValueFunction computeBase, void* unused);  // 140445550: adds a value; null if it is there already
 extern "C" void sub_140445c30(ActorValueInfo* info, int numLevels, ...);  // names the levels
 extern "C" void sub_14041db50();
-extern "C" void sub_14041db80();
+extern "C" void AiFormulas_AVDeriveRegenRate();  // 14041db80
 extern "C" void sub_14041dc30();
 extern "C" void sub_14041dc40();
 extern "C" void TESObjectREFR_GetWeightInContainer_thunk();  // 1406860b0
@@ -48,9 +48,9 @@ static const Definition kDefinitions[] = {
     {ActorValue::kHealth, "Health", kAttribute, 0xC0000},
     {ActorValue::kMagicka, "Magicka", kAttribute, 0x1C0020},
     {ActorValue::kStamina, "Stamina", kAttribute, 0xC0020},
-    {ActorValue::kHealRate, "HealRate", kAttribute, 0x40800, sub_14041db80},
-    {ActorValue::kMagickaRate, "MagickaRate", kAttribute, 0x40800, sub_14041db80},
-    {ActorValue::kStaminaRate, "StaminaRate", kAttribute, 0x40800, sub_14041db80},
+    {ActorValue::kHealRate, "HealRate", kAttribute, 0x40800, AiFormulas_AVDeriveRegenRate},
+    {ActorValue::kMagickaRate, "MagickaRate", kAttribute, 0x40800, AiFormulas_AVDeriveRegenRate},
+    {ActorValue::kStaminaRate, "StaminaRate", kAttribute, 0x40800, AiFormulas_AVDeriveRegenRate},
     {ActorValue::kSpeedMult, "SpeedMult", kAttribute, 0x40800},
     {ActorValue::kInventoryWeight, "InventoryWeight", kAttribute, 0, TESObjectREFR_GetWeightInContainer_thunk},
     {ActorValue::kCarryWeight, "CarryWeight", kAttribute, 0x40800},

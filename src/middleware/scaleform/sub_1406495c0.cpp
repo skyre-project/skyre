@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1406495c0_v5) == 0x80, "Struct_1406495c0_v5 layout")
 extern "C" char* DAT_1431e0138;
 extern "C" void BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(char* a, char* b);  // 141257f70
 extern "C" void FileStreamRequests_Cancel(void* a);  // 1405fe6a0
-extern "C" void sub_14064a4f0(Struct_140648d70* a);
+extern "C" void CancelContentUpdates(Struct_140648d70* a);  // 14064a4f0
 
 extern "C" unsigned int sub_1406495c0(Struct_140648d70* object /* src: GUESS (low) */) {
     unsigned int result = 3;
@@ -53,6 +53,6 @@ extern "C" unsigned int sub_1406495c0(Struct_140648d70* object /* src: GUESS (lo
         (*(void (**)(void*, bool))(*(char**)unkC0 + 0x20))(unkC0, unkC0 != (char*)&object->unk88);
         object->unkC0 = 0;
     }
-    sub_14064a4f0(object);
+    CancelContentUpdates(object);
     return result;
 }

@@ -9,7 +9,7 @@ extern "C" char DAT_141ad3d28[];
 extern "C" void* BSPlatform_BSBNETFile_marketplaceDownload_ctor(void* a1);  // 141293b10
 extern "C" void sub_141294f80(void*** p, __int64 a);
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
-extern "C" void sub_141292e50(void*** p);
+extern "C" void BSPlatform_BSBNETFile_download_Clear(void*** p);  // 141292e50
 extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 
@@ -36,7 +36,7 @@ extern "C" unsigned char sub_141292cb0(__int64 a1) {
         FreeBlockAndNull((void**)&f.v11);
         FreeBlockAndNull((void**)&f.v9);
         f.vt = (void**)BSPlatform_BSBNETFile_download_vftable;
-        sub_141292e50((void***)&f);
+        BSPlatform_BSBNETFile_download_Clear((void***)&f);
         FreeBlockAndNull((void**)&f.v8);
         FreeBlockAndNull(f.v7);
         FreeBlockAndNull_Member08(f.v6);

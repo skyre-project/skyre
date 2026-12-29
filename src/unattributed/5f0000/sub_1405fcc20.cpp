@@ -1,4 +1,4 @@
-// name: ObjectWithRefHolder::~ObjectWithRefHolder  // src: GUESS (confidence: low) (releases members then conditionally frees 0x50-byte object, a scalar deleting destructor; class unkn)
+// name: BNETRequester::DeleteRequest  // src: GUESS (confidence: medium) (Releases the shared response and two strings, frees 0x50 bytes; callers unlink the node from requester lists)
 #include "types/NiRefObject.h"
 #include <intrin.h>
 

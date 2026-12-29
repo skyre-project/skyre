@@ -1,4 +1,4 @@
-// name: BNetLogin_LogOut  // src: GUESS (confidence: low) (once at a time tells the platform, calls every waiting callback and clears them)
+// name: BNetLogin_LogOut  // src: GUESS (confidence: high) (calls the platform function that logs BSBNetAccountManager Logout, answers all waiters with an error)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14060f790: one-time guarded init; under critical section, invoke each registered functor (vtbl+0x10) and run sub_14060f410 tail.
 #include <windows.h>

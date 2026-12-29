@@ -25,7 +25,7 @@ struct Struct_14013e620_d {
 };
 static_assert(sizeof(Struct_14013e620_d) == 0x58, "Struct_14013e620_d layout");
 }
-extern "C" void sub_14013c6e0(char* first, char* last);
+extern "C" void UI_MarkdownText_DestroyRecordRange(char* first, char* last);  // 14013c6e0
 
 extern "C" char* sub_14013e620(char* begin /* src: GUESS (medium) */, char* a2, char* dest /* src: GUESS (medium) */) {
     char* result = dest;
@@ -60,6 +60,6 @@ extern "C" char* sub_14013e620(char* begin /* src: GUESS (medium) */, char* a2, 
         } while ((char*)s != a2);
         result = (char*)d;
     }
-    sub_14013c6e0(result, result);
+    UI_MarkdownText_DestroyRecordRange(result, result);
     return result;
 }

@@ -19,7 +19,7 @@ constexpr size_t kListOffset = 0x6B0;
 extern "C" void* DAT_143358f58;  // what the lookup finds for a user without a session  // src: GUESS (confidence: low)
 
 extern "C" Operation* bnet_client_MakeErrorResult_19700(Operation* result, long long error, bnet::OwnedPointer* callback);  // 141319700: an operation that has failed already
-extern "C" void* sub_1413a47b0(void* memory, msvc::SharedPointer* session, void* parameter, bool flag, Opaque_141319f60_list** list,
+extern "C" void* bnet_Legal_ListUnacceptedLegalDocumentsRequest_ctor(void* memory, msvc::SharedPointer* session, void* parameter, bool flag, Opaque_141319f60_list** list,
                                bnet::OwnedPointer* callback);  // constructor
 extern "C" void bnet_DeleteObject_193b0(void* request);  // 1413193b0: deletes it
 extern "C" void bnet_Client_QueueTask_19670(bnet::user_request::Service* service, Operation* result, bnet::OwnedPointer* request);  // 141319670: queues it; takes it by value
@@ -44,7 +44,7 @@ extern "C" Operation* sub_141319f60(Operation* result /* src: GUESS (high) */, u
         msvc::SharedPointer share;  // src: GUESS (high)
         bnet::CopyShared(&share, &session);
         bnet::TemporaryPointer request;  // src: GUESS (high)
-        request.object = sub_1413a47b0(memory, &share, parameter, flag, &list, &callback);
+        request.object = bnet_Legal_ListUnacceptedLegalDocumentsRequest_ctor(memory, &share, parameter, flag, &list, &callback);
         request.deleter = bnet_DeleteObject_193b0;
         bnet_Client_QueueTask_19670(bnet_GetGlobalContext()->service, result, &request);
     }

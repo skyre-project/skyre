@@ -1,4 +1,4 @@
-// name: BSScriptSwapPair  // src: GUESS (confidence: low) (swaps two 16-byte objects via a BSFixedString temp, operator= calls and dtor)
+// name: BSScript::SwapVariableInfo  // src: GUESS (confidence: medium) (swaps two name and type pairs; used by the name sort of the class's variable list)
 // sub_1414953e0: swap two 16-byte objects (a1,a2) via a dtor-bearing temporary
 
 namespace {

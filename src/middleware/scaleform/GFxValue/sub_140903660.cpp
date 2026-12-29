@@ -6,7 +6,7 @@ struct Opaque_140903660_a2;
 
 extern "C" char GFxValue_ObjectInterface_RemoveElements(void* unused, char* o, unsigned start, int count);  // 140cf6f40
 extern "C" void ItemList_CalcItemValue(void* a1, char* a2);  // 140940240
-extern "C" void sub_1409030c0(__int64* a1, __int64 a2, unsigned int a3, unsigned int a4);
+extern "C" void ItemList_SortItemsByValue(__int64* a1, __int64 a2, unsigned int a3, unsigned int a4);  // 1409030c0
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
 
 namespace {
@@ -38,7 +38,7 @@ extern "C" void sub_140903660(Obj* a1, Opaque_140903660_a2* a2) {
     }
     uint32_t n = a1->arr.size;
     if (n > 1) {
-        sub_1409030c0((__int64*)&a1->arr, (__int64)a2, 0, n - 1);
+        ItemList_SortItemsByValue((__int64*)&a1->arr, (__int64)a2, 0, n - 1);
     }
     for (char** it = a1->arr.begin(); it != a1->arr.end(); ++it) {
         GFxValue_ObjectInterface_PushBack(a1->f20, a1->f30, *it + 0x18);

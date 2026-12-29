@@ -1,4 +1,4 @@
-// name: TESFormTable::Clear  // src: GUESS (confidence: low) (walks a 16-byte entry array, destroys live payloads, then zeroes count and storage fields)
+// name: BSTStaticHashMap<BSPointerHandle<TESObjectREFR>,bool,256>::~BSTStaticHashMap  // src: LE_MAP (matched by reading the code, confidence: high: clears handle-keyed table with 0x1000 bytes of inline entries; ExtraDataList.obj has this destructor in LE map)
 // sub_14017bba0 -- clear a 16-byte-entry table: for each live entry (payload pointer at +8) call the entry destructor
 // sub_14017eec0(&key, &entry+4) and null the payload, then reset the count/storage fields.
 

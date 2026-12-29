@@ -117,7 +117,7 @@ struct ScrapArray {
 extern "C" NavMeshSearchMaxCost* NavMeshSearchMaxCost_ctor(void* self, void* a2, void* a3, void* a4);  // 1404f0140
 extern "C" void NavMeshSearchMaxCost_dtor(void** a);  // 1404f01c0
 extern "C" uint8_t NavMeshSearchMaxCost_BuildNodePath(char* a1, uint64_t* a2, char* a3, char* a4, char* a5);  // 1404f01e0
-extern "C" unsigned sub_1404fae40(char* a1, float* a2, void* a3);
+extern "C" unsigned BSPathingSolution_AddVirtualPathingNode(char* a1, float* a2, void* a3);  // 1404fae40
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
@@ -387,10 +387,10 @@ extern "C" uint8_t sub_140503a30(Struct_140503a30_a1* pathRequest /* src: GUESS 
                     if (dSq >= minD * minD && dSq <= maxD * maxD) {
                         Opaque_140503a30_outObj* outObj = (Opaque_140503a30_outObj*)resultPath->unk00;
                         Opaque_140503a30_m1* startNavInfo = (Opaque_140503a30_m1*)BSNavmesh_QNavmeshInfo(node.mesh);
-                        sub_1404fae40((char*)outObj, &startPos.x, startNavInfo);
+                        BSPathingSolution_AddVirtualPathingNode((char*)outObj, &startPos.x, startNavInfo);
                         outObj = (Opaque_140503a30_outObj*)resultPath->unk00;
                         Opaque_140503a30_m2* endNavInfo = (Opaque_140503a30_m2*)BSNavmesh_QNavmeshInfo(endMesh);
-                        sub_1404fae40((char*)outObj, &endPos.x, endNavInfo);
+                        BSPathingSolution_AddVirtualPathingNode((char*)outObj, &endPos.x, endNavInfo);
                         BSPathingSolution_SetLoadedVirtualNodeIndices((char*)resultPath->unk00, nullptr, (char*)1);
                         result = BSPathing_PathSmoother_SplitWaterAndLedges(BSPathing_pInstance, pathRequest->unk00, resultPath->unk00, &startPos.x, &endPos.x, &arr48.a, &arr53.a);
                     }

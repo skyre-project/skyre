@@ -94,7 +94,7 @@ extern "C" void sub_14113ac90(Struct_14115d5b0_tree* tree, const Struct_14115d5b
 extern "C" void hkpFixedBufferRayHitCollector_addRayHitImplementation(void*, void*, void*);  // 14115ba30
 extern "C" void sub_14115cab0(__m128* bundle, const __m128* o0, const __m128* d0, const __m128* o1, const __m128* d1,
                               const __m128* o2, const __m128* d2, const __m128* o3, const __m128* d3, int activeMask);
-extern "C" void sub_14115cbb0(void* entry, const void* command, void* filter);
+extern "C" void hkCpuWorldRayCastCollector_init(void* entry, const void* command, void* filter);  // 14115cbb0
 
 extern "C" const __m128 DAT_1419ba670;  // lowest entry fraction
 extern "C" const __m128 DAT_141829440;  // highest exit fraction
@@ -164,7 +164,7 @@ extern "C" void sub_14115d5b0(Struct_14115d5b0_tree* tree /* src: GUESS (high) *
             const int ray = rayIndices[i];
             if (!RayHitsBox(boxMin, boxMax, &rays[ray]))
                 continue;
-            sub_14115cbb0(collectors, &commands[ray], filter);
+            hkCpuWorldRayCastCollector_init(collectors, &commands[ray], filter);
             Struct_14115d5b0_castSub* sink = &collectors->unk18;
             reinterpret_cast<void (*)(void*, const void*)>(sink->vtbl[1])(sink, volume);
         }
@@ -208,7 +208,7 @@ extern "C" void sub_14115d5b0(Struct_14115d5b0_tree* tree /* src: GUESS (high) *
             rayIdx[k] = ray;
             Struct_14115d5b0_entry* entry = &collectors[k];
             const Struct_14115d5b0_command* command = &commands[ray];
-            sub_14115cbb0(entry, command, filter);
+            hkCpuWorldRayCastCollector_init(entry, command, filter);
             _mm_store_ps(entry->unk90, _mm_set1_ps(fractions[ray]));
             groupFractions[k] = fractions[ray];
             if (command->unk40) {

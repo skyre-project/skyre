@@ -53,7 +53,7 @@ extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddIdentityHeaders(void* self, void* a);  // 1413d3fc0
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void sub_1413d4070();
-extern "C" void sub_1413d4330(long long param_1, void* param_2);
+extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* param_2);  // 1413d4330
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void* GetPlatformName_18980(unsigned int v);  // 141318980
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
@@ -81,7 +81,7 @@ extern "C" void* sub_141436220(void* a1, Struct_141436220_req* req /* src: GUESS
     else
         bnet_Request_AddIdentityHeaders(self, a3);
     bnet_Request_AddHeader_d4050(self, str_payload);
-    sub_1413d4330((long long)self, str_ApplicationJson);
+    bnet_Request_AddMaskedField_d4330((long long)self, str_ApplicationJson);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
     void* platformName = GetPlatformName_18980(req->unk08);
     JsonWriter_WriteTextMember(&self->unk21FB8, str_scheme, platformName);

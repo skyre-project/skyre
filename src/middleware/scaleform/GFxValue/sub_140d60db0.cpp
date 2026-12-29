@@ -1,4 +1,4 @@
-// name: GASMovieClipObject_GetMouseEventMask  // src: GUESS (confidence: low) (the event bit of a member name such as onPress, by comparing with the builtin names; 0 for others)
+// name: GASMovieClipObject::GetButtonEventNameMask  // src: GUESS (confidence: high) (maps a member name like onPress to its bit; callers change ButtonEventMask with it)
 #include <stdint.h>
 
 // Maps a 64-bit key at *a2 against twelve slots on *a1 to a bitmask flag.

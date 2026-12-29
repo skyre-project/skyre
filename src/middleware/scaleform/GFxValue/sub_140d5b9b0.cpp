@@ -241,7 +241,7 @@ extern "C" void* GFx_InitObjectMembers(char* a1);  // 140d5f910
 extern "C" void GFx_FindClassAndInitializeClassInstance(char* a1);  // 140d5f5e0
 extern "C" unsigned long long* GArray_GASValue_assign(unsigned long long* a1, unsigned long long* a2);  // 140d5afc0
 extern "C" unsigned int GFxCharacter_GetVersion(void* self);  // 140d35710
-extern "C" char sub_140d0d810(char* a1, char* a2);
+extern "C" char GASValue_SetAsObjectInterface(char* a1, char* a2);  // 140d0d810
 extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* p2);  // 140d16820
 extern "C" long long GArray_GASValue_2_GArrayDefaultPolicy_dtor(void* self);  // 140d3f180
 extern "C" int GFxMovieRoot_ActionQueueType_StartNewSession(char* a, int* b);  // 140d53920
@@ -251,7 +251,7 @@ extern "C" void GFxASCharacter_AddToOptimizedPlayList(GFxSprite* a, long long b)
 extern "C" long long GFxDisplayList_AddDisplayObject(void* a1, char* a2, char* a3, unsigned int a4);  // 140d3a5a0
 extern "C" long long GFxMovieRoot_ResolveStickyVariables(long long a1, char* a2);  // 140d510a0
 extern "C" long long sub_140d46c50(char* a1, int a2);
-extern "C" char sub_140d62d50(GFxSprite* a1, void* a2);
+extern "C" char GFxSprite_HasEventHandler(GFxSprite* a1, void* a2);  // 140d62d50
 extern "C" void GFxSprite_SetHitArea(GFxSprite* a1, char* a2);  // 140d659a0
 extern "C" void GRefCountNTSImpl_Release(void* o);  // 140cf3270
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(void* self);  // 140cf6c80
@@ -619,7 +619,7 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
                         GArrayDataBase_GASValue_ResizeNoConstruct((long long*)arrA, (long long)arrA, 0);
                         Val v141;
                         v141.type = 0;
-                        sub_140d0d810((char*)&v141, v74);
+                        GASValue_SetAsObjectInterface((char*)&v141, v74);
                         GArrayDataBase_GASValue_ResizeNoConstruct((long long*)arrA, (long long)arrA, arrA[1] + 1);
                         GASValue_ctor_0b700((void*)(arrA[0] - 0x20 + 0x20 * arrA[1]), &v141);
                         Struct_140d4aca0* eventLoadAction = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(unk2510, 3);
@@ -714,7 +714,7 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
             Val v144;
             v144.type = 0;
             arrC[0] = arrC[1] = 0;
-            sub_140d0d810((char*)&v144, pinitSource);
+            GASValue_SetAsObjectInterface((char*)&v144, pinitSource);
             GArrayDataBase_GASValue_ResizeNoConstruct((long long*)arrC, (long long)arrC, 1);
             GASValue_ctor_0b700((void*)(arrC[0] - 0x20 + 0x20 * arrC[1]), &v144);
             Struct_140d4aca0* finalLoadAction = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(unk2510, 3);
@@ -765,7 +765,7 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
             ev.a = 1;
             ev.b = 0xFF000000;
             ev.c = 0;
-            zf = ((unsigned char)sub_140d62d50(v40, &ev) == 0);
+            zf = ((unsigned char)GFxSprite_HasEventHandler(v40, &ev) == 0);
             if (!zf) v40->unk348 |= 0x80;
         }
     }

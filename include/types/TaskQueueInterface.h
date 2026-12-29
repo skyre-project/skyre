@@ -98,7 +98,7 @@ struct TaskQueueInterface {
     SKD_METHOD void QueueTask(Actor* obj /* src: GUESS (low) */); // sub_140668170
     SKD_METHOD void QueueTaskEntry(Actor* obj /* src: GUESS (medium) */, IAIWorldLocation* arg /* src: GUESS (low) */); // sub_1406681b0
     SKD_METHOD void PostRefMessage0x55(Actor* refObj /* src: GUESS (medium) */); // sub_140668350
-    SKD_METHOD void QueueRefMessage(long long obj);     // sub_1406683b0
+    SKD_METHOD void QueueInitHavok(long long obj);     // sub_1406683b0
     SKD_METHOD void QueueTask_140668440(BSFadeNode* obj /* src: GUESS (medium) */); // sub_140668440
     SKD_METHOD void QueueRefCountedTask(void* refCounted__p, int value /* src: GUESS (low) */); // sub_140668540
     SKD_METHOD void QueueRefCountedTask_140668600(char* arg /* src: GUESS (medium) */, int payloadA /* src: GUESS (low) */, int payloadB /* src: GUESS (low) */); // sub_140668600

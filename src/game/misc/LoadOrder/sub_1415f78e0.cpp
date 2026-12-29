@@ -14,8 +14,8 @@ struct BSStr {
 };
 }
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" void sub_1415c1c10(unsigned int code);
-extern "C" unsigned long long sub_1415e2cc0(void* s);
+extern "C" void SendMarketplaceEvent(unsigned int code);  // 1415c1c10
+extern "C" unsigned long long FindMarketplaceItem_e2cc0(void* s);  // 1415e2cc0
 extern "C" char DAT_141b58020[];
 
 extern "C" void sub_1415f78e0(LoadOrder* self /* src: GUESS (medium) */, int kind /* src: GUESS (low) */, char**** params /* src: GUESS (low) */, int skip /* src: GUESS (low) */) {
@@ -40,7 +40,7 @@ extern "C" void sub_1415f78e0(LoadOrder* self /* src: GUESS (medium) */, int kin
         if (***params)
             text = ***params;
         BSString_Set_0d710(&name, text, 0);
-        Opaque_1415f78e0_found* found = (Opaque_1415f78e0_found*)sub_1415e2cc0(&name);  // src: GUESS (medium)
+        Opaque_1415f78e0_found* found = (Opaque_1415f78e0_found*)FindMarketplaceItem_e2cc0(&name);  // src: GUESS (medium)
         if (!found)
             goto LABEL_11;
         current = self->loadOrderBox;
@@ -50,6 +50,6 @@ extern "C" void sub_1415f78e0(LoadOrder* self /* src: GUESS (medium) */, int kin
     if (current->RemoveEntryByName((Struct_141602860*)candidate))
         self->UpdateSelectedEntryInfo();
 LABEL_11:
-    sub_1415c1c10(0x3d);
+    SendMarketplaceEvent(0x3d);
     return;
 }

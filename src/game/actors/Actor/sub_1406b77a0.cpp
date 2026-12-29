@@ -1,4 +1,4 @@
-// name: Actor_TransferChunkedQueue  // src: GUESS (confidence: low) (drains chunk list src into dst, allocates 0x88-byte chunks via sub_140ce3e60, returns cursor)
+// name: TransferQueueItems  // src: GUESS (confidence: medium) (moves every pointer of one chunked queue to the back of another and nulls the source slots)
 // sub_1406b77a0: drain chunked list a1 into list a2 (allocating 0x88-byte chunks as needed).
 #include "types/Struct_14021fd70.h"
 

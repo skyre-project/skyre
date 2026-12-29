@@ -1,4 +1,4 @@
-// name: BSScript::Internal::SaveLoad::SaveQueuedEntries  // src: GUESS (confidence: low) (spin lock on self+8, 0x7f ring walk, writes value and item flag to serializer stream)
+// name: BSScript::Internal::WriteSuspendedStackQueue  // src: GUESS (confidence: medium) (under the queue lock writes stack id and function query of each of up to 128 entries; Save uses it)
 // Spin-lock guarded table walk: writes/serialises entries from slot ring into stream a2, then releases lock.
 #include "types/BSScript__Internal__IFuncCallQuery.h"
 #include "types/BSTCommonStaticMessageQueue.h"

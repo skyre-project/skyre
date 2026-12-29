@@ -3,7 +3,7 @@
 // Vector insert-with-reallocate for 0x178-byte elements (grow, construct at pos, move halves, free old).
 extern "C" unsigned long long MemoryManager_AllocAligned_0ec50(unsigned long long n);  // 14010ec50
 extern "C" void std_vector_Xlen_8a730(void);  // 14128a730
-extern "C" long long sub_1412882a0(void* a1, char* a2, char* a3);
+extern "C" long long BSPlatform_CatalogBundle_ctor(void* a1, char* a2, char* a3);  // 1412882a0
 extern "C" void std_Uninitialized_copy_8a4e0(long long* self, long long first, long long last, long long dst);  // 14128a4e0
 extern "C" long long std_Uninitialized_move_0x178(long long a1, long long* a2, long long* a3, long long a4);  // 14128a360
 extern "C" long long std_vector_Change_array_89790(long long a1, long long a2, long long a3, long long a4);  // 141289790
@@ -35,7 +35,7 @@ extern "C" long long sub_141287c10(long long* object /* src: GUESS (low) */, lon
     unsigned long long newElement = (unsigned long long)insertOffset + v13;
     unsigned long long v20;
     try {
-        sub_1412882a0(object, (char*)newElement, (char*)a3);
+        BSPlatform_CatalogBundle_ctor(object, (char*)newElement, (char*)a3);
         v20 = newElement;
         long long oldEnd = object[1];
         long long savedBegin = *object;

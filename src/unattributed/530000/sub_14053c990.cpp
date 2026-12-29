@@ -1,4 +1,4 @@
-// name: BSTArray<TESQuest *,BSTArrayHeapAllocator>::ConditionalRemove<<lambda_b6de64c6f5277cb7c9ce8fbacc372342> >  // src: FO4_PDB (??$ConditionalRemove@V<lambda_b6de64c6f5277cb7c9ce8fbacc372342>@@@?$BSTArray@PEAVTESQuest@@VBSTArrayHeapAllocator@@@@QEAAXAEBV<lambda_b6de64c6f5277cb7c9ce8fbacc372342>@@_N@Z, best candidate within its source file (tools: small pool), confidence: low: score 10.7, 5.9 above the next one)
+// name: MenuTopicManager_AddDialogueBranchesOfQuest  // src: GUESS (confidence: medium) (appends the matching dialogue branches of a quest to the menu's arrays; one quest of 14053bfc0)
 // sub_14053c990: scan 0x18-byte entry array on a1, match against a2 (id/owner), append hits to global BSTArrays by flag bits 0x1/0x2.
 #include "types/MenuTopicManager.h"
 #include <windows.h>

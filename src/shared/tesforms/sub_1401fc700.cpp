@@ -1,4 +1,4 @@
-// name: ClearNestedTables  // src: GUESS (confidence: low) (two-level entry-table walk frees 0x30 records, releases tables via allocator, resets counts; a3 clea)
+// name: BSTScatterTableBase<unsigned int,BGSConstructCellSubBlocksMap *>::ClearEachImpl  // src: GUESS (confidence: medium) (deletes values holding a map of cell maps; nesting fits the construct-forms classes in LE map)
 // Walks the nested entry tables at a1+0x20, frees 0x30-byte records and resets counts; a3 clears the outer table.
 #include "types/MemoryManager.h"
 #include <stdint.h>
@@ -64,8 +64,8 @@ struct Struct_1401fc700_innerNode {
 static_assert(sizeof(Struct_1401fc700_innerNode) == 0x30, "Struct_1401fc700_innerNode layout");
 }
 
-extern "C" void sub_1401fc460(char* p, bool b);
-extern "C" void sub_1401fd730(char* p);
+extern "C" void BSContainer_ClearHashMap(char* p, bool b);  // 1401fc460
+extern "C" void BSTScatterTableBase_unsigned_int_BGSConstructFormsMap_dtor(char* p);  // 1401fd730
 extern "C" void sub_1401fd670(char* p);
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
@@ -103,8 +103,8 @@ extern "C" __int64 sub_1401fc700(Struct_1401fc700_container* container /* src: G
                                     if (*(void**)innerEntry) {
                                         Struct_1401fc700_record* record = (Struct_1401fc700_record*)*(char**)(innerEntry - 8);  // src: GUESS (medium)
                                         if (record) {
-                                            sub_1401fc460((char*)record, true);
-                                            sub_1401fd730((char*)&record->unk08);
+                                            BSContainer_ClearHashMap((char*)record, true);
+                                            BSTScatterTableBase_unsigned_int_BGSConstructFormsMap_dtor((char*)&record->unk08);
                                             FreeRec((char*)record);
                                         }
                                         *(void**)innerEntry = 0;

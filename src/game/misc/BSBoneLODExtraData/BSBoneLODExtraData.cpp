@@ -41,7 +41,7 @@ struct Struct_140fff490_arr {
 static_assert(sizeof(Struct_140fff490_arr) == 0x18, "Struct_140fff490_arr layout");
 }
 extern "C" void sub_140fffef0(void* arr, unsigned want, unsigned n) throw(...);
-extern "C" void sub_140fffea0(void* arr, unsigned idx, unsigned n) throw(...);
+extern "C" void BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_ConstructItems(void* arr, unsigned idx, unsigned n) throw(...);  // 140fffea0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize) throw(...);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz) throw(...);  // 140ce0d50
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str) throw(...);  // 140eb0f90
@@ -58,14 +58,14 @@ extern "C" char DAT_14332fe80[];
 struct MemoryManager;
 struct NiExtraData;
 extern "C" char DAT_14331d820[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData*);
-extern "C" void NiExtraData_dtor_f9b00(NiExtraData*);
-extern "C" void* NiExtraData_SetName(NiExtraData*, void*);
-extern "C" char* BSTArrayHeapAllocator_ctor(void*);
-extern "C" char* BSTArrayBase_ctor(void*);
-extern "C" void BSTArrayHeapAllocator_dtor(void*);
-extern "C" void BSFurnitureMarkerNode_dtor_f14a0(void*);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData*);  // 140ef9a70
+extern "C" void NiExtraData_dtor_f9b00(NiExtraData*);  // 140ef9b00
+extern "C" void* NiExtraData_SetName(NiExtraData*, void*);  // 140ef9b50
+extern "C" char* BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
+extern "C" char* BSTArrayBase_ctor(void*);  // 140ce0970
+extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
+extern "C" void BSFurnitureMarkerNode_dtor_f14a0(void*);  // 140ff14a0
 // 1415a743c
 namespace {
 struct ExtraBase {
@@ -127,8 +127,8 @@ static_assert(sizeof(Struct_140fff970_entries) == 0x18, "Struct_140fff970_entrie
 }
 // Opaque_140fff970_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fff970_src;
-extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);
-extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);
+extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
+extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" char DAT_1417e16e8[];
 namespace {
 struct HandleGuard {
@@ -189,7 +189,7 @@ struct Struct_140fff310_self {
 };
 static_assert(sizeof(Struct_140fff310_self) == 0x30, "Struct_140fff310_self layout");
 }
-extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess* aw3);
+extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCloningProcess* aw3);  // 140ef9840
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 namespace {
@@ -250,11 +250,11 @@ inline void Resize_fff490(Struct_140fff490_arr* arr, unsigned count) {
         resized = arr->unk08 == 0 ? BSTArrayHeapAllocator_Allocate((void**)arr, count, 0x10)
                                   : BSTArrayHeapAllocator_Reallocate((void**)arr, count, arr->unk10, 0, 0, 0x10);
         if (resized)
-            sub_140fffea0(arr, arr->unk10, count - arr->unk10);
+            BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_ConstructItems(arr, arr->unk10, count - arr->unk10);
     } else if (count < arr->unk10) {
         sub_140fffef0(arr, count, arr->unk10 - count);
     } else {
-        sub_140fffea0(arr, arr->unk10, count - arr->unk10);
+        BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_ConstructItems(arr, arr->unk10, count - arr->unk10);
     }
     if (resized)
         arr->unk10 = count;

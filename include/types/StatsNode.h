@@ -70,7 +70,7 @@ struct StatsNode : public SimpleAnimationGraphManagerHolder {
     SKD_METHOD void Unk_0C();                           // sub_140980950
     SKD_METHOD BSEventNotifyControl ProcessEvent(BSAnimationGraphEvent* event /* src: GUESS (medium) */); // sub_1409809b0
     SKD_METHOD StatsNode* DeletingDtor(unsigned int freeFlags /* src: GUESS (low) */);       // sub_140983870
-    SKD_METHOD unsigned int GetPerkNodeStatus(unsigned int childIndex /* src: GUESS (medium) */); // sub_140983ba0
+    SKD_METHOD unsigned int GetPerkNodeStatus_83ba0(unsigned int childIndex /* src: GUESS (medium) */); // sub_140983ba0
     SKD_METHOD void Destruct();                         // sub_140980610
     SKD_METHOD bool IsValidated();                      // sub_140980760
     SKD_METHOD void ClearLoadingTasks();                // sub_1409807d0

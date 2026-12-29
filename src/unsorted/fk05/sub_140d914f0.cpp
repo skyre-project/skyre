@@ -1,4 +1,4 @@
-// name: FindRangeIndexForKey  // src: GUESS (confidence: low) (binary search over 24-byte start/len entries, returns index of interval containing key)
+// name: GRangeDataArray::FindNearestRangeIndex  // src: GUESS (confidence: high) (binary search returning the range that contains the position or the last one before it)
 // sub_140d914f0: binary/linear search for interval containing key in 24-byte-stride array
 #include <stdint.h>
 #include "skd_ints.h"

@@ -14,8 +14,8 @@ struct BSStr {
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void SetFlag_At49(void* a);  // 14057f9f0
-extern "C" MarketplaceContent* sub_1405869a0(void* obj);
-extern "C" void* sub_140589070(void* a1, unsigned char a2);
+extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
+extern "C" void* SetMarketplaceContentEnabled(void* a1, unsigned char a2);  // 140589070
 extern "C" unsigned char sub_140589680(void* a1);
 extern "C" unsigned int sub_140608210(void* a1, void* a2);
 extern "C" int sub_140a690f0(void* a1, void* a2, unsigned char a3);
@@ -118,7 +118,7 @@ extern "C" void sub_1405abe20(unsigned char flag /* src: GUESS (low) */, unsigne
                 if (!BSPlatform_ContentId_IsSet_AndRelease(&tmp)) {
                     proceed = true;
                 } else {
-                    MarketplaceContent* obj = sub_1405869a0(&localRec);
+                    MarketplaceContent* obj = FindMarketplaceContent(&localRec);
                     if (!obj || !sub_140589680(obj)) {
                         proceed = true;
                     }
@@ -141,7 +141,7 @@ extern "C" void sub_1405abe20(unsigned char flag /* src: GUESS (low) */, unsigne
                     {
                         Rec tmp(localRec);
                         if (BSPlatform_ContentId_IsSet_AndRelease(&tmp) && result == 0 && !sub_1415c1d80()) {
-                            sub_140589070(&localRec, flag);
+                            SetMarketplaceContentEnabled(&localRec, flag);
                         }
                     }
                     if (g_SetGlobal_a7770_ptr) {

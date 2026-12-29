@@ -2099,9 +2099,9 @@ void BGSLocation::Revert_14029bb50(const BGSLoadFormBuffer* loadBuffer /* src: G
     }
 }
 
-// sub_140299c40  name: BGSLocation::SetLocationCleared  // src: FO4_PDB (?SetLocationCleared@BGSLocation@@QEAAX_N@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.9, 3.4 above the next one)
+// sub_140299c40  name: BGSLocation::SetLocationCleared  // src: GUESS (confidence: high) (Papyrus SetCleared and the console command call it; sets cleared and ever cleared)
 // sub_140299c40: updates flags at +0xEC/+0xED and notifies vfunc +0x50(0x80000000) when enabled
-void BGSLocation::SetLocationCleared(bool isCleared /* src: GUESS (high) */) {
+void BGSLocation::SetLocationCleared_99c40(bool isCleared /* src: GUESS (high) */) {
     SKD_FN(140299c40);
     TESForm* self = (TESForm*)this;
     bool* flags = (bool*)self;

@@ -160,7 +160,7 @@ extern "C" float DAT_1420ba630;
 extern "C" float DAT_1420ba648;
 extern "C" float DAT_1420ba660;
 extern "C" float Actor_GetCurrentMovementSpeed_Process(char* a);  // 1406af0d0
-extern "C" unsigned int sub_1406d9250(char* a);
+extern "C" unsigned int Actor_GetCurrentVoiceState(char* a);  // 1406d9250
 extern "C" UserEvents* DAT_1432048d0;
 extern "C" float DAT_1420b8658;
 extern "C" unsigned char DAT_1420ba708;
@@ -398,7 +398,7 @@ __int64 ThirdPersonState::SetFreeRotationMode(char enableFree /* src: GUESS (med
         goto LABEL_20;
     }
     ownerValue = Actor_GetCurrentMovementSpeed_Process((char*)owner);
-    if (ownerValue != 0.0f || sub_1406d9250((char*)owner)) {
+    if (ownerValue != 0.0f || Actor_GetCurrentVoiceState((char*)owner)) {
         forceFree = 1;
     } else {
         forceFree = ((owner->actorState1.lifeState & 0x1E00000) == 0x1000000) ? 1 : 0;

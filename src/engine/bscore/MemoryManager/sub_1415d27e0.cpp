@@ -1,4 +1,4 @@
-// name: Marketplace::GetSideBarNodeForCommand  // src: GUESS (confidence: low) (maps command ID to a table entry, then calls SideBar::FindOrCreateNodeByName with its name; caller i)
+// name: Marketplace::UpdateSideBarCategory  // src: GUESS (confidence: medium) (handler for category events: adds the category's side bar entry, or removes it when the category is empty)
 // sub_1415d27e0: look up entry by command-mapped type ID and dispatch name to sub_1415fc3e0 / sub_1415fc930
 #include <stdint.h>
 #include "types/SideBar.h"
@@ -49,7 +49,7 @@ extern "C" uint32_t DAT_14369adc0;
 
 extern "C" long long SideBar_RemoveItemByName(SideBar* self, const char* name);  // 1415fc3e0
 extern "C" long long SideBar_FindOrCreateNodeByName(SideBar* self, const char* name);  // 1415fc930
-extern "C" long long sub_1415eea90(void* rcx);
+extern "C" long long UIPageManager_OnContentListUpdated(void* rcx);  // 1415eea90
 
 extern "C" long long sub_1415d27e0(int commandType /* src: GUESS (medium) */, uint32_t** args /* src: GUESS (medium) */) {
     Entry* found = nullptr;  // src: GUESS (medium)
@@ -106,7 +106,7 @@ extern "C" long long sub_1415d27e0(int commandType /* src: GUESS (medium) */, ui
                 SideBar* sideBar = (SideBar*)(manager->unk38);  // src: GUESS (low)
                 if (sideBar) {
                     const char* name = (found->cap < 0x10) ? found->buf : found->ptr;  // src: GUESS (medium)
-                    return sub_1415eea90((void*)SideBar_RemoveItemByName(sideBar, name));
+                    return UIPageManager_OnContentListUpdated((void*)SideBar_RemoveItemByName(sideBar, name));
                 }
             }
         } else {
@@ -114,10 +114,10 @@ extern "C" long long sub_1415d27e0(int commandType /* src: GUESS (medium) */, ui
                 SideBar* sideBar = (SideBar*)(manager->unk38);  // src: GUESS (low)
                 if (sideBar) {
                     const char* name = (found->cap < 0x10) ? found->buf : found->ptr;  // src: GUESS (medium)
-                    return sub_1415eea90((void*)SideBar_FindOrCreateNodeByName(sideBar, name));
+                    return UIPageManager_OnContentListUpdated((void*)SideBar_FindOrCreateNodeByName(sideBar, name));
                 }
             }
         }
     }
-    return sub_1415eea90(nullRcx);
+    return UIPageManager_OnContentListUpdated(nullRcx);
 }

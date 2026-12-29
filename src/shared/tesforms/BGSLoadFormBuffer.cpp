@@ -5,7 +5,7 @@
 #include "types/TESForm.h"
 struct TESForm;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" unsigned int sub_1406204c0(TESForm* self, unsigned int flags);
+extern "C" unsigned int BGSSaveLoadInitialData_GetInitialDataType_204c0(TESForm* self, unsigned int flags);  // 1406204c0
 extern "C" long long BGSSaveLoadInitialData_LoadInitialData(char* a1, char* a2, unsigned a3, unsigned v);  // 1406210b0
 
 // sub_1401c7160  name: BGSLoadFormBuffer::`scalar deleting destructor'  // src: FO4_PDB (BGSLoadFormBuffer::`scalar deleting destructor', vtable sim 0.74)
@@ -22,6 +22,6 @@ BGSLoadFormBuffer* BGSLoadFormBuffer::DeletingDtor(unsigned int flags /* src: GU
 // Calls sub_1406204c0(a2, a3) and tail-calls sub_1406210b0(a1, a2, a3, result).
 long long BGSLoadFormBuffer::sub_140621060(TESForm* self /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140621060);
-    unsigned result = sub_1406204c0(self, flags);  // src: GUESS (low)
+    unsigned result = BGSSaveLoadInitialData_GetInitialDataType_204c0(self, flags);  // src: GUESS (low)
     return BGSSaveLoadInitialData_LoadInitialData((char*)this, (char*)self, flags, result);
 }

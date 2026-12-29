@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140369520_effectRecord) == 0x30, "Struct_140369520_e
 }
 // Visual-effect removal notifier: looks up effect record via sub_140344ca0 and logs removal.
 struct TESEffectShader;
-extern "C" int sub_140785420(ProcessLists* a, TESObjectREFR* b, BGSArtObject* c);
+extern "C" int ProcessLists_FinishModelEffect(ProcessLists* a, TESObjectREFR* b, BGSArtObject* c);  // 140785420
 extern "C" int ProcessLists_FinishShaderEffect(ProcessLists* self, TESObjectREFR* key, TESEffectShader* owner);  // 140785310
 extern "C" void* TESObjectREFR_GetBaseFullName(void* a);  // 1402f0b30
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
@@ -59,7 +59,7 @@ extern "C" char sub_140369520(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
             BGSArtObject* primaryEntry = (BGSArtObject*)(peffect->unk20);  // src: GUESS (low)
             TESEffectShader* secondaryEntry = (TESEffectShader*)peffect->unk28;  // src: GUESS (low) [retyped secondaryEntry -> TESEffectShader: GUESS (confidence: low), read off the code]
             if (primaryEntry)
-                sub_140785420(ProcessLists_pInstance, effectOwner, primaryEntry);
+                ProcessLists_FinishModelEffect(ProcessLists_pInstance, effectOwner, primaryEntry);
             if (secondaryEntry)
                 ProcessLists_FinishShaderEffect(ProcessLists_pInstance, effectOwner, secondaryEntry);
         }

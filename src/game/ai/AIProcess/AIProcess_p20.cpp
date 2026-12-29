@@ -106,7 +106,7 @@ struct Opaque_14070a780_curAction;
 
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, void*);  // 14017ed00
-extern "C" void sub_14071e7c0(void*, void*);
+extern "C" void BSTEventSource_TESPackageEvent_Notify(void*, void*);  // 14071e7c0
 extern "C" void sub_140727060(void*, bool);
 extern "C" char* sub_1404987f0(void*, void*);
 extern "C" unsigned char AIProcess_ProcessGreet_f45c0(AIProcess* self, Actor* actor, unsigned targetKey, unsigned targetFlags, long long form, Opaque_1406f45c0_ctx* ctx, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);
@@ -161,7 +161,7 @@ extern "C" void AIProcess_PlayQueuedGreeting(AIProcess* self, char* a2);  // 140
 extern "C" void DialogueItem_dtor(char* self);  // 1405ec640
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" bool DialogueItem_FirstResponse(char* a1);  // 1405ec750
-extern "C" void sub_14016edb0(char* self);
+extern "C" void ExtraDataList_RemoveSayToInfoExtra(char* self);  // 14016edb0
 extern "C" void Actor_DialogueConversationCallBack(unsigned int formID, unsigned char param_2);  // 1406a1e50
 namespace {
 // drop one reference of an action object (count at +0, size 0x48)
@@ -180,7 +180,7 @@ extern "C" char DAT_14209eb28[];
 extern "C" char DAT_14209fb60[];
 extern "C" char DAT_14209eb40[];
 extern "C" char DAT_1417e2820[];
-extern "C" char sub_1406a03b0(Actor* self);
+extern "C" char Actor_IsImmobile(Actor* self);  // 1406a03b0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool Actor_IsKnockedDown(char* a);  // 140687a20
 extern "C" bool Actor_RequestRotate_a5bf0(Actor* self, float* v, float t);  // 1406a5bf0
@@ -226,7 +226,7 @@ void AIProcess::PackageDone(Actor* actor /* src: GUESS (medium) */, TESPackage* 
         unsigned id = item->formID;  // src: GUESS (medium)
         ScriptEventSourceHolder* hub = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)  -- ScriptEventSourceHolder singleton
         Event ev(ref, id);  // src: GUESS (medium)
-        sub_14071e7c0(&hub->__vftable_BSTEventSource__948, &ev);  // the event source at +0x948
+        BSTEventSource_TESPackageEvent_Notify(&hub->__vftable_BSTEventSource__948, &ev);  // the event source at +0x948
     }
     bool owned = false;  // src: GUESS (medium)  -- set when the actor has an owner (+0x10)
     if (this->high) {
@@ -439,7 +439,7 @@ unsigned char AIProcess::ProcessGreet_High(Actor* actor /* src: GUESS (high) */,
                 result = 0;
                 if (clearState) {
                     actor->SetSayToTopic(0);
-                    sub_14016edb0((char*)&actor->extraList);
+                    ExtraDataList_RemoveSayToInfoExtra((char*)&actor->extraList);
                     HighProcessData* highPtr = this->high;  // src: GUESS (medium) [retyped highPtr -> HighProcessData: GUESS (confidence: medium), read off the code]
                     if (highPtr) {
                         *(unsigned char*)&highPtr->isDoingSayTo = result;
@@ -614,7 +614,7 @@ void AIProcess::ProcessGuardWaitToAttack(Actor* guard /* src: GUESS (high) */, c
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, (char**)&intruderPointer.object);
     Actor* const intruder = (Actor*)intruderPointer.object;
     const bool isTalking = this->high->greetTopic != nullptr;
-    if (isTalking && sub_1406a03b0(guard)) this->ProcessGreet(intruder, 0, 0, 0, 0, 0, 0);
+    if (isTalking && Actor_IsImmobile(guard)) this->ProcessGreet(intruder, 0, 0, 0, 0, 0, 0);
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->target, (char**)&guarded.object);
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&this->arrestTarget, (char**)&unused.object);
 

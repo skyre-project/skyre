@@ -34,6 +34,6 @@ struct BSFaceGenUtils {
     static SKD_METHOD char VerifyFileOkay(void* Source__p, char mustVerify /* src: GUESS (low) */); // sub_14043d250
     static SKD_METHOD void ReplaceHeadPartOnActor(Actor* actor /* src: GUESS (high) */, const BGSHeadPart* oldPart /* src: GUESS (medium) */, const BGSHeadPart* newPart /* src: GUESS (medium) */); // sub_14043d6e0
     static SKD_METHOD BSFaceGenMorphDataHead* GetFaceGenMorphData(BSDynamicTriShape* self); // sub_14043b260
-    static SKD_METHOD BSFaceGenMorphDataHead* GetFaceGenMorphDataHead(BSDynamicTriShape* self /* src: GUESS (medium) */); // sub_14043b2e0
+    static SKD_METHOD BSFaceGenMorphDataHead* GetFaceGenMorphDataHead_3b2e0(BSDynamicTriShape* self /* src: GUESS (medium) */); // sub_14043b2e0
     static SKD_METHOD void DuplicateFaceTintData(Struct_1403be3c0* src, clib::BSTArray<void>* dest); // sub_14043cc90
 };

@@ -28,7 +28,7 @@ extern "C" unsigned int hkpCharacterContext_getState(char* a);  // 140b97880
 extern "C" void bhkCharacterController_SwitchState(char* a);  // 141065f00
 extern "C" void bhkCharacterController_ApplyVelocityMod(char* a);  // 141066020
 extern "C" char* hkpCharacterStateManager_getState(char* a, unsigned int b);  // 140b98550
-extern "C" void sub_1411033f0(void* ctx, void* vec);
+extern "C" void hkpCharacterMovementUtil_calculateMovement(void* ctx, void* vec);  // 1411033f0
 extern "C" char DAT_1419ba670[];
 extern "C" char DAT_143337700[];
 extern "C" unsigned char DAT_1420d2570;
@@ -202,7 +202,7 @@ long long bhkCharacterStateOnGround::Update(char* controller_) {
     input.surfaceVelocity = groundVelocity;
     input.gain = 1.0f;
     input.maxVelocityDelta = kFloat_500;
-    sub_1411033f0(&input, &velocity);
+    hkpCharacterMovementUtil_calculateMovement(&input, &velocity);
     if (!chasesBody) {
         controller->outVelocity.unk08 = Z(input.velocity);  // only gravity changes the way up or down
         velocity = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(controller->stepInfo.unk08), gravity), velocity);

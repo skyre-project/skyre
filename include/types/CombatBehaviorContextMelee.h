@@ -19,5 +19,5 @@ struct CombatBehaviorContextMelee {
     SKD_METHOD void CalculateAnimationData();           // sub_1408b9200
     SKD_METHOD void Destruct_1408b7cd0();               // sub_1408b7cd0
     SKD_METHOD char SelectAndExecuteAction();           // sub_1408b7d60
-    SKD_METHOD void FinishedAttack();                   // sub_1408b8b40
+    SKD_METHOD void FinishedAttack_b8b40();                   // sub_1408b8b40
 };

@@ -28,7 +28,7 @@ struct Struct_140e42450_entry {
 static_assert(sizeof(Struct_140e42450_entry) == 0x18, "Struct_140e42450_entry layout");
 }
 extern "C" void GFxTextFormat_dtor(void*);  // 140d403b0
-extern "C" void sub_140e405e0(void*, void*, void*);
+extern "C" void GFxTextParagraph_GetIteratorAt(void*, void*, void*);  // 140e405e0
 extern "C" long long* GFxTextParagraph_StyledTextRun_Set(void*, long long, long long, long long, void*);  // 140e45020
 typedef void (*FreeFn)(void*, void*);
 namespace {
@@ -52,7 +52,7 @@ static __forceinline void relRef(int* p) {
 }
 extern "C" GFxTextSpanRecord* sub_140e42450(ScaleformStyledTextBuffer* owner /* src: GUESS (low) */, Opaque_140e42450_aux* aux /* src: GUESS (low) */) {
     Cur c;
-    sub_140e405e0(owner, &c, aux);
+    GFxTextParagraph_GetIteratorAt(owner, &c, aux);
     Struct_140e42450_arr* arr = (Struct_140e42450_arr*)c.arr;
     unsigned long long count = arr->unk08;  // src: GUESS (medium) element count of the chunk array
     GFxTextSpanRecord* result = 0;

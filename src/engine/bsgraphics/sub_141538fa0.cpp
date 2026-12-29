@@ -81,7 +81,7 @@ extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot,
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* a1, int a2, int a3, int a4, char a5);  // 141015670
 extern "C" long long BSGraphics_RenderTargetManager_SetCurrentCubeMapRenderTarget(long long a1, int a2, int a3, int a4, char a5);  // 1410156c0
 extern "C" int GetDepthStencilTarget_MAIN(void* a1);  // 141015790
-extern "C" void sub_14101d5d0(long long a1, float a2, float a3);
+extern "C" void BSGraphics_State_SetViewDepthRange(long long a1, float a2, float a3);  // 14101d5d0
 extern "C" char* sub_14101d730(char* a, char* b);
 extern "C" void BSShaderManager_SetRenderMode(int a1);  // 1414ec290
 extern "C" long long BSGraphics_Renderer_SubmitAccumulator(long long a1, long long a2, unsigned int a3);  // 141515230
@@ -264,7 +264,7 @@ extern "C" uint64_t sub_141538fa0(bool wantShadowCam /* src: GUESS (low) */, boo
                     g_BSGraphics_float_3 = depthRange[0];
                     g_BSGraphics_float_4 = depthRange[1];
                     float clamped = fminf(g_BSGraphics_float_4, kFloat_0p999998);
-                    sub_14101d5d0((long long)g_BSGraphics_ShadowSampleSet, g_BSGraphics_float_3, clamped);
+                    BSGraphics_State_SetViewDepthRange((long long)g_BSGraphics_ShadowSampleSet, g_BSGraphics_float_3, clamped);
                     count = g_ProcessPendingHandleQueue_BSTArrayBase;
                 }
             }
@@ -304,7 +304,7 @@ extern "C" uint64_t sub_141538fa0(bool wantShadowCam /* src: GUESS (low) */, boo
                 float fov = mgr->unk13C;
                 float n2 = ((BSSceneGraph*)mgr)->GetNearDistance();
                 cam->SetPerspectiveFrustum(fov, n2, g_BSGraphics_float_2, g_BSGraphics_Renderer_Init_07b70_int_33, g_BSGraphics_Renderer_Init_07b70_int_34, false, false, lodRef);
-                sub_14101d5d0((long long)g_BSGraphics_ShadowSampleSet, g_BSGraphics_float_3, g_BSGraphics_float_4);
+                BSGraphics_State_SetViewDepthRange((long long)g_BSGraphics_ShadowSampleSet, g_BSGraphics_float_3, g_BSGraphics_float_4);
             }
 
             uint32_t flags;
@@ -331,7 +331,7 @@ extern "C" uint64_t sub_141538fa0(bool wantShadowCam /* src: GUESS (low) */, boo
         float tmp71[2];
         sub_14101d730(g_BSGraphics_ShadowSampleSet, (char*)tmp71);
         float zMax = useFarZ ? f1stPersonFarDepthRangeControlDriven_Display : f1stPersonFarDepthRange_Display;
-        sub_14101d5d0((long long)g_BSGraphics_ShadowSampleSet, 0.0f, zMax);
+        BSGraphics_State_SetViewDepthRange((long long)g_BSGraphics_ShadowSampleSet, 0.0f, zMax);
         if (g_BSGraphics_RenderLocalMap_int != 0) {
             g_BSGraphics_RenderLocalMap_int = 0;
             g_BSGraphics_RenderLocalMap_pStateCache |= 0x80;
@@ -442,7 +442,7 @@ extern "C" uint64_t sub_141538fa0(bool wantShadowCam /* src: GUESS (low) */, boo
             g_BSGraphics_RenderLocalMap_int = 1;
             g_BSGraphics_RenderLocalMap_pStateCache |= 0x80;
         }
-        sub_14101d5d0((long long)g_BSGraphics_ShadowSampleSet, tmp71[0], tmp71[1]);
+        BSGraphics_State_SetViewDepthRange((long long)g_BSGraphics_ShadowSampleSet, tmp71[0], tmp71[1]);
     }
 
     int idx = GetDepthStencilTarget_MAIN(BSGraphics_gRenderTargetManager);

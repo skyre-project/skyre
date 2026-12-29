@@ -9,11 +9,11 @@ struct Record {
 static_assert(sizeof(Record) == 0x680, "Record size");
 
 extern "C" void bnet_HttpConnection_dtor(void* second);  // 1413d2cf0: the destructors of the two parts
-extern "C" void sub_1412f9f40(void* first);
+extern "C" void bnet_ServerAddress_dtor(void* first);  // 1412f9f40
 
 extern "C" void sub_1413e3f20(bnet::Vector<Record>* self) {
     bnet::DestroyVector(self, [](Record* record) {
         bnet_HttpConnection_dtor(record->second);
-        sub_1412f9f40(record->first);
+        bnet_ServerAddress_dtor(record->first);
     });
 }

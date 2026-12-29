@@ -11,7 +11,7 @@ extern "C" char* DAT_1421a05c8;
 
 extern "C" void ModManager_ClearStateFlags(char* a, char* b);  // 140570270
 extern "C" bool ContentMenu_TestFlags(char* a, char* b);  // 140570280
-extern "C" long long sub_140570200(void* a1);
+extern "C" long long ContentMenu_Reset(void* a1);  // 140570200
 
 extern "C" char sub_1405b7280() {
     bool result = ContentMenu_TestFlags(g_ContentMenu, (char*)(uintptr_t)0x10);
@@ -22,7 +22,7 @@ extern "C" char sub_1405b7280() {
         } else {
             ModManager_ClearStateFlags(g_ContentMenu, (char*)(uintptr_t)(unsigned)(v + 0x10));
             ((UIMessageQueue*)g_pUIMessageQueue)->AddMessage(g_pInterfaceStrings + 0x190, 3, nullptr);
-            return sub_140570200(g_ContentMenu);
+            return ContentMenu_Reset(g_ContentMenu);
         }
     }
     return result;

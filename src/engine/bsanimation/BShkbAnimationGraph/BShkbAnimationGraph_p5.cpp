@@ -72,7 +72,7 @@ extern "C" void BSSynchronizedClipGeneratorUtils_FindEventFunctor_ctor(void* fun
 extern "C" void BSSynchronizedClipGeneratorUtils_FindEventFunctor_dtor(void* functor);  // 140bbc550
 extern "C" void sub_140bbc660(void* cont, BSSynchronizedClipGenerator* ev, void* functor);
 extern "C" void ReleaseAnimationOfClip(void* cont, BSSynchronizedClipGenerator* ev);  // 140bbc7c0
-extern "C" void sub_140bc8620(void* pool, void* obj, unsigned n);
+extern "C" void BSResource_EntryQueue_Push_c8620(void* pool, void* obj, unsigned n);  // 140bc8620
 extern "C" void BSResource_DecRefAndRelease(void* old);  // 140bc8780
 extern "C" void BShkbUtils_SetBindingTracksFromAnnotations(void* cont, unsigned idx, long long id, void* table, bool flag);  // 140bdff30
 extern "C" char DAT_141a07e08[];
@@ -92,7 +92,7 @@ struct Functor {
 }
 // Opaque_140bcfbc0_extra: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bcfbc0_extra;
-extern "C" char BShkbUtils_AddActiveClips(char* a1, float a2, void* a3);
+extern "C" char BShkbUtils_AddActiveClips(char* a1, float a2, void* a3);  // 140bdfcb0
 // Opaque_140bd5770_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bd5770_ctx;
 namespace {
@@ -126,8 +126,8 @@ struct Struct_140bd5770_node {
 };
 static_assert(sizeof(Struct_140bd5770_node) == 0x18, "Struct_140bd5770_node layout");
 }
-extern "C" BShkbGraphVariableValueTable* BShkbUtils_GetCurrentVariableSetFromGraph(hkbBehaviorGraph* p);
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
+extern "C" BShkbGraphVariableValueTable* BShkbUtils_GetCurrentVariableSetFromGraph(hkbBehaviorGraph* p);  // 140bdf360
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 namespace {
 // Struct_140bd5830_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd5830_owner {
@@ -300,7 +300,7 @@ char BShkbAnimationGraph::SetAnimationForSlot(short slotIndex /* src: GUESS (med
             }
             refCount = _InterlockedCompareExchange((volatile long*)&releasedRef->unk0C, 0x40000000, 0x30000001);
         } while (refCount != 0x30000001);
-        sub_140bc8620(&pool->unk1F8, releasedRef, pool->unk228 + 1);
+        BSResource_EntryQueue_Push_c8620(&pool->unk1F8, releasedRef, pool->unk228 + 1);
     }
     return changed;  // src: GUESS (low)
 }

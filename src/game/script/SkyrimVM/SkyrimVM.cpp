@@ -1121,7 +1121,7 @@ extern "C" void sub_1409b2a80(void* a1);
 extern "C" __int64 LoadScriptArchiveOrder(__int64 a1);  // 1409ce6d0
 extern "C" void* SkyrimScript_Store_delete(void* self, unsigned flags);  // 1409cf0a0
 extern "C" void SkyrimVM_RegisterForAllGameEvents(long long a1);  // 1409e27f0
-extern "C" char* sub_1409ebf60(char* a1, unsigned a2);
+extern "C" char* BSTArray_SkyrimVM_WaitCall_BSTArrayHeapAllocator_ctor(char* a1, unsigned a2);  // 1409ebf60
 extern "C" char* sub_1409ebfe0(char* a1, unsigned a2);
 extern "C" void sub_1409f3890(char* a1, long long a2);
 extern "C" long long SkyrimScript_BindSkyrimToScript(void* a1);  // 140a325a0
@@ -1292,21 +1292,21 @@ extern "C" char vtbl_1419914d0[];
 extern "C" char vtbl_141990d88[];
 extern "C" char vtbl_141990e48[];
 extern "C" void BSTHashMap_Clear_4fa20(char* a1);  // 14014fa20
-extern "C" void sub_1409bb380(void* a1);
+extern "C" void BSTHashMap_unsigned_int64_bool_dtor(void* a1);  // 1409bb380
 extern "C" void SkyrimScript_Logger_dtor(void* a1);  // 1409bbc30
 extern "C" void SkyrimScript_Profiler_dtor_c3200(void** a);  // 1409c3200
 extern "C" void SkyrimScript_Profiler_Clear_c3260(char* a1);  // 1409c3260
 extern "C" void SkyrimScript_SavePatcher_dtor(void** a);  // 1409ccc30
 extern "C" void RegisterScriptEventSinks(void* a1);  // 1409e2e30
 extern "C" __int64 sub_1409eb710(char* self, __int64 (*a2)(__int64, __int64), bool a3);
-extern "C" void sub_1409ec1f0(void** a1);
+extern "C" void BSTArray_SkyrimVM_WaitCall_BSTArrayHeapAllocator_dtor(void** a1);  // 1409ec1f0
 extern "C" void ReleaseRefCountedArray_ec2a0(volatile long*** a1);  // 1409ec2a0
 extern "C" void ReleaseRefCountedArrayEntries_ec340(void** a1);  // 1409ec340
 extern "C" void** BSTCommonLLMessageQueue_dtor(volatile long* a1);  // 1409ec440
 extern "C" void sub_1409ec7b0(char* a1);
 extern "C" void EmptyFunction_ec880(void* a1);  // 1409ec880
 extern "C" void ClearAndFreeEntryArray_eca40(char* a1);  // 1409eca40
-extern "C" void sub_1409ecb00(char* self);
+extern "C" void BSTHashMap_unsigned_int64_unsigned_int_dtor(char* self);  // 1409ecb00
 extern "C" void BigObj_dtor(void* a1);  // 1409ecf90
 extern "C" void SkyrimScript_ObjectBindPolicy_ReleaseMembers(void* self);  // 1409ed2c0
 extern "C" void CompiledScriptLoader_StringTable_dtor(Tbl* a1);  // 1409ed3e0
@@ -1344,9 +1344,9 @@ struct VarGuard {
 };
 }
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
-extern "C" unsigned int sub_1409e36f0(SkyrimVM* self);
-extern "C" unsigned int sub_1409e3770(SkyrimVM* self);
-extern "C" unsigned int sub_1409e37f0(SkyrimVM* self);
+extern "C" unsigned int SkyrimVM_GetTimeOutsideMenus(SkyrimVM* self);  // 1409e36f0
+extern "C" unsigned int SkyrimVM_GetTimeIncludingMenus(SkyrimVM* self);  // 1409e3770
+extern "C" unsigned int SkyrimVM_GetCurrentVMDaysPassed(SkyrimVM* self);  // 1409e37f0
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void MemSwapViaTemp(void* a, void* b, void* c, unsigned n);  // 140ce0f40
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -1566,7 +1566,7 @@ struct SingleObjectRefrHandleArgument : BaseArgs {
 extern "C" unsigned long long sub_1409ba480(char* a, char* b);
 extern "C" void sub_1409bbec0(SkyrimScript__ObjectBindPolicy* self, char* target);
 extern "C" unsigned SkyrimVM_UnregisterObjectHandle(SkyrimVM* self, void* key);  // 1409da9f0
-extern "C" int sub_1409bc750(SkyrimScript__ObjectBindPolicy* self, unsigned long long key);
+extern "C" int SkyrimScript_ObjectBindPolicy_HandleObjectDeletion(SkyrimScript__ObjectBindPolicy* self, unsigned long long key);  // 1409bc750
 extern "C" char DAT_141991cc0[];
 extern "C" char DAT_1432593b8[];
 extern "C" char DAT_1432593c0[];
@@ -2071,7 +2071,7 @@ struct SpellCastArguments {
     __forceinline ~SpellCastArguments() { BSScript_IFunctionArguments_dtor(&vt); }
 };
 }
-extern "C" void sub_140630200(int* self);
+extern "C" void BSScript_BoundScript_DecRef(int* self);  // 140630200
 extern "C" bool sub_1409b3300(char* a1, int a2, volatile long** a3);
 extern "C" __int64 sub_1409b3420(__int64 a1, int a2, __int64 a3);
 extern "C" unsigned char sub_1409b3530(char* a1, int a2, void* a3);
@@ -2092,7 +2092,7 @@ struct HandleGuard {
     volatile long* p;
     __forceinline HandleGuard() : p(nullptr) {}
     __forceinline ~HandleGuard() {
-        sub_140630200(reinterpret_cast<int*>(const_cast<long*>(p)));
+        BSScript_BoundScript_DecRef(reinterpret_cast<int*>(const_cast<long*>(p)));
     }
 };
 
@@ -2716,9 +2716,9 @@ char* SkyrimVM::Construct() {
     self->unk690 = 0;
     *(uint64_t*)&((SkyrimVM*)self)->currentVMTimeLock = 0;
     *(uint64_t*)&((SkyrimVM*)self)->queuedWaitEventLock = 0;
-    sub_1409ebf60((char*)&self->unk6B8, 0);
-    sub_1409ebf60((char*)&self->unk6D0, 0);
-    sub_1409ebf60((char*)&self->unk6E8, 0);
+    BSTArray_SkyrimVM_WaitCall_BSTArrayHeapAllocator_ctor((char*)&self->unk6B8, 0);
+    BSTArray_SkyrimVM_WaitCall_BSTArrayHeapAllocator_ctor((char*)&self->unk6D0, 0);
+    BSTArray_SkyrimVM_WaitCall_BSTArrayHeapAllocator_ctor((char*)&self->unk6E8, 0);
     self->unk700 = 0;
     BSTArrayHeapAllocator_ctor((char*)&self->unk708);
     BSTArrayBase_ctor((char*)&self->unk718);
@@ -3035,9 +3035,9 @@ void SkyrimVM::Destruct() {
     ReleaseRefCountedArrayEntries_ec340((void**)&this->queuedOnUpdateGameEvents);
     ReleaseRefCountedArrayEntries_ec340((void**)&this->queuedOnUpdateEvents);
     ReleaseRefCountedArray_ec2a0((volatile long***)&this->queuedLOSEventChecks);
-    sub_1409ec1f0((void**)&this->queuedWaitGameCalls);
-    sub_1409ec1f0((void**)&this->queuedWaitMenuModeCalls);
-    sub_1409ec1f0((void**)&this->queuedWaitCalls);
+    BSTArray_SkyrimVM_WaitCall_BSTArrayHeapAllocator_dtor((void**)&this->queuedWaitGameCalls);
+    BSTArray_SkyrimVM_WaitCall_BSTArrayHeapAllocator_dtor((void**)&this->queuedWaitMenuModeCalls);
+    BSTArray_SkyrimVM_WaitCall_BSTArrayHeapAllocator_dtor((void**)&this->queuedWaitCalls);
     SkyrimScript_SavePatcher_dtor((void**)&this->savePatcher);
     SkyrimScript_Profiler_dtor_c3200((void**)&this->profiler);
     BigObj_dtor(&this->fragmentSystem);
@@ -3048,8 +3048,8 @@ void SkyrimVM::Destruct() {
 
     SkyrimScript_ObjectBindPolicy_ReleaseMembers(&this->objectBindPolicy);
     this->handlePolicy.__vftable = vtbl_141990f30;
-    sub_1409bb380(((Struct_1409d6580_this*)this)->unk380);
-    sub_1409ecb00((char*)((Struct_1409d6580_this*)this)->unk350);
+    BSTHashMap_unsigned_int64_bool_dtor(((Struct_1409d6580_this*)this)->unk380);
+    BSTHashMap_unsigned_int64_unsigned_int_dtor((char*)((Struct_1409d6580_this*)this)->unk350);
     this->handlePolicy.__vftable = vtbl_141990d88;
     SkyrimScript_Logger_dtor(&this->logger);
     CompiledScriptLoader_StringTable_dtor((Tbl*)((Struct_1409d6580_this*)this)->unk268);
@@ -3455,9 +3455,9 @@ unsigned SkyrimVM::Update(float budget) {
     AdvanceClocks(this, isFrozen);
     if (!isFrozen) {
         const AllocationTag tag(0x14);
-        const unsigned int now = sub_1409e36f0(this);
-        const unsigned int nowOutsideMenus = sub_1409e3770(this);
-        const unsigned int nowInGame = sub_1409e37f0(this);
+        const unsigned int now = SkyrimVM_GetTimeOutsideMenus(this);
+        const unsigned int nowOutsideMenus = SkyrimVM_GetTimeIncludingMenus(this);
+        const unsigned int nowInGame = SkyrimVM_GetCurrentVMDaysPassed(this);
         Statistics statistics = {};
         {
             WaitCall call;
@@ -3576,9 +3576,9 @@ release:
     return result;
 }
 
-// sub_1409da280  name: SkyrimVM::UnregisterEventKey  // src: GUESS (confidence: low) (hashes key into bucket table, removes matching entry under spinlock, then notifies sub-object vfunc )
+// sub_1409da280  name: SkyrimVM::UnregisterForSleep  // src: GUESS (confidence: high) (removes the handle from registeredSleepEvents and releases it; the three Papyrus UnregisterForSleep natives call it)
 // sub_1409da280: removes eventKey from the scatter table at +0x770 if present and calls vfunc +0x50 on +0x338
-void SkyrimVM::UnregisterEventKey(unsigned long long eventKey /* src: GUESS (medium) */) {
+void SkyrimVM::UnregisterForSleep(unsigned long long eventKey /* src: GUESS (medium) */) {
     SKD_FN(1409da280);
     LockGuard lock((SpinLock_1409da280*)&this->registeredSleepEventsLock);
 
@@ -3678,7 +3678,7 @@ long long SkyrimVM::ProcessEvent(TESActiveEffectApplyRemoveEvent* event /* src: 
                     vm->SendEvent((uint64_t)effectTarget, g_strOnEffectFinish, &g);
                 }
                 SkyrimVM_UnregisterObjectHandle((SkyrimVM*)(handler - 0x18), effectTarget);
-                sub_1409bc750((SkyrimScript__ObjectBindPolicy*)&((SkyrimVM*)handler)->handlePolicy.unk40.sentinel, (unsigned long long)effectTarget);
+                SkyrimScript_ObjectBindPolicy_HandleObjectDeletion((SkyrimScript__ObjectBindPolicy*)&((SkyrimVM*)handler)->handlePolicy.unk40.sentinel, (unsigned long long)effectTarget);
             }
         }
     }
@@ -4003,7 +4003,7 @@ unsigned long long SkyrimVM::ProcessEvent(TESFormDeleteEvent* handleRef /* src: 
         // Handle is derived once and fanned out to three subobjects; "self - 0x70" is passed to the unregister call unchanged.
         unsigned long long handle = SkyrimScript_HandlePolicy_GetHandleForFormID((char*)(unsigned long long)*((unsigned int*)handleRef));  // src: GUESS (medium)
         SkyrimVM_UnregisterObjectHandle((SkyrimVM*)((char*)self - 0x70), (void*)handle);
-        sub_1409bc750((SkyrimScript__ObjectBindPolicy*)(clib::SkyrimScript__HandlePolicy*)&whole->objectBindPolicy, handle);
+        SkyrimScript_ObjectBindPolicy_HandleObjectDeletion((SkyrimScript__ObjectBindPolicy*)(clib::SkyrimScript__HandlePolicy*)&whole->objectBindPolicy, handle);
         SkyrimScript_Profiler_UnregisterObjectForProfile((char*)&self->unk530, handle);
     }
     return 0;
@@ -4788,7 +4788,7 @@ long long SkyrimVM::ProcessEvent(BSScript__StatsEvent* ctx /* src: GUESS (low) *
     obj->SetOverstressed(true);
     SkyrimVM* self = (SkyrimVM*)((char*)watchdog - 0x1a8);
     unsigned* lockWord = &((Struct_1409e0ca0_watchdog_2*)watchdog)->unk8798;  // src: GUESS (low)
-    unsigned now = sub_1409e3770(self);  // src: GUESS (medium)
+    unsigned now = SkyrimVM_GetTimeIncludingMenus(self);  // src: GUESS (medium)
     bool overThreshold = false;  // src: GUESS (medium)
     BSRecursiveLock_Lock(lockWord, 0);
     unsigned suspendStart = watchdog->unk87A0;  // src: GUESS (medium)
@@ -4978,8 +4978,8 @@ void SkyrimVM::RelayEvent(void* handleArg /* src: GUESS (low) */, void* relayCtx
     }
 }
 
-// sub_1409e37f0  name: ScriptLockedAccess::ReleaseRecursiveLock  // src: GUESS (confidence: low) (recursive lock at +0x694 owner thread id, count released; also returns field at +0x6A8)
-unsigned int SkyrimVM::ReleaseRecursiveLock_1409e37f0() {
+// sub_1409e37f0  name: SkyrimVM::GetCurrentVMDaysPassed  // src: GUESS (confidence: high) (returns currentVMDaysPassed read under currentVMTimeLock; game-time registrations add their interval to it)
+unsigned int SkyrimVM::GetCurrentVMDaysPassed() {
     SKD_FN(1409e37f0);
     // recursive lock words at +0x694: [owner thread id, recursion count]
     unsigned* recursiveLock = (unsigned*)&this->currentVMTimeLock;  // src: GUESS (medium)
@@ -5000,7 +5000,7 @@ unsigned int SkyrimVM::ReleaseRecursiveLock_1409e37f0() {
     return result;
 }
 
-// sub_1409e3d70  name: ScriptEventMap::FindOrInsertEntry  // src: GUESS (confidence: low) (scans array at +0x708 for owner/keyA/keyB match, updates value or inserts new refcounted 0x20 node, )
+// sub_1409e3d70  name: SkyrimVM::QueueLOSEventCheck  // src: GUESS (confidence: high) (finds or adds the handle, viewer and target entry in queuedLOSEventChecks and sets its kind; persists a new handle)
 // Find-or-insert refcounted entry (key a2,a3,a4) in array at a1+0x708; insert new node with a5; invoke vtable slot 9 on a1+0x338.
 long long SkyrimVM::FindOrInsertEntry(void* keyOwner /* src: GUESS (medium) */, int keyA /* src: GUESS (medium) */, int keyB /* src: GUESS (medium) */, unsigned value /* src: GUESS (medium) */) {
     SKD_FN(1409e3d70);
@@ -5357,9 +5357,9 @@ void SkyrimVM::ClearAll() {
 // sub_1409e4c90: serializes/visits five tables on a1 under two spin locks (+0x6ac and +0x724)
 bool SkyrimVM::SaveVMState(void* ctx /* src: GUESS (low) */, SaveStorageWrapper* out /* src: GUESS (medium) */) {
     SKD_FN(1409e4c90);
-    unsigned int valA = sub_1409e36f0(this);  // src: GUESS (low)
-    unsigned int valB = sub_1409e3770(this);  // src: GUESS (low)
-    unsigned int valC = sub_1409e37f0(this);  // src: GUESS (low)
+    unsigned int valA = SkyrimVM_GetTimeOutsideMenus(this);  // src: GUESS (low)
+    unsigned int valB = SkyrimVM_GetTimeIncludingMenus(this);  // src: GUESS (low)
+    unsigned int valC = SkyrimVM_GetCurrentVMDaysPassed(this);  // src: GUESS (low)
 
     bool waitStateSaved;
     {

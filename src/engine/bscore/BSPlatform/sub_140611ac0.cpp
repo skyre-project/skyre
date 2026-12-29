@@ -20,7 +20,7 @@ extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src)
 extern "C" char* sub_140611980(void* p);
 extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
-extern "C" bool sub_140ce8230(void* a, void* b);
+extern "C" bool IsVersionOlder(void* a, void* b);  // 140ce8230
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 
 extern "C" char sub_140611ac0(Rec* key /* src: GUESS (medium) */, Opaque_140611ac0_other* other /* src: GUESS (low) */) {  // src: GUESS (confidence: medium) (read off the code: key -> Rec)
@@ -30,7 +30,7 @@ extern "C" char sub_140611ac0(Rec* key /* src: GUESS (medium) */, Opaque_140611a
     Struct_140611ac0_entry* entry = (Struct_140611ac0_entry*)sub_140611980(keyCopy);  // src: GUESS (medium) lookup result
     if (entry) {
         Rec_ctor_e7ac0(entrySub, &entry->unk28);
-        char matched = sub_140ce8230(other, entrySub);  // src: GUESS (medium) compare result
+        char matched = IsVersionOlder(other, entrySub);  // src: GUESS (medium) compare result
         FreeBlockAndNull_Member08(entrySub);
         BSPlatform_ContentId_dtor(key);
         FreeBlockAndNull_Member08(other);

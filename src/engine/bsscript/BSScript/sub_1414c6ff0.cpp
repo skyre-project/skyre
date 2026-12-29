@@ -14,7 +14,7 @@ struct Struct_1414c6ff0_owner {
 static_assert(sizeof(Struct_1414c6ff0_owner) == 0x70, "Struct_1414c6ff0_owner layout");
 }
 
-extern "C" void sub_1414c2930(void* self, void* p, void* out, bool flag) throw(...);
+extern "C" void BSTBTree_FreeSubtree_c2930(void* self, void* p, void* out, bool flag) throw(...);  // 1414c2930
 extern "C" void BSScript_Object_ReleaseHeld(void* pp /* src: GUESS (low) (callee arg) */) noexcept;  // 140383b70
 extern "C" void ScrapHeapAllocator_Dtor(void* self) noexcept;  // 140ce3f60
 extern "C" void DeallocateFromScrapHeap(void*, void*) throw(...);  // 140ce3f90: src: GUESS (low) (only the call shape is known)
@@ -42,13 +42,13 @@ struct TreeRelease_1414c6ff0 : TreeAllocator_1414c6ff0 {
             Struct_1414c2930** child = owner->children;  // src: GUESS (medium) (child slots at +0x30)
             do {
                 // the child subtree is cleared before the entry in front of it is destroyed
-                sub_1414c2930(self, child, &functor, true);
+                BSTBTree_FreeSubtree_c2930(self, child, &functor, true);
                 BSScript_Object_ReleaseHeld(entry);
                 ++entry;
                 ++child;
                 --left;
             } while (left != 0);
-            sub_1414c2930(self, child, &functor, true);
+            BSTBTree_FreeSubtree_c2930(self, child, &functor, true);
         }
         DeallocateFromScrapHeap(self, owner);
         self->unk0C -= 6;

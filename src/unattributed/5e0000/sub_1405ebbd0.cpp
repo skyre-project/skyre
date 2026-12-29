@@ -1,4 +1,4 @@
-// name: Manager::UnregisterItem  // src: GUESS (confidence: low) (removes item from several pointer arrays under lock at self+0x48; destructor caller)
+// name: BSTEventSource<MenuModeChangeEvent>::UnregisterSink  // src: GUESS (confidence: high) (Locked removal from sinks or queued in pending unregisters; callers pass the UI's source at offset 0x60)
 // sub_1405ebbd0: remove a2 from a1's pointer arrays (+0x30/+0x10/+0x18) under lock at a1+0x48, then release the lock guard.
 #include "types/BSTEventSource.h"
 #include <windows.h>

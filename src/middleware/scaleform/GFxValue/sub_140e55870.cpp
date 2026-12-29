@@ -10,7 +10,7 @@ extern "C" char DAT_141a3f688[];
 extern "C" char DAT_141a3f730[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
-extern "C" void sub_140e34760(void* p);
+extern "C" void GFxTextStyleManager_dtor(void* p);  // 140e34760
 extern "C" void GASObject_dtor(char* self);  // 140d116d0
 extern "C" void crt_global_delete();  // 141177a80
 
@@ -19,7 +19,7 @@ extern "C" GVClass_141a3f640* sub_140e55870(GVClass_141a3f640* self, char flags)
     self->unk20 = DAT_141a3f688;
     self->unk88 = DAT_141a3f730;
     GASPrototypeBase_dtor((Rec*)&self->unk88);
-    sub_140e34760(&self->unk68);
+    GFxTextStyleManager_dtor(&self->unk68);
     GASObject_dtor((char*)self);
     if (flags & 1) {
         if (!(flags & 4)) {

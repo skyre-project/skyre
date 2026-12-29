@@ -1,4 +1,4 @@
-// name: BSResource_AppendToStripedList  // src: GUESS (confidence: low) (spinlock per slot idx & 0x1f, appends node at tail and advances tail by 0x18; no known names pin the)
+// name: BSResource::EntryBucketQueue::Push  // src: GUESS (confidence: medium) (locks one of 32 queues of the texture database and appends the released entry at its tail)
 // sub_140664e40 -- lock-striped append: take the spinlock of slot (idx & 0x1f) (0x18-byte records,
 // flag dword at +0, tail pointer at +0x10), store `node` at the current tail and advance the tail by
 // 0x18, then release the lock. Fences around the critical section as retail.

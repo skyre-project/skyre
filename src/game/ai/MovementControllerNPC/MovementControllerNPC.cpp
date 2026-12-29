@@ -454,11 +454,11 @@ extern "C" char* TESIdleManager_GetIdleToPlay_b91d0(char* a1, char* a2, void* a3
 extern "C" bool sub_1403b9a20(char* a1, void* a2, void* a3, unsigned int a4);
 extern "C" long long TESIdleManager_CollectActionIdles(char* a1, char* a2, char* a3, char* a4, long long a5);  // 1403b9c70
 extern "C" void AnimationSystemUtils_UtilsClipData_dtor(void* p);  // 140547760
-extern "C" bool sub_1405481b0(char* s, void* p2, float* out);
+extern "C" bool AnimationSystemUtils_GetEventTimeFromClipData(char* s, void* p2, float* out);  // 1405481b0
 extern "C" unsigned long long AnimationSystemUtils_GetAnimationEndpoint(void* p1, void* p2, float* p3, float* p4, float* p5, float* p6, float* p7, float* p8, float* p9);  // 140548ec0
 extern "C" unsigned int Actor_GetProcessLevel_af250(Actor* p);  // 1406af250
 extern "C" void sub_140702ee0(void* p1, void* p2);
-extern "C" void* sub_1407da170(long long a1, char* a2, int a3, int a4, long long a5, long long a6, char a7);
+extern "C" void* BGSAnimationSystemUtils_RequestAnimationSet(long long a1, char* a2, int a3, int a4, long long a5, long long a6, char a7);  // 1407da170
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 namespace {
 struct IAllocatorFunctor_140795350;
@@ -780,7 +780,7 @@ extern "C" long long MovementControllerNPC_DoSetMotionDrivenLandLow(MovementCont
 extern "C" long long MovementControllerNPC_DoSetMotionDrivenFlightLow(MovementControllerNPC* a1);  // 140798850
 extern "C" void sub_140799760(void* a1, void* a2);
 extern "C" void MovementControllerNPC_LoadNamedObjects(void* a1, void* a2);  // 1407999d0
-extern "C" void MovementControllerNPC_LoadRecordArray(void* a1, void* a2);  // 14079af60
+extern "C" void BSPathingStreamRead_ReadOptWarpToMessages(void* a1, void* a2);  // 14079af60
 extern "C" char sub_14079b0c0(void* a1, void* a2);
 extern "C" char* PathingStreamLoadGame_ctor(char* a, char* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void** a);  // 1407abb00
@@ -999,7 +999,7 @@ struct LockGuard_140798e20 {
     }
 };
 }
-extern "C" long long sub_1406a98a0(void* p1, char* p2);
+extern "C" long long Actor_HandleMovementMessage(void* p1, char* p2);  // 1406a98a0
 namespace {
 struct LockGuard_140798ef0 {
     void* p;
@@ -1359,11 +1359,11 @@ unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GU
                         if (ecOk) {
                             float baseAngle = cur->f[18];  // src: GUESS (low)
                             FixedStrings* startNames = FixedStrings_GetSingleton();
-                            if (!sub_1405481b0((char*)&arr20, &startNames->pathTweenerStart, &cur->f[19]))
+                            if (!AnimationSystemUtils_GetEventTimeFromClipData((char*)&arr20, &startNames->pathTweenerStart, &cur->f[19]))
                                 cur->f[19] = 0.0f;
                             FixedStrings* endNames = FixedStrings_GetSingleton();
                             float endTime;
-                            if (sub_1405481b0((char*)&arr20, &endNames->pathTweenerEnd, &cur->f[20])) {
+                            if (AnimationSystemUtils_GetEventTimeFromClipData((char*)&arr20, &endNames->pathTweenerEnd, &cur->f[20])) {
                                 endTime = cur->f[20];
                             } else {
                                 endTime = baseAngle - fTweenerAnimDurationOffset_Pathfinding;
@@ -1389,7 +1389,7 @@ unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GU
                         Entry68* picked = (Entry68*)(entries.alloc.data)[(uintptr_t)chosen].unk00;
                         {
                             SpinLockGuard lockGuard((volatile unsigned long*)&self->unk70);
-                            Opaque_140795350_res78* res78 = (Opaque_140795350_res78*)sub_1407da170(
+                            Opaque_140795350_res78* res78 = (Opaque_140795350_res78*)BGSAnimationSystemUtils_RequestAnimationSet(
                                 (long long)&picked->str,
                                 (char*)self->unk88,
                                 0x2F,
@@ -1832,7 +1832,7 @@ void MovementControllerNPC::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (lo
 
     sub_14079b0c0(&stream, &this->messagesA);
     if (PathingStreamLoadGame_GetDynamicDataVersionNumber(&stream) >= 0x39)
-        MovementControllerNPC_LoadRecordArray(&stream, &this->unk170);
+        BSPathingStreamRead_ReadOptWarpToMessages(&stream, &this->unk170);
 
     int stateVal;  // src: GUESS (high) (state id read from stream)
     stream.ReadInt(&stateVal);
@@ -2268,7 +2268,7 @@ unsigned MovementControllerNPC::SendMessageA(MovementMessageFreezeDirection* cal
     LockGuard_140798ef0 guard;  // src: GUESS (medium)
     unsigned ret = (unsigned)(size_t)((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)(&guard.p, (volatile unsigned long*)&(*(unsigned char(*)[104])(&self->unk30)));  // src: GUESS (low)
     if (self->unk098) {
-        sub_1406a98a0((void*)self->unk098, (char*)callCtx);
+        Actor_HandleMovementMessage((void*)self->unk098, (char*)callCtx);
         ret = ((MovementControllerNPC*)&((Struct_140798ef0_self_b*)self)[-1].unk00[0])->MessageDelivered((MovementMessageMovementTypeChange*)callCtx);
     }
     unsigned* lockRec = (unsigned*)guard.p;  // src: GUESS (medium)

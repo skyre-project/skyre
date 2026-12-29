@@ -58,8 +58,8 @@ extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void*
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  // 1413d48b0
 extern "C" void* bnet_Request_AddNumberHeader(void* a1);  // 1413d3e90
-extern "C" void* sub_1413d3e40(void* a1);
-extern "C" long long sub_1413d3f00(void* a1, SP* a2);
+extern "C" void* bnet_Request_AddGameSessionHeader(void* a1);  // 1413d3e40
+extern "C" long long bnet_Request_AddPersistentUserIdHeader(void* a1, SP* a2);  // 1413d3f00
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void bnet_Mods_CreateContentRequest_WriteContent(void* self, void* a);  // 1413504e0
 
@@ -88,7 +88,7 @@ extern "C" void* sub_14134f820(Struct_14134dc00* self, void** a2, void* contentI
     v14.ctrl = c;
     bnet_Request_AddSessionToken((Client*)self, v14, false);
     bnet_Request_AddNumberHeader(self);
-    sub_1413d3e40(self);
+    bnet_Request_AddGameSessionHeader(self);
 
     SP userSession = {0, 0};
     Struct_14134f820_d* d = (Struct_14134f820_d*)a2[1];
@@ -98,7 +98,7 @@ extern "C" void* sub_14134f820(Struct_14134dc00* self, void** a2, void* contentI
     }
     userSession.obj = a2[0];
     userSession.ctrl = d;
-    sub_1413d3f00(self, &userSession);
+    bnet_Request_AddPersistentUserIdHeader(self, &userSession);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     bnet_Mods_CreateContentRequest_WriteContent(self, contentInfo);
 

@@ -1,4 +1,4 @@
-// name: BSSimpleList<TESRegionGrassObject *>::RemoveAll  // src: FO4_PDB (?RemoveAll@?$BSSimpleList@PEAVTESRegionGrassObject@@@@QEAAXP6AXPEAV1@PEAX@Z1@Z, best candidate within its source file (tools: small pool), confidence: low: score 10.4, 8.6 above the next one)
+// name: BSSimpleList<TESRegionGrassObject *>::RemoveAll  // src: GUESS (confidence: medium) (unlinks and frees every node, optional callback, clears head; region grass callers)
 // Walks singly linked list at listHead[1], nulling each next link; calls callback(listHead[1], arg) or recursively frees and calls sub_1415a743c.
 #include "types/Struct_1402549f0.h"
 #include "skd_ints.h"

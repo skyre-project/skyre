@@ -186,7 +186,7 @@ struct Struct_140164ee0_instance {
 };
 static_assert(sizeof(Struct_140164ee0_instance) == 0x30, "Struct_140164ee0_instance layout");
 }
-extern "C" void* sub_14020d060(long long* out /* src: GUESS (low) */, const char* name /* src: GUESS (low) */);
+extern "C" void* BGSLocalizedString_ctor_0d060(long long* out /* src: GUESS (low) */, const char* name /* src: GUESS (low) */);  // 14020d060
 extern "C" int crt_atexit(void (*func /* src: GUESS (low) */)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard /* src: GUESS (low) */);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard /* src: GUESS (low) */);  // 1415a7d0c
@@ -413,7 +413,7 @@ void* BaseExtraList::GetDefaultActivateText() {
         crt_Init_thread_header(&TESNPC_InitializeData_guard);
         if (TESNPC_InitializeData_guard != -1)
             return g_BGSLocalizedString;
-        sub_14020d060((long long*)g_BGSLocalizedString, str_Empty_19);
+        BGSLocalizedString_ctor_0d060((long long*)g_BGSLocalizedString, str_Empty_19);
         crt_atexit(BSFixedString_Release_On_3dc30);
         crt_Init_thread_footer(&TESNPC_InitializeData_guard);
         return g_BGSLocalizedString;

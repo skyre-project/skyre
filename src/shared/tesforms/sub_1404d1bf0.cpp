@@ -1,4 +1,4 @@
-// name: BSTEntryArray::Clear  // src: GUESS (confidence: low) (releases refcounted entries at +0x20 with a per-entry callback, optionally frees the array via Memor)
+// name: BSTScatterTableBase::KillTable  // src: GUESS (confidence: medium) (same loop as 1404d1b00 for another value type; collision-object-to-obstacle table; LE map name)
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>

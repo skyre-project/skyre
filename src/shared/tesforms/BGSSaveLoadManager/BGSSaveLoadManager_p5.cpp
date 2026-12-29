@@ -22,7 +22,7 @@ typedef unsigned int u32;
 extern "C" BSWin32SaveDataSystemUtility* BSWin32SaveDataSystemUtility_GetSingleton(void* a);  // 14159a8d0
 extern "C" bool BGSSaveLoadManager_IsSaveFileNameQuicksave(void* name);  // 14159abe0
 extern "C" bool BGSSaveLoadManager_IsSaveFileNameAutosave(void* name);  // 14159aba0
-extern "C" long long sub_14159aad0(BSWin32SaveDataSystemUtility* mgr, void* out, void* key, unsigned char flag);
+extern "C" long long BSWin32SaveDataSystemUtility_OpenSaveFile(BSWin32SaveDataSystemUtility* mgr, void* out, void* key, unsigned char flag);  // 14159aad0
 extern "C" void BSString_Format_c9390(void* buf, const char* fmt, ...);  // 1401c9390
 extern "C" bool BSString_Assign_30430(void* str, const char* s, int n);  // 140630430
 extern "C" char DAT_141b58020[];
@@ -56,7 +56,7 @@ void** BGSSaveLoadManager::SaveGameOnMemory(void** out /* src: GUESS (medium) */
         if (off) idx = atoi(name + off);
         BSString_Format_c9390(&kb, "%s%08X%04X%u", "AS", this->currentCharacterID, this->currentCharacterModded, idx);
     }
-    sub_14159aad0(BSWin32SaveDataSystemUtility_GetSingleton(this), out, key, flag);
+    BSWin32SaveDataSystemUtility_OpenSaveFile(BSWin32SaveDataSystemUtility_GetSingleton(this), out, key, flag);
     Struct_140622390_obj* obj = (Struct_140622390_obj*)*out;  // src: GUESS (medium)
     if (obj) {
         BSString_Assign_30430(&obj->unkAB0, name, 0);

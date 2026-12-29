@@ -6,14 +6,14 @@
 #include "global_names.h"  // global names
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" void sub_1403e2a50(void* self);
-extern "C" void BSFixedString_Release(void* str);
-extern "C" void operator_delete_sized(void* p, unsigned long long sz) noexcept;
+extern "C" void TESQuestTarget_dtor(void* self);  // 1403e2a50
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" void operator_delete_sized(void* p, unsigned long long sz) noexcept;  // 1415a743c
 // 1415a743c
 namespace {
 struct Elem {
     char pad[0x60];
-    ~Elem() { sub_1403e2a50(this); }
+    ~Elem() { TESQuestTarget_dtor(this); }
     static void operator delete(void* p, size_t sz) noexcept { operator_delete_sized(p, sz); }
 };
 

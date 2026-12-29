@@ -402,7 +402,7 @@ char Script::GetItemCountConditionFunction(TESObjectREFR* self_140331740, TESFor
     SKD_FN(140331740);
     Actor* self /* src: GUESS (medium) */ = (Actor*)self_140331740;
     *out = 0;
-    if (self->GetCalcLevel()) {
+    if (self->GetContainer()) {
         TESForm* filter = 0;  // src: GUESS (medium) (set when container passes its filter check)
         if (container && container->IsBoundObject())
             filter = container;
@@ -447,7 +447,7 @@ char Script::WornApparelHasKeywordCountConditionFunction(TESObjectREFR* self, BG
     SKD_FN(1403319e0);
     *outCount = 0;
     if (self) {
-        if (self->GetCalcLevel()) {
+        if (self->GetContainer()) {
             InventoryChanges* container = (InventoryChanges*)((unsigned long long (*)(char* a))TESObjectREFR_GetInventoryChanges)((char*)self);  // src: GUESS (medium)
             if (container)
                 *(double*)outCount = (double)(unsigned int)container->GetWornApparelCountWithKeyword(keyword);

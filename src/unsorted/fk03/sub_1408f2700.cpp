@@ -1,4 +1,4 @@
-// name: GetFloatValueForType  // src: GUESS (confidence: low) (switch on int type returns one of two float globals for types 24/25, else 0.0f)
+// name: CombatAIFormulas::CalcRestoreRestrictTime  // src: GUESS (confidence: high) (returns the restrict-time setting for health, magicka or stamina to restore casters and potions)
 // sub_1408f2700: returns float setting DAT_1420a2db8 (type 24) or DAT_1420a2dd0 (type 25), else 0.0f
 #include "global_names.h"  // global names
 

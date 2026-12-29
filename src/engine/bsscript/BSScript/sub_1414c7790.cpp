@@ -14,11 +14,11 @@ static_assert(sizeof(Struct_1414c7790_self) == 0x10, "Struct_1414c7790_self layo
 // Opaque_1414c7790_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414c7790_self;
 // sub_1414c4d30 is BSScript::Internal::StackTable::Clear (known name, comment only).
-extern "C" void sub_1414c4d30(void* p, void* desc, bool flag);
+extern "C" void BSTScatterTableBase_KillTable_void_cdecl(void* p, void* desc, bool flag);  // 1414c4d30
 extern "C" void EmptyFunction_ca8f0();  // a code address (was DAT_1414ca8f0, a zero data stub)
 extern "C" void sub_1414c7790(Opaque_1414c7790_self* self /* src: GUESS (medium) */) {
     try {
-        sub_1414c4d30(((Struct_1414c7790_self*)self)->unk08, ((char*)&EmptyFunction_ca8f0), true);
+        BSTScatterTableBase_KillTable_void_cdecl(((Struct_1414c7790_self*)self)->unk08, ((char*)&EmptyFunction_ca8f0), true);
     } catch (...) {
         throw;
     }

@@ -133,7 +133,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" __m128 DAT_14181fe60;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" long long sub_14108a330(bhkRefObject* a1, void* a2);
+extern "C" long long bhkBvTreeShape_CopyCinfo(bhkRefObject* a1, void* a2);  // 14108a330
 extern "C" unsigned long long hkpTriSampledHeightFieldCollection_GetHeightfield(char* a);  // 140b4a980
 namespace {
 struct TagScope {
@@ -222,10 +222,10 @@ extern "C" void* vtbl_141865eb0[];
 extern "C" void* vtbl_141866068[];
 extern "C" int DAT_143337858;
 extern "C" int DAT_143337990;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);
-extern "C" void SpinLock_Acquire(void);
-extern "C" void SpinLock_Release(void);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
+extern "C" void SpinLock_Acquire(void);  // 141082bf0
+extern "C" void SpinLock_Release(void);  // 141082ca0
 // 141082ca0
 namespace {
 
@@ -315,7 +315,7 @@ bhkSerializable* bhkTriSampledHeightFieldBvTreeShape::GetOrCreateSerializable(bo
         SubObj60* obj = new SubObj60();  // src: GUESS (medium)
         *(SubObj60**)&this->serializable = obj;
         if (this->referencedObject != nullptr) {
-            sub_14108a330(this, obj);
+            bhkBvTreeShape_CopyCinfo(this, obj);
             hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (medium)
             if (refObj) {
                 Opaque_1410935d0_shapeData* shapeData = (Opaque_1410935d0_shapeData*)((Struct_1410935d0_refObj*)refObj)->unk30;  // src: GUESS (low)

@@ -1,4 +1,4 @@
-// name: hkaPose::~hkaPose_140bf0ed0  // src: GUESS (confidence: low) (drops the object at +0x58 and frees the arrays; the ragdoll controller's destructor calls it)
+// name: hkaRagdollRigidBodyController::~hkaRagdollRigidBodyController  // src: GUESS (confidence: high) (drops the ragdoll and frees the arrays its constructor makes; hkbRagdollDriver deletes the 0x70 bytes)
 #include "types/Struct_140bf0bb0.h"
 #include "global_names.h"  // global names
 typedef void (*FreeFn)(void*, void*, unsigned);

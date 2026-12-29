@@ -13,7 +13,7 @@ struct Struct_140222650_self {
 };
 static_assert(sizeof(Struct_140222650_self) == 0x10, "Struct_140222650_self layout");
 }
-extern "C" void* sub_140222b20(char create);
+extern "C" void* ClonedObjectCache_GetInstance(char create);  // 140222b20
 extern "C" void sub_1402220e0(void** a1, NiAVObject* a2, unsigned a3);
 
 extern "C" void* sub_140222650(Struct_140222650_self* self, BSFadeNode* data /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
@@ -22,7 +22,7 @@ extern "C" void* sub_140222650(Struct_140222650_self* self, BSFadeNode* data /* 
     self->unk0C = 0;
     if (data && count) {
         // bind only when both a buffer and a count are present
-        ClonedObjectCacheNode* binding = (ClonedObjectCacheNode*)sub_140222b20(1);  // src: GUESS (low)
+        ClonedObjectCacheNode* binding = (ClonedObjectCacheNode*)ClonedObjectCache_GetInstance(1);  // src: GUESS (low)
         sub_1402220e0((void**)binding, data, count);
     }
     return self;

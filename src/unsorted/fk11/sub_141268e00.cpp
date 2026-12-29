@@ -248,7 +248,7 @@ extern "C" void sub_14125d3a0(char* a1, long long a2);
 extern "C" void CopyTrimmedText_74c60(char* Source, BSStr* a2);  // 141274c60
 extern "C" int crt_memcpy_s_74d70(void* a1, size_t a2, const void* a3, size_t a4);  // 141274d70
 extern "C" unsigned int bnet_GetConfigNumber_90fc0(void);  // 141290fc0
-extern "C" int sub_1412b4530(uint64_t a1);
+extern "C" int BSPlatform_GetPlatformFlag(uint64_t a1);  // 1412b4530
 extern "C" void FormatTime_b4880(long long* a1, char* a2);  // 1412b4880
 extern "C" void** BSTSmartPointer_assign_MakeShared(void** a1, long long a2);  // 1412ea760
 extern "C" void* __cdecl crt_memmove(void* dst, const void* src, unsigned long long size);  // 1415a97f2
@@ -358,7 +358,7 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
     if (unkD50 != categoriesEnd) {
         int** unk1C8 = (int**)&info->unk1C8;
         do {
-            int categoryFlag = sub_1412b4530(*unkD50);
+            int categoryFlag = BSPlatform_GetPlatformFlag(*unkD50);
             uint32_t count = info->unk1D8;
             int* cur = count ? *unk1C8 : nullptr;
             for (;;) {

@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140db8170_v10) == 0x80, "Struct_140db8170_v10 layout
 }
 
 extern "C" long long GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
-extern "C" void sub_140d0d810(char* p, long long v);
+extern "C" void GASValue_SetAsObjectInterface(char* p, long long v);  // 140d0d810
 extern "C" void GASArrayObject_PushBack_6cd40(char* self, char* p);  // 140d6cd40
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
@@ -74,7 +74,7 @@ extern "C" void sub_140db8170(GASFnCall* self /* src: GUESS (medium) */) {
                         if (!found) {
                             char storage[0x20];
                             storage[0] = 0;
-                            sub_140d0d810(storage, v5);
+                            GASValue_SetAsObjectInterface(storage, v5);
                             GASArrayObject_PushBack_6cd40((char*)listenerValue, storage);
                             GASValue_dtor(storage);
                         }

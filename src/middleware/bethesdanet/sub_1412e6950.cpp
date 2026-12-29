@@ -1,4 +1,4 @@
-// name: bnet::Mods::StartSearchPlayerContent  // src: GUESS (confidence: low) (conditional acquire of a shared resource and dispatch; returns a1. a4 is a provider object whose vfunc +0x18 fills a {handle, release-fn} pair)
+// name: bnet::Mods::SearchPlayerContent  // src: GUESS (confidence: high) (starts the content search request; callers register it under the name bnet::Mods::SearchPlayerContent)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412e6950: conditional acquire of a shared resource and dispatch; returns a1.
 // a4 is a provider object whose vfunc +0x18 fills a {handle, release-fn} pair.

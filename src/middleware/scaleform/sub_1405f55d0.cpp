@@ -26,7 +26,7 @@ extern "C" void* DAT_1431e0138;
 extern "C" void BNETRequester_OnRequestDone_faca0(int a1, void* a2, void* a3);  // 1405faca0
 extern "C" void* sub_141256400(char* a1, char* a2, long long a3, long long a4, int a5, char* a6);
 extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
-extern "C" void sub_1405f7140(char* self, unsigned id, void* a, void* b);
+extern "C" void BNETRequestList_Add(char* self, unsigned id, void* a, void* b);  // 1405f7140
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 
 extern "C" long long sub_1405f55d0(Struct_1405f55d0_a1* self /* src: GUESS (medium) */, unsigned a2, Struct_1405f55d0_a3* a3, long long a4, long long a5, int a6) {
@@ -48,7 +48,7 @@ extern "C" long long sub_1405f55d0(Struct_1405f55d0_a1* self /* src: GUESS (medi
         if (result == -1)
             BNETRequester_QueueRequestResponse((long long)self, a2, (unsigned char*)v6, 2);
         else
-            sub_1405f7140((char*)&self->unk08, a2, (void*)v6, (void*)result);
+            BNETRequestList_Add((char*)&self->unk08, a2, (void*)v6, (void*)result);
         return result;
     } else {
         BNETRequester_QueueRequestResponse((long long)self, a2, (unsigned char*)v6, 0x30);

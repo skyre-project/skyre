@@ -117,7 +117,7 @@ extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char
 extern "C" bool TESModelDB_ExistsIn(const void* name);  // 1401d1610
 extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
-extern "C" void sub_14020c650(char* node);
+extern "C" void BSModelDB_ReleaseEntry(char* node);  // 14020c650
 extern "C" bool TESNPC_GetFaceGenGeomFileName(long long p, char* buf);  // 1403c2e00
 extern "C" char TESNPC_PrepareHeadPart(TESNPC* a1, void** a2, int* a3);  // 1403c34c0
 extern "C" unsigned int sub_1403cb040(void* self, void* p2);
@@ -328,7 +328,7 @@ extern "C" unsigned char sub_1403c2ec0(TESActorBase* self /* src: GUESS (high) *
                             if ((char*)streamEntry != oldStream) {
                                 streamOut->unk00 = streamEntry;
                                 streamEntry = nullptr;
-                                sub_14020c650(oldStream);
+                                BSModelDB_ReleaseEntry(oldStream);
                             }
                         } else {
                             NiRefObject* nodePtr = (NiRefObject*)*nodeOut;
@@ -344,7 +344,7 @@ extern "C" unsigned char sub_1403c2ec0(TESActorBase* self /* src: GUESS (high) *
                 }
             }
         }
-        sub_14020c650((char*)streamEntry);
+        BSModelDB_ReleaseEntry((char*)streamEntry);
     }
 
     if (rootNode && _InterlockedExchangeAdd((volatile long*)((Struct_1403c2ec0_rootNode_2*)rootNode)->unk08, -1) == 1) {

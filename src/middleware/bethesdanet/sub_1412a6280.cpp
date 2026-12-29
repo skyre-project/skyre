@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1412a6280_v3) == 0xB, "Struct_1412a6280_v3 layout");
 
 extern "C" unsigned long long BSPlatform_BSCreationClubManager_GetWalletBalanceAsync(void* self, void* fn);  // 1412a6360
 extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  // 1412b2be0
-extern "C" unsigned char sub_1412904a0(void* p);
+extern "C" unsigned char bnet_Account_IsLoggedIn(void* p);  // 1412904a0
 extern "C" void* DAT_1433516e0;
 extern "C" char DAT_141ad87b0[];
 
@@ -30,7 +30,7 @@ extern "C" int sub_1412a6280(long long* a1, unsigned* a2) {
     *a2 = 0;
     Struct_1412a6280_v3* v3 = (Struct_1412a6280_v3*)*a1;
     unsigned v11 = 2;
-    if (!v3 || !v3->unk0A || !sub_1412904a0(DAT_1433516e0))
+    if (!v3 || !v3->unk0A || !bnet_Account_IsLoggedIn(DAT_1433516e0))
         return 5;
     alignas(8) unsigned char f_ff[0x40];  // frame_fix: retail frame object v8 (f), class 25
     typedef Func f_ff_t;

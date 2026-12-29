@@ -10,7 +10,7 @@ extern "C" int png_warning_a16f0(PngReadContext* self, const char* msg);  // 141
 extern "C" void png_write_data_a1850(char* self, const void* buf, size_t len);  // 1411a1850
 extern "C" void png_free(void* self, void* ptr);  // 1411a6ee0
 extern "C" unsigned long long png_check_keyword(void* png_ctx /* src: GUESS (low) */, char* keyword /* src: GUESS (medium) */, char** out_name /* src: GUESS (medium) */);  // 1411aba10
-extern "C" void sub_1411ad380(char* self, void* chunk_name /* src: GUESS (medium) */, unsigned int length /* src: GUESS (medium) */);
+extern "C" void png_write_chunk_start(char* self, void* chunk_name /* src: GUESS (medium) */, unsigned int length /* src: GUESS (medium) */);  // 1411ad380
 
 namespace {
 struct PngSpltEntry {
@@ -71,7 +71,7 @@ extern "C" void sub_1411af3d0(PngReadContext* png_ptr /* src: GUESS (medium) */,
     }
 
     // chunk length = keyword + NUL + depth byte + entries
-    sub_1411ad380((char*)png_ptr, "sPLT", name_len + 2 + entry_size * spalette->nentries);
+    png_write_chunk_start((char*)png_ptr, "sPLT", name_len + 2 + entry_size * spalette->nentries);
 
     png_write_chunk_data((char*)png_ptr, new_name, name_len + 1);
     png_write_chunk_data((char*)png_ptr, &spalette->depth, 1);

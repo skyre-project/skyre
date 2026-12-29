@@ -1,4 +1,4 @@
-// name: CopyStridedArrayRange  // src: GUESS (confidence: low) (copies count*8-byte run twice, second copy offset by 0x3f slots 0x1f8 bytes)
+// name: BTreeNode::CopyKeysAndChildren  // src: GUESS (confidence: medium) (copies a run of keys and the matching child pointers from one inner node to another; split and rebalance use it)
 // sub_140210be0 (SkyrimSE.exe 1.7.104.0): if (n) { size = n*8; copy run p1+p2*8 <- p3+idx*8 and its +0x1f8 twin (idx = low 32 bits of p4) }
 extern "C" void crt_memcpy_s_0c240(void*, long long, void*, long long);  // 14010c240
 extern "C" void sub_140210be0(char* dst /* src: GUESS (medium) */, unsigned int dstIndex /* src: GUESS (medium) */, char* src /* src: GUESS (medium) */, unsigned long long srcIndex /* src: GUESS (medium) */, int count /* src: GUESS (medium) */) {

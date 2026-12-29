@@ -18,18 +18,18 @@ extern "C" char DAT_143337ae0[], DAT_143337af0[], DAT_143337af8[];
 extern "C" void* DAT_143338710;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" void EmptyFunction_82500();
-extern "C" void EmptyFunction_824f0();
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* outHash /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */);
+extern "C" void EmptyFunction_82500();  // 141082500
+extern "C" void EmptyFunction_824f0();  // 1410824f0
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* outHash /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */);  // 140ce25f0
 extern "C" unsigned long long sub_141095570(void* map /* src: GUESS (low) */, void* p2 /* src: GUESS (low) */, unsigned int hash /* src: GUESS (medium) */, void* ev /* src: GUESS (medium) */, void* outRef /* src: GUESS (medium) */);
 extern "C" bool sub_141095c70(void* map, void* ev, void* outRef);
 extern "C" char sub_141095730(void* map /* src: GUESS (low) */, void* ev /* src: GUESS (medium) */, void* ref /* src: GUESS (medium) */, void* scratch /* src: GUESS (low) */);
-extern "C" volatile long* sub_1410a0d10(void* block /* src: GUESS (medium) */, void* parent /* src: GUESS (low) */, int size /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */, int n /* src: GUESS (low) */);
-extern "C" void HavokThread_dtor(void* block /* src: GUESS (medium) */);
-extern "C" void operator_delete_sized(void* p /* src: GUESS (medium) */, unsigned size /* src: GUESS (high) */);
+extern "C" volatile long* HavokThread_ctor(void* block /* src: GUESS (medium) */, void* parent /* src: GUESS (low) */, int size /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */, int n /* src: GUESS (low) */);  // 1410a0d10
+extern "C" void HavokThread_dtor(void* block /* src: GUESS (medium) */);  // 1410a0ea0
+extern "C" void operator_delete_sized(void* p /* src: GUESS (medium) */, unsigned size /* src: GUESS (high) */);  // 1415a743c
 struct MemoryManager;
-extern "C" void hkThreadMemory_InitThreadState(void* block /* src: GUESS (medium) */);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void hkThreadMemory_InitThreadState(void* block /* src: GUESS (medium) */);  // 1410a1030
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140cde250
 // Drops one reference; the last release destroys the block and frees its 0x258 bytes.
 static __forceinline void release_block(volatile long* b /* src: GUESS (medium) */) {
@@ -68,7 +68,7 @@ BSEventNotifyControl HavokThreadMemorySink::ProcessEvent(Struct_141095c70* ev /*
         if (!sub_141095c70(g_HavokThreadMemorySink_ProcessEvent_data, ev, &threadRef)) {
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             Struct_1410a0d10* blockMem = (Struct_1410a0d10*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x258, 0, 0);  // src: GUESS (medium) raw 0x258-byte allocation
-            volatile long* newBlock = blockMem ? sub_1410a0d10(blockMem, g_strBSThread, 0x5000, true, 3) : 0;  // src: GUESS (medium)
+            volatile long* newBlock = blockMem ? HavokThread_ctor(blockMem, g_strBSThread, 0x5000, true, 3) : 0;  // src: GUESS (medium)
             if (newBlock != threadRef) {
                 volatile long* oldRef = threadRef;  // src: GUESS (medium)
                 if (newBlock) _InterlockedIncrement(newBlock);

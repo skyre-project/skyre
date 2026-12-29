@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_14152dca0_self) == 0x60, "Struct_14152dca0_self layo
 
 // Opaque_14152dca0_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14152dca0_self;
-extern "C" long long sub_141562800(void* a, BSIStream* b, void* c, void* d);
+extern "C" long long BSShaderPackageManager_LoadShadersFromStream(void* a, BSIStream* b, void* c, void* d);  // 141562800
 extern "C" void* DAT_1432309e0;
 
 extern "C" char sub_14152dca0(Opaque_14152dca0_self* self /* src: GUESS (medium) */, BSIStream* target /* src: GUESS (low) */) {
-    sub_141562800(g_BSShaderManager_Free_ptr, target, ((Struct_14152dca0_self*)self)->unk28, ((Struct_14152dca0_self*)self)->unk58);
+    BSShaderPackageManager_LoadShadersFromStream(g_BSShaderManager_Free_ptr, target, ((Struct_14152dca0_self*)self)->unk28, ((Struct_14152dca0_self*)self)->unk58);
     return 1;
 }

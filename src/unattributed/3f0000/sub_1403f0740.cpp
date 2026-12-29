@@ -1,4 +1,4 @@
-// name: ClearChildNodes  // src: GUESS (confidence: low) (recursively tears down list at a1[1], frees 16-byte nodes via sub_1415a743c, nulls head and a1[0])
+// name: BSSimpleList::~BSSimpleList  // src: GUESS (confidence: medium) (deletes all following nodes and clears the item; ends the teardown of the dialogue item list)
 // sub_1403f0740: recursive linked-list teardown (frees 16-byte nodes via sub_1415a743c), clears head
 #include "types/Struct_1403f0740.h"
 

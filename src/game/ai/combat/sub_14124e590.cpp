@@ -7,9 +7,9 @@
 #include "types/Struct_141250650.h"
 #include "types/Struct_14124b080.h"
 extern "C" bool sub_14124f6c0(Struct_14124b080* a1, unsigned short* a2, unsigned short* a3, unsigned short* a4);
-extern "C" char sub_14124fa90(Struct_14124b080* a1, void* a2);
+extern "C" char BSNavmeshObstacleCutter_IsPointInOverlappedArea(Struct_14124b080* a1, void* a2);  // 14124fa90
 extern "C" long long sub_1411df380(char* a1, void* a2);
-extern "C" void sub_1411fe0d0(char* a1, unsigned short a2, unsigned short a3, unsigned char a4, unsigned char a5);
+extern "C" void BSNavmeshTriangle_SetEdgeCover(char* a1, unsigned short a2, unsigned short a3, unsigned char a4, unsigned char a5);  // 1411fe0d0
 extern "C" bool sub_141250650(Struct_141250650* a1);
 
 namespace open_edge_triangles {
@@ -118,7 +118,7 @@ __forceinline Edge* FindClosingEdge(Struct_14124b080* self, const Edges& edges, 
         if (!closes || !sub_14124f6c0(self, (unsigned short*)corner.vertex, (unsigned short*)corner.end1, (unsigned short*)corner.end2))
             continue;
         clib::NiPoint3 center = CenterOf(VerticesOf(self), corner);
-        if (sub_14124fa90(self, &center))
+        if (BSNavmeshObstacleCutter_IsPointInOverlappedArea(self, &center))
             return edge;
     }
     return nullptr;
@@ -152,8 +152,8 @@ extern "C" bool sub_14124e590(Struct_14124b080* self) {
             triangle.vertices[0] = *corner.vertex;
             triangle.vertices[1] = isInOrder ? *corner.end1 : *corner.end2;
             triangle.vertices[2] = isInOrder ? *corner.end2 : *corner.end1;
-            sub_1411fe0d0((char*)&triangle, 0, first->unk1E, first->unk20, first->unk21);
-            sub_1411fe0d0((char*)&triangle, 1, edge3->unk1E, edge3->unk20, edge3->unk21);
+            BSNavmeshTriangle_SetEdgeCover((char*)&triangle, 0, first->unk1E, first->unk20, first->unk21);
+            BSNavmeshTriangle_SetEdgeCover((char*)&triangle, 1, edge3->unk1E, edge3->unk20, edge3->unk21);
             triangle.LinkIfOutside(0, first);
             triangle.LinkIfOutside(1, edge3);
             triangle.LinkIfOutside(2, last);

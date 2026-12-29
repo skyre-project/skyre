@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 
-extern "C" long long sub_141343410(void* a1);
+extern "C" long long bnet_JsonNode_ClearChildren(void* a1);  // 141343410
 
 namespace {
 struct SubObj {
@@ -71,5 +71,5 @@ extern "C" long long sub_141474cb0(Elem* self /* src: GUESS (medium) */, Elem* o
 
     tmp.sub.f30 = 0;
     tmp.sub.f38 = 0;
-    return sub_141343410(&tmp.sub);
+    return bnet_JsonNode_ClearChildren(&tmp.sub);
 }

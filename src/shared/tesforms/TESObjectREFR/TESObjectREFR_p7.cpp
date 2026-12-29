@@ -32,7 +32,7 @@ extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR*);  // 1402ebce0
 extern "C" char* GetQueuedAttachMap();  // 1402dcbf0
 extern "C" void BSTHashMap_Remove_dcfd0(void*, void*);  // 1402dcfd0
 extern "C" void QueuedAttachRecord_assign(void*, void*);  // 1402dc530
-extern "C" void sub_1402dc4a0(void*);
+extern "C" void QueuedAttachRecord_dtor(void*);  // 1402dc4a0
 extern "C" void dtor_141749200();
 extern "C" int DAT_1431df230;
 extern "C" void* DAT_1431df228;
@@ -99,7 +99,7 @@ struct ReqCopy : Req {
         prev = o.prev;
         flag = o.flag;
     }
-    __forceinline ~ReqCopy() { sub_1402dc4a0(this); }
+    __forceinline ~ReqCopy() { QueuedAttachRecord_dtor(this); }
 };
 // the construct-node vfunc (+0x18, sub_1402dd2a0) takes the request BY VALUE: the callee destroys it
 // (sub_1402dc4a0(a4)), so the caller's copy has no destructor. As a ReqCopy it was released twice -- every queued
@@ -273,7 +273,7 @@ extern "C" void BSVisit_TraverseScenegraphAVObjects_CurrentPlaneCollector(NiObje
 extern "C" void NiAVObject_Update(void* recv, void* x);  // 140ee0930
 extern "C" bhkNiCollisionObject* bhkCollisionObject_GetbhkCollisionObject(void* x);  // 1401900a0
 extern "C" void* bhkCollisionObject_func(bhkCollisionObject* x);  // 1402fa190
-extern "C" void sub_141058c70(bhkRefObject* src, void* box);
+extern "C" void bhkRigidBody_GetAabbLocal(bhkRefObject* src, void* box);  // 141058c70
 extern "C" void* hkpBoxShape_ctor(void* mem, void* halfExtents, float margin);  // 140b36fe0
 extern "C" void BGSWaterCollisionManager_ctor(void* p);  // 1402f7af0
 extern "C" void ExtraDataList_SetWaterData(void* list, void* x);  // 140173db0
@@ -353,7 +353,7 @@ void TESObjectREFR::InitHavokForWaterfall() {
                 if (src) {
                     const float margin = g_bhkConvexVerticesShape_Create_af070_float;
                     alignas(16) float box[8];
-                    sub_141058c70(src, box);
+                    bhkRigidBody_GetAabbLocal(src, box);
                     Struct_1402edbb0_shapeHolder* shapeHolder = (Struct_1402edbb0_shapeHolder*)*(char**)&src->referencedObject;
                     char* shapePtr = shapeHolder ? (char*)&shapeHolder->unk20 : 0;
                     Struct_1402edbb0_shape* shape = (Struct_1402edbb0_shape*)(shapePtr ? *(char**)shapePtr : 0);

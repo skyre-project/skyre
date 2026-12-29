@@ -64,7 +64,7 @@ extern "C" void FixedString_Append_702c0(bnet::FixedString<16>* self, const char
 extern "C" void FixedString_Append_71060(bnet::FixedString<80>* self, const char* text, size_t length);  // 141271060: Append
 extern "C" Struct_1412645d0_vector* std_vector_assign_6f630(Struct_1412645d0_vector* self, const Struct_1412645d0_vector* other);  // 14126f630: vector::operator=
 extern "C" Struct_1412645d0_list* bnet_FixedVector_assign_6f130(Struct_1412645d0_list* self, const Struct_1412645d0_list* other);  // 14126f130: FixedVector::operator=
-extern "C" void sub_141263540(Names* self, const Names* other);  // copy constructor
+extern "C" void bnet_Catalog_CurrencyInfo_ctor(Names* self, const Names* other);  // 141263540: copy constructor
 extern "C" void bnet_Optional_Reset_725f0(Optional<Names>* self);  // 1412725f0: Optional::Reset
 
 namespace {
@@ -116,7 +116,7 @@ __forceinline void AssignItem(Item* self, const Item* other) {
         else
             bnet_Optional_Reset_725f0(&self->unk160);
     } else if (other->unk160.hasData) {
-        sub_141263540(&self->unk160.value, &other->unk160.value);
+        bnet_Catalog_CurrencyInfo_ctor(&self->unk160.value, &other->unk160.value);
         self->unk160.hasData = true;
     }
     bnet_FixedVector_assign_6f130(&self->unk240, &other->unk240);

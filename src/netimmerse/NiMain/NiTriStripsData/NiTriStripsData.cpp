@@ -54,7 +54,7 @@ typedef void* (*VFn)(void*);
 typedef int (*VFive)(void*, void*, int, int*, int);
 extern "C" char DAT_141a4f0e8[];
 extern "C" void* NiObject_GetGroup(void*) throw(...);  // 140edcb90
-extern "C" void sub_140f06bb0(char* self) throw(...);
+extern "C" void NiObjectGroup_dtor(char* self) throw(...);  // 140f06bb0
 extern "C" void operator_delete_sized(void*, unsigned int) throw(...);  // 1415a743c
 extern "C" void crt_NiFree(char* str) throw(...);  // 140eaca30
 extern "C" void NiTriBasedGeomData_dtor(void** owner /* src: GUESS (medium) */) throw(...);  // 140f1ef80
@@ -69,7 +69,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140cde250
 namespace {
 struct TagScope {
@@ -335,12 +335,12 @@ void NiTriStripsData::Destruct() {
     if (NiObject_GetGroup(this)) {
         Struct_140f18e50_firstSub* firstSub = (Struct_140f18e50_firstSub*)NiObject_GetGroup(this);  // src: GUESS (low) sub-object returned by first lookup
         if ((firstSub->unk18)-- == 1) {  // refcount at +0x18 drops to zero
-            sub_140f06bb0((char*)firstSub);
+            NiObjectGroup_dtor((char*)firstSub);
             operator_delete_sized(firstSub, 0x20);
         }
         Struct_140f18e50_firstSub* secondSub = (Struct_140f18e50_firstSub*)NiObject_GetGroup(this);  // src: GUESS (low) sub-object from second lookup
         if ((secondSub->unk18)-- == 1) {  // refcount at +0x18 drops to zero
-            sub_140f06bb0((char*)secondSub);
+            NiObjectGroup_dtor((char*)secondSub);
             operator_delete_sized(secondSub, 0x20);
             NiTriBasedGeomData_dtor((void**)this);
             return;
@@ -403,7 +403,7 @@ struct StripGroup140f19280 {
     unsigned int refCount;  // 18
     void Release() {
         if (--refCount == 0) {
-            sub_140f06bb0((char*)this);
+            NiObjectGroup_dtor((char*)this);
             operator_delete_sized(this, 0x20);
         }
     }

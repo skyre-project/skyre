@@ -455,7 +455,7 @@ extern "C" bool IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(v
 extern "C" bool SimpleAnimationGraphManagerHolder_IsAnimationLoadingComplete(void* self);  // 1405564e0
 extern "C" void SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(void* self);  // 140556500
 extern "C" float* UnitCross_6f9e0(float* a, float* out, float* b);  // 14056f9e0
-extern "C" bool sub_14078e250(void* a1);
+extern "C" bool CharacterProgression_IsReadyToLevelUp(void* a1);  // 14078e250
 extern "C" void CharacterProgression_BeginLevelUp(void* a1);  // 14078e270
 extern "C" void sub_1408f99c0(void* a1, int a2);
 extern "C" void sub_1408f99e0(void* a1);
@@ -696,7 +696,7 @@ __forceinline void updateScene(char* self) {
         ((StatsMenu*)self)->InterpolateCamera(t);
     }
 
-    if (!(g_StatsMenu_flag) && ((Struct__A0xd9af04ff__StatsStarSelector_unk08*)self)->unk325 && sub_14078e250(*(char**)&g_pPlayer->skills) &&
+    if (!(g_StatsMenu_flag) && ((Struct__A0xd9af04ff__StatsStarSelector_unk08*)self)->unk325 && CharacterProgression_IsReadyToLevelUp(*(char**)&g_pPlayer->skills) &&
         (!IsSurvivalModeEnabled() || (*(unsigned char*)&g_pPlayer->playerFlags.greetingPlayer & 4)) &&
         !(unsigned char)UIMessageQueue_HasMessage((char*)g_pUIMessageQueue, &g_pInterfaceStrings->levelUpMenu, 1)) {
         StatsMenu_SetPlayerInfo((IMenu*)self);
@@ -1380,10 +1380,10 @@ namespace {
 struct IAllocatorFunctor {};
 }
 extern "C" char* ActorValueList_GetActorValueInfo(unsigned int a1);  // 1404432f0
-extern "C" char* sub_1404469c0(char* a1);
+extern "C" char* BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor(char* a1);  // 1404469c0
 extern "C" long long ActorValueInfo_FreeEntryArray(char* a1);  // 140446b20
 extern "C" unsigned int sub_140981530(char* a1, char* a2);
-extern "C" void sub_140981bb0(void* self);
+extern "C" void BSTArray_BSTSmartPointer_StatsNode_BSTArrayHeapAllocator_dtor(void* self);  // 140981bb0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 namespace {
@@ -1391,7 +1391,7 @@ namespace {
 struct BasePart {
     char pad[0x30];  // gaps6 11-22: the hash set is 0x30 (retail: array alloc at builder+0x30 = rbp-0x80, size +0x40, av +0x48, tree node +0x50, star +0x58, line +0x60); 0x38 shifted every field by 8 -> sub_1409824d0 used the av as the parent node
     __forceinline BasePart() {
-        sub_1404469c0(pad);
+        BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor(pad);
     }
     __forceinline ~BasePart() {
         ActorValueInfo_FreeEntryArray(pad + 8);
@@ -1417,7 +1417,7 @@ struct ArrBase {
 struct ArrPart : ArrAlloc, ArrBase {
     __forceinline ArrPart() : ArrAlloc(), ArrBase() {}
     __forceinline ~ArrPart() {
-        sub_140981bb0(this);
+        BSTArray_BSTSmartPointer_StatsNode_BSTArrayHeapAllocator_dtor(this);
     }
 };
 
@@ -1497,7 +1497,7 @@ static_assert(offsetof(FullVisitor, vec) == 0x74, "builder up axis (retail rbp-0
 
 }
 struct ScrapArray;
-extern "C" void sub_14093b930(void** a1);
+extern "C" void BSTArray_GFxValue_BSTArrayHeapAllocator_dtor(void** a1);  // 14093b930
 extern "C" void UpdateStarText_ctor(void* a1, void* a2, void* a3);  // 140981940
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
@@ -1538,7 +1538,7 @@ struct UpdateStarText {
         if (refObj && _InterlockedExchangeAdd((volatile long*)((char*)refObj + 8), -1) == 1) {
             ((NiRefObject*)refObj)->DeleteThis();
         }
-        sub_14093b930(&arr_data);
+        BSTArray_GFxValue_BSTArrayHeapAllocator_dtor(&arr_data);
         if (scrap_data) {
             BSScrapArrayAllocator_Deallocate((ScrapArray*)&scrap_vtable);
             scrap_size = 0;
@@ -1606,7 +1606,7 @@ struct Provider_1409790a0;
 }
 extern "C" bool TESCondition_IsTrue_a6e20(void* p1, void* p2, void* p3);  // 1404a6e20
 extern "C" void Actor_HasPerk(char* a, char* b);  // 14069f920
-extern "C" int sub_1409812b0(BGSSkillPerkTreeNode* a1, void* a2);
+extern "C" int BGSSkillPerkTreeNode_ForEachNode_GetPerkNode(BGSSkillPerkTreeNode* a1, void* a2);  // 1409812b0
 extern "C" char vtbl_14196f548[];
 extern "C" char vtbl_141980348[];
 namespace {
@@ -1619,7 +1619,7 @@ struct PerkFindData {
     int pad;
 
     PerkFindData(int idx) {
-        sub_1404469c0(base);
+        BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor(base);
         found = nullptr;
         targetIndex = idx;
     }
@@ -2938,7 +2938,7 @@ void StatsMenu::SelectPerk() {
     int targetIndex = self->statsNode->perkNodeIndex;  // src: GUESS (low)
 
     PerkFindData finder(targetIndex);
-    sub_1409812b0(perkTree, finder.base);
+    BGSSkillPerkTreeNode_ForEachNode_GetPerkNode(perkTree, finder.base);
 
     Struct_1409790a0_candidate* candidate = nullptr;  // src: GUESS (low)
     unsigned int matchCount = 0;  // src: GUESS (medium)

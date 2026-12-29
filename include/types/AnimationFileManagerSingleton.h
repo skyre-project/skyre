@@ -71,7 +71,7 @@ struct AnimationFileManagerSingleton : public IAnimationClipLoaderSingleton, pub
     SKD_METHOD bool ResolveAndLoadEntry(Struct_140be8cc0** objRef /* src: GUESS (low) */, short resourceHandle /* src: GUESS (medium) */, BSSynchronizedClipGenerator* entryName /* src: GUESS (low) */, unsigned int* key /* src: GUESS (medium) */, int* status /* src: GUESS (high) */); // sub_140be8cc0
     SKD_METHOD unsigned FindOrAddEntry(int* keyTriple /* src: GUESS (low) */);        // sub_140be8f30
     SKD_METHOD bool ReleaseAnimation(int* key /* src: GUESS (medium) */); // sub_140be9260
-    SKD_METHOD long long ProcessCurrentAndQueue();      // sub_140be94d0
+    SKD_METHOD long long ProcessQueuedAnimations();      // sub_140be94d0
     SKD_METHOD void ClearListeners();                   // sub_140be9800
     SKD_METHOD void Destruct();                         // sub_140beaea0
     SKD_METHOD void ProcessEntryList(void* array__p);   // sub_140be79c0

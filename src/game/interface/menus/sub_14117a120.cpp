@@ -9,7 +9,7 @@
 extern "C" unsigned int DAT_14369a278;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" void* DAT_143210e30;
-extern "C" char* sub_141172c40(void* a, int b, int c, float d, float e, float f, int g);
+extern "C" char* BSInputEventPool_AddMouseEvent(void* a, int b, int c, float d, float e, float f, int g);  // 141172c40
 extern "C" int UIMessageQueue_AddScaleformEvent(void* a, void* b);  // 14116eca0
 
 namespace {
@@ -30,7 +30,7 @@ extern "C" int sub_14117a120(MenuCursorState* self /* src: GUESS (medium) */) {
     float centerY = (self->maxCursorY + self->minCursorY) * 0.5f;  // src: GUESS (medium)
     self->cursorY = centerY;
     InterfaceStrings* mgr = g_pInterfaceStrings;  // src: GUESS (low)
-    void* node = sub_141172c40(g_BSInputDeviceManager_ctor_ptr, 1, 0, centerX, centerY, 0.0f, 0);  // src: GUESS (low)
+    void* node = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 1, 0, centerX, centerY, 0.0f, 0);  // src: GUESS (low)
     int cursorState = UIMessageQueue_AddScaleformEvent(&mgr->cursorMenu, node);  // src: GUESS (low)
     if (self->cursorVisible >= 0) {
         do {

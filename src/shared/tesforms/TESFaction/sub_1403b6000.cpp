@@ -1,4 +1,4 @@
-// name: TESFaction::ClearNodeList  // src: GUESS (confidence: low) (recursively frees a singly linked list at base+8 with size-0x10 free; called from the TESFaction des)
+// name: BSSimpleList<RANK_DATA *>::~BSSimpleList  // src: GUESS (confidence: medium) (deletes all 0x10-byte nodes recursively, clears item; used as destructor of the faction rank list node)
 // Recursively tears down the singly linked node list at a1[1], freeing each node via sub_1415a743c(node, 0x10).
 struct Opaque_1403b6000_link;
 

@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1414ae080_bucketHead) == 0x18, "Struct_1414ae080_buc
 
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
-extern "C" void sub_1414af1d0(void* p);
+extern "C" void BSScript_Internal_ReadableTypeTable_ReleaseType(void* p);  // 1414af1d0
 extern "C" void BSScatterTable_Resize_aef80(void* self);  // 1414aef80
 
 extern "C" char sub_1414ae080(clib::BSTScatterTableBody* self /* src: GUESS (medium) */, unsigned long long* keyPtr /* src: GUESS (medium) */, volatile long** valuePtr /* src: GUESS (medium) */) {
@@ -62,7 +62,7 @@ extern "C" char sub_1414ae080(clib::BSTScatterTableBody* self /* src: GUESS (med
                     if (newValue)
                         _InterlockedIncrement(newValue);
                     node->unk08 = (unsigned long long)newValue;
-                    sub_1414af1d0((void*)oldValue);
+                    BSScript_Internal_ReadableTypeTable_ReleaseType((void*)oldValue);
                 }
                 return 1;
             }

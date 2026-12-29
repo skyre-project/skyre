@@ -1,4 +1,4 @@
-// name: ScriptEntryArray_Clear  // src: GUESS (confidence: low) (releases 0x18-stride entries with refcount decrement, optional free of the table, resets counts)
+// name: SkyrimScript::QuestCallbackMgr::ClearEventProcessedCallbacks  // src: GUESS (confidence: medium) (hash map clear for eventProcessedCallbacks: releases every value and optionally frees the table; run at destruction)
 // sub_1409ca190: release refcounted entry array (a2 callback per entry), optional table clear, reset counts.
 #include "types/MemoryManager.h"
 #include <intrin.h>

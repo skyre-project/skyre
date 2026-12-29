@@ -30,7 +30,7 @@ struct Opaque_14151e890_node;
 struct Opaque_1414ea2d0_slot;
 extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" long long sub_140202350(volatile long** a1);
+extern "C" long long NiPointer_BSShaderAccumulator_dtor(volatile long** a1);  // 140202350
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" int NiStream_RegisterLoader(const char* name, void* createFn);  // 140ee5570
@@ -84,7 +84,7 @@ extern "C" void* sub_141562410(void* a1);
 extern "C" void* BSUtilityShader_ctor(void* a1);  // 141566460
 extern "C" void* BSOrderedNode_Create();  // 141570910
 extern "C" void BSLight_InitSDM();  // 1415769d0
-extern "C" void sub_141578f50(void* a1, void* a2);
+extern "C" void BSShader_LoadShaders(void* a1, void* a2);  // 141578f50
 extern "C" void* BSParticleShader_ctor(void* a1);  // 1415797f0
 extern "C" void* BSLightingShaderPropertyFloatController_Create();  // 14157af50
 extern "C" void* BSLightingShaderPropertyUShortController_Create();  // 14157b470
@@ -333,15 +333,15 @@ void BSShaderManager::Initialize() {
         AssignRef(&g_BSShaderManager_Initialize_ptr_2, new MMNewObj<0x98, BSUtilityShader_ctor>());
         AssignRef(&g_BSShaderManager_Initialize_ptr_8, new MMNewObj<0x98, BSWaterShader_ctor>());
 
-        sub_141578f50(g_BSShaderManager_Initialize_ptr_7, stream.data);
-        sub_141578f50(g_BSShaderManager_Initialize_ptr_3, stream.data);
-        sub_141578f50(g_BSShaderManager_Initialize_ptr, stream.data);
-        sub_141578f50(g_BSShaderManager_Initialize_ptr_4, stream.data);
-        sub_141578f50(g_BSShaderManager_Initialize_ptr_5, stream.data);
-        sub_141578f50(NiPointer_BSShader_BSShaderManager_pspShader, stream.data);
-        sub_141578f50(g_BSShaderManager_Initialize_ptr_6, stream.data);
-        sub_141578f50(g_BSShaderManager_Initialize_ptr_2, stream.data);
-        sub_141578f50(g_BSShaderManager_Initialize_ptr_8, stream.data);
+        BSShader_LoadShaders(g_BSShaderManager_Initialize_ptr_7, stream.data);
+        BSShader_LoadShaders(g_BSShaderManager_Initialize_ptr_3, stream.data);
+        BSShader_LoadShaders(g_BSShaderManager_Initialize_ptr, stream.data);
+        BSShader_LoadShaders(g_BSShaderManager_Initialize_ptr_4, stream.data);
+        BSShader_LoadShaders(g_BSShaderManager_Initialize_ptr_5, stream.data);
+        BSShader_LoadShaders(NiPointer_BSShader_BSShaderManager_pspShader, stream.data);
+        BSShader_LoadShaders(g_BSShaderManager_Initialize_ptr_6, stream.data);
+        BSShader_LoadShaders(g_BSShaderManager_Initialize_ptr_2, stream.data);
+        BSShader_LoadShaders(g_BSShaderManager_Initialize_ptr_8, stream.data);
 
         {
             TagScope subTag(0x21);
@@ -475,7 +475,7 @@ void BSShaderManager::Initialize() {
         if (raw) {
             *raw = count;
             arr = raw + 1;
-            EHVectorConstructorIterator(arr, 8, count, (void(__cdecl*)(void*))sub_1414ed1b0, (void(__cdecl*)(void*))sub_140202350);
+            EHVectorConstructorIterator(arr, 8, count, (void(__cdecl*)(void*))sub_1414ed1b0, (void(__cdecl*)(void*))NiPointer_BSShaderAccumulator_dtor);
         }
         g_pSmartPtr = arr;
     }

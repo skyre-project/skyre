@@ -34,7 +34,7 @@ extern "C" bool ContentCatalog_ReadFile(char* self /* src: GUESS (low) */);
 extern "C" char* BSTArrayBase_ctor(void* sub /* src: GUESS (low) */);
 extern "C" char* BSTArrayHeapAllocator_ctor(void* sub /* src: GUESS (low) */);
 
-// sub_140a6d1e0  name: BSPlatform_GetRecordInfo  // src: GUESS (confidence: low) (looks up a record, copies it into dst, sets a field and a name string with a default fallback)
+// sub_140a6d1e0  name: ContentCatalog::GetContentForFile  // src: GUESS (confidence: medium) (finds the catalog entry that lists the file name and copies out its ContentId and version)
 // sub_140a6d1e0: fetch record via sub_140a70080; if non-null, copy into a3 and assign name string (default if empty); return non-null.
 bool Struct_140a6caa0::sub_140a6d1e0(void* container /* src: GUESS (low) */, unsigned int* dst /* src: GUESS (medium) */) {
     SKD_FN(140a6d1e0);
@@ -70,7 +70,7 @@ long long Struct_140a6caa0::sub_140a6d2f0(void* src__p) {
     return result;
 }
 
-// sub_140a70080  name: FindHighestPriorityRecordByName  // src: GUESS (confidence: low) (scans 0x80-byte records via _stricmp over name lists, keeps the record with the largest +0x70 key)
+// sub_140a70080  name: ContentCatalog::FindNewestEntryForFile  // src: GUESS (confidence: medium) (compares each entry's file list with the name by _stricmp and keeps the entry with the largest key at 70)
 BSPlatformRecord* Struct_140a6caa0::sub_140a70080(const char* name /* src: GUESS (medium) */) {
     SKD_FN(140a70080);
     BSPlatformRecord* bestRecord = 0;  // src: GUESS (medium) — record with the largest key seen so far

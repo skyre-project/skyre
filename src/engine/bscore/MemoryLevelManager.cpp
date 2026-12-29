@@ -76,17 +76,17 @@ struct Struct_1406649c0_poolA {
 static_assert(sizeof(Struct_1406649c0_poolA) == 0x160, "Struct_1406649c0_poolA layout");
 }
 extern "C" void sub_140bc5540(bool);
-extern "C" void BGSMaterialObject_ReleaseAllProperties();
-extern "C" void sub_140eec730(int);
-extern "C" void sub_140197870(void*, bool);
-extern "C" void BSStripedWorkQueue_DrainLanes(void*, bool);
-extern "C" void BSResource_DrainDeferredQueue_083f0(void*, bool);
-extern "C" void BSResourceDeferredQueue_Flush(void*, bool);
-extern "C" void BSFaceGenManager_ClearModelCache(void*);
-extern "C" void BSResourceCache_TryRetireEntry(long long, long long, unsigned);
-extern "C" void BSResource_FlushDeferredBuckets(void*, bool);
-extern "C" void sub_14019de10(long long, long long, unsigned);
-extern "C" void BSResource_EntryDB_RemoveEntry_64eb0(long long, long long, unsigned);
+extern "C" void BGSMaterialObject_ReleaseAllProperties();  // 140321950
+extern "C" void FlushDeferredReleaseQueue(int);  // 140eec730
+extern "C" void ModelLoader_ClearUnusedModels(void*, bool);  // 140197870
+extern "C" void BSStripedWorkQueue_DrainLanes(void*, bool);  // 140513f00
+extern "C" void BSResource_DrainDeferredQueue_083f0(void*, bool);  // 1405083f0
+extern "C" void BSResourceDeferredQueue_Flush(void*, bool);  // 14050e550
+extern "C" void BSFaceGenManager_ClearModelCache(void*);  // 1404327b0
+extern "C" void BSResourceCache_TryRetireEntry(long long, long long, unsigned);  // 140247040
+extern "C" void BSResource_FlushDeferredBuckets(void*, bool);  // 14051f510
+extern "C" void BSResource_EntryDB_BSModelDB_DBTraits_TryDestroyEntry(long long, long long, unsigned);  // 14019de10
+extern "C" void BSResource_EntryDB_RemoveEntry_64eb0(long long, long long, unsigned);  // 140664eb0
 extern "C" extern GarbageCollector* DAT_14219e5d0;
 extern "C" extern ShadowSceneNode* DAT_1420d68b0;
 extern "C" extern void* DAT_14219e5e8;
@@ -132,9 +132,9 @@ struct TES;
 // Opaque_140664d10_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140664d10_ctx;
 extern "C" bool sub_140eec870();
-extern "C" unsigned short GetGlobal_ec890();
+extern "C" unsigned short GetGlobal_ec890();  // 140eec890
 extern "C" bool sub_14064f140(void* p);
-extern "C" bool TES_HasCellToFree(void* p);
+extern "C" bool TES_HasCellToFree(void* p);  // 1401a1c90
 extern "C" TES* DAT_1432303b8;
 namespace {
 // Struct_140664d80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -147,13 +147,13 @@ static_assert(sizeof(Struct_140664d80_self) == 0x12, "Struct_140664d80_self layo
 struct IOManager;
 extern "C" IOManager* DAT_14331f570;
 extern "C" char DAT_143331f40[];
-extern "C" void IOManager_Pause(IOManager*);
-extern "C" void BSGraphics_Renderer_Lock(void*);
+extern "C" void IOManager_Pause(IOManager*);  // 140fc7090
+extern "C" void BSGraphics_Renderer_Lock(void*);  // 141009cf0
 // sub_140664e00 -- scoped-guard dtor: if out[0] sub_141009d10(&DAT_143331f40); if out[1] sub_140fc70d0(DAT_14331f570).
 // Opaque_140664e00_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140664e00_ctx;
-extern "C" void BSGraphics_Renderer_Unlock(void*);
-extern "C" void IOManager_Resume(IOManager*);
+extern "C" void BSGraphics_Renderer_Unlock(void*);  // 141009d10
+extern "C" void IOManager_Resume(IOManager*);  // 140fc70d0
 
 // sub_140664950  name: MemoryLevelManager::CheckMemoryLevel  // src: FO4_PDB (MemoryLevelManager::CheckMemoryLevel, Diaphora partial match (Local affinity, ratio 0.751), agrees with candidate rank 1)
 // sub_140664950: guarded init, store (flag!=0) to obj+0x11, guarded reset of flag to 0
@@ -179,8 +179,8 @@ char MemoryLevelManager::FreeReleasedObjects() {
     sub_140bc5540(true);
     BGSMaterialObject_ReleaseAllProperties();
     g_pMainShadowSceneNode->ProcessQueuedRemovals(0);
-    sub_140eec730(0);
-    sub_140197870(ModelLoader_pInstance, true);
+    FlushDeferredReleaseQueue(0);
+    ModelLoader_ClearUnusedModels(ModelLoader_pInstance, true);
     BSStripedWorkQueue_DrainLanes(BSResource_EntryDB_BGSBtrDB_DB_pInstance, true);
     BSResource_DrainDeferredQueue_083f0(BSResource_EntryDB_BGSBtoDB_DB_pInstance, true);
     BSResourceDeferredQueue_Flush(BSResource_EntryDB_BGSBttDB_DB_pInstance, true);
@@ -218,7 +218,7 @@ char MemoryLevelManager::FreeReleasedObjects() {
         long long queueB = (unsigned long long)&((Struct_1406649c0_poolB_el*)poolB)[(slotIndexB + 2 * slotIndexB + 0x25)];  // src: GUESS (low) queue record
         long long* queueHeadB = (long long*)(queueB + 8);  // src: GUESS (low) queue head slot
         while (PopLocked((volatile long*)queueB, queueHeadB, (long long*)(queueB + 0x10), &entryB))
-            sub_14019de10((long long)poolB, entryB, slotIndexB);
+            BSResource_EntryDB_BSModelDB_DBTraits_TryDestroyEntry((long long)poolB, entryB, slotIndexB);
         --poolBPasses;
     } while (poolBPasses);
 

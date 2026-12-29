@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1404904d0_scriptHolder) == 0xE20, "Struct_1404904d0_
 struct Opaque_1404904d0_scriptHolder;
 typedef unsigned long long u64;
 extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
-extern "C" void* sub_14045adc0(void);
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" unsigned long long BSTScatterTable_Lookup_5d070(void* self, void* keyPtr);  // 14045d070
 extern "C" unsigned long long BSTFactoryManager_GetFactory(void* self, void* pkey);  // 140461a70
 extern "C" void BSTEventSource_RemoveListener(void* a, void* b);  // 140485830
@@ -69,7 +69,7 @@ void** BGSProcedureUseMagicExecState::Destruct() {
     held30 = (char*)this->travelExecState;
     if (held30) {
         key30 = (*(u64(**)(char*))(*(char**)held30 + 0x28))(held30);
-        handler30 = (char*)BSTScatterTable_Lookup_5d070(sub_14045adc0(), (u64*)key30);
+        handler30 = (char*)BSTScatterTable_Lookup_5d070(BGSProcedureTreeExecStateFactory_QInstance(), (u64*)key30);
         if (handler30)
             (*(void (**)(char*, char*))(*(char**)handler30 + 0x10))(handler30, held30);
     }

@@ -36,11 +36,11 @@ struct Struct_1410bfdf0_dst {
 };
 static_assert(sizeof(Struct_1410bfdf0_dst) == 0x30, "Struct_1410bfdf0_dst layout");
 }
-extern "C" long long sub_141090fa0(bhkRefObject* a, void* b);
+extern "C" long long bhkUnaryAction_CopyCinfo(bhkRefObject* a, void* b);  // 141090fa0
 extern "C" char DAT_1419ba670[];
 
 extern "C" __int64 sub_1410bfdf0(bhkRefObject* self, Struct_1410bfdf0_dst* dst /* src: GUESS (medium) destination record written field by field */) {
-    sub_141090fa0(self, dst);
+    bhkUnaryAction_CopyCinfo(self, dst);
     dst->unk28 = 1;
     __int64 refObj = (__int64)self->referencedObject;  // src: GUESS (high) loaded from referencedObject
     float* block;  // src: GUESS (low) 4-float block, from refObj+0x40 or a default

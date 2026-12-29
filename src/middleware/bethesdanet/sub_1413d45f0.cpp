@@ -1,4 +1,4 @@
-// name: bnet::Request::AddLogText_Quoted  // src: GUESS (confidence: low) (builds a quoted string into a 0x30-byte table slot at a1+0x21BA0, then calls the global release callback)
+// name: bnet::Request::AddMaskedResponseField  // src: GUESS (confidence: high) (adds quoted keys such as first_name to the list that is handed to HttpResponse Log)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1413d45f0: builds a quoted string into a 0x30-byte table slot at a1+0x21BA0, then calls the global release callback.
 // sweep1: both frame objects were undersized.

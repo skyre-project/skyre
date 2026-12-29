@@ -1,4 +1,4 @@
-// name: UIMessageQueue::QueueLocationMessage  // src: GUESS (confidence: low) (one-time static init, then forwards a fixed type-1 message to AddMessage; called from HandleCellTran)
+// name: HUDMenu::ShowHUD  // src: LE_MAP (matched by reading the code, confidence: high: sends the show message to the HUD menu; LE map order after PrepHudForHide's group, before ShowArrowCount)
 // TLS tag-scoped one-time init (sets TLS+0x768 = 0x46 for the call), then forwards to sub_1401b47f0.
 #include "types/UIMessageQueue.h"
 #include <windows.h>

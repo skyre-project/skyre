@@ -36,7 +36,7 @@ extern "C" char DAT_1418f02e0[];
 extern "C" void ExtraDataList_dtor_57470(void*);  // 140157470
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
-extern "C" void sub_14093f8d0(void* p, unsigned int z, unsigned int n);
+extern "C" void BSTSmallArray_LoadedInventoryModel_7_DestroyItems(void* p, unsigned int z, unsigned int n);  // 14093f8d0
 extern "C" char DAT_1419778d8[];
 extern "C" Inventory3DManager* DAT_1432309f8;
 
@@ -64,7 +64,7 @@ void* MenuEventHandler::Destruct_14093d8c0() {
         buf = ((Struct_14093d8c0_this*)this)->unk68;
     unsigned* count = &((Struct_14093d8c0_this*)this)->unk148;  // src: GUESS (low)
     if (buf) {
-        sub_14093f8d0(&((Struct_14093d8c0_this*)this)->unk60, 0, *count);
+        BSTSmallArray_LoadedInventoryModel_7_DestroyItems(&((Struct_14093d8c0_this*)this)->unk60, 0, *count);
         BSTSmallArrayHeapAllocatorCore_Deallocate(&((Struct_14093d8c0_this*)this)->unk60);
         *count = 0;
     }

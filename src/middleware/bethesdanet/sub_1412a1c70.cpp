@@ -3,8 +3,8 @@
 #include "bnet_vector.h"
 
 using Item = bnet::Item<0x900>;
-extern "C" void* sub_1412a2660(Item* self, unsigned flags);  // destructor; flag 1: also frees the memory
+extern "C" void* bnet_Catalog_BundlePreviewBundleItem_dtor(Item* self, unsigned flags);  // 1412a2660: destructor; flag 1: also frees the memory
 
 extern "C" void sub_1412a1c70(bnet::Vector<Item>* self) {
-    bnet::DestroyVector(self, [](Item* item) { sub_1412a2660(item, 0); });
+    bnet::DestroyVector(self, [](Item* item) { bnet_Catalog_BundlePreviewBundleItem_dtor(item, 0); });
 }

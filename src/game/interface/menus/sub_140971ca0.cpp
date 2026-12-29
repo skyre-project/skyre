@@ -1,4 +1,4 @@
-// name: QueueSlotMeshesForPreload  // src: GUESS (confidence: low) (loops 0x2a slots, resolves names, registers each name and a flipped-variant path via QueueMeshByName)
+// name: QueueSlotMeshesForPreload  // src: GUESS (confidence: medium) (requests both weight variants of every worn slot's mesh and keeps the handles; flag selects the biped)
 #include "types/BipedAnim.h"
 #include "types/TESModel.h"
 #include "types/PlayerCharacter.h"

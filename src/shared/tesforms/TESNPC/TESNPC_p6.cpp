@@ -205,7 +205,7 @@ void TESForm_SetTemporary(char* self);
 void* TESFullName_CopyComponent(void* a1, void* a2);
 void TESSpellList_CopyComponent(char* a1, char* a2);
 void TESBoundObject_CopyBoundData(char* a1, char* a2);
-long long sub_1403aee80(long long a1);
+long long CreatureSounds_dtor(long long a1);
 void* CreatureSounds_Copy(char* a1, ArrSlot** a2);
 NPC* TESNPC_ctor(NPC* self);
 void TESNPC_CopyHeadData(char* a1, char* a2);
@@ -478,7 +478,7 @@ unsigned short TESNPC::CopyFromTemplateForms(TESForm* templateForm /* src: GUESS
                 goto LABEL_49;
             Opaque_1403c1e30_oldArr* oldArr = (Opaque_1403c1e30_oldArr*)this->giftFilter;  // src: GUESS (low)
             if (oldArr) {
-                sub_1403aee80((long long)oldArr);
+                CreatureSounds_dtor((long long)oldArr);
                 operator_delete_sized(oldArr, 0x40);
             }
             TESActorBaseData_SetFlagBit((char*)this, 0x100, 0, 1);

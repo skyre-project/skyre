@@ -19,7 +19,7 @@ extern "C" unsigned int* GFxTextAllocator_AllocateTextFormat(void* ctx, void* re
 extern "C" long long GFxTextParagraph_TextBuffer_CreatePosition(void* self, void* ctx, long long idx, long long n);  // 140e3df90
 extern "C" void GRangeDataArray_GPtr_GArrayLH_GRangeData_2_GArrayDefaultPolicy_ExpandRange(IntervalRangeArray* self, long long pos, long long delta);  // 140e3e690
 extern "C" void GFxTextParagraph_SetTermNullFormat(void* self);  // 140e45d40
-extern "C" void sub_140e45670(void* self, const void* span);
+extern "C" void GRangeDataArray_SetRange(void* self, const void* span);  // 140e45670
 extern "C" void* crt_memcpy(void* d, const void* s, unsigned long long n);  // 1415a97ec
 extern "C" char DAT_143275ae0[];
 
@@ -49,7 +49,7 @@ struct SpanArg {
     int* ref;
 };
 }
-extern "C" Iter* sub_140e405e0(void* text, Iter* it, long long off);
+extern "C" Iter* GFxTextParagraph_GetIteratorAt(void* text, Iter* it, long long off);  // 140e405e0
 extern "C" long long* GFxTextParagraph_StyledTextRun_Set(void* out, long long ptr, long long start, long long a, void* b);  // 140e45020
 
 static void ReleaseRef(int* ref /* src: GUESS (medium) */) {
@@ -84,7 +84,7 @@ extern "C" void sub_140e3d7a0(StyledTextBuffer* buf /* src: GUESS (medium) */, B
         }
     }
     Iter it;
-    sub_140e405e0(text, &it, offset);
+    GFxTextParagraph_GetIteratorAt(text, &it, offset);
     unsigned long long pos = it.pos;
     if (pos < it.str->len) {
         long long idx = it.idx;
@@ -142,7 +142,7 @@ extern "C" void sub_140e3d7a0(StyledTextBuffer* buf /* src: GUESS (medium) */, B
                 if (r)
                     ++*r;
                 arg.ref = r;
-                sub_140e45670(&buf->formatRanges, &arg);
+                GRangeDataArray_SetRange(&buf->formatRanges, &arg);
                 if (arg.ref)
                     ReleaseRef(arg.ref);
                 if (r)

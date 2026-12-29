@@ -1,4 +1,4 @@
-// name: BSPlatform::BSBNETFile::Buffer40::~Buffer40  // src: GUESS (confidence: low) (conditional MM-freeing teardown of a 0x40-byte object; returns this)
+// name: BSPlatform::BSBNETFile::DownloadContext::~DownloadContext  // src: GUESS (confidence: medium) (deletes the file, the buffer and two texts of the 0x40 object that a marketplace download request owns)
 // sub_141294680: conditional MM-freeing teardown of a 0x40-byte object; returns this.
 #include "types/MemoryManager.h"
 #include "global_names.h"  // global names

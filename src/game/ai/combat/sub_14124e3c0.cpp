@@ -37,8 +37,8 @@ static_assert(sizeof(Struct_14124e3c0_edgeA) == 0x10, "Struct_14124e3c0_edgeA la
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" bool sub_14124f4e0(void* self, void* a2, void* a3);
-extern "C" char* sub_14124fd30(void* a1, void* a2, void* a3, int a4);
+extern "C" bool BSNavmeshObstacleCutter_CheckPotentialEdgeAgainstRunningEdgeList(void* self, void* a2, void* a3);  // 14124f4e0
+extern "C" char* BSNavmeshObstacleCutter_CreateEdge(void* a1, void* a2, void* a3, int a4);  // 14124fd30
 
 namespace {
 struct HeapFunctor {
@@ -84,9 +84,9 @@ extern "C" void sub_14124e3c0(Struct_14124e3c0* self /* src: GUESS (medium) */) 
                     }
                 }
             }
-            if (!sub_14124f4e0(self, endA, endB))
+            if (!BSNavmeshObstacleCutter_CheckPotentialEdgeAgainstRunningEdgeList(self, endA, endB))
                 continue;
-            char* newEdge = sub_14124fd30(self, endA, endB, 0);  // src: GUESS (medium)
+            char* newEdge = BSNavmeshObstacleCutter_CreateEdge(self, endA, endB, 0);  // src: GUESS (medium)
             HeapFunctor heapFunctor = {vtbl_1417e16e8, (char*)edgeArraySlot};  // src: GUESS (medium)
             unsigned idx = BSTArrayBase_AddUninitialized(&edgeArraySlot->unk10, &heapFunctor, edgeArraySlot->unk08, 8);  // src: GUESS (medium) (slot index returned by ReserveSlot)
             heapFunctor.vt = vtbl_1417e1408;

@@ -128,7 +128,7 @@ extern "C" long long GFxEditTextCharacter_UpdateAutosizeSettings(char* self);  /
 extern "C" char GFxEditTextCharacter_UpdateTextFromVariable(char* self);  // 140d9e210
 extern "C" char GFxASCharacter_ModifyOptimizedPlayListLocal(char* self, char* a2);  // 140d8be70
 extern "C" char* GFxEditTextCharacter_CreateEditorKit(char* self);  // 140d90620
-extern "C" unsigned char sub_140e50300(char* tf);
+extern "C" unsigned char GFxTextDocView_SetWordWrap(char* tf);  // 140e50300
 extern "C" unsigned char GDocView_ClearWordWrap(char* tf);  // 140e48b10
 extern "C" bool GFxTextDocView_SetHScrollOffset(char* tf, unsigned n);  // 140e4fd80
 extern "C" char GFxTextDocView_SetVScrollOffset(char* tf, unsigned n);  // 140e50060
@@ -432,7 +432,7 @@ extern "C" char sub_140d99c20(GFxEditTextCharacter* a1, GASEnvironment* a2, GASS
         u8 b = GASValue_ToBool(val, (char*)a2);
         if (b == cur) goto dirty;
         if (b)
-            sub_140e50300(F<char*>(a1, 0x80));
+            GFxTextDocView_SetWordWrap(F<char*>(a1, 0x80));
         else
             GDocView_ClearWordWrap(F<char*>(a1, 0x80));
         GFxEditTextCharacter_UpdateAutosizeSettings(self);

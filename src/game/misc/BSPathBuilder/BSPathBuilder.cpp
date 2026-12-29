@@ -284,7 +284,7 @@ struct TagScope {
 }
 struct IAllocatorFunctor;
 struct ScrapArray;
-extern "C" unsigned sub_1404fae40(Struct_141204a20* a1, float* a2, void* a3);
+extern "C" unsigned BSPathingSolution_AddVirtualPathingNode(Struct_141204a20* a1, float* a2, void* a3);  // 1404fae40
 struct IAllocatorFunctor_141204d70;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor_141204d70* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
@@ -578,7 +578,7 @@ extern "C" unsigned char BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  /
 extern "C" unsigned BSPathing_FindClosestEdges(__int64 a1, char* a2, int a3, __int64 a4);  // 1411b94c0
 extern "C" unsigned BSPathBuilder_BuildPathToValidNavMeshTriangle(char* a1, char* a2, char* a3, unsigned char a4, __int64 a5);  // 141207b30
 extern "C" char BSPathBuilder_FindEntryPoint(BSPathBuilder* self, Struct_141207fd0* queryPos, Struct_141207fd0* srcLoc, void* outLoc);  // 1412086d0
-extern "C" unsigned sub_14120a020(char* self, void* a2);
+extern "C" unsigned BSTArray_BSPathingLocation_BSScrapArrayAllocator_Add(char* self, void* a2);  // 14120a020
 namespace {
 
 struct TempNode {
@@ -793,8 +793,8 @@ struct Struct_141207b30_out {
 static_assert(sizeof(Struct_141207b30_out) == 0x20, "Struct_141207b30_out layout");
 }
 extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance();  // 140ec3870
-extern "C" Struct_140650a90* sub_1404d45c0();
-extern "C" unsigned sub_1411f36e0(void* mgr, char* owner, char* a5, char* req, char* out, unsigned char a4);
+extern "C" Struct_140650a90* BSPathManager_GetSingleton();  // 1404d45c0
+extern "C" unsigned BSPathManager_GetRayCastPathToNavMesh(void* mgr, char* owner, char* a5, char* req, char* out, unsigned char a4);  // 1411f36e0
 extern "C" void* BSPathingLocation_assign(void* dst, const void* src);  // 1411b6ae0
 extern "C" void* BSTArrayHeapAllocator_ctor(void* alloc);  // 140ce0cb0
 extern "C" void PathingRequestClosestGoal_dtor(void* arr);  // 1404f3660
@@ -868,7 +868,7 @@ struct Opaque_141207e10_reqA;
 // Opaque_141207e10_reqB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141207e10_reqB;
 struct Rec_141207e10;
-extern "C" unsigned int sub_1411f3580(void* a, void* b, void* c, void* d, void* e);
+extern "C" unsigned int BSPathManager_GetRayCastPath(void* a, void* b, void* c, void* d, void* e);  // 1411f3580
 namespace {
 struct Cnt {
     void** vt;
@@ -1198,7 +1198,7 @@ bool BSPathBuilder::BuildNavMeshInfoPath(long long a2 /* src: GUESS (low) */, lo
             unsigned char (**vt)(void*, void*) = *(unsigned char (***)(void*, void*))door;
             if (((unsigned char (*)(void*, void*))((const BSPathingDoor_vtbl*)vt)->GetThisSideDoorLoc)(door, &loc1) && ((unsigned char (*)(void*, void*))((const BSPathingDoor_vtbl*)vt)->GetOtherSideDoorLoc)(door, &loc2)) {  // class: GUESS (confidence: medium) (read, not recorded)
                 sub_14120a2a0((char*)this->solution, arr1Data->unk00, &loc1, arr2Data);
-                sub_1404fae40(this->solution, loc2.buf, arr1Data->unk08);
+                BSPathingSolution_AddVirtualPathingNode(this->solution, loc2.buf, arr1Data->unk08);
             } else {
                 Opaque_141204d70_errSink* errSink = (Opaque_141204d70_errSink*)this->GetNullPathTracker();  // src: GUESS (medium) log sink
                 IPathBuilderTracker_Error((NullPathBuilderTracker*)errSink, "Found an invalid Teleport Door location");
@@ -1225,7 +1225,7 @@ bool BSPathBuilder::BuildNavMeshInfoPath(long long a2 /* src: GUESS (low) */, lo
                             void** curArr1 = (void**)pair.arr1.data;  // src: GUESS (medium)
                             sub_14120a2a0((char*)this->solution, curArr1[idx], &loc3, &((void**)pair.arr2.data)[idx]);
                             curArr1 = (void**)pair.arr1.data;
-                            sub_1404fae40(this->solution, loc4.buf, curArr1[idx + 1]);
+                            BSPathingSolution_AddVirtualPathingNode(this->solution, loc4.buf, curArr1[idx + 1]);
                             goto next_iter;
                         }
                     }
@@ -1874,7 +1874,7 @@ unsigned BSPathBuilder::BuildPathToNavMeshSearchStart(unsigned int nodeIndex /* 
             if (((unsigned char)prevNode->unk2B & 2) != 0) {
                 TempNode tempNode;  // src: GUESS (medium)
                 if (BSPathBuilder_FindEntryPoint((BSPathBuilder*)search, prevNode, startNode, &tempNode)) {
-                    sub_14120a020((char*)outNode, &tempNode);
+                    BSTArray_BSPathingLocation_BSScrapArrayAllocator_Add((char*)outNode, &tempNode);
                     return 1;
                 }
             }
@@ -1884,7 +1884,7 @@ unsigned BSPathBuilder::BuildPathToNavMeshSearchStart(unsigned int nodeIndex /* 
             }
             TempNode tempNode;  // src: GUESS (medium)
             if (BSPathBuilder_FindEntryPoint((BSPathBuilder*)search, prevNode, startNode, &tempNode)) {
-                sub_14120a020((char*)outNode, &tempNode);
+                BSTArray_BSPathingLocation_BSScrapArrayAllocator_Add((char*)outNode, &tempNode);
                 return 1;
             }
         }
@@ -1903,7 +1903,7 @@ check_node:
             IPathBuilderTracker_Warning((NullPathBuilderTracker*)log, "Start node isn't on the navmesh");
             unsigned result = BSPathing_FindClosestEdges((__int64)(*(void**)&BSPathing_pInstance), (char*)startNode, 10, ctx) - 1;  // src: GUESS (medium)
             if (result == 0) {
-                sub_14120a020((char*)outNode, startNode);
+                BSTArray_BSPathingLocation_BSScrapArrayAllocator_Add((char*)outNode, startNode);
                 return 1;
             }
             if (result == 1) {
@@ -1911,7 +1911,7 @@ check_node:
             }
             return 2;
         }
-        sub_14120a020((char*)outNode, startNode);
+        BSTArray_BSPathingLocation_BSScrapArrayAllocator_Add((char*)outNode, startNode);
         return 1;
     }
     return 2;
@@ -2032,7 +2032,7 @@ bool BSPathBuilder::CheckClosestEdgeToGoal(unsigned int pointIndex /* src: GUESS
 
     {
         Item_1411b6900 item(closest, (char*)navQuery, triIndex);  // src: GUESS (low)
-        sub_14120a020(outPoints, &item);
+        BSTArray_BSPathingLocation_BSScrapArrayAllocator_Add(outPoints, &item);
     }
 
     return true;
@@ -2158,7 +2158,7 @@ unsigned BSPathBuilder::BuildPathToValidNavMeshTriangle(char* req /* src: GUESS 
         if (r == 0)
             return 2;
         if (r == 1) {
-            ((void (*)(char* out, char* req))sub_14120a020)(out, req);
+            ((void (*)(char* out, char* req))BSTArray_BSPathingLocation_BSScrapArrayAllocator_Add)(out, req);
             return 1;
         }
         if (r != 2)
@@ -2166,7 +2166,7 @@ unsigned BSPathBuilder::BuildPathToValidNavMeshTriangle(char* req /* src: GUESS 
         BSWin32TaskletManager* th = BSTaskletManager_QInstance();  // src: GUESS (medium)
         DWORD tid = GetCurrentThreadId();  // src: GUESS (high)
         if (th->IsTaskletThread(tid))
-            return sub_1411f36e0(sub_1404d45c0(), (char*)&this->request, aux, req, out, flagIn);
+            return BSPathManager_GetRayCastPathToNavMesh(BSPathManager_GetSingleton(), (char*)&this->request, aux, req, out, flagIn);
 
         unsigned result;  // src: GUESS (medium)
         {
@@ -2210,7 +2210,7 @@ unsigned BSPathBuilder::BuildPathToValidNavMeshTriangle(char* req /* src: GUESS 
         ByValue copy;
         Struct_1411b6600* arg = ((Struct_1411b6600 * (*)(void* dst, const void* src)) BSPathingLocation_ctor_b6600)(copy.d, req);  // src: GUESS (medium)
         if (BSPathingSearchRayCast_FindClosestOpenEdge(this, arg, found.d, flagIn)) {
-            ((void (*)(char* out, char* req))sub_14120a020)(out, req);
+            ((void (*)(char* out, char* req))BSTArray_BSPathingLocation_BSScrapArrayAllocator_Add)(out, req);
             Functor f;
             f.vtbl = vtbl_1417efb40;
             f.arr = out;
@@ -2246,8 +2246,8 @@ int BSPathBuilder::BuildStraightPathUsingRayCasts(void* reqA__p, void* reqB__p, 
     BSWin32TaskletManager* threadMgr = ((BSWin32TaskletManager * (*)()) BSTaskletManager_QInstance)();  // src: GUESS (medium)
     DWORD tid = GetCurrentThreadId();  // src: GUESS (high)
     if (threadMgr->IsTaskletThread(tid)) {
-        Struct_140650a90* worker = ((Struct_140650a90 * (*)()) sub_1404d45c0)();  // src: GUESS (low)
-        return sub_1411f3580(worker, &this->request, reqA, reqB, extra);
+        Struct_140650a90* worker = ((Struct_140650a90 * (*)()) BSPathManager_GetSingleton)();  // src: GUESS (low)
+        return BSPathManager_GetRayCastPath(worker, &this->request, reqA, reqB, extra);
     }
     fr.ptr = 0;
     BSPathingLocation_ctor_b65c0(objA);

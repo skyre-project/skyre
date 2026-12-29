@@ -86,7 +86,7 @@ extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
 extern "C" long long NiNode_FindCollisionObject(char* self);  // 141052030
 extern "C" void bhkRigidBody_AddLinkedObject(char* self, char* obj);  // 141059220
-extern "C" void sub_141059330(void* a1, bhkWorld* a2);
+extern "C" void bhkRigidBody_AddActConToWorld(void* a1, bhkWorld* a2);  // 141059330
 extern "C" void** bhkRefObject_ctor(void** self);  // 141082510
 extern "C" long long bhkSerializable_SetReferencedObject(void* self, long long v);  // 1410829c0
 
@@ -267,7 +267,7 @@ extern "C" void sub_1403f9c70(Obj* owner /* src: GUESS (low) */) {
                         if (hkpWorld) {
                             Struct_1403f9c70_b* b = (Struct_1403f9c70_b*)*(char**)&rb->referencedObject;  // src: GUESS (low) body for the world add
                             if (b && b->unk10) {
-                                sub_141059330(rb, hkpWorld);
+                                bhkRigidBody_AddActConToWorld(rb, hkpWorld);
                             }
                         }
                         flagWord214 = 0x3ba3;

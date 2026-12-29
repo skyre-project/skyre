@@ -32,7 +32,7 @@ extern "C" char DAT_1420b89e8;
 extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" bhkCharacterController* Actor_GetCharController(Actor* a);  // 140675310
 extern "C" bool ActorState_DoGetMoveModeBits(ActorState* a, void* b);  // 1406e1530
-extern "C" char sub_14075d500(char* self, bool v);
+extern "C" char PlayerCharacter_RequestDragonRideTargetLock(char* self, bool v);  // 14075d500
 extern "C" bool Actor_GetWantSprinting(Actor* self);  // 1406aec50
 extern "C" long long Actor_Jump(Actor* self);  // 140675110
 extern "C" UserEvents* DAT_1432048d0;
@@ -57,13 +57,13 @@ char JumpHandler::ProcessButton(ButtonEvent* event /* src: GUESS (medium) */) {
     if (state) {
         if (bTargetLockIsToggle_Gameplay) {
             if (value != 0.0f && event->heldDownSecs == 0.0f)
-                return sub_14075d500((char*)g_pPlayer, ((*(unsigned char*)&g_pPlayer->playerFlags.dragonRideTargetLocked) & 4) == 0);
+                return PlayerCharacter_RequestDragonRideTargetLock((char*)g_pPlayer, ((*(unsigned char*)&g_pPlayer->playerFlags.dragonRideTargetLocked) & 4) == 0);
         } else {
             if (value == 0.0f) {
                 if (event->heldDownSecs >= 0.0f)
-                    return sub_14075d500((char*)g_pPlayer, 0);
+                    return PlayerCharacter_RequestDragonRideTargetLock((char*)g_pPlayer, 0);
             } else if (event->heldDownSecs == 0.0f) {
-                return sub_14075d500((char*)g_pPlayer, 1);
+                return PlayerCharacter_RequestDragonRideTargetLock((char*)g_pPlayer, 1);
             }
         }
     } else if (value != 0.0f && event->heldDownSecs == 0.0f &&

@@ -11,6 +11,6 @@ struct QuestAliasLoadContext;  // classhdr: method type
 struct BGSSaveGameBuffer;  // classhdr: method type
 struct BGSStoryEvent {
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (medium) */); // sub_140532c50
-    SKD_METHOD QuestAliasLoadContext* Construct_140532790(int* src /* src: GUESS (medium) */); // sub_140532790
+    SKD_METHOD QuestAliasLoadContext* ctor(int* src /* src: GUESS (medium) */); // sub_140532790
     SKD_METHOD void SaveGame(BGSSaveGameBuffer* saveBuffer /* src: GUESS (medium) */);    // sub_140532a80
 };

@@ -128,7 +128,7 @@ struct Struct_1405e21c0_self {
 };
 static_assert(sizeof(Struct_1405e21c0_self) == 0xF8, "Struct_1405e21c0_self layout");
 }
-extern "C" void sub_14020c650(void* node);
+extern "C" void BSModelDB_ReleaseEntry(void* node);  // 14020c650
 
 // sub_1405e0350  name: ShaderReferenceEffect::ClearTextureRequests  // src: FO4_PDB (ShaderReferenceEffect::ClearTextureRequests, name bridge: our GUESS name, sim 0.71, call graph consistent)
 // Clears and frees the pointer-pair array at this+0x48 (count at this+0x58).
@@ -274,13 +274,13 @@ char ShaderReferenceEffect::AddTrackedNode(void* nodeSlot__p, int handle /* src:
             // Displaced node is released; the incoming node takes its slot.
             nodeSlot->unk00 = 0;
             slot->unk00 = incomingNode;
-            sub_14020c650(displacedNode);
+            BSModelDB_ReleaseEntry(displacedNode);
             slotIndex = self->unkF4;
         }
         self->unkF4 = slotIndex + 1;
-        sub_14020c650(nodeSlot->unk00);
+        BSModelDB_ReleaseEntry(nodeSlot->unk00);
         return 1;
     }
-    sub_14020c650(nodeSlot->unk00);
+    BSModelDB_ReleaseEntry(nodeSlot->unk00);
     return 0;
 }

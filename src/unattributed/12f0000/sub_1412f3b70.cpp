@@ -14,8 +14,8 @@ constexpr ptrdiff_t kInsertionSortSize = 32;
 extern "C" Range* std_Partition_by_median_guess_ModPrice(Range* result, ModPrice* first, ModPrice* last);  // 1412f3470: _Partition_by_median_guess
 extern "C" ModPrice* std_Insertion_sort_0x58(ModPrice* first, ModPrice* last);  // 1412f2f50: _Insertion_sort
 extern "C" void std_Pop_heap_hole_by_index_f3930(ModPrice* prices, ptrdiff_t hole, ptrdiff_t count, const ModPrice* value);  // 1412f3930: _Pop_heap_hole_by_index
-extern "C" ModPrice* sub_1412f4160(ModPrice* self, const ModPrice* other);  // copy constructor
-extern "C" ModPrice* sub_1412f42f0(ModPrice* self, const ModPrice* other);  // copy assignment
+extern "C" ModPrice* BSPlatform_CatalogFulfillment_ctor(ModPrice* self, const ModPrice* other);  // 1412f4160: copy constructor
+extern "C" ModPrice* BSPlatform_CatalogFulfillment_assign(ModPrice* self, const ModPrice* other);  // 1412f42f0: copy assignment
 extern "C" void sub_1412f3b70(ModPrice* first, ModPrice* last, ptrdiff_t ideal, ByPrice comparison);
 
 namespace {
@@ -44,8 +44,8 @@ __forceinline void SortHeap(ModPrice* first, ModPrice* last) {
         ModPrice value;
         // stack note: value is raw memory here, as in retail; the copy constructor writes its fields and reads none. The bytes behind the
         // bool at +08 are padding.
-        sub_1412f4160(&value, last - 1);
-        sub_1412f42f0(last - 1, first);
+        BSPlatform_CatalogFulfillment_ctor(&value, last - 1);
+        BSPlatform_CatalogFulfillment_assign(last - 1, first);
         std_Pop_heap_hole_by_index_f3930(first, 0, last - 1 - first, &value);
     }
 }

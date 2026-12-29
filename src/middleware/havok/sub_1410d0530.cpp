@@ -13,10 +13,10 @@ struct Struct_1410d0530_a1 {
 };
 static_assert(sizeof(Struct_1410d0530_a1) == 0x28, "Struct_1410d0530_a1 layout");
 }
-extern "C" void LoadLimitedForceMotor(NiStream* a, void* b);  // 141104050
+extern "C" void bhkLimitedForceConstraintMotor_LoadBinary(NiStream* a, void* b);  // 141104050
 
 extern "C" int sub_1410d0530(Struct_1410d0530_a1* self /* src: GUESS (medium) */, NiStream* stream) {
-    LoadLimitedForceMotor(stream, self);
+    bhkLimitedForceConstraintMotor_LoadBinary(stream, self);
     NiBinaryStream* text = stream->iStr;
     int componentSize = 4;
     int bytesRead = ((int (*)(void*, void*, int, int*, int))(text->_readFn))(

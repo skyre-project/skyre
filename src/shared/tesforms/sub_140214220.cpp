@@ -32,10 +32,10 @@ struct Opaque_140214220_ctx;
 
 extern "C" void* sub_1402165f0();
 extern "C" void NiTMap_RemoveAll_168f0(void* self);  // 1402168f0
-extern "C" int sub_1402143a0(void* self, void* v, void*, char b, long long c);
+extern "C" int BGSSceneInfo_CollectObjectData(void* self, void* v, void*, char b, long long c);  // 1402143a0
 extern "C" void* BSSimpleList_ClearWithCallback(char* a1, void* (*a2)(void*, void*), void* a3);  // 1402166e0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void sub_140213f10(void* self);
+extern "C" void BGSSceneInfo_CollectAddonNodeData(void* self);  // 140213f10
 extern "C" void* DAT_1421a3f00;
 extern "C" unsigned DAT_1421a3ef8;
 extern "C" unsigned DAT_1421a3f18;
@@ -57,7 +57,7 @@ extern "C" Struct_140214180* sub_140214220(Struct_140214180* self /* src: GUESS 
     }
     g_TESForm_InitializeWithItems_data = 0;
     if (!g_Static_Shutdown_BSTArrayBase && runInit)
-        sub_140213f10(self);
+        BGSSceneInfo_CollectAddonNodeData(self);
     void** fieldSlots = (void**)fields;  // stores kept as an 8-slot array: member stores schedule differently (code differs)
     fieldSlots[1] = 0;
     fieldSlots[2] = 0;
@@ -70,7 +70,7 @@ extern "C" Struct_140214180* sub_140214220(Struct_140214180* self /* src: GUESS 
     if (items && count) {
         unsigned remaining = count;  // src: GUESS (medium)
         do {
-            sub_1402143a0(self, *items++, 0, 0, 0);
+            BGSSceneInfo_CollectObjectData(self, *items++, 0, 0, 0);
             --remaining;
         } while (remaining);
     }

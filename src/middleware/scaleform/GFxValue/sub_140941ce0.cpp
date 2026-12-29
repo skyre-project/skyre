@@ -1,4 +1,4 @@
-// name: BestInClassEquipment_Construct  // src: GUESS (confidence: medium) (sets up the slots and takes the player's current values to compare with)
+// name: InventoryListUtils::TheBestFunctor::TheBestFunctor  // src: LE_MAP (matched by reading the code, confidence: high: sets up the slots with the player's current values to compare with)
 // sub_140941ce0: init block at a1 (calls sub_1409413c0, zeroes qwords, copies 4 dwords from global+0x1f8 table, memsets +0xC8 for 0x100 bytes)
 #include "global_names.h"  // global names
 
@@ -40,13 +40,13 @@ struct Struct_140941ce0_p {
 };
 static_assert(sizeof(Struct_140941ce0_p) == 0x1E0, "Struct_140941ce0_p layout");
 }
-extern "C" void sub_1409413c0(void* p);
+extern "C" void InventoryListUtils_ItemChangeComparator_ctor(void* p);  // 1409413c0
 extern "C" void* crt_memset(void* dst, int c, unsigned long long n);  // 1415a97f8
 extern "C" char* DAT_143230778;
 
 extern "C" void* sub_140941ce0(Struct_140941ce0_p* a1) {
     Struct_140941ce0_p* p = a1;
-    sub_1409413c0(a1);
+    InventoryListUtils_ItemChangeComparator_ctor(a1);
     p->unkB0 = 0;
     p->unkB8 = 0;
     p->unkC0 = 0;

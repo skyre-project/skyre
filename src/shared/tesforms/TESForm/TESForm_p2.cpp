@@ -331,8 +331,8 @@ extern "C" char vtbl_1417f9f80[];
 extern "C" char DAT_1417df548[];
 extern "C" int DAT_1421a3804;
 extern "C" char* DAT_1421a3c60;
-extern "C" void sub_1401e7540(void*);
-extern "C" void sub_1401e7600(void*);
+extern "C" void BSTHashMap_unsigned_int_TESForm_dtor(void*);  // 1401e7540
+extern "C" void BSTHashMap_BSFixedString_TESForm_dtor(void*);  // 1401e7600
 struct MemoryManager;
 extern "C" void BSTScatterTableKernel_NoOpFunctor_e7cd0(void*, void*);  // 1401e7cd0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
@@ -690,7 +690,7 @@ struct Struct_1401e37d0_health {
 }
 extern "C" void sub_1401ceb70(void* reader, void* src, unsigned long long n);
 extern "C" void TESFileChunkBuffer_dtor(void* reader);  // 1401cec10
-extern "C" void sub_1401cec70(void* reader, unsigned* dst);
+extern "C" void TESFileChunkBuffer_ReadPoint3(void* reader, unsigned* dst);  // 1401cec70
 extern "C" void TESAttackDamageForm_SetAttackDamage(void* atkForm, unsigned short v);  // 1401df190
 extern "C" void* __RTDynamicCast(void*, long, void*, void*, int) noexcept(false);
 namespace {
@@ -741,7 +741,7 @@ struct Rd {
         if (has(1))
             cur += 1;
     }
-    void vec3(char* a3, unsigned off) { sub_1401cec70(this, (unsigned*)(a3 + off)); }
+    void vec3(char* a3, unsigned off) { TESFileChunkBuffer_ReadPoint3(this, (unsigned*)(a3 + off)); }
 };
 }
 #pragma optimize("t", on)
@@ -882,7 +882,7 @@ TESForm* TESForm::DeletingDtor(int flags /* src: GUESS (medium) */) {
         core1_tlsAllocTag = 0x65;
         Struct_1401e7910_sharedBuf* sharedBuf = (Struct_1401e7910_sharedBuf*)(*(void**)&TESForm_pAllForms);  // src: GUESS (low)
         if (sharedBuf) {
-            sub_1401e7540(sharedBuf->unk08);
+            BSTHashMap_unsigned_int_TESForm_dtor(sharedBuf->unk08);
             operator_delete_sized(sharedBuf, 0x30);
             TESForm_pAllForms = nullptr;
         }
@@ -910,7 +910,7 @@ TESForm* TESForm::DeletingDtor(int flags /* src: GUESS (medium) */) {
             }
             instance->unk0C = 0;
             instance->unk10 = 0;
-            sub_1401e7600(((Struct_1401e7910_sharedBuf*)instance)->unk08);
+            BSTHashMap_BSFixedString_TESForm_dtor(((Struct_1401e7910_sharedBuf*)instance)->unk08);
             operator_delete_sized(instance, 0x30);
             TESForm_pAllFormsByEditorID = 0;
         }
@@ -975,11 +975,11 @@ __int64 TESForm::ReleaseRootHandleAndChildren(Opaque_140310d90_a2* visitor /* sr
 
 static __forceinline bool TestBit1406204c0(unsigned value, unsigned bit) { return (value >> bit) & 1; }
 
-// sub_1406204c0  name: TESForm::ClassifyFormFlags  // src: GUESS (confidence: low) (takes self TESForm and a flag word, branches on formType and bit masks, returns small category codes)
+// sub_1406204c0  name: BGSSaveLoadInitialData::GetInitialDataType  // src: GUESS (confidence: high) (form overload: result 1-6 is the switch type in SaveInitialData, passed to LoadInitialData)
 // sub_1406204c0 -- classify a form flag word: kind=*(self+0x1a); if sub_1402e3a80(kind): 5 if sub_1401c3680(DAT_14219ded8, id), 6 if flags&0x2000008, 4 if flags&6;
 // else if kind==0x3c and flags bit30: 1 if bit29, else (~(flags>>24)>>4 &1)|2. Default 0.
 // body: MUDCRAB (unmapped/support/BGSChangeFlags_6204c0.cpp)
-unsigned TESForm::ClassifyFormFlags(unsigned flags /* src: GUESS (high) */) {
+unsigned TESForm::GetInitialDataType(unsigned flags /* src: GUESS (high) */) {
     SKD_FN(1406204c0);
     unsigned kind = this->formType;  // src: GUESS (medium)
     unsigned id = this->formID;  // src: GUESS (medium)
@@ -1237,7 +1237,7 @@ int TESForm::ComputeFilteredMatchWeight(InventoryChanges* args /* src: GUESS (me
     SKD_FN(140240fe0);
     int result;  // src: GUESS (medium)
     TESContainer* obj;  // src: GUESS (medium)
-    if (args->owner && (obj = args->owner->GetCalcLevel()) != 0) {
+    if (args->owner && (obj = args->owner->GetContainer()) != 0) {
         int raw = TESContainer_GetObjectCount(obj, this);  // src: GUESS (low)
         int sign = raw >> 31;  // src: GUESS (medium)
         result = (raw ^ sign) - sign;  // absolute value of raw, branch-free
@@ -1717,7 +1717,7 @@ long long TESForm::ConditionalDispatch(TESBoundObject* keyData /* src: GUESS (lo
             r.handle = handleValue;
             r.mode = 2;
             r.count = 1;
-            if (refr->GetCalcLevel()) {
+            if (refr->GetContainer()) {
                 InventoryChanges* ownerHandle = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)refr);  // src: GUESS (low)
                 if (ownerHandle)
                     r.count = ownerHandle->GetObjectCount(keyData);

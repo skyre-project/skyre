@@ -36,7 +36,7 @@ extern "C" void CompactingStore_Accessor_ctor_e4800(void*);  // 140ce4800
 extern "C" void CompactingStore_Accessor_dtor(void*);  // 140ce48c0
 extern "C" void* BSDynamicTriShape_LockDynamicDataForRead(BSDynamicTriShape*);  // 140efd6b0
 extern "C" void BSDynamicTriShape_Unlock(BSDynamicTriShape*);  // 140efd710
-extern "C" void sub_141018b60(void*, void*, unsigned);
+extern "C" void BSGraphics_CopyVec4ArrayToVec3Array(void*, void*, unsigned);  // 141018b60
 extern "C" char desc_1431e76a8[];
 extern "C" char vtbl_1418c02a0[];
 extern "C" void* memcpy(void*, const void*, size_t);
@@ -104,7 +104,7 @@ struct Morph : BaseObj {
             Lk l1;
             char* verts = (char*)morph->baseVerts;  // src: GUESS (medium) destination vertex array
             long long dataPtr = (long long)BSDynamicTriShape_LockDynamicDataForRead(morphData);  // src: GUESS (medium) resolved morph data pointer
-            sub_141018b60((void*)dataPtr, verts, morph->vertsModelCount);
+            BSGraphics_CopyVec4ArrayToVec3Array((void*)dataPtr, verts, morph->vertsModelCount);
             BSDynamicTriShape_Unlock(morphData);
             if (extraCount) {
                 Lk l2;
@@ -188,7 +188,7 @@ void* BSFaceGenBaseMorphExtraData::ResetAllBaseVertices(NiObjectNET* handle /* s
         unsigned long long key = ((unsigned long long (*)(void* p1))BSDynamicTriShape_LockDynamicDataForRead)(target);  // src: GUESS (low)
         char scratch[32];  // src: GUESS (medium) (32-byte scratch object passed to sub_140ce4800)
         ((char* (*)(void* a))CompactingStore_Accessor_ctor_e4800)(scratch);
-        ((void (*)(void* src, void* dst, int flag))sub_141018b60)((char*)key, self->baseVerts, self->vertsModelCount);
+        ((void (*)(void* src, void* dst, int flag))BSGraphics_CopyVec4ArrayToVec3Array)((char*)key, self->baseVerts, self->vertsModelCount);
         ((unsigned int (*)(void* self))BSDynamicTriShape_Unlock)(target);  // unlock the dynamic data taken above
         return ((void* (*)(void* slot))CompactingStore_Accessor_dtor)(scratch);
     } catch (...) {

@@ -22,7 +22,7 @@ struct Opaque_1411b1300_arg3;
 // Opaque_1411b1300_arg4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411b1300_arg4;
 extern "C" void GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_Remove(void* a, GHeapDualTNode* b);  // 1411b1340
-extern "C" void sub_1411b1470(void* a, void* b, void* c, void* d);
+extern "C" void GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_Remove(void* a, void* b, void* c, void* d);  // 1411b1470
 namespace {
 // Struct_1411b1550_addr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b1550_addr {
@@ -32,7 +32,7 @@ struct Struct_1411b1550_addr {
 };
 static_assert(sizeof(Struct_1411b1550_addr) == 0x50, "Struct_1411b1550_addr layout");
 }
-extern "C" BSFreeBlockTreeNode* sub_1411b0e20(unsigned long long* a1, unsigned long long a2);
+extern "C" BSFreeBlockTreeNode* GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_FindLeEq(unsigned long long* a1, unsigned long long a2);  // 1411b0e20
 namespace {
 // Struct_1411b1840_lookupResult: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b1840_lookupResult {
@@ -41,7 +41,7 @@ struct Struct_1411b1840_lookupResult {
 };
 static_assert(sizeof(Struct_1411b1840_lookupResult) == 0x10, "Struct_1411b1840_lookupResult layout");
 }
-extern "C" long long sub_1411b0d60(void* self, unsigned long long key);
+extern "C" long long GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_FindGrEq(void* self, unsigned long long key);  // 1411b0d60
 namespace {
 // Struct_1411b0af0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b0af0_slot {
@@ -245,7 +245,7 @@ void GHeapAllocLite::ReleaseSegment(Struct_1411a4f30* owner /* src: GUESS (mediu
     GHeapDualTNode* inner = (GHeapDualTNode*)owner->unk20;  // src: GUESS (medium)
     // counter at +0x28 is reduced by the inner object's +0x48 value
     *(long long*)&this->FreeBlocks -= (long long)inner->Size;
-    sub_1411b1470(&this->SizeTree, inner, arg3, arg4);
+    GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_Remove(&this->SizeTree, inner, arg3, arg4);
     GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_Remove(&this->AddrTree, inner);
 }
 
@@ -255,14 +255,14 @@ char GHeapAllocLite::TrimAt(Struct_1411b0af0* ownerId /* src: GUESS (medium) */,
     SKD_FN(1411b1550);
     Struct_1411b1550_addr* addr /* src: GUESS (medium) */ = (Struct_1411b1550_addr*)addr__p;  // src: GUESS (confidence: low) (read off the code: ownerId -> Struct_1411b0af0)
     Struct_1411b1550* rootSlot = (Struct_1411b1550*)&this->AddrTree;  // src: GUESS (medium) this root pointer slot
-    BSFreeBlockTreeNode* found = sub_1411b0e20((unsigned long long*)rootSlot, (unsigned long long)addr);  // src: GUESS (medium)
+    BSFreeBlockTreeNode* found = GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_FindLeEq((unsigned long long*)rootSlot, (unsigned long long)addr);  // src: GUESS (medium)
     BSFreeBlockTreeNode* node = found;  // src: GUESS (medium) block being split/inserted
     // Reject if no block was found, the owner does not match, or addr lies outside the block.
     if (!found || (unsigned long long)found->blockData != (unsigned long long)ownerId || (unsigned long long)addr < (unsigned long long)found ||
         (unsigned long long)addr >= (unsigned long long)found + (found->blockEnd << this->MinShift))
         return 0;
     this->FreeBlocks -= found->blockEnd;
-    ((void (*)(void* a, void* b))sub_1411b1470)(&this->SizeTree, found);
+    ((void (*)(void* a, void* b))GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_Remove)(&this->SizeTree, found);
     ((void (*)(unsigned long long* a1, unsigned long long* a2))GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_Remove)((unsigned long long*)rootSlot, (unsigned long long*)node);
     unsigned long long remaining = (unsigned long long)node + (node->blockEnd << this->MinShift) - (unsigned long long)addr;  // src: GUESS (low)
     if ((unsigned long long)node < (unsigned long long)addr) {
@@ -311,10 +311,10 @@ char GHeapAllocLite::TrimAt(Struct_1411b0af0* ownerId /* src: GUESS (medium) */,
 // Lookup, unlink from both trees, then keep the running total in sync with the removed node's size.
 long long GHeapAllocLite::pullBest(unsigned long long key /* src: GUESS (low) */) {
     SKD_FN(1411b1840);
-    Struct_1411b1840_lookupResult* lookupResult = (Struct_1411b1840_lookupResult*)sub_1411b0d60(&this->SizeTree, key);  // src: GUESS (medium) lookup result
+    Struct_1411b1840_lookupResult* lookupResult = (Struct_1411b1840_lookupResult*)GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_FindGrEq(&this->SizeTree, key);  // src: GUESS (medium) lookup result
     if (lookupResult) {
         long long* removedNode = (long long*)lookupResult->unk08;  // src: GUESS (medium) node taken from lookup result
-        ((void (*)(void* self, void* node))sub_1411b1470)(&this->SizeTree, removedNode);
+        ((void (*)(void* self, void* node))GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_Remove)(&this->SizeTree, removedNode);
         if (removedNode) {
             ((void (*)(void* self, void* node))GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_Remove)(&this->AddrTree, removedNode);
             *(long long*)&this->FreeBlocks -= removedNode[9];  // keep running total in sync with the removed node's size
@@ -332,13 +332,13 @@ BSFreeBlockTreeNode* GHeapAllocLite::Extend(Struct_1411b0af0* block /* src: GUES
     Struct_1411b0af0_tree* tree = treeOwner;  // src: GUESS (medium)
     BSFreeBlockTreeNode* root = (BSFreeBlockTreeNode*)((unsigned long long*)tree + 4);  // src: GUESS (medium)
     BSFreeBlockTreeNode* blockEnd = (BSFreeBlockTreeNode*)(block->unk28 + block->unk20);  // src: GUESS (medium)
-    BSFreeBlockTreeNode* found = sub_1411b0e20((unsigned long long*)root, (unsigned long long)((char*)blockEnd - 1));  // src: GUESS (medium)
+    BSFreeBlockTreeNode* found = GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_FindLeEq((unsigned long long*)root, (unsigned long long)((char*)blockEnd - 1));  // src: GUESS (medium)
     BSFreeBlockTreeNode* result;  // src: GUESS (medium)
     if (found && (char*)found->blockData == (char*)block && (unsigned long long*)((char*)found + (found->blockEnd << tree->unk00)) == (unsigned long long*)blockEnd) {
         // Fast path: the neighbouring free node is contiguous, so grow it in place.
         unsigned long long oldSize = found->blockEnd;  // src: GUESS (medium)
         tree->unk28 -= oldSize;
-        ((void (*)(void* a, void* b))sub_1411b1470)((unsigned long long*)tree + 3, found);
+        ((void (*)(void* a, void* b))GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_Remove)((unsigned long long*)tree + 3, found);
         ((void (*)(void* tree, void* node))GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_Remove)(root, found);
         unsigned long long newSize = found->blockEnd + (bytesIn >> tree->unk00);  // src: GUESS (medium)
         found->blockEnd = newSize;
@@ -437,7 +437,7 @@ uint64_t* GHeapAllocLite::Free(uint64_t key /* src: GUESS (low) */, BSFreeBlockT
     if (requestSize < minBlock) requestSize = minBlock;
     if (alignArg < minBlock) alignment = minBlock;
     span = ~(alignment - 1) & (alignment + requestSize - 1);
-    prevNeighbor = ((uint64_t (*)(uint64_t* a1, uint64_t a2))sub_1411b0e20)((uint64_t*)poolTree, (uint64_t)freeBlock);
+    prevNeighbor = ((uint64_t (*)(uint64_t* a1, uint64_t a2))GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_FindLeEq)((uint64_t*)poolTree, (uint64_t)freeBlock);
     nextNeighbor = FindBestFitFreeBlock((uint64_t*)poolTree, (uint64_t)freeBlock + span);
     nextCandidate = (Struct_1411b0ed0_nextCandidate*)nextNeighbor;
     if (!prevNeighbor || ((Struct_1411b0ed0_prevNeighbor*)prevNeighbor)->unk40 != key || (uint64_t)((char*)prevNeighbor + (((Struct_1411b0ed0_prevNeighbor*)prevNeighbor)->unk48 << pool->unk00)) != (uint64_t)freeBlock)
@@ -452,14 +452,14 @@ uint64_t* GHeapAllocLite::Free(uint64_t key /* src: GUESS (low) */, BSFreeBlockT
         pool->unk28 -= prevSize;
         total += prevSize;
         freeBlock = (BSFreeBlockTreeNode*)prevNeighbor;
-        ((void (*)(uint64_t* a1, uint64_t* a2))sub_1411b1470)((uint64_t*)pool + 3, (uint64_t*)prevNeighbor);
+        ((void (*)(uint64_t* a1, uint64_t* a2))GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_Remove)((uint64_t*)pool + 3, (uint64_t*)prevNeighbor);
         ((void (*)(uint64_t* a1, uint64_t* a2))GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_Remove)((uint64_t*)poolTree, (uint64_t*)prevNeighbor);
     }
     if (nextCandidate) {
         nextSize = nextCandidate->unk48;
         pool->unk28 -= nextSize;
         total += nextSize;
-        ((void (*)(uint64_t* a1, uint64_t* a2))sub_1411b1470)((uint64_t*)pool + 3, (uint64_t*)nextCandidate);
+        ((void (*)(uint64_t* a1, uint64_t* a2))GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_Remove)((uint64_t*)pool + 3, (uint64_t*)nextCandidate);
         ((void (*)(uint64_t* a1, uint64_t* a2))GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_Remove)((uint64_t*)poolTree, (uint64_t*)nextCandidate);
     }
     freeBlock->blockEnd = total;
@@ -523,7 +523,7 @@ int GHeapAllocLite::ReallocInPlace(Struct_1411b0af0* region /* src: GUESS (low) 
             uint64_t neighborEnd = ((unsigned long long)neighbor) + (neighborSize << (uint8_t)block->unk00);  // src: GUESS (low)
             if (base + newEnd <= neighborEnd) {
                 block->unk28 -= neighborSize;
-                ((void (*)(void** link /* src: GUESS (low) */, void** node /* src: GUESS (low) */))sub_1411b1470)((void**)((uint64_t*)block + 3), (void**)neighbor);
+                ((void (*)(void** link /* src: GUESS (low) */, void** node /* src: GUESS (low) */))GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_Remove)((void**)((uint64_t*)block + 3), (void**)neighbor);
                 ((void (*)(unsigned long long* head /* src: GUESS (low) */, unsigned long long* node /* src: GUESS (low) */))GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_Remove)((uint64_t*)block + 4, (unsigned long long*)neighbor);
                 GHeapAllocLite_splitNode(block, neighbor, (char*)neighbor, newEnd - newStart);
                 return 0;

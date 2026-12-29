@@ -73,8 +73,8 @@ struct Struct_141094350_base {
 };
 static_assert(sizeof(Struct_141094350_base) == 0x140, "Struct_141094350_base layout");
 }
-extern "C" hkpTriangleShape* bhkUtilFunctions_GetChildShape(void* a1, void* a2, unsigned int a3, void* a4, unsigned int a5);
-extern "C" void* sub_141051cc0(void* a1);
+extern "C" hkpTriangleShape* bhkUtilFunctions_GetChildShape(void* a1, void* a2, unsigned int a3, void* a4, unsigned int a5);  // 141051b70
+extern "C" void* GetCdBodyShapeCollection(void* a1);  // 141051cc0
 extern "C" __m128 sub_1410941a0(void* a1, void* a2, __m128* a3);
 
 // sub_1403fc870  name: bhkBackfaceContactListener::`scalar deleting destructor'  // src: LE_MAP (??_GbhkBackfaceContactListener@@UAEPAXI@Z, matched by vtable slot 0x3 of bhkBackfaceContactListener)
@@ -126,7 +126,7 @@ bool bhkBackfaceContactListener::CheckBackface(Struct_141051cc0* ref /* src: GUE
     char resultBuf[0x218];  // scratch output for sub_141051b70 (src: GUESS (low))
     if (!ref || ref->unk28 != 1)
         return 0;
-    Struct_1407e2e50* resolved = (Struct_1407e2e50*)sub_141051cc0(ref);  // src: GUESS (medium)
+    Struct_1407e2e50* resolved = (Struct_1407e2e50*)GetCdBodyShapeCollection(ref);  // src: GUESS (medium)
     bool hasTypeTwo = resolved && resolved->unk29 == 2;  // src: GUESS (medium)
     Struct_141094350_base* base;  // src: GUESS (low)
     if (ref->unk28 == 1)

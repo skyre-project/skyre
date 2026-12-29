@@ -36,7 +36,7 @@ struct Struct_14091c9f0_paramsLater {
 static_assert(sizeof(Struct_14091c9f0_paramsLater) == 0x28, "Struct_14091c9f0_paramsLater layout");
 }
 extern "C" void CraftingSubMenus_EnchantConstructMenu_CreateEffectFunctor_Reset(void*) throw(...);  // 14091f720
-extern "C" void sub_14036d440(void*) throw(...);
+extern "C" void BSTArray_EffectItem_BSTArrayHeapAllocator_dtor(void*) throw(...);  // 14036d440
 extern "C" char DAT_141973dd8[];
 extern "C" char DAT_1417e32a0[];
 struct Obj;
@@ -59,8 +59,8 @@ void** CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor::UIMenu() {
     // vptr is first set to the base class table, then to the final class after the base ctor runs
     *((void**)this) = CraftingSubMenus_EnchantConstructMenu_CreateEffectFunctor_vftable;
     CraftingSubMenus_EnchantConstructMenu_CreateEffectFunctor_Reset(this);
-    // +0x10 member is cleared via CraftingSubMenus::ClearElementArray (sub_14036d440)
-    sub_14036d440((char*)this + 0x10);
+    // +0x10 member is cleared via CraftingSubMenus::ClearReplayDelayA (sub_14036d440)
+    BSTArray_EffectItem_BSTArrayHeapAllocator_dtor((char*)this + 0x10);
     *((void**)this) = MagicItemTraversalFunctor_vftable;
     return (void**)MagicItemTraversalFunctor_vftable;
 }
@@ -155,7 +155,7 @@ CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor* CraftingSubMenus__E
     {
         VptrRestore_14091d490 restore{(void**)this};
         CraftingSubMenus_EnchantConstructMenu_CreateEffectFunctor_Reset(this);  // src: GUESS (low)
-        sub_14036d440(&this->createdEffects);  // src: GUESS (low)
+        BSTArray_EffectItem_BSTArrayHeapAllocator_dtor(&this->createdEffects);  // src: GUESS (low)
     }
     if ((flags & 1) != 0)
         operator_delete_sized(this, 0x58);

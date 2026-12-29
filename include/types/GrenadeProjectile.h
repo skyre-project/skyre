@@ -299,7 +299,7 @@ struct GrenadeProjectile : public Projectile {
     SKD_METHOD void Track();                            // sub_1407ec8e0
     SKD_METHOD void HitBackToShooter();                 // sub_1407ec670
     SKD_METHOD BGSDecalGroup* GetDecalGroup_1407ec890(); // sub_1407ec890
-    SKD_METHOD void ReportCollision(void* contact__p);  // sub_1407ebe00
+    SKD_METHOD void ReportCollision_ebe00(void* contact__p);  // sub_1407ebe00
 };
 
 static_assert(sizeof(GrenadeProjectile) == 0x1F0, "GrenadeProjectile layout");

@@ -97,7 +97,7 @@ struct DetachPolicy {
     __forceinline ~DetachPolicy() {}
 };
 }
-extern "C" void sub_1401f7340(void* p, void* f, bool b);
+extern "C" void BSTScatterTableBase_KillTable(void* p, void* f, bool b);  // 1401f7340
 extern "C" void EmptyFunction_f8070();  // 1401f8070
 extern "C" char DAT_1417fcb68[];
 extern "C" void BSAttachTechniques_BSAttachTechnique_dtor(void** a);  // 140fe0250
@@ -113,8 +113,8 @@ static_assert(sizeof(Struct_1401f8090_list) == 0xC, "Struct_1401f8090_list layou
 // Opaque_1401f8090_visitorTag: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401f8090_visitorTag;
 struct IAllocatorFunctor;
-extern "C" bool BGSAttachTechniquesUtil_ProcessAttachTechniques(RefAttachTechniqueInput* self, void* visitor);
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
+extern "C" bool BGSAttachTechniquesUtil_ProcessAttachTechniques(RefAttachTechniqueInput* self, void* visitor);  // 1401f6390
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char DAT_1417fc950[];
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
@@ -230,8 +230,8 @@ unsigned int BGSMultiTechniqueAttach::Detach(Struct_1401f6f50* req /* src: GUESS
 BGSMultiTechniqueAttach* BGSMultiTechniqueAttach::DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */) {
     SKD_FN(1401f7d20);
     (*(void**)this) = BGSMultiTechniqueAttach_vftable;
-    sub_1401f7340((char*)SCATTER_BODY(&this->attachObjMap), (void*)EmptyFunction_f8070, true);  // ReleaseEntryArray  // src: GUESS (low)
-    sub_1401f7340((char*)SCATTER_BODY(&this->attachObjMap), (void*)EmptyFunction_f8070, true);  // ReleaseEntryArray  // src: GUESS (low)
+    BSTScatterTableBase_KillTable((char*)SCATTER_BODY(&this->attachObjMap), (void*)EmptyFunction_f8070, true);  // ReleaseEntryArray  // src: GUESS (low)
+    BSTScatterTableBase_KillTable((char*)SCATTER_BODY(&this->attachObjMap), (void*)EmptyFunction_f8070, true);  // ReleaseEntryArray  // src: GUESS (low)
     BSAttachTechniques_BSAttachTechnique_dtor((void**)this);  // src: GUESS (low)
     // bit 0 requests a sized delete of the 0x38-byte object
     if (freeMemory & 1)

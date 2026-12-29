@@ -21,7 +21,7 @@ __forceinline Request* ConstructEntitlementSearch(Request* self, msvc::SharedPoi
         bnet_Entitlements_ListRequest_Base_ctor(self, kEntitlementService, address->text.Get(), 0, callback, false, true);
     }
     SetVtbl(self, vtbl_141b0a0f0);
-    sub_1413d45f0(self, "buid");
+    bnet_Request_AddMaskedResponseField(self, "buid");
     bnet_Request_AddStandardHeaders(self);
     SetSession(self, session);
     sub_1413d4070(self);

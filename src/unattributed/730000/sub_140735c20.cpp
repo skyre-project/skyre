@@ -68,7 +68,7 @@ extern "C" bool Actor_GetKillQueued(Actor* self);  // 140677c40
 extern "C" void Actor_TakeRagdollFallDamage(Actor* t);  // 140679990
 extern "C" float Actor_GetHeight(Actor* self);  // 140685a30
 extern "C" bool Actor_IsPointSubmergedMoreThan(Actor* a, char* b, TESObjectCELL* c, float d);  // 140685c00
-extern "C" void sub_1406b8190(IAnimationGraphManagerHolder* self, void* arg);
+extern "C" void IAnimationGraphManagerHolder_InitRagdoll(IAnimationGraphManagerHolder* self, void* arg);  // 1406b8190
 extern "C" void TESActionData_Process(char* a);  // 14078db80
 extern "C" void VATS_SetMagicTimeSlowdown(char* self, float a, float b);  // 140808210
 extern "C" void hkpWorld_LinearCast(hkpWorld* param_1, void* param_2, void* param_3, void* param_4, void* param_5);  // 140b59d80
@@ -188,7 +188,7 @@ extern "C" void sub_140735c20(Actor* actor /* src: GUESS (high) */, bool doActio
 
     char flag49 = 0;
     IAnimationGraphManagerHolder* graphHolder = &static_cast<IAnimationGraphManagerHolder&>(*actor);  // src: GUESS (high) IAnimationGraphManagerHolder slot
-    sub_1406b8190(graphHolder, &flag49);
+    IAnimationGraphManagerHolder_InitRagdoll(graphHolder, &flag49);
 
     if (actor->IsDead(1))
         return;

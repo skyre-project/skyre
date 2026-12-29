@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_1415d0650_group) == 0xF8, "Struct_1415d0650_group la
 
 extern "C" void* std_vector_std_string_Emplace_reallocate_0e5e0(void* strings, void* place, void* string);  // 14010e5e0: std::vector::_Emplace_reallocate
 extern "C" void* vector_EmplaceReallocate(void* groups, void* place, void* group);  // 14011da00: the same
-extern "C" NamedObjectRecord* sub_1415becb0(BSStringRaw* name);  // the menu's record with this name; frees the string
+extern "C" NamedObjectRecord* FindMarketplaceCollection(BSStringRaw* name);  // 1415becb0: the menu's record with this name; frees the string
 extern "C" NamedObjectRecord* GetOrCreateNamedRecord(void* name);  // 1415be800: the same, and makes one if there is none
 extern "C" char sub_1415d0110(void* category, NamedObjectRecord* group);  // is it listed already?
 
@@ -58,7 +58,7 @@ __forceinline NamedObjectRecord* FindGroup(const BSStringRaw& name) {
     own.Construct(name.data);
     BSStringRaw copy;  // src: GUESS (high)
     copy.Construct(own.data);
-    NamedObjectRecord* group = sub_1415becb0(&copy);  // src: GUESS (high)
+    NamedObjectRecord* group = FindMarketplaceCollection(&copy);  // src: GUESS (high)
     own.Free();
     return group;
 }
@@ -66,7 +66,7 @@ __forceinline NamedObjectRecord* FindGroup(const BSStringRaw& name) {
 __forceinline NamedObjectRecord* FindOrAddGroup(const Struct_1415d0650_group* source) {
     BSStringRaw name;  // src: GUESS (high)
     name.Construct(source->unk60.data);
-    NamedObjectRecord* group = sub_1415becb0(&name);  // src: GUESS (high)
+    NamedObjectRecord* group = FindMarketplaceCollection(&name);  // src: GUESS (high)
     if (!group) {
         BSStringRaw copy;  // src: GUESS (high)
         copy.Construct(source->unk60.data);

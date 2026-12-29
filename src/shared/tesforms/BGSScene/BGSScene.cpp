@@ -1087,7 +1087,7 @@ void BGSScene::InitializeData() {
     TESCondition_ClearAllConditionItems((void**)&this->conditions);
 }
 
-// sub_1403a7630  name: IsRecordFlagSet  // src: GUESS (confidence: low) (linear-searches an id array for a record id, then tests one bit in the parallel mask array)
+// sub_1403a7630  name: BGSScene::ComputeSceneActorFlagValue  // src: LE_MAP (matched by reading the code, confidence: high: finds the reference's alias in actors and tests a bit of actorFlags; LE map TESObjectREFR*, SCENE_ACTOR_FLAG)
 // sub_1403a7630 -- does the record identified by sub_1403a9f60(self) (found by linear search in the id array at +0x38,
 // count +0x48) have bit `bit` set in its mask word (array at +0x50, count +0x60)?
 bool BGSScene::sub_1403a7630(TESObjectREFR* unused /* src: GUESS (medium) -- unread parameter */, unsigned bit /* src: GUESS (medium) -- bit index into mask word */) {
@@ -1912,10 +1912,10 @@ int BGSScene::RestartActiveActionForAlias(unsigned key) {
     return ok;  // src: GUESS (low)
 }
 
-// sub_1403a8980  name: BGSScene::PostEvent  // src: GUESS (confidence: low) (packs self, 64-bit payload and 32-bit code into a record, forwards to sub-object +0x80)
+// sub_1403a8980  name: BGSScene::SetCurrentActionComplete  // src: LE_MAP (matched by reading the code, confidence: high: runs a functor over actions for reference and type; called by TESObjectREFR::SetCurrentSceneActionComplete; LE map name)
 // sub_1403a8980: packs (param_1, eventActor, eventKind) into a 24-byte record on the
 // stack and forwards it to sub_1403aa190 on the sub-object at +0x80.
-void BGSScene::PostEvent(Actor* eventActor /* src: GUESS (medium) */, unsigned int eventKind /* src: GUESS (medium) */) {
+void BGSScene::SetCurrentActionComplete(Actor* eventActor /* src: GUESS (medium) */, unsigned int eventKind /* src: GUESS (medium) */) {
     SKD_FN(1403a8980);
     Rec24 local;
     local.a = (long long)this;

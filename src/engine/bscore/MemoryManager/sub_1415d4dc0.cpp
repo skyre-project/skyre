@@ -58,7 +58,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
-extern "C" long long* sub_141173510(long long a1, long long* a2, long long a3, int a4, int a5);
+extern "C" long long* BSScaleformImageLoader_CreateImageFromPixels(long long a1, long long* a2, long long a3, int a4, int a5);  // 141173510
 extern "C" long long GImage_ReadPng_863d0(long long* a1, long long a2);  // 1411863d0
 extern "C" long long sub_1415d5110(const char* a1, long long* a2, float a3, float a4);
 extern "C" long long* sub_1415d5c60(long long* a1, const char* a2, unsigned* a3);
@@ -142,7 +142,7 @@ extern "C" long long sub_1415d4dc0(const char* path /* src: GUESS (medium) */,
 
     if (isRgb) {
         long long texRef = 0;  // src: GUESS (medium)
-        sub_141173510(*(long long*)((long long)BSScaleformManager_pInstance + 0x20), &texRef, scrap.ptr, width, height);
+        BSScaleformImageLoader_CreateImageFromPixels(*(long long*)((long long)BSScaleformManager_pInstance + 0x20), &texRef, scrap.ptr, width, height);
         RefObj* texPtr = (RefObj*)texRef;  // src: GUESS (medium)
         if (texPtr) {
             _InterlockedExchangeAdd(&texPtr->refCount, 1);

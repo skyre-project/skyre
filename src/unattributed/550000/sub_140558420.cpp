@@ -16,7 +16,7 @@ struct Struct_140558420_node {
 static_assert(sizeof(Struct_140558420_node) == 0x18, "Struct_140558420_node layout");
 }
 
-extern "C" void sub_14020c650(void* node);
+extern "C" void BSModelDB_ReleaseEntry(void* node);  // 14020c650
 extern "C" char* DAT_143204868;
 
 extern "C" void sub_140558420(void) {
@@ -25,7 +25,7 @@ extern "C" void sub_140558420(void) {
         Struct_140152b50* child = (Struct_140152b50*)node->unk08;  // src: GUESS (medium) child pointer at +0x8
         if (child) {
             node->unk08 = 0;
-            sub_14020c650(child);
+            BSModelDB_ReleaseEntry(child);
         }
         NiRefObject* refObj = (NiRefObject*)node->unk10;  // src: GUESS (medium) refcounted object at +0x10
         if (refObj) {
@@ -33,7 +33,7 @@ extern "C" void sub_140558420(void) {
             if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
                 refObj->DeleteThis();
         }
-        sub_14020c650(node->unk08);
+        BSModelDB_ReleaseEntry(node->unk08);
         g_ShakeData_ctor_ptr = 0;
     }
 }

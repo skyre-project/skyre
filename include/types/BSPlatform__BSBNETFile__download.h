@@ -27,7 +27,7 @@ struct BSPlatform__BSBNETFile__download {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSPlatform__BSBNETFile__download* download(); // sub_141292d80
-    SKD_METHOD void SetRequestStrings(bool flag /* src: GUESS (low) */, char* src /* src: GUESS (low) */, unsigned long long srcCount /* src: GUESS (low) */); // sub_141292e50
+    SKD_METHOD void Clear(bool flag /* src: GUESS (low) */, char* src /* src: GUESS (low) */, unsigned long long srcCount /* src: GUESS (low) */); // sub_141292e50
     SKD_METHOD BSPlatform__BSBNETFile__download* download_141294530(bool shouldFree /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */); // sub_141294530
 };
 

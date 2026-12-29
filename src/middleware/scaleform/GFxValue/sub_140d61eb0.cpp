@@ -73,7 +73,7 @@ static_assert(sizeof(Struct_140d61eb0_v11) == 0x220, "Struct_140d61eb0_v11 layou
 extern "C" unsigned GFxCharacter_GetVersion(void* self);  // 140d35710
 extern "C" void GASString_ResolveLowercase_Impl(unsigned long long* self);  // 140d0aa20
 extern "C" int GFxMovieRoot_ParseLevelName(char* s, char** out, unsigned char flag);  // 140d4c9c0
-extern "C" unsigned long long sub_140d48630(void* obj, int idx);
+extern "C" unsigned long long GFxMovieRoot_GetLevelMovie(void* obj, int idx);  // 140d48630
 extern "C" GFxASCharacter* GFxDisplayList_GetCharacterByName(void* a, void* b, void** c);  // 140d3ab60
 
 extern "C" GFxASCharacter* sub_140d61eb0(GFxSprite* self, void** name, unsigned char first_call) {
@@ -112,6 +112,6 @@ LABEL_19: {
     char* ptail = nullptr;
     int levelName = GFxMovieRoot_ParseLevelName(unk00, &ptail, caseSensitive);
     if (levelName == -1 || *ptail) return GFxDisplayList_GetCharacterByName(&(*(unsigned char(*)[304])(&base->DisplayList_DisplayObjectArray)), &*(char**)&base->ASEnvironment_StringContext_pContext, name);
-    return (GFxASCharacter*)sub_140d48630(base->pRoot, levelName);
+    return (GFxASCharacter*)GFxMovieRoot_GetLevelMovie(base->pRoot, levelName);
 }
 }

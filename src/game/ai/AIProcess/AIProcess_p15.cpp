@@ -380,7 +380,7 @@ struct RefGuard_1406e9020 {
 extern "C" void AIProcess_SetTarget_MiddleHigh(void* self, Actor* b, void* v);  // 140720440
 extern "C" TESPackage* AIProcess_GetRunOncePackage(void* owner);  // 140721f50
 extern "C" void  AIProcess_SetRunOnceProcedureIndex(void*, int);  // 140722050
-extern "C" int   sub_140779d70(unsigned);
+extern "C" int   TESPackage_GetProcedureCountForType(unsigned);  // 140779d70
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" float DAT_14209f878;
 extern "C" void* TESPackage_GetPackageSecondLocation(void*);  // 140497530
@@ -562,7 +562,7 @@ extern "C" void ExtraDataList_SetCachedScale(void* list, float a, float b);  // 
 extern "C" void Actor_ApplySpell(Actor* self, TESForm* obj, void* a3);  // 1406d6c50
 extern "C" void BSAnimationGraphManager_AddDependentManager_c0e60(void* a, void* b, void* c);  // 140bc0e60
 extern "C" void BSAnimationGraphManager_RemoveDependentManager_c0fb0(void* a, void* b);  // 140bc0fb0
-extern "C" unsigned char sub_1406bdf20(Actor* self);
+extern "C" unsigned char Actor_HasInteraction(Actor* self);  // 1406bdf20
 extern "C" bool TESObjectREFR_GetInteraction(TESObjectREFR* self, void* p);  // 1402e6710
 extern "C" bool RefrInteraction_GetActor(void* self, void* out);  // 14078c980
 extern "C" bool RefrInteraction_GetTargetAsActor(RefrInteraction* self, void* out);  // 14078c890
@@ -575,7 +575,7 @@ extern "C" void TaskQueueInterface_QueueHavokCollisionLayerGroupChange(void* a, 
 extern "C" void TaskQueueInterface_QueueHavokAdd(void* a, BSFadeNode* p1, bhkWorld* p2, unsigned d);  // 1406683f0
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" unsigned long long sub_140556050(void* flag, void* in);
-extern "C" void sub_1406b7e60(IAnimationGraphManagerHolder* self, void* arg);
+extern "C" void IAnimationGraphManagerHolder_SetRagdollPhysicsWorld(IAnimationGraphManagerHolder* self, void* arg);  // 1406b7e60
 extern "C" void AIProcess_SetupCharacterControllerForSitSleep(AIProcess* self, TESObjectREFR* p2, char* p3, unsigned p4);  // 14072b3f0
 extern "C" void sub_1402fa990(void* self, void* a2);
 namespace {
@@ -675,7 +675,7 @@ extern "C" bool TESPackage_GetOncePerDay(TESPackage* a);  // 140497320
 extern "C" bool TESPackage_GetIsCreated(TESPackage* a);  // 140497360
 extern "C" int Calendar_GetDay(void* a);  // 140645fc0
 extern "C" int Actor_GetCurrentProcessType(Actor* actor);  // 140675520
-extern "C" void* sub_14068be20(TESObjectREFR* self);
+extern "C" void* Actor_GetBestFood(TESObjectREFR* self);  // 14068be20
 extern "C" void Actor_SetRunOnceExtraPackage(Actor* self, TESPackage* a2, unsigned long long a3);  // 14069fe70
 extern "C" unsigned char Actor_IsWaitingOnPath(Actor* a1);  // 1406a6960
 extern "C" void Actor_RemoveExtraArrows3D(Actor* a1);  // 1406aca00
@@ -818,8 +818,8 @@ namespace {
 struct Owner;
 }
 extern "C" unsigned int* ExtraDataList_GetContainerReferenceHandle(void* a, void* out);  // 140164c80
-extern "C" bool sub_1402e8440(TESObjectREFR* self, int x);
-extern "C" TESContainer* TESObjectREFR_GetCalcLevel_e8660(TESObjectREFR* self);  // 1402e8660
+extern "C" bool TESObjectREFR_HasObjectId(TESObjectREFR* self, int x);  // 1402e8440
+extern "C" TESContainer* TESObjectREFR_GetContainer(TESObjectREFR* self);  // 1402e8660
 extern "C" long long TESObjectREFR_GetInventoryItem(TESObjectREFR* self, void* a, unsigned b);  // 1402e88f0
 extern "C" void TESNPC_InitDefaultWorn(void* self, char* ref, bool a3, bool a4, bool a5, bool a6);  // 1403c4440
 extern "C" int TESPackage_GetInitialTargetCount(TESPackage* self);  // 14049c430
@@ -1175,7 +1175,7 @@ void AIProcess::SetProcedureIndexRunning(int index /* src: GUESS (low) */) {
     if (AIProcess_GetRunOncePackage(this)) AIProcess_SetRunOnceProcedureIndex(this, index);
     else this->currentPackage.currentProcedureIndex = index;
     if (!parent) break;
-    index = sub_140779d70(parent->procedureType);
+    index = TESPackage_GetProcedureCountForType(parent->procedureType);
     int currentIndex;  // src: GUESS (medium)
     if (this->GetCurrentPackage_140721f30()) currentIndex = this->GetRunOnceProcedureIndex();  // src: GUESS (low)
     else currentIndex = this->currentPackage.currentProcedureIndex;  // src: GUESS (low)
@@ -1867,7 +1867,7 @@ void AIProcess::UpdateMiddleHigh(Actor* subjectActor /* src: GUESS (low) */, flo
                     keepGoing = AIProcess_ProcessActivateOneHour(this, subjectActor);
                     break;
                 case 5: {
-                    Struct_140464650* furnitureItem = (Struct_140464650*)sub_14068be20(subjectActor);
+                    Struct_140464650* furnitureItem = (Struct_140464650*)Actor_GetBestFood(subjectActor);
                     if (furnitureItem) {
                         ExtraDataList* extraInfo = nullptr;
                         Struct_14072c6b0* itemInfo = furnitureItem->unk08;
@@ -2501,7 +2501,7 @@ __forceinline Actor* AsActor(TESObjectREFR* reference) {
 
 // Is the target an actor, or an object that the actor carries?
 __forceinline bool IsActorOrCarried(Actor* actor, TESObjectREFR* target) {
-    return target && (AsActor(target) || sub_1402e8440(actor, target->formID));
+    return target && (AsActor(target) || TESObjectREFR_HasObjectId(actor, target->formID));
 }
 
 // The form ID of the reference that the object was before someone took it, or 0.
@@ -2539,7 +2539,7 @@ struct HandOver {
     int originalFormId;        // of the first object
 
     __forceinline void PutOrDrop(const InventoryEntryData* entry, TESObjectREFR* otherwise) {
-        if (container && TESObjectREFR_GetCalcLevel_e8660(container)) {
+        if (container && TESObjectREFR_GetContainer(container)) {
             const int count = TESPackage_GetInitialTargetCount(package);
             Actor_PutItemInReference(actor, entry->object, extra, container, count, originalFormId);
             return;
@@ -2729,7 +2729,7 @@ char AIProcess::ProcessEscortOneHour_MiddleHigh(TESObjectREFR* reference) {
 void AIProcess::ProcessEat_MiddleHigh(char* actor, char* refArg /* src: GUESS (medium) */) {
     SKD_FN(1407319d0);
     this->GetPackageThatIsRunning();
-    Struct_140464650* pkgTarget = (Struct_140464650*)sub_14068be20((TESObjectREFR*)actor);  // src: GUESS (medium) (package target of the actor)
+    Struct_140464650* pkgTarget = (Struct_140464650*)Actor_GetBestFood((TESObjectREFR*)actor);  // src: GUESS (medium) (package target of the actor)
     if (AIProcess_GetCurrentActionComplete(this)) {
         this->SetupSpecialIdle((Actor*)actor, 0x40, nullptr, true, false, (long long)nullptr);
         return;

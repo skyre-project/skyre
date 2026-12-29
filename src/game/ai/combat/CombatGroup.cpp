@@ -114,7 +114,7 @@ struct Entry;
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
-extern "C" void sub_1405651c0(HighProcessData* a1, char** a2, char** a3, int a4);
+extern "C" void ScriptEventSourceHolder_SendCombatEvent(HighProcessData* a1, char** a2, char** a3, int a4);  // 1405651c0
 extern "C" void CombatGroup_UpdateSearchLocations(char* a1);  // 14081dac0
 extern "C" void CombatGroup_ComputeSearchArea(char* a1);  // 14081e070
 extern "C" void CombatGroup_BuildSearchTeleportDoorArray(char* a1);  // 14081e850
@@ -222,7 +222,7 @@ __forceinline void SayLost(CombatGroup* group, CombatTarget* lost) {
     RefGuard memberReference;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(member->GetHandle(&handle2), &memberReference.p);
     const int combatState = (int)member->GetCombatState();
-    sub_1405651c0((HighProcessData*)ScriptEventSourceHolder::GetSingleton(), &memberReference.p, &targetReference.p, combatState);
+    ScriptEventSourceHolder_SendCombatEvent((HighProcessData*)ScriptEventSourceHolder::GetSingleton(), &memberReference.p, &targetReference.p, combatState);
 }
 }
 namespace start_search {

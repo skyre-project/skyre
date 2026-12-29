@@ -256,7 +256,7 @@ void ExtraDataList::RemoveExtraIfPresent_1401662a0() {
         BaseExtraList_RemoveExtraByType((void*)list, 0x39);
 }
 
-// sub_14016e0f0  name: ExtraDataList::GetSoundHandle  // src: GUESS (confidence: low) (looks up component type 0x71 then reads a field at +0x20; its only named caller is Actor::UpdateSoun)
+// sub_14016e0f0  name: ExtraDataList::GetSayToTopicInfo  // src: GUESS (confidence: medium) (returns the topic info of the say-to dialogue item)
 long long ExtraDataList::GetSoundHandle() {
     SKD_FN(14016e0f0);
     BaseExtraList* form /* src: GUESS (low) */ = (BaseExtraList*)this;

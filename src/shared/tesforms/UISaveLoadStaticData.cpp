@@ -26,12 +26,12 @@ extern "C" void* JournalMenu_LoadLastTab(BGSLoadGameBuffer* p);  // 1409a2980
 extern "C" void sub_1409a3b70(BGSLoadGameBuffer* p);
 extern "C" void* JournalMenu_LoadGame(BGSLoadGameBuffer* p);  // 1409ad110
 extern "C" void* sub_140931ab0(void* a, BGSLoadGameBuffer* b);
-extern "C" void sub_140935660();
+extern "C" void HUDMenu_ForceHideHUD();  // 140935660
 extern "C" void TutorialMenu_Revert(BGSLoadGameBuffer*);  // 140987590
 extern "C" void sub_1409a29c0(BGSLoadGameBuffer*);
 extern "C" unsigned int sub_1409a3de0(BGSLoadGameBuffer*);
 extern "C" void sub_1409ad150(BGSLoadGameBuffer*);
-extern "C" void sub_140935710();
+extern "C" void HUDMenu_ShowHUD();  // 140935710
 extern "C" void sub_140931d60(void*, BGSLoadGameBuffer*);
 
 // sub_140991910  name: UISaveLoadStaticData::SaveGame  // src: FO4_PDB (?SaveGame@UISaveLoadStaticData@@YAXPEAVBGSSaveGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
@@ -66,12 +66,12 @@ void* UISaveLoadStaticData::LoadGame(BGSLoadGameBuffer* self /* src: GUESS (high
 // static
 void UISaveLoadStaticData::Revert(BGSLoadGameBuffer* self /* src: GUESS (low) object passed to every init helper */) {
     SKD_FN(1409919b0);
-    sub_140935660();
+    HUDMenu_ForceHideHUD();
     TutorialMenu_Revert(self);
     sub_1409a29c0(self);
     sub_1409a3de0(self);
     sub_1409ad150(self);
-    sub_140935710();
+    HUDMenu_ShowHUD();
     if (g_UIMessageQueue_QueueLocationMessage_ptr)
         sub_140931d60(g_UIMessageQueue_QueueLocationMessage_ptr, self);
 }

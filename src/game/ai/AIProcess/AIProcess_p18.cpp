@@ -199,7 +199,7 @@ typedef float* (*ActorVec3Fn)(void*, void*);
 extern "C" {
 void* TESObjectREFR_GetHandle_f60c0(void*, void*);
 void BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, void**);
-void sub_14071e7c0(void*, void*);
+void BSTEventSource_TESPackageEvent_Notify(void*, void*);
 void AIProcess_SetupSpecialIdle(void*, void*, unsigned, void*, bool, long long, long long);
 void sub_140727020(void*, bool);
 void* TESPackage_GetOnBeginTopicInfo(void*, void*);
@@ -263,7 +263,7 @@ extern "C" void Actor_GetCurrentPathingRequest(Actor* self, void* b);  // 1406a5
 extern "C" void Actor_StopMoving(Actor* p1, float p2);  // 1406a6050
 extern "C" MovementParameters* Actor_MakeMovementParametersWalk(Actor* a1, void** a2);  // 1406a65b0
 extern "C" void Actor_ClearLookAtTarget(Actor* self);  // 1406a6c90
-extern "C" char* sub_14071b590(char* self);
+extern "C" char* BSPathingAvoidNodeArray_ctor(char* self);  // 14071b590
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
@@ -609,7 +609,7 @@ void AIProcess::StartNewPackage(Actor* actor /* src: GUESS (medium) */, TESPacka
                 if (queueRec.h.p) _InterlockedIncrement((volatile long*)&((Struct_1406fd3e0_p*)queueRec.h.p)->unk28[0]);
                 queueRec.val = formId;
                 queueRec.zero = 0;
-                sub_14071e7c0(&eventHolder->__vftable_BSTEventSource__948, &queueRec);  // src: GUESS (low) the event source at +0x948
+                BSTEventSource_TESPackageEvent_Notify(&eventHolder->__vftable_BSTEventSource__948, &queueRec);  // src: GUESS (low) the event source at +0x948
             }
         }
         bool armed = false;  // set when the process has a high-process entry (src: GUESS (low))
@@ -778,7 +778,7 @@ void AIProcess::ProcessBumpReaction_High(Actor* actor /* src: GUESS (high) */) {
             listMem->unk08 = 0;
             listMem->unk10 = 0;
             listMem->unk18 = 0;
-            pathList = (Struct_1407bb190*)sub_14071b590((char*)listMem);
+            pathList = (Struct_1407bb190*)BSPathingAvoidNodeArray_ctor((char*)listMem);
         } else {
             pathList = nullptr;
         }

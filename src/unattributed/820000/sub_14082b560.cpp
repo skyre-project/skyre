@@ -1,4 +1,4 @@
-// name: BSTHashMap::Clear  // src: GUESS (confidence: low) (iterates 0x18-byte slots destroying live values, frees block via MemoryManager, zeroes count/size)
+// name: CombatInventoryItemDataMap::~CombatInventoryItemDataMap  // src: GUESS (confidence: medium) (frees the entries of the item data map; called only on CombatInventory's itemDataMap in its destructor)
 // sub_14082b560 -- container teardown: for each 0x18-byte slot of the block at +0x20 (count @+4) that owns a value (+0x10)
 // destroy it (sub_14082bfe0(slot, slot+8)) and clear it, then free the block through the MemoryManager and zero the
 // size/count fields; an empty container just zeroes them.

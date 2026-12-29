@@ -1,12 +1,12 @@
 // name: NiParticleSystem::ComputeEmitterLocalOffset  // src: GUESS (confidence: low) (subtracts a transformed offset from posA-vecB difference; sign-selected branch on xform dot product)
 // sub_14056adf0: out = (posA - vecB) - offset, where offset comes from CapsuleSupportPoint (sub_140569300) and is selected by a sign test.
-extern "C" void CapsuleSupportPoint(float* out, float* a, float* b);  // 140569300
+extern "C" void CombatUtilities_GetConeSupportPoint(float* out, float* a, float* b);  // 140569300
 
 extern "C" float* sub_14056adf0(float* out /* src: GUESS (medium) */, float* posA /* src: GUESS (low) */, float* xform /* src: GUESS (low) */, float* vecB /* src: GUESS (low) */) {
     float diffA[4];  // src: GUESS (medium) difference of posA and vecB
     float negVec[4];  // src: GUESS (medium) negated vecB
     float offsetB[4];  // src: GUESS (medium) result of sub_140569300 on xform+1 and negVec
-    CapsuleSupportPoint(diffA, posA, vecB);
+    CombatUtilities_GetConeSupportPoint(diffA, posA, vecB);
     float z = vecB[2];  // src: GUESS (medium)
     float negY = -vecB[1];  // src: GUESS (medium)
     negVec[0] = -vecB[0];
@@ -14,7 +14,7 @@ extern "C" float* sub_14056adf0(float* out /* src: GUESS (medium) */, float* pos
     float negZ = -z;  // src: GUESS (medium)
     negVec[1] = negY;
     negVec[2] = negZ;
-    CapsuleSupportPoint(offsetB, xform + 1, negVec);
+    CombatUtilities_GetConeSupportPoint(offsetB, xform + 1, negVec);
     float offX = offsetB[0];  // src: GUESS (medium)
     float offY = offsetB[1];  // src: GUESS (medium)
     float offZ;  // src: GUESS (medium)

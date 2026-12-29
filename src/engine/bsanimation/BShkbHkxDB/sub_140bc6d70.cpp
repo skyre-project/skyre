@@ -18,7 +18,7 @@ extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" void BSTArray_BSFixedString_dtor(void* self);  // 1401c6510
 extern "C" void BSTArray_Destroy_83810(void* p);  // 140383810
 extern "C" void BShkbHkxDB_ProjectDBData_ReleaseEntryArray(void* self);  // 140383a40
-extern "C" void sub_14071bff0(void* self);
+extern "C" void BSTArray_dtor_1bff0(void* self);  // 14071bff0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void ProjectDBData_FreeHeapBuffer(void* self);  // 140bc5e20
 extern "C" void ReleaseRefCountedArray_c5e90(void* a1);  // 140bc5e90
@@ -42,7 +42,7 @@ struct DBDataBase {
 
 struct M28 {
     char d[0x18];
-    __forceinline ~M28() { sub_14071bff0(this); }
+    __forceinline ~M28() { BSTArray_dtor_1bff0(this); }
 };
 struct M40 {
     char d[0x18];

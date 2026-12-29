@@ -11,7 +11,7 @@ struct BSScript__Object;
 struct Opaque_1409bf770_unused;
 
 extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;  // 140383b70
-extern "C" void sub_140630200(void* self);
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" unsigned int BSScript_Object_IncRef(BSScript__Object* p);  // 14148eeb0
 extern "C" void ClearRefCountedEntryArray(void* a1);  // 1409c0c40
 
@@ -33,8 +33,8 @@ struct Payload {
     RefPtr r1;
     RefPtr r2;
     __forceinline void Release() {  // retail order: r2, r1, then the string
-        sub_140630200(r2.p);
-        sub_140630200(r1.p);
+        BSScript_BoundScript_DecRef(r2.p);
+        BSScript_BoundScript_DecRef(r1.p);
         BSScript_Object_ReleaseHeld(&s.p);
     }
 };

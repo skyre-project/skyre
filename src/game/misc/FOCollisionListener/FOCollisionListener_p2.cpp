@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_1403fc0f0_handle) == 0x18, "Struct_1403fc0f0_handle 
 }
 typedef char* P;
 extern "C" P TESObjectREFR_FindReferenceFor3D(P node);  // 1402eece0
-extern "C" unsigned long long sub_1403fca90(hkpRigidBody* a1);
+extern "C" unsigned long long bhkNiCollisionObject_Getbhk(hkpRigidBody* a1);  // 1403fca90
 extern "C" void ActorCause_DecRefCount(char* self);  // 140441f30
 extern "C" void TaskQueueInterface_QueueUpdateDestructibleObject(char* a1, TESObjectREFR* a2, float a3, char a4, void* a5);  // 140667f90
 struct PlayerCharacter;
@@ -124,12 +124,12 @@ struct Struct_1403fbb80_self {
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 }
-extern "C" char* BSTArrayBase_ctor(void* obj /* src: GUESS (medium) */);
-extern "C" char* BSTArrayHeapAllocator_ctor(void* obj /* src: GUESS (medium) */);
+extern "C" char* BSTArrayBase_ctor(void* obj /* src: GUESS (medium) */);  // 140ce0970
+extern "C" char* BSTArrayHeapAllocator_ctor(void* obj /* src: GUESS (medium) */);  // 140ce0cb0
 extern "C" char DAT_141866530[];
 extern "C" char DAT_141866570[];
 extern "C" void* DAT_1421a05b8;
-extern "C" void sub_1407ebe00(void* a, void* b);
+extern "C" void GrenadeProjectile_ReportCollision_ebe00(void* a, void* b);  // 1407ebe00
 
 // sub_1403fc0f0  name: FOCollisionListener::DealObjectDamage  // src: FO4_PDB (order: between 1403fbb80 and 1403fc7a0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 370, here 469)
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -147,7 +147,7 @@ void FOCollisionListener::DealObjectDamage() {
         if (handle && it->f > 0.0f) {
             hkpRigidBody* rigidBody = (hkpRigidBody*)(handle->unk10);
             Struct_1403fc0f0_v10* collisionObj;
-            TESObjectREFR* hitRef = (TESObjectREFR*)((rigidBody && (collisionObj = (Struct_1403fc0f0_v10*)sub_1403fca90(rigidBody)) != 0) ? collisionObj->unk10 : nullptr);
+            TESObjectREFR* hitRef = (TESObjectREFR*)((rigidBody && (collisionObj = (Struct_1403fc0f0_v10*)bhkNiCollisionObject_Getbhk(rigidBody)) != 0) ? collisionObj->unk10 : nullptr);
 
             RefGuard guard;
             if (hitRef) {
@@ -335,6 +335,6 @@ void FOCollisionListener::ReportProjectileImpact(void* obj /* src: GUESS (medium
     // obj is a polymorphic object; both slots are virtual predicates on it
     if (obj && ((TESObjectREFR*)obj)->AsProjectile()) {
         if ((*(bool (**)(void*))(*(char**)obj + 0x518))(obj))
-            sub_1407ebe00(obj, arg);
+            GrenadeProjectile_ReportCollision_ebe00(obj, arg);
     }
 }

@@ -34,8 +34,8 @@ static_assert(sizeof(Struct_140fc6ea0_lastRef) == 0xC, "Struct_140fc6ea0_lastRef
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" void sub_140fc7530(void* q, void* out);
 extern "C" void BSAutoLock_BSSpinLock_ctor(void* guard, void* src);  // 140199fa0
-extern "C" void* sub_14019cdb0(void* p);
-extern "C" char sub_14019d160(void* p, void* out);
+extern "C" void* SynchronizedQueue_GetThreadInterface_9cdb0(void* p);  // 14019cdb0
+extern "C" char LockFreeQueue_Pop_9d160(void* p, void* out);  // 14019d160
 extern "C" char DAT_14331f580;
 extern "C" unsigned DAT_1420cf660;
 extern "C" unsigned DAT_1420cf648;
@@ -158,7 +158,7 @@ char IOManager::UpdateQueue() {
                     char woke;  // src: GUESS (medium)
                     {
                         LockGuard lg((char*)&listener->queueLock);
-                        woke = sub_14019d160(sub_14019cdb0(listener), &taskHnd.p);
+                        woke = LockFreeQueue_Pop_9d160(SynchronizedQueue_GetThreadInterface_9cdb0(listener), &taskHnd.p);
                     }
                     if (woke) {
                         listeners->ReleaseInterface();

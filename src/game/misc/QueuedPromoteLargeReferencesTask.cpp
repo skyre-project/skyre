@@ -64,7 +64,7 @@ extern "C" unsigned int TESObjectCELL_GetDataY(char* a);  // 1402bc640
 extern "C" void ExtraDataList_AddLargeRefOwnerCell(char* list, TESObjectCELL* cell, int value);  // 1401631a0
 extern "C" long long* BaseExtraList_GetExtraByType(long long param_1, unsigned long long param_2);  // 14017e840
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" unsigned int sub_140294130(ExtraLargeRefOwnerCells* a1);
+extern "C" unsigned int ExtraLargeRefOwnerCells_GetGridKey(ExtraLargeRefOwnerCells* a1);  // 140294130
 extern "C" bool BSTHashMap_Erase_951b0(char* self, int* key);  // 1402951b0
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" void BSTScatterTable_InsertOrAssign_93460(char* table, unsigned int* key, uint64_t* val, void* out);  // 140293460
@@ -266,7 +266,7 @@ void QueuedPromoteLargeReferencesTask::PostProcess_1402942a0() {
                 ExtraLargeRefOwnerCells* extra = (ExtraLargeRefOwnerCells*)(BaseExtraList_GetExtraByType((long long)(&obj->extraList), 0xA5));  // src: GUESS (medium) extra data of ref
                 if (extra) {
                     LockGuard guard((volatile unsigned long*)&world->largeRefLock);
-                    unsigned int k = sub_140294130(extra);  // src: GUESS (medium) hashed key of extra
+                    unsigned int k = ExtraLargeRefOwnerCells_GetGridKey(extra);  // src: GUESS (medium) hashed key of extra
                     unsigned int h;  // src: GUESS (low) bucket hash output
                     BSCRC32_CRC_4Bytes(&h, k);
                     ScatterEntry* table = (ScatterEntry*)world->largeRefOwnerCounts.entries;  // src: GUESS (medium) scatter bucket array
@@ -285,7 +285,7 @@ void QueuedPromoteLargeReferencesTask::PostProcess_1402942a0() {
                                             *(unsigned int*)&val = (unsigned int)(BSFadeNode_fFadeInTime * kFloat_1000) + appTimer;
                                             *((unsigned int*)&val + 1) = 0xFFFFFFFF;
                                         }
-                                        unsigned int scatterKey = sub_140294130(extra);  // src: GUESS (low) re-hashed key
+                                        unsigned int scatterKey = ExtraLargeRefOwnerCells_GetGridKey(extra);  // src: GUESS (low) re-hashed key
                                         char dummy[8];
                                         BSTScatterTable_InsertOrAssign_93460((char*)SCATTER_BODY(&world->largeRefOwnerCounts), &scatterKey, &val, dummy);
                                     }

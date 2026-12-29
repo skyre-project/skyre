@@ -341,8 +341,8 @@ struct Struct_141051de0_owner {
 static_assert(sizeof(Struct_141051de0_owner) == 0x21, "Struct_141051de0_owner layout");
 }
 extern "C" unsigned long long* hkpWorldObject_GetProperty_47d80(void* tmp, hkpWorldObject* self, int mode /* src: GUESS (low) */);  // 141047d80
-extern "C" void* sub_141048090(void* p, int a);
-extern "C" void sub_141054670(void* ctx, float* buf);
+extern "C" void* bhkWorldObject_GetAVObject_48090(void* p, int a);  // 141048090
+extern "C" void ScaleDynamicMassRecursive(void* ctx, float* buf);  // 141054670
 namespace {
 // Struct_141051d10_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141051d10_obj {
@@ -634,7 +634,7 @@ BSFadeNode* bhkUtilFunctions::GetNiAVObject(void* owner__p) {
         char tmp[32];  // src: GUESS (medium) scratch buffer for the lookup
         void** entry = (void**)hkpWorldObject_GetProperty_47d80(tmp, obj, 2);  // src: GUESS (medium)
         if (*entry) return (BSFadeNode*)((Struct_141051de0_entry*)(*entry))->unk10;
-        if (obj->userData) return (BSFadeNode*)sub_141048090((void*)obj->userData, 0);
+        if (obj->userData) return (BSFadeNode*)bhkWorldObject_GetAVObject_48090((void*)obj->userData, 0);
     }
     return nullptr;
 }
@@ -648,14 +648,14 @@ void bhkUtilFunctions::ScaleDynamicMass(BSFadeNode* ctx /* src: GUESS (medium) *
     float scratch[6];  // src: GUESS (medium) scratch buffer passed to sub_141054670
     if (0.0f < value) {
         scratch[0] = value;
-        sub_141054670(ctx, scratch);
+        ScaleDynamicMassRecursive(ctx, scratch);
     }
 }
 
-// sub_141051d10  name: bhkUtilFunctions::GetTriCollectionFromShape  // src: LE_MAP (?GetTriCollectionFromShape@bhkUtilFunctions@@YAPBVhkpShapeCollection@@PBVhkpShape@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.9, 3.7 above the next one)
+// sub_141051d10  name: bhkUtilFunctions::GetTriCollectionFromShape  // src: GUESS (confidence: high) (switches on shape type and returns the triangle collection inside)
 // Returns obj (or obj->+0x58 when obj type is 10) if its type is 16, 24, 31 or 32; else null.
 // static
-Struct_141067e90* bhkUtilFunctions::GetTriCollectionFromShape(hkpShape* obj /* src: GUESS (low) */) {
+Struct_141067e90* bhkUtilFunctions::GetTriCollectionFromShape_51d10(hkpShape* obj /* src: GUESS (low) */) {
     SKD_FN(141051d10);
     if (!obj) return nullptr;
     unsigned type = (obj->type);  // src: GUESS (medium) form type byte at +0x18

@@ -40,7 +40,7 @@ extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 extern "C" char DAT_1420d3cb0[];
 extern "C" void* DAT_1431a57a0;
-extern "C" bool sub_1411b4de0(char* heap, void*** keyRef);
+extern "C" bool BSTPriorityQueue_Remove(char* heap, void*** keyRef);  // 1411b4de0
 extern "C" __declspec(dllimport) DWORD GetCurrentThreadId(void);
 extern "C" char off_1420D3CB0[];
 extern "C" long DAT_1433508e0;
@@ -249,7 +249,7 @@ void BSMusicManager::Update() {
             void** slotRef = currentSlot;  // src: GUESS (low)
             curState->flags = curState->flags & 0xFFFFFFEF;
             try {
-                sub_1411b4de0((char*)queueSlot, &slotRef);
+                BSTPriorityQueue_Remove((char*)queueSlot, &slotRef);
             } catch (...) { throw; }
             *currentSlot = off_1420D3CB0;
         } else if (stateKind == 0) {
@@ -277,7 +277,7 @@ void BSMusicManager::Update() {
             void** slotRefNext = currentSlot;  // src: GUESS (low)
             nextState->unk08 = nextFlags & 0xFFFFFFEF;
             try {
-                sub_1411b4de0((char*)queueSlot, &slotRefNext);
+                BSTPriorityQueue_Remove((char*)queueSlot, &slotRefNext);
             } catch (...) { throw; }
         }
     }
@@ -357,7 +357,7 @@ BSEventNotifyControl BSMusicManager::ProcessEvent(BSMusicEvent* msg__p) {
             } else {
                 ((BSIMusicType*)item)->DoFinish(true);  // class: RECORDED (receiver seen in the original game)
                 void* msgPtr = msg;  // src: GUESS (medium) (address of msg passed by reference)
-                sub_1411b4de0((char*)&this->musicQueue, reinterpret_cast<void***>(&msgPtr));
+                BSTPriorityQueue_Remove((char*)&this->musicQueue, reinterpret_cast<void***>(&msgPtr));
             }
         }
     } else if (type == 3) {

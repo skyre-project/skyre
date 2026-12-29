@@ -70,7 +70,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" char DAT_142077698[];
 extern "C" long long BSScatterTable_FindKeyOrFreeSlot(void*, void*, void*);  // 14020cde0
 extern "C" void* BSResource_EntryDB_FindOrCreateEntry_0b450(void*, void*);  // 14020b450
-extern "C" char* sub_140ec7ef0(void*);
+extern "C" char* BSResource_ScopedGlobalRef_ctor(void*);  // 140ec7ef0
 extern "C" bool BSResource_BPlusTree_Cursor_RefreshEntry(BPlusTreeCursorState*, void*, void*);  // 140ec8700
 extern "C" void BSResource_CreateEntryStream(BPlusTreeCursorState*, void*, void*, void*);  // 140ec87d0
 extern "C" void sub_140eca220(void*);
@@ -114,7 +114,7 @@ extern "C" bool sub_14020bd20(Struct_14020b970* cacheBase /* src: GUESS (medium)
             BPlusTreeCursorState* loaderBase = (BPlusTreeCursorState*)(loaderObj + 8);  // src: GUESS (medium)
             char unusedOut[8];  // src: GUESS (low)
             Struct_14020bd20_loaderEntry* loaderEntry;  // src: GUESS (low)
-            sub_140ec7ef0(loaderObj);
+            BSResource_ScopedGlobalRef_ctor(loaderObj);
             loaderEntry = (Struct_14020bd20_loaderEntry*)result;
             char loaded = BSResource_BPlusTree_Cursor_RefreshEntry(loaderBase, key, &loaderEntry);  // src: GUESS (medium)
             if (loaded != 0) {

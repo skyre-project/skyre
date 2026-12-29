@@ -55,9 +55,9 @@ struct Struct_140bea760_slot {
 };
 static_assert(sizeof(Struct_140bea760_slot) == 0x10, "Struct_140bea760_slot layout");
 }
-extern "C" bool sub_140be9b10(void* self);
+extern "C" bool BSAnimationSetRequest_IsCompleted(void* self);  // 140be9b10
 extern "C" void BSTArray_AppendRefcounted(void* arr, void* src);  // 140beb3b0
-extern "C" void sub_140bebc80(void* p);
+extern "C" void BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(void* p);  // 140bebc80
 extern "C" void MemSwapViaTemp(void* a, void* b, void* c, unsigned int n);  // 140ce0f40
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
@@ -80,21 +80,21 @@ extern "C" unsigned char sub_140bea760(Struct_140bea760_entries* entries /* src:
         base = entries->unk00;
         offset = 0x10LL * idx;
         object = ((Struct_140bea760_unk00*)((char*)entries->unk00 + offset))->unk08;
-        if (!object || !sub_140be9b10((char*)object)) {
+        if (!object || !BSAnimationSetRequest_IsCompleted((char*)object)) {
             endIdx = entries->unk10;
             goto LABEL_27;
         }
         BSTArray_AppendRefcounted((long long*)(*releaseArg), (long long*)(offset + base + 8));
         last = (unsigned)(entries->unk10 - 1);
         if (idx == (unsigned)last) {
-            sub_140bebc80((char*)(((Struct_140bea760_unk00_el*)entries->unk00)[last].unk08));
+            BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release((char*)(((Struct_140bea760_unk00_el*)entries->unk00)[last].unk08));
             idx = --entries->unk10;
             removed = 1;
             endIdx = idx;
             goto LABEL_27;
         }
         MemSwapViaTemp((void*)(entries->unk00 + offset), (void*)&((Struct_140bea760_unk00_el*)entries->unk00)[(unsigned)last], tmp, 0x10u);
-        sub_140bebc80((char*)(((Struct_140bea760_unk00_el*)entries->unk00)[(unsigned)(entries->unk10 - 1)].unk08));
+        BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release((char*)(((Struct_140bea760_unk00_el*)entries->unk00)[(unsigned)(entries->unk10 - 1)].unk08));
         newCount = entries->unk10 - 1;
         entries->unk10 = newCount;
         hole = idx;

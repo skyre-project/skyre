@@ -62,8 +62,8 @@ struct Struct_1402178d0_self {
 };
 static_assert(sizeof(Struct_1402178d0_self) == 0x78, "Struct_1402178d0_self layout");
 }
-extern "C" void sub_14020c650(void* node);
-extern "C" void Free_e3eb0(void* unused, void* p);
+extern "C" void BSModelDB_ReleaseEntry(void* node);  // 14020c650
+extern "C" void Free_e3eb0(void* unused, void* p);  // 140ce3eb0
 namespace {
 // Struct_140217a50_newAux: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140217a50_newAux {
@@ -154,7 +154,7 @@ void BIPOBJECT::Clear() {
     Struct_140152b50* pooledNodeAt70 = (Struct_140152b50*)self->unk70;  // src: GUESS (medium)
     if (pooledNodeAt70) {
         self->unk70 = 0;
-        sub_14020c650(pooledNodeAt70);
+        BSModelDB_ReleaseEntry(pooledNodeAt70);
     }
 
     // embedded chunked deque at +0x28
@@ -162,7 +162,7 @@ void BIPOBJECT::Clear() {
     Struct_140218000* cursor;  // src: GUESS (low)
     if (deque->unk30 != 0) {
         do {
-            sub_14020c650(*(char**)deque->unk28);
+            BSModelDB_ReleaseEntry(*(char**)deque->unk28);
             Struct_140218000* block = deque->unk00;  // src: GUESS (medium)
             *(char**)&deque->unk28 += 8;
             if ((unsigned long long)deque->unk28 < (unsigned long long)&*(void**)&block->unk80) {
@@ -259,10 +259,10 @@ void* BIPOBJECT::sub_140217a50(long long* src /* src: GUESS (high) */) {
     if (newSp != oldSp) {
         tmpSp = 0;
         ((Struct_140217a50_dst*)dst)->unk70 = (long long)newSp;
-        sub_14020c650(oldSp);
+        BSModelDB_ReleaseEntry(oldSp);
     }
-    sub_14020c650(tmpSp);
-    sub_14020c650(0);
+    BSModelDB_ReleaseEntry(tmpSp);
+    BSModelDB_ReleaseEntry(0);
     sub_14021e5e0(src + 5, dst + 5);
     return dst;
 }

@@ -462,7 +462,7 @@ extern "C" float DAT_1420bb860;
 extern "C" char DAT_14197ee58[];
 extern "C" char DAT_1419350d0[];
 extern "C" long long sub_140972110(long long* fixedStr /* src: GUESS (low) BSFixedString* argument */);
-extern "C" void sub_1409723f0(void* menuArray /* src: GUESS (low) MenuArray* */, void* callback /* src: GUESS (low) */);
+extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_723f0(void* menuArray /* src: GUESS (low) MenuArray* */, void* callback /* src: GUESS (low) */);  // 1409723f0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 namespace {
 // the whole event is one stack record (retail rsp+0x28..0x58): the string and the two fields behind it travel with it
@@ -493,7 +493,7 @@ static_assert(sizeof(Struct_14096c020_material) == 0xA8, "Struct_14096c020_mater
 struct ScrapArray;
 struct Obj;
 extern "C" char DAT_1433d49d8[];
-extern "C" void sub_1403c39c0(TESNPC* param_1, void** param_2, void* param_3, void* param_4);
+extern "C" void TESNPC_GenerateFlattenedHeadPartArray(TESNPC* param_1, void** param_2, void* param_3, void* param_4);  // 1403c39c0
 extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
@@ -520,8 +520,8 @@ extern "C" void Actor_GetSex(char* a);  // 140675bc0
 extern "C" float sub_1403bf300(char* handle /* src: GUESS (low) */, char* index /* src: GUESS (low) */);
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void TESNPC_SetFaceMorphValue(char* owner /* src: GUESS (low) */, int recordIdx /* src: GUESS (medium) */, float value /* src: GUESS (medium) */);  // 1403bf230
-extern "C" char* sub_1403bf460(int recordIdx /* src: GUESS (medium) */, float amount /* src: GUESS (low) */);
-extern "C" long long sub_1404329a0(Struct_140376100* ctx, BSFaceGenNiNode* ownerRef, TESNPC* target, char* extra, float scale);
+extern "C" char* TESNPC_GetMorphNameForSlider(int recordIdx /* src: GUESS (medium) */, float amount /* src: GUESS (low) */);  // 1403bf460
+extern "C" long long BSFaceGenManager_ApplyCharGenMorphToHead_329a0(Struct_140376100* ctx, BSFaceGenNiNode* ownerRef, TESNPC* target, char* extra, float scale);  // 1404329a0
 extern "C" char* DAT_14219e5e0;
 namespace {
 __forceinline float absf(float x /* src: GUESS (high) */) {
@@ -956,7 +956,7 @@ extern "C" char DAT_1432584a0[];
 extern "C" void RaceSexMenu_PrecacheHeadPartData(BGSHeadPart* a);  // 14096a860
 extern "C" void sub_140972500(BGSHeadPart* a, void* b);
 extern "C" void PreloadTextureStreams();  // 140971a80
-extern "C" void sub_140971ca0(char a);
+extern "C" void QueueSlotMeshesForPreload(char a);  // 140971ca0
 
 // sub_14096af50  name: RaceSexMenu::ShowTextEntryField  // src: LE_MAP (?ShowTextEntryField@RaceSexMenu@@QAEXXZ, matched by unique string "ShowTextEntryField")
 // Dispatches ShowTextEntry and ShowTextEntryField Scaleform responses
@@ -985,7 +985,7 @@ void** RaceSexMenu::AllowHeadTracking() {
     BSAnimationGraphManager* refObj = 0;  // src: GUESS (medium) out-param of manager query, refcounted [retyped refObj -> BSAnimationGraphManager: GUESS (confidence: medium), read off the code]
     IAnimationGraphManagerHolder* graphMgr = &static_cast<IAnimationGraphManagerHolder&>(*g_pPlayer);  // src: GUESS (medium) manager sub-object
     if (graphMgr->GetAnimationGraphManagerImpl(&refObj)) {
-        sub_1409723f0(refObj, (void*)sub_140972110);
+        BSAnimationGraphManager_ForEachAnimationGraph_723f0(refObj, (void*)sub_140972110);
     }
     g_pPlayer->actorState2.weaponState |= 8u;
     (*(IAnimationGraphManagerHolder_vtbl**)(graphMgr))->GetGraphVariableImpl1(graphMgr, strLookAtOnGainC, &this->lookAtOnGain);
@@ -1024,7 +1024,7 @@ void RaceSexMenu::OnFaceDetailsChanged(BGSTextureSet* name /* src: GUESS (medium
     TailGuard guard = {scrapHeap, scrapCount};  // src: GUESS (medium)
     BSTArrayBase_ctor((char*)scrapCount);
     TESNPC* geomRoot = (TESNPC*)Actor_GetActorBase((char*)g_pPlayer);  // src: GUESS (low)
-    sub_1403c39c0(geomRoot, (void**)scrapHeap, 0, 0);
+    TESNPC_GenerateFlattenedHeadPartArray(geomRoot, (void**)scrapHeap, 0, 0);
     unsigned i = 0;  // src: GUESS (low)
     Struct_14096c020_entry* entry = 0;  // src: GUESS (medium)
     int matched = 0;  // src: GUESS (medium)
@@ -1135,8 +1135,8 @@ void RaceSexMenu::SetOptionSliderValue(float value /* src: GUESS (medium) */, un
     float current = sub_1403bf300((char*)handleB, (char*)(uintptr_t)(unsigned)recordIndex);  // src: GUESS (medium)
     if (current == floatMax)
         current = 0.0f;
-    char* labelForInput = sub_1403bf460(recordIndex, value);  // src: GUESS (low)
-    char* labelForValue = sub_1403bf460(recordIndex, current);  // src: GUESS (low)
+    char* labelForInput = TESNPC_GetMorphNameForSlider(recordIndex, value);  // src: GUESS (low)
+    char* labelForValue = TESNPC_GetMorphNameForSlider(recordIndex, current);  // src: GUESS (low)
     Str inputLabel(labelForInput);  // src: GUESS (low)
     Str valueLabel(labelForValue);  // src: GUESS (low)
     if (value < 0.0f) {
@@ -1145,18 +1145,18 @@ void RaceSexMenu::SetOptionSliderValue(float value /* src: GUESS (medium) */, un
         goto L5;
     }
     if (value <= 0.0f) {
-        sub_1404329a0((Struct_140376100*)BSFaceGenManager_pInstance, subject, handleA, valueLabel.d, -absf(current));
+        BSFaceGenManager_ApplyCharGenMorphToHead_329a0((Struct_140376100*)BSFaceGenManager_pInstance, subject, handleA, valueLabel.d, -absf(current));
         goto L12;
     }
     if (current < 0.0f) {
     L5:
-        sub_1404329a0((Struct_140376100*)BSFaceGenManager_pInstance, subject, handleA, valueLabel.d, -absf(current));
+        BSFaceGenManager_ApplyCharGenMorphToHead_329a0((Struct_140376100*)BSFaceGenManager_pInstance, subject, handleA, valueLabel.d, -absf(current));
         current = 0.0f;
     }
 L6:
     delta = absf(value) - absf(current);
     if (absf(delta) > 0.01f)
-        sub_1404329a0((Struct_140376100*)BSFaceGenManager_pInstance, subject, handleA, inputLabel.d, delta);
+        BSFaceGenManager_ApplyCharGenMorphToHead_329a0((Struct_140376100*)BSFaceGenManager_pInstance, subject, handleA, inputLabel.d, delta);
 L12:
     TESNPC_SetFaceMorphValue((char*)((unsigned long long (*)(char* owner /* src: GUESS (low) */))Actor_GetActorBase)((char*)g_pPlayer), recordIndex, value);
     ((Struct_14096c5e0_recordOffset*)((char*)(chainPtr((char*)this)) + recordOffset))->unk130 = value;
@@ -1193,7 +1193,7 @@ void RaceSexMenu::ChangePreset(int value /* src: GUESS (low) */, unsigned int in
     if (changed2) {
         Struct_140376100* fmt = (Struct_140376100*)BSFaceGenManager_pInstance;  // src: GUESS (low)
         TESNPC* ctx = (TESNPC*)Actor_GetActorBase((char*)g_pPlayer);  // src: GUESS (low)
-        sub_1404329a0(fmt, prefix, ctx, (char*)&str2, kFloat_Neg1);
+        BSFaceGenManager_ApplyCharGenMorphToHead_329a0(fmt, prefix, ctx, (char*)&str2, kFloat_Neg1);
     }
     defaultStr = BSFixedString_ctor_b0f90((char**)scratch, str_Default);
     bool changed1 = str1 != *defaultStr;  // src: GUESS (low)
@@ -1201,7 +1201,7 @@ void RaceSexMenu::ChangePreset(int value /* src: GUESS (low) */, unsigned int in
     if (changed1) {
         Struct_140376100* fmt1 = (Struct_140376100*)BSFaceGenManager_pInstance;  // src: GUESS (low)
         TESNPC* ctx1 = (TESNPC*)Actor_GetActorBase((char*)g_pPlayer);  // src: GUESS (low)
-        sub_1404329a0(fmt1, prefix, ctx1, (char*)&str1, kFloat_1_copy10);
+        BSFaceGenManager_ApplyCharGenMorphToHead_329a0(fmt1, prefix, ctx1, (char*)&str1, kFloat_1_copy10);
     }
     TESNPC* slotRecord = (TESNPC*)Actor_GetActorBase((char*)g_pPlayer);  // src: GUESS (low)
     TESNPC_SetMorphPreset(slotRecord, formId, value);
@@ -2048,8 +2048,8 @@ void RaceSexMenu::RefreshHeadParts() {
                     ++it;
                 }
                 PreloadTextureStreams();
-                sub_140971ca0(false);
-                sub_140971ca0(true);
+                QueueSlotMeshesForPreload(false);
+                QueueSlotMeshesForPreload(true);
             }
         }
     }

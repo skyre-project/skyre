@@ -1,4 +1,4 @@
-// name: MainMenu::TryLoadBackgroundMovie  // src: GUESS (confidence: low) (state byte at +0x48 gates a one-time resource load via a global flag; return value reflects load suc)
+// name: Upsell::IsAvailable  // src: GUESS (confidence: medium) (true while bUpsellOwned is unset and the content is missing; callers use callbacks taking Upsell::UpsellResult)
 #include "types/MainMenu.h"
 #include "global_names.h"  // global names
 
@@ -6,7 +6,7 @@
 struct Opaque_140611be0_resource;
 
 extern "C" void* GetGlobal_74ef0();  // 141274ef0
-extern "C" char UIManager_IsMenuNameRegistered(void* a, const char* b);  // 1406101c0
+extern "C" char OwnedContent_IsOwned(void* a, const char* b);  // 1406101c0
 extern "C" char DAT_1420b5270[];
 extern "C" void* DAT_143220e70;
 
@@ -17,7 +17,7 @@ extern "C" bool sub_140611be0(char* base /* byte view for the state byte at +0x4
             base[0x48] = 1;
         } else {
             const char* name = (const char*)GetGlobal_74ef0();  // src: GUESS (low)
-            base[0x48] = UIManager_IsMenuNameRegistered(g_InitGlobalManager_ptr, name);
+            base[0x48] = OwnedContent_IsOwned(g_InitGlobalManager_ptr, name);
             if (base[0x48])
                 bUpsellOwned_General[0] = 1;
         }

@@ -33,7 +33,7 @@ struct hkbBehaviorClient : public hkReferencedObject, public hkRemoteObjectClien
 
 
     // ---- class methods ----
-    SKD_METHOD void* FindElemByKeyAtOffset70(void* key__p); // sub_141104fb0
+    SKD_METHOD void* getCharacterStateById(void* key__p); // sub_141104fb0
     SKD_METHOD void receiveObjectCallback_141105490(void* object__p, void* klass); // sub_141105490
 };
 

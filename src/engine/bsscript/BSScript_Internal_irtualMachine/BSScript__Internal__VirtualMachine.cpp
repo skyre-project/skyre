@@ -1780,7 +1780,7 @@ struct TagScope_1414b5820 {
     ~TagScope_1414b5820() { *slot = old; }
 };
 }
-extern "C" void* sub_14148f060(void* a, void** b, void* c, int d);
+extern "C" void* BSScript_Object_ctor(void* a, void** b, void* c, int d);  // 14148f060
 extern "C" void BSScript_Object_Construct(void* p);  // 14148f420
 namespace {
 struct TagScope_1414b5e10 {
@@ -1913,8 +1913,8 @@ struct TagScope_1414b7d10 {
     }
 };
 }
-extern "C" void sub_1414c4f10(char* self, void (*clearEntry)(char*, char*), bool a3);
-extern "C" void sub_1414c4ff0(char* table, void (*clearFn)(char*, void**), bool a3);
+extern "C" void BSTScatterTableBase_KillTable_c4f10(char* self, void (*clearEntry)(char*, char*), bool a3);  // 1414c4f10
+extern "C" void BSTScatterTableBase_KillTable_c4ff0(char* table, void (*clearFn)(char*, void**), bool a3);  // 1414c4ff0
 extern "C" void EmptyFunction_ca950(char*, char*);  // 1414ca950
 extern "C" void EmptyFunction_ca960(char*, void**);  // 1414ca960
 namespace {
@@ -1962,7 +1962,7 @@ struct TagScope_1414b8eb0 {
 };
 }
 extern "C" unsigned int sub_1414c3070(void* a1, __int64* a2);
-extern "C" unsigned char sub_1414c8db0(char* a1, unsigned* a2);
+extern "C" unsigned char BSTBTree_Insert(char* a1, unsigned* a2);  // 1414c8db0
 extern "C" void BSScript_Stack_DumpDebugInfo_a0170(void* a1, void* a2, void* a3);  // 1414a0170
 extern "C" unsigned char BTree_ContainsKey(char* a1, unsigned* a2);  // 1414ca5b0
 extern "C" void BSScript_Stack_DumpDebugInfo_9fc70(void* a1, void* a2);  // 14149fc70
@@ -3945,7 +3945,7 @@ unsigned int BSScript__Internal__VirtualMachine::CreateObject(void* request /* s
         ScriptObjectHandleEntry* mem = (ScriptObjectHandleEntry*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, ((unsigned long long)count + 3) << 4, 0, false);  // src: GUESS (low)
         handles[2] = mem;
         if (mem)
-            built = sub_14148f060(mem, handles, self->handlePolicy, flags);
+            built = BSScript_Object_ctor(mem, handles, self->handlePolicy, flags);
         Opaque_1414b5e10_prev* prevOut = (Opaque_1414b5e10_prev*)*outObj;  // src: GUESS (medium)
         if (built != prevOut) {
             if (built)
@@ -4266,8 +4266,8 @@ void BSScript__Internal__VirtualMachine::ResetState() {
     SKD_FN(1414b7d90);
     TagScope_1414b7d90 tag(0x14);  // src: GUESS (medium) alloc tag held for the reset
     SpinLockGuard_1414b7d90 lockGuard((unsigned*)(((char*)this) + 0x9428));  // src: GUESS (medium) guards the reset
-    sub_1414c4ff0((char*)&this->objectsAwaitingReset.size, EmptyFunction_ca960, true);
-    sub_1414c4f10((char*)&this->objectTable.allocPad, EmptyFunction_ca950, true);
+    BSTScatterTableBase_KillTable_c4ff0((char*)&this->objectsAwaitingReset.size, EmptyFunction_ca960, true);
+    BSTScatterTableBase_KillTable_c4f10((char*)&this->objectTable.allocPad, EmptyFunction_ca950, true);
     BSScript_Internal_VirtualMachine_ProcessArrayCleanup(((char*)this) - 0x18, 0.0f);
 }
 
@@ -4485,7 +4485,7 @@ void BSScript__Internal__VirtualMachine::PurgeUnreferencedHandles() {
                 Struct_1414b8fa0_p* p = i->ptr;  // src: GUESS (medium) referenced object
                 if (p->unk58 == 0) {
                     unsigned int id = p->unk80;  // src: GUESS (medium) object ID
-                    sub_1414c8db0((char*)&setObj, &id);
+                    BSTBTree_Insert((char*)&setObj, &id);
                     BSScript_Stack_DumpDebugInfo_a0170(i->ptr, &i->val, ctx);
                 }
             }
@@ -4500,7 +4500,7 @@ void BSScript__Internal__VirtualMachine::PurgeUnreferencedHandles() {
             for (; cur != end; ++cur) {
                 if (cur->state == 1 && cur->ptr->unk58 == 0) {
                     unsigned int id = cur->ptr->unk80;  // src: GUESS (medium) object ID
-                    sub_1414c8db0((char*)&setObj, &id);
+                    BSTBTree_Insert((char*)&setObj, &id);
                     BSScript_Stack_DumpDebugInfo_a0170(cur->ptr, &cur->val, ctx);
                 }
             }
@@ -4518,7 +4518,7 @@ void BSScript__Internal__VirtualMachine::PurgeUnreferencedHandles() {
             for (; cur != end; ++cur) {
                 if (cur->ptr->unk58 == 0) {
                     unsigned int id = cur->ptr->unk80;  // src: GUESS (medium) object ID
-                    sub_1414c8db0((char*)&setObj, &id);
+                    BSTBTree_Insert((char*)&setObj, &id);
                     BSScript_Stack_DumpDebugInfo_a0170(cur->ptr, &cur->val, ctx);
                 }
             }
@@ -4533,7 +4533,7 @@ void BSScript__Internal__VirtualMachine::PurgeUnreferencedHandles() {
             for (; cur != end; ++cur) {
                 if (cur->ptr->unk58 == 0) {
                     unsigned int id = cur->ptr->unk80;  // src: GUESS (medium) object ID
-                    sub_1414c8db0((char*)&setObj, &id);
+                    BSTBTree_Insert((char*)&setObj, &id);
                     BSScript_Stack_DumpDebugInfo_a0170(cur->ptr, &cur->val, ctx);
                 }
             }

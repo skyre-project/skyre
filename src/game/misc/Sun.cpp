@@ -258,7 +258,7 @@ struct Obj;
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" Node* NiNode_Ctor(Node* self, unsigned short n);  // 140ee1940
 extern "C" void NiNode_AttachChild(char* self, Obj* child, bool firstAvail);  // 140ee1b00
-extern "C" void* sub_140efb480(void** self, unsigned n, int a3);
+extern "C" void* NiGeometryData_AllocateVertices(void** self, unsigned n, int a3);  // 140efb480
 extern "C" void** sub_140efb4f0(void** a1, int a2, unsigned int a3);
 extern "C" void** NiGeometryData_AllocateColors(void** a1, int a2, unsigned a3);  // 140efb560
 extern "C" void* NiGeometryData_AllocateTextures(void** self, unsigned n, int a3);  // 140efb5f0
@@ -605,7 +605,7 @@ void Sun::Init(NiNode* root /* src: COMMONLIB (Init parameter a_root) */) {
     Opaque_14041b290_colorBuf1* colorBuf1;  // src: GUESS (low)
 
     // Sun base quad vertices (+/- sunBaseSize corners).
-    float* sunBaseVerts = *(float**)sub_140efb480((void**)&vertBuf0, 4, 4);  // src: GUESS (medium)
+    float* sunBaseVerts = *(float**)NiGeometryData_AllocateVertices((void**)&vertBuf0, 4, 4);  // src: GUESS (medium)
     float negOne = kFloat_Neg1;  // src: GUESS (medium)
     float sunBaseSize = fSunBaseSize_Weather;  // src: GUESS (low)
     sunBaseVerts[0] = sunBaseSize * negOne;
@@ -640,7 +640,7 @@ void Sun::Init(NiNode* root /* src: COMMONLIB (Init parameter a_root) */) {
     sunBaseUVs[11] = g_HighProcessData_ctor_float_2;
 
     // Glare quad vertices (+/- glareSize corners).
-    float* glareVerts = *(float**)sub_140efb480((void**)&boundsBuf0, 4, 4);  // src: GUESS (medium)
+    float* glareVerts = *(float**)NiGeometryData_AllocateVertices((void**)&boundsBuf0, 4, 4);  // src: GUESS (medium)
     float glareSize = fSunGlareSize_Weather;  // src: GUESS (low)
     glareVerts[0] = glareSize * negOne;
     glareVerts[1] = glareSize;

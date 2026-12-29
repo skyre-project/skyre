@@ -82,7 +82,7 @@ struct ArrData {
     int capAndFlags;
 };
 
-extern "C" void sub_140b3b520(void* a1);
+extern "C" void hkpCollidable_BoundingVolumeData_ctor(void* a1);  // 140b3b520
 extern "C" char* hkpListShape_ctor_3ffa0(char* a1, char* a2, int a3, int a4);  // 140b3ffa0
 extern "C" unsigned int* hkpCollectionCollectionAgent3_process_postMidphase(void** a1, unsigned int* a2, void* a3, void* a4);  // 140c33050
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
@@ -182,7 +182,7 @@ extern "C" unsigned int* sub_140c34350(Struct_140c34350_a1* a1, unsigned int* a2
     node.f2c = 0;
     node.f2a = 0xFF;
 
-    sub_140b3b520(node.f30);
+    hkpCollidable_BoundingVolumeData_ctor(node.f30);
     node.f68 = kFloat_Neg1;
     node.f29 = (uintptr_t)&node - (uintptr_t)&node.f24;
     node.f21 = 8;

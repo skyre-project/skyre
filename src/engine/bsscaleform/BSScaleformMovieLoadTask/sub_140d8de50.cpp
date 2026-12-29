@@ -1,4 +1,4 @@
-// name: ReleaseRecordArray  // src: GUESS (confidence: low) (walks 0x40-byte records backwards releasing tagged refcounts, then frees the buffer via manager vfun)
+// name: GArray<GFxStyledText::HTMLImageTagInfo>::~GArray  // src: GUESS (confidence: medium) (destroys 0x40-byte records of image description and two strings, filled by ParseHtml, then frees the buffer)
 #include <intrin.h>
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names

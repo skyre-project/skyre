@@ -1,4 +1,4 @@
-// name: bnet::Catalog::Price::~Price  // src: GUESS (confidence: medium) (frees the strings at +0x68 and +0x30 and further ones)
+// name: bnet::Catalog::CurrencyInfo::~CurrencyInfo  // src: GUESS (confidence: medium) (frees the strings of a currency record; the destructor of Price is 14126ef60)
 #include <windows.h>
 #include "global_names.h"  // global names
 

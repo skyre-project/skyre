@@ -68,7 +68,7 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" unsigned long long* GASValueProperty_delete_27890(void* a1, unsigned long long* a2, char** a3);  // 140d27890
 extern "C" void* GFxMovieRoot_ActionQueueType_InsertEntry(char* a1, int a2);  // 140d4aca0
-extern "C" bool sub_140d63150(char* a1, void* a2, unsigned int a3);
+extern "C" bool GFxMovieRoot_IsKeyboardFocused(char* a1, void* a2, unsigned int a3);  // 140d63150
 
 extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* object /* src: GUESS (low) */, uint32_t* a3) {
     Struct_140dd9260_v6* v6 = (Struct_140dd9260_v6*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetASEnvironment_1C)((char*)self);
@@ -85,7 +85,7 @@ extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* obj
             if ((*(bool (**)(char*, char*, unsigned long long*, char*))(*(uint64_t*)subObj + 0x58))(
                     subObj, (char*)&v6->unkF0, (unsigned long long*)&v39, buffer)) {
                 if (v6->unkF8 >= 6u &&
-                    sub_140d63150((char*)v7, self, (uint32_t)(int32_t)(int8_t)object->unk0B)) {
+                    GFxMovieRoot_IsKeyboardFocused((char*)v7, self, (uint32_t)(int32_t)(int8_t)object->unk0B)) {
                     Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&v7->unk2510, 4);
                     if (actionEntry) {
                         __m128i v11 = _mm_loadu_si128((const __m128i*)object);
@@ -118,7 +118,7 @@ extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* obj
             if (((bool (*)(char*, EventObj*))((const GFxButtonCharacter_vtbl*)self->__vftable)->OnButtonEvent)((char*)self, &ev1))
                 *a3 |= 0x10000u;
         }
-        if (sub_140d63150((char*)v7, self, (uint32_t)(int32_t)(int8_t)object->unk0B)) {
+        if (GFxMovieRoot_IsKeyboardFocused((char*)v7, self, (uint32_t)(int32_t)(int8_t)object->unk0B)) {
             uint16_t unk08 = object->unk08;
             if (unk08 == 0xD || unk08 == 0x20) {
                 bool proceed = ((bool (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->IsFocusRectEnabled)((char*)self);

@@ -7,7 +7,7 @@
 struct SkyrimVM;
 extern "C" char DAT_14199c040[];
 extern "C" SkyrimVM* DAT_1421a36e0;
-extern "C" int sub_1409da820(void* a, void* b, TESForm* c);
+extern "C" int SkyrimVM_RemoveInventoryEventFilter(void* a, void* b, TESForm* c);  // 1409da820
 
 extern "C" int sub_140a1b740(BSScript__Internal__VirtualMachine* self /* src: GUESS (high) */, unsigned filterId /* src: GUESS (low) */, BGSRefAlias* filter /* src: GUESS (low) */, TESForm* event /* src: GUESS (low) */) {
     // Without an event pointer, fall back to the base vtable call (slot 0x10) with a fixed mode of 2.
@@ -16,5 +16,5 @@ extern "C" int sub_140a1b740(BSScript__Internal__VirtualMachine* self /* src: GU
     }
     void* owner /* src: GUESS (low) */ = self->GetObjectHandlePolicy1();
     void* list /* src: GUESS (low) */ = (*(void* (**)(void*, unsigned, void*))(*(char**)owner + 0x20))(owner, 0x8c, filter);
-    return sub_1409da820(GameVM_pInstance, list, event);
+    return SkyrimVM_RemoveInventoryEventFilter(GameVM_pInstance, list, event);
 }

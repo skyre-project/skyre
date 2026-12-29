@@ -23,8 +23,8 @@ struct AiFormulas {
     static SKD_METHOD float GetFollowRadiusStartMoving(float baseRadius /* src: GUESS (high) */); // sub_14041d510
     static SKD_METHOD float GetFollowRadiusWalk(float scale /* src: GUESS (low) */); // sub_14041d550
     static SKD_METHOD float ComputeRandomSandboxSubProcessDuration(float scale /* src: GUESS (low) */, int idx /* src: GUESS (medium) */); // sub_14041dae0
-    static SKD_METHOD float AVDeriveRegenRate(char* subobjectPtr /* src: GUESS (medium) */, int key /* src: GUESS (medium) */); // sub_14041db80
+    static SKD_METHOD float AVDeriveRegenRate_1db80(char* subobjectPtr /* src: GUESS (medium) */, int key /* src: GUESS (medium) */); // sub_14041db80
     static SKD_METHOD float GetFollowRadiusMatchSpeed(float delta /* src: GUESS (low) */); // sub_14041d530
     static SKD_METHOD float GetIndexedFloatSetting(int settingIndex /* src: GUESS (high) */); // sub_14041d480
-    static SKD_METHOD float ComputeScaledOrOffsetMax(float base /* src: GUESS (medium) */); // sub_14041d4d0
+    static SKD_METHOD float GetFollowRadiusStop(float base /* src: GUESS (medium) */); // sub_14041d4d0
 };

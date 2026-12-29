@@ -56,7 +56,7 @@ extern "C" unsigned long long ItemChange_AddExtraDataHead(Q a0, Q a1, Q a2);  //
 extern "C" short ExtraDataList_GetCount_648f0(Q a0);  // 1401648f0
 extern "C" unsigned long long InventoryEntryData_SetCountDelta(Q a0, Q a1);  // 14022a560
 extern "C" unsigned long long InventoryChanges_AddChangeItem(Q a0, Q a1, Q a2);  // 14022cd20
-extern "C" long long ExtraDataList_GetSeedIndex(Q a0);  // 140164c20
+extern "C" long long ExtraDataList_GetInventoryChanges(Q a0);  // 140164c20
 extern "C" unsigned long long InventoryChanges_CreateCopyofList(Q a0, Q a1, Q a2, Q a3);  // 14023d080
 extern "C" TESDataHandler* DAT_14219ded8;
 namespace {
@@ -101,7 +101,7 @@ struct Lk_1402ff140 {
 }
 struct Actor;
 struct BGSScene;
-extern "C" void sub_1403a8980(BGSScene* r, Actor* self, unsigned int arg);
+extern "C" void BGSScene_SetCurrentActionComplete(BGSScene* r, Actor* self, unsigned int arg);  // 1403a8980
 
 // sub_1402e6f80  name: TESObjectREFR::SetScale  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_1402e6f80 -- set a percent-style value (clamped 1..1000 hundredths) on an actor-ish object and push it to the
@@ -276,5 +276,5 @@ void TESObjectREFR::SetCurrentSceneActionComplete(int aeType /* name src: FO4_PD
     Actor* self = (Actor*)this;
     // vtable slot 0x250 (/* 04A */ GetCurrentScene) returns a follow-up object; forward only when it exists
     BGSScene* handler = self->GetCurrentScene();  // src: GUESS (low)
-    if (handler) sub_1403a8980(handler, self, aeType);
+    if (handler) BGSScene_SetCurrentActionComplete(handler, self, aeType);
 }

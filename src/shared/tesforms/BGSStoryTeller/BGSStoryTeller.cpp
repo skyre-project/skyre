@@ -96,13 +96,13 @@ extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
 extern "C" void TESQuest_ClearPartialQuestData();  // 1403d2ec0
 extern "C" unsigned char TESQuest_FillAliases(char* a1, int a2, long long* a3, bool* a4);  // 1403d3d10
-extern "C" int sub_1403dfc60(char* a1, void* a2);
-extern "C" long long sub_140532790(long long a1, int* a2);
+extern "C" int BSTEventSource_TESQuestStartStopEvent_Notify(char* a1, void* a2);  // 1403dfc60
+extern "C" long long BGSStoryEvent_ctor_32790(long long a1, int* a2);  // 140532790
 extern "C" char* BGSStoryEvent_QForm(char* a, char* b);  // 140532a10
 extern "C" char* BGSStoryEventManager_GetEventData(char* a, char* b);  // 1405331e0
 extern "C" void BGSStoryManager_GetQuestsForEvent(char* a1, void* a2, long long* a3, bool* a4, char* a5, char* a6, void* a7);  // 140534150
 extern "C" long long BGSStoryManager_Revert(char* self);  // 140534690
-extern "C" unsigned int sub_14053d230(char* a1, void* a2);
+extern "C" unsigned int BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Add(char* a1, void* a2);  // 14053d230
 extern "C" void sub_14053d510(void* a1, void* a2);
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
@@ -335,7 +335,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHold
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void ClearSlotArray(char* a1, bool a2);  // 14053c880
 extern "C" void sub_14053cea0(char* self) noexcept;
-extern "C" void sub_14053dfa0(char* a1, __int64 a2);
+extern "C" void BSTEventSource_TESQuestStageItemDoneEvent_RemoveEventSink(char* a1, __int64 a2);  // 14053dfa0
 extern "C" char vtbl_1418e8928[];
 extern "C" char vtbl_1418e8940[];
 namespace {
@@ -401,7 +401,7 @@ struct QuestStageSink : BaseSink {
         this->vftable = vtbl_1418e8940;
         ClearSlotArray((char*)&this->unkA8, false);
         char* mgr = (char*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) script event source holder manager
-        sub_14053dfa0(mgr + 0xAA8, (__int64)this);
+        BSTEventSource_TESQuestStageItemDoneEvent_RemoveEventSink(mgr + 0xAA8, (__int64)this);
     }
 };
 }
@@ -580,7 +580,7 @@ struct Entry_14053c370 {
 }
 // Opaque_14053bfc0_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14053bfc0_context;
-extern "C" long long sub_14053c990(void* a1, void* a2);
+extern "C" long long MenuTopicManager_AddDialogueBranchesOfQuest(void* a1, void* a2);  // 14053c990
 namespace {
 struct TagScope_14053bfc0 {
     unsigned old;
@@ -669,7 +669,7 @@ struct TimeLimit {
 __forceinline void MoveFirst(Events& from, Events& to) {
     if (!from.size)
         return;
-    sub_14053d230((char*)&to, from.data);
+    BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Add((char*)&to, from.data);
     from.RemoveFirst();
 }
 
@@ -683,7 +683,7 @@ __forceinline void PutFirstLast(Events& events) {
     BGSStoryManager_Revert(BGSStoryEventManager_pInstance);
     TESQuest_ClearPartialQuestData();
     Event first;
-    sub_140532790((long long)&first, (int*)&events.data[0]);
+    BGSStoryEvent_ctor_32790((long long)&first, (int*)&events.data[0]);
     events.RemoveFirst();
     unsigned int index;
     {
@@ -691,7 +691,7 @@ __forceinline void PutFirstLast(Events& events) {
         index = BSTArrayBase_AddUninitialized(&events.size, &adding, events.capacity, sizeof(Event));
     }
     if (index != 0xFFFFFFFF)
-        sub_140532790((long long)&events.data[index], (int*)&first);
+        BGSStoryEvent_ctor_32790((long long)&events.data[index], (int*)&first);
 }
 
 // A script has asked for a certain quest.
@@ -711,7 +711,7 @@ __forceinline void FindQuestOfScript(Event& event, TimeLimit& time, bool& isOutO
         Msg60 failed;
         failed.a = quest->formID;
         failed.b = 0x101;  // two flags; src: GUESS (low)
-        sub_1403dfc60((char*)ScriptEventSourceHolder::GetSingleton() + 0xB00, &failed);
+        BSTEventSource_TESQuestStartStopEvent_Notify((char*)ScriptEventSourceHolder::GetSingleton() + 0xB00, &failed);
     }
 }
 
@@ -930,7 +930,7 @@ __forceinline bool Start(BGSStoryTeller* teller, Quests& running, TESQuest* ques
         bool hasFailed;
     } event = {quest->formID, true, false};  // TESQuestStartStopEvent
     EnsureEventSources();
-    sub_1403dfc60(g_TESQuest_Disable_data, &event);
+    BSTEventSource_TESQuestStartStopEvent_Notify(g_TESQuest_Disable_data, &event);
     return true;
 }
 
@@ -1554,9 +1554,9 @@ void BGSStoryTeller::RemoveWaitingStageForQuest(unsigned int auiQuestID /* name 
     }
 }
 
-// sub_14053bfc0  name: BGSStoryTeller::ProcessItemArrayWithTag  // src: GUESS (confidence: low) (loops over self+0x58 array of count self+0x68, calls sub_14053c990 on two sub-objects per item under)
+// sub_14053bfc0  name: BGSStoryTeller::BuildDialogueMenuTopicArrays  // src: LE_MAP (matched by reading the code, confidence: high: takes dialogue type and branch, fills MenuTopicManager's branch arrays from the quests; LE map name)
 // sub_14053bfc0: iterate array and invoke sub_14053c990 on two sub-objects per item
-void BGSStoryTeller::ProcessItemArrayWithTag(int flags /* src: GUESS (low) */, void* context__p) {
+void BGSStoryTeller::BuildDialogueMenuTopicArrays(int flags /* src: GUESS (low) */, void* context__p) {
     SKD_FN(14053bfc0);
     Opaque_14053bfc0_context* context /* src: GUESS (low) */ = (Opaque_14053bfc0_context*)context__p;
     TagScope_14053bfc0 outerTag(0x75);  // src: GUESS (medium) (tag 0x75 held for the whole loop, restored on exit)
@@ -1574,7 +1574,7 @@ void BGSStoryTeller::ProcessItemArrayWithTag(int flags /* src: GUESS (low) */, v
                 uintptr_t off = 0;  // src: GUESS (medium) (byte offset into item's 0x120 sub-object array, step 0x30)
                 uintptr_t rem = 2;  // src: GUESS (medium) (two sub-objects per item)
                 do {
-                    sub_14053c990(item + 0x120 + off, &pair);
+                    MenuTopicManager_AddDialogueBranchesOfQuest(item + 0x120 + off, &pair);
                     off += 0x30;
                     --rem;
                 } while (rem);

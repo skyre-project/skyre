@@ -547,7 +547,7 @@ extern "C" void CombatPathingGoalPolicyFlank_assign(void* a, void* b);  // 14089
 extern "C" long long CombatPathingSearchPolicyFlank_assign(void* dstp, void* srcp);  // 14089b4b0
 extern "C" void CombatPathingGoalPolicyFindTargetLocation_LoadGame(void* a1, void* a2);  // 14085d210
 extern "C" void* CombatPathingSearchPolicyFlank_LoadGame(void* a1, BGSLoadGameBuffer* a2);  // 14089b400
-extern "C" void sub_14089c980(void* p);
+extern "C" void CombatPathingSearchPolicyFlank_dtor(void* p);  // 14089c980
 extern "C" unsigned CombatPathingGoalPolicyFlee_GetClassType(void);  // 1408a7dd0
 extern "C" unsigned CombatPathingGoalPolicyFindHideCover_StaticInit(void);  // 1408a7d40
 namespace {
@@ -561,7 +561,7 @@ struct RefObj {
     volatile long rc;
 };
 }
-extern "C" unsigned sub_1408c2230(void);
+extern "C" unsigned CombatPathingGoalPolicyExitWater_GetClassType(void);  // 1408c2230
 extern "C" unsigned CombatPathingGoalPolicyReturnToCombatArea_GetClassType(void);  // 1408c22c0
 extern "C" void* CombatPathingGoalPolicyReturnToCombatArea_assign(void* dst, void* src);  // 1408c1950
 extern "C" void sub_1408bd120(void* a, BGSLoadGameBuffer* b);
@@ -981,7 +981,7 @@ void* CombatPathingRequestGeneric::LoadGame_CombatPathingGoalPolicyFlank(BGSLoad
 // sub_140895380  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyFlank,CombatPathingSearchPolicyFlank>::`scalar deleting destructor'  // src: LE_MAP (??_G?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@@@UAEPAXI@Z, matched by vtable slot 0x0 of ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@)
 CombatPathingRequestGeneric* CombatPathingRequestGeneric::DeletingDtor_CombatPathingGoalPolicyFlank(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(140895380);
-    sub_14089c980(((Struct_140895380_this*)this)->unk150);
+    CombatPathingSearchPolicyFlank_dtor(((Struct_140895380_this*)this)->unk150);
     NiRefObject* refA = (NiRefObject*)*(volatile long**)&((Struct_140895380_this*)this)->unk148;  // src: GUESS (low)
     // refcount drop; on last release call vtable slot 1 (destroy)
     if (refA && _InterlockedExchangeAdd((volatile long*)&refA->_refCount, -1) == 1)
@@ -1199,7 +1199,7 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicyExi
     if (hasGate) {
         Struct_14088c5d0_vt* vtbl = (Struct_14088c5d0_vt*)*host;  // src: GUESS (medium)
         // sub_1408c2230 is GetCombatPathingGoalPolicyExitWaterId; its id selects the first record
-        unsigned recordId = sub_1408c2230();  // src: GUESS (medium)
+        unsigned recordId = CombatPathingGoalPolicyExitWater_GetClassType();  // src: GUESS (medium)
         Struct_1408c00a0_recA* recA = (Struct_1408c00a0_recA*)(((void* (*)(void*, unsigned int))vtbl->unk30))(host, recordId);  // src: GUESS (medium)
         if (recA) {
             // copy the 0x118..0x12C block of this into the first record

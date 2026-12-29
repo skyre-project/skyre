@@ -39,7 +39,7 @@ extern "C" char DAT_141a057b0[];
 extern "C" char DAT_141a99f18[];
 extern "C" void ReleaseRefCountedArrayEntries_f7590(void* p);  // 1411f7590
 extern "C" void ClearRefEntryArray(void* p);  // 1411f7740
-extern "C" void sub_1411f7630(void* p);
+extern "C" void BSTArray_dtor_f7630(void* p);  // 1411f7630
 extern "C" char DAT_141ac1130[];
 extern "C" char DAT_141b29888[];
 extern "C" char DAT_141b29938[];
@@ -114,7 +114,7 @@ void BSTMessageQueue::Construct_1411f5490() {
     ClearRefEntryArray(((Struct_1411f5490_this*)this)->unk10A0);
     ((Struct_1411f5490_this*)this)->unk870 = BSTMessageQueue_NiPointer_NiAVObject_vftable;
     ((Struct_1411f5490_this*)this)->unk50 = BSTMessageQueue_NiPointer_NiAVObject_vftable;
-    sub_1411f7630(((Struct_1411f5490_this*)this)->unk10);
+    BSTArray_dtor_f7630(((Struct_1411f5490_this*)this)->unk10);
 }
 
 // sub_1411f7920  name: BSTMessageQueue<NiPointer<NiAVObject> >::`scalar deleting destructor'  // src: FO4_PDB (BSTMessageQueue<NiPointer<NiAVObject> >::`scalar deleting destructor', vtable sim 0.73)

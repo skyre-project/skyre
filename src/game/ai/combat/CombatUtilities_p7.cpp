@@ -323,7 +323,7 @@ extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
 extern "C" long long BSNavmesh_ComputeTriangleZForLocation(BSNavmesh* p1, unsigned short p2, void* p3, void* p4);  // 1411e3a50
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
 extern "C" char* BSPathingLocation_ctor_b6900(void* self, void* a, void* b, unsigned short c);  // 1411b6900
-extern "C" bool sub_14086c310(void* p, void* a, void* b, void* out);
+extern "C" bool NavmeshStraightLineRayCast(void* p, void* a, void* b, void* out);  // 14086c310
 // sub_14086b1b0: classify byte at +0x1a and test a level/count field (returns bool).
 namespace {
 // Struct_14086b1b0_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -363,12 +363,12 @@ struct Struct_14086b1b0_child {
 static_assert(sizeof(Struct_14086b1b0_child) == 0x74, "Struct_14086b1b0_child layout");
 }
 
-// sub_1405691d0  name: CombatUtilities::CalculateMovementAngle  // src: FO4_PDB (?CalculateMovementAngle@CombatUtilities@@SAMAEBVNiPoint3@@00@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.6, 3.0 above the next one)
+// sub_1405691d0  name: CombatUtilities::GetCapsuleSupportPoint  // src: GUESS (confidence: medium) (computes the point of a capsule that is farthest in a direction)
 // sub_1405691d0: out = support-style point along a normalised direction. Normalises *dir (zero if
 // shorter than 1e-6); picks base = support[1..3] (+ support[4..6] when the direction faces that axis), then
 // out = base + n * support[8].
 // static
-float* CombatUtilities::CalculateMovementAngle(float* out /* src: GUESS (high) */, float* support /* src: GUESS (medium) */, float* dir /* src: GUESS (high) */) {
+float* CombatUtilities::GetCapsuleSupportPoint(float* out /* src: GUESS (high) */, float* support /* src: GUESS (medium) */, float* dir /* src: GUESS (high) */) {
     SKD_FN(1405691d0);
     float x = dir[0];  // src: GUESS (medium)
     float y = dir[1];  // src: GUESS (medium)
@@ -1247,7 +1247,7 @@ unsigned char CombatUtilities::CheckPathingLineOfSight(void* self__p, long long 
         args[0] = &start;
         args[1] = (void*)query;
         char scratch;  // src: GUESS (low)
-        unsigned char transformed = sub_14086c310(args, &scratch, &scratch, &out);  // src: GUESS (medium)
+        unsigned char transformed = NavmeshStraightLineRayCast(args, &scratch, &scratch, &out);  // src: GUESS (medium)
         if (!transformed)
             BSNavmesh_ComputeTriangleZForLocation((BSNavmesh*)out.v11, out.v12, &hitXY, &hitZ);  // src: GUESS (low)
         unsigned long long navHandle = BSNavmesh_QNavmeshInfo((char*)out.v11);  // src: GUESS (medium)

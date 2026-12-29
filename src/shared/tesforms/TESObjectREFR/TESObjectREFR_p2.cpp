@@ -540,15 +540,15 @@ struct BaseExtraList;
 struct PlayerCharacter;
 extern "C" void* DialogueItem_GetCurrentResponse(void* a);  // 1405ec790
 struct ExtraDataList;
-extern "C" void sub_14016edb0(void* a);
+extern "C" void ExtraDataList_RemoveSayToInfoExtra(void* a);  // 14016edb0
 extern "C" void* sub_14016e0c0(BaseExtraList* self);
 extern "C" void DialogueItem_RunResult(void* a, int b, unsigned);  // 1405ec7b0
-extern "C" void sub_1403a8980(void* a, void* b, int c);
+extern "C" void BGSScene_SetCurrentActionComplete(void* a, void* b, int c);  // 1403a8980
 extern "C" void MenuTopicManager_SetLastSpeaker(char* self, char* a2);  // 1405f09d0
 extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" int BSSoundHandle_GetDuration(void* o);  // 140cc9990
 extern "C" bool BSSoundHandle_IsValid(void* o);  // 140cc9730
-extern "C" void* sub_1405edf10(void* a);
+extern "C" void* MenuTopic_GetCurrentResponse(void* a);  // 1405edf10
 extern "C" void SubtitleManager_ShowSubtitle(void* a, void* b, const char* name, int c);  // 140983e80
 extern "C" void TESObjectREFR_VoiceSoundFunction(TESObjectREFR* p, void* rec, long long, long long, long long c);  // 1402dfef0
 extern "C" char DAT_14369a278[];
@@ -694,7 +694,7 @@ extern "C" void* ExtraDataList_GetWater(void* list);  // 140174040
 extern "C" void sub_1405266e0(void* p, char b);
 extern "C" void* sub_140173d00(void* list);
 extern "C" void BGSWaterCollisionManager_BGSWaterUpdateI_SetDisabled(void* p, char b);  // 140525010
-extern "C" void sub_14017fcd0(TESObjectREFR* ref, void* a, int b);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* ref, void* a, int b);  // 14017fcd0
 extern "C" void* ExtraDataList_GetAshPileRef(void* list, void* tmp);  // 1401672a0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" char ExtraDataList_GetExtraFlag(void* list, int x);  // 140172810
@@ -743,7 +743,7 @@ char BSTArrayBase_InitialReserve(void*, void*** obj, unsigned int n, unsigned in
 void** BSFixedString_ctor_b1040(void** dst, void* const* src);
 void BSFixedString_Release(void*);
 void AnimationSystemUtils_UtilsClipData_dtor(void*);
-char sub_140547910(void*, void*, unsigned, void*);
+char AnimationSystemUtils_GetClipInfoFromEvent_47910(void*, void*, unsigned, void*);
 float AnimationSystemUtils_GetAnimationEndTime(void*);
 extern "C" long long AnimationSystemUtils_GetAnimationDataAtTime(void*, float, float*, void*);  // 140547cf0
 extern char vtbl_1417efb40[];
@@ -794,7 +794,7 @@ namespace {
 struct Owner;
 }
 extern "C" unsigned int ExtraDataList_GetCount_648f0(void* self);  // 1401648f0
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" TESForm* ExtraDataList_GetLevCreaOriginalBase(void* self);  // 140169670
 extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
 extern "C" char ItemChange_GetWorn(char* self);  // 140228d30
@@ -1068,7 +1068,7 @@ extern "C" float DAT_1420a1f60;
 extern "C" float DAT_1420a15e8;
 extern "C" float sub_14041fba0(float x);
 extern "C" float CombatUtilities_GetWeaponReach(Actor* a1, void* obj);  // 140866b20
-extern "C" float sub_140261290(const BGSExplosion* p);
+extern "C" float BGSExplosion_GetOuterRadius(const BGSExplosion* p);  // 140261290
 extern "C" TESForm* MagicItem_GetAVEffect(void* obj);  // 140150aa0
 extern "C" int TESShout_GetHighestVariation(void* obj);  // 140387e20
 extern "C" void CombatUtilities_CalculateItemRanges(Actor* self, char* form, float* outFloor, float* outClamp, char* extraForm);  // 14086aca0
@@ -1328,7 +1328,7 @@ void TESObjectREFR::UpdateSoundCallBack() {
         BGSScene* o = (BGSScene*)this->GetCurrentScene();
         if (!o)
             return;
-        sub_1403a8980(o, this, 0);
+        BGSScene_SetCurrentActionComplete(o, this, 0);
         return;
     }
 
@@ -1355,7 +1355,7 @@ void TESObjectREFR::UpdateSoundCallBack() {
                 }
             }
             this->SetSayToTopic(0);
-            sub_14016edb0(&this->extraList);
+            ExtraDataList_RemoveSayToInfoExtra(&this->extraList);
             return;
         }
         DialogueItem* r = (DialogueItem*)(sub_14016e0c0((BaseExtraList*)&this->extraList));
@@ -1376,9 +1376,9 @@ void TESObjectREFR::UpdateSoundCallBack() {
         }
         BGSScene* o = (BGSScene*)this->GetCurrentScene();
         if (o)
-            sub_1403a8980(o, this, 0);
+            BGSScene_SetCurrentActionComplete(o, this, 0);
         this->SetSayToTopic(0);
-        sub_14016edb0(&this->extraList);
+        ExtraDataList_RemoveSayToInfoExtra(&this->extraList);
         SubtitleManager_HideSubtitle(SubtitleManager_pInstance, this);
         if (!MenuTopicManager_pInstance[0xb1] && ((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->unk68 == speakerHandle)
             MenuTopicManager_SetLastSpeaker(MenuTopicManager_pInstance, 0);
@@ -1403,7 +1403,7 @@ void TESObjectREFR::UpdateSoundCallBack() {
     }
 
     if (((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->unk38) {
-        DialogueSoundQueueNode* soundNode = (DialogueSoundQueueNode*)sub_1405edf10(((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->unk38);
+        DialogueSoundQueueNode* soundNode = (DialogueSoundQueueNode*)MenuTopic_GetCurrentResponse(((Struct_1402e02d0_DAT_1431df408*)MenuTopicManager_pInstance)->unk38);
         if (soundNode) {
             const char* name = str_Empty_19;
             if (soundNode->unk00)
@@ -1742,7 +1742,7 @@ __forceinline void DeleteProcess(Actor* actor) {
         volatile long refCount;
     }* graphs = nullptr;
     actor->currentProcess->SetAnimationGraphManager(&graphs);
-    sub_14017fcd0(actor, nullptr, 0);
+    TESObjectREFR_TrySet3D(actor, nullptr, 0);
     if (AIProcess* const process = actor->currentProcess) {
         AIProcess_dtor(process);
         operator_delete_sized(process, 0x140);
@@ -1812,7 +1812,7 @@ __forceinline void DeleteDroppedItems(TESObjectREFR* self) {
             ExtraDataList_SetItemDropper((char*)&item.object->extraList, nullptr);
             item.object->SetDelete(true);
             item.object->SetAltered(true);
-            sub_14017fcd0(item.object, nullptr, 0);
+            TESObjectREFR_TrySet3D(item.object, nullptr, 0);
         }
         RemoveFirst(items, [](HandleNode* removed) {
             removed->handle = 0;
@@ -1836,7 +1836,7 @@ char TESObjectREFR::Disable() {
     const unsigned kUnk36 = 0x36;
     if (!ExtraDataList_HasExtra(extras, kUnk36)) BGSLocation_SetRefMetaDataFlag(this->formID, 1, 1);
     HideWater(this);
-    sub_14017fcd0(this, nullptr, 0);
+    TESObjectREFR_TrySet3D(this, nullptr, 0);
 
     unsigned handle;
     refhandle::ReferencePointer ashes;
@@ -1846,8 +1846,8 @@ char TESObjectREFR::Disable() {
     this->ReleaseTriggers();
     this->SetAltered(true);
     this->SetDisabled(1);
-    if (BGSScene* const scene = this->GetCurrentScene()) sub_1403a8980(scene, this, 0);
-    if (BGSScene* const scene = this->GetCurrentScene()) sub_1403a8980(scene, this, 1);
+    if (BGSScene* const scene = this->GetCurrentScene()) BGSScene_SetCurrentActionComplete(scene, this, 0);
+    if (BGSScene* const scene = this->GetCurrentScene()) BGSScene_SetCurrentActionComplete(scene, this, 1);
     if (this->formType == FormType::kActorCharacter && ((Actor*)this)->currentProcess) StopActor((Actor*)this);
 
     const TESForm* const base = this->data.objectReference;
@@ -1984,7 +1984,7 @@ unsigned long long TESObjectREFR::QueryCollisionScaledOffset(TESIdleForm* record
         BSFixedString_ctor_b1040(&((void**)cand.data)[(unsigned long long)idx], (void* const*)&record->animEventName);
 
     unsigned char ok = 0;  // src: GUESS (medium)
-    if (sub_140547910(self, &cand, flags, &out)) {
+    if (AnimationSystemUtils_GetClipInfoFromEvent_47910(self, &cand, flags, &out)) {
         *outFloat = AnimationSystemUtils_GetAnimationEndTime(&out);
         ok = AnimationSystemUtils_GetAnimationDataAtTime(&out, *outFloat, scale, auxBuf);
         float k = self->GetScale();  // src: GUESS (high)
@@ -2091,7 +2091,7 @@ __forceinline void AddFromInventory(TESObjectREFR* self, const ObjectSearch& sea
     operator_delete_sized(entry, sizeof(*entry));
 }
 __forceinline void AddContents(TESObjectREFR* self, const ObjectSearch& search) {
-    InventoryChanges* const changes = (InventoryChanges*)ExtraDataList_GetSeedIndex(&self->extraList);
+    InventoryChanges* const changes = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&self->extraList);
     if (changes && InventoryChanges_GetOwnerContainer((char*)changes)) {
         const ContainerItems* const container = (const ContainerItems*)InventoryChanges_GetOwnerContainer((char*)changes);
         ContainerItem* const* const items = container->items;
@@ -2136,11 +2136,11 @@ void TESObjectREFR::CastWornEnchantments() {
     if (inventory) inventory->VisitWornItems(&visitor);
 }
 
-// sub_14068be20  name: Actor::GetAITargetRef  // src: GUESS (confidence: low) (resolves a handle at self+0x70 then dereferences it; callers are AI package/target-picking procedure)
+// sub_14068be20  name: Actor::GetBestFood  // src: GUESS (confidence: high) (returns InventoryChanges::GetBestFood of the actor's inventory; used by the eat procedures)
 // sub_14068be20: sub_1402398b0 on the object returned by sub_140164c20(self+0x70), if non-null.
-void* TESObjectREFR::GetAITargetRef() {
+void* TESObjectREFR::GetBestFood() {
     SKD_FN(14068be20);
-    Opaque_14068be20_lookup* lookup = (Opaque_14068be20_lookup*)ExtraDataList_GetSeedIndex(&this->extraList);  // src: GUESS (medium)
+    Opaque_14068be20_lookup* lookup = (Opaque_14068be20_lookup*)ExtraDataList_GetInventoryChanges(&this->extraList);  // src: GUESS (medium)
     if (lookup != 0) {
         return InventoryChanges_GetBestFood(lookup);
     }
@@ -2539,7 +2539,7 @@ void TESObjectREFR::CalculateItemRanges(char* form /* src: GUESS (medium) */, fl
                 }
                 if (extraChild) {
                     float m = *outFloor;
-                    float c = sub_140261290(extraChild);
+                    float c = BGSExplosion_GetOuterRadius(extraChild);
                     float best = m > c ? m : c;  // src: GUESS (low)
                     *outFloor = best;
                     clampBase = best;
@@ -2688,7 +2688,7 @@ void TESObjectREFR::RemoveFromContainer(TESObjectREFR* self /* src: GUESS (mediu
     long long believedSlot[3];  // src: GUESS (low)
     char message[1024];  // src: GUESS (medium)
     believedSlot[1] = 0xFFFFFFFFFFFFFFFEULL;
-    if (!this->GetCalcLevel()) {
+    if (!this->GetContainer()) {
         failMsg = str_IsNotAContainer;
         failTarget = this;
         goto LABEL_24;

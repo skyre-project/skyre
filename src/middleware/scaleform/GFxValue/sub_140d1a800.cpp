@@ -64,8 +64,8 @@ static_assert(sizeof(Struct_140d1a800_v9) == 0x14, "Struct_140d1a800_v9 layout")
 struct Obj;
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" void GASValue_DropRefs(GASValue* self);
-extern "C" void sub_140d08eb0(void* slot, unsigned long long v);
+extern "C" void GASValue_DropRefs(GASValue* self);  // 140d0cd70
+extern "C" void GASString_assign(void* slot, unsigned long long v);  // 140d08eb0
 extern "C" void RefCountImpl_Release(void* o);  // 140cf3250
 extern "C" GMemoryHeap* DAT_143275ae0;
 
@@ -79,7 +79,7 @@ extern "C" void sub_140d1a800(GASFnCall* self) {
         if (imeManager) {
             unsigned long long languageText;
             unsigned long long* languageString = (unsigned long long*)(*(void* (**)(void*, unsigned long long*))(*(char**)imeManager + 0x28))(imeManager, &languageText);
-            sub_140d08eb0(&constStringNode, (*languageString & ~3ULL) + 0xC);
+            GASString_assign(&constStringNode, (*languageString & ~3ULL) + 0xC);
             if (_InterlockedExchangeAdd(&((GString__DataDesc*)(languageText & ~3ULL))->RefCount, -1) == 1) {
                 GMemoryHeap* o = GMemory_pGlobalHeap;
                 o->vtbl->Free(o, (void*)(languageText & ~3ULL));

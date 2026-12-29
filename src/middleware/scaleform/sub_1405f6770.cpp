@@ -5,7 +5,7 @@
 
 extern "C" char DAT_1418efac8[];  // vtable of the callback
 extern "C" char DAT_141b58020[];  // ""
-extern "C" void sub_1405f9ea0(int id, void*);
+extern "C" void BNETRequester_OnRequestDone(int id, void*);  // 1405f9ea0
 extern "C" long long BSPlatform_BSBethesdaPlatform_Account_QuickCreate(BethesdaPlatform* platform, const char* const* name, bethesda::Callback* callback);  // 1412538c0
 
 static __forceinline const char* TextOf(const char* const* string) { return *string ? *string : str_Empty_19; }
@@ -13,7 +13,7 @@ static __forceinline const char* TextOf(const char* const* string) { return *str
 extern "C" long long sub_1405f6770(bethesda::Requester* self, unsigned requestId, const char* const* name) {
     if (!bethesda::IsLoggedIn())
         return bethesda::RefuseRequest(self, requestId, TextOf(name));
-    bethesda::Callback callback(std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int, sub_1405f9ea0);
+    bethesda::Callback callback(std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int, BNETRequester_OnRequestDone);
     const long long operation = BSPlatform_BSBethesdaPlatform_Account_QuickCreate(g_pBSPlatform_BSBethesdaPlatform, name, &callback);
     return bethesda::TrackRequest(self, requestId, TextOf(name), operation);
 }

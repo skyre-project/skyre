@@ -21,9 +21,9 @@ struct Loc {
     int v22;
 };
 
-extern "C" char sub_141236380(void* a, void* b);  // PathSegment_FillLinkRecord
-extern "C" void* sub_141236cd0(void);  // GetThreadLocalAIInstance
-extern "C" char sub_141236100(void* a, void* b, void* c);  // AIProcess_ApplyRotatedOffsetPose
+extern "C" char MovementSelectIdleUtils_LargeDeltaIdleSelectorControls_BuildSelectionData(void* a, void* b);  // 141236380: PathSegment_FillLinkRecord
+extern "C" void* BSTSingletonImplicit_QInstance_36cd0(void);  // 141236cd0: GetThreadLocalAIInstance
+extern "C" char MovementSelectIdleUtils_LargeDeltaIdleSelectorControls_BuildCorrectionData(void* a, void* b, void* c);  // 141236100: AIProcess_ApplyRotatedOffsetPose
 
 }  // namespace
 // locals: src: GUESS (confidence: low) (named from their use)
@@ -39,14 +39,14 @@ extern "C" char sub_1412356c0(Struct_141236100* self /* src: GUESS (low) */, voi
     probe.v17 = 0;
     probe.v21 = 0;
     probe.v22 = 0;
-    if (!sub_141236380(self, probe.v16))
+    if (!MovementSelectIdleUtils_LargeDeltaIdleSelectorControls_BuildSelectionData(self, probe.v16))
         return 0;
     unsigned char (**vt)(void*, void*, void*, void*) =  // src: GUESS (medium) vtable slot 1 of dispatcher
         (unsigned char (**)(void*, void*, void*, void*))(*(char**)dispatcher + 8);
-    Opaque_141234f40_cdata* helperResult = (Opaque_141234f40_cdata*)sub_141236cd0();  // src: GUESS (medium) helper result passed to slot 1
+    Opaque_141234f40_cdata* helperResult = (Opaque_141234f40_cdata*)BSTSingletonImplicit_QInstance_36cd0();  // src: GUESS (medium) helper result passed to slot 1
     if (!(*vt)(dispatcher, probe.v16, helperResult, outRecord))
         return 0;
-    char isApplied = sub_141236100(self, outRecord, extra);  // src: GUESS (medium) result of final call
+    char isApplied = MovementSelectIdleUtils_LargeDeltaIdleSelectorControls_BuildCorrectionData(self, outRecord, extra);  // src: GUESS (medium) result of final call
     if (!isApplied)
         (*(void (**)(void*))(*(char**)dispatcher + 0x20))(dispatcher);  // fallback via vtbl slot 4
     return isApplied;

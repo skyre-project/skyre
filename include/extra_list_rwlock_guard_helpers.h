@@ -160,7 +160,7 @@ static __forceinline void HeapArrayReserve(HeapArrayRaw* a, unsigned want, unsig
 }
 
 // BSSimpleList node scalar-deleting dtor (deletes the chain hanging off `next`).
-extern "C" void sub_14017bf40(SNode* n, unsigned flags);
+extern "C" void BSSimpleList_RunOncePackage_dtor(SNode* n, unsigned flags);  // 14017bf40
 // BSSimpleList<T*>::remove(item) on a head node (inlined in retail).
 static __forceinline void SListRemove(SNode* head, void* item) {
     SNode* second = head->next;
@@ -173,11 +173,11 @@ static __forceinline void SListRemove(SNode* head, void* item) {
                 head->next = second->next;
                 head->item = second->item;
                 second->next = 0;
-                sub_14017bf40(second, 1);
+                BSSimpleList_RunOncePackage_dtor(second, 1);
             } else {
                 prev->next = n->next;
                 n->next = 0;
-                sub_14017bf40(n, 1);
+                BSSimpleList_RunOncePackage_dtor(n, 1);
             }
             return;
         }

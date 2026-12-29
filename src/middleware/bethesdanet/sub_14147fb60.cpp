@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_14147fb60_v) == 0x10D8, "Struct_14147fb60_v layout")
 }
 
 extern "C" void** bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(void** self);  // 1412ed570
-extern "C" void** sub_141390450(void** self);
+extern "C" void** bnet_Subscription_ctor(void** self);  // 141390450
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" char DAT_141afd3e0[];
 extern "C" char DAT_141b20b78[];
@@ -56,7 +56,7 @@ extern "C" void* sub_14147fb60(void* a1, void* a2, void* a3, void* a4, void* buf
     v->unk00 = DAT_141afd3e0;
     v->unk08 = 0;
     v->unk10 = 0;
-    sub_141390450(&v->unk18);
+    bnet_Subscription_ctor(&v->unk18);
     v->unk00 = DAT_141b20b78;
     v->unk18 = DAT_141b20bb0;
     v->unk40 = a1;

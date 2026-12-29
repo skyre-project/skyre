@@ -54,12 +54,12 @@ extern "C" MemoryManager DAT_14369a810;
 
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" long long sub_140112970(void* a1, long long a2, void* a3, long long a4);
+extern "C" long long std_Tree_Buynode_12970(void* a1, long long a2, void* a3, long long a4);  // 140112970
 extern "C" void* std_Tree_Insert_hint_129d0(void* a1, void* out, void* where, void* key, void* nn);  // 1401129d0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
-extern "C" void* sub_140ce7930(void* self, int id, void* a3, void* a4);
+extern "C" void* BSPlatform_ContentVersion_ctor(void* self, int id, void* a3, void* a4);  // 140ce7930
 extern "C" void operator_delete_sized(void* p, unsigned long long n);  // 1415a743c
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 
@@ -181,7 +181,7 @@ extern "C" NamedObjectRecord* sub_1415be800(Struct_1415be800_namePtr* namePtr /*
                 ns->p = nullptr;
                 ns->len = 0;
                 BSString_Set_0d710(ns, tmp.b.p ? tmp.b.p : str_Empty_19, 0);
-                sub_140ce7930(&rec->unk70[0], 0, nullptr, nullptr);
+                BSPlatform_ContentVersion_ctor(&rec->unk70[0], 0, nullptr, nullptr);
                 BSTArrayHeapAllocator_ctor(&rec->arrayB0);
                 BSTArrayBase_ctor(&rec->arrayB0.size);
                 *(void**)&rec->unkC8 = nullptr;
@@ -238,7 +238,7 @@ extern "C" NamedObjectRecord* sub_1415be800(Struct_1415be800_namePtr* namePtr /*
             }
             {
                 Node* slot = (Node*)&kg.s;
-                Node* nn = (Node*)sub_140112970(&g_pNode_2, 0, &slot, 0);
+                Node* nn = (Node*)std_Tree_Buynode_12970(&g_pNode_2, 0, &slot, 0);
                 std_Tree_Insert_hint_129d0(&g_pNode_2, &slot, where2, &nn->key, nn);
                 where2 = slot;
             }

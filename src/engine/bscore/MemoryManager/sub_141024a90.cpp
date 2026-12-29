@@ -6,7 +6,7 @@ using namespace texture;
 
 extern "C" unsigned int DirectX_ScratchImage_Initialize2D(void* image, int format, void* width, void* height, void* arraySize, unsigned long long mipLevels);  // 141020e20: ScratchImage::Initialize2D
 extern "C" void* DirectX_ScratchImage_GetImage(const void* image, unsigned long long mip, unsigned long long item, unsigned long long slice);  // 141021930: ScratchImage::GetImage
-extern "C" HRESULT sub_141025b60(const Image* image);  // _SetAlphaChannelToOpaque
+extern "C" HRESULT DirectX_SetAlphaChannelToOpaque(const Image* image);  // 141025b60: _SetAlphaChannelToOpaque
 extern "C" int DecompressTGA_RLE(const void* source, unsigned long long size, const void* image, unsigned int flags);  // 141025be0: _UncompressPixels
 extern "C" int ConvertTGAPixelsToImage(const void* source, unsigned long long size, const void* image, int flags);  // 1410256b0: _CopyPixels
 
@@ -108,7 +108,7 @@ __forceinline HRESULT ConvertInPlace(const ScratchImage* scratch, int format) {
         for (size_t x = 0; x < image->width && !hasAlpha; ++x)
             hasAlpha = format == kR8G8B8A8 ? (((const uint32_t*)row)[x] & 0xFF000000) != 0 : (((const uint16_t*)row)[x] & 0x8000) != 0;
     if (format == kB5G5R5A1)
-        return hasAlpha ? S_OK : sub_141025b60(image);
+        return hasAlpha ? S_OK : DirectX_SetAlphaChannelToOpaque(image);
     uint8_t* changed = image->pixels;
     const size_t pitch = image->rowPitch;
     for (size_t y = 0; y < image->height; ++y, changed += pitch) DirectX_SwizzleScanline(changed, pitch, changed, pitch, kR8G8B8A8, hasAlpha ? 0 : kSetAlpha);

@@ -41,7 +41,7 @@ extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 extern "C" void* crt_memcpy(void*, const void*, unsigned long long);  // 1415a97ec
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
-extern "C" unsigned int sub_140ecbf70(void*, void*, void*, unsigned long long);
+extern "C" unsigned int BSResource_MappedWindow_Lookup(void*, void*, void*, unsigned long long);  // 140ecbf70
 extern "C" int sub_140ecc610(Struct_140ecc610_self* self, void* dstBuf /* src: GUESS (medium) destination buffer */, Opaque_140ecc610_arg* arg /* src: GUESS (low) */, u64 byteCount /* src: GUESS (medium) requested byte count */, s64* outRead /* src: GUESS (high) out byte count */) {
     if ((int)self->unk20 == 0) {
         *outRead = 0;
@@ -51,7 +51,7 @@ extern "C" int sub_140ecc610(Struct_140ecc610_self* self, void* dstBuf /* src: G
     unsigned long long refillBytes = 0;  // src: GUESS (medium) bytes returned by refill
     *(unsigned*)&refillBytes = byteCount;
     Opaque_140ecc610_refillSrc* refillSrc = 0;  // src: GUESS (medium) source pointer from refill
-    int status = sub_140ecbf70(self, &refillSrc, &refillBytes, (unsigned long long)arg);  // src: GUESS (medium) status code
+    int status = BSResource_MappedWindow_Lookup(self, &refillSrc, &refillBytes, (unsigned long long)arg);  // src: GUESS (medium) status code
     unsigned long long remaining = refillBytes & 0xffffffffull;  // src: GUESS (medium) bytes left in buffer
     unsigned long long step = byteCount;  // src: GUESS (medium) bytes to copy this step
     void* srcCursor = refillSrc;  // src: GUESS (medium) current source cursor

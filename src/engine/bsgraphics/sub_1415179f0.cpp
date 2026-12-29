@@ -1,4 +1,4 @@
-// name: BSVisit::TraverseScenegraphAVObjects<FindBloodDecalGeometryVisitor>  // src: FO4_PDB (??$TraverseScenegraphAVObjects@VFindBloodDecalGeometryVisitor@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEAVFindBloodDecalGeometryVisitor@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 16.0, 4.4 above the next one)
+// name: BSShaderUtil::FindBloodDecalGeometryInTree  // src: GUESS (confidence: medium) (recursive child search for geometry whose shader property has the decal flags; FindBloodDecalGeometry's only helper)
 #include "skd_ints.h"
 // Recursive visitor: sets *out_node = node if the flagged node matches, then walks children at +0x118 until a result of 1.
 

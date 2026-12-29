@@ -589,7 +589,7 @@ extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" void ActionInput_dtor_f3900(void* self);  // 1401f3900
 extern "C" void ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" void TESActionData_Process(void* a);  // 14078db80
-extern "C" void sub_1406b7b30(IAnimationGraphManagerHolder* self, void* p);
+extern "C" void IAnimationGraphManagerHolder_ChangeRagdollMotion(IAnimationGraphManagerHolder* self, void* p);  // 1406b7b30
 extern "C" void sub_1406b8080(IAnimationGraphManagerHolder* self, void* p);
 extern "C" void ActionInput_ctor(void* self, int kind, Actor* a, void* b, long long c);  // 1401f3a20
 extern "C" char DAT_1418058f8[];
@@ -692,7 +692,7 @@ extern "C" unsigned char ExtraDataList_IsEssentialFromAlias(long long);  // 1401
 extern "C" unsigned char ExtraDataList_IsProtectedFromAlias(long long);  // 140172ef0
 extern "C" unsigned short ActorState_DoGetMoveMode(char* a);  // 1406e14f0
 struct TESActorBaseData;
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" int InventoryChanges_GetGoldAmount(InventoryChanges* a1);  // 140239b70
 extern "C" unsigned short TESActorBaseData_func(TESActorBaseData* a1);  // 1401dd3b0
 extern "C" char DAT_14209f6b0[];
@@ -758,9 +758,9 @@ bool Actor::RelayTargetAccepts() {
     return false;
 }
 
-// sub_140304cf0  name: Actor::UpdateTargetNodeLinks  // src: GUESS (confidence: low) (resolves a handle to a target ref, compares Get3D1 nodes, calls sub_140305550, then releases the ref)
+// sub_140304cf0  name: TESObjectREFRSync::Add  // src: GUESS (confidence: medium) (adds sync controllers from a target reference to both 3D models of a reference; next to the other Add)
 // sub_140304cf0: resolve two handles via vtable queries, compare/release a refcounted object, return a char status.
-int Actor::UpdateTargetNodeLinks(int* handle /* src: GUESS (medium) */, s64 altHandle /* src: GUESS (low) */) {
+int Actor::Add(int* handle /* src: GUESS (medium) */, s64 altHandle /* src: GUESS (low) */) {
     SKD_FN(140304cf0);
     __int64 handleOut[2];  // src: GUESS (medium)
     int targetHandleBuf;  // src: GUESS (low)
@@ -1483,7 +1483,7 @@ void Actor::RagdollInstant(void* actionData__p) {
     if (actionData->unk08) {
         flagValue.i = 1;
         flagValue.c = 0;
-        sub_1406b7b30(inputState, &flagValue);
+        IAnimationGraphManagerHolder_ChangeRagdollMotion(inputState, &flagValue);
     }
     if (actionData->unk09) {
         *(unsigned short*)&flagValue = 0;
@@ -1844,7 +1844,7 @@ bool Actor::CalculateBribeSuccess() {
     Actor* const self_ = this;  // src: GUESS (medium)
     Actor* player = (Actor*)((*(PlayerCharacter**)&g_pPlayer));  // src: GUESS (high)
     int playerCount = 0;  // src: GUESS (low)
-    InventoryChanges* foundExtra = (InventoryChanges*)ExtraDataList_GetSeedIndex(&player->extraList);  // src: GUESS (medium)
+    InventoryChanges* foundExtra = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&player->extraList);  // src: GUESS (medium)
     if (foundExtra) playerCount = InventoryChanges_GetGoldAmount(foundExtra);
     float scaleA = *(float*)fBribeMoralityMult;  // src: GUESS (low)
     // actor value 3 of this actor, scaled into a base value

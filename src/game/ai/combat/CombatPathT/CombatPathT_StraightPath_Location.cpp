@@ -43,8 +43,8 @@ extern "C" void CombatPath_Queue(void* self);  // 1408d8fd0
 extern "C" void CombatPathDestinationLocation_LoadGame(CombatPathT* self, BGSLoadGameBuffer* r);  // 1408db940
 extern "C" void CombatPath_dtor_d8c20(CombatPath* self) throw(...);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
-extern "C" void sub_1408f0eb0(void* objRef, BGSSaveGameBuffer* owner);
-extern "C" void sub_1408f0c90(void* slot, BGSLoadGameBuffer* src);
+extern "C" void CombatPathRequest_CombatPathingRequestStandard_SaveGame(void* objRef, BGSSaveGameBuffer* owner);  // 1408f0eb0
+extern "C" void CombatPathRequest_CombatPathingRequestStandard_LoadGame(void* slot, BGSLoadGameBuffer* src);  // 1408f0c90
 extern "C" char DAT_141969dd8[];
 
 // sub_1408eb590  name: CombatPathT<CombatPathRequestStraightPath,CombatPathDestinationLocation>::SaveGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 47 of 47 other sourced functions in this slot have the name)
@@ -53,7 +53,7 @@ extern "C" char DAT_141969dd8[];
 void* CombatPathT_StraightPath_Location::SaveGame_1408eb590(BGSSaveGameBuffer* writer /* src: GUESS (low) */) {
     SKD_FN(1408eb590);
     ((CombatPath*)this)->CombatPath::SaveGame(writer);
-    sub_1408f0eb0(&this->request, writer);
+    CombatPathRequest_CombatPathingRequestStandard_SaveGame(&this->request, writer);
     return CombatPathDestinationLocation_SaveGame((CombatPathT*)((Struct_1408eb590_this*)this)->unk48, writer);
 }
 // sub_1408eb5d0  name: CombatPathT<CombatPathRequestStraightPath,CombatPathDestinationLocation>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 48 of 48 other sourced functions in this slot have the name)
@@ -63,7 +63,7 @@ void CombatPathT_StraightPath_Location::LoadGame_1408eb5d0(BGSLoadGameBuffer* lo
     SKD_FN(1408eb5d0);
     // Base class load first, then the two embedded sub-objects.
     ((CombatPath*)this)->CombatPath::LoadGame(loadBuf);
-    sub_1408f0c90(&this->request, loadBuf);
+    CombatPathRequest_CombatPathingRequestStandard_LoadGame(&this->request, loadBuf);
     CombatPathDestinationLocation_LoadGame((CombatPathT*)((Struct_1408eb590_this*)this)->unk48, loadBuf);
     // State 6 triggers the post-load update.
     if ((int)this->state == 6) {

@@ -1,4 +1,4 @@
-// name: BSGraphics_SetGlobalStateVector  // src: GUESS (confidence: low) (copies a 0x250-byte global, overwrites only the vector at +0x230, writes back)
+// name: BSGraphics::State::SetCameraViewport  // src: GUESS (confidence: medium) (replaces the rectangle at 0x230 of the camera view data; default passed is 0,1,1,0)
 // Updates the 16-byte vector at +0x230 of global 0x1420cff80 via a 0x250-byte stack copy.
 #include <intrin.h>
 #include "global_names.h"  // global names

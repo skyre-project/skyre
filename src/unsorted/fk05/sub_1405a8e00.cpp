@@ -14,13 +14,13 @@ struct PtrVec;
 }
 
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
-extern "C" long long ReleaseSharedControlBlock_75800(void* a1);
-extern "C" MarketplaceContent* sub_1405869a0(void* obj);
+extern "C" long long ReleaseSharedControlBlock_75800(void* a1);  // 140575800
+extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
 extern "C" void* sub_140588fb0(void* a1, unsigned char a2);
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, const void* b);  // 14125ac30
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 
 extern "C" char DAT_141b58020[];
@@ -105,17 +105,17 @@ extern "C" bool sub_1405a8e00(Struct_140575800* controlBlock /* src: GUESS (low)
         TempStr ts(s ? s : (void*)str_Empty_19);
         {
             PtrVec vec;
-            vec.push_back((unsigned long long)sub_1405869a0(ts.buf));
-            sub_1415bb460(0x36, &vec, 0);
+            vec.push_back((unsigned long long)FindMarketplaceContent(ts.buf));
+            BSPlatform_DispatchListenerEvent(0x36, &vec, 0);
             sub_140588fb0(ts.buf, isForced);
         }
     } else {
         PtrVec vec;
         void* s = info->unk08;
         TempStr ts(s ? s : (void*)str_Empty_19);
-        vec.push_back((unsigned long long)sub_1405869a0(ts.buf));
-        sub_1415bb460(0x36, &vec, 0xFFFFFFF8u);
-        sub_1415bb460(0x03, &vec, 0xFFFFFFF8u);
+        vec.push_back((unsigned long long)FindMarketplaceContent(ts.buf));
+        BSPlatform_DispatchListenerEvent(0x36, &vec, 0xFFFFFFF8u);
+        BSPlatform_DispatchListenerEvent(0x03, &vec, 0xFFFFFFF8u);
     }
 
     ReleaseSharedControlBlock_75800(controlBlock);

@@ -49,7 +49,7 @@ struct Struct_14045ab50_entry {
 };
 static_assert(sizeof(Struct_14045ab50_entry) == 0x18, "Struct_14045ab50_entry layout");
 }
-extern "C" void* sub_14045adc0(void);  // 14045adc0
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 
 // sub_140449630  name: BGSTypedItem<BGSAIWorldLocationInteriorCell,BGSAIWorldLocation>::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of IAIWorldLocation; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)

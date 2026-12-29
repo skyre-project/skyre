@@ -10,8 +10,8 @@ struct SkyrimVM;
 
 extern "C" int BSString_Format_85520(void* a1, const char* a2, ...);  // 140385520
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
-extern "C" bool sub_1409e1f40(SkyrimVM* a1, long long a2, void* a3);
-extern "C" bool sub_1409e2080(SkyrimVM* a, void* b, void* c);
+extern "C" bool SkyrimVM_GetUpdateInterval(SkyrimVM* a1, long long a2, void* a3);  // 1409e1f40
+extern "C" bool SkyrimVM_GetUpdateGameTimeInterval(SkyrimVM* a, void* b, void* c);  // 1409e2080
 extern "C" void BSScript_IForEachScriptObjectFunctor_dtor(void* a);  // 141496d90
 extern "C" void* DAT_1431dfb70;
 extern "C" SkyrimVM* DAT_1421a36e0;
@@ -53,9 +53,9 @@ extern "C" __int64 sub_1403825e0(_A0xf5a7a308__PrintPapyrusObjectsOnMagicEffectT
             void* updateRecord = (*(void* (**)(void*, unsigned int, void*))(*(char**)handler + 0x20))(handler, 0x8E, effect);  // src: GUESS (medium)
             float updateInterval = 0.0f;  // src: GUESS (medium)
             // SkyrimVM::GetScaledEntryValue / FindRegisteredSleepEventScale per known names
-            if (sub_1409e1f40(GameVM_pInstance, (long long)updateRecord, &updateInterval))
+            if (SkyrimVM_GetUpdateInterval(GameVM_pInstance, (long long)updateRecord, &updateInterval))
                 ConsoleLog_PrintLine(g_pConsoleLog, "\tRegistered for update every %.2f seconds", updateInterval);
-            if (sub_1409e2080(GameVM_pInstance, updateRecord, &updateInterval))
+            if (SkyrimVM_GetUpdateGameTimeInterval(GameVM_pInstance, updateRecord, &updateInterval))
                 ConsoleLog_PrintLine(g_pConsoleLog, "\tRegistered for game-time update every %.2f hours", updateInterval);
             Visitor visitor;  // src: GUESS (medium)
             visitor.vt = PrintPapyrusObjectsToConsole_vftable;

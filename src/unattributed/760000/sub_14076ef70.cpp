@@ -1,4 +1,4 @@
-// name: GetStaticRecordTable  // src: GUESS (confidence: low) (function-local static guard with atexit-registered teardown; builds three objects and returns the ta)
+// name: Pickpocket::GetEventSource  // src: GUESS (confidence: high) (Guarded static event source; AttemptPickpocket sends player and target, PickpocketToMiscStatHandler registers there)
 // Thread-safe lazy init of the static record table at DAT_143244d10 (three pointer/value pairs); returns its address.
 #include <intrin.h>
 #include "global_names.h"  // global names

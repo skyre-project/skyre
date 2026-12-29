@@ -8,7 +8,7 @@ struct Opaque_141604760_helper;
 
 extern "C" void* std_vector_ctor_1cc90(void* out, const void* in);  // 14011cc90
 extern "C" void CollectAndReportEntryNames(unsigned int id, void* p);  // 1415c17a0
-extern "C" void sub_1415ee420(const void* obj, int v, long long, char flag);
+extern "C" void UIPageManager_NavigateToPage_ee420(const void* obj, int v, long long, char flag);  // 1415ee420
 
 // body: MUDCRAB (skyrim/interface/Options_1604760.cpp)
 extern "C" void sub_141604760(Options* self /* src: GUESS (high) */) {
@@ -21,7 +21,7 @@ extern "C" void sub_141604760(Options* self /* src: GUESS (high) */) {
     OptionsValueList* pages = self->unk60;  // src: GUESS (medium) vector storage at +0x60
     long long count = ((long long)pages->count - (long long)pages->data) >> 2;  // src: GUESS (medium)
     if ((unsigned long long)count > 1)
-        sub_1415ee420(pages, *(unsigned int*)((char*)pages->data + count * 4 - 8), 0, true);
+        UIPageManager_NavigateToPage_ee420(pages, *(unsigned int*)((char*)pages->data + count * 4 - 8), 0, true);
     else
-        sub_1415ee420(pages, 0, 0, true);
+        UIPageManager_NavigateToPage_ee420(pages, 0, 0, true);
 }

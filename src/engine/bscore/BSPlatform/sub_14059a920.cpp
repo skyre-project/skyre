@@ -50,14 +50,14 @@ struct BSStr {
     unsigned n;
 };
 
-extern "C" bool sub_140591b80(int v);
-extern "C" long long sub_140586cf0(MarketplaceContentRecord* self);
+extern "C" bool BSPlatform_IsErrorResult(int v);  // 140591b80
+extern "C" long long MarketplaceContent_AddOrUpdate(MarketplaceContentRecord* self);  // 140586cf0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" MarketplaceContent* sub_1405869a0(void* obj);
+extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void AppendNewNodeToList(void* self, void* slot);  // 14059b070
-extern "C" void sub_140598330();
-extern "C" unsigned long long sub_140598e00();
+extern "C" void NotifyMissingContentFinished();  // 140598330
+extern "C" unsigned long long MissingContent_DownloadNext();  // 140598e00
 extern "C" void MarketplaceMenu_ShowError(void* self, unsigned int v);  // 14057f5d0
 extern "C" void* DAT_143210eb8;
 extern "C" void* DAT_143210fb0;
@@ -88,14 +88,14 @@ __forceinline void ReleaseRef(RefObj* o /* src: GUESS (medium) */) {
 
 extern "C" char sub_14059a920(Struct_14059a920_args* args /* src: GUESS (medium) */) {
     Struct_14059a920_self* self = (Struct_14059a920_self*)args->unk00;
-    if (sub_140591b80(self->unk18)) {
+    if (BSPlatform_IsErrorResult(self->unk18)) {
         ReleaseRef((RefObj*)args->unk08);
         return 0;
     }
     if (!self->unk18) {
         for (unsigned idx = 0; idx < self->unk48; ++idx) {  // src: GUESS (high) loop index over record count
             MarketplaceContentRecord* rec = &((MarketplaceContentRecord*)self->unk38)[(size_t)idx];  // src: GUESS (medium) record stride 0x2A8
-            sub_140586cf0(rec);
+            MarketplaceContent_AddOrUpdate(rec);
             Key key;  // src: GUESS (medium) key pair for lookup
             key.a = rec->unkD0;
             key.b = rec->unkD4;
@@ -112,7 +112,7 @@ extern "C" char sub_14059a920(Struct_14059a920_args* args /* src: GUESS (medium)
             ovr = (char*)rec->unkE8;
             if (ovr) src = ovr;
             BSString_Set_0d710(&str2, src, 0);  // src: GUESS (low)
-            MarketplaceContent* found = sub_1405869a0(&key);  // src: GUESS (low) lookup result
+            MarketplaceContent* found = FindMarketplaceContent(&key);  // src: GUESS (low) lookup result
             BSPlatform_ContentId_dtor(&key);
             if (found) {
                 Key key2;  // src: GUESS (medium) second key pair
@@ -137,10 +137,10 @@ extern "C" char sub_14059a920(Struct_14059a920_args* args /* src: GUESS (medium)
         }
     }
     if (g_MissingContent_CancelAndClear_pNode) {
-        if (sub_140598e00() == 0xFFFFFFFFFFFFFFFFull && g_MemoryManager_InitWithRootPath_ptr)
+        if (MissingContent_DownloadNext() == 0xFFFFFFFFFFFFFFFFull && g_MemoryManager_InitWithRootPath_ptr)
             MarketplaceMenu_ShowError(g_MemoryManager_InitWithRootPath_ptr, 2u);
     } else {
-        sub_140598330();
+        NotifyMissingContentFinished();
     }
     ReleaseRef((RefObj*)args->unk08);
     return 1;

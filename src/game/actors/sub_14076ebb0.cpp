@@ -1,4 +1,4 @@
-// name: PlayerCharacter_GetPickupStaticData  // src: GUESS (confidence: low) (thread-safe lazy-init static with atexit destructor; only caller is PickUpObject)
+// name: ItemSteal::GetEventSource  // src: GUESS (confidence: high) (static event source; stealing an object sends its count, ItemsStolenToMiscStatHandler registers on it)
 // sub_14076ebb0: thread-safe (magic static) lazy init getter; returns &DAT_143244d70
 #include <intrin.h>
 #include "global_names.h"  // global names

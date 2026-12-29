@@ -70,7 +70,7 @@ constexpr float kProgress = 0.66f;
 
 extern "C" char DAT_141b1cfb0[];  // "InitJob was aborted in OnHandshakeSent()"
 
-extern "C" void sub_14146a160(Struct_14146ad30_job* self, unsigned long long error, const Message* message);  // Operation::Fail
+extern "C" void bnet_WebSocketJob_Fail(Struct_14146ad30_job* self, unsigned long long error, const Message* message);  // 14146a160: Operation::Fail
 extern "C" Message* FixedString_ctor_90280(Message* self, const char* text);  // 141390280: FixedString::FixedString
 extern "C" size_t bnet_StringLength(const char* text);  // 14128eb90: strlen
 extern "C" void FixedString_512_Append(Message* self, const char* text, size_t length);  // 1413049c0: FixedString::Append
@@ -96,7 +96,7 @@ extern "C" void sub_14146ad30(Struct_14146ad30_job* self /* src: GUESS (high) */
         Message message;  // src: GUESS (high)
         FixedString_ctor_90280(&message, result->message.Get());
         self->status->params.operationId = result->operationId;
-        sub_14146a160(self, result->error, &message);
+        bnet_WebSocketJob_Fail(self, result->error, &message);
         bnet::FreeText(&message);
         return;
     }
@@ -104,7 +104,7 @@ extern "C" void sub_14146ad30(Struct_14146ad30_job* self /* src: GUESS (high) */
     if (self->finished) {
         bnet::LocalFixedString<512> message;  // src: GUESS (high)
         FixedString_512_Append(&message, str_InitJobWasAbortedInOnHandshakeSent, bnet_StringLength(str_InitJobWasAbortedInOnHandshakeSent));
-        sub_14146a160(self, kHandshakeFailed, &message);
+        bnet_WebSocketJob_Fail(self, kHandshakeFailed, &message);
         return;
     }
     Bytes* bytes = &self->buffer->data;  // src: GUESS (high)

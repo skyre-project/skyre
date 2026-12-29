@@ -1,4 +1,4 @@
-// name: ProcessInputBatch  // src: GUESS (confidence: low) (builds a temp 3-pointer vector seeded from one arg, then forwards to sub_1415ee050; callers are inpu)
+// name: UIPageManager::NavigateToPage  // src: GUESS (confidence: medium) (overload that wraps one argument in a vector and calls NavigateToPage; callers pass page ids 7, 8)
 #include "skd_ints.h"
 // sub_1415ee420: build a temporary 3-pointer array (via sub_14012f7e0), hand it to sub_1415ee050,
 // then release its buffer. Buffers >= 0x1000 bytes keep the real allocation pointer 8 bytes before the data.

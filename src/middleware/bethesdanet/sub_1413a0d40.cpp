@@ -30,8 +30,8 @@ extern "C" void bnet_Request_AddHeader_49740(char* self, void* key, void** src);
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddSessionToken(void* self, void* sp, bool flag);  // 1413d48b0
 extern "C" void bnet_Request_AddNumberHeader(void* self);  // 1413d3e90
-extern "C" void sub_1413d3e40(void* self);
-extern "C" void sub_1413d3f00(void* self, void* sp);
+extern "C" void bnet_Request_AddGameSessionHeader(void* self);  // 1413d3e40
+extern "C" void bnet_Request_AddPersistentUserIdHeader(void* self, void* sp);  // 1413d3f00
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_WritePriceId_a1220(char* self, void* a);  // 1413a1220
@@ -66,7 +66,7 @@ extern "C" char* sub_1413a0d40(Struct_14134dc00* self, void** a2, void* a3, void
     tokenSession[1] = c;
     bnet_Request_AddSessionToken(self, tokenSession, 0);
     bnet_Request_AddNumberHeader(self);
-    sub_1413d3e40(self);
+    bnet_Request_AddGameSessionHeader(self);
 
     void* userSession[2];
     userSession[0] = 0;
@@ -78,7 +78,7 @@ extern "C" char* sub_1413a0d40(Struct_14134dc00* self, void** a2, void* a3, void
     }
     userSession[0] = a2[0];
     userSession[1] = c;
-    sub_1413d3f00(self, userSession);
+    bnet_Request_AddPersistentUserIdHeader(self, userSession);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
     JsonWriter_WritePriceId_a1220((char*)&self->unk21FB8, a3);

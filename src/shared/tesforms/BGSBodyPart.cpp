@@ -56,16 +56,16 @@ static_assert(sizeof(Struct_140389ed0_self_2) == 0x80, "Struct_140389ed0_self_2 
 }
 namespace {
 }
-extern "C" void TESFile_GetChunkData(char* a, char* b);
-extern "C" void TESModel_LoadModelChunk(long long* self, TESFile* rec);
-extern "C" long long TESModel_LoadModelChildDataChunk(char* a1, TESFile* a2);
-extern "C" long long BGSLocalizedString_LoadChunk(char** out, TESFile* file);
+extern "C" void TESFile_GetChunkData(char* a, char* b);  // 1401cdf30
+extern "C" void TESModel_LoadModelChunk(long long* self, TESFile* rec);  // 1401eade0
+extern "C" long long TESModel_LoadModelChildDataChunk(char* a1, TESFile* a2);  // 1401eaf00
+extern "C" long long BGSLocalizedString_LoadChunk(char** out, TESFile* file);  // 14020d450
 extern "C" void sub_140389910(char* self, TESFile* file);
-extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);
-extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);
-extern "C" void BSFixedString_Release(clib::BSFixedString* str);
-extern "C" char* BSFixedString_MoveAssign(char* a, char* b);
+extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
+extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
+extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
+extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
+extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 // 140eb1250
 namespace {
 
@@ -94,10 +94,10 @@ struct TESFile;
 struct TESForm;
 // Opaque_14038a300_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14038a300_self;
-extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);
-extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);
-extern "C" void TESForm_AddCompileIndex(TESForm* hdr, TESFile* ctx);
-extern "C" void* RTDynamicCast_a97da(void* obj, long vfdelta, void* srcType, void* tgtType, int isRef);
+extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
+extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
+extern "C" void TESForm_AddCompileIndex(TESForm* hdr, TESFile* ctx);  // 1401e6d00
+extern "C" void* RTDynamicCast_a97da(void* obj, long vfdelta, void* srcType, void* tgtType, int isRef);  // 1415a97da
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420dbd80[];
 extern "C" char DAT_1420dbd08[];
@@ -162,11 +162,11 @@ static_assert(sizeof(Struct_14038aca0_request) == 0x20, "Struct_14038aca0_reques
 }
 namespace {
 }
-extern "C" long long BSFixedString_length(char* const* self);
-extern "C" void sub_1401d1790(void* self, void* obj, void* x);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-extern "C" char* BSTArrayBase_ctor(char* a);
-extern "C" void* BSQueuedResourceCollectionBase_ctor_c8380(char* self);
+extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
+extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void* self, void* obj, void* x);  // 1401d1790
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" void* BSQueuedResourceCollectionBase_ctor_c8380(char* self);  // 140fc8380
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1417e2c48[];
@@ -199,9 +199,9 @@ struct Struct_14038aeb0_self {
 };
 static_assert(sizeof(Struct_14038aeb0_self) == 0xE8, "Struct_14038aeb0_self layout");
 }
-extern "C" void BGSDebris_TestHavokLayer_5f180(BGSDebris* p);
-extern "C" long long BGSExplosion_TestHavokLayer(void* p);
-extern "C" long long BGSImpactDataSet_TestHavokLayer(BGSImpactDataSet* p);
+extern "C" void BGSDebris_TestHavokLayer_5f180(BGSDebris* p);  // 14025f180
+extern "C" long long BGSExplosion_TestHavokLayer(void* p);  // 140261450
+extern "C" long long BGSImpactDataSet_TestHavokLayer(BGSImpactDataSet* p);  // 14031e7a0
 
 // sub_140389ed0  name: BGSBodyPart::Load  // src: LE_MAP (?Load@BGSBodyPart@@QAE_NPAVTESFile@@@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
 // sub_140389ed0: BGSBodyPart::Load from TESFile
@@ -372,7 +372,7 @@ long long BGSBodyPart::QueueModels(BSAutoQueuedResourceCollection* request /* sr
                     ((PolymorphicObject*)prevObj)->DeletingDtor(1);
             }
         }
-        sub_1401d1790(request->queuedHandles, &self->explosionSpecialDebris, initParams);
+        TESModelDB_TESQueuedHandles_AddRequest(request->queuedHandles, &self->explosionSpecialDebris, initParams);
     }
     Struct_14038aca0_child* child;  // src: GUESS (medium)
     child = (Struct_14038aca0_child*)self->explosionGenericDebris;

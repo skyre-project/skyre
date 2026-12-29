@@ -6,7 +6,7 @@
 #include <windows.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-extern "C" long long sub_141090fa0(bhkRefObject* a1, void* a2);
+extern "C" long long bhkUnaryAction_CopyCinfo(bhkRefObject* a1, void* a2);  // 141090fa0
 extern "C" char DAT_141865328[];
 extern "C" char DAT_1418654c8[];
 extern "C" char DAT_141a90c20[];
@@ -22,7 +22,7 @@ extern "C" float DAT_14331c460;
 unsigned long long bhkLiquidAction::CopyFrom(unsigned int* dst /* src: GUESS (low) */) {
     SKD_FN(1410bedd0);
     u64 result;  // this: GUESS (medium)
-    sub_141090fa0(this, dst);
+    bhkUnaryAction_CopyCinfo(this, dst);
     // dst is written as raw dwords: slots 0x10..0x1c overlap referencedObject/serializable
     dst[4] = this->initialStickForce;
     dst[5] = this->stickStrength;

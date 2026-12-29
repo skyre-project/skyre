@@ -1,4 +1,4 @@
-// name: ExecuteAndReleaseCallback  // src: GUESS (confidence: low) (builds a callable wrapper from obj+0x38, invokes it via sub_14012a020, then releases and clears obj+)
+// name: RegisterEventCallbackIfReady  // src: GUESS (confidence: medium) (passes key, copied callback, priority and cookie to RegisterEventCallback only while the registry is on, then destroys the callback)
 // sub_1415e4910 -- invoke sub_14012a020(a, &callable, b, c), building the callable wrapper from obj->+0x38 through its vtbl[0] when the
 // global debug flag is on; afterwards release obj->+0x38 via vtbl[4](h, h != obj) and clear it.
 #include "global_names.h"  // global names

@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140605670_member) == 0x18, "Struct_140605670_member 
 }
 extern "C" char* BSTArrayBase_ctor(void* a /* src: GUESS (low) */);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a /* src: GUESS (low) */);  // 140ce0cb0
-extern "C" long long sub_140605bc0(void* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */, void* c /* src: GUESS (low) */);
+extern "C" long long DownloadAll_SetCallbacks(void* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */, void* c /* src: GUESS (low) */);  // 140605bc0
 extern "C" long long DAT_143220818;
 
 extern "C" Struct_140605670* sub_140605670(Struct_140605670* self /* src: GUESS (high) */) {
@@ -35,7 +35,7 @@ extern "C" Struct_140605670* sub_140605670(Struct_140605670* self /* src: GUESS 
         BSTArrayBase_ctor(&member->unk10);
         f.fieldA = 0;
         f.fieldB = 0;
-        sub_140605bc0(self, f.scratchB, f.scratchA);  // src: GUESS (low)
+        DownloadAll_SetCallbacks(self, f.scratchB, f.scratchA);  // src: GUESS (low)
         return self;  // src: GUESS (low)
     } catch (...) {
         throw;

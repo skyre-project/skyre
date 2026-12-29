@@ -85,7 +85,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c
 extern "C" void MarketplaceContent_CopyStringsToScrapArray(void* str, ScrapArray* arr);  // 1415bcc00
-extern "C" void sub_1415f12d0(void* a1, unsigned a2, void* p1, void* p2);
+extern "C" void UIPageManager_OpenSearchResults(void* a1, unsigned a2, void* p1, void* p2);  // 1415f12d0
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 
 extern "C" char DAT_141b58020;
@@ -252,5 +252,5 @@ extern "C" void sub_1415c5690(Struct_1415c5690_self* self /* src: GUESS (medium)
         strObj = strObj->unk00;
     }
     *reinterpret_cast<uint8_t*>(&strsRef) = 0;
-    sub_1415f12d0(self->unk60, static_cast<unsigned>(reinterpret_cast<uintptr_t>(ptrsLast)), strObj, strsRef);  // src: GUESS (low)
+    UIPageManager_OpenSearchResults(self->unk60, static_cast<unsigned>(reinterpret_cast<uintptr_t>(ptrsLast)), strObj, strsRef);  // src: GUESS (low)
 }

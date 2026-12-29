@@ -5,12 +5,12 @@
 
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void __cdecl bnet_ServerAddress_ctor(void* p);  // 141384130
-extern "C" void __cdecl sub_1412f9f40(void* p);
+extern "C" void __cdecl bnet_ServerAddress_dtor(void* p);  // 1412f9f40
 extern "C" void bnet_ServerAddress_CopyTexts(void* a, void* b);  // 141384560
 
 extern "C" void* sub_141383e20(void* a1, void* a2) {
     int n = 0x14;
-    EHVectorConstructorIterator(a1, 0x448, 0x14, bnet_ServerAddress_ctor, sub_1412f9f40);
+    EHVectorConstructorIterator(a1, 0x448, 0x14, bnet_ServerAddress_ctor, bnet_ServerAddress_dtor);
     char* cur = (char*)a1;
     intptr_t d = (char*)a2 - (char*)a1;
     do {

@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140434e90_stateRef) == 0x10, "Struct_140434e90_state
 namespace {
 }
 extern "C" char* DAT_1431e1180;
-extern "C" void sub_14042ee60(void*, void*, unsigned int);
+extern "C" void BSResource_EntryQueue_Push_2ee60(void*, void*, unsigned int);  // 14042ee60
 
 // sub_140434e90  name: BSFaceGenModelMeshData::~BSFaceGenModelMeshData  // src: FO4_PDB (order: between 140434e70 and 140434f80; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 177, here 221)
 // sub_140434e90 -- drop three held refs; the one at +0x18 is moved through its state machine (0x30000001 -> 0x40000000 queues it)
@@ -41,7 +41,7 @@ void BSFaceGenModelMeshData::Destruct_140434e90() {
                 // claim the entry: 0x30000001 -> 0x40000000 and queue it
                 int observed = _InterlockedCompareExchange((volatile long*)&stateRef->unk0C, 0x40000000, 0x30000001);  // src: GUESS (medium) value seen by the CAS
                 if (observed == 0x30000001) {
-                    sub_14042ee60(&manager->unk1F8, stateRef, manager->unk228 + 1);
+                    BSResource_EntryQueue_Push_2ee60(&manager->unk1F8, stateRef, manager->unk228 + 1);
                     break;
                 }
                 state = observed;

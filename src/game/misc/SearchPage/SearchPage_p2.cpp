@@ -7,8 +7,8 @@
 #include <stddef.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-extern "C" void sub_1415c1c10(unsigned int code);
-extern "C" void sub_1415c1cc0(unsigned int code, const void* arg2 /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */);
+extern "C" void SendMarketplaceEvent(unsigned int code);  // 1415c1c10
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const void* arg2 /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */);  // 1415c1cc0
 extern "C" void sub_1415c2530(const char* p, int z);
 extern "C" char DAT_141b58f80[];
 extern "C" char DAT_141b58f90[];
@@ -56,16 +56,16 @@ extern "C" extern const __m128i DAT_141b5c0d0;
 extern "C" extern unsigned char DAT_1420daa87;
 extern "C" extern int DAT_14369aca8;
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
-extern "C" void operator_delete_sized(__int64 aw1, unsigned __int64 sz);
-extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);
-extern "C" void std_string_push_back(void* s, char ch);
-extern "C" uint64_t* std_string_append_14530(uint64_t* self, const char* ptr, uint64_t count);
-extern "C" uint64_t* StringInternMap_GetOrInsert(const char* s);
-extern "C" void ui_GoBack();
-extern "C" void UIMenu_AddButtonRow(char* menu, const char* text, int id, void* fn, void*, void*, int p7);
-extern "C" void Sizing_mpSizer_DeleteAllChildren(char* self);
+extern "C" void operator_delete_sized(__int64 aw1, unsigned __int64 sz);  // 1415a743c
+extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
+extern "C" void std_string_push_back(void* s, char ch);  // 1401143a0
+extern "C" uint64_t* std_string_append_14530(uint64_t* self, const char* ptr, uint64_t count);  // 140114530
+extern "C" uint64_t* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
+extern "C" void ui_GoBack();  // 1415e59a0
+extern "C" void UIMenu_AddButtonRow(char* menu, const char* text, int id, void* fn, void*, void*, int p7);  // 1415e5de0
+extern "C" void Sizing_mpSizer_DeleteAllChildren(char* self);  // 1415e6ae0
 extern "C" void sub_141611810(char* a1);
-extern "C" char SearchPage_SubmitSearchText(char* a1);
+extern "C" char SearchPage_SubmitSearchText(char* a1);  // 141611b30
 namespace {
 struct FuncStorage {
     void* vtbl;
@@ -112,10 +112,10 @@ char SearchPage::SubmitSearchText() {
     if (!this->unk78 || (int)this->unkB0 == 1) {
         void* r8Arg;  // src: GUESS (low)
         void* r9Arg;  // src: GUESS (low)
-        sub_1415c1cc0(3u, str_UIMenuCancel, r8Arg, r9Arg);
+        SendMarketplaceEvent_c1cc0(3u, str_UIMenuCancel, r8Arg, r9Arg);
         return 0;
     }
-    sub_1415c1c10(0x17u);
+    SendMarketplaceEvent(0x17u);
     char* str = (char*)&this->unk68;  // src: GUESS (medium)
     // unk80 is the length; at 16 or more the string is stored out-of-line behind a pointer
     if (this->unk80 >= 0x10u)
@@ -124,7 +124,7 @@ char SearchPage::SubmitSearchText() {
     {
         void* r8Arg;  // src: GUESS (low)
         void* r9Arg;  // src: GUESS (low)
-        sub_1415c1cc0(3u, str_UIMenuOK, r8Arg, r9Arg);
+        SendMarketplaceEvent_c1cc0(3u, str_UIMenuOK, r8Arg, r9Arg);
     }
     this->unkB0 = 1;
     this->unkA1 = 0;

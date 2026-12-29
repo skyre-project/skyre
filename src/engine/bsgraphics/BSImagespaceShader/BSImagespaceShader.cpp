@@ -521,7 +521,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void* BSComputeShader_ctor(void* obj, void* arg);  // 141589c10
 extern "C" void BSComputeShader_LoadTechniquesFromStream(void* obj, void* arg);  // 141589d80
-extern "C" void sub_141578f50(void* self, void* arg);
+extern "C" void BSShader_LoadShaders(void* self, void* arg);  // 141578f50
 extern "C" void* DAT_143698aa0;
 namespace {
 struct Helper {
@@ -1530,7 +1530,7 @@ void BSImagespaceShader::LoadShaders() {
         BSComputeShader_LoadTechniquesFromStream(h, g_pBSIStream);
         return;
     }
-    sub_141578f50(this, g_pBSIStream);
+    BSShader_LoadShaders(this, g_pBSIStream);
 }
 
 // sub_1415652a0  name: BSImagespaceShader::ShutDown  // src: COMMONLIB (vtable slot 0x3: virtual void ShutDown())

@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_1409afdc0_self) == 0x28, "Struct_1409afdc0_self layo
 extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(void* param_1, long long param_2);  // 1402fe580
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool sub_1409b1600(void* a, void* b, void* c);
-extern "C" BSTEventSource* sub_1409b1790(unsigned int ecx);
+extern "C" BSTEventSource* SkyrimScript_GetEventSource(unsigned int ecx);  // 1409b1790
 extern "C" char BSTHashMap_InsertOrUpdate_b0700(void* a, void* b, void* c, void* d);  // 1409b0700
 
 extern "C" MemoryManager DAT_14369a810;
@@ -109,7 +109,7 @@ extern "C" bool sub_1409afdc0(Struct_1409afdc0_self* self /* src: GUESS (medium)
     }
     bool ok = sub_1409b1600(&self->unk18, &keyCopy, slot);
     if (!ok || !(*slot)) {
-        BSTEventSource* container = sub_1409b1790(lookupKey);  // src: GUESS (medium)
+        BSTEventSource* container = SkyrimScript_GetEventSource(lookupKey);  // src: GUESS (medium)
         if (container && self->unk08) {
             char* tls = (char*)__readgsqword(0x58);
             int* threadState = (int*)(((char**)tls)[(unsigned long long)g_tls_index] + 0x768);  // src: GUESS (low)

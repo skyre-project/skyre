@@ -1,4 +1,4 @@
-// name: ReleaseAndClearEntries  // src: GUESS (confidence: low) (locks +0x30, frees live slot pointers via MemoryManager, zeroes count fields, then tail-calls a sub-)
+// name: BGSSaveLoadChangesMap::~BGSSaveLoadChangesMap  // src: GUESS (confidence: high) (releases all change buffers and the table; directly after the constructor, 0x38 bytes deleted afterwards)
 // sub_140613050: lock a1+0x30, release and zero live slots in a1->0x28 array, reset count, unlock, tail-call sub_140613c00(a1+8).
 #include "types/MemoryManager.h"
 #include "types/_nested.h"

@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_1408db2c0_member) == 0x18, "Struct_1408db2c0_member 
 }
 namespace {
 }
-extern "C" char* BSTArrayBase_ctor(void* a);
-extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
+extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 namespace {
 struct Struct_1408db470_holder;
 }
@@ -51,7 +51,7 @@ struct Struct_1408db470_self {
 };
 static_assert(sizeof(Struct_1408db470_self) == 0x20, "Struct_1408db470_self layout");
 }
-extern "C" unsigned int BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Add(void* a, void* b);
+extern "C" unsigned int BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Add(void* a, void* b);  // 1404f6840
 // 1404f6840: AppendPathRecord (known name, comment only)
 namespace {
 struct RefGuard {
@@ -81,11 +81,11 @@ struct Struct_1408db520_list {
 };
 static_assert(sizeof(Struct_1408db520_list) == 0x20, "Struct_1408db520_list layout");
 }
-extern "C" void sub_1408ddef0(void* a, BGSSaveGameBuffer*);
-extern "C" PathingStreamSaveGame* PathingStreamSaveGame_ctor(void* a, void* b);
-extern "C" void PathingStreamSaveGame_dtor(void* a);
-extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);
-extern "C" long long BSPathingGoal_Write(void* a, BSPathingStreamWrite* b);
+extern "C" void CombatPathRequest_CombatPathingRequestAdapter_SaveGame(void* a, BGSSaveGameBuffer*);  // 1408ddef0
+extern "C" PathingStreamSaveGame* PathingStreamSaveGame_ctor(void* a, void* b);  // 1407ac290
+extern "C" void PathingStreamSaveGame_dtor(void* a);  // 1407ac2b0
+extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);  // 140639cd0
+extern "C" long long BSPathingGoal_Write(void* a, BSPathingStreamWrite* b);  // 1411cb460
 // 1411cb460
 namespace {
 struct Scratch {
@@ -128,7 +128,7 @@ void CombatPathRequestHover::SetupRequest(CombatPathT* src /* src: GUESS (medium
 void CombatPathRequestHover::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     SKD_FN(1408db520);
     Struct_1408db520_list* list /* src: GUESS (medium) */ = (Struct_1408db520_list*)this;
-    sub_1408ddef0(list, buf);  // CombatPathT::SetPathTarget
+    CombatPathRequest_CombatPathingRequestAdapter_SaveGame(list, buf);  // CombatPathT::SetPathTarget
     Scratch scratch((char*)buf);  // src: GUESS (high) scratch record built from buf
     unsigned long long offset = 0;  // src: GUESS (high) byte offset into the entry array
     unsigned long long count;  // src: GUESS (medium) entry count

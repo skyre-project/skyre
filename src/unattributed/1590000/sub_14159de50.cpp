@@ -1,4 +1,4 @@
-// name: GetLazyStaticInstance  // src: GUESS (confidence: low) (function-local static guard with TLS check, registers atexit destructor, returns lazily built single)
+// name: BSStreamSystemUtility::QInstance  // src: GUESS (confidence: high) (returns the function static BSStreamSystemUtility, registering its destructor on first use)
 #include <intrin.h>
 #include "global_names.h"  // global names
 

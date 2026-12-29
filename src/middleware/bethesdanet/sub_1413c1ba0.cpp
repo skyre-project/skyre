@@ -53,7 +53,7 @@ extern "C" void std_Insertion_sort_unchecked_AccountRecord_ByName(Struct_1413c1b
 extern "C" void std_Make_heap_unchecked_AccountRecord_ByName(Struct_1413c1ba0_account* first, Struct_1413c1ba0_account* last, Struct_1413c1ba0_less pred);  // 1413c0b40
 extern "C" void std_Pop_heap_hole_by_index_AccountRecord_ByName(Struct_1413c1ba0_account* first, long long hole, long long bottom, Struct_1413c1ba0_account* value, Struct_1413c1ba0_less pred);  // 1413c1580
 extern "C" void bnet_Account_ExternalAccount_ExternalAccount_Move(Struct_1413c1ba0_account* self, Struct_1413c1ba0_account* other);  // 1413c1f20: move constructor
-extern "C" void sub_1413c24f0(Struct_1413c1ba0_account* self, Struct_1413c1ba0_account* other);  // move assignment
+extern "C" void bnet_Account_ExternalAccount_assign(Struct_1413c1ba0_account* self, Struct_1413c1ba0_account* other);  // 1413c24f0: move assignment
 
 extern "C" void sub_1413c1ba0(Struct_1413c1ba0_account* first /* src: GUESS (high) */, Struct_1413c1ba0_account* last /* src: GUESS (high) */,
                               long long ideal /* src: GUESS (high) */, Struct_1413c1ba0_less pred /* src: GUESS (high) */) {
@@ -86,7 +86,7 @@ extern "C" void sub_1413c1ba0(Struct_1413c1ba0_account* first /* src: GUESS (hig
         Struct_1413c1ba0_account* back = last - 1;
         Struct_1413c1ba0_account value;
         bnet_Account_ExternalAccount_ExternalAccount_Move(&value, back);
-        sub_1413c24f0(back, first);
+        bnet_Account_ExternalAccount_assign(back, first);
         std_Pop_heap_hole_by_index_AccountRecord_ByName(first, 0, back - first, &value, pred);
     }
 }

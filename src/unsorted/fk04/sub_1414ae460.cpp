@@ -8,7 +8,7 @@ struct ScrapHeap;
 
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void EmptyFunction_aead0(void* rcx, void* rdx);  // 1414aead0
-extern "C" void sub_1414af1d0(void* a1);
+extern "C" void BSScript_Internal_ReadableTypeTable_ReleaseType(void* a1);  // 1414af1d0
 
 namespace {
 
@@ -22,7 +22,7 @@ struct EntryKey {
 struct EntryVal {
     char* p;
     __forceinline ~EntryVal() {
-        sub_1414af1d0(p);
+        BSScript_Internal_ReadableTypeTable_ReleaseType(p);
     }
 };
 

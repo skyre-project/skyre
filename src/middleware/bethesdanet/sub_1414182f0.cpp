@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1414182f0_a1) == 0x18, "Struct_1414182f0_a1 layout")
 
 extern "C" void* std_make_shared_bnet_Subscription_179b0(void* ret, int* v11, void* a2, long long a3, unsigned short* pa4, char* va, char* va1);  // 1414179b0
 extern "C" void bnet_std_Functional_assign_17e00(void* self, void* pp);  // 141417e00
-extern "C" void sub_141417720(void* p);
+extern "C" void bnet_DeleteSubscriptionHolder(void* p);  // 141417720
 extern "C" void* (*DAT_143356368)(unsigned int);
 
 namespace {
@@ -58,7 +58,7 @@ extern "C" void* sub_1414182f0(Struct_1414182f0_a1* self /* src: GUESS (medium) 
 
     Deleter2 h;
     h.p = subscriptionHolder;
-    h.d = sub_141417720;
+    h.d = bnet_DeleteSubscriptionHolder;
     bnet_std_Functional_assign_17e00(self, &h);
     if (h.d)
         h.d(h.p);

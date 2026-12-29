@@ -1,4 +1,4 @@
-// name: CreateRandomPixelData  // src: GUESS (confidence: low) (allocates w*h*4-byte pixel buffer, fills with rand or copies src)
+// name: CreateImage  // src: GUESS (confidence: medium) (Allocates width, height and four-byte pixels, copied when given; the blurred picture maker builds its images so)
 // sub_14059e110: allocate {w,h,data} header with rand()-filled (or copied) 4*w*h byte buffer
 #include "types/MemoryManager.h"
 #include "skd_ints.h"

@@ -4,10 +4,10 @@
 
 // Opaque_14073e660_a1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14073e660_a1;
-extern "C" Struct_140772860* sub_14076f600(void* a1);
+extern "C" Struct_140772860* WordUnlocked_GetEventSource(void* a1);  // 14076f600
 extern "C" void* ListenerSet_Remove_74830(void* a1, Opaque_14073e660_a1* a2);  // 140774830
 
 extern "C" void* sub_14073e660(Opaque_14073e660_a1* listener /* src: GUESS (medium) */) {
-    Struct_140772860* v = sub_14076f600(listener);
+    Struct_140772860* v = WordUnlocked_GetEventSource(listener);
     return ListenerSet_Remove_74830(v, listener);
 }

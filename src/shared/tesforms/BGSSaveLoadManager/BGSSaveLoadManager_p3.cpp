@@ -422,7 +422,7 @@ extern "C" int crt_memmove_s_0c1d0(void* dest, size_t destSize, const void* src,
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
 extern "C" Struct_140be0b90* BSString_Append_bacf0(char* p1, const char* p2);  // 1403bacf0
-extern "C" Struct_140629280* sub_140614490(void* self, const char* str, int initArg);
+extern "C" Struct_140629280* BGSSaveLoadFileEntry_ctor(void* self, const char* str, int initArg);  // 140614490
 extern "C" void BGSSaveLoadHeader_LoadHeaderData(BSSaveDataSystemUtilityFile* src, BGSSaveLoadFileEntry* dst);  // 14061ee40
 extern "C" int BSprintf(char* Format, ...);  // 14062e600
 extern "C" void BSStringT_char_1024_FixedLengthMemoryManagementPolicy_Set(void* a1, const char* a2, int a3);  // 140630570
@@ -436,7 +436,7 @@ extern "C" Struct_140ec0af0* BSSystemDir_ctor(char* self, const char* path);
 extern "C" void BSFindFile_dtor(void* self);  // 140ec0b30
 extern "C" unsigned BSSystemDir_NextEntry(char* self, bool* done);  // 140ec0ce0
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
-extern "C" __int64 sub_14159aad0(BSWin32SaveDataSystemUtility* self, __int64 a2, __int64 a3, unsigned char a4);
+extern "C" __int64 BSWin32SaveDataSystemUtility_OpenSaveFile(BSWin32SaveDataSystemUtility* self, __int64 a2, __int64 a3, unsigned char a4);  // 14159aad0
 extern "C" char* BSSaveDataRequest_Ctor(char* a, char* b, char* c, char* d);  // 14159b3b0
 extern "C" char* sub_14159daf0();
 extern "C" unsigned char DAT_1420b54d0;
@@ -489,7 +489,7 @@ struct FileStream {
 struct ScopedObj {
     Struct_140624ff0_v15* ptr;
     __forceinline ScopedObj(void* mgr, const char* name) {
-        sub_14159aad0((BSWin32SaveDataSystemUtility*)mgr, (__int64)&ptr, (__int64)name, 0);
+        BSWin32SaveDataSystemUtility_OpenSaveFile((BSWin32SaveDataSystemUtility*)mgr, (__int64)&ptr, (__int64)name, 0);
     }
     __forceinline ~ScopedObj() {
         if (ptr) {
@@ -511,7 +511,7 @@ struct SaveHeader {
     char pad3[0x13];
 
     __forceinline SaveHeader(const char* path) {
-        sub_140614490(this, path, 0);
+        BGSSaveLoadFileEntry_ctor(this, path, 0);
     }
     __forceinline ~SaveHeader() {
         BGSSaveLoadManager_DestroyMembers((char*)this);
@@ -526,7 +526,7 @@ extern "C" float DAT_1420baf14;
 extern "C" float DAT_1420baf18;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* BGSSaveLoadRequest_ctor(bgs__saveload__Request* self, int flags, int id);  // 140632b30
-extern "C" __int64 sub_14062a160(char* self, void* pp);
+extern "C" __int64 BGSSaveLoadManager_Thread_RequestTask(char* self, void* pp);  // 14062a160
 extern "C" void* bgs_saveload_LoadEntryRequest_delete(void* a1, unsigned char a2);  // 14062df80
 extern "C" char DAT_14190ac18[];
 namespace {
@@ -545,7 +545,7 @@ extern "C" bool UI_GetMenuOpen_69530(char* self, void* p2);  // 141169530
 extern "C" bool sub_140665fc0();
 extern "C" void sub_140665f80();
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
-extern "C" void sub_14159b440(void* a1, char a2);
+extern "C" void BSSaveDataRequest_SetIgnoreMissingContent(void* a1, char a2);  // 14159b440
 extern "C" void BSSaveDataRequest_SetField8(void* a, unsigned int b);  // 14159b420
 extern "C" void MemoryManager_CleanCompactingStore(char* self, unsigned char a);  // 140cdd6d0
 extern "C" long long BGSSaveLoadFileEntry_LoadGame(void* a1);  // 140614660
@@ -621,11 +621,11 @@ extern "C" TESFile* TESDataHandler_GetListFile(char* self, const char* name);  /
 extern "C" unsigned int TESFile_SetChecked(char* a, char* b);  // 1401ce4e0
 extern "C" BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 extern "C" void TESFile_AddToDataHandler(TESFile* self);  // 1401cc730
-extern "C" void sub_1411f3a00(Struct_1411f2e50* p);
+extern "C" void BSPathManager_Pause(Struct_1411f2e50* p);  // 1411f3a00
 extern "C" bool ReturnTrue_66a40();  // 140a66a40
 extern "C" void EmptyFunction_66a90();  // 140a66a90
 extern "C" void sub_1404d45c0_decl_unused();
-extern "C" Struct_140650a90* sub_1404d45c0(void);
+extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" long long SkyrimVM_StartSaveLoad(SkyrimVM* self);  // 1409e19e0
 extern "C" void sub_14098cad0(char* a);
 extern "C" void IOManager_Pause(char* self);  // 140fc7090
@@ -701,13 +701,13 @@ extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 14
 extern "C" void* BSString_Append_497e0(void* param_1_, const char* param_2);  // 1401497e0
 extern "C" void BSTArray_BSFixedString_dtor(char** self);  // 1401c6510
 extern "C" char BSTArray_BSFixedString_assign(BSTArr* a1, BSTArr* a2);  // 140581c10
-extern "C" long long sub_1406003c0();
-extern "C" bool sub_140624d70(BGSSaveLoadManager* a1, char* a2, int a3);
+extern "C" long long GetBethesdaPlatformState();  // 1406003c0
+extern "C" bool BGSSaveLoadManager_SetMostRecentSaveGame(BGSSaveLoadManager* a1, char* a2, int a3);  // 140624d70
 extern "C" void sub_140629000(BGSSaveLoadManager* a1, ArrayHeader* a2, char* a3);
-extern "C" char* sub_14062b9d0(char* a1);
+extern "C" char* ConstructMissingContentLists(char* a1);  // 14062b9d0
 extern "C" long long BSTArray_dtor_2bbc0(void** a1);  // 14062bbc0
 extern "C" unsigned sub_14062e3f0(char* a1, char** a2);
-extern "C" void sub_140630bb0(void* a1, BSStr* a2, char a3);
+extern "C" void FormatContentNamesToBSString(void* a1, BSStr* a2, char a3);  // 140630bb0
 extern "C" void FormatStringArrayToBSString(void* a1, BSStr* a2, char a3);  // 140630f40
 extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);  // 1409625f0
 extern "C" unsigned char MessageBoxMenu_Create_62940(const char** p1, char** p2, bool p3, unsigned int p4, int p5, char* p6);  // 140962940
@@ -851,7 +851,7 @@ extern "C" void BSTEventSource_UnregisterSink_309a0(void* self, void* a2);  // 1
 extern "C" void BSThread_dtor_e3fe0(char* self) noexcept;  // 140ce3fe0
 extern "C" void sub_14062bb20(void** a1);
 extern "C" void BSTScatterTable_BSFixedString_BSFixedString_dtor(char* self);  // 14062c000
-extern "C" void sub_14062ae20(char* a1, void (*a2)(void*, void*), bool a3);
+extern "C" void BSTScatterTableBase_unsigned_int_BSFixedString_KillTable(char* a1, void (*a2)(void*, void*), bool a3);  // 14062ae20
 extern "C" void sub_14062be10(char* self);
 extern "C" void EmptyFunction_2f270(void* a1, void* a2);  // 14062f270
 extern "C" char vtbl_14190ad28[];
@@ -880,7 +880,7 @@ struct Sink2 {
 };
 struct Sub78 {
     char pad[0x30];
-    __forceinline ~Sub78() { sub_14062ae20(pad, EmptyFunction_2f270, true); }
+    __forceinline ~Sub78() { BSTScatterTableBase_unsigned_int_BSFixedString_KillTable(pad, EmptyFunction_2f270, true); }
 };
 struct SubA8 {
     char pad[0x40];
@@ -1323,9 +1323,9 @@ unsigned int BGSSaveLoadManager::sub_140624d30() {
     return *(unsigned int*)((char*)this->FindOrAllocateEntry((char*)&this->currentCharacterID) + 8);
 }
 
-// sub_140624d70  name: BGSSaveLoadManager::LoadSaveFile  // src: GUESS (confidence: low) (takes a file path, passes self+0x138 to a file call under a TLS tag, stores a value at +0x250)
+// sub_140624d70  name: BGSSaveLoadManager::SetMostRecentSaveGame  // src: LE_MAP (matched by reading the code, confidence: high: stores lastFileFullName and mostRecentSaveGameDeviceID after a save or load; LE map const char*, int)
 // sub_140624d70: set TLS tag 0x5B around sub_14019ebc0(self+0x138, src, 0); store a3 at +0x250; return call result.
-bool BGSSaveLoadManager::LoadSaveFile(char* src /* src: GUESS (medium) */, int value /* src: GUESS (medium) */) {
+bool BGSSaveLoadManager::SetMostRecentSaveGame(char* src /* src: GUESS (medium) */, int value /* src: GUESS (medium) */) {
     SKD_FN(140624d70);
     // TLS tag restored on scope exit
     TagScope_140624d70 tag(0x5B);  // src: GUESS (low)
@@ -1590,7 +1590,7 @@ __int64 BGSSaveLoadManager::QueueSaveLoadTask(unsigned int cacheKey /* src: GUES
     __int64 result;
 
     if (cacheKey == 0xD0002000 && self_->saveLoadFile) {
-        sub_140614490(state, str_Empty_19, 0);
+        BGSSaveLoadFileEntry_ctor(state, str_Empty_19, 0);
         BGSSaveLoadHeader_LoadHeaderData((BSSaveDataSystemUtilityFile*)self_->saveLoadFile, (BGSSaveLoadFileEntry*)state);
         stateFlag = 2;
         ((BGSSaveLoadFileEntry*)state)->PopulateFileEntryData();
@@ -1612,7 +1612,7 @@ __int64 BGSSaveLoadManager::QueueSaveLoadTask(unsigned int cacheKey /* src: GUES
         _InterlockedIncrement((volatile long*)((Struct_140625850_ref*)ref)->unk08);
     }
     if (((Struct_140625850_ref*)ref)->unk0C >= 0)
-        result = sub_14062a160((char*)&this->saveLoadThread, &ref);
+        result = BGSSaveLoadManager_Thread_RequestTask((char*)&this->saveLoadThread, &ref);
     else
         result = ((long long (*)(void*, void*))(*(const BSTMessageQueue_vtbl**)((void*)&this->mainThreadRequestQueue))->Push)((void*)&this->mainThreadRequestQueue, &ref);
     if (ref) {
@@ -1638,7 +1638,7 @@ void BGSSaveLoadManager::PostLoadEntryRequest(BGSSaveLoadFileEntry* entry /* src
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         char* newCache = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, false);  // src: GUESS (medium)
         if (newCache)
-            newCache = (char*)sub_140614490(newCache, entry->fileName.data, (unsigned int)entry->deviceID);
+            newCache = (char*)BGSSaveLoadFileEntry_ctor(newCache, entry->fileName.data, (unsigned int)entry->deviceID);
         this->pendingLoadEntry = newCache;
     }
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -1657,7 +1657,7 @@ void BGSSaveLoadManager::PostLoadEntryRequest(BGSSaveLoadFileEntry* entry /* src
         request = (Struct_140625a10_request*)held.p;
     }
     if (request->unk0C >= 0)
-        ((void (*)(void* slot, void* ref))sub_14062a160)(&this->saveLoadThread, &held.p);
+        ((void (*)(void* slot, void* ref))BGSSaveLoadManager_Thread_RequestTask)(&this->saveLoadThread, &held.p);
     else
         (*(void (**)(void*, void*))((char*)this->mainThreadRequestQueue + 8))(&this->mainThreadRequestQueue, &held.p);
 }
@@ -1777,7 +1777,7 @@ long long BGSSaveLoadManager::ProcessPendingRequests() {
                     BSWin32SaveDataSystemUtility* utility = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (high)
                     utility->PrepareFileSavePath(fileName, (char*)buf2, 0, 0);
                     ((void* (*)(void* a, unsigned long long b, unsigned long long c, unsigned long long d))BSSaveDataRequest_Ctor)(obj2, 0, 0, 0);
-                    sub_14159b440(obj2, 1);
+                    BSSaveDataRequest_SetIgnoreMissingContent(obj2, 1);
                     BSSaveDataRequest_SetField8(obj2, 0);
                     utility = BSWin32SaveDataSystemUtility::GetSingleton();
                     ((void (*)(void*, void*, void*))(*(const BSSaveDataSystemUtility_vtbl**)utility)->vf17)(utility, buf2, obj2);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -1815,7 +1815,7 @@ long long BGSSaveLoadManager::ProcessPendingRequests() {
                         fileName = this->lastFileName.data;
                     utility->PrepareFileSavePath(fileName, (char*)buf1, 0, 0);
                     ((void* (*)(void* a, unsigned long long b, unsigned long long c, unsigned long long d))BSSaveDataRequest_Ctor)(obj1, 0, 1, 0);
-                    sub_14159b440(obj1, bDisplayMissingContentDialogue_SaveGame == 0);
+                    BSSaveDataRequest_SetIgnoreMissingContent(obj1, bDisplayMissingContentDialogue_SaveGame == 0);
                     BSSaveDataRequest_SetField8(obj1, 0);
                     utility = BSWin32SaveDataSystemUtility::GetSingleton();
                     ((void (*)(void*, void*, void*))(*(const BSSaveDataSystemUtility_vtbl**)utility)->vf17)(utility, buf1, obj1);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -1837,7 +1837,7 @@ long long BGSSaveLoadManager::ProcessPendingRequests() {
                         BSWin32SaveDataSystemUtility* utility = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (high)
                         utility->PrepareFileSavePath(saveName, (char*)buf0, 0, 0);
                         ((void* (*)(void* a, unsigned long long b, unsigned long long c, unsigned long long d))BSSaveDataRequest_Ctor)(obj0, 0, 0, 0);
-                        sub_14159b440(obj0, 1);
+                        BSSaveDataRequest_SetIgnoreMissingContent(obj0, 1);
                         BSSaveDataRequest_SetField8(obj0, 0);
                         utility = BSWin32SaveDataSystemUtility::GetSingleton();
                         ((void (*)(void*, void*, void*))(*(const BSSaveDataSystemUtility_vtbl**)utility)->vf17)(utility, buf0, obj0);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -1946,8 +1946,8 @@ void BGSSaveLoadManager::StartSaveGame() {
     }
     SkyrimVM_StartSaveLoad(GameVM_pInstance);
     sub_14098cad0((char*)g_pUIBlurManager);
-    Struct_1411f2e50* r = (Struct_1411f2e50*)sub_1404d45c0();  // src: GUESS (low)
-    sub_1411f3a00(r);
+    Struct_1411f2e50* r = (Struct_1411f2e50*)BSPathManager_GetSingleton();  // src: GUESS (low)
+    BSPathManager_Pause(r);
     IOManager_Pause((char*)pIOManager);
     BGSDynamicPersistenceManager_pInstance->DemoteQueuedActors();
 }
@@ -2013,7 +2013,7 @@ void BGSSaveLoadManager::ResetAfterLoad(unsigned int request) {
         NavMeshObstacleManager_Update(NavMeshObstacleManager_pInstance);
     }
 
-    BSPathManager_CancelCurrentPathsAndPause(sub_1404d45c0());
+    BSPathManager_CancelCurrentPathsAndPause(BSPathManager_GetSingleton());
     MovementAvoidBoxManager_RemoveAllPendingOperations(MovementAvoidBoxManager_pInstance, 0);  // MovementAvoidBoxManager::RemoveAllPendingOperations
     BGSDynamicPersistenceManager_pInstance->DemoteQueuedActors();  // BGSDynamicPersistenceManager::DemoteQueuedActors
 }
@@ -2030,7 +2030,7 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
 
     const char* defStr = str_Empty_19;
     SaveHeader_140627de0 hdr;
-    sub_140614490(&hdr, defStr, 0);
+    BGSSaveLoadFileEntry_ctor(&hdr, defStr, 0);
     BGSSaveLoadHeader_LoadHeaderData(headerFile, (BGSSaveLoadFileEntry*)&hdr);
     hdr.v125 = 2;
     ((BGSSaveLoadFileEntry*)hdr.base)->PopulateFileEntryData();
@@ -2130,7 +2130,7 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
         BSTArrayHeapAllocator_ctor((char*)&loadedNames);
         BSTArrayBase_ctor((char*)&loadedNames.size);
         unsigned char ok = BGSSaveLoadGame_LoadGame(pSaveLoadGame, (char*)*saveHandle, quietLoad, loadOptions, &loadedNames, keepOrder != 0);
-        sub_140624d70(this, saveNamePtr, -1);
+        BGSSaveLoadManager_SetMostRecentSaveGame(this, saveNamePtr, -1);
         if (ok) {
             BGSSaveLoadManager::EndLoadGame();
             uint32_t flag = (entry.unk189 || TESDataHandler_CheckModsLoaded((TESDataHandler*)(*(void**)&g_pTESDataHandler), 1)) ? 1 : 0;
@@ -2154,7 +2154,7 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
             } else if (loadedNames.size && !quietLoad) {
                 void* callbackSlot = nullptr;
                 MissingLists lists;
-                sub_14062b9d0((char*)&lists);
+                ConstructMissingContentLists((char*)&lists);
                 sub_140629000(this, &loadedNames, (char*)&lists);
 
                 long long arr109[3];
@@ -2164,11 +2164,11 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
                 BSTArray_AppendStringSlot(arr109, sNo);
 
                 BSStr promptText = {nullptr, 0, 0, 0};
-                int contentState = sub_1406003c0();
+                int contentState = GetBethesdaPlatformState();
                 if (!bCheckForMissingContentOnStartup_Gameplay) {
                     BSStr missingNames = {nullptr, 0, 0, 0};
-                    sub_140630bb0(&lists.a1, &missingNames, 0);
-                    sub_140630bb0(&lists.a2, &missingNames, 0);
+                    FormatContentNamesToBSString(&lists.a1, &missingNames, 0);
+                    FormatContentNamesToBSString(&lists.a2, &missingNames, 0);
                     FormatStringArrayToBSString(&lists.a3, &missingNames, 0);
                     BSString_Append_497e0(&promptText, g_ReleaseCachedGlobalBuffer_data ? g_ReleaseCachedGlobalBuffer_data : defStr);
                     BSString_Append_497e0(&promptText, "\n\n");
@@ -2200,7 +2200,7 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
                     FreeBSString(missingNames);
                 } else if (lists.a1.size > 0 && *((unsigned char*)BSWin32SystemUtility_func() + 0x11f) && !contentState) {
                     BSStr loadedPrompt = {nullptr, 0, 0, 0};
-                    sub_140630bb0(&lists.a1, &loadedPrompt, 1);
+                    FormatContentNamesToBSString(&lists.a1, &loadedPrompt, 1);
                     BSString_Set_0d710(&promptText, g_BGSSaveLoadManager_data ? g_BGSSaveLoadManager_data : defStr, 0);
                     BSString_Append_497e0(&promptText, "\n\n");
                     BSString_Append_497e0(&promptText, loadedPrompt.data ? loadedPrompt.data : defStr);
@@ -2215,7 +2215,7 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
                         *saveHandle = nullptr;
                         cb->unk10 = p;
                         cb->unk18 = callbackTag;
-                        sub_14062b9d0((char*)((Struct_140627de0_cb_2*)cb)->unk20);
+                        ConstructMissingContentLists((char*)((Struct_140627de0_cb_2*)cb)->unk20);
                         BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&lists.a1, ((Struct_140627de0_cb_2*)cb)->unk20);
                         BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&lists.a2, ((Struct_140627de0_cb_2*)cb)->unk38);
                         BSTArray_BSFixedString_assign(&lists.a3, (BSTArr*)((Struct_140627de0_cb_2*)cb)->unk50);
@@ -2228,7 +2228,7 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
                     FreeBSString(loadedPrompt);
                 } else if (lists.a2.size > 0) {
                     BSStr pluginPrompt = {nullptr, 0, 0, 0};
-                    sub_140630bb0(&lists.a2, &pluginPrompt, 1);
+                    FormatContentNamesToBSString(&lists.a2, &pluginPrompt, 1);
                     BSString_Set_0d710(&promptText, g_ReleaseStaticGlobalBuffer_93dc0_data ? g_ReleaseStaticGlobalBuffer_93dc0_data : defStr, 0);
                     BSString_Append_497e0(&promptText, "\n\n");
                     BSString_Append_497e0(&promptText, pluginPrompt.data ? pluginPrompt.data : defStr);
@@ -2243,7 +2243,7 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
                         *saveHandle = nullptr;
                         cb->unk10 = p;
                         cb->unk18 = callbackTag;
-                        sub_14062b9d0((char*)((Struct_140627de0_cb_2*)cb)->unk20);
+                        ConstructMissingContentLists((char*)((Struct_140627de0_cb_2*)cb)->unk20);
                         BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&lists.a1, ((Struct_140627de0_cb_2*)cb)->unk20);
                         BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&lists.a2, ((Struct_140627de0_cb_2*)cb)->unk38);
                         BSTArray_BSFixedString_assign(&lists.a3, (BSTArr*)((Struct_140627de0_cb_2*)cb)->unk50);
@@ -2271,7 +2271,7 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
                         *saveHandle = nullptr;
                         cb->unk10 = p;
                         cb->unk18 = callbackTag;
-                        sub_14062b9d0((char*)((Struct_140627de0_cb_2*)cb)->unk20);
+                        ConstructMissingContentLists((char*)((Struct_140627de0_cb_2*)cb)->unk20);
                         BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&lists.a1, ((Struct_140627de0_cb_2*)cb)->unk20);
                         BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&lists.a2, ((Struct_140627de0_cb_2*)cb)->unk38);
                         BSTArray_BSFixedString_assign(&lists.a3, (BSTArr*)((Struct_140627de0_cb_2*)cb)->unk50);
@@ -2284,8 +2284,8 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
                     FreeBSString(formatPrompt);
                 } else if (!*((unsigned char*)BSWin32SystemUtility_func() + 0x11f) || contentState) {
                     BSStr fallbackPrompt = {nullptr, 0, 0, 0};
-                    sub_140630bb0(&lists.a1, &fallbackPrompt, 0);
-                    sub_140630bb0(&lists.a2, &fallbackPrompt, 0);
+                    FormatContentNamesToBSString(&lists.a1, &fallbackPrompt, 0);
+                    FormatContentNamesToBSString(&lists.a2, &fallbackPrompt, 0);
                     FormatStringArrayToBSString(&lists.a3, &fallbackPrompt, 0);
                     BSString_Append_497e0(&promptText, g_ReleaseCachedGlobalBuffer_data ? g_ReleaseCachedGlobalBuffer_data : defStr);
                     BSString_Append_497e0(&promptText, "\n\n");
@@ -2322,7 +2322,7 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
                     MessageBoxMenu_Create_62940((const char**)&promptText, (char**)&callbackSlot, true, 0x19, 0xA, (char*)arr109);
                 } else {
                     BGSSaveLoadManager::EndLoadGame();
-                    sub_140624d70(this, saveNamePtr, -1);
+                    BGSSaveLoadManager_SetMostRecentSaveGame(this, saveNamePtr, -1);
                     uint32_t flag = (entry.unk189 || TESDataHandler_CheckModsLoaded((TESDataHandler*)(*(void**)&g_pTESDataHandler), 1)) ? 1 : 0;
                     uint32_t pair[2];
                     pair[0] = BSSaveDataSystemUtility_Entry_GetCharacterID((char*)&entry);

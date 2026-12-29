@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140bc83a0_cache) == 0x8170, "Struct_140bc83a0_cache 
 }
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-extern "C" void sub_140bc8620(void*, void*, unsigned int);
+extern "C" void BSResource_EntryQueue_Push_c8620(void*, void*, unsigned int);  // 140bc8620
 extern "C" unsigned int sub_140bc8220(void*, BSResourceCacheEntry*, void*, void*, int);
 extern "C" void BSResource_LockFreePool_Release(void*, unsigned long long);  // 140bc7860
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
@@ -69,7 +69,7 @@ extern "C" void sub_140bc83a0(long long cache /* src: GUESS (medium) */, BSResou
                 if (state == snapshot) {
                     if (!refCount)
                     LABEL_8:
-                        sub_140bc8620((void*)&((Struct_140bc83a0_cache*)cache)->unk128[0], entry, ((Struct_140bc83a0_cache*)cache)->unk158 + 1);
+                        BSResource_EntryQueue_Push_c8620((void*)&((Struct_140bc83a0_cache*)cache)->unk128[0], entry, ((Struct_140bc83a0_cache*)cache)->unk158 + 1);
                     return;
                 }
             }

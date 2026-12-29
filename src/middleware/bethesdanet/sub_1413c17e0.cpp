@@ -16,7 +16,7 @@ struct ByName {};  // the empty comparison object, passed by value as one byte; 
 extern "C" int CompareStrings_8ec10(const char* first, const char* second);  // 14128ec10: strcmp
 extern "C" void FixedString_39_Append(bnet::FixedString<40>* self, const char* text, size_t length);  // 141270740: FixedString::Append
 extern "C" void FixedString_Append_70cc0(bnet::FixedString<64>* self, const char* text, size_t length);  // 141270cc0: FixedString::Append
-extern "C" void* sub_1413c24f0(AccountRecord* self, AccountRecord* other);  // move assignment
+extern "C" void* bnet_Account_ExternalAccount_assign(AccountRecord* self, AccountRecord* other);  // 1413c24f0: move assignment
 
 namespace {
 __forceinline bool IsLess(const AccountRecord* first, const AccountRecord* second) {
@@ -35,5 +35,5 @@ extern "C" void sub_1413c17e0(AccountRecord* first /* src: GUESS (high) */, long
         bnet::MoveAssign(&first[hole].name, &first[parent].name, FixedString_Append_70cc0);
         hole = parent;
     }
-    sub_1413c24f0(&first[hole], value);
+    bnet_Account_ExternalAccount_assign(&first[hole], value);
 }

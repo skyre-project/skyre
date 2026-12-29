@@ -5,12 +5,12 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_141a69700[];
 
-// sub_140fcb7c0  name: BSCurrent::Velocities::SetVel  // src: FO4_PDB (?SetVel@Velocities@BSCurrent@@KAXAEBT__m128@@AEAT3@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.9, 5.1 above the next one)
+// sub_140fcb7c0  name: BSCurrent::Velocities::SetVel  // src: GUESS (confidence: medium) (writes the masked xyz of a velocity, keeps the other lane; callers set water current velocities)
 // sub_140fcb7c0: *a2 = (*a1 & ~mask) | (*a2 & mask), mask = the 16 bytes at 0x141a69730 (retail: movaps xmm2,
 // [0x141a69730]; movups xmm0,[rdx]; andnps xmm2,[rcx]; andps xmm0,[0x141a69730]; orps; movups [rdx],xmm2).
 // The mask lives inside the data item DAT_141a69700 (+0x30). From retail (draft fk03).
 // static
-void BSCurrent__Velocities::SetVel(void* src__p, float* dst /* src: GUESS (medium) */) {
+void BSCurrent__Velocities::SetVel_cb7c0(void* src__p, float* dst /* src: GUESS (medium) */) {
     SKD_FN(140fcb7c0);
     const __m128* src /* src: GUESS (medium) */ = (const __m128*)src__p;
     // 16-byte bit-select mask stored in the data block

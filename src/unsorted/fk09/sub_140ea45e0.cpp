@@ -17,7 +17,7 @@ struct Struct_140ea45e0_a1 {
 static_assert(sizeof(Struct_140ea45e0_a1) == 0x23B8, "Struct_140ea45e0_a1 layout");
 }
 
-extern "C" void sub_140ea4520(void* a1);
+extern "C" void scePad_SendStartReports(void* a1);  // 140ea4520
 
 extern "C" void sub_140ea45e0(Struct_140ea45e0_a1* controller /* src: GUESS (medium) */) {
     if (controller) {
@@ -43,6 +43,6 @@ extern "C" void sub_140ea45e0(Struct_140ea45e0_a1* controller /* src: GUESS (med
             controller->unk23B2 = 0x20;
             break;
         }
-        sub_140ea4520(controller);
+        scePad_SendStartReports(controller);
     }
 }

@@ -38,7 +38,7 @@ struct Opaque_140bc5e90_entry;
 
 extern "C" char* DAT_1432045f0;
 
-extern "C" void sub_140bc8620(void* base, void* p2, unsigned int p3);
+extern "C" void BSResource_EntryQueue_Push_c8620(void* base, void* p2, unsigned int p3);  // 140bc8620
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
@@ -66,7 +66,7 @@ extern "C" void sub_140bc5e90(clib::BSTArray<void>* holder /* src: GUESS (medium
                             observed = _InterlockedCompareExchange(refCount, 0x40000000, 0x30000001);
                         } while (observed != 0x30000001);
                         // last reference: hand off to AnimationFileManagerSingleton::QueueEntry
-                        sub_140bc8620(&mgr->unk1F8, entry, mgr->unk228 + 1);
+                        BSResource_EntryQueue_Push_c8620(&mgr->unk1F8, entry, mgr->unk228 + 1);
                     }
                 LABEL_9:
                     slot += 0x20;

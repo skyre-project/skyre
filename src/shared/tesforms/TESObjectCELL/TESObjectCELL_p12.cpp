@@ -945,7 +945,7 @@ static_assert(sizeof(Struct_1402d2b80_obj) == 0x48, "Struct_1402d2b80_obj layout
 typedef long long i64;
 extern "C" bool TESObjectREFR_HasTemp3D(TESObjectREFR* o);  // 1402e4a20
 extern "C" bool sub_1402d42f0(TESForm* o, char v);
-extern "C" void sub_14017fcd0(TESObjectREFR* o, void*, bool b);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* o, void*, bool b);  // 14017fcd0
 extern "C" bool Actor_OutsideSkyCellRange(Actor* o);  // 140675c30
 extern "C" i64 DAT_1431df250, DAT_1431df240, DAT_1431df258;
 namespace {
@@ -985,19 +985,19 @@ extern "C" unsigned int DAT_14219e55c;
 extern "C" BGSEncounterZone* DAT_1431a5728;
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 extern "C" void ExtraDataList_SetReferenceHandle(clib::ExtraDataList* extraList, const unsigned int* handle);  // 140161750
-extern "C" ItemList** ExtraDataList_GetSeedIndex(clib::ExtraDataList* extraList);  // 140164c20
+extern "C" ItemList** ExtraDataList_GetInventoryChanges(clib::ExtraDataList* extraList);  // 140164c20
 extern "C" unsigned int* ExtraDataList_GetAshPileRef(const clib::ExtraDataList* extraList, unsigned int* handle);  // 1401672a0
 extern "C" void* ExtraDataList_GetModelSwap(clib::ExtraDataList* extraList);  // 14016fbd0
 extern "C" void BaseExtraList_RemoveExtraByType_0x41(clib::ExtraDataList* extraList);  // 14016ff80
 extern "C" void ExtraDataList_RemoveSavedHavokData(clib::ExtraDataList* extraList);  // 1401701b0
 extern "C" bool ExtraDataList_GetExtraFlag(clib::ExtraDataList* extraList, unsigned int flags);  // 140172810
 extern "C" bool ExtraDataList_HasAlias(const clib::ExtraDataList* extraList);  // 140172e00
-extern "C" void sub_14017bca0(TESObjectREFR** reference);
+extern "C" void NiPointer_TESObjectREFR_dtor(TESObjectREFR** reference);  // 14017bca0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned int* handle, TESObjectREFR** reference);  // 14017ed00
 extern "C" bool TESDataHandler_IsFormIDCreated(TESDataHandler* self, unsigned int formID);  // 1401c3680
 extern "C" void BGSDestructibleObjectForm_ApplyTerminalDamage(TESForm* model, TESObjectREFR* reference);  // 1401d4dd0
 extern "C" bool BGSOpenCloseForm_SetOpenState(TESObjectREFR* self, unsigned int isOpen, bool snap);  // 1401d9eb0
-extern "C" void sub_1401e64c0(TESObjectREFR* self, bool set);
+extern "C" void TESForm_SetEmpty(TESObjectREFR* self, bool set);  // 1401e64c0
 extern "C" void sub_1401e64f0(TESObjectREFR* self, bool set);
 extern "C" void sub_1402d5380(void* eventSource, const refhandle::ReferencePointer* event);
 extern "C" bool TESObjectREFR_GetEditorDead(const TESForm* self);  // 1402e3c90
@@ -1051,8 +1051,8 @@ static __forceinline void ResetByType(TESObjectREFR* reference) {
     switch (reference->data.objectReference->formType) {
     case FormType::kContainer:
         (*(const TESObjectREFR_vtbl* const*)reference)->ResetInventory(reference, false);
-        if (ExtraDataList_GetSeedIndex(&reference->extraList)) {
-            const ItemList* changes = *ExtraDataList_GetSeedIndex(&reference->extraList);
+        if (ExtraDataList_GetInventoryChanges(&reference->extraList)) {
+            const ItemList* changes = *ExtraDataList_GetInventoryChanges(&reference->extraList);
             if (changes->unk8 || changes->items)
                 reference->Lock();
         }
@@ -1063,7 +1063,7 @@ static __forceinline void ResetByType(TESObjectREFR* reference) {
         break;
     case FormType::kTree:
     case FormType::kFlora:
-        sub_1401e64c0(reference, false);
+        TESForm_SetEmpty(reference, false);
         break;
     default: {
         const unsigned int kMoved = 1 << 1;
@@ -2803,7 +2803,7 @@ int TESObjectCELL::CheckRefWants3D(void* captures__p, void* holder__p) {
             Opaque_1402d2b80_slot380Result* slot380Result = (Opaque_1402d2b80_slot380Result*)((char* (*)(void*))(((void**)obj->unk00))[0x380 / 8])(obj);  // src: GUESS (low)
             if (slot380Result != 0) {
                 if (TESObjectREFR_HasTemp3D((TESObjectREFR*)holder->unk00) == 0) {
-                    if (sub_1402d42f0((TESForm*)holder->unk00, *(unsigned char*)captures->unk00) == 0) sub_14017fcd0((TESObjectREFR*)holder->unk00, 0, true);
+                    if (sub_1402d42f0((TESForm*)holder->unk00, *(unsigned char*)captures->unk00) == 0) TESObjectREFR_TrySet3D((TESObjectREFR*)holder->unk00, 0, true);
                     return true;
                 }
             }
@@ -2849,7 +2849,7 @@ unsigned int TESObjectCELL::HandleExpiredReferences_1402d2cb0(TESObjectREFR** po
         if (!Actor_ShouldReset_Thunk(actor, *((const CellReset*)this)->hoursPassed, true) && (!*((const CellReset*)this)->isFullReset || *((const CellReset*)this)->hoursPassed == actor->lastSeenTime)) {
             if (actor->IsDead(false) && !TESObjectREFR_GetEditorDead(actor) && *((const CellReset*)this)->hoursPassed - actor->lastSeenTime > iHoursToClearCorpses)
                 Actor_HandleCorpseClear(actor);
-            sub_14017bca0(pointer);
+            NiPointer_TESObjectREFR_dtor(pointer);
             return kNextReference;
         }
         Actor_HandleActorReset(actor);
@@ -2870,7 +2870,7 @@ unsigned int TESObjectCELL::HandleExpiredReferences_1402d2cb0(TESObjectREFR** po
         zone = nullptr;
     const bool staysAsItIs = zone == *((const CellReset*)this)->zone ? !*((const CellReset*)this)->resetZone : zone && !zone->ShouldReset();
     if (staysAsItIs) {
-        sub_14017bca0(pointer);
+        NiPointer_TESObjectREFR_dtor(pointer);
         return kNextReference;
     }
 

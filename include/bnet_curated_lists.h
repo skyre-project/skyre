@@ -39,7 +39,7 @@ extern "C" void bnet_ReportLog_bdk_internal(int level, const char* text, ...);  
 extern "C" bool bnet_Library_IsRunning();  // 1412fce70: the library is running
 extern "C" void bnet_MakeOperation_AndQueueCallback_db050(bnet::Operation* result, long long error, bnet::OwnedPointer* callback);  // 1412db050: an operation that has failed already
 extern "C" bnet::PlatformList* bnet_FixedVector_FixedVector_Copy_6be60(bnet::PlatformList* self, const bnet::PlatformList* other);  // 14126be60: copy constructor
-extern "C" long long sub_1412e9ed0(bnet::PlatformList* platforms);                                        // 0 or an error; destroys the list
+extern "C" long long bnet_Mods_ValidateHardwarePlatforms(bnet::PlatformList* platforms);  // 1412e9ed0: 0 or an error; destroys the list
 extern "C" bnet::Request* bnet_ListCuratedContentRequest_ctor(void* memory, int language, const bnet::CuratedListOptions* options, bnet::OwnedPointer* callback);  // 141369f40
 extern "C" void bnet_DeleteObject_d7840(void* request);  // 1412d7840: deletes it
 extern "C" bnet::Engine* bnet_GetGlobalContext();  // 1412fc5f0
@@ -58,7 +58,7 @@ __forceinline Operation* FailCuratedLists(Operation* result, long long error, co
 
 __forceinline Operation* RequestCuratedLists(Operation* result, int language, const CuratedListOptions* options, const CuratedListCallback* callback) {
     PlatformList platforms;
-    long long error = sub_1412e9ed0(bnet_FixedVector_FixedVector_Copy_6be60(&platforms, &options->hardwarePlatforms));
+    long long error = bnet_Mods_ValidateHardwarePlatforms(bnet_FixedVector_FixedVector_Copy_6be60(&platforms, &options->hardwarePlatforms));
     if (error) {
         Log(DAT_1420d5040, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 4, "One or more hardware platforms are invalid.");
         return FailCuratedLists(result, error, callback);

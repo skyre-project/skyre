@@ -1,4 +1,4 @@
-// name: BSTArray_Destructor  // src: GUESS (confidence: low) (frees array storage if data is non-null, zeroes size, tears down member at +0x10, then tail-calls a )
+// name: BSTArray::~BSTArray  // src: GUESS (confidence: high) (Frees the heap block, zeroes the size, runs both base destructors; used as element destructor of an array table)
 // sub_140734db0: if (*(void**)a1) { sub_140ce0ed0(a1); *(int*)(a1+0x10)=0; sub_140ce0ca0(a1+0x10); } else sub_140ce0ca0(a1+0x10); return sub_140ce0f30(a1);
 #include "types/_nested.h"
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0

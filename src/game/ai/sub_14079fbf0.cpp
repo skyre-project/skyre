@@ -34,8 +34,8 @@ extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 14
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
 extern "C" void BSTArrayBase_dtor_e0ca0(unsigned* a);  // 140ce0ca0
-extern "C" void sub_1407a2010(unsigned* a1, char* a2);
-extern "C" unsigned sub_1407a20d0(unsigned* a1, void* const* a2);
+extern "C" void BSTArray_Add_a2010(unsigned* a1, char* a2);  // 1407a2010
+extern "C" unsigned BSTArray_Add_a20d0(unsigned* a1, void* const* a2);  // 1407a20d0
 extern "C" void* MovementHandlerAgentPlayerControls_GetAgentType_a3f10(void);  // 1407a3f10
 extern "C" void* MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0(void);  // 1407a56f0
 extern "C" void* MovementTweenerAgentAnimationDriven_GetAgentType_aad00(void);  // 1407aad00
@@ -45,8 +45,8 @@ extern "C" MovementHandlerArbiter* MovementHandlerArbiter_GetSingleton(void);  /
 extern "C" void* MovementPlannerArbiter_GetSingleton(void);  // 141224a00
 extern "C" void* MovementTweenerArbiter_GetSingleton(void);  // 141230c40
 extern "C" void* MovementStateTweener_GetUntweenedStateName(void);  // 141233270
-extern "C" void sub_1407a1660(void* a1, void* const* a2, void* const* a3, void* a4);
-extern "C" void sub_1407a15e0(void* a1, void* const* a2, void* const* a3, void* a4);
+extern "C" void MovementControllerActiveSetDescription_AddArbiter(void* a1, void* const* a2, void* const* a3, void* a4);  // 1407a1660
+extern "C" void MovementControllerActiveSetDescription_AddAgent(void* a1, void* const* a2, void* const* a3, void* a4);  // 1407a15e0
 
 namespace {
 
@@ -133,49 +133,49 @@ extern "C" int* sub_14079fbf0(int* self /* src: GUESS (medium) */) {
     ((StreamInit) * (void**)BSPathingStreamSimpleBufferWrite_vftable_slot4)(&rec, 1);
 
     regProp(&rec, MovementPathManagerArbiter_GetStaticName(), str_Empty_6, 4);
-    sub_1407a2010((unsigned*)self, (char*)&rec);  // src: GUESS (low)
+    BSTArray_Add_a2010((unsigned*)self, (char*)&rec);  // src: GUESS (low)
     rel(&rec.f1);
     rel(&rec.f0);
 
     regProp(&rec, MovementPlannerArbiter_GetSingleton(), str_Empty_6, 4);
-    sub_1407a2010((unsigned*)self, (char*)&rec);  // src: GUESS (low)
+    BSTArray_Add_a2010((unsigned*)self, (char*)&rec);  // src: GUESS (low)
     rel(&rec.f1);
     rel(&rec.f0);
 
     {
         void* untweenedStateName = MovementStateTweener_GetUntweenedStateName();  // src: GUESS (low) -- first lookup result
         MovementHandlerArbiter* handlerArbiter = MovementHandlerArbiter_GetSingleton();  // src: GUESS (medium) -- MovementHandlerArbiter singleton per known name [retyped handlerArbiter -> MovementHandlerArbiter: GUESS (confidence: medium), read off the code]
-        sub_1407a1660(self, (void* const*)handlerArbiter, (void* const*)untweenedStateName, &bytes->unk520);  // src: GUESS (low)
+        MovementControllerActiveSetDescription_AddArbiter(self, (void* const*)handlerArbiter, (void* const*)untweenedStateName, &bytes->unk520);  // src: GUESS (low)
     }
 
     regProp(&rec, MovementTweenerArbiter_GetSingleton(), str_Empty_6, 4);
-    sub_1407a2010((unsigned*)self, (char*)&rec);  // src: GUESS (low)
+    BSTArray_Add_a2010((unsigned*)self, (char*)&rec);  // src: GUESS (low)
     rel(&rec.f1);
     rel(&rec.f0);
 
     regProp(&rec, MovementPostUpdateArbiter_GetArbiterType_1b970(), str_Empty_6, 4);
-    sub_1407a2010((unsigned*)self, (char*)&rec);  // src: GUESS (low)
+    BSTArray_Add_a2010((unsigned*)self, (char*)&rec);  // src: GUESS (low)
     rel(&rec.f1);
     rel(&rec.f0);
 
     {
         void* untweenedStateName = MovementStateTweener_GetUntweenedStateName();  // src: GUESS (low) -- first lookup result
         void* handlerArbiter = MovementHandlerAgentPlayerControls_GetAgentType_a3f10();  // src: GUESS (low) -- second lookup result
-        sub_1407a15e0(self, (void* const*)handlerArbiter, (void* const*)untweenedStateName, &bytes->unk620);  // src: GUESS (low)
+        MovementControllerActiveSetDescription_AddAgent(self, (void* const*)handlerArbiter, (void* const*)untweenedStateName, &bytes->unk620);  // src: GUESS (low)
     }
 
     regProp(&rec, MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0(), str_Empty_6, 4);
-    sub_1407a20d0((unsigned*)subBlock, (void* const*)&rec);
+    BSTArray_Add_a20d0((unsigned*)subBlock, (void* const*)&rec);
     rel(&rec.f1);
     rel(&rec.f0);
 
     regProp(&rec, MovementStateTweener_GetUntweenedStateName(), str_Empty_6, 4);
-    sub_1407a20d0((unsigned*)subBlock, (void* const*)&rec);
+    BSTArray_Add_a20d0((unsigned*)subBlock, (void* const*)&rec);
     rel(&rec.f1);
     rel(&rec.f0);
 
     regProp(&rec, MovementTweenerAgentAnimationDriven_GetAgentType_aad00(), str_Empty_6, 4);
-    sub_1407a20d0((unsigned*)subBlock, (void* const*)&rec);
+    BSTArray_Add_a20d0((unsigned*)subBlock, (void* const*)&rec);
     rel(&rec.f1);
     rel(&rec.f0);
 

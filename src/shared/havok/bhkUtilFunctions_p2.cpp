@@ -82,8 +82,8 @@ struct Struct_141052e20_ext {
 };
 }
 struct IAllocatorFunctor;
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
-extern "C" void* bhkCollisionObject_func(bhkCollisionObject* self);
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" void* bhkCollisionObject_func(bhkCollisionObject* self);  // 1402fa190
 namespace {
 struct ScrapArray {
     void* unk00;
@@ -94,10 +94,10 @@ struct ScrapArray {
     unsigned int pad1C;
 };
 }
-extern "C" char* BSTArrayBase_ctor(char* a);
-extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
-extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];
 extern "C" char DAT_143337a70[];
@@ -123,9 +123,9 @@ struct IAllocatorFunctor_141052e20 {
     void* allocator;
 };
 }
-extern "C" unsigned long long* hkpResponseModifier_enableConstraint(void* a1, void* a2);
-extern "C" void sub_141059170(char* self, long long value);
-extern "C" void bhkUtilFunctions_RemoveSpringConstraints(NiAVObject*);
+extern "C" unsigned long long* hkpResponseModifier_enableConstraint(void* a1, void* a2);  // 140b87570
+extern "C" void bhkRigidBody_RemoveActCon(char* self, long long value);  // 141059170
+extern "C" void bhkUtilFunctions_RemoveSpringConstraints(NiAVObject*);  // 141052e20
 namespace {
 struct ArrayBaseGuard {
     unsigned int size;
@@ -277,7 +277,7 @@ void bhkUtilFunctions::RemoveSpringConstraints(NiAVObject* self) {
             unsigned int k = 0;  // src: GUESS (medium)
             unsigned int n = arrBase.size;
             while (k < n) {
-                sub_141059170((char*)node, (long long)scrap.alloc.data[k]);
+                bhkRigidBody_RemoveActCon((char*)node, (long long)scrap.alloc.data[k]);
                 ++k;
                 n = arrBase.size;
             }

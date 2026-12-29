@@ -7,8 +7,8 @@
 #include "types/TESForm.h"
 #include "skd.h"
 #include "global_names.h"  // global names
-extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);
-extern "C" int sub_14024a230(void* p, int n);
+extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
+extern "C" int MiscStatManager_ModVal(void* p, int n);  // 14024a230
 extern "C" void sub_14066f5f0(void* p);
 extern "C" char DAT_1431a5040[];
 extern "C" long long DAT_1431df300;
@@ -38,7 +38,7 @@ BSEventNotifyControl InventoryToMiscStatHandler::ProcessEvent(Inventory__Event* 
             int limit = rec->prevCount;  // src: GUESS (low)
             // sub_14024a230 = AdjustGlobalTableEntryCount
             if (count > limit)
-                sub_14024a230(TESTrackedEvents_strGoldFound, count - limit);
+                MiscStatManager_ModVal(TESTrackedEvents_strGoldFound, count - limit);
         }
     }
     return BSEventNotifyControl::kContinue;

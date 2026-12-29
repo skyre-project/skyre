@@ -1,4 +1,4 @@
-// name: bnet::Connection::SendMessage  // src: GUESS (confidence: low) (called from the topic sender and the connection send path with a kind, a command and a body; the body is copied before it is forwarded)
+// name: bnet::Connection::SendMessage  // src: GUESS (confidence: medium) (sends the body with system and message number when connected, else reports the disconnect to the callback)
 // sub_14139ab10: sends a message on a connection under its shared lock. When the connection is in its direct send state it
 // frames the message through the transport; otherwise it queues it through sub_141397980 and completes the result.
 

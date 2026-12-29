@@ -43,10 +43,10 @@ static_assert(offsetof(PathParams, headers) == 0x20 && offsetof(PathParams, list
 extern "C" void* bnet_Request_ctor_d3800(bnet::Request* self, const char* host, unsigned short port, const char* path, int method, bool flag1, bool hasLogTexts, bool flag3);  // 1413d3800
 extern "C" void std_vector_ctor_767a0(bnet::Vector<char>* self, const char* first, const char* last, char tag);  // 1413767a0: the vector's constructor from a range
 extern "C" void* bnet_Request_AddHeaders(bnet::Request* self, const void* headers);  // 1413d3d60: adds the headers
-extern "C" void sub_1413d4330(bnet::Request* self, const char* text);                                 // these add a text to one of the request's lists
-extern "C" void sub_1413d41d0(bnet::Request* self, const char* text);
-extern "C" void sub_1413d45f0(bnet::Request* self, const char* text);
-extern "C" void sub_1413d4490(bnet::Request* self, const char* text);
+extern "C" void bnet_Request_AddMaskedField_d4330(bnet::Request* self, const char* text);  // 1413d4330: these add a text to one of the request's lists
+extern "C" void bnet_Request_AddMaskedField(bnet::Request* self, const char* text);  // 1413d41d0
+extern "C" void bnet_Request_AddMaskedResponseField(bnet::Request* self, const char* text);  // 1413d45f0
+extern "C" void bnet_AddMaskedField(bnet::Request* self, const char* text);  // 1413d4490
 extern "C" void bnet_FixedVector_clear_7a2a0(void* headers);  // 14137a2a0: clear
 extern "C" void std_vector_dtor_7a220(void* headers);  // 14137a220: the destructor of the part on the heap
 extern "C" void* sub_1412eeb90(bnet::UrlParams* self);     // the destructor
@@ -64,10 +64,10 @@ __forceinline void AddTexts(Request* self, const LogTexts& list, void (*add)(Req
 }
 template <class Params> __forceinline void AddHeadersAndTexts(Request* self, const Params* params) {
     bnet_Request_AddHeaders(self, params->headers);
-    AddTexts(self, params->lists[0], sub_1413d4330);
-    AddTexts(self, params->lists[1], sub_1413d41d0);
-    AddTexts(self, params->lists[2], sub_1413d45f0);
-    AddTexts(self, params->lists[3], sub_1413d4490);
+    AddTexts(self, params->lists[0], bnet_Request_AddMaskedField_d4330);
+    AddTexts(self, params->lists[1], bnet_Request_AddMaskedField);
+    AddTexts(self, params->lists[2], bnet_Request_AddMaskedResponseField);
+    AddTexts(self, params->lists[3], bnet_AddMaskedField);
 }
 
 __forceinline void DestroyParams(UrlParams* params) { sub_1412eeb90(params); }

@@ -133,7 +133,7 @@ static_assert(sizeof(Struct_140d2fdc0_t) == 0x10, "Struct_140d2fdc0_t layout");
 }
 struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" void* sub_140d3a120(void** a1, long long a2, unsigned long long a3);
+extern "C" void* GHashSetBase_GHashNode_GASString_unsigned_char_setRawCapacity(void** a1, long long a2, unsigned long long a3);  // 140d3a120
 
 extern "C" long long* sub_140d2fdc0(void** a1, long long a2, Struct_140d2fdc0_a3* a3, unsigned long long a4) {
     Struct_140d2fdc0_t* t;
@@ -161,7 +161,7 @@ extern "C" long long* sub_140d2fdc0(void** a1, long long a2, Struct_140d2fdc0_a3
     } else {
         n = 8;
     }
-    sub_140d3a120(a1, a2, n);
+    GHashSetBase_GHashNode_GASString_unsigned_char_setRawCapacity(a1, a2, n);
 L6:
     idx = ((Struct_140d2fdc0_a1*)(*a1))->unk08 & a4;
     ++*(unsigned long long*)*a1;

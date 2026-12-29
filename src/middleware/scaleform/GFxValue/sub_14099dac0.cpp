@@ -97,7 +97,7 @@ extern "C" bool Actor_IsOnFlyingMount(void* self, void* p);  // 1406abb10
 extern "C" void BSTArray_GFxValue_Resize(void* a1, unsigned a2);  // 14093ce70
 extern "C" void LocalMapMenu_GetPinMarkerExtents(float* a1, float* a2, float* a3, float* a4);  // 1409946a0
 extern "C" void MapMarker_SetMarkerDescription(void* a1, void* a2, int a3, void* a4);  // 140999d20
-extern "C" unsigned sub_14099a3b0(char* a1);
+extern "C" unsigned MapMenuMarker_GetFrame(char* a1);  // 14099a3b0
 extern "C" char IsMarkerOfActiveQuest(char* a1, char* a2);  // 14099a4f0
 extern "C" char GFxValue_ObjectInterface_GetDisplayInfo(unsigned long long* a1, void* a2, char* a3);  // 140cf5500
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
@@ -243,7 +243,7 @@ extern "C" void sub_14099dac0(MapMenu* a1) {
                         }
                     }
 
-                    if (sub_14099a3b0((char*)entry) == 0x42) {
+                    if (MapMenuMarker_GetFrame((char*)entry) == 0x42) {
                         void* testCell = cell ? cell : ((Struct_14099dac0_DAT_143230778*)g_pPlayer)->unk638;
                         if (testCell)
                             ((Struct_14099dac0_a1*)a1)->unk3058F = !TESWorldSpace_GetHideMapMarkers(testCell);

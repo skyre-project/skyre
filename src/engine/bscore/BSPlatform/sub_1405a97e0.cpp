@@ -44,8 +44,8 @@ static_assert(sizeof(Struct_1405a97e0_ctx) == 0x10, "Struct_1405a97e0_ctx layout
 struct Rec {
     char d[48];
 };
-extern "C" bool sub_140591b80(int);
-extern "C" long long sub_140586cf0(MarketplaceContentRecord*);
+extern "C" bool BSPlatform_IsErrorResult(int);  // 140591b80
+extern "C" long long MarketplaceContent_AddOrUpdate(MarketplaceContentRecord*);  // 140586cf0
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" unsigned int BSPlatform_BSBethesdaPlatform_Mods_Telemetry_SendBundleViewEvent(void* mgr, void* out, void* a, void* b, char c);  // 1412571c0
 extern "C" void* DAT_1431e0138;
@@ -67,14 +67,14 @@ struct Buf {
 }
 
 extern "C" char sub_1405a97e0(Struct_1405a97e0_ctx* ctx /* src: GUESS (medium) */, char skipInit /* src: GUESS (medium) */) {
-    if (sub_140591b80(ctx->unk00->unk18)) {
+    if (BSPlatform_IsErrorResult(ctx->unk00->unk18)) {
         relref((char*)ctx->unk08);
         return 0;
     }
     Struct_1405a97e0_ctx_unk00* obj = ctx->unk00;  // src: SHAPE
     if (!obj->unk18) {
         Struct_1405a97e0_sub* sub = &obj->unk38;  // src: GUESS (medium)
-        sub_140586cf0((MarketplaceContentRecord*)sub);
+        MarketplaceContent_AddOrUpdate((MarketplaceContentRecord*)sub);
         if (!skipInit) {
             // builds a temp copy of the sub-object's record, then passes names to the manager
             Buf b((const Rec*)&sub->unkD0);  // src: GUESS (low)

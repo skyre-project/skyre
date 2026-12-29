@@ -1,4 +1,4 @@
-// name: TESObjectCELL::VisitReferencesFiltered  // src: GUESS (confidence: low) (scans cell entries under recursive lock at +0x120, forwards each live ref to ProximityFilter::Forwar)
+// name: TESObjectCELL::ForEachReference  // src: GUESS (confidence: medium) (locks the cell, passes each entry of its references set to a proximity filter until it stops)
 // sub_1401abd40: cloned from sub_1401abc10 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1401abd40: scan 16-byte entries under recursive lock at a2+0x120, call sub_1401b38a0 on live entries until non-1, release lock.
 #include "types/TESObjectCELL.h"

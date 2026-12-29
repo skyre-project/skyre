@@ -43,7 +43,7 @@ struct TESWaterSystem;
 // Opaque_1401a30a0_sky: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401a30a0_sky;
 extern "C" void* TESForm_LookupFormByID(void*, int, int);  // 1401b4b50
-extern "C" float sub_1402ad340(void*);
+extern "C" float TESObjectLAND_GetFadeAmount(void*);  // 1402ad340
 extern "C" unsigned DAT_142079eb0;
 static bool edgeLow(TES* self /* src: GUESS (high) */, int x /* src: GUESS (medium) */, int y /* src: GUESS (medium) */) {
     void* world = self->worldSpace;  // src: GUESS (medium) deadCount-area pointer, read raw
@@ -52,7 +52,7 @@ static bool edgeLow(TES* self /* src: GUESS (high) */, int x /* src: GUESS (medi
     if (cell == 0) return false;
     TESObjectLAND* w = ((TESObjectLAND * (*)(void*)) TESObjectCELL_GetLand_bcbf0)(cell);  // src: GUESS (high) GetLand result
     if (w == 0) return false;
-    return !(sub_1402ad340(w) >= 1.0f);
+    return !(TESObjectLAND_GetFadeAmount(w) >= 1.0f);
 }
 extern "C" {
 void BSShaderManager_SetInterior(int);
@@ -69,7 +69,7 @@ void bhkWorld_StopBatchingAdds(void*, u64);
 u64* GridCellArray_Get(void*, unsigned, unsigned);
 void GridCellArray_AttachToWorld(void*, void*, unsigned, unsigned);
 void TESObjectCELL_AttachModels(void*, int);
-void sub_140516b80();
+void BGSTerrainManager_ShowLOD();
 void TESWorldSpace_AttachPortalGraph(void*);
 void NiAVObject_Update(void*, void*);
 void ShadowSceneNode_RemoveAllLights(void*);
@@ -291,7 +291,7 @@ void TES::LeaveInterior(float* pos) {
                             } while (gridXIdx < gridDim);
                         }
                         if (*ExteriorCellSingleton_pInstance != 0) bhkWorld_StopBatchingAdds(*ExteriorCellSingleton_pInstance, 0);
-                        sub_140516b80();
+                        BGSTerrainManager_ShowLOD();
                         if (*(u64*)&self->worldSpace != 0) TESWorldSpace_AttachPortalGraph(*(void**)&self->worldSpace);  // retail 0x1401a3259: rcx = self+0x148
                         Pair2 origin;  // src: GUESS (medium) (zeroed origin pair)
                         origin.b = 0;
@@ -321,7 +321,7 @@ void TES::LeaveInterior(float* pos) {
     }
     BSShaderManager_InitDefaultShaderPackages();
     Actor_AddAttachedLightsToScene(g_pPlayer);
-    sub_140516b80();
+    BGSTerrainManager_ShowLOD();
     TESObjectCELL* cellAtGrid = self->GetGridCellCell(*(int*)&self->currentGridX, *(int*)&self->currentGridY);  // src: GUESS (medium)
     if (ModelLoader_IsFileQueuedForCell(ModelLoader_pInstance, cellAtGrid) != 0) {
         BGSLocation* location = cellAtGrid->GetLocation();  // src: GUESS (medium) (GetLocation)

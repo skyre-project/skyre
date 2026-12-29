@@ -110,7 +110,7 @@ static_assert(sizeof(Struct_1404871b0_newNode) == 0x140, "Struct_1404871b0_newNo
 typedef unsigned long long u64;
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-extern "C" void* sub_14045adc0(void);  // 14045adc0
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" void BGSProcedureActivateExecState_SetExternalTarget(char* a, unsigned long long b);  // 14045f4c0
 extern "C" char DAT_1418d0a18[];
@@ -255,7 +255,7 @@ extern "C" float DAT_141b5be80;
 extern "C" bool TESObjectREFR_SetMarkerReserved(long long* self, unsigned int p2, long long p3, char p4, char p5);  // 1402ff520
 extern "C" BGSAIWorldLocationPointRadius* BGSAIWorldLocationPointRadius_Create_48ee0(unsigned int* a1, TESObjectCELL* a2, TESWorldSpace* a3, float a4, int a5);  // 140448ee0
 extern "C" unsigned int BGSProcedureActivateExecState_Init(char* a, char* b, char* c, char* d, unsigned long long e, unsigned char f);  // 14045f280
-extern "C" unsigned int* sub_140725330(void* a1);
+extern "C" unsigned int* AIProcess_GetFurnitureEntryPosition(void* a1);  // 140725330
 extern "C" float AIProcess_GetFurnitureEntryAngle(void* a1);  // 140725380
 extern "C" unsigned char AIProcess_CalculateFurnitureEntryPointandAnimation(long long param_1, long long* param_2);  // 140725400
 extern "C" void AIProcess_SetFurniture(char* a, char* b, char* c);  // 140726fe0
@@ -319,7 +319,7 @@ unsigned long long BGSProcedureSitSleepExecState::InitSit(unsigned long long new
     BGSProcedureActivateExecState* handler = this->activateExecState;  // src: GUESS (low)
     if (handler) {
         u64* key = ((u64 * (*)(char*))(*(BGSProcedureActivateExecState_vtbl**)handler)->vf5)((char*)handler);  // src: GUESS (low)
-        Opaque_140486810_manager* manager = (Opaque_140486810_manager*)sub_14045adc0();  // src: GUESS (low)
+        Opaque_140486810_manager* manager = (Opaque_140486810_manager*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
         char* node = (char*)BSTScatterTable_Lookup_5d070((char*)manager, key);  // src: GUESS (low)
         if (node)
             ((void (*)(char*, char*))(*(const AutoRegisterCreator_vtbl**)node)->Destroy)(node, (char*)handler);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -350,7 +350,7 @@ unsigned long long BGSProcedureSitSleepExecState::InitSleep(unsigned long long v
     if (heldObj) {
         // Derive a key from the held object via its vtable slot 0x28.
         u64* keyPtr = (u64*)((void* (*)(void*))(*(BGSProcedureActivateExecState_vtbl**)heldObj)->vf5)(heldObj);  // src: GUESS (medium)
-        Opaque_1404868c0_manager* manager = (Opaque_1404868c0_manager*)sub_14045adc0();  // src: GUESS (low)
+        Opaque_1404868c0_manager* manager = (Opaque_1404868c0_manager*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
         u64 lookup = BSTScatterTable_Lookup_5d070((char*)manager, keyPtr);  // src: GUESS (low)
         if (lookup)
             (*(void (**)(void*, void*))(*(char**)lookup + 0x10))((void*)lookup, heldObj);
@@ -380,7 +380,7 @@ void BGSProcedureSitSleepExecState::SetExternalTarget(unsigned long long value /
         } else {
             // Null value: resolve a key from the held object, then release it through the manager.
             u64* key = (u64*)((void* (*)(void*))(*(BGSProcedureActivateExecState_vtbl**)target)->vf5)(target);  // src: GUESS (low)
-            Opaque_140486970_manager* manager = (Opaque_140486970_manager*)sub_14045adc0();  // src: GUESS (low)
+            Opaque_140486970_manager* manager = (Opaque_140486970_manager*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
             u64 handle = BSTScatterTable_Lookup_5d070((char*)manager, key);  // src: GUESS (low)
             if (handle)
                 (*(void (**)(void*, void*))(*(char**)handle + 0x10))((void*)handle, target);
@@ -399,7 +399,7 @@ void* BGSProcedureSitSleepExecState::Destruct() {
     BGSProcedureActivateExecState* child = this->activateExecState;  // src: GUESS (medium) owned child at +0x10
     if (child) {
         u64* key = (u64*)((u64(*)(char*))(*(BGSProcedureActivateExecState_vtbl**)child)->vf5)((char*)child);  // src: GUESS (low) key from child vfunc
-        Opaque_1404869f0_manager* manager = (Opaque_1404869f0_manager*)sub_14045adc0();  // src: GUESS (low) singleton lookup result
+        Opaque_1404869f0_manager* manager = (Opaque_1404869f0_manager*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low) singleton lookup result
         u64 handle = BSTScatterTable_Lookup_5d070((char*)manager, key);  // src: GUESS (low) handle from lookup
         if (handle)
             (*(void (**)(u64, char*))(*(char**)handle + 0x10))(handle, (char*)child);
@@ -420,7 +420,7 @@ void BGSProcedureSitSleepExecState::RecycleChildren() {
     this->sleep = 1;
     if (pending) {
         unsigned long long key = ((unsigned long long (*)(void*))(*(const BGSProcedureActivateExecState_vtbl**)(pending))->vf5)(pending);  // src: GUESS (low)
-        Opaque_140486ab0_registry* registry = (Opaque_140486ab0_registry*)sub_14045adc0();  // src: GUESS (low)
+        Opaque_140486ab0_registry* registry = (Opaque_140486ab0_registry*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
         unsigned long long entry = BSTScatterTable_Lookup_5d070((char*)registry, (unsigned long long*)key);  // src: GUESS (low)
         if (entry)
             (*(void (**)(void*, void*))(*(char**)entry + 0x10))((void*)entry, pending);
@@ -477,7 +477,7 @@ void BGSProcedureSitSleepExecState::LoadGame(BGSLoadGameBuffer* stream /* src: G
     unsigned char flag2;  // src: GUESS (medium) second flag byte
     stream->LoadDataEndian(&flag2, 1);
     if (flag2) {
-        Opaque_140486c70_mgr* mgr = (Opaque_140486c70_mgr*)sub_14045adc0();  // src: GUESS (low)
+        Opaque_140486c70_mgr* mgr = (Opaque_140486c70_mgr*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
         u64 found = BSTScatterTable_Lookup_5d070((char*)mgr, &BGSTypedItem_BGSProcedureActivateExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (low)
         if (found)
             result = (u64)((BSTDerivedCreator*)found)->CreateImpl();
@@ -498,7 +498,7 @@ void BGSProcedureSitSleepExecState::InitLoadGame() {
         } else {
             // resolve a key from the activate object, look it up, then drop the reference
             Opaque_140486d50_key* key = (Opaque_140486d50_key*)((void* (*)(void*))(*(const BGSProcedureActivateExecState_vtbl**)(activate))->vf5)(activate);  // src: GUESS (low)
-            Opaque_140486d50_mgr* mgr = (Opaque_140486d50_mgr*)sub_14045adc0();  // src: GUESS (low)
+            Opaque_140486d50_mgr* mgr = (Opaque_140486d50_mgr*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
             u64 found = BSTScatterTable_Lookup_5d070((char*)mgr, (u64*)key);  // src: GUESS (low)
             if (found)
                 (*(void (**)(void*, void*))(*(char**)found + 0x10))((void*)found, activate);
@@ -782,12 +782,12 @@ void BGSProcedureSitSleepExecState::ProcessActivate(void*** context) {
     const unsigned int flyState = actor->actorState1.lifeState & kFlyState;
     const bool isFlying = flyState != 0 && flyState != kPerching;
     const float radius = isFlying ? fAIMarkerDestinationRadius * 10.0f : fAIMarkerDestinationRadius;
-    unsigned int* const place = hasEntryPoint ? sub_140725330(process) : (unsigned int*)&furniture->data.location;
+    unsigned int* const place = hasEntryPoint ? AIProcess_GetFurnitureEntryPosition(process) : (unsigned int*)&furniture->data.location;
     TESObjectCELL* const cell = furniture->parentCell;
     TESWorldSpace* const world = TESObjectREFR_GetWorldSpace((void**)furniture);
     BGSAIWorldLocationPointRadius* const destination = BGSAIWorldLocationPointRadius_Create_48ee0(place, cell, world, radius, angle.bits);
 
-    const u64 creator = BSTScatterTable_Lookup_5d070((char*)sub_14045adc0(), &BGSTypedItem_BGSProcedureActivateExecState_IProcedureTreeExecState_TypeName);
+    const u64 creator = BSTScatterTable_Lookup_5d070((char*)BGSProcedureTreeExecStateFactory_QInstance(), &BGSTypedItem_BGSProcedureActivateExecState_IProcedureTreeExecState_TypeName);
     this->activateExecState = creator ? (BGSProcedureActivateExecState*)((IBSTCreator*)creator)->CreateImpl() : nullptr;
     void* const object = wanted->GetAcquireType(&who);
     BGSProcedureActivateExecState_Init((char*)this->activateExecState, (char*)this->furniture, (char*)1, (char*)object, (unsigned long long)destination, hasEntryPoint);
@@ -810,7 +810,7 @@ BGSProcedureSitSleepExecState* BGSProcedureSitSleepExecState::DeletingDtor(unsig
     heldRef = this->activateExecState;
     if (heldRef) {
         key = (u64*)((u64(*)(void*))(*(BGSProcedureActivateExecState_vtbl**)heldRef)->vf5)(heldRef);
-        manager = (Opaque_140487c10_manager*)sub_14045adc0();
+        manager = (Opaque_140487c10_manager*)BGSProcedureTreeExecStateFactory_QInstance();
         handle = BSTScatterTable_Lookup_5d070((char*)manager, key);
         if (handle)
             ((IBSTCreator*)handle)->Destroy(heldRef);

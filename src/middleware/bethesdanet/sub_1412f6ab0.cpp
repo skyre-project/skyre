@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-extern "C" void sub_141305700(void* a, void* out);
+extern "C" void bnet_SharedOperation_GetUser(void* a, void* out);  // 141305700
 extern "C" void bnet_StartSessionRequest_f5e40(void* a, long long z, void* obj, void* ctx, long long ticks, void* a3);  // 1412f5e40
 extern "C" long long crt_Xtime_get_ticks();  // 1415a6ede
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
@@ -51,7 +51,7 @@ extern "C" long long sub_1412f6ab0(long long a1, long long a2, void* a3) {
     Frame f;
     SPGuard g = {&f};
     f.state = 0;
-    sub_141305700((void*)a2, &f.sp);
+    bnet_SharedOperation_GetUser((void*)a2, &f.sp);
     long long obj = f.sp.obj;
     Ctx c;
     c.v15 = 0;

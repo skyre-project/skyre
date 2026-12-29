@@ -35,7 +35,7 @@ extern "C" bool sub_1409cd610(void* a1, Stream* a2);
 extern "C" unsigned char sub_1409e5540(SkyrimVM* a1, __int64 a2, __int64 a3);
 extern "C" bool sub_1409e7bb0(SkyrimVM* a1, Stream* a2, char* a3);
 extern "C" void sub_1409ea660(void* a1, void* a2);
-extern "C" bool sub_1409eae70(Table* a1, Visitor* a2);
+extern "C" bool SkyrimVM_SaveInventoryEventFilters(Table* a1, Visitor* a2);  // 1409eae70
 extern "C" unsigned int sub_1409eb170(void* a1, void* a2);
 extern "C" void sub_140a329b0(__int64 aw1);
 extern "C" void BSScript_IHandleReaderWriter_dtor(void** a);  // 14148fc10
@@ -184,7 +184,7 @@ extern "C" unsigned char sub_1409e4760(SkyrimVM* vm /* src: GUESS (medium) */, S
                             vis.ok = 1;
                             vis.stream = stream;
                             vis.rw = &rw;
-                            sub_1409eae70(tbl, &vis);
+                            SkyrimVM_SaveInventoryEventFilters(tbl, &vis);
                             filterSaved = vis.ok != 0;
                         }
                     }

@@ -1,4 +1,4 @@
-// name: ConstructPairTriplet  // src: GUESS (confidence: low) (placement-news three Pair objects at 0x00, 0x18, 0x30 and returns dst)
+// name: ConstructMissingContentLists  // src: GUESS (confidence: medium) (Constructs three empty arrays that callers fill as missing, inactive and unrecognized content of a save)
 // sub_14062b9d0: constructs 3 pairs of sub-objects at offsets 0x00, 0x18, and 0x30
 #include <new>
 #include <stdint.h>

@@ -366,7 +366,7 @@ extern "C" char BSNavmeshInfoSearch_Pathfind(void*, PathingLockData*, long long,
 extern "C" void BSScrapNavmeshInfoPath_ctor(void*);  // 1411b8d60
 extern "C" void BSScrapArray_Assign(long long, void*);  // 1411c3ee0
 extern "C" void BSTArray_BSTSmartPointer_PathNode_Assign(long long, void*);  // 1411c40a0
-extern "C" void sub_1404c3790(void*);
+extern "C" void BSScrapArray_dtor(void*);  // 1404c3790
 extern "C" char BSPrecomputedNavmeshInfoPathUtils_ReversePath(void*, Struct_14036d610*);  // 1411f1030
 extern "C" char BSPrecomputedNavmeshInfoPathUtils_MergePaths_f12b0(void*, void*, Struct_14036d610*);  // 1411f12b0
 extern "C" long long BSPrecomputedNavmeshInfoPathMap_GetPrecomputedPath(long long, long long, long long);  // 1411f0b00
@@ -383,7 +383,7 @@ struct Path {
     char m[0x20];
     Path() { BSScrapNavmeshInfoPath_ctor(this); }
     ~Path() {
-        sub_1404c3790(m);
+        BSScrapArray_dtor(m);
         if (*(long long*)(a + 8)) {
             BSScrapArrayAllocator_Deallocate(a);
             *(unsigned*)(a + 0x18) = 0;

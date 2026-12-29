@@ -148,9 +148,9 @@ extern "C" char DAT_141973dd8[];
 extern "C" char DAT_1417e32a0[];
 extern "C" char* DAT_1432309f8;
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void sub_1409262d0(void* self, int v);
+extern "C" void CraftingSubMenus_EnchantConstructMenu_SetItemPreview(void* self, int v);  // 1409262d0
 extern "C" void CraftingSubMenus_EnchantConstructMenu_CreateEffectFunctor_Reset(void* p);  // 14091f720
-extern "C" void sub_14036d440(void* p);
+extern "C" void BSTArray_EffectItem_BSTArrayHeapAllocator_dtor(void* p);  // 14036d440
 extern "C" void ReleaseRefCountedArray_1ba70(void* p);  // 14091ba70
 extern "C" void BSTArray_ReleaseRefCountedEntries_1b9d0(void* p);  // 14091b9d0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
@@ -384,20 +384,20 @@ struct Struct_140920860_gameDefaults {
 };
 static_assert(sizeof(Struct_140920860_gameDefaults) == 0xCA0, "Struct_140920860_gameDefaults layout");
 }
-extern "C" void* ExtraDataList_SetSoul(char* a1, unsigned int a2);
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);
-extern "C" TESForm* BGSDefaultObjectManager_func();
-extern "C" void* TESObjectREFR_GetInventoryChanges(char* a);
-extern "C" void* BGSStoryEventManager_func();
-extern "C" void* BGSCraftItemEvent_ctor(void* a1, TESObjectREFR* a2, long long a3, long long a4);
-extern "C" __int64 BGSCreatedObjectManager_AddWeaponEnchantment(__int64 a1, __int64 a2);
-extern "C" __int64 BGSCreatedObjectManager_AddArmorEnchantment(char* a1, __int64 a2);
-extern "C" unsigned* AIProcess_GetOccupiedFurniture(void* a1, unsigned* a2);
-extern "C" void CraftingSubMenus_EnchantConstructMenu_RebuildList(char* a1, bool a2);
-extern "C" int sub_1409242d0(BSTEventSource* a1, void* a2);
-extern "C" char* ItemCrafted_GetEventSource();
-extern "C" void HUDMenu_ShowPlayerItemMessage(TESBoundObject* item, unsigned n, bool added, bool notify, const char* name);
-extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);
+extern "C" void* ExtraDataList_SetSoul(char* a1, unsigned int a2);  // 140160a60
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
+extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
+extern "C" void* TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
+extern "C" void* BGSStoryEventManager_func();  // 14036dc90
+extern "C" void* BGSCraftItemEvent_ctor(void* a1, TESObjectREFR* a2, long long a3, long long a4);  // 140530710
+extern "C" __int64 BGSCreatedObjectManager_AddWeaponEnchantment(__int64 a1, __int64 a2);  // 14063f130
+extern "C" __int64 BGSCreatedObjectManager_AddArmorEnchantment(char* a1, __int64 a2);  // 14063f1d0
+extern "C" unsigned* AIProcess_GetOccupiedFurniture(void* a1, unsigned* a2);  // 140725300
+extern "C" void CraftingSubMenus_EnchantConstructMenu_RebuildList(char* a1, bool a2);  // 1409212b0
+extern "C" int BSTEventSource_ItemCrafted_Event_Notify(BSTEventSource* a1, void* a2);  // 1409242d0
+extern "C" char* ItemCrafted_GetEventSource();  // 140924920
+extern "C" void HUDMenu_ShowPlayerItemMessage(TESBoundObject* item, unsigned n, bool added, bool notify, const char* name);  // 140935d60
+extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" float DAT_141b5be28;
 extern "C" unsigned int DAT_1420b3a84;
 extern "C" char* DAT_14219e588;
@@ -450,13 +450,13 @@ extern "C" void* DAT_1420abc78;
 extern "C" char str_141973cb8[];
 extern "C" char str_141973ef0[];
 extern "C" char str_141973f08[];
-extern "C" void TESForm_SetPlayerKnows(TESForm* self, bool b);
-extern "C" void FormatString_27190(void* a, void* b, void* c, void* d);
-extern "C" float MagicItem_CalculateTotalGoldValue(MagicItem* self, Actor* p);
-extern "C" const char* TESForm_GetFullName(TESForm* form);
+extern "C" void TESForm_SetPlayerKnows(TESForm* self, bool b);  // 1401e6150
+extern "C" void FormatString_27190(void* a, void* b, void* c, void* d);  // 140127190
+extern "C" float MagicItem_CalculateTotalGoldValue(MagicItem* self, Actor* p);  // 140151780
+extern "C" const char* TESForm_GetFullName(TESForm* form);  // 1401e8460
 struct ControlMap;
-extern "C" unsigned char ControlMap_SetTextEntryMode(ControlMap* p, bool x);
-extern "C" __int64 CraftingSubMenus_EnchantConstructMenu_UpdateInterface(CraftingSubMenus__EnchantConstructMenu* self);
+extern "C" unsigned char ControlMap_SetTextEntryMode(ControlMap* p, bool x);  // 140cefd60
+extern "C" __int64 CraftingSubMenus_EnchantConstructMenu_UpdateInterface(CraftingSubMenus__EnchantConstructMenu* self);  // 140928890
 extern "C" ControlMap* DAT_1431a5690;
 namespace {
 struct Struct_1409221c0_name;
@@ -519,7 +519,7 @@ struct Struct_140926d40_owner {
 };
 static_assert(sizeof(Struct_140926d40_owner) == 0x220, "Struct_140926d40_owner layout");
 }
-extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment(void* p);
+extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment(void* p);  // 1409272d0
 
 // sub_14091d550  name: CraftingSubMenus::EnchantConstructMenu::`scalar deleting destructor'  // src: LE_MAP (??_GEnchantConstructMenu@CraftingSubMenus@@UAEPAXI@Z, matched by vtable slot 0x0 of CraftingSubMenus::EnchantConstructMenu)
 void* CraftingSubMenus__EnchantConstructMenu::Destruct_14091d550(char flags /* src: GUESS (medium) */) {
@@ -530,10 +530,10 @@ void* CraftingSubMenus__EnchantConstructMenu::Destruct_14091d550(char flags /* s
     *(void**)&static_cast<BSTEventSinkT<TESFurnitureEvent>&>(*self) = CraftingSubMenus_EnchantConstructMenu_vftable_BSTEventSink;
     g_pInventory3DManager[0x161] = 1;
     g_pInventory3DManager[0x160] = 1;
-    sub_1409262d0(menu, 0);  // src: GUESS (low)
+    CraftingSubMenus_EnchantConstructMenu_SetItemPreview(menu, 0);  // src: GUESS (low)
     *(void**)&self->createEffectFunctor = CraftingSubMenus_EnchantConstructMenu_CreateEffectFunctor_vftable;
     CraftingSubMenus_EnchantConstructMenu_CreateEffectFunctor_Reset(&self->createEffectFunctor);
-    sub_14036d440(((Struct_14091d550_self*)self)->unk1B8);
+    BSTArray_EffectItem_BSTArrayHeapAllocator_dtor(((Struct_14091d550_self*)self)->unk1B8);
     *(void**)&self->createEffectFunctor = MagicItemTraversalFunctor_vftable;
     ReleaseRefCountedArray_1ba70(&self->selected.effects);
     {
@@ -998,10 +998,10 @@ void CraftingSubMenus__EnchantConstructMenu::CraftItem() {
     entry.flags = 0x100;
     entry.pad = 0;
     BSTEventSource* eventSource = (BSTEventSource*)ItemCrafted_GetEventSource();  // src: GUESS (low)
-    sub_1409242d0(eventSource, &entry);
+    BSTEventSource_ItemCrafted_Event_Notify(eventSource, &entry);
 
     CraftingSubMenus_EnchantConstructMenu_RebuildList((char*)menu, true);
-    ((long long (*)(CraftingSubMenus__EnchantConstructMenu* a1, char* a2, Opaque_1409262d0_unused3* a3))sub_1409262d0)(self_, nullptr, nullptr);
+    ((long long (*)(CraftingSubMenus__EnchantConstructMenu* a1, char* a2, Opaque_1409262d0_unused3* a3))CraftingSubMenus_EnchantConstructMenu_SetItemPreview)(self_, nullptr, nullptr);
 
     char resolve = (self_->craftingMenu.type & 0x8F) == 8;
     GFxValue_ObjectInterface_Invoke((void**)self_->craftingMenu.objectInterface, (char*)self_->craftingMenu.value, 0, "UpdateItemDisplay", nullptr, 0, resolve);
@@ -1038,7 +1038,7 @@ long long CraftingSubMenus__EnchantConstructMenu::DisenchantSelectedItem() {
                 PlayerCharacter* uiMgr2 = g_pPlayer;  // src: GUESS (low)
                 uiMgr2->RemoveItem((unsigned int*)&scratch, (TESForm*)(*(long long*)form), 1, 0, dataValue, 0, 0, 0);
                 ((void (*)(CraftingSubMenus__EnchantConstructMenu* a, bool b))CraftingSubMenus_EnchantConstructMenu_RebuildList)(this, true);
-                ((void (*)(CraftingSubMenus__EnchantConstructMenu* a, unsigned b))sub_1409262d0)(this, 0);
+                ((void (*)(CraftingSubMenus__EnchantConstructMenu* a, unsigned b))CraftingSubMenus_EnchantConstructMenu_SetItemPreview)(this, 0);
                 char resolve = (((*(unsigned char*)&this->craftingMenu.type) & 0x8f) == 8) ? 1 : 0;  // src: GUESS (medium) resolve flag from 0x40 bits
                 ((unsigned char (*)(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned int count, char resolve))GFxValue_ObjectInterface_Invoke)(this->craftingMenu.objectInterface, (char*)this->craftingMenu.value, 0, str_UpdateItemDisplay, 0, 0, resolve);
                 if (MemoryManager_Instance_uiinitFence != 2)

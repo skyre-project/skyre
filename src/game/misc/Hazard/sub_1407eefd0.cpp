@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_1407eefd0_resolved) == 0xE0, "Struct_1407eefd0_resol
 }
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* outLock, void* key);  // 140199fa0
-extern "C" bool sub_1405c8c10(void* id, void* out);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_c8c10(void* id, void* out);  // 1405c8c10
 
 namespace {
 struct LockRef {
@@ -99,7 +99,7 @@ extern "C" void sub_1407eefd0(Struct_1407ed000* self, Struct_1407eefd0_ctx* ctx 
         for (; idIt != idEnd; ++idIt) {
             int id = *idIt;  // src: GUESS (high) (current element id)
             HandleRef handle;  // src: GUESS (medium) (ref-counted owner of resolved object)
-            sub_1405c8c10(&id, &handle.p);
+            BSPointerHandleManagerInterface_GetSmartPointer_c8c10(&id, &handle.p);
             Struct_1407eefd0_resolved* resolved = (Struct_1407eefd0_resolved*)handle.p;  // src: GUESS (medium) (resolved object)
             if (resolved) {
                 Struct_1407eefd0_searchCtx* searchCtx = (Struct_1407eefd0_searchCtx*)ctx->unk00;  // src: GUESS (medium) (search context record)

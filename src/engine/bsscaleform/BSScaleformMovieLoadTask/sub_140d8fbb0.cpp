@@ -34,8 +34,8 @@ struct RangeIterator {  // GRangeDataArray<void*>::Iterator
 };
 }  // namespace
 
-extern "C" unsigned long long sub_140d914f0(const void* ranges, long long index);  // FindNearestRangeIndex
-extern "C" unsigned char sub_140d94c20(void* iterator);  // IsFinished
+extern "C" unsigned long long GRangeDataArray_FindNearestRangeIndex(const void* ranges, long long index);  // 140d914f0: FindNearestRangeIndex
+extern "C" unsigned char GRangeDataArray_Iterator_IsFinished(void* iterator);  // 140d94c20: IsFinished
 extern "C" void* GRangeDataArray_void_GArrayLH_Iterator_Remove(void* iterator);  // 140d98dc0: Remove
 extern "C" void GArrayData_GRangeData_GAllocatorLH_GArrayDefaultPolicy_Resize(void* ranges, unsigned long long size);  // 140d99230: Resize
 
@@ -89,11 +89,12 @@ __forceinline void CutFirstRange(RangeIterator& iterator, long long first, unsig
 }
 }  // namespace
 
+// sub_140d94c20  name: GRangeDataArray::Iterator::IsFinished  // src: GUESS (confidence: high) (true when the position is negative or not below the array's size; ends the callers' loops)
 extern "C" void sub_140d8fbb0(gfx::ArrayData* self /* src: GUESS (high) */, long long first /* src: GUESS (high) */, unsigned long long length /* src: GUESS (high) */) {
     const long long count = (long long)self->size;  // src: GUESS (high)
     if (count == 0) return;
 
-    long long nearest = sub_140d914f0(self, first);  // src: GUESS (high)
+    long long nearest = GRangeDataArray_FindNearestRangeIndex(self, first);  // src: GUESS (high)
     if (nearest < 0)
         nearest = 0;
     else if (nearest >= count)
@@ -104,7 +105,7 @@ extern "C" void sub_140d8fbb0(gfx::ArrayData* self /* src: GUESS (high) */, long
     CutFirstRange(iterator, first, length);
 
     const long long end = first + (long long)length;  // src: GUESS (high)
-    while (!sub_140d94c20(&iterator)) {
+    while (!GRangeDataArray_Iterator_IsFinished(&iterator)) {
         const Range& range = iterator.Current();  // src: GUESS (high)
         if (range.index < first || range.Last() > end - 1) break;
         RemoveAt(self, iterator.position);

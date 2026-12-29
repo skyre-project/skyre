@@ -18,7 +18,7 @@ extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int
 struct BSStringPool__Entry;
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" void sub_1409321c0(void* a, unsigned int b, unsigned int c);
+extern "C" void BSTArray_ConstructItems_321c0(void* a, unsigned int b, unsigned int c);  // 1409321c0
 extern "C" void sub_140932250(void* a, unsigned int b, unsigned int c);
 
 extern "C" bool sub_140932450(Opaque_140932450_arr* arr /* src: GUESS (high) */, unsigned want /* src: GUESS (high) */) {
@@ -44,7 +44,7 @@ extern "C" bool sub_140932450(Opaque_140932450_arr* arr /* src: GUESS (high) */,
         if (want < hdr->count)
             sub_140932250(arr, want, hdr->count - want);
         else
-            sub_1409321c0(arr, hdr->count, want - hdr->count);
+            BSTArray_ConstructItems_321c0(arr, hdr->count, want - hdr->count);
     } else {
         // needs more capacity: grow the buffer first
         if (hdr->cap)
@@ -53,7 +53,7 @@ extern "C" bool sub_140932450(Opaque_140932450_arr* arr /* src: GUESS (high) */,
             ok = BSTArrayHeapAllocator_Allocate(arr, want, 0x20);  // src: GUESS (low)
         if (!ok)
             return false;
-        sub_1409321c0(arr, hdr->count, want - hdr->count);
+        BSTArray_ConstructItems_321c0(arr, hdr->count, want - hdr->count);
     }
     hdr->count = want;
     return ok;  // src: GUESS (low)

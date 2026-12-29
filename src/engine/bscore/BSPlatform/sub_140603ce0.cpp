@@ -1,4 +1,4 @@
-// name: BSPlatform::ReleaseResources  // src: GUESS (confidence: low) (calls a helper on self+0x28 then a second helper on self; cleanup-like shape, no strings or types to)
+// name: DestroyContentIdWithVersion  // src: GUESS (confidence: medium) (destroys the version at 28 and the ContentId of a 0x40-byte pair; loops free arrays of them)
 
 namespace {
 // Struct_140603ce0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)

@@ -1,4 +1,4 @@
-// name: bhkRefObject::GetReferencedValue  // src: GUESS (confidence: low) (calls a base helper, then reads +0x30 of the referenced object into out+8, else zero)
+// name: bhkUnaryAction::CopyCinfo  // src: LE_MAP (matched by reading the code, confidence: high: action cinfo plus the one entity; LE map)
 #include "types/Struct_141093370.h"
 #include "types/bhkRefObject.h"
 

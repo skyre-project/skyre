@@ -90,8 +90,8 @@ extern "C" void BSTArray_EmplaceMove(char* arr, Elem16* src) noexcept;  // 14011
 extern "C" ControlBlock* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(ControlBlock* cb, int* key, Func* src, int* prio);  // 14012af60
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
-extern "C" void sub_1415c1c10(unsigned code);
-extern "C" long long* sub_1415e49d0(long long* out, unsigned a, long long* b, unsigned c);
+extern "C" void SendMarketplaceEvent(unsigned code);  // 1415c1c10
+extern "C" long long* MarketplaceEvent_make_EventHandler(long long* out, unsigned a, long long* b, unsigned c);  // 1415e49d0
 extern "C" void sub_1415f2e00(char* a, char* b, char* c, char* d);
 extern "C" void sub_1415f2e30();
 extern "C" void sub_1415f2e40(void* a1);
@@ -212,7 +212,7 @@ static __forceinline void RegisterOther(char* self /* src: GUESS (medium) */,
     SharedElem se;
     se.e.ptr = nullptr;
     se.e.cb = nullptr;
-    Elem16* res = (Elem16*)sub_1415e49d0((long long*)&se.e, code, (long long*)&fg.f, 2);
+    Elem16* res = (Elem16*)MarketplaceEvent_make_EventHandler((long long*)&se.e, code, (long long*)&fg.f, 2);
     BSTArray_EmplaceMove(self + 0xC0, res);
 }
 
@@ -380,5 +380,5 @@ void StorageSpaceBar::InitLayout() {
     RegisterOther((char*)this, (void*)&sub_1415f2e30, 6, &prio);
     RegisterOther((char*)this, (void*)&sub_1415f2e30, 7, &prio);
 
-    sub_1415c1c10(0x4C);
+    SendMarketplaceEvent(0x4C);
 }

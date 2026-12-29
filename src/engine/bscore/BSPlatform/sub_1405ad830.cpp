@@ -8,7 +8,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
-extern "C" void sub_1405ae7b0(void* a, void* b);
+extern "C" void CollectEnabledContent(void* a, void* b);  // 1405ae7b0
 extern "C" long long sub_1405f5d40(void* rcx, unsigned int edx, const void* r8);
 extern "C" void* DAT_1432049c0;
 
@@ -30,7 +30,7 @@ extern "C" void sub_1405ad830() {
     BSTArrayBase_ctor(&recs64Count);
     BSTArrayHeapAllocator_ctor(recs40Data);
     BSTArrayBase_ctor(recs40Count);
-    sub_1405ae7b0(recs64Data, recs40Data);
+    CollectEnabledContent(recs64Data, recs40Data);
     sub_1405f5d40(g_pRequester, 0xDA, recs64Data);
     char* cursor40 = (char*)recs40Data[0];  // src: GUESS (medium)
     if (cursor40) {

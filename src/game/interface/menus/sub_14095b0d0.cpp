@@ -1,4 +1,4 @@
-// name: SetMenuMusicEnabled  // src: GUESS (confidence: low) (stores enable flag in a global byte; disable path fades out and releases a sound handle)
+// name: SetMenuMusicEnabled  // src: GUESS (confidence: medium) (sets the flag main menu checks before playing music; off fades the music out; fed by bMusicOn:CreationsMenu)
 // sub_14095b0d0: sets byte_1420BB262 to a1 != 0 ? 1 : 0, calling sub_140cc9ee0 on the clear path (result discarded).
 #include "global_names.h"  // global names
 extern "C" bool BSSoundHandle_FadeOutAndRelease(void* p, unsigned short v);  // 140cc9ee0

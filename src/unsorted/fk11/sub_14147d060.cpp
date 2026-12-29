@@ -92,7 +92,7 @@ extern "C" void std_shared_ptr_dtor_84e80(void* self);  // 141284e80
 extern "C" void* bnet_MoveListNode_Locked(void* a1, void* a2);  // 14129a080
 extern "C" void* bnet_AsyncOperationProxy_ctor_ed4b0(void* self, void* op);  // 1412ed4b0
 extern "C" void FixedString_512_Append(void* p1, long long p2, unsigned long long p3);  // 1413049c0
-extern "C" void sub_141382d60(void* thisAdj, void* h);
+extern "C" void bnet_TaskList_AddTask(void* thisAdj, void* h);  // 141382d60
 extern "C" void* bnet_DeleteObject_7e150(void* p);  // 14147e150
 extern "C" void* bnet_ReceiveOperation_New(unsigned long long a1, unsigned long long a2, unsigned long long a3, unsigned long long a4, void* a5, void* a6, void* a7);  // 14147f2e0
 
@@ -170,6 +170,6 @@ extern "C" void sub_14147d060(Struct_14147d060_a1* owner /* src: GUESS (low) */,
         firstHolder.deleter = &bnet_DeleteObject_7e150;
         secondHolder.ptr = nullptr;
         secondHolder.deleter = nullptr;
-        sub_141382d60(&unk00->unk18, &firstHolder);
+        bnet_TaskList_AddTask(&unk00->unk18, &firstHolder);
     }
 }

@@ -111,11 +111,11 @@ struct Struct_14161ce30_layoutElem {
 };
 static_assert(sizeof(Struct_14161ce30_layoutElem) == 0x20, "Struct_14161ce30_layoutElem layout");
 }
-extern "C" void sub_1415c1cc0(unsigned code, void* a2, void* a3, void* a4);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2, void* a3, void* a4);  // 1415c1cc0
 extern "C" char DAT_141b58fa0[];
 extern "C" char DAT_141b59b80[];
-extern "C" unsigned long long sub_1415ee420(const void** a1, int a2, long long a3, char a4);
-extern "C" void* sub_14161d150(FilterSideBar* a1);
+extern "C" unsigned long long UIPageManager_NavigateToPage_ee420(const void** a1, int a2, long long a3, char a4);  // 1415ee420
+extern "C" void* FilterSideBar_ApplySelectedSort(FilterSideBar* a1);  // 14161d150
 extern "C" long long sub_14161d510(FilterSideBar* a1);
 extern "C" char vtbl_141b59b80[];
 namespace {
@@ -156,7 +156,7 @@ __forceinline void SetScrollTarget(FilterSideBar* self, float target /* src: GUE
 
 }
 extern "C" long long GFxDrawTextManager_EndDisplay(char* a1);  // 141181bb0
-extern "C" unsigned long long sub_1415d3280(char* a1);
+extern "C" unsigned long long PushMenuViewport(char* a1);  // 1415d3280
 extern "C" void GFxDrawTextManager_SetDisplayState();  // 1415d3370
 extern "C" long long I_bottomBar_UpdateLayout(char* a1);  // 1415e4ea0
 extern "C" char vtbl_141b59790[];
@@ -215,7 +215,7 @@ void FilterSideBar::OnEntryFocusChanged(Struct_14161c500* evt /* src: GUESS (low
                 this->unk9C = index;
                 Opaque_14161c500_argA* argA;  // src: GUESS (low)
                 Opaque_14161c500_argB* argB;  // src: GUESS (low)
-                sub_1415c1cc0(3u, str_UIMenuFocus_copy2, argA, argB);
+                SendMarketplaceEvent_c1cc0(3u, str_UIMenuFocus_copy2, argA, argB);
                 char* arrowNext = (char*)this->unkD8;  // src: GUESS (medium)
                 long long cnt = ((long long)this->unk70 - (long long)this->unk68) >> 3;  // src: GUESS (medium)
                 bool canAdvance = (unsigned long long)(long long)this->unk9C < (unsigned long long)(cnt - 1);  // src: GUESS (medium)
@@ -289,17 +289,17 @@ void FilterSideBar::ProcessPendingInput(Struct_14161c710* pendingFlags /* src: G
     char wantsReset = pendingFlags->unk18C;  // src: GUESS (low)
     pendingFlags->unk18C = 0;
     if (wantsReset) {
-        sub_14161d150(this);
+        FilterSideBar_ApplySelectedSort(this);
     }
 
     char wantsCancel = pendingFlags->unk178;  // src: GUESS (medium)
     pendingFlags->unk178 = 0;
     if (wantsCancel) {
-        sub_1415c1cc0(3u, "UIMenuCancel", 0, 0);
+        SendMarketplaceEvent_c1cc0(3u, "UIMenuCancel", 0, 0);
         Struct_14161c710_list* list = (Struct_14161c710_list*)this->unk60;  // src: GUESS (medium)
         uint64_t itemCount = (int64_t)((uintptr_t)list->unk08 - (uintptr_t)list->unk00) >> 2;  // src: GUESS (medium)
         int lastIndex = (itemCount <= 1) ? 0 : *(int*)((uintptr_t)list->unk00 + 4 * itemCount - 8);  // src: GUESS (low)
-        sub_1415ee420((const void**)list, lastIndex, 0, 1);
+        UIPageManager_NavigateToPage_ee420((const void**)list, lastIndex, 0, 1);
     }
 
     char wantsRefresh = pendingFlags->unk60;  // src: GUESS (low)
@@ -318,11 +318,11 @@ void FilterSideBar::ProcessPendingInput(Struct_14161c710* pendingFlags /* src: G
     char wantsCancelAlt = pendingFlags->unk4C;  // src: GUESS (low)
     pendingFlags->unk4C = 0;
     if (wantsCancelAlt) {
-        sub_1415c1cc0(3u, "UIMenuCancel", 0, 0);
+        SendMarketplaceEvent_c1cc0(3u, "UIMenuCancel", 0, 0);
         Struct_14161c710_list* listAlt = (Struct_14161c710_list*)this->unk60;  // src: GUESS (medium)
         uint64_t itemCountAlt = (int64_t)((uintptr_t)listAlt->unk08 - (uintptr_t)listAlt->unk00) >> 2;  // src: GUESS (medium)
         int lastIndexAlt = (itemCountAlt <= 1) ? 0 : *(int*)((uintptr_t)listAlt->unk00 + 4 * itemCountAlt - 8);  // src: GUESS (low)
-        sub_1415ee420((const void**)listAlt, lastIndexAlt, 0, 1);
+        UIPageManager_NavigateToPage_ee420((const void**)listAlt, lastIndexAlt, 0, 1);
     }
 
     // Scroll-up steps: clamp at the top edge, otherwise focus the scrollers.
@@ -334,7 +334,7 @@ void FilterSideBar::ProcessPendingInput(Struct_14161c710* pendingFlags /* src: G
         } else {
             SetScrollerState((Scroller*)this->unkD8, true);
             SetScrollerState((Scroller*)this->unkD0, true);
-            sub_1415c1cc0(3u, "UIMenuFocus", 0, 0);
+            SendMarketplaceEvent_c1cc0(3u, "UIMenuFocus", 0, 0);
         }
         SetScrollTarget(this, offset);
     }
@@ -352,7 +352,7 @@ void FilterSideBar::ProcessPendingInput(Struct_14161c710* pendingFlags /* src: G
         } else {
             SetScrollerState(s_d8, true);
             SetScrollerState((Scroller*)this->unkD0, true);
-            sub_1415c1cc0(3u, "UIMenuFocus", 0, 0);
+            SendMarketplaceEvent_c1cc0(3u, "UIMenuFocus", 0, 0);
         }
         SetScrollTarget(this, target);
     }
@@ -390,7 +390,7 @@ void FilterSideBar::UpdateChildren() {
                 }
             }
             if (obj->unkD8 != 0 && obj->unk08 != 0) {
-                sub_1415d3280(obj->unk20);
+                PushMenuViewport(obj->unk20);
                 GFxDrawTextManager_SetDisplayState();
                 void* drawTarget = (void*)obj->unkD8;  // src: GUESS (low) nested object
                 (*(void (**)(void*))(*(char**)drawTarget + 0x110))(drawTarget);
@@ -427,7 +427,7 @@ void FilterSideBar::UpdateChildren() {
                 }
             }
             if (obj->unkD8 != 0 && obj->unk08 != 0) {
-                sub_1415d3280(obj->unk20);
+                PushMenuViewport(obj->unk20);
                 GFxDrawTextManager_SetDisplayState();
                 void* drawTarget = (void*)obj->unkD8;  // src: GUESS (low) nested object
                 (*(void (**)(void*))(*(char**)drawTarget + 0x110))(drawTarget);
@@ -698,7 +698,7 @@ long long FilterSideBar::InitSideBar() {
         selectId = 0x24;
 
     f.vt = (void**)std_FilterSideBar_Ptr_void_vftable;
-    f.fn = (void*)sub_14161d150;
+    f.fn = (void*)FilterSideBar_ApplySelectedSort;
     f.data = (long long)this;
     selectText = StringInternMap_GetOrInsert(str_Select);
     UIMenu_AddButtonRow((char*)this->unk58, selectText, selectId, &f, nullptr, nullptr, 1);
@@ -760,7 +760,7 @@ long long FilterSideBar::UpdateScrollIndex() {
         } else {
             (*(void (**)(void*, unsigned int))(*(char**)p + 0x28))(p, true);
         }
-        ((void (*)(unsigned int code, const void* a2, void* a3, void* a4))sub_1415c1cc0)(3, str_UIMenuFocus_copy2, 0, 0);
+        ((void (*)(unsigned int code, const void* a2, void* a3, void* a4))SendMarketplaceEvent_c1cc0)(3, str_UIMenuFocus_copy2, 0, 0);
     } else {
         idx = maxIdx;
         if (vt == ArrowScroller_vftable)

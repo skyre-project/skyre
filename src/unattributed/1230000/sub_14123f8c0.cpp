@@ -1,4 +1,4 @@
-// name: GetRotationAngle2D  // src: GUESS (confidence: low) (atan2 of determinant and dot product of 2x2 entries, wrapped to [0,2pi, scaled by a2)
+// name: GetArcLength  // src: GUESS (confidence: medium) (angle between two directions in the given turning sense, times the radius; the path smoother adds it as cost)
 // sub_14123f8c0: atan2 of a 2x2 product, wrapped to [0,2pi) (int flag at +0x10 selects variant), scaled by a2.
 #include <windows.h>
 #include <intrin.h>

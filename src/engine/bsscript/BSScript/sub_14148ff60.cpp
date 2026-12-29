@@ -1,4 +1,4 @@
-// name: BSScript::Object::ResetReferenceLists  // src: GUESS (confidence: low) (drains pending list at +0x10 and free list at +0x18, zeroes counters, tail-calls a teardown helper; )
+// name: BSTBTree::~BSTBTree  // src: GUESS (confidence: medium) (frees all nodes and the free list, zeroes the count, destroys the scrap allocator; called at scope end)
 // sub_14148ff60: drain per-object pending/free lists on self (+0x10 pending, +0x18 free list), then tail-call sub_140ce3f60.
 #include "types/Struct_14148fc20.h"
 
@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_14148ff60_freeHead) == 0x38, "Struct_14148ff60_freeH
 }
 extern "C" void ScrapHeapAllocator_Dtor(void* self);  // 140ce3f60
 extern "C" void DeallocateFromScrapHeap(void*, void*);  // 140ce3f90
-extern "C" long long sub_14148fc20(void* self, void* p /* src: GUESS (low) */, long long out /* src: GUESS (low) */, unsigned char b /* src: GUESS (low) */);
+extern "C" long long BSTBTree_FreeSubtree(void* self, void* p /* src: GUESS (low) */, long long out /* src: GUESS (low) */, unsigned char b /* src: GUESS (low) */);  // 14148fc20
 
 extern "C" void sub_14148ff60(Struct_14148fc20* self /* src: GUESS (high) */) {
     char scratch;  // src: GUESS (medium) out-param for sub_14148fc20, value unused
@@ -36,11 +36,11 @@ extern "C" void sub_14148ff60(Struct_14148fc20* self /* src: GUESS (high) */) {
         if (count) {
             char* cursor = (char*)&pending->unk30;  // src: GUESS (medium)
             do {
-                sub_14148fc20(self, cursor, (long long)&scratch, true);
+                BSTBTree_FreeSubtree(self, cursor, (long long)&scratch, true);
                 cursor += 8;
                 --count;
             } while (count);
-            sub_14148fc20(self, cursor, (long long)&scratch, true);
+            BSTBTree_FreeSubtree(self, cursor, (long long)&scratch, true);
         }
         DeallocateFromScrapHeap(self, pending);
         *(int*)&self->unk0C -= 6;

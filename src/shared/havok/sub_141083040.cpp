@@ -19,7 +19,7 @@ struct Struct_141083040_owner {
 };
 static_assert(sizeof(Struct_141083040_owner) == 0x18, "Struct_141083040_owner layout");
 }
-extern "C" void sub_140b4b0c0(void* self /* src: GUESS (low) */);
+extern "C" void hkpEntity_deactivate(void* self /* src: GUESS (low) */);  // 140b4b0c0
 extern "C" void bhkWorld_LockForWrite(void* handles /* src: GUESS (low) */);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(void* handles /* src: GUESS (low) */);  // 14104fd00
 
@@ -44,7 +44,7 @@ extern "C" void sub_141083040(Struct_141083040_owner* owner /* src: GUESS (mediu
                 if (handles)
                     bhkWorld_LockForWrite(handles);
             }
-            sub_140b4b0c0(inner);
+            hkpEntity_deactivate(inner);
             if (child) {
                 char* handles2 = (char*)child->unk430;  // src: GUESS (medium) reloaded after cleanup
                 if (handles2)

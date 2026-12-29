@@ -90,7 +90,7 @@ __forceinline bool WriteU32(Stream* s /* src: GUESS (medium) */, uint32_t val /*
 }
 }  // namespace
 
-extern "C" unsigned char sub_1409c94f0(void* val8, void* okOut);  // src: GUESS (low)
+extern "C" unsigned char SkyrimScript_QuestCallbackMgr_SaveWaitingScripts(void* val8, void* okOut);  // 1409c94f0: src: GUESS (low)
 extern "C" bool GameScript_WriteFormIDToSave(BSStorage* stream, unsigned int key);  // 1409cf9b0: src: GUESS (low)
 
 extern "C" unsigned int sub_1409c9710(Table* table /* src: GUESS (medium) */, Visitor* visitor /* src: GUESS (medium) */) {
@@ -160,7 +160,7 @@ extern "C" unsigned int sub_1409c9710(Table* table /* src: GUESS (medium) */, Vi
                 SubVisitor sv;  // src: GUESS (medium)
                 sv.ok = 1;
                 sv.stream = s;
-                sub_1409c94f0(&val->unk08, &sv.ok);
+                SkyrimScript_QuestCallbackMgr_SaveWaitingScripts(&val->unk08, &sv.ok);
                 w_ok = sv.ok != 0;
             }
             if (w_ok) {

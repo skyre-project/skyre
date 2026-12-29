@@ -25,7 +25,7 @@ extern "C" void DirectX_ScratchImage_Release(MemoryManager* p);  // 141021860
 extern "C" int DirectX_SaveToDDSFile(const void* a1, unsigned long long a2, void* a3, int a4, const void* a5);  // 141022a10
 extern "C" unsigned int DirectX_SaveToWICFile_26a80(void* a1, unsigned int a2, void* a3, void* a4);  // 141026a80
 
-extern "C" void* sub_1410207e0(int a1);
+extern "C" void* DirectX_GetWICCodec(int a1);  // 1410207e0
 extern "C" void* DirectX_ScratchImage_GetImage(const void* a1, unsigned long long a2, unsigned long long a3, unsigned long long a4);  // 141021930
 extern "C" long long DirectX_SaveToTGAFile(void* a1, const void* a2);  // 141025300
 extern "C" unsigned int DirectX_CopyRectangle(const void* a1, const void* a2, const void* a3, unsigned int a4, unsigned long long a5, unsigned long long a6);  // 141028de0
@@ -120,12 +120,12 @@ extern "C" void sub_14100e750(
 
     switch (fileType) {
     case 0: {
-        void* codec = sub_1410207e0(1);
+        void* codec = DirectX_GetWICCodec(1);
         DirectX_SaveToWICFile_26a80(dstImg, 0, codec, dest);
         break;
     }
     case 1: {
-        void* codec = sub_1410207e0(2);
+        void* codec = DirectX_GetWICCodec(2);
         DirectX_SaveToWICFile_26a80(dstImg, 0, codec, dest);
         break;
     }
@@ -133,7 +133,7 @@ extern "C" void sub_14100e750(
         DirectX_SaveToTGAFile(dstImg, dest);
         break;
     case 3: {
-        void* codec = sub_1410207e0(3);
+        void* codec = DirectX_GetWICCodec(3);
         DirectX_SaveToWICFile_26a80(dstImg, 0, codec, dest);
         break;
     }

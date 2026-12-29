@@ -14,7 +14,7 @@ struct Opaque_14160fc70_a4;
 struct Opaque_14160fc70_initRect__p;
 extern "C" char DAT_141b5adc8[];
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
-extern "C" void sub_14013c6e0(void* first, void* last);
+extern "C" void UI_MarkdownText_DestroyRecordRange(void* first, void* last);  // 14013c6e0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char vtbl_141b5adc8[];
 struct V4 {
@@ -42,7 +42,7 @@ void UI_MarkdownText::Destruct() {
     ((char*)this)[0x70] = 0;
     char* vecFirst = (char*)this->unk58;  // src: GUESS (medium) vector begin
     if (vecFirst) {
-        sub_14013c6e0(vecFirst, this->unk60);
+        UI_MarkdownText_DestroyRecordRange(vecFirst, this->unk60);
         char* vecData = (char*)this->unk58;  // src: GUESS (medium) vector storage
         long long count = (this->unk68 - (long long)vecData) / 0x58;  // src: GUESS (medium) 0x58-byte elements
         if ((unsigned long long)(0x58ULL * (unsigned long long)count) < 0x1000) {

@@ -20,7 +20,7 @@ struct Struct_1412aa380_v2 {
 static_assert(sizeof(Struct_1412aa380_v2) == 0x1E20, "Struct_1412aa380_v2 layout");
 }
 
-extern "C" void* sub_1412ab870(void* a1, void* a2, void* a3, void* a4);
+extern "C" void* bnet_CallbackParams_ctor(void* a1, void* a2, void* a3, void* a4);  // 1412ab870
 
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" char vtbl_141ad8218[];
@@ -65,7 +65,7 @@ extern "C" char* sub_1412aa380(long long* a1) {
     }
     if ((cleanupFlags & 1) && saved.fn)
         saved.fn(saved.p);
-    sub_1412ab870(&result->unk78, nullptr, nullptr, nullptr);
+    bnet_CallbackParams_ctor(&result->unk78, nullptr, nullptr, nullptr);
     result->unk1E18 = 0;
     result->unk78 = a1[0xF];
     result->unk1E10 = a1[0x3C2];

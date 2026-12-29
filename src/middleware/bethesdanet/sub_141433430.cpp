@@ -1,4 +1,4 @@
-// name: bnet::SessionSteps::StoreSession  // src: GUESS (confidence: low) (makes a reference to the user's session and stores the new session data in it)
+// name: bnet::SessionSteps::HasSession  // src: GUESS (confidence: medium) (fetches the shared session from the holder and only returns whether it is non-null)
 #include <intrin.h>
 
 namespace {

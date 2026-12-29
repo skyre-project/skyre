@@ -8,7 +8,7 @@
 
 extern "C" void* GASValue_ToObject(const gfx::Value* value, gfx::Environment* environment);  // 140d0e3b0: GASValue::ToObject
 extern "C" void* GASValue_ToObjectInterface(const gfx::Value* value, gfx::Environment* environment);  // 140d0e5f0: ToObjectInterface
-extern "C" void sub_140d0d810(gfx::Value* value, void* objectInterface);  // SetAsObjectInterface
+extern "C" void GASValue_SetAsObjectInterface(gfx::Value* value, void* objectInterface);  // 140d0d810: SetAsObjectInterface
 extern "C" void GASArrayObject_PushBack_6cd40(gfx::ArrayObject* self, const gfx::Value* value);  // 140d6cd40: PushBack
 
 static __forceinline bool Contains(const gfx::ArrayObject* listeners, const void* listener, gfx::Environment* environment) {
@@ -37,7 +37,7 @@ extern "C" bool sub_140db8df0(gfx::Environment* environment, void* broadcaster, 
     const bool isKnown = Contains(listeners, listener, environment);
     if (!isKnown) {
         gfx::LocalValue element;
-        sub_140d0d810(&element, listener);
+        GASValue_SetAsObjectInterface(&element, listener);
         GASArrayObject_PushBack_6cd40(listeners, &element);
     }
     gfx::ReleaseCollected(listeners);

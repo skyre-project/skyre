@@ -1,4 +1,4 @@
-// name: AppendPathWaypoint  // src: GUESS (confidence: low) (appends a 0x20-byte element via ReserveSlot at array+0x108, copying two pointers and a dword; owner )
+// name: BSTArray<MovementControllerActiveSetDescription::Description,BSTSmallArrayHeapAllocator<256>>::Add  // src: LE_MAP (matched by reading the code, confidence: high: allocator vtable says small heap 256; copies two strings, buffer and size; LE map element type)
 // BSTArray append: reserve slot via allocator, copy 0x20-byte element from a2, return index.
 #include "types/Struct_1407a2010.h"
 #include <stdint.h>

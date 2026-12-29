@@ -1,4 +1,4 @@
-// name: bnet::Network::~Network  // src: GUESS (confidence: low) (stops the threads, then destroys what the constructor at 141345670 makes)
+// name: bnet::Network::~Network  // src: GUESS (confidence: high) (stops threads and Winsock, destroys locks, slots and queues; its deleting destructor frees 0xB7B8 bytes)
 // Destroys the part of the library that talks to the network: the threads and their queues first, then locks, requests and Winsock.
 #include <winsock2.h>
 #include <intrin.h>
@@ -64,7 +64,7 @@ extern "C" void bnet_Buffer_Close_463c0(void* self);  // 1413463c0
 extern "C" void bnet_Buffer_Close_81e30(void* self);  // 141281e30
 extern "C" void sub_141346300(void* self);
 extern "C" void bnet_Buffer_Close_46420(void* self);  // 141346420
-extern "C" void sub_1412f9f40(void* slot);
+extern "C" void bnet_ServerAddress_dtor(void* slot);  // 1412f9f40
 extern "C" void bnet_JobQueueSet_dtor_467b0(void* lockPair);  // 1413467b0
 extern "C" void bnet_JobShard_dtor_46a30(void* lock);  // 141346a30
 extern "C" void CRT_EHVectorDestructorIterator(void* items, size_t size, size_t count, void (*destroy)(void*));  // 1415a7e5c: `eh vector destructor iterator'
@@ -101,7 +101,7 @@ extern "C" void sub_141346800(Network* self) {
     self->ownedB500.Reset();
     self->ownedB490.Reset();
     sub_141346300(self->jobQueue);
-    CRT_EHVectorDestructorIterator(self->slots, sizeof(Slot), 20, sub_1412f9f40);
+    CRT_EHVectorDestructorIterator(self->slots, sizeof(Slot), 20, bnet_ServerAddress_dtor);
     CRT_EHVectorDestructorIterator(self->lockPairs, sizeof(LockPair), 2, bnet_JobQueueSet_dtor_467b0);
     if (self->hasUnk0750)
         self->hasUnk0750 = false;

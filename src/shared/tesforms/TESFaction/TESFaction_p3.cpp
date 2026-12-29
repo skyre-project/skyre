@@ -125,7 +125,7 @@ extern "C" char DAT_14209c660[];
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSTHashMap_Insert_b5e30(void* table, void* key, void* val, void* out);  // 1403b5e30
-extern "C" void sub_1403b6080(void* table);
+extern "C" void BSTHashMap_TESNPC_const_unsigned_int_dtor(void* table);  // 1403b6080
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c: operator delete
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
@@ -152,7 +152,7 @@ static_assert(sizeof(Struct_1403b5750_nextNode) == 0x10, "Struct_1403b5750_nextN
 }
 extern "C" void TESTexture_dtor_f2a20(void** self);  // 1401f2a20
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" void* sub_1403b66a0(void* a1, void* (*a2)(void*, long long), long long a3);
+extern "C" void* BSSimpleList_RANK_DATA_RemoveAll(void* a1, void* (*a2)(void*, long long), long long a3);  // 1403b66a0
 extern "C" void sub_1403b6330(SimpleListNode* node, void** pp, void*, unsigned long long);
 namespace {
 // Struct_1403b5b70_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -181,7 +181,7 @@ static_assert(sizeof(Struct_1401e37d0_health) == 0x10, "Struct_1401e37d0_health 
 }
 extern "C" void sub_1401ceb70(void* reader, void* src, unsigned long long n);
 extern "C" void TESFileChunkBuffer_dtor(void* reader);  // 1401cec10
-extern "C" void sub_1401cec70(void* reader, unsigned* dst);
+extern "C" void TESFileChunkBuffer_ReadPoint3(void* reader, unsigned* dst);  // 1401cec70
 extern "C" void TESAttackDamageForm_SetAttackDamage(void* atkForm, unsigned short v);  // 1401df190
 extern "C" void* __RTDynamicCast(void*, long, void*, void*, int) noexcept(false);
 extern "C" char DAT_1420db9f8[];
@@ -238,7 +238,7 @@ struct Rd {
         if (has(1))
             cur += 1;
     }
-    void vec3(char* a3, unsigned off) { sub_1401cec70(this, (unsigned*)(a3 + off)); }
+    void vec3(char* a3, unsigned off) { TESFileChunkBuffer_ReadPoint3(this, (unsigned*)(a3 + off)); }
 };
 }
 namespace {
@@ -381,7 +381,7 @@ void TESFaction::SetCrimeGoldValue(long long key /* src: GUESS (medium) */, int 
         table = this->crimeGoldMap;
         if ((int)table->capacity == (table->freeCount)) {
             if (table != nullptr) {
-                sub_1403b6080(((Struct_1403b51a0_table*)table)->unk08);
+                BSTHashMap_TESNPC_const_unsigned_int_dtor(((Struct_1403b51a0_table*)table)->unk08);
                 operator_delete_sized(table, 0x30);
             }
             this->crimeGoldMap = nullptr;
@@ -513,7 +513,7 @@ void TESFaction::ClearRankDataList() {
                 *(char**)&this->rankData.next = (char*)nextNode->unk08;
                 *(char**)&this->rankData.item = (char*)nextNode->unk00;
                 nextNode->unk08 = 0;
-                sub_1403b66a0(nextNode, 0, 0);
+                BSSimpleList_RANK_DATA_RemoveAll(nextNode, 0, 0);
                 operator_delete_sized(nextNode, 0x10);
             } else {
                 this->rankData.item = nullptr;
@@ -778,7 +778,7 @@ __int64* TESFaction::RemoveRank(s64 key /* src: GUESS (high) */) {
             link[1] = node->unk08;
             link[0] = node->unk00;
             node->unk08 = 0;
-            sub_1403b66a0(node, 0, 0);
+            BSSimpleList_RANK_DATA_RemoveAll(node, 0, 0);
             return ((__int64* (*)(void*, int))operator_delete_sized)(node, 16);
         }
         if (key) {
@@ -797,7 +797,7 @@ __int64* TESFaction::RemoveRank(s64 key /* src: GUESS (high) */) {
                         prev->unk08 = after->unk08;
                         prev->unk00 = after->unk00;
                         after->unk08 = 0;
-                        sub_1403b66a0(after, 0, 0);
+                        BSSimpleList_RANK_DATA_RemoveAll(after, 0, 0);
                         return ((__int64* (*)(void*, int))operator_delete_sized)(after, 16);
                     } else {
                         prev->unk00 = 0;
@@ -806,7 +806,7 @@ __int64* TESFaction::RemoveRank(s64 key /* src: GUESS (high) */) {
                 }
                 pred[1] = node->unk08;
                 node->unk08 = 0;
-                sub_1403b66a0(node, 0, 0);
+                BSSimpleList_RANK_DATA_RemoveAll(node, 0, 0);
                 return ((__int64* (*)(void*, int))operator_delete_sized)(node, 16);
             }
         }

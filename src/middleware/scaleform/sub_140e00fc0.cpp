@@ -28,7 +28,7 @@ struct RefObj {
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(RefObj* p);  // 140cf3270
 extern "C" void GFxLogBase_LogError_FromSubobject(char* p, void* a, ...);  // 140d4c270
-extern "C" long long* sub_140e00f30(char* a1, long long* a2, unsigned int a3);
+extern "C" long long* GFxMovieRoot_GetFocusedCharacter(char* a1, long long* a2, unsigned int a3);  // 140e00f30
 
 extern "C" unsigned int sub_140e00fc0(GFxMovieRoot* a1, Struct_140e00fc0_a2* a2) {
     if (a1->Imm32Dll_hImm32 == nullptr) {
@@ -61,7 +61,7 @@ extern "C" unsigned int sub_140e00fc0(GFxMovieRoot* a1, Struct_140e00fc0_a2* a2)
     switch (msg) {
     case 0x10D: {
         RefObj* volatile ch = nullptr;
-        sub_140e00f30((char*)a1, reinterpret_cast<long long*>(const_cast<RefObj**>(&ch)), 0);
+        GFxMovieRoot_GetFocusedCharacter((char*)a1, reinterpret_cast<long long*>(const_cast<RefObj**>(&ch)), 0);
         tf = ch;
         if (!tf)
             return 2;
@@ -84,7 +84,7 @@ extern "C" unsigned int sub_140e00fc0(GFxMovieRoot* a1, Struct_140e00fc0_a2* a2)
 
     case 0x10E: {
         RefObj* volatile ch = nullptr;
-        sub_140e00f30((char*)a1, reinterpret_cast<long long*>(const_cast<RefObj**>(&ch)), 0);
+        GFxMovieRoot_GetFocusedCharacter((char*)a1, reinterpret_cast<long long*>(const_cast<RefObj**>(&ch)), 0);
         tf = ch;
         if (!tf)
             return 2;
@@ -103,7 +103,7 @@ extern "C" unsigned int sub_140e00fc0(GFxMovieRoot* a1, Struct_140e00fc0_a2* a2)
 
     case 0x10F: {
         RefObj* volatile ch = nullptr;
-        sub_140e00f30((char*)a1, reinterpret_cast<long long*>(const_cast<RefObj**>(&ch)), 0);
+        GFxMovieRoot_GetFocusedCharacter((char*)a1, reinterpret_cast<long long*>(const_cast<RefObj**>(&ch)), 0);
         tf = ch;
         if (!tf)
             return 2;

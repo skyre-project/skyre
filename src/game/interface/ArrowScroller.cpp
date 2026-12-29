@@ -17,7 +17,7 @@ struct Struct_1415ebdb0_unk68 {
 static_assert(sizeof(Struct_1415ebdb0_unk68) == 0xA0, "Struct_1415ebdb0_unk68 layout");
 }
 extern "C" char AnimatedFloat_Update(void* p, float v);  // 1415ed0f0
-extern "C" void sub_1415f1b00(void* p, float x, float y);
+extern "C" void UI_Button3_CenterImageAt(void* p, float x, float y);  // 1415f1b00
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5be00;
 extern "C" float DAT_141b5be98;
@@ -54,7 +54,7 @@ void ArrowScroller::SetScrollPosition(float value /* src: GUESS (low) */) {
         dy = dy * kFloat_0p5_copy3;
         dx = dx * kFloat_0p5_copy3;
         dy = dy - scaled;
-        sub_1415f1b00(c, dx, dy);
+        UI_Button3_CenterImageAt(c, dx, dy);
         c = (UI_Button3*)this->unk60;
         ((void (*)(void*, float))(*(UI_Button3_vtbl**)c)->vf3)(c, value);
     }

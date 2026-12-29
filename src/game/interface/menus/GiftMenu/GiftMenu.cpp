@@ -192,8 +192,8 @@ extern "C" void GiftMenu_UpdatePlayerInfo(IMenu* a1);  // 140930290
 extern "C" void GiftMenu_UpdateItemList(char* a1);  // 140930390
 extern "C" unsigned char Inventory3DManager_ToggleItemZoom(char* a1);  // 14093e2a0
 extern "C" unsigned char ItemMenu_InvokeSelectCategory(char* a1, double a2);  // 140942370
-extern "C" double sub_140942450(void* a1);
-extern "C" void* sub_140947110(char* a1, void** a2);
+extern "C" double GetItemCategoryIndex(void* a1);  // 140942450
+extern "C" void* ItemCard_ctor(char* a1, void** a2);  // 140947110
 extern "C" void Menu_SendUserEvent(void* a1, unsigned char a2);  // 14098e7b0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* count, void** alloc, char* data, unsigned cap, unsigned index, int elem);  // 140ce0ab0
@@ -261,7 +261,7 @@ struct TagScope_14092fb30 {
 };
 }
 extern "C" InventoryEntryData* ItemList_GetSelectedEntry(ItemList* p);  // 140905370
-extern "C" void* sub_14090f790(void* out, void* a, void* b);
+extern "C" void* DisableHeavyItemsFunc_ctor(void* out, void* a, void* b);  // 14090f790
 extern "C" char DisableHeavyItemsFunc_IsItemTooHeavy(void* self, TESForm* a, int v, char f, void* p);  // 14090f7d0
 extern "C" TESForm* ExtraDataList_GetOwner(void* self);  // 140164570
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
@@ -418,7 +418,7 @@ __int64 GiftMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) messa
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Opaque_14092ed20_itemCardCtx* itemCardCtx = (Opaque_14092ed20_itemCardCtx*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium) allocated item card
-        void* itemCardObj = itemCardCtx ? sub_140947110((char*)itemCardCtx, &this->uiMovie) : nullptr;  // src: GUESS (low)
+        void* itemCardObj = itemCardCtx ? ItemCard_ctor((char*)itemCardCtx, &this->uiMovie) : nullptr;  // src: GUESS (low)
         *(void**)&self_->itemCard = itemCardObj;
 
         FxRespArgs2 respArgs;  // src: GUESS (medium) SetMenuInfo argument pack
@@ -649,7 +649,7 @@ __int64 GiftMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) messa
         Struct_14092ed20_evtData* evtData = (Struct_14092ed20_evtData*)*(char**)&message->data;  // src: GUESS (medium) event payload
         if (!evtData)
             break;
-        double value = sub_140942450(&evtData->unk10);  // src: GUESS (medium) numeric value
+        double value = GetItemCategoryIndex(&evtData->unk10);  // src: GUESS (medium) numeric value
         unsigned char flagResult = 1;  // src: GUESS (medium) result flag
         if (value != kDouble_Neg1) {
             flagResult = ItemMenu_InvokeSelectCategory((char*)&this->root, value - kDouble_11);
@@ -752,7 +752,7 @@ void GiftMenu::ItemSelect(FxDelegateArgs* self /* src: GUESS (medium) */) {
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&GiftMenu_hDestRef, handles);
     TESBoundObject* target = cachePair->object;  // src: GUESS (medium) first pointer of the pair
     flags = *(double*)((char*)self->_args + 0x10);
-    sub_14090f790(outBuf, &(*(unsigned*)&GiftMenu_hSourceRef), &GiftMenu_hDestRef);
+    DisableHeavyItemsFunc_ctor(outBuf, &(*(unsigned*)&GiftMenu_hSourceRef), &GiftMenu_hDestRef);
     int count = cachePair->GetValue();  // src: GUESS (medium) InventoryEntryData::GetValue result
     Struct_14022af40* candidate = 0;  // src: GUESS (low) first usable entry from list
     DisableHeavyItemsFunc_IsItemTooHeavy(outBuf, cachePair->object, flags, GiftMenu_hDestRef == (*(unsigned*)&hPlayer), &flags);

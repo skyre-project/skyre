@@ -72,7 +72,7 @@ static_assert(sizeof(Struct_140e08ce0_subData) == 0xB0, "Struct_140e08ce0_subDat
 extern "C" void GMatrix2D_EncloseTransform(float* a1, float* a2, float* a3);  // 140d035f0
 extern "C" float* GMatrix2D_Prepend(float* a, const float* b);  // 140d039e0
 extern "C" void GRenderer_Cxform_Concatenate(float* a1, const float* a2);  // 140d6e3e0
-extern "C" char sub_140e06f20(char* a1, void* a2, __m128i* a3, __m128i* a4, int a5, unsigned char a6);
+extern "C" char GFxDrawingContext_Display(char* a1, void* a2, __m128i* a3, __m128i* a4, int a5, unsigned char a6);  // 140e06f20
 extern "C" void GFxTextLineBuffer_Display(void* a1, void* a2, void* a3, void* a4, bool a5, void* a6, void* a7);  // 140e2fcd0
 extern "C" void sub_140e763a0(void* a1, void* a2, void* a3, void* a4, void* a5, float a6, float a7);
 
@@ -208,7 +208,7 @@ extern "C" void sub_140e08ce0(GFxStaticTextCharacter* self /* src: GUESS (medium
         }
         Struct_140e08ce0_subData* subData = (Struct_140e08ce0_subData*)subObj->unk48;  // src: GUESS (medium)
         if (subData && (subData->unk90 != 0 || subData->unkA8 != 0)) {
-            sub_140e06f20((char*)&subObj->unk38, renderState, (__m128i*)&mat2x3, mat4x2.r, 0, 0);
+            GFxDrawingContext_Display((char*)&subObj->unk38, renderState, (__m128i*)&mat2x3, mat4x2.r, 0, 0);
         }
     }
 

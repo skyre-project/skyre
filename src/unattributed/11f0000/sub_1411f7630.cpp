@@ -1,4 +1,4 @@
-// name: RefCountedArray::Clear  // src: GUESS (confidence: low) (decrements refcount at +0x28 of each entry, zeroes count at +0x10, frees buffer, then tail-calls)
+// name: BSTArray::~BSTArray  // src: GUESS (confidence: medium) (drops a reference on each 16-byte entry, frees the buffer and runs the array base destructors)
 #include "polymorphic_object.h"
 #include <intrin.h>
 

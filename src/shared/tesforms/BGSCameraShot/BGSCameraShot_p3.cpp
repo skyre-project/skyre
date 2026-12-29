@@ -7,10 +7,10 @@
 #include "types/BGSCameraShot.h"
 #include "global_names.h"  // global names
 struct BSAudioManager;
-extern "C" void sub_14020c650(void*);
-extern "C" void* BSAudioManager_GetSingleton_ca610();
-extern "C" void BSAudioManager_GetSoundHandleByName(BSAudioManager*, void*, const void*, unsigned int);
-extern "C" bool BSSoundHandle_Play(void*);
+extern "C" void BSModelDB_ReleaseEntry(void*);  // 14020c650
+extern "C" void* BSAudioManager_GetSingleton_ca610();  // 140cca610
+extern "C" void BSAudioManager_GetSoundHandleByName(BSAudioManager*, void*, const void*, unsigned int);  // 140ccb290
+extern "C" bool BSSoundHandle_Play(void*);  // 140cc95d0
 extern "C" u32 DAT_14219e55c;
 extern "C" char DAT_1431df561;
 extern "C" char* DAT_1431a5720;
@@ -46,7 +46,7 @@ void BGSCameraShot::FreeCamera() {
     Reset(this, 0xa0);
     if (void* r = this->cameraHandle.entry) {
         this->cameraHandle.entry = 0;
-        sub_14020c650(r);
+        BSModelDB_ReleaseEntry(r);
     }
     if (bPlayCameraZoomSounds && ((VATS*)VATS_pInstance)->commandList.size == 0) {
         bPlayCameraZoomSounds = 0;

@@ -1,4 +1,4 @@
-// name: SetValueAndScaledSquare  // src: GUESS (confidence: low) (writes value to dst[0] and value*0.25^2 to dst[1]; no named callers)
+// name: GCompoundShape::SetCurveTolerance  // src: GUESS (confidence: high) (stores the tolerance and its scaled square in the first two fields; called right after the GCompoundShape constructor)
 // sub_140e636a0: stores a2 and (a2 * 0.25)^2
 #include "global_names.h"  // global names
 extern "C" char DAT_141b5be00[];  // 0.25f

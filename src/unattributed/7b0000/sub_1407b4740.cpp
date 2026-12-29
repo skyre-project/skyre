@@ -1,4 +1,4 @@
-// name: SpellAttack::`anonymous namespace'::QEventSource  // src: FO4_PDB (?QEventSource@?A0x7cf7da2b@SpellAttack@@YAAEAV?$BSTEventSource@UEvent@SpellAttack@@@@XZ, best candidate within its source file (tools: small pool), confidence: low: score 6.0, 6.0 above the next one)
+// name: SpellAttack::QEventSource  // src: GUESS (confidence: high) (Guarded static event source; the attack handler sends the cast spell, FavoriteSpellHandler removes its sink there)
 // sub_1407b4740: thread-safe function-local static accessor: one-time init of the 0x1432504f0 block (3 x {ctor A, ctor B}
 // pairs + two trailing fields, atexit dtor), returns the block address.
 #include <new>

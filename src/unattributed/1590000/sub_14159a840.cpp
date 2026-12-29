@@ -1,4 +1,4 @@
-// name: GetSingleton  // src: GUESS (confidence: low) (thread-safe static guard lazily constructs DAT_143699c00 and returns it; owning class unknown)
+// name: BSWin32AwardsSystemUtility::QInstance  // src: GUESS (confidence: high) (returns the function static BSWin32AwardsSystemUtility, built on first use)
 // sub_14159a840 -- function-local-static getter (thread-safe static): lazily constructs the object at
 // DAT_143699c00 under guard DAT_143699c10 (ctor sub_14159f1b0, atexit dtor_1417c7430) and returns it.
 #include "types/BSWin32AwardsSystemUtility.h"

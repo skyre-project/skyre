@@ -1,4 +1,4 @@
-// name: ShutdownStaticEntryTable  // src: GUESS (confidence: low) (walks a global pointer array, releases two sub-objects per 0x38-byte entry, then frees the array and)
+// name: ClearConditionsCache  // src: LE_MAP (matched by reading the code, confidence: high: deletes global 0x38-byte entries holding condition and two arrays, after alias filling; LE map name in TESQuest)
 // Walks a global 8-byte-pointer table, resets/releases each entry's two sub-objects, frees each entry, then clears the table.
 #include <windows.h>
 #include "global_names.h"  // global names

@@ -74,8 +74,8 @@ extern "C" long HidP_GetValueCaps_b941e(int reportType, ValueCaps* valueCaps, un
 extern "C" void scePad_CloseDeviceRecord(void* pad);  // 140ea5ba0: forgets the pad (with the devices locked)
 extern "C" void scePad_RemoveDevice(void* pad);  // 140ea7fd0: the same, locking them itself
 extern "C" int crt_libpadDeleteDevice(int handle);  // 140ea4000: _libpadDeleteDevice
-extern "C" void sub_140ea9c90(void* pad, const void* report);  // keeps what the firmware report says
-extern "C" unsigned sub_140ea5cf0(HANDLE file, bool isOn);
+extern "C" void scePad_StoreFirmwareInfo(void* pad, const void* report);  // 140ea9c90: keeps what the firmware report says
+extern "C" unsigned scePad_SendControlReport(HANDLE file, bool isOn);  // 140ea5cf0
 extern "C" bool libScePad_HasWrongChecksum(unsigned char seed, const void* report, unsigned size);  // 140ea4b20: is the checksum wrong?
 extern "C" void pad_ReadCalibration(Calibration* calibration, const unsigned char* report, bool isByRadio);  // 140ea9b20
 extern "C" int crt_libpadCreateDevice(int handle, unsigned versionNumber, const char* serialNumber, const unsigned char* firmwareDate,
@@ -200,10 +200,10 @@ extern "C" void sub_140ea8040(void* argument /* src: GUESS (high) (a pad::Device
             goto close;
         if (isByRadio && libScePad_HasWrongChecksum(kChecksumSeedFeature, feature, 0x35))
             goto close;
-        sub_140ea9c90(device, feature);
+        scePad_StoreFirmwareInfo(device, feature);
         if (device->firmwareVersion < kMinFirmwareVersion)
             goto close;
-        if (!isByRadio && (int)sub_140ea5cf0(device->file, false) < 0)
+        if (!isByRadio && (int)scePad_SendControlReport(device->file, false) < 0)
             goto close;
 
         Calibration calibration = {};

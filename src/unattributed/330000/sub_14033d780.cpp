@@ -14,7 +14,7 @@ extern "C" void* DAT_1431dfb70;
 extern "C" float DAT_14182480c;
 extern "C" float DAT_141b5be64;
 
-extern "C" float* sub_140702fb0(AIProcess* proc);
+extern "C" float* AIProcess_GetPathingCurrentMovementSpeed(AIProcess* proc);  // 140702fb0
 extern "C" float NiPoint3_GetZAngleFromVector(void* v);  // 140edbdc0
 extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 
@@ -36,7 +36,7 @@ extern "C" bool sub_14033d780(TESObjectREFR* self /* src: GUESS (medium) */, uns
                 float deg;  // src: GUESS (medium)
                 switch (axis) {
                 case 'X': {
-                    float* v = sub_140702fb0(proc);  // src: GUESS (medium)
+                    float* v = AIProcess_GetPathingCurrentMovementSpeed(proc);  // src: GUESS (medium)
                     float z = v[2];  // src: GUESS (medium)
                     float horizontalSq = v[0] * v[0] + v[1] * v[1];  // src: GUESS (medium)
                     float cosAngle = (1.0f / sse_sqrt(z * z + horizontalSq)) * sse_sqrt(horizontalSq);  // src: GUESS (medium)
@@ -56,7 +56,7 @@ extern "C" bool sub_14033d780(TESObjectREFR* self /* src: GUESS (medium) */, uns
                     deg = 0.0f;
                     goto done_deg;
                 case 'Z': {
-                    float* v = sub_140702fb0(proc);  // src: GUESS (medium)
+                    float* v = AIProcess_GetPathingCurrentMovementSpeed(proc);  // src: GUESS (medium)
                     rad = NiPoint3_GetZAngleFromVector(v);
                     break;
                 }

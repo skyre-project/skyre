@@ -167,8 +167,8 @@ static __forceinline bool IsCrossed(const Point& start, const Edge& edge, float 
 static __forceinline StrokeTest* CreateStrokeTest() {
     void* block = gfx::AllocateIn(GMemory_pGlobalHeap, sizeof(StrokeTest));
     StrokeTest* strokes = block ? GFxRenderGenStroker_ctor(block) : nullptr;
-    sub_140e636a0(&strokes->lines, kTwipsPerPixel);
-    sub_140e636a0(&strokes->outline, strokes->lines.curveTolerance);
+    GCompoundShape_SetCurveTolerance(&strokes->lines, kTwipsPerPixel);
+    GCompoundShape_SetCurveTolerance(&strokes->outline, strokes->lines.curveTolerance);
     return strokes;
 }
 

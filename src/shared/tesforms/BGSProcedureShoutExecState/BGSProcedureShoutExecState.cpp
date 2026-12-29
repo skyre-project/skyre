@@ -70,7 +70,7 @@ static_assert(sizeof(Struct_140484e30_procMgr) == 0x1A8, "Struct_140484e30_procM
 extern "C" char DAT_1418d0298[];
 extern "C" char DAT_1418d02e8[];
 extern "C" unsigned int DAT_14219e55c;
-extern "C" void sub_140485650(void*, void*);
+extern "C" void BSTEventSource_TESSpellCastEvent_RegisterSink(void*, void*);  // 140485650
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle /* src: GUESS (medium) */, char** out /* src: GUESS (medium) */);  // 14017ed00
@@ -98,7 +98,7 @@ extern "C" void AIProcess_SetMiddleHigh_AlwaysHit(char* a, char* b);  // 140727d
 extern "C" void AIProcess_SetMiddleHigh_DoNoDamage(char* a, char* b);  // 140727d50
 extern "C" void AIProcess_SetMiddleHigh_PreventCombat(char* a, char* b);  // 140727d90
 extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
-extern "C" void* sub_14045adc0(void);
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, u64* keyPtr);  // 140461a70
 typedef uint64_t u64;
@@ -151,7 +151,7 @@ BGSProcedureShoutExecState* BGSProcedureShoutExecState::Construct() {
         this->shouterHandle = BSUntypedPointerHandle_16_10_hNull;
         ScriptEventSourceHolder* holder = (ScriptEventSourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (ScriptEventSourceHolder singleton)
         // registers the event sink with the holder's event-source sub-object at +0xe18
-        ::sub_140485650(&holder->__vftable_BSTEventSource__E18, &(*(void**)&static_cast<BSTEventSinkT<TESSpellCastEvent>&>(*this)));
+        ::BSTEventSource_TESSpellCastEvent_RegisterSink(&holder->__vftable_BSTEventSource__E18, &(*(void**)&static_cast<BSTEventSinkT<TESSpellCastEvent>&>(*this)));
     } catch (...) {
         throw;
     }
@@ -216,7 +216,7 @@ void BGSProcedureShoutExecState::RecycleChildren() {
     this->shoutLocation = 0;
     if (held20) {
         unsigned long long key20 = (*(unsigned long long (**)(void*))(*(char**)held20 + 0x28))(held20);  // src: GUESS (medium)
-        Opaque_140484b80_lookup20* lookup20 = (Opaque_140484b80_lookup20*)sub_14045adc0();  // src: GUESS (low)
+        Opaque_140484b80_lookup20* lookup20 = (Opaque_140484b80_lookup20*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
         char* entry20 = (char*)BSTScatterTable_Lookup_5d070((char*)lookup20, (unsigned long long*)key20);  // src: GUESS (low)
         if (entry20)
             (*(void (**)(void*, void*))(*(char**)entry20 + 0x10))(entry20, held20);
@@ -260,7 +260,7 @@ void BGSProcedureShoutExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
     BGSLoadGameBuffer_LoadDataEndian(stream, &hasSub, 1, 1);
     if (hasSub) {
         void* subState = 0;  // src: GUESS (medium) sub-state object created by factory
-        Opaque_140484e30_aiMgr* aiMgr = (Opaque_140484e30_aiMgr*)sub_14045adc0();  // src: GUESS (medium) AIProcedureManager singleton
+        Opaque_140484e30_aiMgr* aiMgr = (Opaque_140484e30_aiMgr*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium) AIProcedureManager singleton
         u64 subFactoryKey = BSTScatterTable_Lookup_5d070((char*)aiMgr, &BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (medium) factory lookup result
         if (subFactoryKey)
             subState = (*(void* (**)(u64))(*(u64*)subFactoryKey + 0x8))(subFactoryKey);
@@ -333,7 +333,7 @@ unsigned long long* BGSProcedureShoutExecState::DeletingDtor(unsigned int delete
     char* heldB = (char*)self->travelState;  // src: GUESS (medium)
     if (heldB) {
         Opaque_140485330_keyB* keyB = (Opaque_140485330_keyB*)(*(void* (**)(void*))(*(char**)heldB + 0x28))(heldB);  // src: GUESS (low)
-        Opaque_140485330_ownerB* ownerB = (Opaque_140485330_ownerB*)sub_14045adc0();  // src: GUESS (low)
+        Opaque_140485330_ownerB* ownerB = (Opaque_140485330_ownerB*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
         u64 handlerB = BSTScatterTable_Lookup_5d070((char*)ownerB, (u64*)keyB);  // src: GUESS (low)
         if (handlerB)
             (*(void (**)(void*, void*))(*(char**)handlerB + 0x10))((void*)handlerB, heldB);

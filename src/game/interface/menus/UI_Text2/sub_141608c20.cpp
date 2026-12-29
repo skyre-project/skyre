@@ -1,4 +1,4 @@
-// name: UIText_FromCString  // src: GUESS (confidence: low) (copies C string into stack string, passes it with dst to sub_141608810, dtor frees heap buffer)
+// name: UI_Text2::SetText  // src: GUESS (confidence: high) (wraps the C string and hands it to the widget's string setter; callers pass labels and dialog texts)
 // Builds a stack std::string from a C string, passes it to sub_141608810, and releases heap storage in its dtor.
 #include "types/UI_Text2.h"
 #include <windows.h>
@@ -8,7 +8,7 @@
 
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" void sub_141608810(UI_Text2* a1p, void* a2p);
+extern "C" void UI_Text2_SetText(UI_Text2* a1p, void* a2p);  // 141608810
 extern "C" void _invalid_parameter_noinfo_noreturn();
 extern "C" char DAT_141b5c0d0[];
 
@@ -45,5 +45,5 @@ extern "C" void sub_141608c20(UI_Text2* dst /* src: GUESS (low) */, const char* 
         ++len;
     } while (text[len]);
     std_string_assign_0d1b0(&str, text, len);
-    sub_141608810(dst, &str);
+    UI_Text2_SetText(dst, &str);
 }

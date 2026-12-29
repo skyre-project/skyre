@@ -57,7 +57,7 @@ extern "C" unsigned long long ByteSwap64_6e780(unsigned long long value);  // 14
 extern "C" void bnet_FixedVector_unsigned_char_512_resize(Struct_141420850_bytes* self, unsigned long long newSize);  // 141420eb0
 extern "C" int crt_memcpy_s_21070(void* to, unsigned long long room, const void* from, unsigned long long size);  // 141421070: memcpy_s
 extern "C" void bnet_WebSocket_LogSentMessage(void* self, unsigned short a2, unsigned short a3, unsigned long long a4, const Struct_141420850_payload* body);  // 14141eb40
-extern "C" void* sub_1414189c0(void* self, void* result, const Struct_141420850_span* header, const void* payload, unsigned long long payloadSize);
+extern "C" void* bnet_WebSocket_Send(void* self, void* result, const Struct_141420850_span* header, const void* payload, unsigned long long payloadSize);  // 1414189c0
 
 // the free function the buffer's heap block is released with; src: SHAPE (global address)
 extern "C" void (*DAT_143356370)(void* block);
@@ -95,7 +95,7 @@ extern "C" void* sub_141420850(void* connection /* src: GUESS (confidence: low) 
     Struct_141420850_span span;
     span.data = CurrentBytes(&buffer, inlineBytes);
     span.size = buffer.size;
-    sub_1414189c0(connection, result, &span, payload, payloadSize);
+    bnet_WebSocket_Send(connection, result, &span, payload, payloadSize);
 
     buffer.end = buffer.begin;
     buffer.size = 0;

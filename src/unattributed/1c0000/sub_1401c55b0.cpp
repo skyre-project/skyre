@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1401c55b0_self) == 0x18, "Struct_1401c55b0_self layo
 }
 extern "C" bool TESFile_IsCompiledFile(TESFile*);  // 1401cc700
 extern "C" char TESFile_GetCompileIndex(void*);  // 1401cc6b0
-extern "C" bool BSGameDataSystemUtility_IsPluginNameFiltered(const char*);  // 14159a260
+extern "C" bool BSGameDataSystemUtility_IsDLCMasterOrCCFile(const char*);  // 14159a260
 extern "C" char sub_140a69260(void*, void*);
 extern "C" void* DAT_1421a36f8;
 extern "C" int sub_1401c55b0(Struct_1401c55b0_self* self /* src: GUESS (medium) */, Struct_1401c55b0_flagPtr* flagPtr /* src: GUESS (medium) */) {
@@ -46,7 +46,7 @@ extern "C" int sub_1401c55b0(Struct_1401c55b0_self* self /* src: GUESS (medium) 
     do {
         Opaque_1401c55b0_obj* obj = (Opaque_1401c55b0_obj*)*entry;  // src: GUESS (medium) current list item
         if (obj != 0 && TESFile_IsCompiledFile((TESFile*)obj) != 0 && TESFile_GetCompileIndex(obj) != 0 &&
-            BSGameDataSystemUtility_IsPluginNameFiltered((const char*)((Struct_1401c55b0_obj*)obj)->unk58) == 0 && sub_140a69260(g_Main_Init_ptr, ((Struct_1401c55b0_obj*)obj)->unk58) == 0) {
+            BSGameDataSystemUtility_IsDLCMasterOrCCFile((const char*)((Struct_1401c55b0_obj*)obj)->unk58) == 0 && sub_140a69260(g_Main_Init_ptr, ((Struct_1401c55b0_obj*)obj)->unk58) == 0) {
             // item passes the filter: mark the output flag
             *(char*)flagPtr->unk00 = 1;
         }

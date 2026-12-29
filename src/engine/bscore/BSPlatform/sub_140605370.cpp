@@ -1,4 +1,4 @@
-// name: BSPlatform_CopyPlatformSpecificSettings  // src: GUESS (confidence: low) (switches on a global's field 7, 6, else, copies one of three sub-objects into the default-initialise)
+// name: GetCreationClubEntryContentId  // src: GUESS (confidence: medium) (copies one of a Creation Club row's three ContentIds, picked by the platform kind at 10 of BSBethesdaPlatform)
 // sub_140605370 -- copy constructor-style selector: a2 = default-initialised (sub_14125ac80), then, depending on
 // the value at global[0x1431e0138]+0x10 (7 -> a1, 6 -> a1+0x28, anything else (3, ...) -> a1+0x50), the chosen
 // sub-object is copied into a2 with sub_14058ef50. Returns a2.

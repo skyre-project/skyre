@@ -69,7 +69,7 @@ extern "C" bool ContentMenu_GetMovieMember(char* a1, void* a2, char* a3);  // 14
 extern "C" __int64 ContentMenu_SetImageIndexByName(char* a1, __int64 a2, __int64 a3, char* a4);  // 140570fa0
 extern "C" void sub_1405710a0(char* a1, char* a2, const char* a3);
 extern "C" void ContentMenu_SetDownloadDefinition(char* a1, char* a2, char* a3);  // 140572cc0
-extern "C" bool sub_140591b80(unsigned int a1);
+extern "C" bool BSPlatform_IsErrorResult(unsigned int a1);  // 140591b80
 extern "C" long long BNETRequester_StartRequest_f4ee0(void* a1, unsigned a2, void* a3, bool a4);  // 1405f4ee0
 extern "C" void BNETRequester_SetRequestText(char* a1, long long a2, const char* a3);  // 1405f5fe0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -89,7 +89,7 @@ extern "C" unsigned char GFxMovieView_CreateString(void* a1, void* a2, char* a3)
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" void CopyPlatformEntries_AtOffset_0x1f8(char* a, void* out);  // 14125dd10
 extern "C" void BSTArray_assign_Rev_AtOffset_0x210(char* a, void* out);  // 14125dee0
-extern "C" void* sub_14125dfb0(char* self, unsigned long long* out, unsigned int idx);
+extern "C" void* BSPlatform_BSUserContent_GetImage(char* self, unsigned long long* out, unsigned int idx);  // 14125dfb0
 extern "C" char* BSPlatform_BSUserContent_GetReleaseNotes(char* self, unsigned int idx);  // 14125e450
 
 extern "C" char vtbl_1417e1408[];
@@ -244,7 +244,7 @@ extern "C" void sub_1405b5ff0(SharedPtrArg* a1, bool* a2) {
     Struct_1405b5ff0_p0* p0 = (Struct_1405b5ff0_p0*)guard.ptr;
     unsigned int status = p0->unk18;
     if (status != 0) {
-        if (!sub_140591b80(status)) {
+        if (!BSPlatform_IsErrorResult(status)) {
             *a2 = false;
         }
     } else {
@@ -372,7 +372,7 @@ extern "C" void sub_1405b5ff0(SharedPtrArg* a1, bool* a2) {
 
                 for (unsigned int i = 0; i < numImages; ++i) {
                     SharedPtrArg imgPtr;
-                    sub_14125dfb0((char*)modInfo, (unsigned long long*)&imgPtr, i);
+                    BSPlatform_BSUserContent_GetImage((char*)modInfo, (unsigned long long*)&imgPtr, i);
                     if (imgPtr.ptr && ((Struct_1405b5ff0_ptr*)imgPtr.ptr)->unk08) {
                         BSString texName;
                         (*(void (**)(void*, GFxValue*, void*, void*, int))(*(char**)g_pMovieView + 0x68))(

@@ -1,4 +1,4 @@
-// name: ChunkedArray::MoveAllFrom  // src: GUESS (confidence: low) (drains src chunks into dst one element at a time, then transfers the remaining pointer array)
+// name: hkAgentNnMachine_AppendTrack  // src: GUESS (confidence: high) (moves all agent entries of one narrowphase or midphase track to another; used when simulation islands merge)
 // sub_140c05aa0: moves chunked elements between containers and shrinks/transfers backing pointer array
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"

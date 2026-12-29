@@ -148,7 +148,7 @@ extern "C" __declspec(dllimport) void EnterCriticalSection(void* section);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void* section);
 extern "C" void GFxResource_AddRef_077d0(void* p);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void* p);  // 140d07fb0
-extern "C" void sub_140d81f90(Struct_140d82eb0_movieArray* arr, void* owner, unsigned long long n);
+extern "C" void GArrayDataBase_GPtr_GFxMovieDefImpl_Reserve(Struct_140d82eb0_movieArray* arr, void* owner, unsigned long long n);  // 140d81f90
 extern "C" void GFxResourceBinding_GetResourceData_Locked_153d0(Struct_140d82eb0_binding* self, Struct_140d82eb0_bindEntry* result, unsigned int index);  // 140e153d0
 
 extern "C" Struct_140d82eb0_heap* DAT_143275ae0;
@@ -294,7 +294,7 @@ extern "C" void sub_140d82eb0(Struct_140d82eb0_movieDef* self /* src: GUESS (hig
     Struct_140d82eb0_movieArray nested = {};
     EnterCriticalSection(importsLock);
     if (self->bindData->importCount)
-        sub_140d81f90(&nested, &nested, self->bindData->importCount);
+        GArrayDataBase_GPtr_GFxMovieDefImpl_Reserve(&nested, &nested, self->bindData->importCount);
     for (unsigned long long i = 0; i < self->bindData->importCount; ++i) {
         Struct_140d82eb0_movieDef** source = &self->bindData->imports[i];
         unsigned long long oldSize = nested.size;
@@ -306,9 +306,9 @@ extern "C" void sub_140d82eb0(Struct_140d82eb0_movieDef* self /* src: GUESS (hig
                     GFxResource_Release_07fb0(*p);
             }
             if (newSize < nested.capacity >> 1)
-                sub_140d81f90(&nested, &nested, newSize);
+                GArrayDataBase_GPtr_GFxMovieDefImpl_Reserve(&nested, &nested, newSize);
         } else if (newSize >= nested.capacity) {
-            sub_140d81f90(&nested, &nested, newSize + (newSize >> 2));
+            GArrayDataBase_GPtr_GFxMovieDefImpl_Reserve(&nested, &nested, newSize + (newSize >> 2));
         }
         nested.size = newSize;
         if (*source)

@@ -36,7 +36,7 @@ struct RefRelease {
     }
 };
 }
-extern "C" unsigned int sub_1406d9250(void* a);
+extern "C" unsigned int Actor_GetCurrentVoiceState(void* a);  // 1406d9250
 namespace {
 struct KeyPair {
     unsigned k;
@@ -130,7 +130,7 @@ unsigned int CombatInventoryItemShout::CheckBusy(CombatController* item /* src: 
     } else {
         guard.p = 0;
     }
-    bool busy = sub_1406d9250(obj) != 0;  // src: GUESS (medium)
+    bool busy = Actor_GetCurrentVoiceState(obj) != 0;  // src: GUESS (medium)
     return (unsigned int)(bool)(busy);
 }
 

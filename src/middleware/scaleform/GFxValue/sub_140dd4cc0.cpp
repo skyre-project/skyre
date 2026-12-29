@@ -120,7 +120,7 @@ extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" long long GFxASCharacter_GetAbsolutePath(long long a1, long long a2);  // 140d33400
-extern "C" char* sub_140d48630(void* a1, unsigned int a2);
+extern "C" char* GFxMovieRoot_GetLevelMovie(void* a1, unsigned int a2);  // 140d48630
 extern "C" void GFxSprite_SetIMECandidateListFont(char* a1, char* a2);  // 140d65b60
 extern "C" long long GFxIMEManager_DoFinalize(void* p);  // 140dd48b0
 
@@ -162,7 +162,7 @@ extern "C" GFxASCharacter* sub_140dd4cc0(GFxIMEManager* a1, GFxMovieView* a2, GF
                 val.type = 3;
                 val.num = 0.0;
             }
-            char* v11 = sub_140d48630((void*)*(int64_t*)a1->pImpl, 0x270F);
+            char* v11 = GFxMovieRoot_GetLevelMovie((void*)*(int64_t*)a1->pImpl, 0x270F);
             if (v11 && val.num == 2.0)
                 GFxSprite_SetIMECandidateListFont(v11, v9);
         }

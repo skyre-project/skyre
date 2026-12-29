@@ -1,4 +1,4 @@
-// name: BGSDecalNode::FindAndTransferHandle  // src: GUESS (confidence: low) (scans global handle list for matching key at +0x28, addrefs into *out, releases old, removes entry)
+// name: BSTempEffect::RemoveDecal  // src: LE_MAP (matched by reading the code, confidence: high: finds the simple decal by id, hands it out and removes it from the static array; LE map)
 // sub_1404a9be0 -- scan the global handle list (DAT_1431eca78, count DAT_1431eca88) for an entry whose +0x28 equals key; transfer it into *out (addref new / release old) and remove it from the list.
 #include "mem_tag_ref8_release_rwlock.h"
 #include "skd_ints.h"

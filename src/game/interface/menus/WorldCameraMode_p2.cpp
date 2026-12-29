@@ -25,8 +25,8 @@ static_assert(sizeof(Struct_1409a0020_marked) == 0x132, "Struct_1409a0020_marked
 }
 struct BSPortalGraphEntry;
 struct Main;
-extern "C" long long WorldCameraMode_UndoCameraMoveTransition();
-extern "C" long long sub_1409a0ba0(char a1);
+extern "C" long long WorldCameraMode_UndoCameraMoveTransition();  // 1409a0600
+extern "C" long long WorldCameraMode_ReturnWorldToNormal(char a1);  // 1409a0ba0
 extern "C" BSPortalGraphEntry* sub_14065c8f0(Main*);
 extern "C" char DAT_143258d23;
 extern "C" char DAT_143258d21;
@@ -99,14 +99,14 @@ extern "C" long long DAT_143258d58;
 extern "C" int DAT_143258d70;
 extern "C" int DAT_143258d84;
 extern "C" unsigned int DAT_1420d69d0;
-extern "C" unsigned long long TES_GetWorldSpace(char* a);
-extern "C" BGSTerrainManager* TESWorldSpace_GetTerrainManager(TESWorldSpace* p);
-extern "C" TESWaterReflections* TESWaterSystem_FindWaterReflectionCubeMap(void* a, bool b);
-extern "C" char* WorldCameraMode_DetermineMapWorld();
-extern "C" long long WorldCameraMode_SwitchWorldToLOD(void);
-extern "C" void FrameTimer_Update(void* t, int now);
-extern "C" long long BSTimer_GetHighPrecisionTime(void*, long long c);
-extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);
+extern "C" unsigned long long TES_GetWorldSpace(char* a);  // 1401a2610
+extern "C" BGSTerrainManager* TESWorldSpace_GetTerrainManager(TESWorldSpace* p);  // 14030db20
+extern "C" TESWaterReflections* TESWaterSystem_FindWaterReflectionCubeMap(void* a, bool b);  // 14052cf60
+extern "C" char* WorldCameraMode_DetermineMapWorld();  // 1409a08d0
+extern "C" long long WorldCameraMode_SwitchWorldToLOD(void);  // 1409a0a40
+extern "C" void FrameTimer_Update(void* t, int now);  // 140ce36b0
+extern "C" long long BSTimer_GetHighPrecisionTime(void*, long long c);  // 140ce8430
+extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930
 namespace {
 // Struct_1409a08d0_cached: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409a08d0_cached {
@@ -115,20 +115,20 @@ struct Struct_1409a08d0_cached {
 };
 }
 struct TES;
-extern "C" TESForm* TESForm_GetFormByEditorID(const char* name);
-extern "C" TESWorldSpace* TESWorldSpace_GetParentWorldSimple(TESWorldSpace* a);
+extern "C" TESForm* TESForm_GetFormByEditorID(const char* name);  // 1401e5a30
+extern "C" TESWorldSpace* TESWorldSpace_GetParentWorldSimple(TESWorldSpace* a);  // 14030e090
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void* DAT_1420bc560;
 
-// sub_1409a0020  name: WorldCameraMode::ReturnAllToNormal  // src: FO4_PDB (?ReturnAllToNormal@WorldCameraMode@@SAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.2, 2.3 above the next one)
+// sub_1409a0020  name: WorldCameraMode::ReturnAllToNormal  // src: LE_MAP (matched by reading the code, confidence: high: undoes the camera move, world and LOD changes; same place before DoImmediateTransition as LE map's WorldMapMode::ReturnAllToNormal)
 // Conditional flush/refresh of global state; returns the object from sub_14065c8f0 after marking its +0x131 byte.
 // static
-void* WorldCameraMode::ReturnAllToNormal(unsigned char flushMode /* src: GUESS (low) */) {
+void* WorldCameraMode::ReturnAllToNormal_a0020(unsigned char flushMode /* src: GUESS (low) */) {
     SKD_FN(1409a0020);
     Struct_1409a0020_marked* marked = (Struct_1409a0020_marked*)WorldCameraMode_UndoCameraMoveTransition();  // src: GUESS (medium)
     if (g_WorldCameraMode_ReturnAllToNormal_flag_2) {
         if (g_MapMenu_ctor_flag)
-            sub_1409a0ba0(flushMode);
+            WorldCameraMode_ReturnWorldToNormal(flushMode);
         if (!WorldCameraMode_bUndidCameraMoveTransition)
             WorldCameraMode_UndoCameraMoveTransition();
         if (g_pBSFadeNode)

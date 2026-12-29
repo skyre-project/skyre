@@ -19,7 +19,7 @@ extern "C" char DAT_1418ecbc8[];
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" unsigned long long Actor_GetEquippedShout(char* a);  // 1406d7070
 extern "C" unsigned long long Actor_GetEquippedPower(char* a);  // 1406d7090
-extern "C" unsigned int sub_1406d9250(char* a);
+extern "C" unsigned int Actor_GetCurrentVoiceState(char* a);  // 1406d9250
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" unsigned char sub_140758200(PlayerCharacter* a, TESForm* b);
 extern "C" UserEvents* DAT_1432048d0;
@@ -48,7 +48,7 @@ void ShoutHandler::ProcessButton(float* ref /* src: GUESS (low) */) {
         BSFixedString_assign_b11e0((char**)&this->userEvent, (char**)node);
     }
     float rateA;  // src: GUESS (low)
-    if (this->shoutActivationFailed || (rateA = ((ButtonEvent*)ref)->value, rateA == 0.0f) || (((ButtonEvent*)ref)->heldDownSecs != 0.0f && (rateA == 0.0f || ((ButtonEvent*)ref)->heldDownSecs < 0.0f || sub_1406d9250((char*)g_pPlayer)))) {
+    if (this->shoutActivationFailed || (rateA = ((ButtonEvent*)ref)->value, rateA == 0.0f) || (((ButtonEvent*)ref)->heldDownSecs != 0.0f && (rateA == 0.0f || ((ButtonEvent*)ref)->heldDownSecs < 0.0f || Actor_GetCurrentVoiceState((char*)g_pPlayer)))) {
         if (((ButtonEvent*)ref)->value == 0.0f && ((ButtonEvent*)ref)->heldDownSecs >= 0.0f) {
             this->shoutActivationFailed = 0;
             PlayerCharacter* mgr = g_pPlayer;  // src: GUESS (medium)

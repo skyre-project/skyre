@@ -61,7 +61,7 @@ extern "C" void BSStream_dtor_9b3a0(Stream* self);  // 14019b3a0
 extern "C" void ReleasePooledNodeRef(char* node);  // 14024dc20
 extern "C" long long BSResource_WaitForStreamReady(char** a1, char a2);  // 14050a490
 extern "C" ChunkObj* BGSTerrainChunk_ctor(ChunkObj* self, void* a2, char* a3, int a4, int a5);  // 140510d90
-extern "C" long long sub_1405144f0(Struct_1405137e0* a1, Struct_140514060* a2, long long a3, char* a4, long long* a5);
+extern "C" long long BSResource_EntryDB_BGSBtrDB_DBTraits_OpenEntryStream(Struct_1405137e0* a1, Struct_140514060* a2, long long a3, char* a4, long long* a5);  // 1405144f0
 extern "C" void BSResource_ReleaseEntryRef_14e00(char* entry);  // 140514e00
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
@@ -235,7 +235,7 @@ extern "C" __int64 __fastcall sub_1405137e0(
         }
 
         if (!streamRef.p) {
-            sub_1405144f0(context, cacheSlot, (long long)resourcePath, (char*)context->unk160, (long long*)&streamRef.p);
+            BSResource_EntryDB_BGSBtrDB_DBTraits_OpenEntryStream(context, cacheSlot, (long long)resourcePath, (char*)context->unk160, (long long*)&streamRef.p);
             if (!streamRef.p) {
                 r13d = 1;
                 goto LABEL_51;

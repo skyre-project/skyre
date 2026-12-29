@@ -35,10 +35,10 @@ struct BehaviorClient {  // hkbBehaviorClient
     clib::hkArrayOf<BehaviorClientListener*> listeners;  // 30
 };
 
-extern "C" CharacterInfo* sub_141104fb0(const BehaviorClient* self, uint64_t characterId);  // finds a character
+extern "C" CharacterInfo* hkbBehaviorClient_getCharacterStateById(const BehaviorClient* self, uint64_t characterId);  // 141104fb0: finds a character
 
 extern "C" void sub_141106b70(BehaviorClient* self, const hkbBehaviorEventsInfo* info) {
-    CharacterInfo* character = sub_141104fb0(self, info->characterId);
+    CharacterInfo* character = hkbBehaviorClient_getCharacterStateById(self, info->characterId);
     if (!character) {
         havok::ReportWarning("Character does not exist in client.", 0x4FDA0114, "VisualDebugger\\Client\\hkbBehaviorClient.cpp", 0x3A0);
         return;

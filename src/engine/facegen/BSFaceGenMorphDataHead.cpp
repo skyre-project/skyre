@@ -71,7 +71,7 @@ struct Opaque_140437ed0_data;
 struct IAllocatorFunctor;
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* CompactingStore_Accessor_ctor_e4800(char* a);  // 140ce4800
-extern "C" bool sub_140eb1300(const char* a, const char** b);
+extern "C" bool equals_b1300(const char* a, const char** b);  // 140eb1300
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void* CompactingStore_Accessor_dtor(void** slot);  // 140ce48c0
 struct Struct_140437ed0;
@@ -91,25 +91,25 @@ namespace {
 // returns true if the slot was found (and stores the byte when `store`)
 inline bool Scan(char* self, const char* entryRec /* src: GUESS (medium) */, int store /* src: GUESS (medium) */, unsigned char val /* src: GUESS (medium) */) {
     for (unsigned i = 0; i < 0x11; ++i) {
-        if (sub_140eb1300(BSFaceGenKeyframeMultiple_GetExpressionName(i), (const char**)entryRec)) {
+        if (equals_b1300(BSFaceGenKeyframeMultiple_GetExpressionName(i), (const char**)entryRec)) {
             if (store) self[0x18 + i] = val;
             return true;
         }
     }
     for (unsigned i = 0; i < 0x11; ++i) {
-        if (sub_140eb1300(BSFaceGenKeyframeMultiple_GetModifierName(i), (const char**)entryRec)) {
+        if (equals_b1300(BSFaceGenKeyframeMultiple_GetModifierName(i), (const char**)entryRec)) {
             if (store) self[0x29 + i] = val;
             return true;
         }
     }
     for (unsigned i = 0; i < 0x10; ++i) {
-        if (sub_140eb1300(BSFaceGenKeyframeMultiple_GetPhonemeName(i), (const char**)entryRec)) {
+        if (equals_b1300(BSFaceGenKeyframeMultiple_GetPhonemeName(i), (const char**)entryRec)) {
             if (store) self[0x3a + i] = val;
             return true;
         }
     }
     for (unsigned i = 0; i < 1; ++i) {
-        if (sub_140eb1300(BSFaceGenKeyframeMultiple_GetCustomName(i), (const char**)entryRec)) {
+        if (equals_b1300(BSFaceGenKeyframeMultiple_GetCustomName(i), (const char**)entryRec)) {
             if (store) self[0x4a + i] = val;
             return true;
         }
@@ -132,9 +132,9 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct BSDynamicTriShape;
 struct BSFaceGenMorphDataHead;
-extern "C" long long* BSFaceGenMorphDataHead_GetDynamicMorph(BSFaceGenMorphDataHead*, void*, void*);
-extern "C" void sub_140436ff0(void*, BSDynamicTriShape*, float);
-extern "C" void ProcessSlotByType(void*, BSDynamicTriShape*, float);
+extern "C" long long* BSFaceGenMorphDataHead_GetDynamicMorph(BSFaceGenMorphDataHead*, void*, void*);  // 140438730
+extern "C" void BSFaceGenMorph_Apply(void*, BSDynamicTriShape*, float);  // 140436ff0
+extern "C" void ProcessSlotByType(void*, BSDynamicTriShape*, float);  // 140437020
 // 140437020
 namespace {
 struct Tmp {
@@ -342,7 +342,7 @@ bool BSFaceGenMorphDataHead::ApplyDynamicMorph(Struct_140ef51b0* key /* src: GUE
     if (entry != 0) {
         // useAlt selects which applier runs on the found entry
         if (useAlt == 0)
-            sub_140436ff0(entry, value, scale);
+            BSFaceGenMorph_Apply(entry, value, scale);
         else
             ProcessSlotByType(entry, value, scale);
         found = true;

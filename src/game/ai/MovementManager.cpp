@@ -26,10 +26,10 @@ struct Struct_1411fd4f0_block {
 };
 static_assert(sizeof(Struct_1411fd4f0_block) == 0x10, "Struct_1411fd4f0_block layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" void* BSPathingSolution_ctor(void* self);
-extern "C" MovementMessageBlocked* MovementMessageBlocked_ctor(void* a);
-extern "C" MovementArbitrationVectorAdd* MovementArbitrationVectorAdd_ctor(void* a);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void* BSPathingSolution_ctor(void* self);  // 1411d7270
+extern "C" MovementMessageBlocked* MovementMessageBlocked_ctor(void* a);  // 1412186f0
+extern "C" MovementArbitrationVectorAdd* MovementArbitrationVectorAdd_ctor(void* a);  // 141250970
 extern "C" void* DAT_143350a00;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -49,8 +49,8 @@ static_assert(sizeof(Struct_1411fd7a0_obj) == 0x10, "Struct_1411fd7a0_obj layout
 }
 namespace {
 }
-extern "C" void BSPathingSolution_dtor(MovementControllerAI* self);
-extern "C" void operator_delete_sized(void* block, unsigned long long size);
+extern "C" void BSPathingSolution_dtor(MovementControllerAI* self);  // 1411d7300
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 namespace {
 // Struct_1407a0090_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a0090_mgr {
@@ -67,25 +67,25 @@ struct IAllocatorFunctor {
     void* alloc;
 };
 }
-extern "C" void sub_1407a1660(void* a1, void* a2, void* a3, void* a4);
-extern "C" unsigned sub_1407a2010(unsigned* a1, char* a2);
-extern "C" unsigned sub_1407a20d0(unsigned* a1, void* const* a2);
-extern "C" void* MovementHandlerAgentDirectControl_GetAgentType_a2b00(void);
-extern "C" void* MovementTweenerAgentAnimationDriven_GetAgentType_aad00(void);
-extern "C" char* BSTArrayBase_ctor(char* a);
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* a);
-extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);
-extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);
-extern "C" float BSFixedString_Release(void* a);
-extern "C" void* MovementPathManagerArbiter_GetStaticName(void);
-extern "C" void BSPathingStreamSimpleBufferWrite_DoWrite_eba00(void* a1, unsigned a2);
-extern "C" bool BSPathingStreamSimpleBufferWrite_DoWrite_ebaf0(char* a1, char** a2);
-extern "C" void* MovementPostUpdateArbiter_GetArbiterType_1b970(void);
-extern "C" MovementHandlerArbiter* MovementHandlerArbiter_GetSingleton(void);
-extern "C" void* MovementPlannerArbiter_GetSingleton(void);
-extern "C" void* MovementTweenerArbiter_GetSingleton(void);
-extern "C" void* MovementStateTweener_GetUntweenedStateName(void);
+extern "C" void MovementControllerActiveSetDescription_AddArbiter(void* a1, void* a2, void* a3, void* a4);  // 1407a1660
+extern "C" unsigned BSTArray_Add_a2010(unsigned* a1, char* a2);  // 1407a2010
+extern "C" unsigned BSTArray_Add_a20d0(unsigned* a1, void* const* a2);  // 1407a20d0
+extern "C" void* MovementHandlerAgentDirectControl_GetAgentType_a2b00(void);  // 1407a2b00
+extern "C" void* MovementTweenerAgentAnimationDriven_GetAgentType_aad00(void);  // 1407aad00
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
+extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
+extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
+extern "C" float BSFixedString_Release(void* a);  // 140eb1100
+extern "C" void* MovementPathManagerArbiter_GetStaticName(void);  // 1411d34e0
+extern "C" void BSPathingStreamSimpleBufferWrite_DoWrite_eba00(void* a1, unsigned a2);  // 1411eba00
+extern "C" bool BSPathingStreamSimpleBufferWrite_DoWrite_ebaf0(char* a1, char** a2);  // 1411ebaf0
+extern "C" void* MovementPostUpdateArbiter_GetArbiterType_1b970(void);  // 14121b970
+extern "C" MovementHandlerArbiter* MovementHandlerArbiter_GetSingleton(void);  // 141223840
+extern "C" void* MovementPlannerArbiter_GetSingleton(void);  // 141224a00
+extern "C" void* MovementTweenerArbiter_GetSingleton(void);  // 141230c40
+extern "C" void* MovementStateTweener_GetUntweenedStateName(void);  // 141233270
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_141835d38[];
 extern "C" void* vtbl_14192fac8[];
@@ -387,49 +387,49 @@ uint32_t* MovementManager::Construct_1407a0090() {
     {
         void* s = MovementPathManagerArbiter_GetStaticName();
         RegEntry* e = new (scratch.raw) RegEntry((void* const*)s, &MovementManager_CurrentMovementStateInterfaceName, (void*)regFn, 4);
-        sub_1407a2010(mgr, (char*)e);  // src: GUESS (low)
+        BSTArray_Add_a2010(mgr, (char*)e);  // src: GUESS (low)
         e->~RegEntry();
     }
     {
         void* s = MovementPlannerArbiter_GetSingleton();
         RegEntry* e = new (scratch.raw) RegEntry((void* const*)s, &MovementManager_CurrentMovementStateInterfaceName, (void*)regFn, 4);
-        sub_1407a2010(mgr, (char*)e);  // src: GUESS (low)
+        BSTArray_Add_a2010(mgr, (char*)e);  // src: GUESS (low)
         e->~RegEntry();
     }
 
     void* untweenedStateName = MovementStateTweener_GetUntweenedStateName();  // src: GUESS (low) passed to sub_1407a1660
     MovementHandlerArbiter* handlerArbiter = MovementHandlerArbiter_GetSingleton();  // src: GUESS (medium) MovementHandlerArbiter::GetSingleton
-    sub_1407a1660(mgr, handlerArbiter, untweenedStateName, streamBuf);  // src: GUESS (low)
+    MovementControllerActiveSetDescription_AddArbiter(mgr, handlerArbiter, untweenedStateName, streamBuf);  // src: GUESS (low)
 
     {
         void* s = MovementTweenerArbiter_GetSingleton();
         RegEntry* e = new (scratch.raw) RegEntry((void* const*)s, &MovementManager_CurrentMovementStateInterfaceName, (void*)regFn, 4);
-        sub_1407a2010(mgr, (char*)e);  // src: GUESS (low)
+        BSTArray_Add_a2010(mgr, (char*)e);  // src: GUESS (low)
         e->~RegEntry();
     }
     {
         void* s = MovementPostUpdateArbiter_GetArbiterType_1b970();
         RegEntry* e = new (scratch.raw) RegEntry((void* const*)s, &MovementManager_CurrentMovementStateInterfaceName, (void*)regFn, 4);
-        sub_1407a2010(mgr, (char*)e);  // src: GUESS (low)
+        BSTArray_Add_a2010(mgr, (char*)e);  // src: GUESS (low)
         e->~RegEntry();
     }
     {
         void* untweenedName = MovementStateTweener_GetUntweenedStateName();
         void* directControlType = MovementHandlerAgentDirectControl_GetAgentType_a2b00();
         RegEntry* e = new (scratch.raw) RegEntry((void* const*)directControlType, (void* const*)untweenedName, (void*)regFn, 4);
-        sub_1407a20d0(secondArr, (void* const*)e);  // src: GUESS (low)
+        BSTArray_Add_a20d0(secondArr, (void* const*)e);  // src: GUESS (low)
         e->~RegEntry();
     }
     {
         void* s = MovementStateTweener_GetUntweenedStateName();
         RegEntry* e = new (scratch.raw) RegEntry((void* const*)s, &MovementManager_CurrentMovementStateInterfaceName, (void*)regFn, 4);
-        sub_1407a20d0(secondArr, (void* const*)e);  // src: GUESS (low)
+        BSTArray_Add_a20d0(secondArr, (void* const*)e);  // src: GUESS (low)
         e->~RegEntry();
     }
     {
         void* s = MovementTweenerAgentAnimationDriven_GetAgentType_aad00();
         RegEntry* e = new (scratch.raw) RegEntry((void* const*)s, &MovementManager_CurrentMovementStateInterfaceName, (void*)regFn, 4);
-        sub_1407a20d0(secondArr, (void* const*)e);  // src: GUESS (low)
+        BSTArray_Add_a20d0(secondArr, (void* const*)e);  // src: GUESS (low)
         e->~RegEntry();
     }
 

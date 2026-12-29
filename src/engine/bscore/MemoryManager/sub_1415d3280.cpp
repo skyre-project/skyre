@@ -1,4 +1,4 @@
-// name: MemoryManager::QueueDeferredRequest  // src: GUESS (confidence: low) (flushes a pending action, then copies a 0x34-byte record into a 7-slot queue and returns its index)
+// name: PushMenuViewport  // src: GUESS (confidence: medium) (ends the open display and copies a 0x34 byte viewport onto the stack that BeginDisplay reads)
 #include <windows.h>
 #include <intrin.h>
 #include "skd_ints.h"

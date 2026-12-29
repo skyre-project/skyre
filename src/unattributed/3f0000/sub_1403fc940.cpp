@@ -66,7 +66,7 @@ struct Struct_1403fc940_slotInfo {
 static_assert(sizeof(Struct_1403fc940_slotInfo) == 0x8, "Struct_1403fc940_slotInfo layout");
 }
 extern "C" unsigned int bhkShape_func(bhkShape* self, int idx);  // 141082f40
-extern "C" void* sub_141051cc0(void* a1);
+extern "C" void* GetCdBodyShapeCollection(void* a1);  // 141051cc0
 extern "C" hkpTriangleShape* bhkUtilFunctions_GetChildShape(void* a1, void* a2, unsigned int a3, void* a4, unsigned int a5);  // 141051b70
 extern "C" char* sub_1403fcbb0(Struct_1403fcbb0* self, int idx);
 extern "C" TES* DAT_1432303b8;
@@ -88,7 +88,7 @@ extern "C" unsigned sub_1403fc940(Struct_1403fcbb0* slots /* src: GUESS (medium)
     }
     if (!entryTarget) return 0;
     unsigned slotId = entryTarget->unk20;  // src: GUESS (medium) -- fallback return value
-    hkpShape* shapeData = (hkpShape*)sub_141051cc0(slotEntry);  // src: GUESS (low) -- lookup result
+    hkpShape* shapeData = (hkpShape*)GetCdBodyShapeCollection(slotEntry);  // src: GUESS (low) -- lookup result
     if (shapeData) {
         unsigned count = ((Struct_1403fc940_idx64*)(((long long*)slots)[idx64 + 1]))->unk139;  // src: GUESS (low) -- entry count
         if (count) {

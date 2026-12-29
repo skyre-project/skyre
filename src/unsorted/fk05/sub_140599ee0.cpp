@@ -23,10 +23,10 @@ struct IAllocatorFunctor;
 }
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" MarketplaceContent* sub_1405869a0(char* obj);
+extern "C" MarketplaceContent* FindMarketplaceContent(char* obj);  // 1405869a0
 extern "C" char ContentIdVector_GetAt(Struct_140588f30* self, unsigned int idx, void* obj);  // 140588f70
-extern "C" long long sub_140598e00();
-extern "C" long long sub_1405f5190(long long a1, unsigned a2, long long a3, long long a4);
+extern "C" long long MissingContent_DownloadNext();  // 140598e00
+extern "C" long long BNETRequester_SearchContentList(long long a1, unsigned a2, long long a3, long long a4);  // 1405f5190
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -159,7 +159,7 @@ extern "C" uint64_t sub_140599ee0(Struct_140588f30* idVector /* src: GUESS (low)
                 {
                     Entry tmp(cur.asEntry());
                     skip = false;
-                    MarketplaceContent* obj = sub_1405869a0((char*)&tmp);
+                    MarketplaceContent* obj = FindMarketplaceContent((char*)&tmp);
                     if (obj && !obj->vf5()) {
                         uint8_t r;
                         if (obj->unk68)
@@ -170,7 +170,7 @@ extern "C" uint64_t sub_140599ee0(Struct_140588f30* idVector /* src: GUESS (low)
                     }
                 }
                 if (!skip) {
-                    if (sub_1405869a0(cur.buf)) {
+                    if (FindMarketplaceContent(cur.buf)) {
                         Node* tail = (Node*)g_MissingContent_CancelAndClear_pNode;
                         Node* n = new Node(cur.asEntry());
                         if (tail) {
@@ -199,9 +199,9 @@ extern "C" uint64_t sub_140599ee0(Struct_140588f30* idVector /* src: GUESS (low)
     }
 
     if (arr.size) {
-        result = sub_1405f5190(g_pRequester, 0xFD, (long long)&arr, 0);
+        result = BNETRequester_SearchContentList(g_pRequester, 0xFD, (long long)&arr, 0);
     } else if (g_MissingContent_CancelAndClear_pNode) {
-        result = sub_140598e00();
+        result = MissingContent_DownloadNext();
     }
 
     return result;

@@ -1,4 +1,4 @@
-// name: ClearAndDestroyRefCountedArray  // src: GUESS (confidence: low) (decrements refcount at entry+8 for each 16-byte entry, frees buffer, resets count, then tail-calls a)
+// name: BSTArray<SkyrimVM::WaitCall,BSTArrayHeapAllocator>::~BSTArray  // src: GUESS (confidence: medium) (releases the pointer of each 16-byte item and frees; SkyrimVM's three queued wait call arrays)
 #include "polymorphic_object.h"
 #include "types/_nested.h"
 #include <intrin.h>

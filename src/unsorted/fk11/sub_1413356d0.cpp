@@ -1,4 +1,4 @@
-// name: fk11::fk11  // src: GUESS (confidence: low) (zeroes many member fields with barriers, returns this; constructor-style init)
+// name: bnet::Mods::SearchBundlesParams::SearchBundlesParams  // src: GUESS (confidence: medium) (empties all optional parameters of the object that goes to StartSearchBundles)
 // sub_1413356d0: initializes flag bytes and 32-byte member blocks on the object and returns this
 #include <stdint.h>
 #include <intrin.h>

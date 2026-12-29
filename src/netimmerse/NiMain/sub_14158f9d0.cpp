@@ -1,4 +1,4 @@
-// name: BuildLineIndexPairsAndSubmit  // src: GUESS (confidence: low) (flag array pairs consecutive indices into 16-bit lines, then vtable job submitted and scratch freed)
+// name: BSNiLinesConstructor::CreateGeometry  // src: LE_MAP (matched by reading the code, confidence: high: builds index pairs from the strip flags, creates the lines, attaches them to the parent node; LE map name)
 // Builds a 16-bit index-pair list from a flag array via the heap singleton, dispatches a vtable job, and frees scratch.
 #include "types/MemoryManager.h"
 #include "types/ScrapHeap.h"

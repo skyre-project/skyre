@@ -63,8 +63,8 @@ struct Opaque_1402464f0_v;
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 extern "C" void* BSResource_EntryDB_FindOrCreateEntry_45760(void* table, void* key);  // 140245760
-extern "C" void** sub_140247b40(void* table, void* key, void* end);
-extern "C" char* sub_140ec7ef0(void* g);
+extern "C" void** BSResource_EntryDB_LipSynchAnimDB_DBTraits_FindEntrySlot(void* table, void* key, void* end);  // 140247b40
+extern "C" char* BSResource_ScopedGlobalRef_ctor(void* g);  // 140ec7ef0
 extern "C" void sub_140ec7f60(void* g);
 extern "C" bool BSResource_BPlusTree_Cursor_RefreshEntry(BPlusTreeCursorState* buf, void* key, void* out);  // 140ec8700
 extern "C" void BSResource_CreateEntryStream(BPlusTreeCursorState* buf, void* v, void* slot, void* tmp);  // 140ec87d0
@@ -75,7 +75,7 @@ namespace {
 // passed to sub_140ec8700 / sub_140ec87d0 / sub_140ec89c0 / sub_140ec8d00 (retail guard+8)
 struct LoadGuard {
     alignas(8) char b[0xc0];
-    LoadGuard() { sub_140ec7ef0(b); }
+    LoadGuard() { BSResource_ScopedGlobalRef_ctor(b); }
     ~LoadGuard() { sub_140ec7f60(b); }
 };
 }
@@ -101,7 +101,7 @@ extern "C" bool sub_1402464f0(Struct_1402464f0_self* self /* src: GUESS (high) *
                 Sleep(0);
             }
         }
-        void** slot = sub_140247b40(table, key, g_BSResource_EntryDB_FindOrCreateEntry_45760_pNode);  // src: GUESS (medium)
+        void** slot = BSResource_EntryDB_LipSynchAnimDB_DBTraits_FindEntrySlot(table, key, g_BSResource_EntryDB_FindOrCreateEntry_45760_pNode);  // src: GUESS (medium)
         if (slot) {
             Struct_1402464f0_e* e = (Struct_1402464f0_e*)*slot;  // src: GUESS (medium)
             if (e && (char*)e != g_BSResource_EntryDB_FindOrCreateEntry_45760_pNode && e->unk08 == key->unk08 && e->unk00 == *(unsigned long long*)key) {

@@ -90,16 +90,16 @@ struct Struct_140723b60_proxy {
 };
 static_assert(sizeof(Struct_140723b60_proxy) == 0x248, "Struct_140723b60_proxy layout");
 }
-extern "C" void sub_1406b7c40(void* self, void* arg);
+extern "C" void IAnimationGraphManagerHolder_HasRagdoll(void* self, void* arg);  // 1406b7c40
 extern "C" char Actor_IsRagdollAtRest(Actor* a1);  // 14069e080
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void TaskQueueInterface_QueueGetUpFromKnock(char* a1, char* a2);  // 140668380
 extern "C" void DoGetUp(Actor* a1, unsigned char a2);  // 140735c20
 extern "C" char* TESObjectREFR_Get3D2(TESObjectREFR* ref);  // 1402ebce0
-extern "C" unsigned long long sub_140736190(char* a1, void* a2, void* a3);
+extern "C" unsigned long long Actor_GetObjectByName(char* a1, void* a2, void* a3);  // 140736190
 extern "C" bool sub_14106b620(bhkNiCollisionObject* a1, const char* a2);
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
-extern "C" void sub_1406b8190(void* self, void* arg);
+extern "C" void IAnimationGraphManagerHolder_InitRagdoll(void* self, void* arg);  // 1406b8190
 extern "C" void ExtraDataList_SetRagDollData(char* list, void* src);  // 140161fb0
 extern "C" char* Actor_GetBodyPartData(Actor* obj);  // 140671af0
 extern "C" char* Actor_GetCharController(char* a);  // 140675310
@@ -384,7 +384,7 @@ void AIProcess::UpdateKnockState(Actor* actor /* src: GUESS (medium) */) {
     int state = (actor->actorState1.lifeState >> 0x19) & 7;  // src: GUESS (medium)
     if (!state) return;
     unsigned char flagByte = 0;  // src: GUESS (medium)
-    sub_1406b7c40(&static_cast<IAnimationGraphManagerHolder&>(*actor), &flagByte);
+    IAnimationGraphManagerHolder_HasRagdoll(&static_cast<IAnimationGraphManagerHolder&>(*actor), &flagByte);
     unsigned char flagValue = flagByte;  // src: GUESS (low)
     float dir[4];  // src: GUESS (medium)
     unsigned long long handle[2];  // src: GUESS (low)
@@ -418,12 +418,12 @@ void AIProcess::UpdateKnockState(Actor* actor /* src: GUESS (medium) */) {
             if (!flagByte) {
                 NiAVObject* refA = (NiAVObject*)TESObjectREFR_Get3D2(actor);  // src: GUESS (medium)
                 NiObjectNET* tmp = (NiObjectNET*)((char* (*)())FixedStrings_GetSingleton)();
-                Struct_140723b60_pathObj* pathObj = (Struct_140723b60_pathObj*)sub_140736190((char*)actor, refA, *(void**)tmp);  // src: GUESS (low)
+                Struct_140723b60_pathObj* pathObj = (Struct_140723b60_pathObj*)Actor_GetObjectByName((char*)actor, refA, *(void**)tmp);  // src: GUESS (low)
                 if (pathObj) {
                     bhkCharacterController* navData = 0;  // src: GUESS (low)
                     float* origin = pathObj->unk122 ? *(float**)pathObj->unk118 : nullptr;  // src: GUESS (low)
                     tmp = (NiObjectNET*)((char* (*)())FixedStrings_GetSingleton)();
-                    float* target = (float*)sub_140736190((char*)actor, origin, tmp->name.data);  // src: GUESS (low)
+                    float* target = (float*)Actor_GetObjectByName((char*)actor, origin, tmp->name.data);  // src: GUESS (low)
                     if (target ||
                         (target = (float*)((unsigned long long (*)(void* obj, void* key, unsigned char fallback))BSUtilities_GetObjectByName)(origin, ((char*(*)())FixedStrings_GetSingleton)() + 0x238, 1)) != nullptr ||
                         (target = (float*)((unsigned long long (*)(void* obj, void* key, unsigned char fallback))BSUtilities_GetObjectByName)(origin, ((char*(*)())FixedStrings_GetSingleton)() + 0x28, 1)) != nullptr) {
@@ -436,7 +436,7 @@ void AIProcess::UpdateKnockState(Actor* actor /* src: GUESS (medium) */) {
                         if (mh) navData = mh->charController;
                         if ((*(unsigned char*)&navData->flags & 1) == 0) {
                             tmp = (NiObjectNET*)((char* (*)())FixedStrings_GetSingleton)();
-                            bhkNiCollisionObject* refB = (bhkNiCollisionObject*)sub_140736190((char*)actor, refA, tmp->extra);  // src: GUESS (low)
+                            bhkNiCollisionObject* refB = (bhkNiCollisionObject*)Actor_GetObjectByName((char*)actor, refA, tmp->extra);  // src: GUESS (low)
                             if (refB && sub_14106b620(refB, 0)) {
                                 dir[0] = dir[0] * -1.0f;
                                 dir[1] = dir[1] * -1.0f;
@@ -450,7 +450,7 @@ void AIProcess::UpdateKnockState(Actor* actor /* src: GUESS (medium) */) {
                 }
                 refA->UpdateRigidConstraints(0, 0, 1);
                 *(unsigned char*)handle = 0;
-                sub_1406b8190(&static_cast<IAnimationGraphManagerHolder&>(*actor), handle);
+                IAnimationGraphManagerHolder_InitRagdoll(&static_cast<IAnimationGraphManagerHolder&>(*actor), handle);
                 actor->actorState1.lifeState = (actor->actorState1.lifeState & 0xF1FFFFFFu) | 0xC000000u;
             }
             ((void (*)(char*, long long))(*(const Actor_vtbl**)(actor))->RemoveChange)((char*)actor, 4);

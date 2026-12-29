@@ -47,9 +47,9 @@ extern "C" MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard_
 extern "C" char* ZeroInit_0x78(void* a);  // 141218830
 extern "C" void EmptyDtor(void* self);  // 141218890
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" char sub_141236380(void*, void*);
-extern "C" void* sub_141236cd0(void);
-extern "C" char sub_141236100(void*, void*, void*);
+extern "C" char MovementSelectIdleUtils_LargeDeltaIdleSelectorControls_BuildSelectionData(void*, void*);  // 141236380
+extern "C" void* BSTSingletonImplicit_QInstance_36cd0(void);  // 141236cd0
+extern "C" char MovementSelectIdleUtils_LargeDeltaIdleSelectorControls_BuildCorrectionData(void*, void*, void*);  // 141236100
 
 namespace {
 struct Ctx24 {
@@ -84,12 +84,12 @@ extern "C" unsigned char sub_141235300(Struct_141236100* visitor /* src: GUESS (
         ((Struct_141235300_key*)key)->unk38 = 0;
         ((Struct_141235300_key*)key)->unk40 = 0;
         ((Struct_141235300_key*)key)->unk48 = 0;
-        if (sub_141236380(visitor, key)) {
+        if (MovementSelectIdleUtils_LargeDeltaIdleSelectorControls_BuildSelectionData(visitor, key)) {
             // matcher's first slot performs the match; aux comes from the thread-local AI instance
             char* vtbl = (char*)*matcher;  // src: GUESS (medium)
-            Opaque_141234f40_cdata* aux = (Opaque_141234f40_cdata*)sub_141236cd0();  // src: GUESS (low)
+            Opaque_141234f40_cdata* aux = (Opaque_141234f40_cdata*)BSTSingletonImplicit_QInstance_36cd0();  // src: GUESS (low)
             if ((*(unsigned char (**)(void*, void*, void*, void*))(vtbl + 0x8))(matcher, key, aux, pathBuf)) {
-                result = sub_141236100(visitor, pathBuf, ctx.d);
+                result = MovementSelectIdleUtils_LargeDeltaIdleSelectorControls_BuildCorrectionData(visitor, pathBuf, ctx.d);
                 if (result)
                     (*(void (**)(void*, void*, void*, void*))((char*)*matcher + 0x18))(matcher, strBlock, ctx.d, outArg);
                 else

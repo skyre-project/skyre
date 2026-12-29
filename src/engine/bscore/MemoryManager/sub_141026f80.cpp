@@ -16,7 +16,7 @@ struct Opaque_141026430_resultSlot;
 
 extern "C" void* DirectX_GetWIC(void);  // 141020aa0
 extern "C" unsigned int DirectX_ScratchImage_Initialize2D(void* a1, int a2, void* a3, void* a4, void* a5, unsigned long long a6);  // 141020e20
-extern "C" bool sub_1410208c0(int a1, void* a2);
+extern "C" bool DirectX_DXGIToWIC(int a1, void* a2);  // 1410208c0
 extern "C" void* DirectX_ScratchImage_GetImage(const void* a1, unsigned long long a2, unsigned long long a3, unsigned long long a4);  // 141021930
 extern "C" int DirectX_GetWICDither(unsigned int a1);  // 141027dd0
 extern "C" unsigned int DirectX_GetWICInterp(unsigned int a1);  // 141027e00
@@ -83,7 +83,7 @@ extern "C" unsigned int sub_141026f80(unsigned int filter /* src: GUESS (low) */
         return 0x80004002u;
 
     Guid16 convertGUID;
-    if (!sub_1410208c0(metadata->format, &convertGUID))
+    if (!DirectX_DXGIToWIC(metadata->format, &convertGUID))
         return 0x80004005u;
 
     size_t index = 0;  // src: GUESS (high) frame index

@@ -1,4 +1,4 @@
-// name: InventoryEntry_GetExtraListForTransfer  // src: GUESS (confidence: low) (finds the extra list that fits a transfer of the given number and, when asked, unequips it first)
+// name: InventoryListUtils::GetTransferExtra  // src: GUESS (confidence: high) (entry, count, flag: extra list to hand over, unequipping worn items; dropping and transferring items use it)
 // sub_140941290: checks entry validity/thresholds and optionally dispatches sub_1406dcb00
 #include "types/ExtraDataListNode.h"
 #include "types/ContainerItemEntry.h"

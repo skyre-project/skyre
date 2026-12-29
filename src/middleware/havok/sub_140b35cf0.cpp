@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_140b35cf0_shapeB) == 0x1C, "Struct_140b35cf0_shapeB 
 
 extern "C" char* hkpCollisionFilter_ctor(char* a);  // 140b3cda0
 extern "C" char* hkpRayCollidableFilter_dtor_3cef0(char* a);  // 140b3cef0
-extern "C" void sub_140b3b520(void* a);
+extern "C" void hkpCollidable_BoundingVolumeData_ctor(void* a);  // 140b3b520
 
 extern "C" char vtbl_141820b98[];
 extern "C" char vtbl_1419e6888[];
@@ -145,7 +145,7 @@ extern "C" void sub_140b35cf0(
     *(uint16_t*)&colA.m_collisionFilterInfo_0 = 0x7F00;
     colA.m_unk2C = 0;
     colA.m_unk2A = 0xFF;
-    sub_140b3b520(colA.m_boundingVolumeData);
+    hkpCollidable_BoundingVolumeData_ctor(colA.m_boundingVolumeData);
     colA.m_allowedPenetrationDepth = 0xBF800000;
     colA.m_forceCollideOntoPpu = 8;
     colA.m_shapeSizeOnSpu = 0;
@@ -160,7 +160,7 @@ extern "C" void sub_140b35cf0(
     *(uint16_t*)&colB.m_collisionFilterInfo_0 = 0x7F00;
     colB.m_unk2C = 0;
     colB.m_unk2A = 0xFF;
-    sub_140b3b520(colB.m_boundingVolumeData);
+    hkpCollidable_BoundingVolumeData_ctor(colB.m_boundingVolumeData);
     colB.m_allowedPenetrationDepth = 0xBF800000;
     colB.m_forceCollideOntoPpu = 8;
     colB.m_shapeSizeOnSpu = 0;

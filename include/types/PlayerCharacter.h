@@ -734,7 +734,7 @@ struct PlayerCharacter : public Character {
     SKD_METHOD char ActivatePickRef();                  // sub_140751580
     SKD_METHOD void StartGrabObject();                  // sub_140751870
     SKD_METHOD unsigned DestroyMouseSprings();          // sub_140754110
-    SKD_METHOD void SetSelectedIndex(int index /* src: GUESS (medium) */); // sub_140754640
+    SKD_METHOD void SetDifficultyLevel(int index /* src: GUESS (medium) */); // sub_140754640
     SKD_METHOD void PlayMagicFailureSound(unsigned kind /* src: GUESS (medium) */); // sub_140754790
     SKD_METHOD void EnableTorchLight();                 // sub_140754bb0
     SKD_METHOD void UpdateRefLight_140754de0();         // sub_140754de0
@@ -777,7 +777,7 @@ struct PlayerCharacter : public Character {
     SKD_METHOD char PopulateGraphNodesToTarget(Opaque_1402fd4f0_nodes__p* arNodeToAnimateA /* name src: FO4_PDB */);           // sub_140761050
     SKD_METHOD void ApplyAutoAimActor(Projectile* projectile /* src: GUESS (low) */, NiNode* refr /* src: GUESS (medium) */, float* outYaw /* src: GUESS (medium) */, float* outPitch /* src: GUESS (medium) */, float* originPos /* src: GUESS (medium) */, float yawOffset /* src: GUESS (low) */, float pitchOffset /* src: GUESS (low) */); // sub_140777c00
     SKD_METHOD void GetLinearVelocity(float* out);           // sub_140748750
-    SKD_METHOD bool TryGetHandleData(unsigned* outValue /* src: GUESS (low) */); // sub_1406ae5c0
+    SKD_METHOD bool ComputeCurrentMovementType(unsigned* outValue /* src: GUESS (low) */); // sub_1406ae5c0
     SKD_METHOD void OnActorValueChanged_1406c6ef0(void* av /* src: GUESS (low) */, float oldValue /* src: GUESS (medium) */, float delta /* src: GUESS (medium) */); // sub_1406c6ef0
     static SKD_METHOD long long UpdatePickTarget_Job(); // sub_1406e53d0
     SKD_METHOD void Sleep_140741370(int hour /* src: GUESS (medium) */);           // sub_140741370
@@ -791,7 +791,7 @@ struct PlayerCharacter : public Character {
     SKD_METHOD void SetStolenItemValueCrime(unsigned long long lookupKey /* src: GUESS (medium) */, int amount /* src: GUESS (medium) */); // sub_1407598e0
     SKD_METHOD int* GetMountAwareDataPtr();             // sub_14075dd90
     SKD_METHOD long long UpdateControllerSprint();      // sub_140761490
-    static SKD_METHOD long long ResetTransientState();  // sub_140763f20
+    static SKD_METHOD long long ResetFlyingMountState();  // sub_140763f20
     SKD_METHOD PlayerCharacter* CheckForClosestConversation(float* posA /* src: GUESS (low) */, float* posB /* src: GUESS (low) */, DialoguePackage* newTarget /* src: GUESS (medium) */); // sub_1407429c0
     SKD_METHOD bool CanFastTravel(bool quiet /* src: GUESS (medium) */); // sub_140744320
     SKD_METHOD void UpdateISM(unsigned short slotIndex /* src: GUESS (medium) */, float animValue /* src: GUESS (medium) */);                    // sub_140746cb0
@@ -823,7 +823,7 @@ struct PlayerCharacter : public Character {
     SKD_METHOD void GoToOutsidePrisonMarker(char flag /* src: GUESS (low) */); // sub_14075aa50
     SKD_METHOD unsigned GetOwnerFactionFriendshipValue(TESFaction* key); // sub_14075b060
     SKD_METHOD unsigned long RefreshMapMarkerArray();   // sub_14075b2a0
-    SKD_METHOD unsigned long ClearMapMarkerArray();     // sub_14075b3f0
+    SKD_METHOD unsigned long ClearMapMarkerArray_5b3f0();     // sub_14075b3f0
     SKD_METHOD unsigned long ExecuteUnderRecursiveLock(Opaque_14075b510_data* data /* src: GUESS (low) */); // sub_14075b510
     SKD_METHOD char ClearAssumedIdentity(char* expectedRef /* src: GUESS (low) */); // sub_14075b8a0
     SKD_METHOD long long GetAssumedIdentity();          // sub_14075b960
@@ -911,12 +911,12 @@ struct PlayerCharacter : public Character {
     SKD_METHOD void RemovePerk_1407619f0(BGSPerk* perk /* src: GUESS (high) */); // sub_1407619f0
     SKD_METHOD void SaveTimedRecords(BGSSaveGameBuffer* outBuf /* src: GUESS (medium) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */); // sub_1407620c0
     SKD_METHOD long long DispatchIndexedValueEvent(int index /* src: GUESS (low) */, int value /* src: GUESS (low) */); // sub_140762370
-    static SKD_METHOD long long GetPlayerDataFlag();    // sub_1407623d0
-    static SKD_METHOD void QuerySingletonState();       // sub_140762400
+    static SKD_METHOD long long NotifyOfJailing();    // sub_1407623d0
+    static SKD_METHOD void NotifyOfJailEscape();       // sub_140762400
     SKD_METHOD long long SendEvent(int formKey /* src: GUESS (low) */, int eventArg /* src: GUESS (low) */); // sub_140762430
     SKD_METHOD void SetPlayerRefPosition();             // sub_140762ac0
-    SKD_METHOD long long UpdateDistanceGatedState(char flag /* src: GUESS (low) */); // sub_140762b20
-    static SKD_METHOD void* GetSwingTrackerStatics();   // sub_14076f420
+    SKD_METHOD long long SetFlyingMountPatrolLocation(char flag /* src: GUESS (low) */); // sub_140762b20
+    static SKD_METHOD void* GetEventSource();   // sub_14076f420
     SKD_METHOD void AutoAmmo();                         // sub_140776d10
     SKD_METHOD void ReleaseIronsightsDOFInstance();     // sub_140778b30
     SKD_METHOD void ReleaseCachedRef();                 // sub_140778b70
@@ -948,7 +948,7 @@ struct PlayerCharacter : public Character {
     SKD_METHOD unsigned int GetNumTints(int tintType /* src: GUESS (medium) */);        // sub_14075d060
     SKD_METHOD bool HasLOSToTarget(TESObjectREFR* target /* src: GUESS (medium) */, char* isInFrustum /* src: GUESS (medium) */); // sub_14074bbe0
     SKD_METHOD void ShowStealthMeter(float scale /* src: GUESS (medium) */); // sub_140756950
-    SKD_METHOD __int64 InterruptSleep();                // sub_140741580
+    SKD_METHOD __int64 InterruptSleep_41580();                // sub_140741580
     SKD_METHOD unsigned char SetBit7ReturnPrevious(unsigned char bit /* src: GUESS (low) */); // sub_1407419c0
     SKD_METHOD void SetIsAMurderer_4c500(); // sub_14074c500
     static SKD_METHOD void DeathMenu(unsigned char button /* src: GUESS (medium) */); // sub_1407544b0
@@ -964,7 +964,7 @@ struct PlayerCharacter : public Character {
     SKD_METHOD char ComputeProjectedDirection(void* outVec__p, TESObjectREFR* target /* src: GUESS (low) */, bool useNodeBounds /* src: GUESS (low) */, bool zeroZ /* src: GUESS (medium) */); // sub_140757ef0
     SKD_METHOD bool TestDragonRideTargetLocked();       // sub_14075a640
     SKD_METHOD void ResetSkeletonShaderState();         // sub_14075cf20
-    SKD_METHOD void fk03_SetSignFromFlag(uint8_t positive /* src: GUESS (medium) */); // sub_14075d500
+    SKD_METHOD void RequestDragonRideTargetLock(uint8_t positive /* src: GUESS (medium) */); // sub_14075d500
     SKD_METHOD void SetSignFromFlag(uint8_t direction /* src: GUESS (medium) */);        // sub_14075d520
     SKD_METHOD void Reset();                            // sub_14075e030
     SKD_METHOD void ResetFKDefaults();                  // sub_14075e250

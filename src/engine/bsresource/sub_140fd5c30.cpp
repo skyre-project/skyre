@@ -1,4 +1,4 @@
-// name: BSResource::ResolveEntryRef  // src: GUESS (confidence: low) (resolves handle via vtbl lookup, then assigns refcounted result into outRef with AddRef/release swap)
+// name: BSTextureDB::DBTraits::Create  // src: GUESS (confidence: medium) (takes stream, name and arguments, creates a source texture and stores it in the entry's data)
 // sub_140fd5c30 -- under TLS tag 0x44 and TLS+0x9e0 := *a3 (both restored): if a2==0 resolve it via vtbl[10] of (*a1)->obj (ref temp
 // released with sub_140eb1100); r = sub_140ef3980(a1, a2, DAT_1420cefa0, 1, *(a3+6)); assign r into *a4 (AddRef new, release old via vtbl[1]).
 #include "types/BSResource__Stream.h"

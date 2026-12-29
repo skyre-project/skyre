@@ -191,7 +191,7 @@ struct MagicMenuObj : BaseMenu {
     }
 };
 }
-extern "C" void sub_140197870(long long param_1, char param_2, void* param_3, void* param_4);
+extern "C" void ModelLoader_ClearUnusedModels(long long param_1, char param_2, void* param_3, void* param_4);  // 140197870
 extern "C" void SendHUDMessage_PopHUDMode(char* a);  // 1409350a0
 extern "C" void UIBlurManager_DecrementBlurCount(char* a);  // 14098caa0
 extern "C" char DAT_14197a7f8[];
@@ -212,11 +212,11 @@ extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 14
 extern "C" int TESShout_GetHighestKnownVariation(char* a1);  // 140387da0
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
 extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
-extern "C" void sub_14093e4f0(char* a1, void* a2, float a3);
-extern "C" void* sub_140947110(char* a1, void** a2);
+extern "C" void Inventory3DManager_SetModelScreenPosition(char* a1, void* a2, float a3);  // 14093e4f0
+extern "C" void* ItemCard_ctor(char* a1, void** a2);  // 140947110
 extern "C" void SortedFormSet_AddSpellOrScroll_51050(void* a1, long long a2);  // 140951050
 extern "C" void MagicFavorites_RemoveFavorite(void* a1, long long a2);  // 140951150
-extern "C" bool sub_140951230(void* a1, long long a2);
+extern "C" bool MagicFavorites_IsFavorite(void* a1, long long a2);  // 140951230
 extern "C" void MagicMenu_RestoreIndices(IMenu* a1);  // 1409547b0
 extern "C" void* SpendSoulCallback_delete(void* a1, char a2);  // 140956770
 extern "C" void MagicItemList_Clear(void* a1);  // 140956980
@@ -572,7 +572,7 @@ void MagicMenu::Destruct() {
     *((char*)((Struct_140951fe0_DAT_1432309f8*)g_pInventory3DManager)->unk161) = 1;
     UIBlurManager_DecrementBlurCount(g_pUIBlurManager);
     SendHUDMessage_PopHUDMode(str_InventoryMode);
-    sub_140197870(ModelLoader_pInstance, 1, 0, 0);
+    ModelLoader_ClearUnusedModels(ModelLoader_pInstance, 1, 0, 0);
     // flag bit 6 at +0x50 gates release of the pointer at +0x48
     if (((this->root.type) >> 6) & 1) {
         GFxValue_ObjectInterface_ObjectRelease(this->root.objectInterface, (char*)&this->root, (int*)*(void**)&this->root.value);
@@ -606,7 +606,7 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
             vec.z = fMagic3DItemPosZWide_Interface;
             w = fMagic3DItemPosScaleWide_Interface;
         }
-        sub_14093e4f0((char*)g_pInventory3DManager, &vec, w);
+        Inventory3DManager_SetModelScreenPosition((char*)g_pInventory3DManager, &vec, w);
 
         GFxVal_140952080 listValue;
         listValue.p0 = nullptr;
@@ -662,7 +662,7 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Opaque_140952080_v37* cardStorage = (Opaque_140952080_v37*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
-        void* newCard = cardStorage ? sub_140947110((char*)cardStorage, &this->uiMovie) : nullptr;
+        void* newCard = cardStorage ? ItemCard_ctor((char*)cardStorage, &this->uiMovie) : nullptr;
         *(void**)&this->itemCard = newCard;
 
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -744,7 +744,7 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
             if (selectedItem) {
                 long long next = (long long)selectedItem->next;
                 if ((MagicFavoriteEntry_GetFilterFlag(selectedItem) & 0x100) == 0 && next) {
-                    if (sub_140951230(g_pMagicFavorites, next))
+                    if (MagicFavorites_IsFavorite(g_pMagicFavorites, next))
                         MagicFavorites_RemoveFavorite(g_pMagicFavorites, next);
                     else
                         SortedFormSet_AddSpellOrScroll_51050(g_pMagicFavorites, next);
@@ -1051,7 +1051,7 @@ MagicMenu* MagicMenu::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
         ((char*)g_pInventory3DManager)[0x161] = 1;
         UIBlurManager_DecrementBlurCount(g_pUIBlurManager);
         SendHUDMessage_PopHUDMode(str_InventoryMode);
-        ((void (*)(long long, char))sub_140197870)(ModelLoader_pInstance, 1);
+        ((void (*)(long long, char))ModelLoader_ClearUnusedModels)(ModelLoader_pInstance, 1);
         // Bit 6 of the flags word at +0x50 marks an owned pointer at +0x48 that must be released.
         if ((this->root.type >> 6) & 1) {
             GFxValue_ObjectInterface_ObjectRelease(this->root.objectInterface, (char*)&this->root, (int*)this->root.value);

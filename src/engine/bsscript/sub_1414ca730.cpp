@@ -1,4 +1,4 @@
-// name: CopyStridedTableRange  // src: GUESS (confidence: low) (copies count 4-byte entries and 8-byte entries offset +5 between two tables via a memcpy-like helper)
+// name: BSTBTree::CopyNodeEntries  // src: GUESS (confidence: medium) (copies a range of keys and matching child pointers between nodes; used by the recursive insert)
 #include <stddef.h>
 
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240

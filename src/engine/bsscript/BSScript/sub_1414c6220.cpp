@@ -14,7 +14,7 @@ extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;  // 140383b70
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSScript_Object_Dtor(void* r);  // 14148e1a0
 extern "C" int BSScript_Object_DecRef(BSScript__Object* self);  // 14148ef60
-extern "C" int* sub_1414c7d60(void* a1, void* a2);
+extern "C" int* BSTSmallSharedArray_assign(void* a1, void* a2);  // 1414c7d60
 extern "C" long long BSScript_Variable_CopyFrom(void* a1, void* a2, void* a3, void* a4);  // 1414c9a20
 extern "C" void BSTScatterTable_Resize_cc250(void* a1);  // 1414cc250
 
@@ -107,7 +107,7 @@ extern "C" char sub_1414c6220(Table* table /* src: GUESS (medium) */, unsigned l
                         prevVal->ptr = v->ptr;
                     }
                     prevVal->type = v->type;
-                    sub_1414c7d60(v, value);
+                    BSTSmallSharedArray_assign(v, value);
                     return 1;
                 }
                 cur = cur->next;

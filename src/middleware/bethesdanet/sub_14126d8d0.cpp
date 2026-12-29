@@ -91,7 +91,7 @@ static_assert(sizeof(Struct_14126d8d0_s) == 0x248, "Struct_14126d8d0_s layout");
 
 extern "C" void FixedString_append(void*, void*, unsigned long long);  // 1412718b0
 extern "C" void std_vector_ctor_6c1e0(void*, void*);  // 14126c1e0
-extern "C" void sub_141263540(void*, void*);
+extern "C" void bnet_Catalog_CurrencyInfo_ctor(void*, void*);  // 141263540
 extern "C" void std_vector_ctor_6bfa0(void*, void*);  // 14126bfa0
 extern "C" void bnet_FixedVector_assign_6f130(void*, void*);  // 14126f130
 
@@ -139,7 +139,7 @@ extern "C" void* sub_14126d8d0(void* a1, const Struct_14126d8d0_s* s) {
         q->unk20 = s->unk158;
     ((unsigned char*)d)[0x238] = ((const unsigned char*)s)[0x238];
     if (((const unsigned char*)s)[0x238])
-        sub_141263540(&d->unk160, (void*)&s->unk160);
+        bnet_Catalog_CurrencyInfo_ctor(&d->unk160, (void*)&s->unk160);
     Struct_14126d8d0_e* e = (Struct_14126d8d0_e*)&d->unk240;
     g.cur = e;
     std_vector_ctor_6bfa0(e, (void*)&s->unk240);

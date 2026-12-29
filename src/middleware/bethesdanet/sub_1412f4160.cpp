@@ -1,4 +1,4 @@
-// name: BSPlatform::StringRecord58::StringRecord58_Copy  // src: GUESS (confidence: low) (copy-construct a record from a2, init two BSString fields via BSString::Set, return a1)
+// name: BSPlatform::CatalogFulfillment::CatalogFulfillment  // src: GUESS (confidence: medium) (copies the 0x58 record made from a fulfillment: id, repeatable, quantity, display priority and its entitlement)
 // sub_1412f4160: copy-construct a record from a2, init two BSString fields via sub_14010d710, return a1.
 #include "global_names.h"  // global names
 

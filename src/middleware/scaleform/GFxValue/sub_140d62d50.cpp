@@ -1,4 +1,4 @@
-// name: GFxSprite::HasButtonLikeEventHandlers_140d62d50  // src: GUESS (confidence: low) (whether the clip has a handler for an event, as clip event or as a function member)
+// name: GFxSprite::HasEventHandler  // src: GUESS (confidence: high) (clip event handler check, then raw member lookup of the event's function name; same as Scaleform source)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d62d50: bool query that resolves a ref-counted object and releases it
 #include "types/GFxSprite.h"

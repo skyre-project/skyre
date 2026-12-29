@@ -327,7 +327,7 @@ extern "C" unsigned char AIProcess_CalculateFurnitureEntryPointandAnimation(char
 extern "C" void IAIWorldLocation_Destroy(char* obj);  // 140450980
 extern "C" float AIProcess_GetFurnitureEntryAngle(char* proc);  // 140725380
 extern "C" char* TESObjectREFR_GetWorldSpace(char* ref);  // 1402f3e00
-extern "C" float* sub_140725330(char* proc);
+extern "C" float* AIProcess_GetFurnitureEntryPosition(char* proc);  // 140725330
 extern "C" char* BGSAIWorldLocationPointRadius_Create_48ee0(float* a1, char* a2, char* a3, float a4, float a5);  // 140448ee0
 extern "C" char* BGSAIWorldLocationRefRadius_Allocate(char** ref, float a2);  // 140448940
 extern "C" unsigned char Actor_DoesFly(char* actor);  // 140673b40
@@ -420,7 +420,7 @@ extern "C" void BGSProcedureActivateExecState_SetLocationFromTarget(char* a1, lo
 extern "C" unsigned char Actor_PutActorInChairBedQuick(char* a1, TESObjectREFR* a2, unsigned int a3);  // 140678b10
 extern "C" bool Actor_RefreshEquippedActorValueCharge_a58b0(Actor* self, TESObjectREFR* a, float f, Opaque_1406a58b0_loc* d);
 extern "C" bool PlayerCharacter_IsSleepingorResting(char* a);  // 140741350
-extern "C" void sub_140741580(char* a);
+extern "C" void PlayerCharacter_InterruptSleep(char* a);  // 140741580
 extern "C" float DAT_1417e2820;
 namespace {
 struct RefGuard {
@@ -771,7 +771,7 @@ void BGSProcedureActivateExecState::ProcessHigh(char** ctx) {
                 char* targetCell = t->unk60;
                 float s = AIProcess_GetFurnitureEntryAngle((char*)proc);
                 char* loc = TESObjectREFR_GetWorldSpace((char*)t);
-                *(char**)&this->location = BGSAIWorldLocationPointRadius_Create_48ee0(sub_140725330((char*)proc), targetCell, loc, rad, s);
+                *(char**)&this->location = BGSAIWorldLocationPointRadius_Create_48ee0(AIProcess_GetFurnitureEntryPosition((char*)proc), targetCell, loc, rad, s);
                 core1_tlsAllocTag = saved;
             } else {
                 unsigned saved = core1_tlsAllocTag;
@@ -915,7 +915,7 @@ L_8ab:
                 char* targetCell = targetData->unk60;
                 float s = AIProcess_GetFurnitureEntryAngle((char*)proc);
                 char* loc = TESObjectREFR_GetWorldSpace((char*)targetData);
-                *(char**)&this->location = BGSAIWorldLocationPointRadius_Create_48ee0(sub_140725330((char*)proc), targetCell, loc, rad, s);
+                *(char**)&this->location = BGSAIWorldLocationPointRadius_Create_48ee0(AIProcess_GetFurnitureEntryPosition((char*)proc), targetCell, loc, rad, s);
                 core1_tlsAllocTag = saved;
             }
         }
@@ -972,7 +972,7 @@ L_8ab:
                 float requestRadius = gf(fAIMarkerDestinationRadius);
                 char* targetCell = ((Struct_14045f920_target*)f.target)->unk60;
                 char* loc = TESObjectREFR_GetWorldSpace(f.target);
-                float* pointOrigin = sub_140725330((char*)proc);
+                float* pointOrigin = AIProcess_GetFurnitureEntryPosition((char*)proc);
                 actor->BuildRequest((char*)&this->request, pointOrigin, (TESObjectCELL*)targetCell, (TESForm*)loc, requestRadius, 0);
                 char* n = *(char**)&this->request;
                 ((Struct_14045f920_n*)n)->unk83 = (((Struct_14045f920_n*)n)->unk83 & 0xfd) | 1;
@@ -1115,7 +1115,7 @@ L_10df: {
     }
     {
         int have;
-        if (((TESObjectREFR*)f.target)->GetCalcLevel()) {
+        if (((TESObjectREFR*)f.target)->GetContainer()) {
             char* inv = TESObjectREFR_GetInventoryChanges(f.target);
             have = inv ? (int)((InventoryChanges*)inv)->GetObjectCount((TESForm*)*(char**)&this->activateObject) : 1;
         } else {
@@ -1182,7 +1182,7 @@ L_1388:
     } else {
         if (!*(char**)&this->activateObject) goto L_1585;
         int have;
-        if (((TESObjectREFR*)f.target)->GetCalcLevel()) {
+        if (((TESObjectREFR*)f.target)->GetContainer()) {
             char* inv = TESObjectREFR_GetInventoryChanges(f.target);
             have = inv ? (int)((InventoryChanges*)inv)->GetObjectCount((TESForm*)*(char**)&this->activateObject) : 1;
         } else {
@@ -1254,7 +1254,7 @@ __forceinline Outcome AfterActivation(int stillToActivate) { return stillToActiv
 
 // How many of the things are there: in a container those that fit, else the number on the stack.
 __forceinline int CountAt(TESObjectREFR* reference, TESFurniture* wanted) {
-    TESContainer* const container = (TESContainer*)reference->GetCalcLevel();
+    TESContainer* const container = (TESContainer*)reference->GetContainer();
     InventoryChanges* const inventory = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)reference);
     if (container && inventory) return (int)inventory->GetObjectCount((TESForm*)wanted);
     return (short)ExtraDataList_GetCount_648f0((BaseExtraList*)&reference->extraList);
@@ -1273,7 +1273,7 @@ Outcome ActivateActor(BGSProcedureActivateExecState* state, Actor* actor, AIProc
     PlayerCharacter* const& player = *(PlayerCharacter**)&g_pPlayer;
     const unsigned char kBeingWoken = 1 << 1;  // src: GUESS (low)
     if (target == player && PlayerCharacter_IsSleepingorResting((char*)player) && !(((PlayerCharacter*)player)->playerFlags.escaping & kBeingWoken)) {
-        sub_140741580((char*)player);  // wakes the player; src: GUESS (medium)
+        PlayerCharacter_InterruptSleep((char*)player);  // wakes the player; src: GUESS (medium)
     } else if (base != state->activateObject) {
         if (isDead) {
             target->ActivateRef((char*)actor, true, (long long)state->activateObject, count, false);

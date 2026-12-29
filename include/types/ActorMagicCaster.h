@@ -131,7 +131,7 @@ struct ActorMagicCaster : public MagicCaster, public SimpleAnimationGraphManager
     SKD_METHOD BSEventNotifyControl ProcessEvent(BSAnimationGraphEvent* event /* src: GUESS (medium) */); // sub_1405c1fe0
     SKD_METHOD void CheckAttachCastingArt();            // sub_1405c2190
     SKD_METHOD ActorMagicCaster* DeletingDtor_1405c28e0(bool freeSelf /* src: GUESS (medium) */); // sub_1405c28e0
-    SKD_METHOD long long ShowWaterNodes(ShadowSceneNode* target /* src: GUESS (low) */); // sub_140516b80
+    SKD_METHOD long long ShowLOD(ShadowSceneNode* target /* src: GUESS (low) */); // sub_140516b80
     SKD_METHOD bool CreateAnimationChannels(Opaque_1405c1e50_animGraphChannels__p* animGraphChannels__p);           // sub_1405c1e50
     SKD_METHOD void DeletingDtor_1405bf230(bool deleteThis /* src: GUESS (low) */); // sub_1405bf230
     SKD_METHOD unsigned int CheckCast(MagicItem* spell /* src: GUESS (high) */, bool dualCast /* src: GUESS (high) */, float* effectStrength /* src: GUESS (high) */, int* reason /* src: GUESS (high) */, bool useBaseValueForCost /* src: GUESS (high) */);           // sub_1405c0150

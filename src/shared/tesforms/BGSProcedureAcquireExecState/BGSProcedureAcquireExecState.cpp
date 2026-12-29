@@ -52,7 +52,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" char* PackageTarget_ctor(char* a);  // 1404a5820
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 typedef unsigned long long u64;
-extern "C" void* sub_14045adc0(void);  // 14045adc0
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 namespace {
@@ -118,7 +118,7 @@ void BGSProcedureAcquireExecState::RecycleChildren() {
     if (execState) {
         // Resolve the key via the object's vtable slot 5, then look up the handle.
         u64* keyPtr = (u64*)(*(u64(**)(char*))(*(char**)execState + 0x28))(execState);  // src: GUESS (low)
-        Opaque_14045e2b0_manager* manager = (Opaque_14045e2b0_manager*)sub_14045adc0();  // src: GUESS (low)
+        Opaque_14045e2b0_manager* manager = (Opaque_14045e2b0_manager*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
         u64 handle = BSTScatterTable_Lookup_5d070((char*)manager, keyPtr);  // src: GUESS (low)
         if (handle)
             (*(void (**)(char*, char*))(*(char**)handle + 0x10))((char*)handle, execState);
@@ -180,7 +180,7 @@ void BGSProcedureAcquireExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GU
     this->activateExecState = nullptr;
     stream->LoadDataEndian(&bactivateExecState, 1);
     if (bactivateExecState) {
-        Opaque_14045e820_mgr* mgr /* src: GUESS (low) */ = (Opaque_14045e820_mgr*)sub_14045adc0();
+        Opaque_14045e820_mgr* mgr /* src: GUESS (low) */ = (Opaque_14045e820_mgr*)BGSProcedureTreeExecStateFactory_QInstance();
         u64 resolved /* src: GUESS (low) */ = BSTScatterTable_Lookup_5d070((char*)mgr, (u64*)BGSTypedItem_BGSProcedureActivateExecState_IProcedureTreeExecState_TypeName);
         if (resolved)
             resultObj = (*(char* (**)(char*))(*(char**)resolved + 8))((char*)resolved);
@@ -211,7 +211,7 @@ BGSProcedureAcquireExecState* BGSProcedureAcquireExecState::DeletingDtor(unsigne
     char* procedure = (char*)this->activateExecState;  // src: GUESS (low)
     if (procedure) {
         Opaque_14045ec90_key* key = (Opaque_14045ec90_key*)((void* (*)(void*))(*(const IProcedureTreeExecState_vtbl**)procedure)->QType)(procedure);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-        Opaque_14045ec90_manager* manager = (Opaque_14045ec90_manager*)sub_14045adc0();  // src: GUESS (low)
+        Opaque_14045ec90_manager* manager = (Opaque_14045ec90_manager*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
         u64 result = BSTScatterTable_Lookup_5d070((char*)manager, (u64*)key);  // src: GUESS (low)
         if (result)
             ((void (*)(void*, void*))(*(const AutoRegisterCreator_vtbl**)result)->Destroy)((void*)result, procedure);  // class: GUESS (confidence: medium) (read, not recorded)

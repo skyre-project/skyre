@@ -31,7 +31,7 @@ extern "C" char DAT_141afbab8[];  // vtable of the base class
 extern "C" char DAT_141afbb40[];  // vtable
 extern "C" void bnet_PlainRequest_ctor_76a90(TelemetryRequest* self, RequestData* data, bnet::OwnedPointer* callback);  // 141376a90: constructor of the base class
 extern "C" Body* JsonWriter_ctor_07e40(Body* self, const Value* value);  // 141407e40: a JSON text from a value
-extern "C" void sub_141378d60(Body* self, Body* other);  // move assignment
+extern "C" void JsonWriter_assign(Body* self, Body* other);  // 141378d60: move assignment
 extern "C" void bnet_TextBuffers_Clear(Body* self);  // 14128b600: destructor
 
 extern "C" TelemetryRequest* sub_141377f50(TelemetryRequest* self, RequestData* data, const Value* value, const Callback* callback) {
@@ -40,7 +40,7 @@ extern "C" TelemetryRequest* sub_141377f50(TelemetryRequest* self, RequestData* 
     self->vtbl = DAT_141afbab8;
     if (value->kind == 0 && value->count > 0) {
         Body text;
-        sub_141378d60(&self->body, JsonWriter_ctor_07e40(&text, value));
+        JsonWriter_assign(&self->body, JsonWriter_ctor_07e40(&text, value));
         bnet_TextBuffers_Clear(&text);
     }
     if (clone.deleter)

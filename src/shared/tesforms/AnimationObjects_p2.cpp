@@ -9,7 +9,7 @@
 struct ControlMap;
 struct TESDataHandler;
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-extern "C" void sub_1407d9000(void* arr, unsigned int idx, unsigned int cnt);
+extern "C" void AnimationObjects_DestroyEntries(void* arr, unsigned int idx, unsigned int cnt);  // 1407d9000
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" bool TESDataHandler_GetClearingData(void* p);  // 1401c2280
 extern "C" TESDataHandler* DAT_14219ded8;
@@ -53,7 +53,7 @@ void AnimationObjects::ReleaseAnimationObjectForRef(unsigned* key /* src: GUESS 
                 unsigned n = self->unk18 - i - 1;  // src: GUESS (medium) -- elements after the hit
                 unsigned cnt = 1;  // src: GUESS (medium) -- how many tail elements get moved
                 if (n < cnt) cnt = n;
-                sub_1407d9000(&self->unk08, i, 1);
+                AnimationObjects_DestroyEntries(&self->unk08, i, 1);
                 BSTArrayBase_MoveItems(&self->unk18, ((void*)self->unk08), i, self->unk18 - cnt, cnt, 0x28);
                 (*(int*)&self->unk18) -= 1;
                 i--;

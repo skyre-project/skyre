@@ -71,7 +71,7 @@ extern "C" unsigned* BSSystemFile_ctor_bfd70(unsigned* self, void* a2, void* a3,
 extern "C" void BSSystemFile_dtor(Struct_140ec01e0* self);  // 140ebfdc0
 extern "C" int BSSystemFile_DoWrite(int* f, const void* buf, unsigned long n, unsigned long long* written);  // 140ec0600
 extern "C" void sub_14159b4c0(char* a);
-extern "C" void sub_14159b480(void* out, void* a, unsigned short v, int z, void* p);
+extern "C" void BSSaveDataRequest_ctor(void* out, void* a, unsigned short v, int z, void* p);  // 14159b480
 extern "C" void BSTEventSource_SendEvent_9d450(BSWin32SaveDataSystemUtility* a1, void* a2);  // 14159d450
 namespace {
 struct FmtBuf {
@@ -100,7 +100,7 @@ namespace {
 struct ScopedEntry {
     char buf[0x30];
     __forceinline ScopedEntry(void* key, void* out) {
-        ((void* (*)(void* self, void* key, void* a3, void* a4, void* out))sub_14159b480)(buf, key, nullptr, nullptr, out);
+        ((void* (*)(void* self, void* key, void* a3, void* a4, void* out))BSSaveDataRequest_ctor)(buf, key, nullptr, nullptr, out);
     }
     __forceinline ~ScopedEntry() {
         sub_14159b4c0(buf);
@@ -184,7 +184,7 @@ struct FileObj {
     char rest[0x180 - 0x18];  // BSFile: sub_140ebe730 / sub_140ebe8d0 use it to +0x178 (retail room 0x180)
 };
 }
-extern "C" void sub_14159aad0(BSWin32SaveDataSystemUtility* self, void** out, void* a2, int z);
+extern "C" void BSWin32SaveDataSystemUtility_OpenSaveFile(BSWin32SaveDataSystemUtility* self, void** out, void* a2, int z);  // 14159aad0
 struct UISaveLoadManager;
 extern "C" void BSTEventSource_UnregisterSink_309a0(void* self, void* a2);  // 1406309a0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
@@ -353,7 +353,7 @@ void BSWin32SaveDataSystemUtility::WriteSaveFileAndNotify(long long* objRef /* s
         if (rc)
             status = 2;
     }
-    sub_14159b480(&g, source, status, 0, objRef);
+    BSSaveDataRequest_ctor(&g, source, status, 0, objRef);
     BSTEventSource_SendEvent_9d450((BSWin32SaveDataSystemUtility*)&this->sinks, &g);
 }
 
@@ -378,7 +378,7 @@ void BSWin32SaveDataSystemUtility::Unk_0D(long long* handle /* src: GUESS (low) 
         status = 2;
     BSSystemFile_dtor((Struct_140ec01e0*)buf);
     void* msg[5];  // src: GUESS (low)
-    ((void (*)(void* out, void* a3, unsigned short t, unsigned z, void* a2))sub_14159b480)(msg, ctx, status, 0u, handle);
+    ((void (*)(void* out, void* a3, unsigned short t, unsigned z, void* a2))BSSaveDataRequest_ctor)(msg, ctx, status, 0u, handle);
     BSTEventSource_SendEvent_9d450((BSWin32SaveDataSystemUtility*)&this->sinks, msg);
     sub_14159b4c0((char*)msg);
 }
@@ -390,7 +390,7 @@ void BSWin32SaveDataSystemUtility::Unk_0F(const char* path /* src: GUESS (high) 
     void* pending;  // src: GUESS (medium) object filled by sub_14159b480
     DeleteFileA(path);  // remove the existing file before rebuilding it
     pending = nullptr;
-    ((void (*)(void* a, void* b, int c, int d, void** e))sub_14159b480)(tempBuf, source, 0, 0, &pending);
+    ((void (*)(void* a, void* b, int c, int d, void** e))BSSaveDataRequest_ctor)(tempBuf, source, 0, 0, &pending);
     if (pending)
         ((PolymorphicObject*)pending)->DeletingDtor(1);
     BSTEventSource_SendEvent_9d450((BSWin32SaveDataSystemUtility*)&this->sinks, tempBuf);
@@ -511,7 +511,7 @@ void BSWin32SaveDataSystemUtility::LoadSaveDataFile(void* key /* src: GUESS (low
     void* tmpArray[5];  // src: GUESS (low) scratch buffer handed to sub_14159b480 / sub_14159d450
     FileObj file;  // src: GUESS (medium) BSFile wrapper opened by name
     Struct_14159cb90_holder* holder;  // src: GUESS (low) object whose vtable is used below
-    sub_14159aad0(this, (void**)&holder, key, 0);
+    BSWin32SaveDataSystemUtility_OpenSaveFile(this, (void**)&holder, key, 0);
     void** vtblPtr = (void**)holder;  // src: GUESS (low) vtable-bearing object
     const char* nameField = (char*)&holder->unk64;  // src: GUESS (medium) name string inside holder
     const char* name = nameField ? nameField : "Unknown";  // src: GUESS (medium) file name, falls back to "Unknown"
@@ -527,7 +527,7 @@ void BSWin32SaveDataSystemUtility::LoadSaveDataFile(void* key /* src: GUESS (low
         file.v14 += written;
     }
     BSFile_Close_beb50((char*)&file);
-    ((void (*)(void* self, void* a2, int a3, int a4, char** a5))sub_14159b480)(tmpArray, extra, 0, 0, (char**)&holder);
+    ((void (*)(void* self, void* a2, int a3, int a4, char** a5))BSSaveDataRequest_ctor)(tmpArray, extra, 0, 0, (char**)&holder);
     BSTEventSource_SendEvent_9d450((BSWin32SaveDataSystemUtility*)&this->sinks, tmpArray);
     sub_14159b4c0((char*)tmpArray);
     if (holder)

@@ -161,7 +161,7 @@ extern "C" void* ExtraDataList_GetLock(void* self);  // 140164480
 extern "C" void ExtraDataList_RemoveLockPtr(char* a);  // 14016e7d0
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* src, unsigned* out);  // 1402f60c0
 extern "C" void sub_1402fb290(char* self, void* a2);
-extern "C" void sub_1402fbd10(char* self, char** pp);
+extern "C" void ScriptEventSourceHolder_SendLockChangedEvent(char* self, char** pp);  // 1402fbd10
 extern "C" unsigned char REFR_LOCK_SetLocked(char* self, char on);  // 140180d30
 namespace {
 struct RefRel_140301580 {
@@ -516,7 +516,7 @@ struct TagScope_1405c34b0 {
     ~TagScope_1405c34b0() { core1_tlsAllocTag = old; }
 };
 }
-extern "C" void* ExtraDataList_GetSeedIndex(void*);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void*);  // 140164c20
 extern "C" int InventoryChanges_GetGoldAmount(InventoryChanges*);  // 140239b70
 extern "C" void BSPointerHandleManager_GetHandle(void*, TESObjectREFR*);  // 14017e4b0
 extern "C" void ExtraDataList_AddFollower(void*, void*, float);  // 1401628a0
@@ -968,7 +968,7 @@ char TESObjectREFR::RemoveLock() {
         heldObj = 0;
         ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(handle, (char**)&heldObj);
         holder = (Opaque_1403011f0_holder*)ScriptEventSourceHolder::GetSingleton();
-        sub_1402fbd10((char*)holder, (char**)&heldObj);
+        ScriptEventSourceHolder_SendLockChangedEvent((char*)holder, (char**)&heldObj);
         if (heldObj) {
             subobj = (char*)&heldObj->unk20;
             if ((_InterlockedDecrement((volatile long*)&heldObj->unk28) & 0x3ff) == 0)
@@ -1662,7 +1662,7 @@ BoundItemEffect* TESObjectREFR::sub_1405c34b0(MagicItem* initArg1 /* src: GUESS 
 // sub_14068be50: sub_140239b70 on the object returned by sub_140164c20(self+0x70), if non-null.
 int TESObjectREFR::GetGoldAmount() {
     SKD_FN(14068be50);
-    InventoryChanges* target = (InventoryChanges*)ExtraDataList_GetSeedIndex(&this->extraList);  // src: GUESS (low) -- lookup result, shape only
+    InventoryChanges* target = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&this->extraList);  // src: GUESS (low) -- lookup result, shape only
     if (target != 0) {
         return InventoryChanges_GetGoldAmount(target);
     }

@@ -13,7 +13,7 @@
 
 extern "C" void hkbHandle_getWorldFromHandleTransform(const hkbHandle* handle, clib::hkTransformf* worldFromHandle, const clib::hkQsTransformf* worldFromModel,
                                                       const clib::hkQsTransformf* pose, int numBones);  // hkbHandle::getWorldFromHandleTransform
-extern "C" void sub_140b1e810(const hkbHandle* handle, clib::hkTransformf* worldFromHandle, float timestep);  // the same, of a body moved on by the time step
+extern "C" void hkbHandle_getExtrapolatedWorldFromHandle(const hkbHandle* handle, clib::hkTransformf* worldFromHandle, float timestep);  // 140b1e810: the same, of a body moved on by the time step
 extern "C" void hkQsTransform_setFromTransform(clib::hkQsTransformf* self, const clib::hkTransformf* transform);  // 140aa82a0: the hkQsTransform of an hkTransform
 extern "C" void hkQuaternion_setMul_a2410(__m128* result, const __m128* a, const __m128* b);  // 140aa2410: hkQuaternion::setMul: a * b
 extern "C" void hkVector4_normalize4(__m128* quaternion);  // 140aa2390: hkQuaternion::normalize
@@ -103,7 +103,7 @@ extern "C" void sub_140afc710(const hkbAttachmentManager* self /* src: FO4_PDB (
     clib::hkTransformf worldFromAttacher, worldFromAttachee;
     const float extrapolation = attachment->setup->extrapolationTimeStep;
     if (!fixUp && attacher.rigidBody && extrapolation > 0.0f) {
-        sub_140b1e810(&attacher, &worldFromAttacher, extrapolation);
+        hkbHandle_getExtrapolatedWorldFromHandle(&attacher, &worldFromAttacher, extrapolation);
     } else {
         havok::Tracks* tracks = attacherCharacter->output->tracks;
         hkbHandle_getWorldFromHandleTransform(&attacher, &worldFromAttacher, tracks->WorldFromModel(), tracks->Pose(), tracks->NumPoseTransforms());

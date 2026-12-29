@@ -1,4 +1,4 @@
-// name: SkyrimScript::Internal::LookupCachedEntryAndDispatch  // src: GUESS (confidence: low) (refcounted cache lookup, lazy object creation under a TLS re-entry guard, then dispatch to sub_1409b)
+// name: SkyrimScript::AnimCallbackMgr::AddEvent  // src: GUESS (confidence: high) (finds or makes the CallbackList for reference and event, then CallbackList::AddEvent; Papyrus RegisterForAnimationEvent uses it)
 // sub_1409af400: refcounted lookup/cache fetch with TLS re-entry guard, then dispatch to sub_1409b1300.
 #include "polymorphic_object.h"
 #include "types/Struct_1409af0d0.h"
@@ -43,7 +43,7 @@ struct Opaque_1409af400_createdOut;
 extern "C" bool RegisterAnimationCallbackSink(void* a1, unsigned int key, void* out);  // 1409afdc0
 extern "C" bool BSTHashMap_FindAndAssignRef(void* p, void* key, void* out);  // 1409b16c0
 extern "C" void* SkyrimScript_Internal_CallbackList_ctor(void* mm, void* p, int n, void* key);  // 1409b0d60
-extern "C" char sub_1409b08e0(void* self, void* key, void* out, void* out2);
+extern "C" char BSTHashMap_BSFixedString_BSTSmartPointer_CallbackList_Insert(void* self, void* key, void* out, void* out2);  // 1409b08e0
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
@@ -95,7 +95,7 @@ extern "C" bool sub_1409af400(Struct_1409af0d0* cache /* src: GUESS (low) */, un
                     entry = (Struct_1409af400_entry*)entryObj;
                 }
             }
-            sub_1409b08e0(&entry->unk28, keyTail, &cached, &createdOut);
+            BSTHashMap_BSFixedString_BSTSmartPointer_CallbackList_Insert(&entry->unk28, keyTail, &cached, &createdOut);
             *threadSlot = savedSlot;
         }
         SkyrimScript_Internal_CallbackList_AddEvent((SkyrimScript__Internal__CallbackList*)current, dispatchArg);

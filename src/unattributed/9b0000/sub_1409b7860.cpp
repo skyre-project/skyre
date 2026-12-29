@@ -1,4 +1,4 @@
-// name: BSTHashMap_LookupAndAssignRef  // src: GUESS (confidence: low) (hashes key, probes buckets, on hit swaps refcounted value into *outRef, releases old value)
+// name: BSTHashMapBase<unsigned int,BSTSmartPointer<SkyrimScript::FragmentSystem::QuestFragments>>::GetAt  // src: GUESS (confidence: high) (looks up a quest id and assigns the ref-counted value; GetQuestFragment uses it for the first level)
 #include "types/_nested.h"
 #include <intrin.h>
 

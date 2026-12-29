@@ -6,7 +6,7 @@
 // Opaque_1415c1cc0_extraArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415c1cc0_extraArg;
 
-extern "C" void sub_1415c1cc0(unsigned int code, const void* a2, void* a3, void* a4);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const void* a2, void* a3, void* a4);  // 1415c1cc0
 extern "C" char vtbl_141b59b80[];
 extern "C" char DAT_141b58fa0[];
 
@@ -33,7 +33,7 @@ extern "C" void sub_1415fbb70(SideBar* self /* src: GUESS (high) */) {
     } else {
         SetScrollerVisible((ArrowScroller*)self->unkF0, true);
         SetScrollerVisible((ArrowScroller*)self->unkE8, true);
-        sub_1415c1cc0(3, str_UIMenuFocus_copy2, nullptr, nullptr);
+        SendMarketplaceEvent_c1cc0(3, str_UIMenuFocus_copy2, nullptr, nullptr);
     }
 
     if (target != self->unk88) {

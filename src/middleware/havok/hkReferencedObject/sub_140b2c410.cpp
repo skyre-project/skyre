@@ -27,14 +27,14 @@ struct Tab140ab5b10;
 
 extern "C" void crt_strrchr_a5c00();  // 140aa5c00
 extern "C" void* hkStringBuf_ctor_ad370(char* self, const char* src);  // 140aad370
-extern "C" hkStringBuf* hkStringBuf_assign(char* self, const char* p2);
+extern "C" hkStringBuf* hkStringBuf_assign(char* self, const char* p2);  // 140aad6c0
 extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" void hkCachedHashMap_dtor_b55b0(char* a);  // 140ab55b0
 extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 extern "C" char* BSConvertStringData(char* s);  // 140b2d8b0
 extern "C" void hkStringBuf_lowerCase(void* self);  // 140aaeb10
-extern "C" void* sub_140aefb90(void* g, long long a, void*, int two, void* out);
+extern "C" void* hkbUtils_collectNodesByClass(void* g, long long a, void*, int two, void* out);  // 140aefb90
 
 namespace {
 struct BArr {
@@ -69,7 +69,7 @@ extern "C" void sub_140b2c410(hkbCharacterStringData* a1, long long a2) {
     arr.data = 0;
     arr.size = 0;
     arr.cap = 0x80000000u;
-    sub_140aefb90(hkbClipGeneratorClass, a2, 0, 2, &arr);
+    hkbUtils_collectNodesByClass(hkbClipGeneratorClass, a2, 0, 2, &arr);
     long long cnt = arr.size;
     for (long long j = 0; j < cnt; ++j) {
         Struct_140b2c410_v10* v10 = (Struct_140b2c410_v10*)arr.data[j];

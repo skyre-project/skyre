@@ -104,7 +104,7 @@ struct RefGuard {
     }
 };
 }
-extern "C" void sub_1401e6230(TESObjectREFR* self, char flag);
+extern "C" void TESForm_SetFireOff(TESObjectREFR* self, char flag);  // 1401e6230
 extern "C" bool BGSSaveLoadGame_SetThreadAllowChanges(long long, char enable);  // 1402d63b0
 extern "C" char TESObjectREFR_RemoveAddonNodes(void* a1);  // 1402e5fe0
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
@@ -276,7 +276,7 @@ __forceinline void PutOutLightInWater(TESObjectREFR* reference) {
         waterHeight = TESObjectCELL_GetExteriorWaterHeight(reference->parentCell);
     if (!(waterHeight > reference->data.location.z))
         return;
-    sub_1401e6230(reference, true);
+    TESForm_SetFireOff(reference, true);
     TESObjectREFR_RemoveAddonNodes(reference->Get3D2());
     NiPointLight** light = ExtraDataList_GetLight(&reference->extraList);
     if (light && *light)

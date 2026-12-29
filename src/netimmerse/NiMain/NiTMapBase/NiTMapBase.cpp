@@ -153,7 +153,7 @@ extern "C" char DAT_141a47250[];
 extern "C" void NiTMapBase_RemoveAll_e9d50(char* a) throw(...);  // 140ee9d50
 extern "C" char vtbl_141a47108[];
 extern "C" void NiTMapBase_RemoveAll_e9e00(void*) throw(...);  // 140ee9e00
-extern "C" void sub_140f02af0(void* a) throw(...);
+extern "C" void NiTMapBase_RemoveAll_02af0(void* a) throw(...);  // 140f02af0
 extern "C" char DAT_141a4ada8[];
 extern "C" char DAT_141a59770[];
 extern "C" void NiTMapBase_RemoveAll_7e130(void* a) throw(...);  // 140f7e130
@@ -472,7 +472,7 @@ extern "C" void SKD_MAY_THROW(140eaca30)(void* block) throw(...);               
 extern "C" void SKD_MAY_THROW(1415a743c)(void* block, unsigned long long size) throw(...);  // sized delete
 struct MapClear_140f02a00 {
     void* map;
-    ~MapClear_140f02a00() { sub_140f02af0(map); }
+    ~MapClear_140f02a00() { NiTMapBase_RemoveAll_02af0(map); }
 };
 struct MapBuckets_140f02a00 {
     char* buckets;  // +0x10
@@ -728,7 +728,7 @@ void NiTMapBase::Destruct_140f02950() {
     SKD_FN(140f02950);
     try {
         *(void**)this = NiTMapBase_long_BSNiUpdateTracker_Ptr_vftable;
-        ((long long (*)(void* self /* src: GUESS (high) */))sub_140f02af0)(this);
+        ((long long (*)(void* self /* src: GUESS (high) */))NiTMapBase_RemoveAll_02af0)(this);
         ((void (*)(const char* member /* src: GUESS (low) */))crt_NiFree)(((Struct_140f02950_self*)this)->unk10);
     } catch (...) {
         throw;

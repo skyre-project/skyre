@@ -19,7 +19,7 @@ extern "C" void BSFixedString_Release(void* a);  // 140eb1100
 extern "C" char BSTScatterTable_InsertOrUpdate_c5a40(void* a1, void* a2, void* a3, char a4);  // 1414c5a40
 extern "C" void BSTArray_dtor_c6d50(void* a1);  // 1414c6d50
 extern "C" long long BSScript_LookupOrInsertRefCounted(void* a1, void* a2, void* a3);  // 1414c91e0
-extern "C" bool sub_1414ca1a0(void* a1, void* a2, void* a3);
+extern "C" bool BSTHashMap_GetAt(void* a1, void* a2, void* a3);  // 1414ca1a0
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
 
 namespace {
@@ -122,7 +122,7 @@ extern "C" int sub_1414c3f20(clib::BSTScatterTableBody* container /* src: GUESS 
 
     do {
         SmartPtr sp;  // src: GUESS (medium) (holds the node looked up or created for cur)
-        if (!sub_1414ca1a0(*ctx, cur, &sp.p) || !sp.p) {
+        if (!BSTHashMap_GetAt(*ctx, cur, &sp.p) || !sp.p) {
             {
                 SmartPtr tmp(new Node(cur));  // src: GUESS (medium) (new refcounted node for this entry)
                 sp.Assign(tmp.p);

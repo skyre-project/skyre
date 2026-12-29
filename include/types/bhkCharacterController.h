@@ -162,7 +162,7 @@ struct bhkCharacterController : public NiRefObject {
     SKD_METHOD void SetWorld(bhkWorld* newTarget /* src: GUESS (medium) */);         // sub_141064570
     SKD_METHOD long long SetCollisionGroup(int highBits /* src: GUESS (medium) */); // sub_141064610
     SKD_METHOD float GetFallDistance();                 // sub_141064a70
-    SKD_METHOD char ApplyBodyProperty(unsigned id /* src: GUESS (low) */, long long propValue /* src: GUESS (low) */); // sub_141064b30
+    SKD_METHOD char SetBSReference(unsigned id /* src: GUESS (low) */, long long propValue /* src: GUESS (low) */); // sub_141064b30
     SKD_METHOD int Move(char* sd);                      // sub_141064d20
     SKD_METHOD long long MoveImmobile(char* outBuf /* src: GUESS (low) */, bool checkContext /* src: GUESS (low) */);            // sub_141065c60
     SKD_METHOD void ChangeSize(float stepScale /* src: GUESS (medium) */);              // sub_141065d20
@@ -192,7 +192,7 @@ struct bhkCharacterController : public NiRefObject {
     SKD_METHOD void UpdateDistanceToTarget(float* pos /* src: GUESS (medium) */, float* obj /* src: GUESS (medium) */); // sub_141064c90
     SKD_METHOD void AdjustLinkedBlockZOffset(float delta /* src: GUESS (low) */); // sub_1410646d0
     SKD_METHOD void SyncSubobjectActiveState(bool flag /* src: GUESS (medium) */); // sub_141064c30
-    SKD_METHOD bhkRefObject* GetGrabbedObjectHandle();  // sub_141066160
+    SKD_METHOD bhkRefObject* GetSupportBody();  // sub_141066160
     SKD_METHOD void* fk01_GetChildNodeOfHolder();       // sub_1410661d0
     SKD_METHOD long long ReleaseHavokObject();          // sub_141066240
     static SKD_METHOD bool CheckLayerPenetration(unsigned type); // sub_1410687b0

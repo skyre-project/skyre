@@ -29,7 +29,7 @@ struct alignas(16) StateBlock {
 
 extern "C" StateBlock DAT_1420cff80;
 
-extern "C" void sub_14101d400(void* ctx /* src: GUESS (low) */, void* out70 /* src: GUESS (low) */, void* outB0 /* src: GUESS (low) */, void* outF0 /* src: GUESS (low) */, const void* vecA /* src: GUESS (low) */, const void* vecB /* src: GUESS (low) */, const void* vecC /* src: GUESS (low) */, void* extra /* src: GUESS (low) */);
+extern "C" void BSGraphics_State_CalculateCameraViewProj(void* ctx /* src: GUESS (low) */, void* out70 /* src: GUESS (low) */, void* outB0 /* src: GUESS (low) */, void* outF0 /* src: GUESS (low) */, const void* vecA /* src: GUESS (low) */, const void* vecB /* src: GUESS (low) */, const void* vecC /* src: GUESS (low) */, void* extra /* src: GUESS (low) */);  // 14101d400
 
 extern "C" void sub_14101c720(
     Opaque_14101c720_ctx* ctx /* src: GUESS (low) */,
@@ -61,7 +61,7 @@ extern "C" void sub_14101c720(
     __m128 vecA_x = _mm_load_ss(&vecA[0]);  // src: GUESS (medium) (component of vecA)
     patched.vecs[2] = _mm_unpacklo_ps(_mm_unpacklo_ps(vecA_x, vecA_z), _mm_unpacklo_ps(vecA_y, _mm_setzero_ps()));
 
-    sub_14101d400(ctx, patched.buf70, patched.bufb0, patched.buff0, vecA, vecB, vecC, extra);
+    BSGraphics_State_CalculateCameraViewProj(ctx, patched.buf70, patched.bufb0, patched.buff0, vecA, vecB, vecC, extra);
 
     g_NiParticles_BuildBillboardQuads_float = patched;
     _ReadWriteBarrier();

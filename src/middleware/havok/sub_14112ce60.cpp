@@ -44,7 +44,7 @@ static __forceinline int ClampToByte(int value) {
 
 extern "C" float hkMath_TruncateToFloat(float x);  // 140aabc70
 extern "C" unsigned int hkMath_hkFloatToInt(float a1);  // 140aabd30
-extern "C" int sub_140aabde0(float value);
+extern "C" int hkMath_hkToIntFast(float value);  // 140aabde0
 
 extern "C" void sub_14112ce60(Struct_14112ce60_assembler* self /* src: GUESS (high) */, Struct_14112ce60_node* node /* src: GUESS (high) */,
                               Struct_14112ce60_info* info /* src: GUESS (high) */, int* rightMin /* src: GUESS (medium) */,
@@ -109,8 +109,8 @@ extern "C" void sub_14112ce60(Struct_14112ce60_assembler* self /* src: GUESS (hi
         high += shiftUp;
     }
 
-    const int lowCell = sub_140aabde0((float)(weight * low));
-    const int highCell = sub_140aabde0((float)(weight * high)) + 1;
+    const int lowCell = hkMath_hkToIntFast((float)(weight * low));
+    const int highCell = hkMath_hkToIntFast((float)(weight * high)) + 1;
     *leftMax = ClampToByte(lowCell);
     *rightMin = ClampToByte(highCell);
 }

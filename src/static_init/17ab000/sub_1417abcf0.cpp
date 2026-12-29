@@ -23,7 +23,7 @@ extern "C" char DAT_143258bc8[];
 extern "C" void* DAT_143258bd0;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void* UIMessageQueue_PopMessage(void* lock);  // 140992a70
+extern "C" void* ConsoleCommandQueue_Pop(void* lock);  // 140992a70
 extern "C" long long FreeCircularListNodes(void* slot);  // 140992cc0
 
 namespace {
@@ -63,7 +63,7 @@ extern "C" long long sub_1417abcf0() {
                 ReleaseRec(v1);
             if (isEmpty)
                 break;
-            UIMessageQueueNode* message = (UIMessageQueueNode*)UIMessageQueue_PopMessage((void*)g_FlushDeferredReleaseQueue_data);
+            UIMessageQueueNode* message = (UIMessageQueueNode*)ConsoleCommandQueue_Pop((void*)g_FlushDeferredReleaseQueue_data);
             if (message) {
                 Struct_1417abcf0_c* c = (Struct_1417abcf0_c*)*(void**)&message->next;
                 if (c) {

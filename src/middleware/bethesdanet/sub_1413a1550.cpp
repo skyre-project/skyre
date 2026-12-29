@@ -23,12 +23,12 @@ static_assert(sizeof(Struct_1413a1550_v0) == 0x5640, "Struct_1413a1550_v0 layout
 
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* crt_memset(void* d, int c, size_t n);  // 1415a97f8
-extern "C" void sub_1412a1310(void* self);
+extern "C" void bnet_Catalog_Bundle_ctor(void* self);  // 1412a1310
 
 extern "C" void* sub_1413a1550() {
     Struct_1413a1550_v0* v0 = (Struct_1413a1550_v0*)g_bnet_ModDetails_dtor_pItem(0x5660);
     crt_memset(v0, 0, 0x5660);
-    sub_1412a1310(v0);
+    bnet_Catalog_Bundle_ctor(v0);
     v0->unk5618 = 0;
     v0->unk5620 = 0;
     v0->unk5628 = 0;

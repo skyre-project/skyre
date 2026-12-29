@@ -10,8 +10,8 @@ extern "C" void dtor_140ce0970(char* a);
 extern "C" void* const* MovementPathManagerArbiter_GetStaticName(void);  // 1411d34e0
 extern "C" void* const* MovementPlannerArbiter_GetSingleton(void);  // 141224a00
 extern "C" void* const* MovementAgentPathFollowerVirtual_GetPathFollowerName(void);  // 141229ed0
-extern "C" unsigned int sub_1407a2010(void* self, void* key);
-extern "C" unsigned int sub_1407a20d0(void* self, void* key);
+extern "C" unsigned int BSTArray_Add_a2010(void* self, void* key);  // 1407a2010
+extern "C" unsigned int BSTArray_Add_a20d0(void* self, void* key);  // 1407a20d0
 extern "C" char DAT_143350a10[];
 extern "C" char DAT_14192f2f8[];
 extern "C" void* DAT_143242340;
@@ -69,15 +69,15 @@ struct Obj {
             ActiveSetForMotionDrivenLandLowA_pInstance = 0;
         {
             Key k(MovementPathManagerArbiter_GetStaticName());
-            sub_1407a2010(this, &k);
+            BSTArray_Add_a2010(this, &k);
         }
         {
             Key k(MovementPlannerArbiter_GetSingleton());
-            sub_1407a2010(this, &k);
+            BSTArray_Add_a2010(this, &k);
         }
         {
             Key k(MovementAgentPathFollowerVirtual_GetPathFollowerName());
-            sub_1407a20d0(&b, &k);
+            BSTArray_Add_a20d0(&b, &k);
         }
     }
 };

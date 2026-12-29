@@ -36,8 +36,8 @@ struct Struct_140e53920_owner {
 static_assert(sizeof(Struct_140e53920_owner) == 0x18, "Struct_140e53920_owner layout");
 }
 extern "C" char* Scaleform_Render_Text_DocView_CreateHighlighterManager(void* p);  // 140e48c80
-extern "C" BSScaleformMovieLoadRecord* sub_140e76f30(void* p, int idx);
-extern "C" void sub_140e503d0(void* p);
+extern "C" BSScaleformMovieLoadRecord* Scaleform_Render_Text_Highlighter_GetHighlighterPtr(void* p, int idx);  // 140e76f30
+extern "C" void GFxTextDocView_InvalidateHighlighter(void* p);  // 140e503d0
 extern "C" void GParagraph_Clear(void* p);  // 140e3ce20
 extern "C" void GFxTextParagraph_SetText(GFxTextParagraph* self, GFxTextAllocator* p2, void* p3, unsigned long long p4);  // 140e45e90
 extern "C" void TextContainer_SetFormatForRange(void* self, void* p2, const void* p3, unsigned long long p4, unsigned long long p5);  // 140e46150
@@ -55,10 +55,10 @@ extern "C" void sub_140e53920(Struct_140d90240* self /* src: GUESS (high) */, un
         unsigned int* indexPtr = &((Struct_140e53920_self*)self)->unkD0;  // src: GUESS (medium) per-entry index array
         do {
             // Look up each indexed record and zero its two qwords
-            BSScaleformMovieLoadRecord* record = sub_140e76f30(loadedObject, *indexPtr);  // src: GUESS (low)
+            BSScaleformMovieLoadRecord* record = Scaleform_Render_Text_Highlighter_GetHighlighterPtr(loadedObject, *indexPtr);  // src: GUESS (low)
             record->movieHandle = 0;
             record->movieName = 0;
-            sub_140e503d0(((Struct_140e53920_unk18*)self->unk18)->unk10);
+            GFxTextDocView_InvalidateHighlighter(((Struct_140e53920_unk18*)self->unk18)->unk10);
             ++indexPtr;
             ++i;
         } while (i < (unsigned char)self->unkF8);

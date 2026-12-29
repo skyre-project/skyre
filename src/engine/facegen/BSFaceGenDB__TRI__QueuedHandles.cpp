@@ -80,13 +80,13 @@ struct Entry;
 struct Table;
 struct Key;
 extern "C" void* BSResource_EntryDB_GetOrCreateEntry_2bbb0(void* t, const void* key);  // 14042bbb0
-extern "C" void sub_14042ee60(void* base, void* val, unsigned int param3);
+extern "C" void BSResource_EntryQueue_Push_2ee60(void* base, void* val, unsigned int param3);  // 14042ee60
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" char* BSResource_PrepareName(void* dst, unsigned long long size, const char* a, const void* b);  // 140ecdeb0
 extern "C" void* BSResource_ID_ctor(void* self, const void* arg);  // 140ed3e80
 extern "C" void sub_14042bf50(void* self, void* slot, bool flag, void* arg);
-extern "C" int sub_14042fe60(char* self, char* buf, void* r, long long* out, unsigned int flag, void* a3);
+extern "C" int BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_RequestEntry(char* self, char* buf, void* r, long long* out, unsigned int flag, void* a3);  // 14042fe60
 extern "C" char* BSFaceGenUtils_GetAsTRIFile(void* dst, const char* src);  // 14043d130
 extern "C" char* DAT_1431e1180;
 extern "C" void* DAT_142079500;
@@ -147,8 +147,8 @@ static_assert(sizeof(Struct_14042bf50_elem) == 0x10, "Struct_14042bf50_elem layo
 struct IAllocatorFunctor;
 extern "C" char DAT_1417ff7a0[];
 extern "C" char DAT_1417e1408[];
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
-extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 // 140eb1100
 namespace {
 struct AllocFunctor {
@@ -217,7 +217,7 @@ long long BSFaceGenDB__TRI__QueuedHandles::AddRequest(TESModel* model /* src: GU
     key = (Struct_140ec9c20*)BSResource_ID_ctor(keyBuf, pathBuf);
     res = (long long)BSResource_EntryDB_GetOrCreateEntry_2bbb0(&mgr->unk110, key);  // src: GUESS (low)
     if (res) {
-        res = sub_14042fe60((char*)&mgr->unkD0, pathBuf, (void*)res, (long long*)&cachedRef, (unsigned int)(unsigned char)flagBits, arg);  // src: GUESS (low)
+        res = BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_RequestEntry((char*)&mgr->unkD0, pathBuf, (void*)res, (long long*)&cachedRef, (unsigned int)(unsigned char)flagBits, arg);  // src: GUESS (low)
         if ((int)res == 6) {
             ((void (*)(void))BSResource_IEntryDB_QRequestQueuedCB_instance)();
             BSFixedString_ctor_b0f90(tmpStr1, pathBuf);
@@ -246,7 +246,7 @@ long long BSFaceGenDB__TRI__QueuedHandles::AddRequest(TESModel* model /* src: GU
             }
             refCount = _InterlockedCompareExchange((volatile long*)&cachedRef->unk0C, 0x40000000, 0x30000001);
         } while (refCount != 0x30000001u);
-        sub_14042ee60(&owner->unk1F8, cachedRef, owner->unk228 + 1);
+        BSResource_EntryQueue_Push_2ee60(&owner->unk1F8, cachedRef, owner->unk228 + 1);
     }
     return res;  // src: GUESS (low)
 }
@@ -303,7 +303,7 @@ void BSFaceGenDB__TRI__QueuedHandles::AddTRIEntry(void* slot__p, bool flag /* sr
                 continue;
             }
             Struct_14042bf50_mgr* mgr = (Struct_14042bf50_mgr*)g_BSResource_EntryDB_BSFaceGenDB_pInstance;  // src: GUESS (medium)
-            sub_14042ee60(&mgr->unk1F8, (char*)entry, ((Struct_14042bf50_unk1F8*)(((Struct_14042bf50_mgr_2*)mgr)->unk1F8))->unk30 + 1);
+            BSResource_EntryQueue_Push_2ee60(&mgr->unk1F8, (char*)entry, ((Struct_14042bf50_unk1F8*)(((Struct_14042bf50_mgr_2*)mgr)->unk1F8))->unk30 + 1);
             break;
         }
         long old = _InterlockedCompareExchange(rc, cur - 1, cur);  // src: GUESS (low)

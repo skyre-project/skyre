@@ -68,7 +68,7 @@ extern "C" char DAT_141b211e0[];  // FunctionImpl<...>::CopyableCallable<lambda>
 extern "C" char vtbl_141b1ca78[];  // bnet::Callback<...> of the lambda
 
 extern "C" void* bnet_StepsOperation_ctor(void* self);  // 1413a4710: constructor of the base
-extern "C" void** sub_141390450(void** operation);  // constructor of the operation
+extern "C" void** bnet_Subscription_ctor(void** operation);  // 141390450: constructor of the operation
 extern "C" size_t wcslen16(const char* text);  // 14128ebf0: strlen
 extern "C" void FixedString_127_Assign_Wide(bnet::FixedString<128>* self, const char* text, size_t length);  // 14146c680: Append
 extern "C" void DestroyObject_86c00(void* callable);  // 141486c00: destroys the lambda in its buffer
@@ -81,7 +81,7 @@ extern "C" Request* sub_141480d70(Request* memory /* src: GUESS (high) */, Opaqu
                                   void** runner /* src: GUESS (high) */, const Callback* callback /* src: GUESS (high) */) {
     Request* const self = memory;  // src: GUESS (high)
     bnet_StepsOperation_ctor(self);
-    sub_141390450((void**)&self->operationVtbl);
+    bnet_Subscription_ctor((void**)&self->operationVtbl);
     self->vtbl = DAT_141b20af0;
     self->vtbl18 = DAT_141b20b40;
     self->operationVtbl = DAT_141b20b50;

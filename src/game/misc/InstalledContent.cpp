@@ -102,20 +102,20 @@ extern "C" char DAT_141b58020[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_141905778[];
-extern "C" void FreeBlockAndNull(void* pp);
-extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);
-extern "C" unsigned int BSTArray_AppendStringSlot(void* arr, const void* src);
-extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);
-extern "C" unsigned int sub_14058f0e0(void* self, void* rec);
-extern "C" void* sub_1406041b0(void* a1, const char* a2);
+extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
+extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
+extern "C" unsigned int BSTArray_AppendStringSlot(void* arr, const void* src);  // 1401447d0
+extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
+extern "C" unsigned int BSTArray_BSPlatform_ContentId_push_back(void* self, void* rec);  // 14058f0e0
+extern "C" void* GetCreationClubContentId(void* a1, const char* a2);  // 1406041b0
 extern "C" char sub_140a68d10(void* a1, void* a2);
-extern "C" long long sub_140a69070(void* a1, void* a2);
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
-extern "C" bool BSPlatform_BSBethesdaPlatform_IsAvailable(void* self);
+extern "C" long long IsContentEnabled(void* a1, void* a2);  // 140a69070
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" bool BSPlatform_BSBethesdaPlatform_IsAvailable(void* self);  // 141252f90
 extern "C" long long sub_141256d90(void* self, void* arr1, void* arr2, char flag, void* cb);
-extern "C" void BSPlatform_ContentId_dtor(void* self);
-extern "C" char* BSPlatform_ContentId_GetText(void* a);
-extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(void* rec);
+extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
+extern "C" char* BSPlatform_ContentId_GetText(void* a);  // 14125b070
+extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(void* rec);  // 14125b1d0
 // 14125b1d0
 namespace {
 
@@ -305,7 +305,7 @@ void InstalledContent::CollectAndDispatchRecords() {
             Rec* found = (Rec*)BSPlatform_ContentId_ContentId_Copy(&localRec, &entry->unk10);  // src: GUESS (medium)
             if (BSPlatform_ContentId_IsSet_AndRelease(found)) {
                 BSPlatform_ContentId_ContentId_Copy(&slot.rec, &entry->unk10);
-                matched = (char)sub_140a69070(g_Main_Init_ptr, &slot.rec) != 0;
+                matched = (char)IsContentEnabled(g_Main_Init_ptr, &slot.rec) != 0;
             } else {
                 matched = sub_140a68d10(g_Main_Init_ptr, *(void**)entry) != 0;
             }
@@ -319,7 +319,7 @@ void InstalledContent::CollectAndDispatchRecords() {
                                     (const char*)entry->unk18, (const char*)entry->unk28);
             new (&slot.rec) RecWrap(localRec);
             if (BSPlatform_ContentId_IsSet_AndRelease(&slot.rec)) {
-                sub_14058f0e0(&recList, &localRec);
+                BSTArray_BSPlatform_ContentId_push_back(&recList, &localRec);
             } else {
                 BSTArray_AppendStringSlot(&strList, *(void**)entry);
             }
@@ -345,7 +345,7 @@ void InstalledContent::CollectAndDispatchRecords() {
                 new (slotPtr) RecWrap(localRec);
             }
         } else {
-            Rec* source = (Rec*)sub_1406041b0(&slot.rec, *(const char**)entry);  // src: GUESS (medium)
+            Rec* source = (Rec*)GetCreationClubContentId(&slot.rec, *(const char**)entry);  // src: GUESS (medium)
             localRec.f0 = source->f0;
             localRec.f4 = source->f4;
             BSString_Set_0d710(&localRec.s1, source->s1.data ? source->s1.data : str_Empty_19, 0);

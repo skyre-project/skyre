@@ -1,4 +1,4 @@
-// name: bnet::CallbackParams::CallbackParams_AcceptDocuments  // src: GUESS (confidence: low) (init object header/tail fields, call sub-object init at +0x20, return this)
+// name: bnet::CallbackParams<bnet::UniquePtr<>,bnet::Legal::AcceptDocumentsStatus>::CallbackParams  // src: GUESS (confidence: high) (sets up the empty answer and six document states inside the AcceptDocumentsStatus callbacks, class from RTTI)
 // sub_1412ab870: init object header/tail fields, call sub-object init at +0x20, return this
 
 namespace {

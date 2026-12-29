@@ -34,7 +34,7 @@ struct SP {
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" Buf* FixedString_Append_8b8d0(Buf* self, const char* s);  // 14128b8d0
-extern "C" long long sub_1412f6200(void);
+extern "C" long long bnet_Telemetry_GetPlatformId(void);  // 1412f6200
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
 extern "C" char* sub_1412fc9e0(char* a);
@@ -47,7 +47,7 @@ extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 1413050d0
 extern "C" const char* bnet_User_GetText_Locked_051c0(void* a1);  // 1413051c0
-extern "C" void* sub_141305620(char* a1);
+extern "C" void* bnet_User_GetPersistentUuid(char* a1);  // 141305620
 extern "C" bool std_shared_ptr_ReleaseAndTest(SP* p);  // 141305bc0
 extern "C" void bnet_Telemetry_WideToJsonText(void* a1, const void* a2, int a3);  // 141327ae0
 extern "C" void* bnet_FailOperation_27fe0(void* a1, void* a2);  // 141327fe0
@@ -172,13 +172,13 @@ extern "C" void* sub_14132a7c0(void* a1, unsigned long long a2, const char** a3,
         return a1;
     }
 
-    const char* uuid = (const char*)sub_141305620((char*)sp.val.ptr);
+    const char* uuid = (const char*)bnet_User_GetPersistentUuid((char*)sp.val.ptr);
     const char* buid = bnet_User_GetText_Locked_051c0(sp.val.ptr);
 
     JsonBuilder jb;
     JsonWriter_BeginObject((char*)&jb);
 
-    int platId = sub_1412f6200();
+    int platId = bnet_Telemetry_GetPlatformId();
     bnet_Telemetry_WideToJsonText(&jb, str_platformId, platId);
 
     Struct_14132a7c0_ctx* ctx = (Struct_14132a7c0_ctx*)*(unsigned long long*)(bnet_GetGlobalContext() + 0x1a70);

@@ -1,4 +1,4 @@
-// name: hkpConvexSeparation::tryDirection  // src: GUESS (confidence: low) (supporting points of two convex shapes along a direction, kept if their distance is greater than the best so far)
+// name: hkpCvxCvxDistByHeuristicSamplingPerformSample  // src: GUESS (confidence: high) (supporting points of two convex shapes along a direction, kept if farther apart than the sample)
 // Measures how far two convex shapes are apart along one direction, from the point of each shape that reaches farthest
 // towards the other one. A greater distance than the best so far replaces it.
 #include "havok_simd.h"

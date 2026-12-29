@@ -1,4 +1,4 @@
-// name: BSTEventSource<PositionPlayerEvent>::RegisterSink  // src: FO4_PDB (?RegisterSink@?$BSTEventSource@UPositionPlayerEvent@@@@QEAAXPEAV?$BSTEventSink@UPositionPlayerEvent@@@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 10.3, 6.7 above the next one)
+// name: BSTEventSource<PositionPlayerEvent>::RegisterSink  // src: GUESS (confidence: high) (Locked add to sinks or pending registers, drops pending unregister; callers pass the player's PositionPlayerEvent source)
 // Lock-guarded pointer-list removal: scans arrays at +0x18/+0x28 or +0 and +0x10, erases key from list at +0x30/+0x40, releases lock at +0x48.
 #include "types/BSTEventSink.h"
 #include "types/BSTEventSource.h"

@@ -1,4 +1,4 @@
-// name: BSPlatform::BSBethesdaPlatform::StartContentRequest  // src: GUESS (confidence: low) (passes content and function on to the service at +c8)
+// name: BSPlatform::BSBethesdaPlatform::RequestContentDetails  // src: GUESS (confidence: medium) (when enabled, passes copies of content id and callback to UserContentManager::RequestDetailsFromAll, returns the operation id)
 // Starts an operation on some content and returns its number. Content and function are passed by value.
 #include "bs_bethesda_platform.h"
 

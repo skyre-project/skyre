@@ -103,7 +103,7 @@ extern "C" __int64 ItemList_GetSelectedItem(char* a1);  // 140905290
 extern "C" void BSTEventSource_SendEvent_054c0(char* a1, void* a2);  // 1409054c0
 extern "C" char* InventoryMenuEventSource_GetSingleton();  // 140905840
 extern "C" void ItemList_FillItemReference(void* a1, void* a2);  // 140940270
-extern "C" void* sub_140941290(void* a1, unsigned int a2, unsigned int a3);
+extern "C" void* InventoryListUtils_GetTransferExtra(void* a1, unsigned int a2, unsigned int a3);  // 140941290
 extern "C" void SendUIMessage_SendInventoryUpdateMessage(char* a, void* b);  // 14098dea0
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 
@@ -213,7 +213,7 @@ extern "C" void sub_1409014e0(FxDelegateArgs* self) {
         char* player2 = g_pPlayer;
         char* form = (char*)entry->object;
         Struct_1409014e0_vtbl2* vtbl2 = (Struct_1409014e0_vtbl2*)*(void***)player2;
-        void* extra = sub_140941290(entry, v37, 0);
+        void* extra = InventoryListUtils_GetTransferExtra(entry, v37, 0);
         unsigned int outHandle = 0;
         (*(void (**)(char*, unsigned int*, char*, unsigned int, int, void*, char*, void*, void*))vtbl2->unk2B0)(
             player2, &outHandle, form, v37, 2, extra, target, nullptr, nullptr);

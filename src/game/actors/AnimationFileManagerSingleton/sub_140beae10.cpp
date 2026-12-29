@@ -1,7 +1,7 @@
 // name: clib::BSTArray<LoadedAnimation>::Clear  // src: GUESS (confidence: low) (frees each element's pointer at +8, resets size, then calls two teardown helpers)
 #include "types/_nested.h"
 
-extern "C" void sub_140bebc80(void* p) throw(...);  // LoadedAnimation::Release
+extern "C" void BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(void* p) throw(...);  // 140bebc80: LoadedAnimation::Release
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder) throw(...);  // 140ce0ed0: BSTArrayBase::FreeBuffer
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
@@ -11,7 +11,7 @@ namespace {
 struct Entry_140beae10 {
     unsigned char unk00[0x8];  // 00
     void* record;              // 08
-    ~Entry_140beae10() { sub_140bebc80(record); }
+    ~Entry_140beae10() { BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(record); }
 };
 static_assert(sizeof(Entry_140beae10) == 0x10, "Entry_140beae10 size");
 

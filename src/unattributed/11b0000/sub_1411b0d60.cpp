@@ -1,4 +1,4 @@
-// name: TreeLowerBoundSearch  // src: GUESS (confidence: low) (crit-bit style descent on sign bit of shifted key; returns smallest node key >= search key)
+// name: GRadixTree<GHeapDualTNode,GHeapAllocLite::SizeAccessor>::FindGrEq  // src: GUESS (confidence: high) (radix tree search for the smallest size not below the key; pullBest uses it on SizeTree)
 #include "skd_ints.h"
 
 namespace {

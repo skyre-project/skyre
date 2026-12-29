@@ -116,7 +116,7 @@ extern "C" void bnet_Optional_FixedString_Optional_Copy(Struct_14126cf30_part* s
 extern "C" void FixedString_FixedString_Copy_631a0(Struct_14126cf30_link* self, const Struct_14126cf30_link* other);  // 1412631a0
 extern "C" void bnet_FixedVector_FixedVector_Copy_6be10(Struct_14126cf30_texts* self, const Struct_14126cf30_texts* other);  // 14126be10
 extern "C" void bnet_FixedVector_FixedVector_Copy_6be60(Struct_14126cf30_types* self, const Struct_14126cf30_types* other);  // 14126be60
-extern "C" void sub_14126d710(Struct_14126cf30_entry* self, const Struct_14126cf30_entry* other);
+extern "C" void bnet_Mods_MediaInfo_ctor_6d710(Struct_14126cf30_entry* self, const Struct_14126cf30_entry* other);  // 14126d710
 extern "C" void FixedString_FixedString_Copy_6ba30(Struct_14126cf30_block* self, const Struct_14126cf30_block* other);  // 14126ba30
 extern "C" void FullObj_ctor(Struct_14126cf30_platform* self, const Struct_14126cf30_platform* other);  // 141263680
 
@@ -196,7 +196,7 @@ extern "C" ModRecord* sub_14126cf30(ModRecord* self, const ModRecord* other) {
     CopyVector(&self->unk918, &other->unk918, std_vector_ctor_6c120, bnet_FixedVector_clear_74520, std_vector_assign_0xA0, FixedString_FixedString_Copy_631a0);
     bnet_FixedVector_FixedVector_Copy_6be10(&self->unkBB8, &other->unkBB8);
     bnet_FixedVector_FixedVector_Copy_6be60(&self->unkD58, &other->unkD58);
-    sub_14126d710(&self->unkDC0, &other->unkDC0);
+    bnet_Mods_MediaInfo_ctor_6d710(&self->unkDC0, &other->unkDC0);
     self->unk1368 = other->unk1368;
     self->unk1370 = other->unk1370;
     FixedString_FixedString_Copy_6ba30(&self->unk1378, &other->unk1378);

@@ -1,4 +1,4 @@
-// name: BSQueuedResourceCollection::PushDeferredJob  // src: GUESS (confidence: low) (spin-locks a word, writes value at cursor, advances cursor; sibling of ProcessDeferredJobs)
+// name: BSResource::EntryQueue::PushList  // src: GUESS (confidence: medium) (locks one of eight queues and appends a ready-made chain by its head and tail; callers requeue waiting notifies)
 // sub_140ecde40: single-slot spin-locked append. Lock word at param_1+0,
 // cursor pointer at +0x10. Stores param_2 at *cursor and resets cursor to param_3.
 #include <intrin.h>

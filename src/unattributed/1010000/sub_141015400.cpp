@@ -1,4 +1,4 @@
-// name: CopyAssign1C  // src: GUESS (confidence: low) (plain 0x1C-byte struct copy with no class context; only a caller hint from Renderer::Begin)
+// name: BSGraphics::RenderTargetManager::SetFrameBufferProperties  // src: GUESS (confidence: medium) (stores the 0x1C-byte size and format description in slot 0; swap chain creation and Begin call it)
 // The properties of the frame buffer are the first entry of the render target manager.
 #include "types/BSGraphics__RenderTargetProperties.h"
 

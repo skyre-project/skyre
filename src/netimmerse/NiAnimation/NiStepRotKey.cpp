@@ -12,14 +12,14 @@
 #include <string.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
-extern "C" void NiRotKey_LoadBinary(void* elem, BSStream* a1);
-extern "C" void sub_140f93c20(void* p);
-extern "C" void EmptyFunction_93c50(void* p);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
+extern "C" void NiRotKey_LoadBinary(void* elem, BSStream* a1);  // 140f6f530
+extern "C" void NiStepRotKey_ctor(void* p);  // 140f93c20
+extern "C" void EmptyFunction_93c50(void* p);  // 140f93c50
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" long long NiRotKey_SaveBinary(long long a1, long long a2);
+extern "C" long long NiRotKey_SaveBinary(long long a1, long long a2);  // 140f6f580
 namespace {
 // Struct_140f93a00_newArr_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f93a00_newArr_el {
@@ -28,10 +28,10 @@ struct Struct_140f93a00_newArr_el {
 };
 static_assert(sizeof(Struct_140f93a00_newArr_el) == 0x14, "Struct_140f93a00_newArr_el layout");
 }
-extern "C" bool NiAnimationKey_OkayToInsert(float a1, void* a2, unsigned int a3, void* a4, unsigned char a5);
-extern "C" void NiRotKey_FillDerivedVals(void* a1, unsigned int a2, unsigned char a3);
-extern "C" void* NiRotKey_GenInterpDefault(void* a1, float a2, char* a3, int a4, unsigned a5, unsigned char a6);
-extern "C" void operator_delete_array_sized(__int64 aw1);
+extern "C" bool NiAnimationKey_OkayToInsert(float a1, void* a2, unsigned int a3, void* a4, unsigned char a5);  // 140f60810
+extern "C" void NiRotKey_FillDerivedVals(void* a1, unsigned int a2, unsigned char a3);  // 140f6f670
+extern "C" void* NiRotKey_GenInterpDefault(void* a1, float a2, char* a3, int a4, unsigned a5, unsigned char a6);  // 140f6fa90
+extern "C" void operator_delete_array_sized(__int64 aw1);  // 1415a7f50
 // 1415a7f50
 namespace {
 // 16-byte value payload of an element
@@ -43,7 +43,7 @@ struct Val16 {
 struct Elem20 {
     float t;  // src: GUESS (medium)
     Val16 v;  // src: GUESS (medium)
-    Elem20() { ((char* (*)(char* a1))sub_140f93c20)((char*)this); }
+    Elem20() { ((char* (*)(char* a1))NiStepRotKey_ctor)((char*)this); }
     ~Elem20() { EmptyFunction_93c50(this); }
     static void* operator new[](size_t sz) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -77,7 +77,7 @@ unsigned long long* NiStepRotKey::CreateFromStream(BSStream* initCtx /* src: GUE
     if (header) {
         *header = n;
         array = header + 1;
-        EHVectorConstructorIterator(array, 0x14, n, sub_140f93c20, EmptyFunction_93c50);  // src: GUESS (low)
+        EHVectorConstructorIterator(array, 0x14, n, NiStepRotKey_ctor, EmptyFunction_93c50);  // src: GUESS (low)
     } else {
         array = nullptr;
     }
@@ -133,7 +133,7 @@ unsigned long long* NiStepRotKey::CreateArray(unsigned int count /* src: GUESS (
             return nullptr;
         *block = count64;
         unsigned long long* elements = block + 1;  // src: GUESS (medium)
-        EHVectorConstructorIterator(block + 1, 0x14, count64, sub_140f93c20, EmptyFunction_93c50);
+        EHVectorConstructorIterator(block + 1, 0x14, count64, NiStepRotKey_ctor, EmptyFunction_93c50);
         return elements;  // src: GUESS (low)
     } catch (...) {
         throw;

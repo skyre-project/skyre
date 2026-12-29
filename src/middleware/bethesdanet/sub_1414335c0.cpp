@@ -26,8 +26,8 @@ struct Operation {
 static_assert(offsetof(Operation, lock) == 0x190, "Operation layout");
 
 extern "C" Answer* FixedString_FixedString_Move_0c6e0(Answer* self, Answer* other);  // 14130c6e0: move constructor
-extern "C" bool sub_141433430(Operation* self);  // the session still exists
-extern "C" void sub_1414250e0(void* results, int step, long long error, const bnet::HttpResponseInfo* response);  // stores a step's result
+extern "C" bool bnet_SessionSteps_HasSession(Operation* self);  // 141433430: the session still exists
+extern "C" void bnet_SetStepResult(void* results, int step, long long error, const bnet::HttpResponseInfo* response);  // 1414250e0: stores a step's result
 extern "C" msvc::SharedPointer* bnet_unknown_GetShared(void* weakPointer, msvc::SharedPointer* result);  // 141305a60: std::weak_ptr::lock
 extern "C" void MoveStringUnderLock(void* session, const Answer* answer);  // 1413091c0
 
@@ -45,8 +45,8 @@ struct Parameter : Result {  // the lambda takes the result by value
 static __forceinline void StoreResult(Operation* operation, const Result* result) {
     constexpr int kThirdStep = 2;
     bnet::WriteLock lock(operation->lock);
-    sub_141433430(operation);
-    sub_1414250e0(operation->state->results, kThirdStep, result->error, &result->response);
+    bnet_SessionSteps_HasSession(operation);
+    bnet_SetStepResult(operation->state->results, kThirdStep, result->error, &result->response);
     if (result->error == 0) {
         msvc::SharedPointer session;
         bnet_unknown_GetShared(operation->weakSession, &session);

@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_140186c10_first) == 0x10, "Struct_140186c10_first la
 extern "C" char DAT_1417ed550[];
 extern "C" char vtbl_1417ed550[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void sub_14018ec50(SayTopicOnceADayNode*, int);
+extern "C" void BSSimpleList_SayOnceTopicInfos_dtor(SayTopicOnceADayNode*, int);  // 14018ec50
 extern "C" char DAT_1417e5f20[];
 namespace {
 __forceinline void FreeObj16(void* p /* src: GUESS (high) (passed to the 0x10-byte free routine) */) {
@@ -126,7 +126,7 @@ void** ExtraSayTopicInfoOnceADay::Destruct() {
                 *nextSlot = 0;
                 SayTopicOnceADayNode* head = pairHead->next;  // src: GUESS (low) (detached node)
                 if (head)
-                    sub_14018ec50(head, 1);
+                    BSSimpleList_SayOnceTopicInfos_dtor(head, 1);
             }
             pairHead->item = 0;
             FreeObj16(pairHead);
@@ -176,7 +176,7 @@ ExtraSayTopicInfoOnceADay* ExtraSayTopicInfoOnceADay::DeletingDtor(unsigned int 
                 *nextPtr = 0;
                 node = list->next;
                 if (node)
-                    sub_14018ec50(node, 1);
+                    BSSimpleList_SayOnceTopicInfos_dtor(node, 1);
             }
             list->item = 0;
             ((FreeFn)operator_delete_sized)(list, 0x10);

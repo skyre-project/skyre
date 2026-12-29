@@ -176,7 +176,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* p);  // 140ce0f30
 extern "C" void BSShaderPropertyLightData_RemoveLight(void* self, BSLight* arg);  // 141569260
-extern "C" void sub_141578890(void* p);
+extern "C" void NiTListBase_RemoveAll(void* p);  // 141578890
 extern "C" void BSLight_dtor_787b0(void* p);  // 1415787b0
 #define CALL1(x) try { x; } catch (...) { throw; }
 #define DROP_ARRAY(OFF) do {     char* m = self + (OFF);     if (*(void**)m) {         CALL1(BSTArrayHeapAllocator_Deallocate(m));         ((clib::BSTArray<void>*)m)->size = 0;     } } while (0)
@@ -389,7 +389,7 @@ void BSLight::Destruct() {
                 CALL1(BSShaderPropertyLightData_RemoveLight(notifyTarget, self_));
         }
     }
-    CALL1(sub_141578890(&((BSLight*)self)->geomList));
+    CALL1(NiTListBase_RemoveAll(&((BSLight*)self)->geomList));
     NiLight* refA = self_->light;  // src: GUESS (low) refcounted member
     if (refA) {
         self_->light = nullptr;
@@ -568,7 +568,7 @@ void BSLight::RemoveAllGeometry() {
       if (handle != 0) BSShaderPropertyLightData_RemoveLight((void*)handle, this);
     }
   }
-  sub_141578890(&this->geomList);  // clear the list head after flushing
+  NiTListBase_RemoveAll(&this->geomList);  // clear the list head after flushing
 }
 
 // sub_1415768e0  name: BSLight::BoundWithinLightRadius  // src: LE_MAP (?BoundWithinLightRadius@BSLight@@QAE_NABVNiBound@@PAVNiLight@@M@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -924,7 +924,7 @@ long long BSLight::Destruct_1415787b0() {
                 refCounted->DeleteThis();
         }
         ((void (*)(void* block, unsigned long long size))operator_delete_sized)(holder, 0x18);
-        return ((long long (*)(void* a1))sub_141578890)(self);
+        return ((long long (*)(void* a1))NiTListBase_RemoveAll)(self);
     } catch (...) {
         throw;
     }
@@ -935,7 +935,7 @@ long long BSLight::Destruct_1415787b0() {
 long long BSLight::ClearNodeList() {
     SKD_FN(141578820);
   try {
-    return ((long long (*)(void* p))sub_141578890)(this);
+    return ((long long (*)(void* p))NiTListBase_RemoveAll)(this);
   } catch (...) {
     throw;
   }

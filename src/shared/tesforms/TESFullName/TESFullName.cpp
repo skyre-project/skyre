@@ -104,7 +104,7 @@ struct FullName : Base {
 extern "C" void BSFixedString_Release(void* p);  // 140eb1100
 extern "C" char vtbl_1417df548[];
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-extern "C" void* sub_14020d060(long long* out, const char* name);
+extern "C" void* BGSLocalizedString_ctor_0d060(long long* out, const char* name);  // 14020d060
 extern "C" void crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -201,7 +201,7 @@ void TESFullName::InitializeDataComponent() {
         crt_Init_thread_header(&TESNPC_InitializeData_guard);
         if (TESNPC_InitializeData_guard == -1) {
             // one-time init of the default name string, guarded by DAT_14219e558
-            sub_14020d060((long long*)g_BGSLocalizedString, str_Empty_19);
+            BGSLocalizedString_ctor_0d060((long long*)g_BGSLocalizedString, str_Empty_19);
             // register the teardown for the default string with atexit
             crt_atexit(BSFixedString_Release_On_3dc30);
             crt_Init_thread_footer(&TESNPC_InitializeData_guard);

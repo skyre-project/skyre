@@ -342,7 +342,7 @@ extern "C" void sub_1403ffb10(char* self, unsigned v);
 extern "C" void BSTempEffectParticle_Spawn_ae870(void* self, float a2, void* a3, void* src, void* a5, float a6, int a7, void* a8);  // 1404ae870
 extern "C" char BGSImpactManager_PlayImpactDataSounds(void* param_1, long long* param_2, void* param_3);  // 140642610
 extern "C" unsigned Actor_CalcRestrictions(long long* self, float v);  // 1406a5f80
-extern "C" void* sub_1406c9fa0(Actor* self, bool b);
+extern "C" void* Actor_GetWeaponPosition(Actor* self, bool b);  // 1406c9fa0
 extern "C" void BSTEventSource_Event_SendEvent_d1330(Source* src, void* evt);  // 1406d1330
 extern "C" unsigned long long AIProcess_GetEquippedLeftHand(char* a);  // 1406eb4a0
 extern "C" unsigned long long AIProcess_GetEquippedRightHand(char* a);  // 1406eb4b0
@@ -649,7 +649,7 @@ char* Actor::ObjectHit() {
                 AIProcess* proc2 = this->currentProcess;
                 if (proc2) {
                     float* fromPos = (float*)sub_1406f66f0((char*)proc2, r14_flag);
-                    float* toPos = (float*)sub_1406c9fa0(this, r14_flag);
+                    float* toPos = (float*)Actor_GetWeaponPosition(this, r14_flag);
                     float dz = toPos[2] - fromPos[2];
                     float dy = toPos[1] - fromPos[1];
                     dirX = toPos[0] - fromPos[0];

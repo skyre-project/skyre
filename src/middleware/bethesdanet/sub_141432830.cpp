@@ -50,9 +50,9 @@ extern "C" void DestroyObject_34920(void*** a);  // 141434920
 extern "C" void bnet_DestroyObject_34940(void*** a);  // 141434940
 extern "C" void bnet_DeleteObject_a6b50(void* p);  // 1413a6b50
 extern "C" void* bnet_DeleteObject_a6e10(void* p);  // 1413a6e10
-extern "C" long long* sub_1413056d0(void* self, void* out);
+extern "C" long long* std_shared_ptr_shared_ptr_FromAt8(void* self, void* out);  // 1413056d0
 extern "C" char* bnet_Account_AccountInfoRequest_ctor(char* a1, void* a2, void* a3);  // 1413addd0
-extern "C" void** sub_1413e55a0(void** out, void** target, void* arg);
+extern "C" void** bnet_MakeHttpTask(void** out, void** target, void* arg);  // 1413e55a0
 extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
 extern "C" unsigned char sub_1412fe120(char* a);
 extern "C" unsigned char sub_1412fe100(char* a);
@@ -120,7 +120,7 @@ extern "C" long long sub_141432830(Struct_141432830_a1* self /* src: GUESS (medi
         Pair pair;
         pair.obj = v6;
         pair.fn = (void (*)(void*))bnet_DeleteObject_a6b50;
-        long long* copy = sub_1413056d0(unk158, &o48);
+        long long* copy = std_shared_ptr_shared_ptr_FromAt8(unk158, &o48);
         char* memory = (char*)g_bnet_ModDetails_dtor_pItem(0x23040);
         long long v34[2];
         v34[0] = copy[0];
@@ -131,7 +131,7 @@ extern "C" long long sub_141432830(Struct_141432830_a1* self /* src: GUESS (medi
         v29.obj = bnet_Account_AccountInfoRequest_ctor(memory, v34, &pair);
         v29.fn = (void (*)(void*))bnet_DeleteObject_a6e10;
         Pair v36;
-        void** httpTask = sub_1413e55a0((void**)&v36, (void**)&v29, 0);
+        void** httpTask = bnet_MakeHttpTask((void**)&v36, (void**)&v29, 0);
         void* taskHolder[2];
         taskHolder[0] = httpTask[0];
         taskHolder[1] = httpTask[1];
@@ -173,7 +173,7 @@ extern "C" long long sub_141432830(Struct_141432830_a1* self /* src: GUESS (medi
                 Pair subscribeProxy;
                 unsigned long long subscribeOperation = sub_1413951a0(v16, (unsigned long long)&subscribeProxy, (unsigned long long)cbx);
                 Pair subscribeTask;
-                void** httpTaskPair = sub_1413e55a0((void**)&subscribeTask, (void**)subscribeOperation, 0);
+                void** httpTaskPair = bnet_MakeHttpTask((void**)&subscribeTask, (void**)subscribeOperation, 0);
                 void* subscribeHolder[2];
                 subscribeHolder[0] = httpTaskPair[0];
                 subscribeHolder[1] = httpTaskPair[1];

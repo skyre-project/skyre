@@ -55,7 +55,7 @@ struct Struct_14061a590_self {
 static_assert(sizeof(Struct_14061a590_self) == 0xC8, "Struct_14061a590_self layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
-extern "C" unsigned int sub_1406204c0(TESForm* self, unsigned int flags);
+extern "C" unsigned int BGSSaveLoadInitialData_GetInitialDataType_204c0(TESForm* self, unsigned int flags);  // 1406204c0
 extern "C" void Actor_InitPackageLocations_867d0(Actor* a, void* b);  // 1406867d0
 extern "C" unsigned int* BGSSaveLoadChangesMap_GetChangeFlags(void* self, void* out, unsigned int id);  // 140613330
 extern "C" char DAT_143223e18[];
@@ -81,7 +81,7 @@ void BGSSaveLoadGame::PerformQueuedInitPackageLocations() {
                         if (form->unkF8) {
                             unsigned flags;  // src: GUESS (low) (out param of sub_140613330)
                             BGSSaveLoadChangesMap_GetChangeFlags(*(char**)(*(char**)pSaveLoadGame + 0x330), &flags, form->unk14);
-                            if (!sub_1406204c0((TESForm*)ref, flags)) {
+                            if (!BGSSaveLoadInitialData_GetInitialDataType_204c0((TESForm*)ref, flags)) {
                                 Actor_InitPackageLocations_867d0((Actor*)ref, (char*)(unsigned char)1);
                             }
                         }

@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_141184240_unk10) == 0x28, "Struct_141184240_unk10 la
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
 extern "C" void GFxDrawTextManager_CheckFontStatesChange(char* self);  // 141180f60
 extern "C" void GFxDrawText_ProcessImageTags(void* a, void* b, void* c);  // 141182f20
-extern "C" unsigned long long sub_140d8de50(void* p);
+extern "C" unsigned long long GArray_GFxStyledText_HTMLImageTagInfo_dtor(void* p);  // 140d8de50
 extern "C" void GFxTextDocView_ParseHtml_4f680(char* a, void* b, unsigned long long c, int d, void* e, long long f, long long g, long long h);  // 140e4f680
 
 // sub_141184240: resolve handle from a2 via sub_140e4f680, release a1->0x10 result if set, then finalize temp
@@ -33,5 +33,5 @@ extern "C" unsigned long long sub_141184240(GFxDrawTextImpl* self, GString* hand
     GFxTextDocView_ParseHtml_4f680(owner, (char*)(handleBits + 0xC), handleId, 0, &outBuf[0], 0, 0, 0);
     if (outBuf[1])
         GFxDrawText_ProcessImageTags(((self->unk18)), self->unk10, &outBuf[0]);  // GFxDrawText::ProcessImageTags
-    return sub_140d8de50(&outBuf[0]);
+    return GArray_GFxStyledText_HTMLImageTagInfo_dtor(&outBuf[0]);
 }

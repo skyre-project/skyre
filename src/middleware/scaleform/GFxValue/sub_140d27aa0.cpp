@@ -1,4 +1,4 @@
-// name: GASStringContext_GetObjectPrototype  // src: GUESS (confidence: low) (goes through the object at +0x518 to its prototype, null when there is none)
+// name: GASGlobalContext::GetGC  // src: GUESS (confidence: high) (movie root's member data holds the collector; object constructors store the result as pRCC)
 // Returns *(this + 0x518)->(+0x28)->(+0x18), or nullptr if *(this + 0x518) is null.
 #include <stdint.h>
 

@@ -717,7 +717,7 @@ void BGSTerrainVisibilityData_Load(void* obj, void* file);
 void* sub_14051ce40(void* a, void* b);
 void* MemoryManager_Allocate_0b9f0(unsigned long long n);
 void* MemoryManager_Allocate_0ba30(unsigned long long n);
-void* sub_1402d38c0(void* p, unsigned flags);
+void* EXTERIOR_DATA_DeletingDtor(void* p, unsigned flags);
 void operator_delete_sized(void* p, unsigned long long n);
 void* LightingColors_Init(void* p);
 char* TESObjectCELL_GetLand_bbc00(void* cell);
@@ -920,7 +920,7 @@ extern "C" void TESObjectCELL_AttachToPortalGraph(TESObjectCELL* p1);  // 1402bd
 extern "C" char* TESObjectCELL_SetupCellHfCollision(TESObjectCELL* self);  // 1402be9d0
 extern "C" void TESObjectCELL_SetWaterObjectsDisabled(char* self, unsigned char flag);  // 1402c1330
 extern "C" void TESObjectCELL_AttachToWorldRefHelper(TESObjectCELL* self, void* ref);  // 1402cb870
-extern "C" void sub_1402d49e0(Obj* o, void* arg);
+extern "C" void BSTEventSource_CellAttachDetachEvent_Notify(Obj* o, void* arg);  // 1402d49e0
 extern "C" unsigned long long TESWorldSpace_GetPortalGraph(char* a);  // 14030f610
 extern "C" void NavMeshObstacleManager_QueueUpdateAllObstacle(char* a);  // 1404c9e40
 extern "C" void BGSAutoWater_LoadCellFlowMap(void* mgr, TESObjectCELL* cell, BSGeometry* arg3);  // 1405212f0
@@ -1274,7 +1274,7 @@ extern "C" void ExtraDataList_SetPersistentCell(char* self, long long x);  // 14
 extern "C" unsigned long long ExtraDataList_GetOcclusionPlaneLinkedRefData(void* self);  // 14016b070
 extern "C" unsigned int TESDataHandler_GetClearingData(char* a);  // 1401c2280
 extern "C" unsigned char TESForm_IsCreated(char* a);  // 1401e6010
-extern "C" void sub_140296720(char* self, TESObjectREFR* obj);
+extern "C" void BGSLoadedReferenceCollection_RemoveReference(char* self, TESObjectREFR* obj);  // 140296720
 extern "C" unsigned char BSTScatterTable_Remove_d5e60(clib::BSTScatterTable* a1, unsigned long long* a2);  // 1402d5e60
 extern "C" void TESObjectCELL_RemoveMovingRef(TESObjectCELL* self, int* key);  // 1402d9010
 extern "C" void TESObjectCELL_RemoveEmittanceRef(TESObjectCELL* self, int* key);  // 1402d9280
@@ -1704,10 +1704,10 @@ extern "C" void BaseExtraList_AddChildPair(void* self, unsigned* param_2, long l
 extern "C" void ExtraDataList_AddActivateRefChild(void* self, long long* param_2);  // 140168b30
 extern "C" void* ExtraDataList_GetOcclusionShape(void* p1);  // 14016aa20
 extern "C" TESForm* DoorTeleportData_GetTeleportCell(int* self);  // 1401918a0
-extern "C" void sub_1401a73c0(void* self, void* p2);
+extern "C" void TES_PreloadInterior(void* self, void* p2);  // 1401a73c0
 extern "C" unsigned int BGSOpenCloseForm_GetOpenState(TESObjectREFR* a1);  // 1401da110
 extern "C" bool TESObjectDOOR_TestFlagsBit4(char* a);  // 1402831c0
-extern "C" void sub_140296650(char* self, TESObjectREFR* obj);
+extern "C" void BGSLoadedReferenceCollection_AddReference(char* self, TESObjectREFR* obj);  // 140296650
 extern "C" void BSTEventSource_SendEvent_d4c90(Obj_1402cb870* o, void* arg);  // 1402d4c90
 extern "C" unsigned char TESObjectREFR_AddMasterParticleAddonNodes(char* p1);  // 1402e5e10
 extern "C" void* TESObjectREFR_GetTeleport(char* a);  // 140301090
@@ -1858,8 +1858,8 @@ struct NodeIter {
 };
 
 }
-extern "C" void* sub_1402057e0(void* p1);
-extern "C" unsigned long GlobalRecursiveLock_Release();  // 140205810
+extern "C" void* BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(void* p1);  // 1402057e0
+extern "C" unsigned long BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor();  // 140205810
 extern "C" void TESObjectCELL_Lock(char* a);  // 1402cbed0
 extern "C" void EmptyFunction_d49d0();  // 1402d49d0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
@@ -2157,7 +2157,7 @@ __forceinline void MakeData(TESObjectCELL* cell) {
         if (IsInterior(cell))
             operator_delete_sized(data, sizeof(Interior));
         else
-            sub_1402d38c0(data, 1);
+            EXTERIOR_DATA_DeletingDtor(data, 1);
         data = nullptr;
     }
     if (IsInterior(cell)) {
@@ -2813,7 +2813,7 @@ void TESObjectCELL::AttachToWorld(NiNode* parentNode /* src: GUESS (medium) */) 
         CellAttachEvent ev;
         ev.cell = (char*)this;
         ev.attached = 0;
-        sub_1402d49e0((Obj*)(g_pTES + 8), &ev);
+        BSTEventSource_CellAttachDetachEvent_Notify((Obj*)(g_pTES + 8), &ev);
     }
 
     BSMultiBoundNode* attachedRef = (BSMultiBoundNode*)this->Load3D();  // src: GUESS (low)
@@ -2931,7 +2931,7 @@ void TESObjectCELL::AttachToWorld(NiNode* parentNode /* src: GUESS (medium) */) 
         CellAttachEvent attachEvent;
         attachEvent.cell = (char*)this;
         attachEvent.attached = 1;
-        sub_1402d49e0((Obj*)(g_pTES + 8), &attachEvent);
+        BSTEventSource_CellAttachDetachEvent_Notify((Obj*)(g_pTES + 8), &attachEvent);
     }
 
     if ((*(unsigned char*)&this->cellFlags & 1) == 0) {
@@ -3724,7 +3724,7 @@ void TESObjectCELL::RemoveReference(TESObjectREFR* ref /* src: GUESS (medium) */
     }
 
     if ((unsigned char)(this->cellState - 6) <= 1u)
-        sub_140296720(pLoadedReferenceCollection, ref);
+        BGSLoadedReferenceCollection_RemoveReference(pLoadedReferenceCollection, ref);
 
     if (this->loadedData != nullptr) {
         if (TESObjectREFR_IsActivatingChildren(ref)) {
@@ -5165,7 +5165,7 @@ void TESObjectCELL::AttachToWorldRefHelper(unsigned* handle /* src: GUESS (mediu
                 TESObjectREFR_AddMasterParticleAddonNodes((char*)niNode);
             }
         }
-        sub_140296650(pLoadedReferenceCollection, refr);
+        BGSLoadedReferenceCollection_AddReference(pLoadedReferenceCollection, refr);
         if (refr->GetObstacle()) {
             NavMeshObstacleManager_AddObstacleForReference(NavMeshObstacleManager_pInstance, refr);
         }
@@ -5252,7 +5252,7 @@ void TESObjectCELL::AttachToWorldRefHelper(unsigned* handle /* src: GUESS (mediu
             if (holder) {
                 TESForm* extra = DoorTeleportData_GetTeleportCell(holder);  // src: GUESS (low)
                 if (extra && (((Struct_1402cb870_extra*)extra)->unk40 & 1) != 0) {
-                    sub_1401a73c0(g_tes, extra);
+                    TES_PreloadInterior(g_tes, extra);
                 }
             }
         }
@@ -5402,9 +5402,9 @@ unsigned TESObjectCELL::ClearRefCountedArrays() {
     TESObjectCELL* current = self;  // src: GUESS (low)
     TESObjectCELL_Lock((char*)self);
     self->RemoveObstaclesAndDoors();
-    sub_1402057e0(&lockState);
+    BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(&lockState);
     BSScatterTable_RemoveMatchingEntries((char*)self, (char**)&current);
-    ((unsigned long (*)(void*))GlobalRecursiveLock_Release)(&lockState);
+    ((unsigned long (*)(void*))BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor)(&lockState);
 
     char** slotArray = (char**)self->references.entries;  // src: GUESS (medium)
     if (slotArray) {

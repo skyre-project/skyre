@@ -11,7 +11,7 @@ extern "C" uintptr_t hkDataArray_Value_asVec(char* a, unsigned b);  // 140c5b0b0
 extern "C" void hkDataArray_Value_setVec(void* a, uintptr_t b, unsigned c);  // 140c5b0e0
 extern "C" char* hkDataArray_Value_asObject(char* a, char* b);  // 140c5b010
 extern "C" char* hkDataWorldCloner_cloneObject(void* a, char* b, char* c);  // 140cbea60
-extern "C" void sub_140c5af50(void* a, char* b);
+extern "C" void hkDataArray_Value_assign(void* a, char* b);  // 140c5af50
 extern "C" void hkRefPtr_Release(char* a);  // 140c5aa10
 extern "C" char* hkDataArray_Value_asString(char* a);  // 140c5b090
 extern "C" void hkDataArray_Value_assign_const_char(void* a, char* b);  // 140c5af70
@@ -49,7 +49,7 @@ extern "C" __int64 sub_140cbebd0(Opaque_140cbebd0_a1* object /* src: GUESS (low)
     case 8: {
         char* sourceItem = hkDataArray_Value_asObject(a3, (char*)v12);
         char* v10 = hkDataWorldCloner_cloneObject(object, (char*)&v13, sourceItem);
-        sub_140c5af50(a2, v10);
+        hkDataArray_Value_assign(a2, v10);
         hkRefPtr_Release((char*)&v13);
         hkRefPtr_Release((char*)v12);
         break;

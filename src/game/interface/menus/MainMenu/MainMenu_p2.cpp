@@ -197,9 +197,9 @@ extern "C" void GFxValue_ctor_75550(void*);  // 140575550
 extern "C" void GFxValue_Release(void*);  // 140575960
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
-extern "C" bool sub_140611be0(MainMenu* a1);
+extern "C" bool Upsell_IsAvailable(MainMenu* a1);  // 140611be0
 extern "C" bool ReturnFalse_99440(BSWin32SystemUtility* self);  // 141599440
-extern "C" int sub_1406003c0();
+extern "C" int GetBethesdaPlatformState();  // 1406003c0
 extern "C" bool sub_140a68ac0(void* a1);
 extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* name, Provider* args, void* unused);  // 14117a9d0
 // 14117a9d0
@@ -304,7 +304,7 @@ extern "C" char* sub_14116f410(void* a);
 extern "C" long long MessageOfTheDay_Register(unsigned int);  // 140600210
 extern "C" bool BSString_Assign_9ebc0(void* self, const char* src, unsigned int want);  // 14019ebc0
 extern "C" long long StartMenu_BindLoginCodeObject(IMenu* self);  // 14095c820
-extern "C" void sub_14062f900(void* a, void* b);
+extern "C" void BSTEventSource_BSSaveDataEvent_RegisterSink(void* a, void* b);  // 14062f900
 extern "C" void BSTEventSource_AddEventSink(void* self, void* sink);  // 1401b5440
 extern "C" void* BSWin32GamerProfile_GetSingleton(void);  // 140cfac80
 // 140cfac80
@@ -513,7 +513,7 @@ void MainMenu::SendMenuProperties() {
     TVal undef;  // src: GUESS (medium)
     args.Add(undef);
     args.Add(false);
-    args.Add(sub_140611be0((MainMenu*)g_ReleaseHeldObjectAndClearGlobal_pMainMenu));
+    args.Add(Upsell_IsAvailable((MainMenu*)g_ReleaseHeldObjectAndClearGlobal_pMainMenu));
     args.Add(false);
     args.Add(false);
     args.Add(false);
@@ -521,7 +521,7 @@ void MainMenu::SendMenuProperties() {
     args.Add(g_MainMenu_SendMenuProperties_flag);
     args.Add(false);
     args.Add(false);
-    int st = sub_1406003c0();  // src: GUESS (medium)
+    int st = GetBethesdaPlatformState();  // src: GUESS (medium)
     args.Add(st == 3);
     bool b;  // src: GUESS (medium)
     if (st == 0 || st == 3)
@@ -570,7 +570,7 @@ MainMenu* MainMenu::Create() {
         g_TES_ShowLoadingMenu_flag = 0;
         // Register the save-data and system utility sinks.
         BSWin32SaveDataSystemUtility* saveUtil = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium)
-        sub_14062f900(&saveUtil->sinks, &static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*menu));  // src: GUESS (low)
+        BSTEventSource_BSSaveDataEvent_RegisterSink(&saveUtil->sinks, &static_cast<BSTEventSinkT<BSSaveDataEvent>&>(*menu));  // src: GUESS (low)
         BSWin32SystemUtility* systemUtil = ((BSWin32SystemUtility * (*)()) BSWin32SystemUtility_func)();  // src: GUESS (medium)
         BSTEventSource_AddEventSink(&systemUtil->sinks, &static_cast<BSTEventSinkT<BSSystemEvent>&>(*menu));  // src: GUESS (low)
         ((long long (*)(BSScaleformExternalTexture* a, NiTexture*))BSScaleformExternalTexture_SetTexture)((BSScaleformExternalTexture*)&menu->gamerIconTexture, 0);  // src: GUESS (low)

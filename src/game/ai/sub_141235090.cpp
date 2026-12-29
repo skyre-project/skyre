@@ -17,8 +17,8 @@ extern "C" MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard_
 extern "C" char* ZeroInit_0x78(void* a);  // 141218830
 extern "C" void EmptyDtor(void* self);  // 141218890
 extern "C" unsigned int sub_141218bc0(void* a, void* b, void* c, void* d);
-extern "C" char sub_1412365f0(void* a1, void* a2);
-extern "C" long long* sub_141236cd0(void);
+extern "C" char MovementSelectIdleUtils_LargeDeltaIdleSelectorWorld_BuildSelectionData(void* a1, void* a2);  // 1412365f0
+extern "C" long long* BSTSingletonImplicit_QInstance_36cd0(void);  // 141236cd0
 
 extern "C" char* DAT_143350a00;
 
@@ -90,8 +90,8 @@ extern "C" bool sub_141235090(float* origin /* src: GUESS (medium) */,
     out.f40 = 0;
     out.f48 = 0;
 
-    if (sub_1412365f0(ctx, &out.f0)) {
-        Opaque_141234f40_cdata* cd = (Opaque_141234f40_cdata*)sub_141236cd0();  // src: GUESS (low) context data pointer
+    if (MovementSelectIdleUtils_LargeDeltaIdleSelectorWorld_BuildSelectionData(ctx, &out.f0)) {
+        Opaque_141234f40_cdata* cd = (Opaque_141234f40_cdata*)BSTSingletonImplicit_QInstance_36cd0();  // src: GUESS (low) context data pointer
         if (((IMovementSelectIdle*)evaluator)->SelectIdle(&out, cd, obj60.data)) {
             sub_141218bc0(obj10.data, obj60.data, dirB, dirA);
             res = true;

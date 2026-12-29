@@ -146,7 +146,7 @@ struct Mat36 {
 }
 struct Owner;
 struct SrcRecord;
-extern "C" unsigned char sub_140940f50(TESBoundObject* a);
+extern "C" unsigned char InventoryListUtils_CanFavorite(TESBoundObject* a);  // 140940f50
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" void InventoryChanges_RemoveFavorite(void* a, void* b, void* c);  // 140237a20
 extern "C" void InventoryChanges_SetFavorite(Owner* self, SrcRecord* src, void* obj);  // 1402374c0
@@ -259,7 +259,7 @@ void ContainerMenu::AddTempDroppedItems() {
     SKD_FN(1409139b0);
     StandardItemData* resolved = (StandardItemData*)ItemList_GetSelectedItem(this->itemList);  // src: GUESS (low)
     InventoryEntryData* entry;  // src: GUESS (medium)
-    if (resolved && (entry = (InventoryEntryData*)*(char**)&resolved->objDesc) != 0 && sub_140940f50(entry->object)) {
+    if (resolved && (entry = (InventoryEntryData*)*(char**)&resolved->objDesc) != 0 && InventoryListUtils_CanFavorite(entry->object)) {
         Owner* owner = (Owner*)TESObjectREFR_GetInventoryChanges((char*)(g_pPlayer));  // src: GUESS (medium)
         Opaque_140228c60_found* favExtra = (Opaque_140228c60_found*)entry->GetFavoriteExtraList();  // src: GUESS (low)
         if (entry->GetFavoriteExtraList()) {

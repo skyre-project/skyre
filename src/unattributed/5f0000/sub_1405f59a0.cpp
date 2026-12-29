@@ -16,7 +16,7 @@ struct Guard {
 }
 struct Rec;
 extern "C" void BNETRequester_QueueRequestResponse(void* p1, unsigned int p2, void* p3, unsigned int p4);  // 1405f6f50
-extern "C" void sub_1405f7140(char* self, unsigned id, void* a, void* b);
+extern "C" void BNETRequestList_Add(char* self, unsigned id, void* a, void* b);  // 1405f7140
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, const void* b);  // 14125ac30
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" long long BSPlatform_BSBethesdaPlatform_CallProvider_WithId(char* a1, Rec* a2, char* a3);  // 141257860
@@ -41,7 +41,7 @@ extern "C" long long sub_1405f59a0(Struct_1405f3c30* owner /* src: GUESS (low) *
         if (handlerResult == -1)
             BNETRequester_QueueRequestResponse(owner, requestId, (unsigned char*)requestData, 2);
         else
-            sub_1405f7140((char*)&owner->unk08, requestId, (void*)requestData, (void*)handlerResult);
+            BNETRequestList_Add((char*)&owner->unk08, requestId, (void*)requestData, (void*)handlerResult);
         return returnValue;  // src: GUESS (low)
     }
 }

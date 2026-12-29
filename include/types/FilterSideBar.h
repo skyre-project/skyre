@@ -93,7 +93,7 @@ struct FilterSideBar : public UI_page {
     SKD_METHOD void Destruct();                         // sub_14161e7a0
     SKD_METHOD void UpdateLayout_14161e830();           // sub_14161e830
     SKD_METHOD void* Construct_14161eac0(MenuPageHost* parent /* src: GUESS (high) */); // sub_14161eac0
-    SKD_METHOD void* UpdateSelectedEntry();             // sub_14161d150
+    SKD_METHOD void* ApplySelectedSort();             // sub_14161d150
     SKD_METHOD long long UpdateScrollIndex();           // sub_14161d510
 };
 

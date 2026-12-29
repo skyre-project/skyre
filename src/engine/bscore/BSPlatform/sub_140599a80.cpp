@@ -37,7 +37,7 @@ extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char ContentIdVector_GetAt(void* self, unsigned int idx, void* out);  // 140588f70
-extern "C" void sub_140598e00();
+extern "C" void MissingContent_DownloadNext();  // 140598e00
 extern "C" void BSPlatform_NotifyCreationsAllDownloaded(long long);  // 14059b480
 extern "C" char* DAT_143210eb8;
 extern "C" int DAT_14369ac98;
@@ -107,7 +107,7 @@ extern "C" long long sub_140599a80(Struct_140588f30* recordsArg /* src: GUESS (m
             count = ((long long)recordsArg->unk08 - (long long)recordsArg->unk00) >> 3;
         } while ((unsigned long long)idx < (unsigned long long)count);
         if (g_MissingContent_CancelAndClear_pNode) {
-            sub_140598e00();
+            MissingContent_DownloadNext();
             return 0;
         }
     }

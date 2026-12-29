@@ -184,7 +184,7 @@ struct Tmp {
     unsigned long long r[2];
 };
 }
-extern "C" float sub_140261290(void* obj);
+extern "C" float BGSExplosion_GetOuterRadius(void* obj);  // 140261290
 // 140ce2570
 namespace {
 
@@ -551,7 +551,7 @@ void CombatThreatMap::AddThreat_140864710(TESObjectREFR* ctx /* src: GUESS (low)
     SKD_FN(140864710);
     void* dst /* src: GUESS (low) */ = (void*)this;
     float objCcValue = obj->unkCC;  // src: GUESS (low) -- float at +0xcc, no header member
-    float objValue = sub_140261290(obj);  // src: GUESS (low) -- sub_140261290 result
+    float objValue = BGSExplosion_GetOuterRadius(obj);  // src: GUESS (low) -- sub_140261290 result
     ((void (*)(void* dst /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, float f, float g /* src: GUESS (low) */, float h))CombatThreatMap_AddThreat_64fc0)(dst, ctx, objValue, g, objCcValue);
 }
 

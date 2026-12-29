@@ -261,7 +261,7 @@ extern "C" char DAT_14219e5f6;
 extern "C" void SettlePhysicsWorld(TESObjectCELL* param_1, TESObjectCELL* param_2, char* param_3);  // 1401b5930
 extern "C" void ExteriorCellLoader_CancelAllCellLoads(void* obj);  // 1402a2020
 extern "C" void BGSDynamicPersistenceManager_Pause(void* p);  // 1402050e0
-extern "C" void sub_140205410(void* p);
+extern "C" void BGSDynamicPersistenceManager_Resume(void* p);  // 140205410
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct BGSSaveLoadManager;
 struct ImageSpaceManager;
@@ -842,7 +842,7 @@ BSEventNotifyControl TES::ProcessEvent(PositionPlayerEvent* state /* src: GUESS 
     }
     if (*((int*)state) != 3)
         return BSEventNotifyControl::kContinue;
-    sub_140205410(BGSDynamicPersistenceManager_pInstance);
+    BGSDynamicPersistenceManager_Resume(BGSDynamicPersistenceManager_pInstance);
     if (!TES_bLoadingMenuOpen)
         return BSEventNotifyControl::kContinue;
     TESObjectCELL* cell = *(TESObjectCELL**)&this->notifying;  // src: GUESS (medium)

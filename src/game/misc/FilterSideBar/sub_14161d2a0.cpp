@@ -28,7 +28,7 @@ struct Opaque_14161d2a0_unusedArg3;
 // Opaque_14161d2a0_unusedArg4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14161d2a0_unusedArg4;
 
-extern "C" void* sub_1415c1cc0(unsigned code, void* a2, void* a3, void* a4);
+extern "C" void* SendMarketplaceEvent_c1cc0(unsigned code, void* a2, void* a3, void* a4);  // 1415c1cc0
 extern "C" char DAT_141b59b80[];
 extern "C" char DAT_141b58fa0[];
 extern "C" float DAT_141b5c090;
@@ -59,7 +59,7 @@ extern "C" void** sub_14161d2a0(FilterSideBar* self /* src: GUESS (high) */) {
         Opaque_14161d2a0_unusedArg3* unusedArg3;  // src: GUESS (low)
         Opaque_14161d2a0_unusedArg4* unusedArg4;  // src: GUESS (low)
         // DispatchUIEvent(3, UI focus event, ...)
-        focusVtbl = (Struct_14161d2a0_focusVtbl*)sub_1415c1cc0(3u, str_UIMenuFocus_copy2, unusedArg3, unusedArg4);  // src: GUESS (low)
+        focusVtbl = (Struct_14161d2a0_focusVtbl*)SendMarketplaceEvent_c1cc0(3u, str_UIMenuFocus_copy2, unusedArg3, unusedArg4);  // src: GUESS (low)
     } else {
         scrollDelta = clampedMin;
         if ((void**)focusVtbl == (void**)ArrowScroller_vftable)

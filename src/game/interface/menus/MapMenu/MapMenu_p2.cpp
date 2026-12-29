@@ -127,7 +127,7 @@ extern "C" float DAT_143258c24;
 extern "C" float DAT_143258c28;
 extern "C" void* TESWorldSpace_GetTerrainManager(TESWorldSpace* p);  // 14030db20
 extern "C" void PlayerCharacter_SetPlayerMapMarker(void* a, void* b, TESForm* c);  // 14074cc30
-extern "C" void* sub_140999c60(void* dst, void* src);
+extern "C" void* MapMarker_UpdatePlayerSetMarker(void* dst, void* src);  // 140999c60
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" void* NiPick_ctor(char* self, unsigned short cap, unsigned short w);  // 140f1f810
@@ -214,28 +214,28 @@ struct BSStr {
 };
 struct MemoryManager {};
 }
-extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);
-extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);
-extern "C" int FormatString_27190(void* a, const char* fmt, ...);
-extern "C" void BSTArray_BSString_dtor(char* self);
-extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);
-extern "C" bool MapMarkerData_GetTravelLoc(char* a);
-extern "C" char* SkipIDTagPrefix(char** p);
-extern "C" TESWorldSpace* TESObjectREFR_GetWorldSpace(void** self);
-extern "C" unsigned char TESWorldSpace_IsPointInBorderRegion(char* self, float* pt);
-extern "C" bool Actor_IsOnFlyingMount(void* self, void* p);
-extern "C" bool PlayerCharacter_CanFastTravel(char* a1, bool a2);
-extern "C" unsigned int GetSetting_bFlyingMountFastTravelCruiseEnabled_GENERAL(void* self);
-extern "C" void MenuControls_UnregisterHandler(char* a1, char* a2);
-extern "C" unsigned char MessageBoxMenu_Create_62940(const char** p1, char** p2, bool p3, unsigned int p4, int p5, char* p6);
-extern "C" unsigned char MessageBoxMenu_QueueMessage(long long param_1);
+extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
+extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
+extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
+extern "C" void BSTArray_BSString_dtor(char* self);  // 140144690
+extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 1401447d0
+extern "C" bool MapMarkerData_GetTravelLoc(char* a);  // 140190b40
+extern "C" char* SkipIDTagPrefix(char** p);  // 14020d100
+extern "C" TESWorldSpace* TESObjectREFR_GetWorldSpace(void** self);  // 1402f3e00
+extern "C" unsigned char TESWorldSpace_IsPointInBorderRegion(char* self, float* pt);  // 140312f10
+extern "C" bool Actor_IsOnFlyingMount(void* self, void* p);  // 1406abb10
+extern "C" bool PlayerCharacter_CanFastTravel(char* a1, bool a2);  // 140744320
+extern "C" unsigned int GetSetting_bFlyingMountFastTravelCruiseEnabled_GENERAL(void* self);  // 14075e140
+extern "C" void MenuControls_UnregisterHandler(char* a1, char* a2);  // 14095f580
+extern "C" unsigned char MessageBoxMenu_Create_62940(const char** p1, char** p2, bool p3, unsigned int p4, int p5, char* p6);  // 140962940
+extern "C" unsigned char MessageBoxMenu_QueueMessage(long long param_1);  // 140962a90
 extern "C" char* sub_14099a4d0(char* a);
-extern "C" FastTravelConfirmCallback* FastTravelConfirmCallback_delete(void* self, char flags);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);
-extern "C" void MemoryManager_OneTimeInit(char* mm, volatile int* once);
-extern "C" char* BSTArrayBase_ctor(char* a);
-extern "C" char* BSTArrayHeapAllocator_ctor(char* a);
+extern "C" FastTravelConfirmCallback* FastTravelConfirmCallback_delete(void* self, char flags);  // 14099f8c0
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
+extern "C" void MemoryManager_OneTimeInit(char* mm, volatile int* once);  // 140cde810
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char vtbl_1418eec40[];
 extern "C" char vtbl_1419873e0[];
 extern "C" char vtbl_141987410[];
@@ -475,12 +475,12 @@ unsigned long long MapMenu::ExecutePick() {
                         pickPoint[2] = pickRecord->unk10;
                         PlayerCharacter_SetPlayerMapMarker(g_pPlayer, pickPoint, this->worldSpace);  // src: GUESS (low)
                         int copyA, copyB, copyC;  // src: GUESS (low) (scratch copies of marker data)
-                        sub_140999c60(&copyA, &this->localMapMenu);
+                        MapMarker_UpdatePlayerSetMarker(&copyA, &this->localMapMenu);
                         char* markers = (char*)&this->mapMarkers;  // src: GUESS (high) (mapMarkers)
-                        sub_140999c60(&copyB, markers);
-                        sub_140999c60(&copyC, markers);
+                        MapMarker_UpdatePlayerSetMarker(&copyB, markers);
+                        MapMarker_UpdatePlayerSetMarker(&copyC, markers);
                         long long handleBuf;  // src: GUESS (low) (handle scratch)
-                        unsigned* markerHandle = (unsigned*)sub_140999c60(&handleBuf, markers);  // src: GUESS (medium)
+                        unsigned* markerHandle = (unsigned*)MapMarker_UpdatePlayerSetMarker(&handleBuf, markers);  // src: GUESS (medium)
                         Struct_14099ea50_smartObj* smartObj = 0;  // src: GUESS (low) (smart pointer out-param)
                         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(markerHandle, (char**)&smartObj);
                         Struct_14099ea50_posSrc* posSrc = (Struct_14099ea50_posSrc*)(smartObj ? (char*)&smartObj->unk54 : NiPoint3_ZERO);  // src: GUESS (low)

@@ -1,4 +1,4 @@
-// name: ScriptClassLinker_ConstructRecord  // src: GUESS (confidence: low) (placement-new constructs a record with three string members and -1 default, called from LinkClass)
+// name: BSScript::PropertyTypeInfo::PropertyTypeInfo  // src: GUESS (confidence: high) (constructs the property record in place; callers destroy it with PropertyTypeInfo's destructor)
 // flags: -EHs
 // sub_141496330: construct a record: three BSFixedString-style members (+0x0, +0x8, +0x38) copied from the empty
 // string, plus zeroed fields +0x10..+0x34 (+0x30 = -1). Returns the record pointer.

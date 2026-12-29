@@ -298,11 +298,11 @@ struct Struct_1415ca750_button {
 static_assert(sizeof(Struct_1415ca750_button) == 0x78, "Struct_1415ca750_button layout");
 }
 struct DetailsPageSlot;
-extern "C" void sub_1415c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
 extern "C" long long I_detailsPage_SetFocused(DetailsPageEntry* menuObj, bool focused);  // 1415c5000
 extern "C" char I_detailsPage_SetFocusedSlot(DetailsPageSlot* self, unsigned newSlot);  // 1415c51c0
 extern "C" void UI_Button3_SetFromRgba(void* self, unsigned v);  // 1415f1470
-extern "C" void sub_1415f2070(char* self, char flag);
+extern "C" void UI_Button3_SetHighlighted(char* self, char flag);  // 1415f2070
 extern "C" void UI_Text_SetColor(char* self, int v);  // 1415f51f0
 typedef unsigned long long u64;
 extern "C" __m128i DAT_141b5c0d0;
@@ -365,7 +365,7 @@ typedef char (*VFn3)(void*, float*, void*, void*);
 extern "C" char DAT_141b5c5f0[];
 extern "C" char DAT_141b582f0[];
 extern "C" void* DAT_14369aea8;
-extern "C" void sub_1415d38f0(void* a1, void** a2);
+extern "C" void DrawMenuImage(void* a1, void** a2);  // 1415d38f0
 namespace {
 struct Ctx {
     void* arr;
@@ -395,9 +395,9 @@ extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" float* MeasureTextExtent(char* self, float* out, void* p3, float p4, const TC* p5);  // 141182970
 extern "C" void UIImageListMenu_UpdateImageLayout(void* a1, float a2, void* a3);  // 1415c41f0
-extern "C" long long sub_1415e3c30(unsigned long long key);
+extern "C" long long RecordCache_GetTexture(unsigned long long key);  // 1415e3c30
 extern "C" char AnimatedFloat_Update(char* p, float a2);  // 1415ed0f0
-extern "C" long long sub_1415f5aa0(void* a1, void* a2);
+extern "C" long long UI_image_SetTexture(void* a1, void* a2);  // 1415f5aa0
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_141b59880[];
 extern "C" char vtbl_141b599b8[];
@@ -586,11 +586,11 @@ enum { kPage_2 = 2,
 const unsigned int kAction_4B = 0x4B;  // src: GUESS (confidence: low)
 
 }
-extern "C" void sub_1415c1c10(unsigned int code);
+extern "C" void SendMarketplaceEvent(unsigned int code);  // 1415c1c10
 extern "C" void ScrollBar_ScrollToNextStep(Struct_1415c7e60_description* box);  // 1415ea640
 extern "C" void ScrollBar_StepForward(Struct_1415c7e60_description* box);  // 1415ea7d0
 extern "C" void I_detailsPage_StepToPrevIndex(Struct_1415c7e60_description* box);  // 1415ea900
-extern "C" void sub_1415ee420(Struct_1415c7e60_history* history, int page, void* details, bool back);
+extern "C" void UIPageManager_NavigateToPage_ee420(Struct_1415c7e60_history* history, int page, void* details, bool back);  // 1415ee420
 // UI_Button3::SetChosen
 namespace {
 
@@ -604,7 +604,7 @@ __forceinline bool Take(bool& key) {
 // Retail reads the index as an unsigned number.
 __forceinline Struct_1415c7e60_button* Button(Struct_1415c7e60_page* page, unsigned int index) { return page->unk70[index]; }
 
-__forceinline void PlaySound(const char* sound) { ((void (*)(unsigned int code, const char* sound))sub_1415c1cc0)(kEvent_Sound, sound); }
+__forceinline void PlaySound(const char* sound) { ((void (*)(unsigned int code, const char* sound))SendMarketplaceEvent_c1cc0)(kEvent_Sound, sound); }
 
 // Retail's compares in this function take a NaN as equal (a ui::Tween compare does not).
 __forceinline bool SameOrNaN(float a, float b) { return !(a < b || a > b); }
@@ -659,7 +659,7 @@ __forceinline void Cancel(Struct_1415c7e60_page* page) {
         FadeSecondButton(page);
         const Struct_1415c7e60_history* history = page->unk60;
         const unsigned long long count = (unsigned long long)(history->last - history->first);
-        sub_1415ee420(page->unk60, count <= 1 ? 0 : history->first[count - 2], nullptr, true);
+        UIPageManager_NavigateToPage_ee420(page->unk60, count <= 1 ? 0 : history->first[count - 2], nullptr, true);
     }
     PlaySound("UIMenuCancel");
 }
@@ -669,8 +669,8 @@ __forceinline void Up(Struct_1415c7e60_page* page, bool withSound) {
     const int index = page->unkD0;
     const int above = index - 1;
     if (above < 0) {
-        ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(Button(page, index), false);
-        ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(page->unkE0, true);
+        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, index), false);
+        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(page->unkE0, true);
         page->unk88 = kFocus_LowerButton;
         if (withSound)
             PlaySound("UIMenuFocus");
@@ -681,23 +681,23 @@ __forceinline void Up(Struct_1415c7e60_page* page, bool withSound) {
     if (withSound)
         PlaySound("UIMenuFocus");
     if (page->unkD0 < page->unkD4) {
-        ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(Button(page, page->unkD0), false);
+        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->unkD0), false);
         page->unkD0 = above;
-        ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(Button(page, above), true);
+        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, above), true);
         return;
     }
     page->unkD0 = page->unkD4 - 1;
-    ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(Button(page, page->unkD0), true);
+    ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->unkD0), true);
     ((void (*)(Struct_1415c7e60_screenshots* screenshots, bool focused))I_detailsPage_SetFocused)(page->unk190, false);
 }
 
 // Below the last button are the screenshots.
 __forceinline void Down(Struct_1415c7e60_page* page, int below) {
     const int count = page->unkD4;
-    ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(Button(page, page->unkD0), false);
+    ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->unkD0), false);
     page->unkD0 = below;
     if (below < count)
-        ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(Button(page, below), true);
+        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, below), true);
     else
         ((void (*)(Struct_1415c7e60_screenshots* screenshots, bool focused))I_detailsPage_SetFocused)(page->unk190, true);
 }
@@ -705,9 +705,9 @@ __forceinline void Down(Struct_1415c7e60_page* page, int below) {
 __forceinline void DownWithController(Struct_1415c7e60_page* page) {
     if (page->unk88 == kFocus_LowerButton) {
         page->unk88 = kFocus_Buttons;
-        ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(page->unkE0, false);
+        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(page->unkE0, false);
         page->unkD0 = 0;
-        ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(Button(page, 0), true);
+        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, 0), true);
         PlaySound("UIMenuFocus");
         return;
     }
@@ -724,8 +724,8 @@ __forceinline void DownWithController(Struct_1415c7e60_page* page) {
 __forceinline void DownWithKeys(Struct_1415c7e60_page* page) {
     if (page->unk88 == kFocus_LowerButton) {
         page->unk88 = kFocus_Buttons;
-        ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(page->unkE0, false);
-        ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(Button(page, page->unkD0), true);
+        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(page->unkE0, false);
+        ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->unkD0), true);
         return;
     }
     if (page->unk88 == kFocus_Description) {
@@ -767,7 +767,7 @@ __forceinline void Left(Struct_1415c7e60_page* page) {
         return;
     }
     page->unk88 = kFocus_Buttons;
-    ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(Button(page, page->unkD0), true);
+    ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->unkD0), true);
     page->unk100->unkD0.Set(0.6f, 3);
 }
 
@@ -778,7 +778,7 @@ __forceinline void Right(Struct_1415c7e60_page* page) {
         return;
     }
     page->unk88 = kFocus_Description;
-    ((void (*)(Struct_1415c7e60_button* button, bool chosen))sub_1415f2070)(Button(page, page->unkD0), false);
+    ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->unkD0), false);
     ui::Tween& frame = page->unk100->unkD0;
     const float current = frame.value;
     const bool there = SameOrNaN(current, 1.0f);
@@ -792,7 +792,7 @@ __forceinline void Right(Struct_1415c7e60_page* page) {
 }
 
 __forceinline void GoToPage(Struct_1415c7e60_page* page, int target) {
-    sub_1415ee420(page->unk60, target, nullptr, false);
+    UIPageManager_NavigateToPage_ee420(page->unk60, target, nullptr, false);
     PlaySound("UIMenuOK");
 }
 
@@ -1086,8 +1086,8 @@ extern "C" void sub_1415c5cf0(void* a1);
 extern "C" void sub_1415c9a40(Struct_1415c6540* a1, Opaque_1415c9a40_ctx* a2, char**** a3, int a4);
 extern "C" void* IDetailsPage_HandleCreationsRequest(Struct_1415c5d40* a1, Opaque_1415c9b00_unusedArg* a2, char**** a3, int a4);
 extern "C" void sub_1415c9cc0(char* a1, Opaque_1415c9cc0_ctx* a2, char**** a3, int a4);
-extern "C" void sub_1415cbf60(void* unused, char* obj, void* unused2, int a, int b);
-extern "C" long long* sub_1415e49d0(long long* out, unsigned a, long long* b, unsigned c);
+extern "C" void UI_detailsPage_SetTextStyle(void* unused, char* obj, void* unused2, int a, int b);  // 1415cbf60
+extern "C" long long* MarketplaceEvent_make_EventHandler(long long* out, unsigned a, long long* b, unsigned c);  // 1415e49d0
 extern "C" UI_Text3* UI_Text3_ctor(UI_Text3* self, void* a2, Str* s, void* /*a4*/, const Rect* r);  // 1415e8bd0
 extern "C" void* DescriptionBox_ctor_eb390(char* a1, void* a2, unsigned a3, const __m128* a4);  // 1415eb390
 extern "C" void UI_Button3_AddCallback(UI_Button3* self, Fn* src);  // 1415f1e80
@@ -1246,12 +1246,12 @@ void UI_detailsPage::ProcessMessage(char* msg__p /* src: GUESS (medium) */) {
         int startIdx = self->unkD0;  // src: GUESS (low)
         int count = self->unkD4;  // src: GUESS (low)
         if (startIdx < count) {
-            sub_1415f2070(((char**)self->unk70.data)[startIdx], 0);
+            UI_Button3_SetHighlighted(((char**)self->unk70.data)[startIdx], 0);
             count = self->unkD4;
         }
         UI_Button3* child = self->unkE0;  // src: GUESS (medium)
         self->unkD0 = count;
-        sub_1415f2070((char*)child, 0);
+        UI_Button3_SetHighlighted((char*)child, 0);
         I_detailsPage_SetFocusedSlot((DetailsPageSlot*)self->unk190, msg->pad0C);
         goto LABEL_30;
     }
@@ -1269,7 +1269,7 @@ void UI_detailsPage::ProcessMessage(char* msg__p /* src: GUESS (medium) */) {
             if (curIdx != newIdx) {
                 int count2 = self->unkD4;  // src: GUESS (low)
                 if (curIdx < count2) {
-                    sub_1415f2070(((char**)self->unk70.data)[curIdx], 0);
+                    UI_Button3_SetHighlighted(((char**)self->unk70.data)[curIdx], 0);
                     newIdx = msg->pad0C;
                     count2 = self->unkD4;
                 }
@@ -1277,15 +1277,15 @@ void UI_detailsPage::ProcessMessage(char* msg__p /* src: GUESS (medium) */) {
                 if (newIdx < count2) {
                     UI_element* item = (UI_element*)(((char**)self->unk70.data)[newIdx]);  // src: GUESS (low)
                     if (item->enabled != 0) {
-                        sub_1415f2070((char*)item, 1);
+                        UI_Button3_SetHighlighted((char*)item, 1);
                     }
                 }
-                sub_1415c1cc0(3, "UIMenuFocus", 0, 0);
-                sub_1415f2070((char*)self->unkE0, 0);
+                SendMarketplaceEvent_c1cc0(3, "UIMenuFocus", 0, 0);
+                UI_Button3_SetHighlighted((char*)self->unkE0, 0);
             }
         } else if (msgSub == 2) {
             if (self->unk88 != 3)
-                sub_1415c1cc0(3, "UIMenuFocus", 0, 0);
+                SendMarketplaceEvent_c1cc0(3, "UIMenuFocus", 0, 0);
             UI_Button3* owner = self->unkE0;  // src: GUESS (medium)
             UI_Text3* target = owner->unk68;  // src: GUESS (low)
             owner->unk64 = 1;
@@ -1297,7 +1297,7 @@ void UI_detailsPage::ProcessMessage(char* msg__p /* src: GUESS (medium) */) {
             int cnt = self->unkD4;  // src: GUESS (low)
             self->unk88 = 3;
             if (idx < cnt) {
-                sub_1415f2070(((char**)self->unk70.data)[idx], 0);
+                UI_Button3_SetHighlighted(((char**)self->unk70.data)[idx], 0);
                 cnt = self->unkD4;
             }
             self->unkD0 = cnt;
@@ -1327,8 +1327,8 @@ void UI_detailsPage::ProcessMessage(char* msg__p /* src: GUESS (medium) */) {
         *(float*)&fade->unkE0 = fadeTime;
         int selIdx = self->unkD0;  // src: GUESS (low)
         if (selIdx < self->unkD4)
-            sub_1415f2070(((char**)self->unk70.data)[selIdx], 0);
-        sub_1415f2070((char*)self->unkE0, 0);
+            UI_Button3_SetHighlighted(((char**)self->unk70.data)[selIdx], 0);
+        UI_Button3_SetHighlighted((char*)self->unkE0, 0);
         return;
     }
 
@@ -1444,10 +1444,10 @@ void UI_detailsPage::ResetSelection() {
     I_detailsPage_SetFocused(self->unk190, 0);
     unsigned slotIndex = self->unkD0;  // src: GUESS (low) index into the 4-entry table at +0x70
     if ((int)slotIndex < 4)
-        sub_1415f2070(*(char**)((char*)self->unk70.data + 8 * slotIndex), 0);
+        UI_Button3_SetHighlighted(*(char**)((char*)self->unk70.data + 8 * slotIndex), 0);
     Struct_1415c7ab0_slots* slots = (Struct_1415c7ab0_slots*)self->unk70.data;  // src: GUESS (medium) pointer array at +0x70
     self->unkD0 = 0;
-    sub_1415f2070((char*)slots->unk00, 1);
+    UI_Button3_SetHighlighted((char*)slots->unk00, 1);
 }
 
 // sub_1415c7b20  name: I_detailsPage::HandleEvent  // src: GUESS (confidence: medium) (switches on event code at event+0x14, handles scroll-style subcodes on a list, forwards code 1 to a )
@@ -1468,7 +1468,7 @@ char UI_detailsPage::HandleEvent(Struct_1415c7b20* event /* src: GUESS (medium) 
             ImageScroller_SetCompact(this->unk190, 0);
             this->unk8C = this->unk88;
             this->unk88 = 2;
-            sub_1415c1cc0(3, str_UIMenuOK, 0, 0);
+            SendMarketplaceEvent_c1cc0(3, str_UIMenuOK, 0, 0);
             return value;
         }
         return value;
@@ -1620,7 +1620,7 @@ long long UI_detailsPage::Shutdown() {
     L4:
         tagEntry = 0;
     }
-    sub_1415d38f0(&key, (void**)tagEntry);
+    DrawMenuImage(&key, (void**)tagEntry);
     (*(void (**)(void*))(*(char**)this->unk1A8 + 0x10))(this->unk1A8);
     (*(void (**)(void*))(*(char**)this->unk1B0 + 0x10))(this->unk1B0);
     (*(void (**)(void*))(*(char**)this->unk180 + 0x10))(this->unk180);
@@ -1682,7 +1682,7 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
     UI_Text3* objD8 = this->unkD8;
     objD8->vf8(&rectTmp);
 
-    UIImageTextureSlot* textureSlot = (UIImageTextureSlot*)sub_1415e3c30(((Struct_1415c8860_unk68*)this->unk68)->unk100);
+    UIImageTextureSlot* textureSlot = (UIImageTextureSlot*)RecordCache_GetTexture(((Struct_1415c8860_unk68*)this->unk68)->unk100);
     Struct_1415c8860_obj1A8* obj1A8 = (Struct_1415c8860_obj1A8*)this->unk1A8;
     obj1A8->unkB0 = (long long)textureSlot;
 
@@ -1734,7 +1734,7 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
             }
             node = node->unk30;
         }
-        sub_1415f5aa0(this->unk1E0, val);
+        UI_image_SetTexture(this->unk1E0, val);
     }
 
     rectTmp = kVec4_Neg5_Neg4_54_55;
@@ -2228,7 +2228,7 @@ void UI_detailsPage::ProcessInput(void* input__p) {
     if (Take(input->unk114))
         GoToPage(page, kPage_7);
     if (Take(input->unkB0)) {
-        sub_1415c1c10(kAction_4B);
+        SendMarketplaceEvent(kAction_4B);
         PlaySound("UIMenuOK");
     }
     if (Take(input->unkC4))
@@ -2300,12 +2300,12 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     this->unkE0 = (UI_Button3*)btnE0;
     UI_Button3_SetText(btnE0, str_Empty_19);
 
-    sub_1415cbf60(nullptr, (char*)this->unkD8, nullptr, 0x62, 0);
-    sub_1415cbf60(nullptr, (char*)this->unkE0->unk68, nullptr, 0x32, 0);
-    sub_1415cbf60(nullptr, (char*)this->unkF8, nullptr, 0x37, 0);
-    sub_1415cbf60(nullptr, (char*)this->unkE8, nullptr, 0x37, 0);
-    sub_1415cbf60(nullptr, (char*)this->unkF0, nullptr, 0x37, 0);
-    sub_1415cbf60(nullptr, (char*)this->unk110, nullptr, 0x2F, 1);
+    UI_detailsPage_SetTextStyle(nullptr, (char*)this->unkD8, nullptr, 0x62, 0);
+    UI_detailsPage_SetTextStyle(nullptr, (char*)this->unkE0->unk68, nullptr, 0x32, 0);
+    UI_detailsPage_SetTextStyle(nullptr, (char*)this->unkF8, nullptr, 0x37, 0);
+    UI_detailsPage_SetTextStyle(nullptr, (char*)this->unkE8, nullptr, 0x37, 0);
+    UI_detailsPage_SetTextStyle(nullptr, (char*)this->unkF0, nullptr, 0x37, 0);
+    UI_detailsPage_SetTextStyle(nullptr, (char*)this->unk110, nullptr, 0x2F, 1);
 
     char* descriptionBox = (char*)AllocMM(0xF8);
     if (descriptionBox) {
@@ -2318,7 +2318,7 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
 
     u64* gal = StringInternMap_GetOrInsert("GALLERY");
     UIComponent_SetLabelText(this->unk198, (const char*)gal);
-    sub_1415cbf60(nullptr, (char*)this->unk198, nullptr, 0x52, 0);
+    UI_detailsPage_SetTextStyle(nullptr, (char*)this->unk198, nullptr, 0x52, 0);
 
     char* imageScroller = (char*)AllocMM(0xC0);
     if (imageScroller)
@@ -2420,7 +2420,7 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
         if (idx != 0xFFFFFFFF)
             ((char**)arr70->unk00)[idx] = (char*)btn;
         Struct_1415cc240_curBtn* curBtn = (Struct_1415cc240_curBtn*)((char**)arr70->unk00)[i];
-        sub_1415cbf60(curBtn, (char*)curBtn->unk68, nullptr, 0x35, 0);
+        UI_detailsPage_SetTextStyle(curBtn, (char*)curBtn->unk68, nullptr, 0x35, 0);
     }
 
     struct {
@@ -2729,7 +2729,7 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     evFn.p3 = (uint8_t)(uintptr_t)this;
     evFn.obj = (char*)this;
     evFn.self = &evFn;
-    Elem16* firstHandler = (Elem16*)sub_1415e49d0((long long*)&evOut, 6, (long long*)&evFn, 0);
+    Elem16* firstHandler = (Elem16*)MarketplaceEvent_make_EventHandler((long long*)&evOut, 6, (long long*)&evFn, 0);
     BSTArray_EmplaceMove((char*)&this->unk210, firstHandler);
     if (evOut.b)
         SharedPtrControlBlock_Decref(evOut.b);
@@ -2741,7 +2741,7 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     evFn.p3 = (uint8_t)(uintptr_t)this;
     evFn.obj = (char*)this;
     evFn.self = &evFn;
-    Elem16* secondHandler = (Elem16*)sub_1415e49d0((long long*)&evOut, 5, (long long*)&evFn, 0);
+    Elem16* secondHandler = (Elem16*)MarketplaceEvent_make_EventHandler((long long*)&evOut, 5, (long long*)&evFn, 0);
     BSTArray_EmplaceMove((char*)&this->unk210, secondHandler);
     if (evOut.b)
         SharedPtrControlBlock_Decref(evOut.b);
@@ -2753,7 +2753,7 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     evFn.p3 = (uint8_t)(uintptr_t)this;
     evFn.obj = (char*)this;
     evFn.self = &evFn;
-    Elem16* thirdHandler = (Elem16*)sub_1415e49d0((long long*)&evOut, 0x40, (long long*)&evFn, 0);
+    Elem16* thirdHandler = (Elem16*)MarketplaceEvent_make_EventHandler((long long*)&evOut, 0x40, (long long*)&evFn, 0);
     BSTArray_EmplaceMove((char*)&this->unk210, thirdHandler);
     if (evOut.b)
         SharedPtrControlBlock_Decref(evOut.b);

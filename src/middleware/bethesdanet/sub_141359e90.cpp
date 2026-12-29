@@ -27,7 +27,7 @@ extern "C" void std_vector_dtor_6e7a0(void* self);  // 14126e7a0
 extern "C" void bnet_FixedVector_dtor_6dfc0(void* self);  // 14126dfc0
 extern "C" void bnet_FixedVector_dtor_6df90(void* self);  // 14126df90
 extern "C" void bnet_AccountRecord_dtor(void* self);  // 14126ee30
-extern "C" void sub_14126eab0(Item* self);  // the one of the base class
+extern "C" void bnet_Mods_ContentBase_dtor(Item* self);  // 14126eab0: the one of the base class
 extern "C" void CRT_EHVectorDestructorIterator(void* array, size_t size, size_t count, void (*destroy)(void* item));  // 1415a7e5c: destroys an array
 
 static __forceinline void DestroyGroups(bnet::Vector<Group>* groups) {
@@ -46,7 +46,7 @@ static __forceinline void Destroy(Item* item) {
     bnet_FixedVector_dtor_6dfc0(item->unka0f8);
     bnet_FixedVector_dtor_6df90(item->unk5cf8);
     bnet_AccountRecord_dtor(item->unk5750);
-    sub_14126eab0(item);
+    bnet_Mods_ContentBase_dtor(item);
 }
 
 extern "C" void sub_141359e90(bnet::Vector<Item>* self) {

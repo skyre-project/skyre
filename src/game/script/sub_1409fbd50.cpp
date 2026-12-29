@@ -15,7 +15,7 @@ struct SkyrimVM;
 // ValidateRegisterForLOSArgs: pair check on refA/refB before dispatching.
 extern "C" char SkyrimScript_CheckRegisterLOSValid(Actor* a, TESObjectREFR* b, BSScript__IVirtualMachine* c, unsigned int d);  // 1409d1a40
 // VirtualMachine::ExecuteWithOwnerLock: forwards the resolved id to the VM manager.
-extern "C" unsigned int sub_1409d9b80(SkyrimVM* g, long long v, int x, int y);
+extern "C" unsigned int SkyrimVM_RegisterForSingleLOSGain(SkyrimVM* g, long long v, int x, int y);  // 1409d9b80
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 // body: MUDCRAB (unmapped/support/Function_9fbd50.cpp)
@@ -26,6 +26,6 @@ extern "C" void sub_1409fbd50(BSScript__Internal__VirtualMachine* self /* src: G
         // vfunc 0x168 yields the sub-object that vfunc 0x20 is called on
         obj = self->GetObjectHandlePolicy1();
         id = (*(long long (**)(void*, unsigned int, void*))(*(char**)obj + 0x20))(obj, 0x8E, effect);
-        sub_1409d9b80(GameVM_pInstance, id, refA->formID, refB->formID);
+        SkyrimVM_RegisterForSingleLOSGain(GameVM_pInstance, id, refA->formID, refB->formID);
     }
 }

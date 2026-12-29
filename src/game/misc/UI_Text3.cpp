@@ -21,8 +21,8 @@ struct TC;
 extern "C" char* DAT_14369ade0;
 extern "C" float* MeasureTextExtent(char* self, float* out, void* p3, float p4, const TC* p5);  // 141182970
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
-extern "C" long long sub_1415d3220();
-extern "C" void sub_1415d3280(void* p);
+extern "C" long long PopMenuViewport();  // 1415d3220
+extern "C" void PushMenuViewport(void* p);  // 1415d3280
 extern "C" void GFxDrawTextManager_SetDisplayState();  // 1415d3370
 extern "C" void* CreateTextField_815b0(void*, void*, void*, void*);  // 1411815b0
 namespace {
@@ -126,10 +126,10 @@ long long UI_Text3::sub_1415e8990() {
     // Deferred request at +0xd8 is pending and the flag at +0x8 is set: flush and release it.
     if (this->debugText) {
         if (this->visible) {
-            sub_1415d3280((void*)this->unk20);
+            PushMenuViewport((void*)this->unk20);
             GFxDrawTextManager_SetDisplayState();
             (*(void (**)(void*))(*(char**)this->debugText + 0x110))(this->debugText);
-            return sub_1415d3220();
+            return PopMenuViewport();
         }
     }
     return vcall_result;  // src: GUESS (low)

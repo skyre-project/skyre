@@ -34,7 +34,7 @@ using Items = bnet::Vector<Struct_1413f5c70_item>;
 
 extern "C" __declspec(noreturn) void std_vector_Xlen_042a0();  // throws std::length_error ("vector<T> too long")
 extern "C" Struct_1413f5c70_item* std_Uninitialized_copy_f8b10(Struct_1413f5c70_item* first, Struct_1413f5c70_item* last, Struct_1413f5c70_item* to, Items* allocator);  // 1413f8b10: std::_Uninitialized_move
-extern "C" void sub_1413f4550(Struct_1413f5c70_item* first, Struct_1413f5c70_item* last, Items* allocator);  // std::_Destroy_range
+extern "C" void std_Destroy_range(Struct_1413f5c70_item* first, Struct_1413f5c70_item* last, Items* allocator);  // 1413f4550: std::_Destroy_range
 
 extern "C" Struct_1413f5c70_item* sub_1413f5c70(Items* self /* src: GUESS (high) */, Struct_1413f5c70_item* place /* src: GUESS (high) */) {
     const size_t index = place - self->first;  // src: GUESS (high)
@@ -53,7 +53,7 @@ extern "C" Struct_1413f5c70_item* sub_1413f5c70(Items* self /* src: GUESS (high)
         std_Uninitialized_copy_f8b10(place, self->last, newItem + 1, self);
     }
     if (self->first) {
-        sub_1413f4550(self->first, self->last, self);
+        std_Destroy_range(self->first, self->last, self);
         bnet::Free(self->first);
     }
     self->first = block;

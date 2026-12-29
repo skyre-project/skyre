@@ -8,7 +8,7 @@ extern "C" uint16_t DAT_141a24900[];
 extern "C" uint16_t DAT_141a25360[];
 extern "C" uint16_t DAT_141a255e0[];
 
-extern "C" int sub_140e36720(void* self, uint16_t ch);
+extern "C" int CSSTokenizer_wchar_t_IsDigit(void* self, uint16_t ch);  // 140e36720
 
 namespace {
 
@@ -106,12 +106,12 @@ extern "C" Token* sub_140e34e40(Lexer* self, Token* out) {
             self->nextCol++;
             self->tok.len++;
             self->tok.type = 1;
-        } else if (sub_140e36720(self, c)) {
+        } else if (CSSTokenizer_wchar_t_IsDigit(self, c)) {
             p++;
             self->nextCol = 1;
             while (p != self->end) {
                 uint16_t ch = *p;
-                if (!sub_140e36720(self, ch) && ch != '.')
+                if (!CSSTokenizer_wchar_t_IsDigit(self, ch) && ch != '.')
                     break;
                 self->tok.len++;
                 p++;
@@ -122,7 +122,7 @@ extern "C" Token* sub_140e34e40(Lexer* self, Token* out) {
                 self->tok.len++;
                 p += 2;
                 self->nextCol += 2;
-                while (p != self->end && sub_140e36720(self, *p)) {
+                while (p != self->end && CSSTokenizer_wchar_t_IsDigit(self, *p)) {
                     self->tok.len++;
                     p++;
                     self->nextCol++;

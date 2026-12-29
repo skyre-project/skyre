@@ -41,7 +41,7 @@ struct Struct_1415f16a0_range {
 };
 static_assert(sizeof(Struct_1415f16a0_range) == 0x18, "Struct_1415f16a0_range layout");
 }
-extern "C" void sub_1415f2070(char* self, char flag);
+extern "C" void UI_Button3_SetHighlighted(char* self, char flag);  // 1415f2070
 extern "C" char DAT_141b599b8[];
 extern "C" void* DAT_14369ade0;
 struct TC;
@@ -104,12 +104,12 @@ char UI_Button3::TestPoint(float* point /* src: GUESS (high) */, Struct_1415f13a
         point[0] >= this->left &&
         point[1] <= this->bottom &&
         point[1] >= this->top) {
-        sub_1415f2070((char*)this, 1);
+        UI_Button3_SetHighlighted((char*)this, 1);
         hit->unk00 = this;
         hit->unk14 = this->unk50;
         return 1;
     }
-    sub_1415f2070((char*)this, 0);
+    UI_Button3_SetHighlighted((char*)this, 0);
     return 0;
 }
 

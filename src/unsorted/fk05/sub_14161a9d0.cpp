@@ -6,7 +6,7 @@
 // Opaque_1415c1cc0_extraArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415c1cc0_extraArg;
 
-extern "C" void sub_1415c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
 extern "C" void I_ScrollingList_SetItemComponentMode(void** a1, unsigned int a2, char a3);  // 141619ba0
 
 namespace {
@@ -151,7 +151,7 @@ extern "C" void sub_14161a9d0(UI_ScrollingList* self, int newIndex /* src: GUESS
                 }
             }
             if (self->unk99) {
-                sub_1415c1cc0(3, "UIMenuFocus", nullptr, nullptr);
+                SendMarketplaceEvent_c1cc0(3, "UIMenuFocus", nullptr, nullptr);
             }
             uint8_t flag98 = self->unk98;
             if (!flag98) {

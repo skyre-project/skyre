@@ -1,4 +1,4 @@
-// name: BSTScatterTable::Insert  // src: GUESS (confidence: low) (coalesced-chain hash map; key lookup updates the refcounted value in place, else inserts via free-sl)
+// name: BSTHashMap<BSFixedString,BSTSmartPointer<CallbackList>>::Insert  // src: GUESS (confidence: medium) (string key insert or overwrite of a refcounted value; callers store a new SkyrimScript CallbackList per event name)
 // sub_1409b08e0: hash-map insert-or-assign (key -> refcounted value), returns true.
 #include "polymorphic_object.h"
 #include "types/_nested.h"

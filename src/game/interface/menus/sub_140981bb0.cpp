@@ -1,4 +1,4 @@
-// name: RefCountedArray_Clear  // src: GUESS (confidence: low) (releases refcounted entries at self+0 with count at +0x10, then zeroes count; likely a clear or dest)
+// name: BSTArray<BSTSmartPointer<StatsNode>,BSTArrayHeapAllocator>::~BSTArray  // src: GUESS (confidence: medium) (releases counted pointers and frees the buffer; destroys StatsMenu's statsNodes; LE map lists this destructor)
 #include "polymorphic_object.h"
 #include "types/_nested.h"
 #include <intrin.h>

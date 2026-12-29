@@ -1,4 +1,4 @@
-// name: _hkSimplexSolverSolve  // src: GUESS (confidence: low) (the closest library function by callees, constants and strings (score 0.250))
+// name: hkSimplexSolverSolve  // src: GUESS (confidence: high) (solves movement against surface planes, calls hkSimplexSolverExamineActivePlanes; character proxy uses it)
 // sub_140c2cf30 -- iterative plane-clipping march (simplex solver): starting from the ray/point state copied from
 // a1 into a2 ({origin, dir}), repeatedly pick the nearest of a1's planes (0x40-byte records at a1+0x48, count
 // a1+0x50) that the motion crosses, advance the origin by that fraction, mark the already-touched constraint

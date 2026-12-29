@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1400f11d0_DAT_14324f418) == 0x320, "Struct_1400f11d0
 #pragma comment(linker, "/alternatename:sub_1407a3560_4=sub_1407a3560")
 
 extern "C" unsigned long long sub_1407a3560_4(void* p, void* a, void* b, void* c);
-extern "C" void sub_141220170(char c, void* a);
+extern "C" void MovementAgent_RegisterSaveType(char c, void* a);  // 141220170
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -61,7 +61,7 @@ extern "C" int sub_1400f11d0(void) {
     char inserted;
     sub_1407a3560_4(MovementControllerAI_LoadSet_static_data_4, agentType, &factory, &inserted);
     DAT_143350958 = AutoRegisterMovementAgentCreator_MovementAgentPathFollowerStandard_vftable;
-    sub_141220170(0xd, agentType);
+    MovementAgent_RegisterSaveType(0xd, agentType);
   } catch (...) {
     throw;
   }

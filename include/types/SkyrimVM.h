@@ -278,7 +278,7 @@ struct SkyrimVM : public BSTSingletonSDM, public BSScript__IFreezeQuery, public 
     SKD_METHOD char LoadStackCallback(BSMemStorage* source /* src: GUESS (low) */, void* extra /* src: GUESS (low) */, void* outRef /* src: GUESS (medium) */); // sub_1409d7250
     SKD_METHOD unsigned Update(float dt /* src: GUESS (medium) */); // sub_1409d7450
     SKD_METHOD bool GetOrCreateScriptLogger(const char** key /* src: GUESS (medium) */); // sub_1409d8910
-    SKD_METHOD void UnregisterEventKey(unsigned long long eventKey /* src: GUESS (medium) */); // sub_1409da280
+    SKD_METHOD void UnregisterForSleep(unsigned long long eventKey /* src: GUESS (medium) */); // sub_1409da280
     SKD_METHOD unsigned int QueueRenderSafeCall(void** functor /* src: GUESS (medium) */); // sub_1409dad40
     SKD_METHOD long long ProcessEvent(TESActivateEvent* eventArgs /* src: GUESS (low) */);           // sub_1409db090
     SKD_METHOD long long ProcessEvent(TESActiveEffectApplyRemoveEvent* event /* src: GUESS (low) */);         // sub_1409db230
@@ -314,7 +314,7 @@ struct SkyrimVM : public BSTSingletonSDM, public BSScript__IFreezeQuery, public 
     SKD_METHOD int ProcessEvent(TESFastTravelEndEvent* value /* src: GUESS (medium) */);                 // sub_1409e0ff0
     SKD_METHOD void DumpRunningStacksToLog();           // sub_1409e1ce0
     SKD_METHOD void RelayEvent(void* handleArg /* src: GUESS (low) */, void* relayCtx /* src: GUESS (low) */, void* firstPayload /* src: GUESS (low) */, void* secondPayload /* src: GUESS (low) */); // sub_1409e3580
-    SKD_METHOD unsigned int ReleaseRecursiveLock_1409e37f0(); // sub_1409e37f0
+    SKD_METHOD unsigned int GetCurrentVMDaysPassed(); // sub_1409e37f0
     SKD_METHOD long long FindOrInsertEntry(void* keyOwner /* src: GUESS (medium) */, int keyA /* src: GUESS (medium) */, int keyB /* src: GUESS (medium) */, unsigned value /* src: GUESS (medium) */); // sub_1409e3d70
     SKD_METHOD void ClearAll();                         // sub_1409e3fb0
     SKD_METHOD bool SaveVMState(void* ctx /* src: GUESS (low) */, SaveStorageWrapper* out /* src: GUESS (medium) */); // sub_1409e4c90
@@ -333,11 +333,11 @@ struct SkyrimVM : public BSTSingletonSDM, public BSScript__IFreezeQuery, public 
     SKD_METHOD long long DispatchRenderSafeCalls(float seconds /* src: GUESS (low) */);    // sub_1409d8440
     SKD_METHOD void ProcessQueuesWithinBudget(float timeBudget /* src: GUESS (medium) */); // sub_1409d8600
     SKD_METHOD void RemoveHashEntry(uint64_t* key /* src: GUESS (medium) */); // sub_1409d8b30
-    SKD_METHOD __int64 SendEventAndWait(float timeoutSeconds /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */, volatile long* refObj /* src: GUESS (low) */); // sub_1409d8e40
+    SKD_METHOD __int64 WaitRealTime(float timeoutSeconds /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */, volatile long* refObj /* src: GUESS (low) */); // sub_1409d8e40
     SKD_METHOD void QueueDelayedEvent(float delaySec /* src: GUESS (medium) */, unsigned eventType /* src: GUESS (low) */, void* target__p); // sub_1409d9120
     SKD_METHOD unsigned int RegisterQueuedWait(float timeoutSec /* src: GUESS (medium) */, void* sink /* src: GUESS (medium) */, char flag /* src: GUESS (low) */); // sub_1409d92a0
-    SKD_METHOD void UnregisterObjectBindings(void* key /* src: GUESS (low) */); // sub_1409d95b0
-    SKD_METHOD void RegisterSleepEvent(float seconds /* src: GUESS (medium) */, long long key /* src: GUESS (high) */, char flag /* src: GUESS (medium) */); // sub_1409d96a0
+    SKD_METHOD void UnregisterForUpdate(void* key /* src: GUESS (low) */); // sub_1409d95b0
+    SKD_METHOD void RegisterForUpdateGameTime(float seconds /* src: GUESS (medium) */, long long key /* src: GUESS (high) */, char flag /* src: GUESS (medium) */); // sub_1409d96a0
     SKD_METHOD void RemoveEntriesByKey(uint64_t key /* src: GUESS (medium) */); // sub_1409d9fa0
     SKD_METHOD void RegisterEventKey(long long key /* src: GUESS (medium) */); // sub_1409da150
     SKD_METHOD void RegisterStatsEvent(long long handle /* src: GUESS (medium) */); // sub_1409da3a0
@@ -352,26 +352,26 @@ struct SkyrimVM : public BSTSingletonSDM, public BSScript__IFreezeQuery, public 
     static SKD_METHOD long long SwapPostRenderQueueAndWait_Job(); // sub_1406e5790
     SKD_METHOD long long DispatchPostRenderCalls(float t /* src: GUESS (low) */); // sub_1409d8520
     SKD_METHOD void SendEvent_1409e34f0(void* eventName /* src: GUESS (low) */, void* eventArgs /* src: GUESS (low) */, void* stackId /* src: GUESS (low) */, void* sink /* src: GUESS (low) */); // sub_1409e34f0
-    SKD_METHOD unsigned int ReleaseQueuedWaitLock();    // sub_1409e36f0
-    SKD_METHOD unsigned int UnlockRecursiveLockAndGetValue(); // sub_1409e3770
+    SKD_METHOD unsigned int GetTimeOutsideMenus();    // sub_1409e36f0
+    SKD_METHOD unsigned int GetTimeIncludingMenus(); // sub_1409e3770
     SKD_METHOD unsigned char SaveStatsEvents(BSScript__IHandleReaderWriter* visitor /* src: GUESS (medium) */, BSMemStorage* out /* src: GUESS (medium) */); // sub_1409e5370
     SKD_METHOD bool LoadQueuedWaitState(BSScript__IHandleReaderWriter* ctx /* src: GUESS (low) */, void* stream__p); // sub_1409e5eb0
     SKD_METHOD bool LoadUpdate(BSScript__IHandleReaderWriter* reader /* src: GUESS (low) */, BSMemStorage* stream /* src: GUESS (medium) */, uint32_t currentTime /* src: GUESS (medium) */, uint32_t maxOffset /* src: GUESS (medium) */, void* heap__p);          // sub_1409e7540
     SKD_METHOD bool sub_1409e7bb0(void* stream__p, BSTCommonLLMessageQueue* list /* src: GUESS (low) */); // sub_1409e7bb0
     SKD_METHOD bool sub_1409e7d00(BSMemStorage* reader /* src: GUESS (medium) */, unsigned short entryFlags /* src: GUESS (low) */, BSTMessageQueue* sink /* src: GUESS (medium) */); // sub_1409e7d00
-    SKD_METHOD bool GetScaledEntryValue(long long key /* src: GUESS (medium) */, float* outScale /* src: GUESS (medium) */); // sub_1409e1f40
-    SKD_METHOD bool FindRegisteredSleepEventScale(void* key /* src: GUESS (medium) */, float* outScale /* src: GUESS (medium) */); // sub_1409e2080
+    SKD_METHOD bool GetUpdateInterval(long long key /* src: GUESS (medium) */, float* outScale /* src: GUESS (medium) */); // sub_1409e1f40
+    SKD_METHOD bool GetUpdateGameTimeInterval(void* key /* src: GUESS (medium) */, float* outScale /* src: GUESS (medium) */); // sub_1409e2080
     SKD_METHOD void DispatchFunctors(void** srcQueue /* src: GUESS (medium) */, void** dstQueue /* src: GUESS (medium) */, unsigned* queueLock /* src: GUESS (medium) */, float budgetScale /* src: GUESS (medium) */);           // sub_1409e7df0
     SKD_METHOD long long BeginShutdown();               // sub_1409d6f20
     SKD_METHOD bool LogToUserLog(unsigned long long* key /* src: GUESS (medium) */, void* context__p, unsigned kind /* src: GUESS (low) */);     // sub_1409d8d40
-    SKD_METHOD long long TimedWaitOnWaiter(float timeoutSec /* src: GUESS (medium) */, unsigned tag /* src: GUESS (low) */, volatile long* waiter /* src: GUESS (medium) */); // sub_1409d8fb0
-    SKD_METHOD unsigned ReleaseObjectHandle_1409d9990(__int64 handle /* src: GUESS (low) */); // sub_1409d9990
-    SKD_METHOD void FindOrInsertScriptEventEntry(void* a2__p, int a3, int a4); // sub_1409d9a80
-    SKD_METHOD unsigned ExecuteWithOwnerLock(long long eventKey /* src: GUESS (low) */, int a3, int a4); // sub_1409d9b80
-    SKD_METHOD void FindOrInsertScriptEvent(void* keyOwner__p, int keyA, int keyB); // sub_1409d9c80
+    SKD_METHOD long long WaitMenuModeTime(float timeoutSec /* src: GUESS (medium) */, unsigned tag /* src: GUESS (low) */, volatile long* waiter /* src: GUESS (medium) */); // sub_1409d8fb0
+    SKD_METHOD unsigned UnregisterForUpdateGameTime(__int64 handle /* src: GUESS (low) */); // sub_1409d9990
+    SKD_METHOD void RegisterForLOS(void* a2__p, int a3, int a4); // sub_1409d9a80
+    SKD_METHOD unsigned RegisterForSingleLOSGain(long long eventKey /* src: GUESS (low) */, int a3, int a4); // sub_1409d9b80
+    SKD_METHOD void RegisterForSingleLOSLost(void* keyOwner__p, int keyA, int keyB); // sub_1409d9c80
     SKD_METHOD void UnregisterForLOSEvents(unsigned long long handle /* src: GUESS (high) */, unsigned int viewerID /* src: GUESS (medium) */, unsigned int targetID /* src: GUESS (medium) */); // sub_1409d9d80
-    SKD_METHOD int FindRegisteredEventAndNotify(unsigned long long key /* src: GUESS (medium) lookup key */); // sub_1409da4d0
-    SKD_METHOD void RemoveEventFilterEntry(unsigned long long key /* src: GUESS (medium) */, TESForm* source /* src: GUESS (low) */); // sub_1409da820
+    SKD_METHOD int UnregisterForTrackedStatsEvent(unsigned long long key /* src: GUESS (medium) lookup key */); // sub_1409da4d0
+    SKD_METHOD void RemoveInventoryEventFilter(unsigned long long key /* src: GUESS (medium) */, TESForm* source /* src: GUESS (low) */); // sub_1409da820
     SKD_METHOD BSEventNotifyControl ProcessEvent(TESDeathEvent* eventData /* src: GUESS (medium) (target at +0, actor at +8, flag at +0x10) */);           // sub_1409dbf40
     SKD_METHOD BSEventNotifyControl ProcessEvent(TESFurnitureEvent* eventArgs /* src: GUESS (low) */);           // sub_1409dc9b0
     SKD_METHOD BSEventNotifyControl ProcessEvent_1409debc0(void* request__p); // sub_1409debc0

@@ -119,7 +119,7 @@ static_assert(sizeof(Struct_1407ebe00_self) == 0x1B0, "Struct_1407ebe00_self lay
 typedef void* P;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" P TESObjectREFR_FindReferenceFor3D(P node);  // 1402eece0
-extern "C" unsigned long long sub_1403fca90(char* a1);
+extern "C" unsigned long long bhkNiCollisionObject_Getbhk(char* a1);  // 1403fca90
 extern "C" float sub_1404202f0();
 extern "C" float DAT_1417e2820;
 extern "C" float DAT_1417f423c;
@@ -146,7 +146,7 @@ struct Vec3_1407ebe00 {
 };
 
 __forceinline char* ResolveNodeRef(char* arg) {
-    unsigned long long v = sub_1403fca90(arg);
+    unsigned long long v = bhkNiCollisionObject_Getbhk(arg);
     P node = v ? *(P*)(v + 0x10) : nullptr;
     if (node) {
         char* r = (char*)TESObjectREFR_FindReferenceFor3D(node);
@@ -248,10 +248,10 @@ long long GrenadeProjectile::AddImpact(TESObjectREFR* ref, int* targetLoc /* src
     return res;
 }
 
-// sub_1407ebe00  name: GrenadeProjectile::ReportCollision  // src: LE_MAP (?ReportCollision@GrenadeProjectile@@QAEXABVhkpContactPointEvent@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.3, 6.3 above the next one)
+// sub_1407ebe00  name: GrenadeProjectile::ReportCollision  // src: GUESS (confidence: high) (contactPointCallback calls it for grenade projectiles; reads contact points, adds the impact, uses the VATS grenade settings)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_1407ebe00 (physics contact / collision handler for actors/references)
-void GrenadeProjectile::ReportCollision(void* contact__p) {
+void GrenadeProjectile::ReportCollision_ebe00(void* contact__p) {
     SKD_FN(1407ebe00);
     Struct_1407ebe00_self* self /* src: GUESS (medium) */ = (Struct_1407ebe00_self*)this;
     Struct_1407ebe00_contact* contact /* src: GUESS (medium) */ = (Struct_1407ebe00_contact*)contact__p;

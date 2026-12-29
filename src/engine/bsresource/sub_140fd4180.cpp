@@ -1,4 +1,4 @@
-// name: BSResource_SortListByKey  // src: GUESS (confidence: low) (bottom-up merge sort of a linked list; key is a virtual call on object at +0x20)
+// name: BSResource::EntryQueue::SortEntries  // src: GUESS (confidence: medium) (merge-sorts the chain of queued entries by a key asked from each stream; callers then load in that order)
 #include "skd_ints.h"
 #include "placeholder_slots.h"
 

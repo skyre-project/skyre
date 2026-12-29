@@ -23,13 +23,13 @@ struct BSStr {
 };
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" unsigned long long sub_1415e2970(const void* name);
+extern "C" unsigned long long FindMarketplaceItem(const void* name);  // 1415e2970
 extern "C" void* MarketplaceItems_GetOrCreate(void* s);  // 1415e25d0
 extern "C" MarketplaceContentEntry* MarketplaceContent_assign(MarketplaceContentEntry* a, void* b);  // 1415bd0a0
 extern "C" char DAT_141b58020[];
 
 extern "C" unsigned long long sub_1415e2c40(Struct_1415e2c40_obj* obj /* src: GUESS (medium) */) {
-    unsigned long long cached = sub_1415e2970(&obj->unk80);  // src: GUESS (medium)
+    unsigned long long cached = FindMarketplaceItem(&obj->unk80);  // src: GUESS (medium)
     if (!cached) {
         struct {
             BSStr a;

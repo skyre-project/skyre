@@ -1,4 +1,4 @@
-// name: ReleaseRecordSlots  // src: GUESS (confidence: low) (loops over 3-slot 0x60-stride records, deallocates each non-null slot via MemoryManager::Deallocate,)
+// name: stbi__cleanup_jpeg  // src: GUESS (confidence: high) (stb_image: frees raw data, raw coefficients and line buffer of each JPEG component)
 // sub_1415d9e20 -- walk a 0x60-stride array of 3-slot records inside the owner
 // object (starting at +0x45d8) and release every non-null slot via the global
 // pool, zeroing each slot (and its partner) as it is released.

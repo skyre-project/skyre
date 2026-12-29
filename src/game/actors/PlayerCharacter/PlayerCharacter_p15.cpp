@@ -55,7 +55,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" void sub_1401e6230(TESObjectREFR* self, bool a2);
+extern "C" void TESForm_SetFireOff(TESObjectREFR* self, bool a2);  // 1401e6230
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
 extern "C" void InventoryEntryData_SetCountDelta(char* a, unsigned int b);  // 14022a560
 extern "C" void* TESObjectCELL_GetOwner(char* self);  // 1402be530
@@ -264,7 +264,7 @@ static_assert(sizeof(Struct_14075cf20_entry) == 0x120, "Struct_14075cf20_entry l
 struct ScrapArray;
 struct TESNPC;
 struct Obj_14075cf20;
-extern "C" void sub_1403c39c0(TESNPC* self, void* scrapArray__p);
+extern "C" void TESNPC_GenerateFlattenedHeadPartArray(TESNPC* self, void* scrapArray__p);  // 1403c39c0
 extern "C" char* BSTArrayBase_ctor(void* arrayRaw /* src: GUESS (low) */);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* scrapArr /* src: GUESS (medium) */);  // 140ce11f0
@@ -298,8 +298,8 @@ static_assert(sizeof(Struct_14075e030_self) == 0x9D8, "Struct_14075e030_self lay
 struct ControlMap;
 extern "C" void ControlMap_LoadStoredControls(void* a);  // 140cefb50
 extern "C" void SendHUDMessage_PopHUDMode(const void* a);  // 1409350a0
-extern "C" long long sub_140763f20(void* a);
-extern "C" void sub_140931430(void* a, void* b);
+extern "C" long long PlayerCharacter_ResetFlyingMountState(void* a);  // 140763f20
+extern "C" void HelpMessageManager_ResetMessage(void* a, void* b);  // 140931430
 extern "C" PlayerCamera* DAT_1431a5478;
 extern "C" ControlMap* DAT_1431a5690;
 extern "C" UserEvents* DAT_1432048d0;
@@ -373,9 +373,9 @@ extern "C" float DAT_1420a5408;
 extern "C" float DAT_1420a53f0;
 extern "C" float DAT_1420a53d8;
 
-// sub_140741580  name: PlayerCharacter::InterruptSleep  // src: LE_MAP (?InterruptSleep@PlayerCharacter@@QAEXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.1, 3.1 above the next one)
+// sub_140741580  name: PlayerCharacter::InterruptSleep  // src: GUESS (confidence: high) (sets the interrupted flag sent with the sleep-stop event, then WakeUp; callers first test IsSleepingorResting)
 // sub_140741580: sets global flag DAT_143244c85 to 1 and forwards to sub_1407415a0(a1, 1)
-__int64 PlayerCharacter::InterruptSleep() {
+__int64 PlayerCharacter::InterruptSleep_41580() {
     SKD_FN(140741580);
     g_PlayerCharacter_flag_8 = 1;
     return PlayerCharacter_WakeUp(this, 1);
@@ -624,7 +624,7 @@ void PlayerCharacter::ResetSkeletonShaderState() {
     scrap.data = 0;
     scrap.c = 0;
     BSTArrayBase_ctor(sizeArr);
-    sub_1403c39c0((TESNPC*)self->unk40, &scrap);
+    TESNPC_GenerateFlattenedHeadPartArray((TESNPC*)self->unk40, &scrap);
     idx = 0;
     if (sizeArr[0]) {
         dataBase = (Opaque_14075cf20_dataBase*)scrap.data;
@@ -665,9 +665,9 @@ L16:
     BSTArrayBase_dtor_e0ca0(sizeArr);
 }
 
-// sub_14075d500  name: PlayerCharacter::fk03_SetSignFromFlag  // src: GUESS (confidence: low) (writes 2*flag-1 so -1/+1 to a dword at offset 0x9D4)
+// sub_14075d500  name: PlayerCharacter::RequestDragonRideTargetLock  // src: GUESS (confidence: medium) (stores +1 or -1 at 9D4; the mounted update then acquires or drops the dragonRideTargetLocked target)
 // sub_14075d500: sets dword at +0x9D4 to 2 * (uint8_t)flag - 1
-void PlayerCharacter::fk03_SetSignFromFlag(uint8_t positive /* src: GUESS (medium) */) {
+void PlayerCharacter::RequestDragonRideTargetLock(uint8_t positive /* src: GUESS (medium) */) {
     SKD_FN(14075d500);
     ((Struct_14075d500_a1*)this)->unk9D4 = 2 * (uint32_t)positive - 1;
 }
@@ -688,10 +688,10 @@ void PlayerCharacter::Reset() {
     ControlMap_LoadStoredControls(ControlMap_pInstance);
     SendHUDMessage_PopHUDMode("WarHorseMode");
     ((Struct_14075e030_self*)this)->unk9D4 = 0xFFFFFFFFu;
-    sub_140763f20(0);
-    sub_140931430(g_UIMessageQueue_QueueLocationMessage_ptr, &g_pUserEvents->jump);
-    sub_140931430(g_UIMessageQueue_QueueLocationMessage_ptr, &g_pUserEvents->sneak);
-    sub_140931430(g_UIMessageQueue_QueueLocationMessage_ptr, &g_pUserEvents->hotkey2);
+    PlayerCharacter_ResetFlyingMountState(0);
+    HelpMessageManager_ResetMessage(g_UIMessageQueue_QueueLocationMessage_ptr, &g_pUserEvents->jump);
+    HelpMessageManager_ResetMessage(g_UIMessageQueue_QueueLocationMessage_ptr, &g_pUserEvents->sneak);
+    HelpMessageManager_ResetMessage(g_UIMessageQueue_QueueLocationMessage_ptr, &g_pUserEvents->hotkey2);
 }
 
 // sub_14075e250  name: PlayerCharacter::ResetFKDefaults  // src: GUESS (confidence: low) (zeroes and reloads default float/int constants into fields +0x650..+0x692; owning class unknown)

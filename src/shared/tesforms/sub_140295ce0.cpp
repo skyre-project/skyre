@@ -1,4 +1,4 @@
-// name: ReleaseEntryArray  // src: GUESS (confidence: low) (walks 16-byte entries at +0x28, frees non-null slots at +8, zeroes counts, tail-calls a sibling clea)
+// name: LoadedReferenceMap::~LoadedReferenceMap  // src: GUESS (confidence: medium) (clears and frees a form ID table; called for each 0x40-byte map of the loaded reference collection)
 // Releases live entries in a 16-byte-stride array at a1+0x28 (count at +0xC), resets counts, tail-calls sub_140297aa0(a1+8).
 
 namespace {

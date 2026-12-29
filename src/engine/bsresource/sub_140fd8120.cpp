@@ -3,8 +3,8 @@
 // on to the next queue.
 #include "bs_resource_queue.h"
 
-extern "C" void sub_140fd4180(void* queue, void* first);  // sorts a chain of entries
-extern "C" void sub_140fd4e50(void* database, void* entry);  // loads an entry, or drops it if it has no users
+extern "C" void BSResource_EntryQueue_SortEntries(void* queue, void* first);  // 140fd4180: sorts a chain of entries
+extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_HandleRequest(void* database, void* entry);  // 140fd4e50: loads an entry, or drops it if it has no users
 
 namespace {
 struct Struct_140fd8120_database {  // the part of the database this function uses; src: SHAPE
@@ -36,11 +36,11 @@ extern "C" void sub_140fd8120(Struct_140fd8120_database* self) {
     }
 
     resource::Entry* entry = chain.first;  // src: GUESS (high)
-    sub_140fd4180(&queue, &entry);
+    BSResource_EntryQueue_SortEntries(&queue, &entry);
     while (entry) {
         resource::Entry* next = entry->next;  // src: GUESS (high)
         entry->next = nullptr;
-        sub_140fd4e50(self, entry);
+        BSResource_EntryDB_BSTextureDB_DBTraits_HandleRequest(self, entry);
         entry = next;
     }
 }

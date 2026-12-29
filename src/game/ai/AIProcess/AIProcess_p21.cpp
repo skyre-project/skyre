@@ -211,22 +211,22 @@ extern "C" char* PathingRequest_ctor_e3260(char* self);  // 1404e3260
 extern "C" char* TESObjectREFR_GetWorldSpace(char* self);  // 1402f3e00
 extern "C" void Actor_BuildRequest_a6330(Actor* a1, char** a2, float* a3, TESObjectCELL* a4, void* a5, float a6, void* a7);  // 1406a6330
 extern "C" void BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(char* self, int v);  // 1411cbef0
-extern "C" char* sub_14071b590(char* self);
+extern "C" char* BSPathingAvoidNodeArray_ctor(char* self);  // 14071b590
 extern "C" void BSTArray_dtor_6cf60(char* self);  // 14046cf60
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" long long MovementUtils_ComputeDirectionFromEulerAngles(float* a1, float* a2, float a3);  // 14120e310
-extern "C" unsigned sub_14071a7f0(char* self, float* pt, float a3, float a4, unsigned a5);
+extern "C" unsigned BSPathingAvoidNodeArray_AddNode(char* self, float* pt, float a3, float a4, unsigned a5);  // 14071a7f0
 extern "C" bool Actor_SetPathfindingGoal_a56b0(Actor* self, char** req);  // 1406a56b0
 extern "C" unsigned* CreateRefHandle(unsigned* out, char* ref);  // 14017e640
 extern "C" unsigned char AIProcess_CalculateFurnitureEntryPointandAnimation(AIProcess* self, char* actor);  // 140725400
-extern "C" unsigned char sub_140725ba0(char* a);
+extern "C" unsigned char AIProcess_GetReadyForFurniture(char* a);  // 140725ba0
 extern "C" float TESObjectREFR_GetDistanceSqFromReference(char* self, TESObjectREFR* b, bool allowFlag11, bool skipCheck);  // 1402f41e0
 extern "C" void Actor_SetHeading_740b0(char* self, float a2);  // 1406740b0
 extern "C" bool Actor_IsPathingComplete(Actor* a1);  // 1406a6940
 extern "C" float TESPackage_GetPackageRadiusActorToLocation(char* pkg, char* actor, unsigned char alt);  // 14049e290
 extern "C" char* TESPackage_GetLocationCell(char* pkg, Actor* actor);  // 140499f50
 extern "C" char* TESPackage_GetLocationWorld(char* pkg, Actor* actor);  // 140499cf0
-extern "C" void* sub_14068be20(TESObjectREFR* p1);
+extern "C" void* Actor_GetBestFood(TESObjectREFR* p1);  // 14068be20
 extern "C" void AIProcess_AlignToFurnitureAndAddPostAnimSitSleep(AIProcess* self, Actor* actor);  // 140722b70
 extern "C" void Actor_ClearPath(Actor* self);  // 1406a61f0
 extern "C" char Actor_RequestRotate_a5cc0(Actor* self, float a, float b);  // 1406a5cc0
@@ -239,7 +239,7 @@ extern "C" void* BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
 extern "C" void ActorEquipManager_UnequipItem(char* mgr, Actor* actor, char* obj, void* slot);  // 1406dc980
 extern "C" void* AIProcess_GetBothHands(AIProcess* a1);  // 1407206a0
 extern "C" bool Actor_IsInSittingSleepingState(Actor* self, char force);  // 140679460
-extern "C" int sub_140779d70(unsigned a1);
+extern "C" int TESPackage_GetProcedureCountForType(unsigned a1);  // 140779d70
 extern "C" void AIProcess_SetProcedureIndexRunning(AIProcess* self, int v);  // 1406e9ae0
 extern "C" char* TESPackage_GetSecondLocationWorld(char* rec, Actor* actor);  // 14049a7e0
 extern "C" void* TESPackage_GetSecondLocationCell(char* a1, Actor* a2);  // 14049aa90
@@ -257,7 +257,7 @@ extern "C" unsigned* AIProcess_GetGenericLocation(char* self, unsigned* out);  /
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" char** BSTPointer_Character_assign(char** a1, char* a2);  // 14071cbd0
 extern "C" void sub_14017b620(char** a1);
-extern "C" void sub_14017bca0(char** a1);
+extern "C" void NiPointer_TESObjectREFR_dtor(char** a1);  // 14017bca0
 extern "C" unsigned TESPackage_QMaxSpeed(char* a);  // 140498860
 extern "C" unsigned short ActorState_GetMoveModeForMaxSpeed(ActorState* self, unsigned char kind);  // 1406e1410
 extern "C" unsigned AIProcess_CalculateMoveMode(AIProcess* self, char* actor, float p3, float p4, float p5, char p6, char p7);  // 1406f59a0
@@ -446,6 +446,7 @@ label52:
         if (this->middleHigh->currentFurnitureMarkerID != 0xffffffff)
             this->ClearFurniture(traveler);
     }
+// sub_140725ba0  name: AIProcess::GetReadyForFurniture  // src: GUESS (confidence: high) (Returns the byte right after hostileGuard, set after the wait before sitting; callers then go to furniture)
 label58:
     furn = 0;
     if (locationRef)
@@ -529,7 +530,7 @@ label58:
                 _InterlockedIncrement((volatile long*)&path->unk18);
             if (!path) {
                 char* raw = (char*)MemoryManager_Allocate_0b9f0(0x20);
-                Struct_14070ae70_np* np = (Struct_14070ae70_np*)(raw ? sub_14071b590(raw) : 0);
+                Struct_14070ae70_np* np = (Struct_14070ae70_np*)(raw ? BSPathingAvoidNodeArray_ctor(raw) : 0);
                 if (np) {
                     _InterlockedIncrement((volatile long*)&np->unk18);
                     path = (Struct_14070ae70_path*)np;
@@ -564,11 +565,11 @@ label58:
                 dir[0] = dir[0] * half;
                 dir[1] = dir[1] * half;
                 dir[2] = dir[2] * half;
-                sub_14071a7f0((char*)path, furniturePoint, lo, lo, 2);
+                BSPathingAvoidNodeArray_AddNode((char*)path, furniturePoint, lo, lo, 2);
                 ptA[0] = dir[0] + px;
                 ptA[1] = dir[1] + py;
                 ptA[2] = dir[2] + pz;
-                sub_14071a7f0((char*)path, ptA, lo, lo, 2);
+                BSPathingAvoidNodeArray_AddNode((char*)path, ptA, lo, lo, 2);
                 ptB[0] = px - dir[0];
                 ptB[1] = py - dir[1];
                 ptB[2] = pz - dir[2];
@@ -576,7 +577,7 @@ label58:
             } else {
                 last = furniturePoint;
             }
-            sub_14071a7f0((char*)path, last, lo, lo, 2);
+            BSPathingAvoidNodeArray_AddNode((char*)path, last, lo, lo, 2);
             ((BSPathingRequest*)r)->goal.location.clientData = (((BSPathingRequest*)r)->goal.location.clientData & 0xfd) | 1;
             isStationary = false;
             tmp = r;
@@ -665,10 +666,10 @@ label58:
     }
     if (((char*)traveler) == Player()) {
         if ((traveler->actorState2.weaponState & 0xe0) < 0x60)
-            sub_140725ba0((char*)this);
+            AIProcess_GetReadyForFurniture((char*)this);
         goto label484;
     }
-    if (Actor_GetCommandState((char*)traveler) && (traveler->actorState2.weaponState & 0xe0) < 0x60 && sub_140725ba0((char*)this))
+    if (Actor_GetCommandState((char*)traveler) && (traveler->actorState2.weaponState & 0xe0) < 0x60 && AIProcess_GetReadyForFurniture((char*)this))
         goto done_unconditional;
     if (tgt && tgt->GetDistanceSqFromReference(traveler, false, false) > 40000.0f) {
         char* r = NewRequest();
@@ -699,7 +700,7 @@ label58:
         ObjRelease(r);
         goto label484;
     }
-    if ((traveler->actorState2.weaponState & 0xe0) < 0x60 && sub_140725ba0((char*)this)) {
+    if ((traveler->actorState2.weaponState & 0xe0) < 0x60 && AIProcess_GetReadyForFurniture((char*)this)) {
         if (advanceProcedure)
             goto done_unconditional;
         if (!sitSleepState)
@@ -734,7 +735,7 @@ label216:
         if (!isStationary && !Actor_DidPathingFail((char*)traveler))
             goto label422;
         *(unsigned*)&this->middleHigh->sitWaitTimer = 0;
-        if (pkg->packData.packType == 3 && locationRef && TESObjectREFR_IsFurniture_ffa40((char*)locationRef) && !sub_14068be20(traveler))
+        if (pkg->packData.packType == 3 && locationRef && TESObjectREFR_IsFurniture_ffa40((char*)locationRef) && !Actor_GetBestFood(traveler))
             goto label483;
         if (Actor_DoesFly((char*)traveler) && (locationRef->formFlags & 0x2000) &&
             ((traveler->actorState1.lifeState & 0x1c0000) == 0 || (traveler->actorState1.lifeState & 0x1c0000) == 0x140000))
@@ -1074,7 +1075,7 @@ label422:
             BSTPointer_Character_assign((char**)&mk, (((TESForm*)r)->formType == 0x3e) ? r : 0);
         drop_refs:
             sub_14017b620(&hr);
-            sub_14017bca0(&r);
+            NiPointer_TESObjectREFR_dtor(&r);
             if (mk && (!(mk->boolFlags & 2) || Actor_GetCommandState((char*)traveler))) {
                 float* mpos = &mk->data.location.x;
                 char* proc = (char*)this->middleHigh;
@@ -1155,7 +1156,7 @@ label51:
     goto label484;
 
 label426:
-    AIProcess_SetProcedureIndexRunning(this, sub_140779d70(*(unsigned*)&((TESPackage*)pkg)->procedureType) - 1);
+    AIProcess_SetProcedureIndexRunning(this, TESPackage_GetProcedureCountForType(*(unsigned*)&((TESPackage*)pkg)->procedureType) - 1);
     goto label484;
 
 label45:

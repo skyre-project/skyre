@@ -13,7 +13,7 @@ struct Struct_14148c050_srcVec {
 static_assert(sizeof(Struct_14148c050_srcVec) == 0x10, "Struct_14148c050_srcVec layout");
 }
 struct ScrapArr;
-extern "C" void sub_140630200(void* self);
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" bool BSScrapArrayAllocator_Allocate(void* a, int count, int elemSize);  // 140ce1010
 extern "C" bool BSScrapArrayAllocator_Reallocate(void* a, unsigned int minCap, unsigned int n1, unsigned int gap, unsigned int n2, unsigned int elemSize);  // 140ce10a0
 extern "C" void sub_14148d3d0(void* a, unsigned int v4, unsigned int n);
@@ -38,7 +38,7 @@ extern "C" long long sub_14148c050(Struct_14148c050_srcVec* srcVec /* src: GUESS
             if (dstCount) {
                 remaining = dstCount;
                 do {
-                    sub_140630200((int*)*dstItems++);
+                    BSScript_BoundScript_DecRef((int*)*dstItems++);
                     --remaining;
                 } while (remaining);
             }
@@ -93,7 +93,7 @@ L20:
                 if (retVal)
                     _InterlockedIncrement((volatile long*)retVal);
                 *dstSlot = (volatile int*)retVal;
-                sub_140630200((int*)oldPtr);
+                BSScript_BoundScript_DecRef((int*)oldPtr);
             }
             idx = (unsigned int)(idx + 1);
         } while ((unsigned int)idx < srcVec->unk00);

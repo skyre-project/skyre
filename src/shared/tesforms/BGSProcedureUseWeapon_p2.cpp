@@ -288,10 +288,10 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" long long TESObjectREFR_GetLinkedRef(long long a, long long b);  // 140302050
 extern "C" char* PackageTarget_GetTargObject(char* a);  // 1404a5b20
 extern "C" unsigned int PackageTarget_GetTargObjectType(char* a);  // 1404a5b40
-extern "C" unsigned int sub_1404a5b60(char* a);
+extern "C" unsigned int PackageTarget_GetTargRefAlias(char* a);  // 1404a5b60
 extern "C" int TESPackage_GetObjectTypeFromForm(long long* param_1);  // 14049e030
 extern "C" void BGSProcedureTreeExecStateFactory_DestroySafe(void* p);  // 14045ab50
-extern "C" void* sub_14045adc0(void);
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" unsigned long long BSTScatterTable_Lookup_5d070(char* self, unsigned long long* keyPtr);  // 14045d070
 extern "C" void BGSProcedureTravelExecState_Process(BGSProcedureTravelExecState* a1, long long* a2, unsigned char a3);  // 140488530
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
@@ -568,7 +568,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
             TESQuest* owner = (TESQuest*)(((Struct_140491990_unk00*)procedureContext->params)->unk08);
             if (owner) {
                 unsigned tmp;
-                unsigned key = sub_1404a5b60((char*)pk);
+                unsigned key = PackageTarget_GetTargRefAlias((char*)pk);
                 unsigned* hp = owner->GetAliasedRef(&tmp, key);
                 Struct_140491990_r* r = 0;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(hp, (char**)&r);
@@ -646,7 +646,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
             if (!sp) {
                 BGSProcedureTreeExecStateFactory_DestroySafe(0);
                 BGSProcedureTravelExecState* created = 0;
-                AutoRegisterCreator* factory = (AutoRegisterCreator*)BSTScatterTable_Lookup_5d070((char*)sub_14045adc0(), (unsigned long long*)BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName);
+                AutoRegisterCreator* factory = (AutoRegisterCreator*)BSTScatterTable_Lookup_5d070((char*)BGSProcedureTreeExecStateFactory_QInstance(), (unsigned long long*)BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName);
                 if (factory)
                     created = (BGSProcedureTravelExecState*)((char* (*)(char*))(*(const AutoRegisterCreator_vtbl**)factory)->Create)((char*)factory);
                 data->unk18 = created;
@@ -1349,7 +1349,7 @@ void* BGSProcedureUseWeapon::ProcessLow(Struct_1404696e0* ctx /* src: GUESS (low
                 if (cached)
                     return ((void* (*)(void* obj, void* a2, int zero))BGSProcedureTravelExecState_Process)(cached, ctx, 0);
                 BGSProcedureTravelExecState* newCache = 0;  // src: GUESS (low) freshly created cache object [retyped newCache -> BGSProcedureTravelExecState: GUESS (confidence: medium), read off the code]
-                Opaque_140493670_mgr* mgr = (Opaque_140493670_mgr*)sub_14045adc0();  // src: GUESS (low) manager singleton
+                Opaque_140493670_mgr* mgr = (Opaque_140493670_mgr*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low) manager singleton
                 uint64_t found = ((unsigned long long (*)(void* self, void* keyPtr))BSTScatterTable_Lookup_5d070)(mgr, BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (low) lookup result
                 if (found)
                     newCache = (BGSProcedureTravelExecState*)(*(void* (**)(void*))(*(char**)found + 8))((void*)found);

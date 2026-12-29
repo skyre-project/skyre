@@ -1,4 +1,4 @@
-// name: InitSparseContainerHeaders  // src: GUESS (confidence: low) (zeroes many container header pairs with barriers, copies begin pointers into end slots, returns a1)
+// name: bnet::Catalog::Bundle::Bundle  // src: GUESS (confidence: medium) (empties the 0x5618 record that bundle previews and bundle lists are read into)
 // sub_1412a1310: zero-initializes sparse sub-objects and container headers on a large structure
 #include <stdint.h>
 #include <intrin.h>

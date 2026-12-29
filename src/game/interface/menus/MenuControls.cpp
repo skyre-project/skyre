@@ -59,7 +59,7 @@ extern "C" void* DAT_14219e5c0;
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSTEventSource_RegisterSink_44f40(void* a, void* b);  // 140644f40
-extern "C" void sub_1405eb480(void* a, void* b);
+extern "C" void BSTEventSource_RegisterSink(void* a, void* b);  // 1405eb480
 extern "C" void MenuControls_CreateInputHandlers(void* a);  // 140960440
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
@@ -81,7 +81,7 @@ extern "C" unsigned long sub_14116b270(void* a1);
 extern "C" void SendUIMessage_6eaa0(void* a1, unsigned int a2, void* a3);  // 14116eaa0
 extern "C" void UIMessageQueue_AddScaleformEvent(void* a1, void* a2);  // 14116eca0
 extern "C" void* AppendFixedEntry(void* a1, unsigned int a2, unsigned int a3);  // 141172bf0
-extern "C" void* sub_141172c40(void* a1, unsigned int a2, unsigned int a3, float a4, float a5, float a6, unsigned int a7);
+extern "C" void* BSInputEventPool_AddMouseEvent(void* a1, unsigned int a2, unsigned int a3, float a4, float a5, float a6, unsigned int a7);  // 141172c40
 namespace {
 struct TagScope {
     unsigned old;
@@ -121,7 +121,7 @@ MenuControls* MenuControls::Construct() {
         this->screenshotHandler = nullptr;
         self->unk80 = 0;
         BSTEventSource_RegisterSink_44f40(g_Main_ctor_ptr, self);  // src: GUESS (low)
-        sub_1405eb480(((Struct_14095ed10_DAT_14219e5c0*)UI_pInstance)->unk60, &self->unk08);  // src: GUESS (low)
+        BSTEventSource_RegisterSink(((Struct_14095ed10_DAT_14219e5c0*)UI_pInstance)->unk60, &self->unk08);  // src: GUESS (low)
         MenuControls_CreateInputHandlers(self);  // src: GUESS (low)
         return (MenuControls*)self;  // src: GUESS (low)
     } catch (...) {
@@ -223,7 +223,7 @@ __forceinline bool IsMouseButtonWithOtherUse(InputEvent* event) {
 
 __forceinline void* NewMouseEvent(unsigned int kind) {
     const float* const cursor = g_UIManager_ctor_pMenuCursorState;  // MenuCursor: x and y are its second and third number
-    return sub_141172c40(g_BSInputDeviceManager_ctor_ptr, kind, 0, cursor[1], cursor[2], 0.0f, 0);
+    return BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, kind, 0, cursor[1], cursor[2], 0.0f, 0);
 }
 
 __forceinline void SendToMovie(void* event) { UIMessageQueue_AddScaleformEvent(&g_pInterfaceStrings->topMenu, event); }

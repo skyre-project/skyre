@@ -5,7 +5,7 @@
 // p+0x10 and call the destroy helper sub_140cf6c80 if it was non-zero) and nulled.
 #include <intrin.h>
 typedef unsigned long long u64;
-extern "C" void* sub_140d27aa0(void*);
+extern "C" void* GASGlobalContext_GetGC(void*);  // 140d27aa0
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(void*);  // 140cf6c80
 extern "C" char vtbl_141a27f20[];
 extern "C" char vtbl_141a27f68[];
@@ -32,7 +32,7 @@ struct Obj {
 };
 
 extern "C" Obj* sub_140d10ff0(Obj* self, void** src) {
-    self->f8 = *src ? sub_140d27aa0(*src) : 0;
+    self->f8 = *src ? GASGlobalContext_GetGC(*src) : 0;
     _ReadWriteBarrier();
     self->rc = 1;
     self->f28 = 0;

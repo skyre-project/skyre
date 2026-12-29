@@ -22,7 +22,7 @@ extern "C" unsigned int MagicFavoriteEntry_GetFilterFlag(MagicFavoriteEntry* a1)
 extern "C" long long MagicItemList_Update_Impl(void* a1, TESObjectREFR* a2);  // 140956ef0
 extern "C" bool GFxValue_ObjectInterface_GetMember(void* ctx, void* obj, const void* x, void* var, bool flag);  // 140cf5a40
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
-extern "C" unsigned int sub_1406d9250(void* a);
+extern "C" unsigned int Actor_GetCurrentVoiceState(void* a);  // 1406d9250
 extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);  // 1409625f0
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" long long ActorEquipManager_ToggleEquipSpell(char* a1, char* a2, TESBoundObject* a3, char* a4);  // 1406dd410
@@ -94,7 +94,7 @@ extern "C" void sub_140954550(Struct_140954550_menu* menu /* src: GUESS (low) */
         if (!enabled) {
             // disabled entry: only form type 0x77 gets a message
             if (form->formType == 0x77) {
-                if (sub_1406d9250(g_pPlayer)) {
+                if (Actor_GetCurrentVoiceState(g_pPlayer)) {
                     SendHUDMessage_ShowHUDMessage(sFailShouting, nullptr, true);
                 } else {
                     MessageBoxMenu_Create_625f0(sFailSpendSoul, 0, 0, 0x19, 4, sOk, 0LL);

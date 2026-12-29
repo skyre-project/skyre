@@ -45,7 +45,7 @@ extern "C" char DAT_1418cb778[];
 extern "C" char DAT_1418c6910[];
 extern "C" unsigned int DAT_14219e55c;
 extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
-extern "C" void* sub_14045adc0(void);  // 14045adc0
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" unsigned long long BSTScatterTable_Lookup_5d070(char* self, unsigned long long* keyPtr);  // 14045d070
 extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, unsigned long long* pkey);  // 140461a70
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
@@ -178,7 +178,7 @@ void** BGSProcedureFleeExecState::Teardown() {
     char* treeRef = (char*)this->travelExecState;  // src: GUESS (medium)
     if (treeRef) {
         unsigned long long treeKey = (*(unsigned long long (**)(void*))(*(char**)treeRef + 0x28))(treeRef);  // src: GUESS (low)
-        Opaque_140469fe0_treeMgr* treeMgr = (Opaque_140469fe0_treeMgr*)sub_14045adc0();  // AIProcedureManager::GetSingleton  // src: GUESS (low)
+        Opaque_140469fe0_treeMgr* treeMgr = (Opaque_140469fe0_treeMgr*)BGSProcedureTreeExecStateFactory_QInstance();  // AIProcedureManager::GetSingleton  // src: GUESS (low)
         char* treeEntry = (char*)BSTScatterTable_Lookup_5d070((char*)treeMgr, (unsigned long long*)treeKey);  // BSTScatterTable::Lookup  // src: GUESS (low)
         if (treeEntry)
             (*(void (**)(void*, void*))(*(char**)treeEntry + 0x10))(treeEntry, treeRef);

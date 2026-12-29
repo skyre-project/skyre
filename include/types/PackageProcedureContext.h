@@ -27,7 +27,7 @@ struct PackageProcedureContext {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long GetSubObjectField228();        // sub_1407252a0
-    SKD_METHOD float* GetRadiusPtr();                   // sub_140725330
+    SKD_METHOD float* GetFurnitureEntryPosition();                   // sub_140725330
     SKD_METHOD float GetOwnerTargetValue();             // sub_140725380
 };
 

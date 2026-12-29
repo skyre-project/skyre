@@ -1,4 +1,4 @@
-// name: bnet::StreamRequest::StreamRequest  // src: GUESS (confidence: low) (constructor: the base class, four vtables and empty members)
+// name: bnet::StreamRequest::StreamRequest  // src: GUESS (confidence: medium) (calls the StreamTask constructor, sets its own four vtables, empties its buffers; object of 0x11F0 bytes)
 // Constructor: the base class, then the vtables and the members of this class.
 #include "bnet_support.h"
 

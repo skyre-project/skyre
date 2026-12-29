@@ -44,7 +44,7 @@ extern "C" void GFxTextDocView_SetText_4ffd0(GFxTextDocView*, void*, void*);  //
 extern "C" float GFxTextDocView_GetTextHeight(void* self);  // 140e4de60
 extern "C" float GFxTextDocView_GetTextWidth(GFxTextDocView* self);  // 140e4dea0
 extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
-extern "C" void sub_140d4fb80(void* self);
+extern "C" void GFxFontHandle_Release(void* self);  // 140d4fb80
 extern "C" void GFxTextParagraphFormat_FreeTabStops(void* self);  // 140dfeaf0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
@@ -140,7 +140,7 @@ extern "C" float* sub_141182710(Struct_141181d70* self /* src: GUESS (high) */,
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(L.v18 & 0xFFFFFFFFFFFFFFFCull));
     GFxTextParagraphFormat_FreeTabStops(&L.v13);
     if (L.v29)
-        sub_140d4fb80((int*)L.v29);
+        GFxFontHandle_Release((int*)L.v29);
     if (L.v28)
         GRefCountNTSImpl_Release((void*)L.v28);
     if (_InterlockedExchangeAdd((volatile long*)((L.v27 & 0xFFFFFFFFFFFFFFFCull) + 8), -1) == 1)

@@ -37,7 +37,7 @@ extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14
 extern "C" bool InventoryChanges_RemoveReference(void* self, TESObjectREFR* obj, Actor* arg3, char flag);  // 140230cc0
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" void HUDMenu_ShowPlayerItemMessage(TESBoundObject* item, unsigned int n, bool added, bool notify, const char* name);  // 140935d60
-extern "C" TESContainer* TESObjectREFR_GetCalcLevel_e8660(TESObjectREFR* h);  // 1402e8660
+extern "C" TESContainer* TESObjectREFR_GetContainer(TESObjectREFR* h);  // 1402e8660
 extern "C" void TESObjectREFR_MarkAsPickedUp(TESObjectREFR* self);  // 1402f38a0
 extern "C" long long TESObjectREFR_AddReferenceItem(TESObjectREFR* h, TESObjectREFR* self, int n, unsigned char a, char b);  // 1402e7b60
 extern "C" long long DAT_1431df300;
@@ -47,7 +47,7 @@ extern "C" bool sub_14035a500(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
     long long newOwner = 0;  // src: GUESS (medium) -- resolved handle, compared against DAT_1431df300
     if (!Script_ParseParameters((char*)self, (char*)scriptData, (unsigned*)offset, refr, (long long)sourceRef, activeScript, (long long)locals, &newOwner, &suppressMsg))
         return false;
-    if (refr && TESContainer_ContainerCanHoldType(*(char*)((char*)refr->data.objectReference + 0x1a)) && newOwner && TESObjectREFR_GetCalcLevel_e8660((TESObjectREFR*)newOwner)) {
+    if (refr && TESContainer_ContainerCanHoldType(*(char*)((char*)refr->data.objectReference + 0x1a)) && newOwner && TESObjectREFR_GetContainer((TESObjectREFR*)newOwner)) {
         unsigned handle;  // src: GUESS (medium) -- +0x70 handle of refr
         ExtraDataList_GetContainerReferenceHandle((char*)refr + 0x70, &handle);
         char* oldOwner = 0;  // src: GUESS (medium) -- current holder resolved from handle

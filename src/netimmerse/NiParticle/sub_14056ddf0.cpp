@@ -17,7 +17,7 @@ struct ScrapArray {
     unsigned int size;
 };
 
-extern "C" unsigned int* CapsuleSupportPoint(void* a1, void* a2, void* a3);  // 140569300
+extern "C" unsigned int* CombatUtilities_GetConeSupportPoint(void* a1, void* a2, void* a3);  // 140569300
 extern "C" char GJKDoSimplex(void* a1, void* a2);  // 1405695b0
 extern "C" void* CapsuleSphere_Support(void* out, const void* a1, const void* a2, const void* dir);  // 14056afd0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
@@ -102,7 +102,7 @@ extern "C" bool sub_14056ddf0(float* shape /* src: GUESS (medium) */, float* sph
     unsigned int iter = 0;  // src: GUESS (medium)
 
     while (iter < 20) {
-        CapsuleSupportPoint(support, shape, &dir.x);
+        CombatUtilities_GetConeSupportPoint(support, shape, &dir.x);
 
         float nz = -dz;  // src: GUESS (medium)
         float ny = -dy;  // src: GUESS (medium)

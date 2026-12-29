@@ -59,11 +59,11 @@ extern "C" msvc::String* std_string_ctor_0cb60(msvc::String* self, const char* t
 extern "C" void std_vector_T_Emplace_reallocate_37f30(msvc::Vector<Struct_1416054b0_button*>* list, Struct_1416054b0_button** where,
                                                       Struct_1416054b0_button* const* button);  // std::vector::_Emplace_reallocate
 extern "C" Struct_1416054b0_button* UI_Button3_ctor(void* room, Struct_1416054b0_page* parent, void* unused, const float* rect);  // 1415f2370: UI_Button3's constructor
-extern "C" void sub_1415f1c60(Struct_1416054b0_button* button, UI_Text3* label);  // UI_Button3::SetLabel
+extern "C" void UI_Button3_SetTextElement(Struct_1416054b0_button* button, UI_Text3* label);  // 1415f1c60: UI_Button3::SetLabel
 extern "C" void UI_Button3_AddCallback(Struct_1416054b0_button* button, ui::Callback onClick);  // 1415f1e80: UI_Button3::AddCallback
 extern "C" void UI_Button3_SetState_f1f60(Struct_1416054b0_button* button, int state);  // 1415f1f60: UI_Button3::SetState
 extern "C" void sub_1415f5170(UI_Text3* text, char converted);  // ShowPlain, not inlined
-extern "C" void sub_1415f53a0(UI_Text3* text, int size);  // SetFontSize, not inlined
+extern "C" void UI_Text_SetFontSize(UI_Text3* text, int size);  // 1415f53a0: SetFontSize, not inlined
 extern "C" void UIComponent_SetLabelText(UI_Text3* text, const char* value);  // 1415f54c0: SetText
 
 // What the buttons run.
@@ -236,7 +236,7 @@ extern "C" void sub_1416054b0(Struct_1416054b0_page* page /* src: GUESS (high) *
         button = NewButton(page);
         text = NewTextFor("CreationsOptionDownloadAllCC");
         StyleRow(text);
-        sub_1415f1c60(button, text);
+        UI_Button3_SetTextElement(button, text);
         top += kRowStep;
         bottom += kRowStep;
         PlaceRow(button, top, bottom);
@@ -253,9 +253,9 @@ extern "C" void sub_1416054b0(Struct_1416054b0_page* page /* src: GUESS (high) *
             text = UI_Text3_ctor(room, nullptr, std_string_ctor_0cb60(&string, StringInternMap_GetOrInsert("CreationsOptionDownloadAll")), nullptr, rect);
         }
         ui::SetColor(text, kColor_Faded);
-        sub_1415f53a0(text, 75);
+        UI_Text_SetFontSize(text, 75);
         sub_1415f5170(text, 0);
-        sub_1415f1c60(button, text);
+        UI_Button3_SetTextElement(button, text);
         top += kRowStep;
         bottom += kRowStep;
         PlaceRow(button, top, bottom);
@@ -267,9 +267,9 @@ extern "C" void sub_1416054b0(Struct_1416054b0_page* page /* src: GUESS (high) *
     button = NewButton(page);
     text = NewTextFor("CreationsOptionDeleteAll");
     ui::SetColor(text, kColor_Faded);
-    sub_1415f53a0(text, 75);
+    UI_Text_SetFontSize(text, 75);
     ui::ShowPlain(text);
-    sub_1415f1c60(button, text);
+    UI_Button3_SetTextElement(button, text);
     top += kRowStep;
     bottom += kRowStep;
     PlaceRow(button, top, bottom);

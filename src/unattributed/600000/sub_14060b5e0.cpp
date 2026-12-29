@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_14060b5e0_self) == 0x48, "Struct_14060b5e0_self layo
 
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
-extern "C" void sub_14060ca70(void* a);
+extern "C" void ClearContentFileEntries(void* a);  // 14060ca70
 
 namespace {
 struct Sub {
@@ -38,7 +38,7 @@ extern "C" char* sub_14060b5e0(Struct_14060b5e0_self* self /* src: GUESS (high) 
     new ((char*)&self->unk08) Sub();
     new ((char*)&self->unk20) Sub();
     new ((char*)&self->unk40) Sub();
-    sub_14060ca70(subobj0);
+    ClearContentFileEntries(subobj0);
     self->unk38 = -1;  // state = -1
     return (char*)self;
 }

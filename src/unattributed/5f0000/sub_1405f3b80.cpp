@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1405f3b80_self) == 0x40, "Struct_1405f3b80_self layo
 }
 struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" void* sub_141286690(void* self, const void* arg);
+extern "C" void* BSPlatform_Vccs_BundlePreviewInfo_ctor_86690(void* self, const void* arg);  // 141286690
 
 extern "C" void* sub_1405f3b80(Struct_1405f3b80_self* self /* src: GUESS (medium) */, int kind /* src: GUESS (low) */, const char* name /* src: GUESS (medium) */, int param /* src: GUESS (low) */, Opaque_1405f3b80_owner* owner /* src: GUESS (low) */) {
     try {
@@ -34,7 +34,7 @@ extern "C" void* sub_1405f3b80(Struct_1405f3b80_self* self /* src: GUESS (medium
         self->unk18 = param;
         self->unk28 = 0;
         self->unk30 = 0;
-        sub_141286690(&self->unk38, owner);
+        BSPlatform_Vccs_BundlePreviewInfo_ctor_86690(&self->unk38, owner);
         return self;
     } catch (...) {
         throw;

@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_140234d10_table) == 0x10, "Struct_140234d10_table la
 extern "C" unsigned char TESContainer_HasItem(InventoryChanges* self, TESBoundObject* key);  // 1401e0a10
 
 extern "C" long long sub_140234d10(Struct_140234d10_table* table /* src: GUESS (medium) */, int formType /* src: GUESS (medium) */, int* outValue /* src: GUESS (medium) */) {
-    TESContainer* container = table->unk08 ? ((TESObjectREFR*)table->unk08)->GetCalcLevel() : 0;  // container may be null (src: GUESS (low))
+    TESContainer* container = table->unk08 ? ((TESObjectREFR*)table->unk08)->GetContainer() : 0;  // container may be null (src: GUESS (low))
     unsigned entryCount = container->numContainerObjects;  // src: GUESS (medium)
     char* entries = (char*)container->containerObjects;  // src: GUESS (medium)
     TESBoundObject* form = 0;  // src: GUESS (medium)
@@ -89,7 +89,7 @@ extern "C" long long sub_140234d10(Struct_140234d10_table* table /* src: GUESS (
             form = (TESBoundObject*)nodeItem->unk00;
             if (form && form->formType == formType) {
                 TESObjectREFR* owner = (TESObjectREFR*)table->unk08;  // src: GUESS (medium)
-                InventoryChanges* ownerContainer = (InventoryChanges*)(owner ? owner->GetCalcLevel() : 0);  // src: GUESS (medium)
+                InventoryChanges* ownerContainer = (InventoryChanges*)(owner ? owner->GetContainer() : 0);  // src: GUESS (medium)
                 if (!TESContainer_HasItem(ownerContainer, form)) {
                     int extra = nodeItem->unk10;  // src: GUESS (low)
                     if (extra > 0)

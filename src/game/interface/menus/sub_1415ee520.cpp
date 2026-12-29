@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_1415ee520_menu) == 0xA0, "Struct_1415ee520_menu layo
 }
 
 extern "C" unsigned long long UI_Button3_Activate(UIButtonControl* a1);  // 1415f1da0
-extern "C" unsigned long long sub_141609bc0(UIButtonControl* a1);
+extern "C" unsigned long long UI_button2_Activate(UIButtonControl* a1);  // 141609bc0
 
 extern "C" void sub_1415ee520(Struct_1415ee520_menu* menu /* src: GUESS (medium) */, Struct_1415ee520_request* request /* src: GUESS (medium) */) {
     UIButtonControl* target = (UIButtonControl*)request->unk00;  // src: GUESS (medium)
@@ -35,7 +35,7 @@ extern "C" void sub_1415ee520(Struct_1415ee520_menu* menu /* src: GUESS (medium)
         if (kind == 1) {
             UI_Button3_Activate(target);  // UI_Button3::Activate
         } else if (kind == 2) {
-            sub_141609bc0(target);  // MenuBase::InvokeOkCallbacks
+            UI_button2_Activate(target);  // MenuBase::InvokeOkCallbacks
         } else {
             // Empty vector at menu+0x90 or a null last element: fall back to the object's vfunc +0x80.
             int64_t count = ((int64_t)menu->unk98 - (int64_t)menu->unk90) >> 3;  // src: GUESS (low)

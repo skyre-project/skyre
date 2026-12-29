@@ -50,7 +50,7 @@ extern "C" void* vtbl_1417e16e8[];
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* sub_140734cc0(void* a1);
-extern "C" long long sub_140734db0(void* a1);
+extern "C" long long BSTArray_dtor_34db0(void* a1);  // 140734db0
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" unsigned int BGSPerk_PerkEntryPrioritySortFunction(BGSPerkEntry* a, BGSPerkEntry* b);  // 140397600
 extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
@@ -72,7 +72,7 @@ struct Bucket {
     }
     static void operator delete[](void*) noexcept {}
     Bucket() { sub_140734cc0(this); }
-    ~Bucket() { sub_140734db0(this); }
+    ~Bucket() { BSTArray_dtor_34db0(this); }
 };
 }  // namespace
 
@@ -85,7 +85,7 @@ extern "C" void sub_140728120(Struct_140728120_mgr* mgr /* src: GUESS (low) */, 
     if (!state->unk288) {
         Opaque_140728120_mem* mem = (Opaque_140728120_mem*)Bucket::operator new[](0x8A0);  // src: GUESS (medium) bucket table allocation
         if (mem) {
-            EHVectorConstructorIterator(mem, 0x18, 0x5C, (void(__cdecl*)(void*))sub_140734cc0, (void(__cdecl*)(void*))sub_140734db0);
+            EHVectorConstructorIterator(mem, 0x18, 0x5C, (void(__cdecl*)(void*))sub_140734cc0, (void(__cdecl*)(void*))BSTArray_dtor_34db0);
         } else {
             mem = nullptr;
         }

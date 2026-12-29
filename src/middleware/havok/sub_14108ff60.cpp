@@ -44,7 +44,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" unsigned int DAT_14325a844;
 
 extern "C" char* ahkpMalleableConstraintData_ctor(char* a1);  // 141090810
-extern "C" long long sub_1410cf530(char* a1, char* a2);
+extern "C" long long bhkConstraintManager_Clone(char* a1, char* a2);  // 1410cf530
 extern "C" void ahkpMalleableConstraintData_SetChild(char* a1, char* a2);  // 14108fed0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char* hkpBridgeConstraintAtom_init(char* a, char* b);  // 140b70360
@@ -75,7 +75,7 @@ extern "C" void sub_14108ff60(hkMalleableConstraintCinfo* a1, Struct_14108ff60_a
 
     char* sub = (char*)src->unk18;
     if (sub) {
-        char* cloned = (char*)sub_1410cf530(sub, a3);
+        char* cloned = (char*)bhkConstraintManager_Clone(sub, a3);
         if (cloned) {
             ahkpMalleableConstraintData_SetChild((char*)a2, cloned);
             hkReferencedObject_RemoveReference((RefObj*)cloned);

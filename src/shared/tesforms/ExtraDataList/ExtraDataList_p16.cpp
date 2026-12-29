@@ -234,7 +234,7 @@ struct Struct_14016b220_obj {
 }
 extern "C" char DAT_1420770a4[];
 extern "C" void* TESObjectREFR_ResolveEnableState(void*, long long, void*);  // 14017e9b0
-extern "C" void sub_14017bba0(void*);
+extern "C" void BSTStaticHashMap_BSPointerHandle_TESObjectREFR_bool_256_dtor(void*);  // 14017bba0
 extern "C" void ExtraDataList_SetPortalLinkedRefData(void*, void*);  // 14016be60
 namespace {
 // Struct_14016b6e0_newHolder: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -291,7 +291,7 @@ struct Table {
         ((Struct_140167450_Table_b*)b)->unk10 = g_ExtraDataList_data;
         ((Struct_140167450_Table_b*)b)->unk1018 = 0;
     }
-    ~Table() { sub_14017bba0(this); }
+    ~Table() { BSTStaticHashMap_BSPointerHandle_TESObjectREFR_bool_256_dtor(this); }
 };
 }
 namespace {
@@ -392,7 +392,7 @@ struct Struct_14016eaf0_node {
     long long unk08;                    // 08
 };
 }
-extern "C" long long sub_140701340(long long);
+extern "C" long long AIProcess_GetCrimeReaction(long long);  // 140701340
 extern "C" void AIProcess_SetCrimeReaction(long long, char*);  // 140701320
 extern "C" void BSPointerHandleManager_GetHandle(void*, TESObjectREFR*);  // 14017e4b0
 extern "C" void Crime_RemoveActorKnowList(long long, unsigned*);  // 1407b72f0
@@ -700,7 +700,7 @@ void ExtraDataList::SetPortalLinkedRoomRef(int slotIndex /* src: GUESS (medium) 
                     ((Struct_14016b220_holder74*)scratch)->unk10 = &g_ExtraDataList_data;
                     unsigned* got = (unsigned*)TESObjectREFR_ResolveEnableState(tmp1, (long long)&linkedRef->unk70, &st);
                     resolved = *got;
-                    sub_14017bba0(scratch);
+                    BSTStaticHashMap_BSPointerHandle_TESObjectREFR_bool_256_dtor(scratch);
                 }
             }
         }
@@ -1216,7 +1216,7 @@ void ExtraDataList::RemovePlayerCrimeListExtra(Actor* actor /* src: GUESS (mediu
                 long long entry = node->unk00;  // src: GUESS (low)
                 if (actor != nullptr) {
                     if (actor->currentProcess != nullptr &&
-                        sub_140701340((long long)actor->currentProcess) == entry) {
+                        AIProcess_GetCrimeReaction((long long)actor->currentProcess) == entry) {
                         AIProcess_SetCrimeReaction((long long)actor->currentProcess, 0);
                     }
                     unsigned keyBuf[2];  // src: GUESS (low)

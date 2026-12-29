@@ -46,7 +46,7 @@ struct Struct_1408e5cd0_key {
 static_assert(sizeof(Struct_1408e5cd0_key) == 0x8, "Struct_1408e5cd0_key layout");
 }
 
-extern "C" Struct_140650a90* sub_1404d45c0(void);
+extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
 extern "C" long long sub_1411f3ed0(void*, void*);
 extern "C" void sub_1411f3dd0(void*, void*, void*);
@@ -65,7 +65,7 @@ extern "C" unsigned char sub_1408e5cd0(void* unusedCtx /* src: GUESS (high) */, 
         ref = (Struct_1408e5cd0_ref*)key->unk00;
         if (ref)
             _InterlockedIncrement((volatile long*)&ref->unk08);
-        Struct_1411f2e50* cacheMgr = (Struct_1411f2e50*)sub_1404d45c0();  // src: GUESS (low) cache manager singleton
+        Struct_1411f2e50* cacheMgr = (Struct_1411f2e50*)BSPathManager_GetSingleton();  // src: GUESS (low) cache manager singleton
         Struct_1408e5cd0_entry* entry = (Struct_1408e5cd0_entry*)sub_1411f3ed0(cacheMgr, &ref);  // src: GUESS (medium) cache lookup result
         void** refToRelease = (void**)ref;  // src: GUESS (medium) same object, released below
         // Drop the temporary reference; destroy the object if it was the last one.
@@ -77,7 +77,7 @@ extern "C" unsigned char sub_1408e5cd0(void* unusedCtx /* src: GUESS (high) */, 
             heldRef[0] = key->unk00;
             if (heldRef[0])
                 _InterlockedIncrement((volatile long*)&((Struct_1408e5cd0_heldRef*)heldRef[0])->unk08[0]);
-            Struct_1411f2e50* cacheMgr2 = (Struct_1411f2e50*)sub_1404d45c0();  // src: GUESS (low) cache manager singleton
+            Struct_1411f2e50* cacheMgr2 = (Struct_1411f2e50*)BSPathManager_GetSingleton();  // src: GUESS (low) cache manager singleton
             sub_1411f3dd0(cacheMgr2, heldRef, entry);
             void** refToRelease2 = (void**)heldRef[0];  // src: GUESS (medium) same object, released below
             if (heldRef[0] && !_InterlockedDecrement((volatile long*)&((Struct_1408e5cd0_heldRef*)heldRef[0])->unk08[0]))

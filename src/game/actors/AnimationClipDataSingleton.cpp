@@ -87,7 +87,7 @@ struct Struct_14053fbb0_releasedEntry {
 };
 static_assert(sizeof(Struct_14053fbb0_releasedEntry) == 0x58, "Struct_14053fbb0_releasedEntry layout");
 }
-extern "C" bool sub_1405414f0(clib::BSTScatterTable* self, long long* key, int** out);
+extern "C" bool BSTHashMapBase_GetAt(clib::BSTScatterTable* self, long long* key, int** out);  // 1405414f0
 
 namespace animation_text {
 
@@ -403,7 +403,7 @@ volatile signed __int32* AnimationClipDataSingleton::GetBehaviorProjectFilenames
     SKD_FN(14053fbb0);
     char* lookupResult = nullptr;  // src: GUESS (medium)
     Struct_14053fbb0_refEntry* refEntry = nullptr;  // src: GUESS (medium)
-    if (sub_1405414f0(&this->clipGeneratorData, key, (int**)&refEntry))
+    if (BSTHashMapBase_GetAt(&this->clipGeneratorData, key, (int**)&refEntry))
         lookupResult = (char*)&refEntry->unk50;
     if (!lookupResult)
         lookupResult = (char*)&this->emptyFilenames;

@@ -32,14 +32,14 @@ struct TagScope {
 }  // namespace
 
 extern "C" bool BSTArray_T_SetSize(void* a, unsigned int n);  // 1409d5630
-extern "C" long long* sub_1409e9ba0(void* a1, TESBoundObject* a2, BSScript__Internal__VirtualMachine* a3);
+extern "C" long long* BSScript_TypeTraits_TESForm_CreateVarFromValue(void* a1, TESBoundObject* a2, BSScript__Internal__VirtualMachine* a3);  // 1409e9ba0
 extern "C" void* BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(void* a1, void* a2, void* a3);  // 1409e9e50
 extern "C" void BSScript_Variable_Cleanup(void* v) throw(...);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src) throw(...);  // 141491b00
 
 namespace {
 __forceinline Variant::Variant(long long a2, long long a3) {
-    sub_1409e9ba0(d, (TESBoundObject*)a2, (BSScript__Internal__VirtualMachine*)a3);
+    BSScript_TypeTraits_TESForm_CreateVarFromValue(d, (TESBoundObject*)a2, (BSScript__Internal__VirtualMachine*)a3);
 }
 __forceinline Variant::Variant(void* a2, void* a3) {
     BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(d, a2, a3);

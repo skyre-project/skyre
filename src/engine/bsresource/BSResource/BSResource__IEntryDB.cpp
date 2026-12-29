@@ -48,13 +48,13 @@ __forceinline void spin_lock(volatile long* lk) {
 }
 }
 extern "C" void operator_delete_sized(void*, unsigned long long) throw(...);  // 1415a743c
-extern "C" char* sub_140ec7ef0(void*) throw(...);
+extern "C" char* BSResource_ScopedGlobalRef_ctor(void*) throw(...);  // 140ec7ef0
 extern "C" void sub_140ec7f60(void*);
-extern "C" char sub_140ec8eb0(void*, void*) throw(...);
+extern "C" char BSResource_ArchiveIndex_FindEntry(void*, void*) throw(...);  // 140ec8eb0
 namespace {
 struct Helper {
     char b[0xc0];
-    Helper() { sub_140ec7ef0(b); }
+    Helper() { BSResource_ScopedGlobalRef_ctor(b); }
     ~Helper() { sub_140ec7f60(b); }
 };
 }
@@ -150,7 +150,7 @@ char BSResource__IEntryDB::ExistsIn(Struct_140ec9c20* b) {
     SKD_FN(140ecd760);
     void* a = (void*)this;
     Helper h;
-    char r = sub_140ec8eb0(h.b + 8, b);
+    char r = BSResource_ArchiveIndex_FindEntry(h.b + 8, b);
     return r;
 }
 

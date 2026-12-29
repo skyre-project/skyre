@@ -103,7 +103,7 @@ extern "C" void hkpLinkedCollidable_sortEntries(void* p);  // 140c03990
 extern "C" void* hkpLinkedCollidable_GetCollisionEntriesAddress_03980(void* p);  // 140c03980
 extern "C" void hkArrayUtil_reserveMore(void* alloc, void* arr, int elem);  // 140aa3780
 extern "C" void hkWorld_updateFilterOnSinglePhantom(void* a, void* b, void* c);  // 140b5d5a0
-extern "C" void sub_140c03d90(void* dst, void* src);
+extern "C" void hkpTypedBroadPhaseDispatcher_removeDuplicates(void* dst, void* src);  // 140c03d90
 extern "C" void hkpWorldAgentUtil_removeAgentAndItsToiEvents(void* p);  // 140b7eff0
 extern "C" void hkAgentNnMachine_UpdateShapeCollectionFilter(void* a, void* b, void* c);  // 140c05c10
 extern "C" void hkpTypedBroadPhaseDispatcher_addPairs(void* a, void* data, int n, void* t);  // 140c04200
@@ -228,7 +228,7 @@ extern "C" void sub_140b56fd0(hkpWorld* self, hkpEntity* obj, int p3, int p4) {
                 off += 0x10;
             } while (j < (int)L->size);
         }
-        sub_140c03d90(&B, &A);
+        hkpTypedBroadPhaseDispatcher_removeDuplicates(&B, &A);
         Release(B);
     }
     Prof2(str_StcheckAgts);

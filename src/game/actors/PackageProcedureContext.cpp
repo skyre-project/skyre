@@ -22,9 +22,9 @@ long long PackageProcedureContext::GetSubObjectField228() {
     return owner->unk228;
 }
 
-// sub_140725330  name: AIProcess::GetFurnitureEntryPosition  // src: FO4_PDB (matched by hand, confidence: low: body, callers; AIProcess::GetFurnitureEntryPosition: gives a position of the middle-high data by reference, NiPoint3::ZERO without it; the location tests of packages compare it)
+// sub_140725330  name: AIProcess::GetFurnitureEntryPosition  // src: GUESS (confidence: high) (returns the middle-high point at D4 or zero; callers pass currentProcess, feeding SetFurnitureEntryPosition beside GetFurnitureEntryAngle)
 // sub_140725330: address of float field +0xd4 of the object at this+8, else a default constant
-float* PackageProcedureContext::GetRadiusPtr() {
+float* PackageProcedureContext::GetFurnitureEntryPosition() {
     SKD_FN(140725330);
     Struct_140725330_obj* obj = (Struct_140725330_obj*)this->owner;  // src: GUESS (medium) pointer stored at this+8
     if (obj) return &obj->unkD4;

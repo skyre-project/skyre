@@ -1,4 +1,4 @@
-// name: GJK_TestShapeOverlap  // src: GUESS (confidence: low) (GJK-style simplex loop over support points of two shapes, returns overlap bool; misfiled under NiPar)
+// name: CombatMathUtilities::CheckIntersection  // src: GUESS (confidence: medium) (GJK loop over the support points of a capsule and a cone; LE map has CheckIntersection for this pair)
 // sub_14056cbd0: iterative support-point (GJK-style) separation test between two shapes a1/a2.
 // Starts from the direction at DAT_1420ced48, builds a simplex of Minkowski-difference points in a scrap
 // array (12-byte vec3 elements), and walks up to 20 refinement steps. Returns true iff the final
@@ -13,8 +13,8 @@ struct Opaque_14056cbd0_shapeA;
 
 // Opaque_14056cbd0_shapeB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14056cbd0_shapeB;
-extern "C" float* CombatUtilities_CalculateMovementAngle(void* out, void* shapeA, void* dir);  // 1405691d0
-extern "C" unsigned int* CapsuleSupportPoint(void* out, void* shapeB, void* dir);  // 140569300
+extern "C" float* CombatUtilities_GetCapsuleSupportPoint(void* out, void* shapeA, void* dir);  // 1405691d0
+extern "C" unsigned int* CombatUtilities_GetConeSupportPoint(void* out, void* shapeB, void* dir);  // 140569300
 extern "C" char GJKDoSimplex(void* simplex, void* pt);  // 1405695b0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* holder);  // 140ce11f0
 extern "C" char* BSTArrayBase_ctor(void* arr);  // 140ce0970
@@ -59,11 +59,11 @@ extern "C" bool sub_14056cbd0(Opaque_14056cbd0_shapeA* shapeA /* src: GUESS (med
     const float* init = (const float*)g_BSCubeMapCamera_SetFace_float;
     Functor functor;  // src: GUESS (medium) vtable + holder pair passed to the allocator
 
-    CombatUtilities_CalculateMovementAngle(supportA, shapeA, g_BSCubeMapCamera_SetFace_float);
+    CombatUtilities_GetCapsuleSupportPoint(supportA, shapeA, g_BSCubeMapCamera_SetFace_float);
     d[0] = -init[0];
     d[1] = -init[1];
     d[2] = -init[2];
-    CapsuleSupportPoint(s1, shapeB, d);
+    CombatUtilities_GetConeSupportPoint(s1, shapeB, d);
     float z = supportA[2] - s1[2];  // src: GUESS (low) difference component
     float y = supportA[1] - s1[1];  // src: GUESS (low) difference component
     functor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -86,12 +86,12 @@ extern "C" bool sub_14056cbd0(Opaque_14056cbd0_shapeA* shapeA /* src: GUESS (med
     char state = 0xFF;  // src: GUESS (medium) 0xFF = still searching
     unsigned i = 0;  // src: GUESS (high) refinement step counter
     while (i < 0x14) {
-        CombatUtilities_CalculateMovementAngle(supportA, shapeA, dir);
+        CombatUtilities_GetCapsuleSupportPoint(supportA, shapeA, dir);
         float nd[3];  // src: GUESS (medium) negated direction for shape B
         nd[0] = -dirX;
         nd[1] = -dirY;
         nd[2] = -dirZ;
-        CapsuleSupportPoint(s1, shapeB, nd);
+        CombatUtilities_GetConeSupportPoint(s1, shapeB, nd);
         float deltaZ = supportA[2] - s1[2];  // src: GUESS (low) new point z
         float deltaY = supportA[1] - s1[1];  // src: GUESS (low) new point y
         float deltaX = supportA[0] - s1[0];  // src: GUESS (low) new point x

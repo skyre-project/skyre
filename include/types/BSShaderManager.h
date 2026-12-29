@@ -23,7 +23,7 @@ struct BSShaderManager {
     static SKD_METHOD long long RecursiveSetForcedDarkness(NiAVObject* apObj /* src: FO4_PDB */ /* name src: FO4_PDB */, float afForcedDarkness /* name src: FO4_PDB */); // sub_1414ecbb0
     static SKD_METHOD void Initialize();                // sub_1414ea2d0
     static SKD_METHOD void SetRenderMode(unsigned int idx /* src: GUESS (medium) table index */); // sub_1414ec290
-    SKD_METHOD void RefreshTextureSlot(void* slot__p);  // sub_1414eb370
+    SKD_METHOD void LoadTexture(void* slot__p);  // sub_1414eb370
     static SKD_METHOD void SetInterior(char flag /* src: GUESS (medium) */); // sub_1414ebf00
     static SKD_METHOD Struct_14037bca0* Reinitialize(void* owner__p); // sub_1414eb110
     SKD_METHOD unsigned long long SetShadowSceneNode(char* b); // sub_1414ec000

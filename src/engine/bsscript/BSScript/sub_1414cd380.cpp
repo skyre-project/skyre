@@ -1,4 +1,4 @@
-// name: BSScript_RemoveHandleSlot  // src: GUESS (confidence: low) (frees one slot's refcount, compacts array by moving the last slot into the hole, shrinks count)
+// name: BSTSmallSharedArray::RemoveFast  // src: GUESS (confidence: medium) (releases the element, falls back to inline storage at one, else moves the last element into the hole)
 // sub_1414cd380: release/compact one slot of a pooled handle array (type-tagged) at a1, index a2
 #include "types/MemoryManager.h"
 #include <stddef.h>

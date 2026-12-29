@@ -20,7 +20,7 @@ extern "C" const char* DAT_1420d6080;  // "/accounts/link"
 extern "C" char DAT_141b03a58[];  // vtable of the base class
 extern "C" char DAT_141b03ae0[];  // vtable
 extern "C" void bnet_Request_AddAgentHeader_ad190(bnet::Request* self);  // 1413ad190: fills the callback's first fields
-extern "C" bnet::Url* sub_141430a90(bnet::Url* self, const char* path, const Struct_1413acdd0_link* link);  // the path with the platform's name
+extern "C" bnet::Url* bnet_Account_MakePlatformUrl(bnet::Url* self, const char* path, const Struct_1413acdd0_link* link);  // 141430a90: the path with the platform's name
 extern "C" void JsonWriter_BeginObject(void* json);  // 141301070: begins an object
 extern "C" void JsonWriter_BeginObject_Named(void* json, const char* name);  // 141300ff0: begins an object with a name
 extern "C" void JsonWriter_WriteTextMember(void* json, const char* name, const char* text);  // 14128ab20: a text with its name
@@ -43,7 +43,7 @@ extern "C" bnet::Request* sub_1413acdd0(bnet::Request* self /* src: GUESS (high)
     bnet::SessionParameter parameter(session);
     {
         bnet::LocalUrl url;
-        const bnet::Url* path = sub_141430a90(&url, DAT_1420d6080, link);
+        const bnet::Url* path = bnet_Account_MakePlatformUrl(&url, DAT_1420d6080, link);
         bnet::ConstructJsonRequest(self, DAT_141b03a58, kAccountsService, path->text.Get(), bnet::kPut, false, false, callback, bnet_Request_AddAgentHeader_ad190);
     }
     bnet::SetVtbl(self, DAT_141b03ae0);

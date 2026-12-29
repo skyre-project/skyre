@@ -123,7 +123,7 @@ extern "C" void MessageOfTheDay_Register(unsigned int flags /* src: GUESS (low) 
 extern "C" bool BSString_Assign_9ebc0(char* str /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */, unsigned int len /* src: GUESS (low) */);  // 14019ebc0
 extern "C" void StartMenu_BindLoginCodeObject(char* movieObj /* src: GUESS (low) */);  // 14095c820
 struct BSScaleformExternalTexture;
-extern "C" void sub_14062f900(void* list /* src: GUESS (low) */, void* sink /* src: GUESS (low) */);
+extern "C" void BSTEventSource_BSSaveDataEvent_RegisterSink(void* list /* src: GUESS (low) */, void* sink /* src: GUESS (low) */);  // 14062f900
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func();  // 141598ef0
 extern "C" void BSTEventSource_AddEventSink(EventSource* eventSource /* src: GUESS (low) */, void* sink /* src: GUESS (low) */);  // 1401b5440
 extern "C" void RefCountImpl_AddRef(GRefCountImplCore* movie /* src: GUESS (low) */);  // 140cf31e0
@@ -162,7 +162,7 @@ extern "C" unsigned DAT_143258278;
 extern "C" void MessageBoxMenu_CloseMessage(void* p);  // 140963370
 extern "C" void MessageOfTheDay_ReleaseMovie();  // 140600350
 extern "C" void sub_140610430(void* p);
-extern "C" void sub_14098f390(void* p);
+extern "C" void UISaveLoadManager_Shutdown(void* p);  // 14098f390
 extern "C" void BSScaleformExternalTexture_ReleaseRefs(void* self);  // 14116f430
 struct UISaveLoadManager;
 extern "C" void BSTEventSource_UnregisterSink_309a0(void* a, void* b);  // 1406309a0
@@ -172,7 +172,7 @@ extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void sub_140605a40(char* a1);
 extern "C" long long sub_140610590(char* a1);
-extern "C" bool sub_140611be0(MainMenu* self);
+extern "C" bool Upsell_IsAvailable(MainMenu* self);  // 140611be0
 extern "C" void MainMenu_UpdateMovieTimers(void* self);  // 140611e90
 extern "C" long long MainMenu_LoadLogoMovie();  // 14095e9b0
 extern "C" bool nsMainMenu_TriggerMainMenuMusic(Opaque_14095ea10_unused1* a1, Opaque_14095ea10_unused2* a2, const char* a3);
@@ -292,9 +292,9 @@ extern "C" void sub_140610230(char* self, const void* ver, void* func);
 extern "C" void MainMenu_ShowAnniversaryEditionMessage();  // 14095d040
 extern "C" void UISaveLoadManager_ResetSaveList(UISaveLoadManager* self);  // 14098f410
 extern "C" void UISaveLoadManager_UpdateSaveLoadListLoading(char* a, void* b, long long c);  // 14098fcc0
-extern "C" long long sub_1406003c0();
+extern "C" long long GetBethesdaPlatformState();  // 1406003c0
 extern "C" void UISaveLoadManager_assign_MenuName(char* a, char* b);  // 14098f470
-extern "C" void sub_1405b9680(char* a1, char* a2);
+extern "C" void BSTEventSource_BGSSaveLoadManagerEvent_RegisterSink(char* a1, char* a2);  // 1405b9680
 extern "C" long long MistMenu_Show(char a1);  // 140965710
 extern "C" bool sub_140611540(char* self);
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
@@ -461,7 +461,7 @@ namespace {
 struct Provider;
 }
 extern "C" void sub_14095ad80(void);
-extern "C" bool sub_140990c40(void* self);
+extern "C" bool UISaveLoadManager_PerformSaveValidityChecks(void* self);  // 140990c40
 namespace {
 
 static __forceinline void* MMAlloc(size_t size) {
@@ -681,7 +681,7 @@ struct Struct_1409598c0_DAT_143258220 {
 static_assert(sizeof(Struct_1409598c0_DAT_143258220) == 0x18, "Struct_1409598c0_DAT_143258220 layout");
 }
 struct Provider_1409598c0;
-extern "C" bool sub_140624d50(void* a);
+extern "C" bool BGSSaveLoadManager_HasMostRecentSaveGame(void* a);  // 140624d50
 extern "C" void* vtbl_14196f548[];
 namespace {
 
@@ -752,7 +752,7 @@ extern "C" unsigned char DAT_143258209;
 extern "C" int DAT_14325822c;
 // sub_140959ea0: if sub_140611be0(g_140000) is true, build a stack _Func_impl_no_alloc (vtable, sub_14095e0f0, self-ref) and pass it to sub_140611c50.
 struct MainMenu;
-extern "C" long long sub_140611c50(void*, void*);
+extern "C" long long Upsell_OpenStorePage(void*, void*);  // 140611c50
 extern "C" __int64 sub_14095e0f0(int ctx /* src: GUESS (low) */, char flag /* src: GUESS (low) */);
 extern "C" char DAT_14197bbe0[];
 struct IMenu;
@@ -913,7 +913,7 @@ MainMenu* MainMenu::StartMenu() {
     g_MainMenu_flag = 0;
     g_TES_ShowLoadingMenu_flag = 0;
     BSWin32SaveDataSystemUtility* saveUtil = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium) (singleton fetched for sink registration)
-    sub_14062f900(&saveUtil->sinks, &self->unk38);
+    BSTEventSource_BSSaveDataEvent_RegisterSink(&saveUtil->sinks, &self->unk38);
     BSWin32SystemUtility* systemUtil = BSWin32SystemUtility_func();  // src: GUESS (medium) (singleton fetched for event source registration)
     BSTEventSource_AddEventSink((EventSource*)&systemUtil->sinks, &self->unk30);
     ((BSScaleformExternalTexture*)&self->unk50)->SetTexture(0);
@@ -972,7 +972,7 @@ void MainMenu::Destruct() {
     BSWin32SystemUtility* sysUtil = BSWin32SystemUtility_func();  // src: GUESS (medium) singleton the sink list lives on
     BSTEventSource_RemoveEventSink_b5f10((EventSource*)&sysUtil->sinks, (BSTEventSink*)((void**)this + 6));
     pMainMenu_G = 0;
-    sub_14098f390(UISaveLoadManager_pInstance);
+    UISaveLoadManager_Shutdown(UISaveLoadManager_pInstance);
     AppResourceCaching_Pause();
     ((BSScaleformExternalTexture*)((void**)this + 10))->SetTexture(0);
     BSScaleformExternalTexture_ReleaseRefs((void**)this + 10);
@@ -1007,7 +1007,7 @@ void MainMenu::AdvanceMovie(float interval /* src: GUESS (high) */, uint32_t cur
         g_MainMenu_AdvanceMovie_flag = 0;
     }
     MainMenu_UpdateMovieTimers(g_ReleaseHeldObjectAndClearGlobal_pMainMenu);
-    if (!sub_140611be0((MainMenu*)g_ReleaseHeldObjectAndClearGlobal_pMainMenu))
+    if (!Upsell_IsAvailable((MainMenu*)g_ReleaseHeldObjectAndClearGlobal_pMainMenu))
         MainMenu_LoadLogoMovie();
     sub_140610590(((char*)g_InitGlobalManager_ptr));
     sub_140605a40(g_InitSingletonObject_ptr);
@@ -1091,12 +1091,12 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
             } else if (this->uiMovie && UISaveLoadManager_Menu_HandleUIResponse(((char*)UISaveLoadManager_pInstance), uiData, (long long*)&this->uiMovie)) {
                 if ((long long)uiData->fixedStr.data == ((long long)g_pInterfaceStrings->userSettingsLoaded.data)) {
                     g_MainMenu_ProcessMessage_flag_2 = 1;
-                    if (!bFreebiesSeen_General && !sub_140611be0((MainMenu*)(*(char**)&g_ReleaseHeldObjectAndClearGlobal_pMainMenu))) MainMenu_ShowAnniversaryEditionMessage();
+                    if (!bFreebiesSeen_General && !Upsell_IsAvailable((MainMenu*)(*(char**)&g_ReleaseHeldObjectAndClearGlobal_pMainMenu))) MainMenu_ShowAnniversaryEditionMessage();
                     g_MainMenu_flag_2 = 0;
                     sub_140610440(((char*)g_InitGlobalManager_ptr));
                     sub_140611f00(((char*)g_ReleaseHeldObjectAndClearGlobal_pMainMenu));
                     MainMenu_SendMenuProperties(this);
-                    if (sub_140611be0((MainMenu*)(*(char**)&g_ReleaseHeldObjectAndClearGlobal_pMainMenu))) {
+                    if (Upsell_IsAvailable((MainMenu*)(*(char**)&g_ReleaseHeldObjectAndClearGlobal_pMainMenu))) {
                         StdFunc f;
                         installFunc(f);
                     }
@@ -1108,7 +1108,7 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
             }
         }
         if (((UISaveLoadManager*)UISaveLoadManager_pInstance)->loadingSaves) UISaveLoadManager_UpdateSaveLoadListLoading(((char*)UISaveLoadManager_pInstance), &this->uiMovie, 0);
-        if (!MainMenu_bMenuFadingOut && !(unsigned)sub_1406003c0()) {
+        if (!MainMenu_bMenuFadingOut && !(unsigned)GetBethesdaPlatformState()) {
             MainMenu_bMenuFadingOut = 1;
             if (pMainMenu_G) MainMenu_SendMenuProperties((IMenu*)(*(char**)&pMainMenu_G));
         }
@@ -1119,13 +1119,13 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
             UISaveLoadManager_assign_MenuName(((char*)UISaveLoadManager_pInstance), (char*)&g_pInterfaceStrings->mainMenu);
             Opaque_140959f90_v6* saveLoadSink = (Opaque_140959f90_v6*)(((char*)UISaveLoadManager_pInstance) + 8);
             if (!UISaveLoadManager_pInstance) saveLoadSink = 0;
-            sub_1405b9680((char*)&pSaveLoadManager->sinks, (char*)saveLoadSink);
+            BSTEventSource_BGSSaveLoadManagerEvent_RegisterSink((char*)&pSaveLoadManager->sinks, (char*)saveLoadSink);
             MistMenu_Show(1);
             char pressStartShown = *(char*)((BSUIMessageData*)msg->data)->data;
             this->unk6C = pressStartShown;
             this->isPressStartStateShown = pressStartShown;
             MainMenu_SendMenuProperties(this);
-            if (!bFreebiesSeen_General && !sub_140611be0((MainMenu*)(*(char**)&g_ReleaseHeldObjectAndClearGlobal_pMainMenu))) MainMenu_ShowAnniversaryEditionMessage();
+            if (!bFreebiesSeen_General && !Upsell_IsAvailable((MainMenu*)(*(char**)&g_ReleaseHeldObjectAndClearGlobal_pMainMenu))) MainMenu_ShowAnniversaryEditionMessage();
             if (sub_140611540(g_Main_Init_ptr_3)) {
                 Opaque_140959f90_v9* messageBoxStorage = (Opaque_140959f90_v9*)MemoryManager_Allocate_0b9f0(0x50);
                 Struct_140959f90_v10* messageBox;
@@ -1186,7 +1186,7 @@ unsigned MainMenu::ProcessMessage_140959f90(UIMessage* msg /* src: GUESS (high) 
                 BSTSmartPointer_IMessageBoxCallback_assign((void**)&messageBox->unk40, callback);
                 MessageBoxMenu_QueueMessage((long long)messageBox);
             }
-            if (sub_140611be0((MainMenu*)(*(char**)&g_ReleaseHeldObjectAndClearGlobal_pMainMenu))) {
+            if (Upsell_IsAvailable((MainMenu*)(*(char**)&g_ReleaseHeldObjectAndClearGlobal_pMainMenu))) {
                 StdFunc f;
                 installFunc(f);
             }
@@ -1271,7 +1271,7 @@ void MainMenu::ProcessStartButtonPress() {
     SKD_FN(14095c490);
     // this[0x6e]: pending start-button flag, cleared after dispatch
     UISaveLoadManager_ResetSaveList((UISaveLoadManager*)UISaveLoadManager_pInstance);
-    bool b = sub_140990c40(UISaveLoadManager_pInstance);
+    bool b = UISaveLoadManager_PerformSaveValidityChecks(UISaveLoadManager_pInstance);
     if (b) {
         sub_14095ad80();
     }
@@ -1378,7 +1378,7 @@ MainMenu* MainMenu::DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) *
     BSWin32SystemUtility* sysUtil = BSWin32SystemUtility_func();
     BSTEventSource_RemoveEventSink_b5f10((EventSource*)(&sysUtil->sinks), (BSTEventSink*)&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this));
     pMainMenu_G = 0;
-    sub_14098f390(UISaveLoadManager_pInstance);
+    UISaveLoadManager_Shutdown(UISaveLoadManager_pInstance);
     AppResourceCaching_Pause();
     ((BSScaleformExternalTexture*)&this->gamerIconTexture)->SetTexture(0);
     BSScaleformExternalTexture_ReleaseRefs((char*)&this->gamerIconTexture);
@@ -1465,8 +1465,8 @@ void MainMenu::CONTINUE() {
     SKD_FN(140958de0);
     TagScope tag(0x46);
     if ((*(char**)&pMainMenu_G) && !sub_140623410((*(char**)&pSaveLoadManager))) {
-        ((bool (*)(void*))sub_140990c40)((*(UISaveLoadManager_140958de0**)&UISaveLoadManager_pInstance));
-        if (((bool (*)())sub_140990c40)()) {
+        ((bool (*)(void*))UISaveLoadManager_PerformSaveValidityChecks)((*(UISaveLoadManager_140958de0**)&UISaveLoadManager_pInstance));
+        if (((bool (*)())UISaveLoadManager_PerformSaveValidityChecks)()) {
             FxResponseArgs1 args;
             {
                 GFxVal tmp(sConfirmContinue);
@@ -1486,7 +1486,7 @@ void MainMenu::DoDeleteSaveUISanityCheck() {
     // Refresh the save list first so saveCount is current before it is reported.
     pSaveLoadManager->PopulateSaveList();
     FxResponseArgs2 args;
-    args.Add(GFxTempBool(sub_140624d50(pSaveLoadManager)));
+    args.Add(GFxTempBool(BGSSaveLoadManager_HasMostRecentSaveGame(pSaveLoadManager)));
     args.Add(GFxTempBool(pSaveLoadManager->saveCount != 0));
     ((long long (*)(void* ctx, int* val, Provider_1409598c0* prov))FxValue_AssignAndInvokeCall)(((Struct_1409598c0_DAT_143258220*)(*(char**)&pMainMenu_G))->unk10, (int*)"OnDeleteSaveUISanityCheck", (Provider_1409598c0*)&args);
 }
@@ -1526,12 +1526,12 @@ __int64 MainMenu::MOD() {
 char MainMenu::Sky10DLCPressed() {
     SKD_FN(140959ea0);
     void* funcImpl[9];  // src: GUESS (low) stack functor object, layout from the vtable/self-ref stores
-    char isReady = sub_140611be0((MainMenu*)g_ReleaseHeldObjectAndClearGlobal_pMainMenu);  // src: GUESS (medium) gate result from the first call
+    char isReady = Upsell_IsAvailable((MainMenu*)g_ReleaseHeldObjectAndClearGlobal_pMainMenu);  // src: GUESS (medium) gate result from the first call
     if (isReady) {
         funcImpl[0] = std_Upsell_UpsellResult_bool_vftable;  // functor vtable
         funcImpl[1] = (void*)sub_14095e0f0;  // stored callable
         funcImpl[7] = funcImpl;  // self-reference
-        return sub_140611c50(g_ReleaseHeldObjectAndClearGlobal_pMainMenu, funcImpl);
+        return Upsell_OpenStorePage(g_ReleaseHeldObjectAndClearGlobal_pMainMenu, funcImpl);
     }
     return isReady;  // src: GUESS (low)
 }

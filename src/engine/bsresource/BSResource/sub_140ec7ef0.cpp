@@ -1,4 +1,4 @@
-// name: BSResource::ScopedGlobalRef::ScopedGlobalRef  // src: GUESS (confidence: low) (constructor pins a global ref/lock guard, zeroes a 0xb0 body, stores guarded object at +0xb8)
+// name: BSResource::ScopedGlobalRef::ScopedGlobalRef  // src: GUESS (confidence: medium) (takes the read lock of the global archive index and sets up an empty tree cursor for the scope)
 // sub_140ec7ef0 -- ctor: takes a lock/ref guard on the global at DAT_14331b4c0 (guard ctor sub_140ed7810,
 // guard dtor sub_140ed7840 runs only on unwind), zeroes the 0xb0-byte body at +8, runs its array
 // initialiser sub_140ec9bc0, and remembers the guarded object at +0xb8.

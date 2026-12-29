@@ -69,7 +69,7 @@ struct Struct_140d7a450_probeSlot {
 static_assert(sizeof(Struct_140d7a450_probeSlot) == 0x30, "Struct_140d7a450_probeSlot layout");
 }
 
-extern "C" void* sub_140d83670(void* map /* src: GUESS (low) */, void* key /* src: GUESS (low) */, unsigned long long newsize /* src: GUESS (medium) */, long long a4 /* src: GUESS (low) */);
+extern "C" void* GHashSetBase_setRawCapacity_83670(void* map /* src: GUESS (low) */, void* key /* src: GUESS (low) */, unsigned long long newsize /* src: GUESS (medium) */, long long a4 /* src: GUESS (low) */);  // 140d83670
 extern "C" __int64 GFxResource_AddRef_077d0(__int64 p /* src: GUESS (low) */);  // 140d077d0
 extern "C" void* GHashNode_assign_7ca20(void* self /* src: GUESS (low) */, void* src /* src: GUESS (low) */);  // 140d7ca20
 extern "C" void GFxResource_Release_07fb0(void* self /* src: GUESS (low) */);  // 140d07fb0
@@ -83,10 +83,10 @@ extern "C" __int64 sub_140d7a450(Struct_140d7a450_map* map /* src: GUESS (medium
         if (5LL * table->unk00 <= (unsigned __int64)(4 * mask + 4)) {
         } else {
             newSize = 2 * mask + 2;
-            sub_140d83670(map, (void*)key, newSize, key);
+            GHashSetBase_setRawCapacity_83670(map, (void*)key, newSize, key);
         }
     } else {
-        sub_140d83670(map, (void*)key, 8, key);
+        GHashSetBase_setRawCapacity_83670(map, (void*)key, 8, key);
     }
     unsigned long long bucketIdx = ((Struct_140d7a450_unk00*)map->unk00)->unk08 & (unsigned long long)hash;  // src: GUESS (medium)
     ++*(long long*)map->unk00;

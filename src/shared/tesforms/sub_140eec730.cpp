@@ -1,4 +1,4 @@
-// name: FlushGlobalRefArray  // src: GUESS (confidence: low) (takes recursive global lock, releases and clears every refcounted slot in the global array, zeroes c)
+// name: FlushDeferredReleaseQueue  // src: GUESS (confidence: medium) (releases every queued ref-counted object under the lock; unbudgeted sibling of ProcessDeferredReleaseQueue)
 // sub_140eec730 -- acquire the global recursive lock (owner tid DAT_14331c630, depth DAT_14331c634; blocking via sub_1401b4d80 when !flag, try-lock when flag),
 // set busy flag DAT_14331c628, release and clear every ref-counted element of the global array (DAT_1420cee10, u16 count DAT_1420cee1a), clear count,
 // busy = 0, then release the lock.

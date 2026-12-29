@@ -111,7 +111,7 @@ extern "C" long long TESObjectREFR_SetRefPersists(TESObjectREFR* self, char atta
 extern "C" void TESObjectREFR_EnsureStartingPosition(long long* self);  // 1402e7310
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void ExtraDataList_AddPromotedRefOwner(void* self, TESForm* key);  // 140172fa0
-extern "C" bool sub_1406160b0(void* a, char* b);
+extern "C" bool BGSSaveLoadGame_LoadForm_160b0(void* a, char* b);  // 1406160b0
 extern "C" void TESForm_ForceChange(char* self, unsigned flags);  // 1401e5680
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
 namespace {
@@ -181,7 +181,7 @@ extern "C" long long TESForm_SetInGameFormFlags(void* self, unsigned short mask,
 extern "C" unsigned long long** TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" __int64 sub_140230bf0(unsigned long long** a1, TESObjectREFR* a2);
 extern "C" bool TESObjectREFR_GetRefPersists(char* a);  // 1402e4ac0
-extern "C" void sub_140630200(int* self);
+extern "C" void BSScript_BoundScript_DecRef(int* self);  // 140630200
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
@@ -310,8 +310,8 @@ struct ScrapPropArray {
             unsigned n = a.size;
             if (n) {
                 for (unsigned long long i = n; i != 0; --i, ++d) {
-                    sub_140630200(d->b);
-                    sub_140630200(d->a);
+                    BSScript_BoundScript_DecRef(d->b);
+                    BSScript_BoundScript_DecRef(d->a);
                 }
             }
             BSScrapArrayAllocator_Deallocate(&a);
@@ -445,7 +445,7 @@ bool BGSDynamicPersistenceManager::PromoteReference(TESForm* self, TESForm* key 
             TESObjectREFR_SetRefPersists((TESObjectREFR*)self, 1);
         }
         ExtraDataList_AddPromotedRefOwner(((Struct_1402049c0_self*)self)->unk70, key);
-        if (!TESObjectREFR_GetPermanentlyPersistent((char*)self) && !sub_1406160b0(pSaveLoadGame, (char*)self)) {
+        if (!TESObjectREFR_GetPermanentlyPersistent((char*)self) && !BGSSaveLoadGame_LoadForm_160b0(pSaveLoadGame, (char*)self)) {
             self->formFlags &= 0xffdfffffu;
         }
         if (!BGSLargeRefData_IsLargeRef((char*)self)) {
@@ -1004,7 +1004,7 @@ void BGSDynamicPersistenceManager::RemoveTask(void* target__p) {
     }
 }
 
-// sub_140205410  name: BGSDynamicPersistenceManager::Release  // src: GUESS (confidence: low) (recursive lock count at +0x20, owner-thread check, then drains a ref-counted entry array under a loc)
+// sub_140205410  name: BGSDynamicPersistenceManager::Resume  // src: LE_MAP (matched by reading the code, confidence: high: undoes one Pause; at the last one hands the waiting tasks to IOManager; LE map)
 // Releases a recursive owner lock; on last release drains the ref-counted entry array and clears ownership.
 unsigned BGSDynamicPersistenceManager::Release() {
     SKD_FN(140205410);

@@ -46,10 +46,10 @@ struct Struct_1410c11a0_dest {
 };
 static_assert(sizeof(Struct_1410c11a0_dest) == 0x50, "Struct_1410c11a0_dest layout");
 }
-extern "C" void sub_1410ede20(bhkRefObject* a1, void* a2);
+extern "C" void bhkBinaryAction_CopyCinfo(bhkRefObject* a1, void* a2);  // 1410ede20
 
 extern "C" void sub_1410c11a0(bhkRefObject* self, Struct_141093370* dest /* src: GUESS (low) */) {
-    sub_1410ede20(self, dest);
+    bhkBinaryAction_CopyCinfo(self, dest);
     hkReferencedObject* referenced = self->referencedObject;  // src: GUESS (medium) (record stored at +0x10)
     if (referenced) {
         dest->unk40 = ((Struct_1410c11a0_referenced*)referenced)->unk70;

@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140fcb470_entry) == 0x8, "Struct_140fcb470_entry lay
 }
 
 extern "C" void BSResource_Table_FindOrCreateRecord(void* a1, void* a2, void* a3) throw(...);  // 140ec83d0
-extern "C" void sub_140ec7e70(void* self) throw(...);
+extern "C" void BSResource_ScopedTableAccess_ctor(void* self) throw(...);  // 140ec7e70
 extern "C" void sub_140ec7ee0(void*);
 extern "C" long long BSScatterTable_FindKeyOrFreeSlot(void* t, void* key, void* sentinel) throw(...);  // 14020cde0
 extern "C" void BSTHashMap_Rehash_0c710(void* a1) throw(...);  // 14020c710
@@ -24,7 +24,7 @@ extern "C" char DAT_142077698[];
 namespace {
 struct Scrap {
     char buf[192];
-    Scrap() { sub_140ec7e70(buf); }
+    Scrap() { BSResource_ScopedTableAccess_ctor(buf); }
     ~Scrap() { sub_140ec7ee0(buf); }
 };
 // Takes the table lock word: waits without a pause at first, and for a millisecond at a time after 10000 attempts.

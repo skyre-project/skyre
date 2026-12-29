@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1405ab700_v) == 0x70, "Struct_1405ab700_v layout");
 }
 struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void* sub_1405869a0(Struct_1405869a0* obj);
+extern "C" void* FindMarketplaceContent(Struct_1405869a0* obj);
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" long long BNETRequester_StartRequest_f55d0(void* mgr, unsigned id, void* key, const char* a, const char* b, unsigned c);  // 1405f55d0
 extern "C" long long BNETRequester_StartRequest_f54f0(void* mgr, unsigned id, void* key, void* h);  // 1405f54f0
@@ -49,7 +49,7 @@ struct Clo {
 }
 
 extern "C" long long sub_1405ab700(Struct_1405869a0* a1) {
-    Struct_1405ab700_v* v = (Struct_1405ab700_v*)sub_1405869a0(a1);
+    Struct_1405ab700_v* v = (Struct_1405ab700_v*)FindMarketplaceContent(a1);
     if (!v)
         return -1;
     if ((*(unsigned char (**)(void*))(*(char**)v + 0x28))(v)) {

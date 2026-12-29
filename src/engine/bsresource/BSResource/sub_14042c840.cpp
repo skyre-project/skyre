@@ -1,4 +1,4 @@
-// name: BSResource_ClaimSlot  // src: GUESS (confidence: low) (atomic counter at +0x3000 picks slot, CAS-fills slot at +0x2000, Sleep backoff loop)
+// name: ModelDatabase::FreeLoadRequest  // src: GUESS (confidence: medium) (releases the request's name and returns its slot to the model database's lock-free request pool)
 // Lock-free slot claim in [slotBase, slotBase+0x2000) with bounded Sleep backoff, then mfence.
 #include <intrin.h>
 #include "types/_nested.h"

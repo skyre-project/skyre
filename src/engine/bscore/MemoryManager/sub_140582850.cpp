@@ -10,7 +10,7 @@ struct BSStr;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710: BSString::Set
 extern "C" void sub_140582ce0();  // MarketplaceContentCollection::RefreshContentNames
-extern "C" bool sub_140583570(const void* a1, const char* a2);  // CompareSlotStringCI
+extern "C" bool BSString_EqualsNoCase(const void* a1, const char* a2);  // 140583570: CompareSlotStringCI
 extern "C" bool sub_1405835c0(const void* a1, unsigned int a2, unsigned int a3);
 extern "C" unsigned long long sub_1405f57c0(void* a1, unsigned int a2, const void* a3, unsigned int a4, int a5);  // UserContent_DispatchQuery
 
@@ -74,7 +74,7 @@ extern "C" bool sub_140582850(int cmdCode /* src: GUESS (high) */, CmdData** arg
     if (entryIt != g_ClearDeferredDeleteQueue_ptr) {
         while (true) {
             const char** entry = *entryIt;  // src: GUESS (medium)
-            if (sub_140583570(entry, key)) {
+            if (BSString_EqualsNoCase(entry, key)) {
                 if (entry) {
                     sub_1405835c0(entry, 0x191, cmdFlags);
                     return true;

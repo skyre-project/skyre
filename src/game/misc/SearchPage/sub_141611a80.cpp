@@ -15,14 +15,14 @@ struct Struct_141611a80_v1 {
 };
 static_assert(sizeof(Struct_141611a80_v1) == 0x38, "Struct_141611a80_v1 layout");
 }
-extern "C" void* sub_1415cfa00(const char* p);
+extern "C" void* FindMarketplaceCategory(const char* p);  // 1415cfa00
 
 extern "C" Struct_1415cfa00* sub_141611a80(char* a1) {
     Struct_141611a80_v1* unk00 = (Struct_141611a80_v1*)(a1 + 0x68);
     char* cursor = (char*)unk00;  // src: GUESS (confidence: low)
     if (!(unk00->unk18 < 0x10))
         cursor = unk00->unk00;
-    Struct_1415cfa00* result = (Struct_1415cfa00*)sub_1415cfa00(cursor);
+    Struct_1415cfa00* result = (Struct_1415cfa00*)FindMarketplaceCategory(cursor);
     if (result) {
         unk00->unk30 = 0;
         bool cf = unk00->unk18 < 0x10;

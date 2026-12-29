@@ -118,7 +118,7 @@ extern "C" void ModManagerMenu_SetPendingName(void* a1, const char* a2);  // 140
 extern "C" void GFxValue_SetNull(char* a1, char a2);  // 1405b8130
 extern "C" bool ContainsKeyLocked(void* a1, unsigned int a2);  // 1405f3cf0
 extern "C" long long BNETRequester_StartRequest_f4ee0(void* a1, unsigned a2, void* a3, bool a4);  // 1405f4ee0
-extern "C" unsigned char sub_1405f6bc0(char* a1, unsigned int a2, void* a3);
+extern "C" unsigned char BNETRequester_CompleteRequest(char* a1, unsigned int a2, void* a3);  // 1405f6bc0
 extern "C" void ModManager_GetDownloadPath(SrcObj* a1, void* a2, void* a3);  // 1406476e0
 extern "C" unsigned short sub_14095b040(char a1);
 extern "C" unsigned char MessageBoxMenu_QueueMessage(long long param_1);  // 140962a90
@@ -331,7 +331,7 @@ extern "C" char DAT_1418f4c58[];
 extern "C" void ImageLoader_DeleteRemovedEntries_AtOffset_0x160(char* vkbState /* src: GUESS (low) */);  // 1405709b0
 extern "C" bool ContentMenu_TestFlags(char* vkbState /* src: GUESS (low) */, char* flag /* src: GUESS (low) */);  // 140570280
 extern "C" void ModManager_ClearStateFlags(char* vkbState /* src: GUESS (low) */, char* flag /* src: GUESS (low) */);  // 140570270
-extern "C" void sub_140570200(char* vkbState /* src: GUESS (low) */);
+extern "C" void ContentMenu_Reset(char* vkbState /* src: GUESS (low) */);  // 140570200
 extern "C" void ModManagerMenu_ProcessInitDataEvents();  // 1405b6be0
 extern "C" void ModManagerMenu_OnLoginDone();  // 1405b1560
 extern "C" void ContentMenu_StartLogin(char* vkbState /* src: GUESS (low) */, char* handlers /* src: GUESS (low) */);  // 14056ffd0
@@ -367,13 +367,13 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void sub_1405f3ce0();
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void UIMessageQueue_AddScaleformEvent(void* a, void* b);  // 14116eca0
-extern "C" void* sub_141172c40(void* a, int b, int c, float d, float e, float f, int g);
+extern "C" void* BSInputEventPool_AddMouseEvent(void* a, int b, int c, float d, float e, float f, int g);  // 141172c40
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 struct MenuEventHandler;
 namespace {
 }
-extern "C" void MenuControls_RegisterHandler(MenuControls* mgr, MenuEventHandler* p);
-extern "C" void ModManagerMenu_BindCodeObject(char* self);
+extern "C" void MenuControls_RegisterHandler(MenuControls* mgr, MenuEventHandler* p);  // 14095f4b0
+extern "C" void ModManagerMenu_BindCodeObject(char* self);  // 1405af290
 extern "C" char DAT_1418ef390[];
 extern "C" char DAT_1418f4a30[];
 extern "C" BSScaleformManager* DAT_14369b060;
@@ -439,11 +439,11 @@ struct SharedPtrArg {
 }
 extern "C" char DAT_1432112a0[];
 extern "C" unsigned DAT_143211378;
-extern "C" SharedPtrArg* SharedPointerQueue_PopFront(void* q, SharedPtrArg* out);
-extern "C" bool BethesdaNetClient_HandleEvent(char* self, SharedPtrArg a2, bool* a3);
-extern "C" void ContentMenu_OnLoginError(void* a1, unsigned int a2);
-extern "C" void UpdateGFxEntryDetails(SharedPtrArg a1, bool* a2);
-extern "C" void ModManagerMenu_OnDetails(void* a1, void* a2);
+extern "C" SharedPtrArg* SharedPointerQueue_PopFront(void* q, SharedPtrArg* out);  // 1405f3d60
+extern "C" bool BethesdaNetClient_HandleEvent(char* self, SharedPtrArg a2, bool* a3);  // 1405703d0
+extern "C" void ContentMenu_OnLoginError(void* a1, unsigned int a2);  // 1405727a0
+extern "C" void UpdateGFxEntryDetails(SharedPtrArg a1, bool* a2);  // 1405b5a10
+extern "C" void ModManagerMenu_OnDetails(void* a1, void* a2);  // 1405b5ff0
 
 // sub_1405af230  name: ModManagerMenu::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)
 // sub_1405af230: if a2->type==1 and a2->ptr->flag, store flag at a1+0x50 and call a1->obj->vf[0x158](obj, DAT_141b5be14); then tail-call sub_14116ede0(a1,a2).
@@ -724,7 +724,7 @@ void ModManagerMenu::Call(void* params__p) {
     }
     case 38: {
         ModArray arr;
-        sub_1405f6bc0(g_pRequester, 0xB, &arr);
+        BNETRequester_CompleteRequest(g_pRequester, 0xB, &arr);
         arr.Clear();
         ContentMenu_DropImageResponses(g_ContentMenu);
         break;
@@ -749,7 +749,7 @@ char ModManagerMenu::AdvanceMovie_1405b0cc0(float interval, unsigned int current
         } else {
             ModManager_ClearStateFlags(g_ContentMenu, (char*)(size_t)(pendingCount + 16));
             g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->modManagerMenu, 3, 0);
-            sub_140570200(g_ContentMenu);
+            ContentMenu_Reset(g_ContentMenu);
         }
     }
     unsigned char result = g_ModManagerMenu_Call_int_2 & 0x8f;  // src: GUESS (low) (masked UI state flags)
@@ -847,7 +847,7 @@ ModManagerMenu* ModManagerMenu::DeletingDtor(unsigned int flags /* src: GUESS (m
     MenuCursorState* globalData = (MenuCursorState*)g_UIManager_ctor_pMenuCursorState;  // src: GUESS (low) (float block read at +4 and +8)
     float scaleY = globalData->cursorY;  // src: GUESS (low)
     float scaleX = globalData->cursorX;  // src: GUESS (low)
-    void* viewport = sub_141172c40(g_BSInputDeviceManager_ctor_ptr, 3, 0, scaleX, scaleY, 0.0f, 0);  // src: GUESS (low)
+    void* viewport = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 3, 0, scaleX, scaleY, 0.0f, 0);  // src: GUESS (low)
     UIMessageQueue_AddScaleformEvent(&g_pInterfaceStrings->topMenu, viewport);
     ((void**)self)[8] = GFxFunctionHandler_vftable;
     GRefCountImplCore_dtor_f3100((void**)self + 8);

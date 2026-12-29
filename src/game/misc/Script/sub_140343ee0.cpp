@@ -37,7 +37,7 @@ struct MemoryManager;
 extern "C" char Script_Run(Script* script, TESObjectREFR* ref, ScriptLocals*, TESObjectREFR*, char);  // 140343960
 char sub_140346ba0(void* list);
 char sub_140346b80(void* list);
-void sub_140346880(void* node);
+void BSSimpleList_ScriptVariable_dtor(void* node);
 void ClearNodeChain(void* node);
 void FreeBlockAndNull(void* p);
 void operator_delete_sized(void* p, unsigned long long sz);  // sized delete
@@ -92,7 +92,7 @@ struct Script {
                 l2.next = n->next;
                 l2.item = n->item;
                 n->next = 0;
-                sub_140346880(n);
+                BSSimpleList_ScriptVariable_dtor(n);
                 operator_delete_sized(n, 0x10);
             }
         }
@@ -114,7 +114,7 @@ struct Script {
                 operator_delete_sized(n, 0x10);
             }
         }
-        sub_140346880(&l2);
+        BSSimpleList_ScriptVariable_dtor(&l2);
         ClearNodeChain(&l1);
         TESForm_dtor_e3350(this);
     }

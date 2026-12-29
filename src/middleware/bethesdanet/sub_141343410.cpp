@@ -1,4 +1,4 @@
-// name: bnet::HttpTransport::DeleteBuffers  // src: GUESS (confidence: low) (frees the elements of the array it is given and then the array)
+// name: bnet::JsonNode::ClearChildren  // src: GUESS (confidence: medium) (destroys 0x48-byte JSON nodes recursively through their child list at +0x28, then frees them by the allocator)
 // locals: src: GUESS (confidence: medium) (named from their use)
 
 namespace {

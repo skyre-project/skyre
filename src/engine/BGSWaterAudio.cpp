@@ -11,7 +11,7 @@
 #include "types/BSAudioManager.h"
 #include "types/TESForm.h"
 struct Opaque_140523200_handle;
-extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp /* src: GUESS (low) */, void* alloc /* src: GUESS (low) */, unsigned int cur /* src: GUESS (low) */, unsigned int req /* src: GUESS (low) */, int extra /* src: GUESS (low) */);
+extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp /* src: GUESS (low) */, void* alloc /* src: GUESS (low) */, unsigned int cur /* src: GUESS (low) */, unsigned int req /* src: GUESS (low) */, int extra /* src: GUESS (low) */);  // 140ce0c10
 extern "C" char vtbl_1418e4030[];
 extern "C" unsigned DAT_1420b35f8;
 extern "C" unsigned DAT_1420b3610;
@@ -39,14 +39,14 @@ extern "C" unsigned DAT_1420b36fc;
 extern "C" unsigned DAT_1420b3700;
 extern "C" void* DAT_1420b3708;
 extern "C" void* DAT_1420b3718;
-extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();
-extern "C" void BSAudioManager_StopSound(BSAudioManager* a, unsigned int b);
-extern "C" void sub_140ccc670(BSAudioManager* a, unsigned int b);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
-extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;
+extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
+extern "C" void BSAudioManager_StopSound(BSAudioManager* a, unsigned int b);  // 140ccb950
+extern "C" void BSAudioManager_ReleaseSound(BSAudioManager* a, unsigned int b);  // 140ccc670
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
+extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 namespace {
@@ -167,15 +167,15 @@ struct Obj140ccb320;
 extern "C" unsigned int DAT_14369a278;
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" char DAT_1420b36e0[];
-extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);
-extern "C" bool BSSoundHandle_Play(void* self);
-extern "C" bool BSSoundHandle_Stop(void* self);
-extern "C" bool BSSoundHandle_IsValid(void* self);
-extern "C" char* InitPointerHolder(void* a, void* b);
+extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
+extern "C" bool BSSoundHandle_Play(void* self);  // 140cc95d0
+extern "C" bool BSSoundHandle_Stop(void* self);  // 140cc96a0
+extern "C" bool BSSoundHandle_IsValid(void* self);  // 140cc9730
+extern "C" char* InitPointerHolder(void* a, void* b);  // 140cd48e0
 extern "C" void sub_140cd49d0(void* self, unsigned short n);
 extern "C" void sub_140cd4a20(void* self, unsigned short n);
 extern "C" void sub_1405e9970(void* p);
-extern "C" void TESAudio_SetReverbOverride();
+extern "C" void TESAudio_SetReverbOverride();  // 1405e99c0
 // 1405e99c0
 namespace {
 struct TagScope_140524080 {
@@ -242,7 +242,7 @@ void BGSWaterAudio::UnRegisterWaterAudioEmitter(unsigned long long key /* src: G
     for (; cur != end; ++cur) {
         unsigned val = *cur;  // src: GUESS (medium)
         BSAudioManager_StopSound((BSAudioManager*)BSAudioManager_GetSingleton_ca610(), val);
-        sub_140ccc670((BSAudioManager*)BSAudioManager_GetSingleton_ca610(), val);
+        BSAudioManager_ReleaseSound((BSAudioManager*)BSAudioManager_GetSingleton_ca610(), val);
     }
 
     unsigned keyHash2;  // src: GUESS (medium)

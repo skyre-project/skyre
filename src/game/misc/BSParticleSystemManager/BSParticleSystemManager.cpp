@@ -219,7 +219,7 @@ struct LockGuard {
 extern "C" char DAT_14332e310[];
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p) throw(...);  // 140ce3510
-extern "C" void sub_14019d710(char* base, char* val, unsigned int param3);
+extern "C" void BSResource_EntryDB_QueueReleasedEntry(char* base, char* val, unsigned int param3);  // 14019d710
 extern "C" void BSTSmartPointerArray_dtor_22980(char* self);  // 140222980
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void BSValueNode_ReserveAssociatedObject(void* a1, BSMasterParticleSystem* a2);  // 140fd3690
@@ -861,7 +861,7 @@ void BSParticleSystemManager::FlushAddQueue() {
                         if (cur == 0x30000001) {
                             cur = _InterlockedCompareExchange((volatile long*)&handleRec->unk0C, 0x40000000, 0x30000001);
                             if (cur == 0x30000001) {
-                                sub_14019d710((char*)&mgr->unk1F8, (char*)handleRec, mgr->unk228 + 1);
+                                BSResource_EntryDB_QueueReleasedEntry((char*)&mgr->unk1F8, (char*)handleRec, mgr->unk228 + 1);
                                 break;
                             }
                         } else {

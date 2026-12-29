@@ -145,7 +145,7 @@ struct Struct_140268210_self {
 static_assert(sizeof(Struct_140268210_self) == 0x28, "Struct_140268210_self layout");
 }
 extern "C" unsigned char Actor_IsAlarmed(Actor*);  // 140681d60
-extern "C" void* ExtraDataList_GetSeedIndex(void*);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void*);  // 140164c20
 extern "C" void sub_140234840(void*, void*);
 
 // sub_1404e2430  name: PathingLockData::PathingLockData  // src: FO4_PDB (??0PathingLockData@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 12.9, gap 7.5)
@@ -367,7 +367,7 @@ void* PathingLockData::Construct_140268210(Actor* src) {
     self->unk22 = Actor_IsAlarmed(src);
     self->unk23 = (src->boolBits >> 0x1e) & 1;
     // extraList sits at Actor+0x70; the owner lookup takes its address
-    Opaque_140268210_owner* owner = (Opaque_140268210_owner*)ExtraDataList_GetSeedIndex(&src->extraList);  // src: GUESS (medium)
+    Opaque_140268210_owner* owner = (Opaque_140268210_owner*)ExtraDataList_GetInventoryChanges(&src->extraList);  // src: GUESS (medium)
     if (owner) sub_140234840(owner, self);
     return self;
 }

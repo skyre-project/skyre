@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_141624df0_self) == 0x60, "Struct_141624df0_self layo
 }
 struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" bool sub_1401189f0(const void* obj, void* str);
+extern "C" bool MarketplaceItem_HasID(const void* obj, void* str);  // 1401189f0
 extern "C" char DAT_141b58020[];
 
 extern "C" void sub_141624df0(Struct_141624df0_self* self, Struct_141624df0_newRef* newRef /* src: GUESS (medium) */) {
@@ -45,7 +45,7 @@ extern "C" void sub_141624df0(Struct_141624df0_self* self, Struct_141624df0_newR
         const char* srcText = (const char*)newRef->unk80;  // src: GUESS (medium)
         const char* text = srcText ? srcText : str_Empty_19;  // src: GUESS (medium)
         BSString_Set_0d710(&str_s, text, 0);
-        if (sub_1401189f0(self->unk58, &str)) {
+        if (MarketplaceItem_HasID(self->unk58, &str)) {
             Struct_141624df0_vtbl* vtbl = (Struct_141624df0_vtbl*)self->unk00;  // src: GUESS (medium)
             self->unk58 = newRef;
             (*(void (**)(void*))vtbl->unk70)(self);

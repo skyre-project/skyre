@@ -1,4 +1,4 @@
-// name: bnet::Request::AddSecretToMask  // src: GUESS (confidence: low) (format a log/record string and push it into a fixed ring of up to 11 entries at param_1+0x217d0 (count @+0x217f8))
+// name: bnet::Request::AddMaskedField  // src: GUESS (confidence: high) (adds a quoted JSON key such as token to the list whose values DescribeBody replaces by stars)
 // sub_1413d4330 -- format a log/record string and push it into a fixed ring of
 //   up to 11 entries at param_1+0x217d0 (count @+0x217f8). Builds a message from
 //   a format literal DAT_141b588fc + param_2 (sub_1413d4d20 append, sub_1413d4c70

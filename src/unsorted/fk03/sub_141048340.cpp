@@ -1,4 +1,4 @@
-// name: bhkRefObject::SetWrappedFlag4000  // src: GUESS (confidence: low) (sets or clears bit 0x4000 in the flags at referencedObject+0x20+0x2C, then forwards to a setter)
+// name: bhkWorldObject::EnableCollision  // src: GUESS (confidence: high) (clears or sets the no-collision bit 0x4000 of the collision filter according to the bool)
 // Updates bit 14 (0x4000) of the sub-object flags at +0x4C on *(this + 0x10) and forwards to sub_14066cea0.
 #include "types/bhkRefObject.h"
 

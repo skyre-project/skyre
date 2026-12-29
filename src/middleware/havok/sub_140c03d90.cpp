@@ -1,4 +1,4 @@
-// name: hkpTypedBroadPhaseDispatcher::removeDuplicates  // src: GUESS (confidence: low) (the closest library function by callees, constants and strings (score 0.222))
+// name: hkpTypedBroadPhaseDispatcher::removeDuplicates  // src: GUESS (confidence: high) (removes pairs in both the new and the deleted list; timer text StRemoveDup)
 // sub_140c03d90 -- Havok broadphase: cancel pairs that appear in both the "new" and the
 // "removed" pair lists (16-byte {handleA*, handleB*} pairs, order-insensitive).  Small lists
 // (< 32 on the shorter side) use a quadratic scan, removing matches from `added` (shift down)

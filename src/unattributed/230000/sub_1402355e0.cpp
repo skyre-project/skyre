@@ -111,7 +111,7 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
         Struct_1402355e0_ammo* candidate /* src: GUESS (medium) */ = (Struct_1402355e0_ammo*)nullptr;  // rbp
         char* lastCandidate /* src: GUESS (medium) */ = nullptr;  // [rsp+0x30]
         TESObjectREFR* owner = inventory->owner;
-        TESContainer* container /* src: GUESS (medium) */ = owner ? owner->GetCalcLevel() : nullptr;
+        TESContainer* container /* src: GUESS (medium) */ = owner ? owner->GetContainer() : nullptr;
         u64 remaining /* src: GUESS (medium) */ = container->numContainerObjects;
         char** slot /* src: GUESS (low) */ = (char**)container->containerObjects;
         if (remaining) {
@@ -183,7 +183,7 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
                 }
                 if (e->unk10 != 0) {
                     TESObjectREFR* ownerRef = inventory->owner;
-                    InventoryChanges* ownerContainer = (InventoryChanges*)(ownerRef ? ownerRef->GetCalcLevel() : nullptr);
+                    InventoryChanges* ownerContainer = (InventoryChanges*)(ownerRef ? ownerRef->GetContainer() : nullptr);
                     if (!TESContainer_HasItem(ownerContainer, (long long)candidate)) {
                         bool bit = (candidate->unk118 & 4) != 0;
                         unsigned char t = weapon->weaponData.animationType;
@@ -263,7 +263,7 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
         } else if (bestAmmo) {
             outEntry->unk00 = bestAmmo;
             TESObjectREFR* countOwnerRef = inventory->owner;
-            char* countContainer = countOwnerRef ? (char*)countOwnerRef->GetCalcLevel() : nullptr;
+            char* countContainer = countOwnerRef ? (char*)countOwnerRef->GetContainer() : nullptr;
             int cnt = TESContainer_GetObjectCount(countContainer, bestAmmo);
             if (cnt < 0)
                 cnt = -cnt;

@@ -4,8 +4,8 @@
 
 using Item = bnet::Item<0x5618>;
 
-extern "C" void sub_1412a1d30(Item* item);  // the item's destructor
+extern "C" void bnet_Catalog_BundlePreview_dtor(Item* item);  // 1412a1d30: the item's destructor
 
 extern "C" void sub_1414555f0(bnet::Vector<Item>* self, Item* items, size_t size, size_t capacity) {
-    bnet::ReplaceStorage(self, items, size, capacity, sub_1412a1d30);
+    bnet::ReplaceStorage(self, items, size, capacity, bnet_Catalog_BundlePreview_dtor);
 }

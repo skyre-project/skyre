@@ -108,7 +108,7 @@ struct NavMeshObstacleManager : public BSTSingletonSDM, public BSTEventSink {
     SKD_METHOD long long UpdateObstacle(Struct_1404cdfb0* recSlot /* src: GUESS (high) */);    // sub_1404cdfb0
     SKD_METHOD void UpdateObstaclesForReference(unsigned int key /* src: GUESS (medium) */, TESObjectREFR* out /* src: GUESS (low) */); // sub_1404ce230
     SKD_METHOD void RemoveActivationListener(bhkRefObject* owner /* src: GUESS (low) */); // sub_1404cf210
-    SKD_METHOD unsigned int ReadFieldAndUnlock();       // sub_1404d3f50
+    SKD_METHOD unsigned int GetBackgroundTaskCount();       // sub_1404d3f50
     __declspec(noinline) void AddObstacleForReference(TESObjectREFR* payload /* src: GUESS (low) */); // sub_1404c96a0
     SKD_METHOD void UnregisterKeyedEntries();           // sub_1404cda60
     SKD_METHOD bool LinkOpenEdges();                    // sub_1404cbce0

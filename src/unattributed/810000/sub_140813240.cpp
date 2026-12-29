@@ -27,7 +27,7 @@ struct Struct_140813240_base {
 };
 static_assert(sizeof(Struct_140813240_base) == 0x8, "Struct_140813240_base layout");
 }
-extern "C" void sub_140813630(void* self, void* a2);
+extern "C" void CombatCoverEdge_Init(void* self, void* a2);  // 140813630
 
 extern "C" void* sub_140813240(Struct_140813240_base* self /* src: GUESS (high) */, Opaque_140813240_arg2* arg2 /* src: GUESS (low) */, unsigned int* src /* src: GUESS (medium) */) {
     Struct_140813240_base_2* base = (Struct_140813240_base_2*)self;  // src: GUESS (medium) byte view for raw field offsets
@@ -38,6 +38,6 @@ extern "C" void* sub_140813240(Struct_140813240_base* self /* src: GUESS (high) 
     *(unsigned long long*)base->unk3C = 0;
     *(unsigned long long*)base->unk44 = 0;
     *(unsigned long long*)base->unk4C = 0;
-    sub_140813630(self, arg2);
+    CombatCoverEdge_Init(self, arg2);
     return self;
 }

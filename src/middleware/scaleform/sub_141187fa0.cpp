@@ -1,4 +1,4 @@
-// name: AddTextureToWaitingList  // src: GUESS (confidence: low) (appends a pointer to the array at +798 under the lock at +7B0)
+// name: GRendererD3D1xImpl::QueueForRelease  // src: GUESS (confidence: medium) (texture and render target destructors hand their D3D objects to the renderer's locked list instead of releasing them)
 // Puts an object into the renderer's list at +798; other threads do the same, so the list has a lock.
 #include "gfx_array.h"
 

@@ -941,7 +941,7 @@ extern "C" void TESObjectREFR_SetEncounterZone(char* self, void* a2);  // 140300
 extern "C" void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void* self, void* a2);  // 1403ccde0
 extern "C" void* sub_140409c30(void* a1);
 extern "C" Struct_1404e6a50* TeleportPath_ctor(Struct_1404e6a50* self);
-extern "C" void sub_1405eb480(char* a1, long long a2);
+extern "C" void BSTEventSource_RegisterSink(char* a1, long long a2);  // 1405eb480
 extern "C" void Actor_SetAvoidanceDisabled();  // 140675350
 extern "C" int Actor_GetCurrentProcessType(Actor* self);  // 140675520
 extern "C" unsigned* Actor_GetActorHandle(char* obj, unsigned* out);  // 140687400
@@ -1084,7 +1084,7 @@ extern "C" unsigned int AIProcess_ComputeLastTimeProcessed(char* a);  // 1406e83
 extern "C" void AIProcess_ClearActionHeadtrackTarget(char* a, char* b);  // 1406fe7a0
 extern "C" unsigned int AIProcess_GetFurnitureMarkerID(char* a);  // 1407252c0
 extern "C" void AIProcess_SetMiddleHigh_CurrentFurnitureMarkerID_252e0(char* a, char* b);  // 1407252e0
-extern "C" char* sub_140725330(char* a);
+extern "C" char* AIProcess_GetFurnitureEntryPosition(char* a);  // 140725330
 extern "C" void AIProcess_SetFurnitureEntryPosition(char* a, char* b);  // 140725350
 extern "C" float AIProcess_GetFurnitureEntryAngle(char* a);  // 140725380
 extern "C" void AIProcess_SetMiddleHigh_CurrentFurnitureSubgraphID(char* a, float b);  // 1407253a0
@@ -1120,7 +1120,7 @@ extern "C" PlayerCharacter* DAT_143230778;
 extern "C" TES* DAT_1432303b8;
 extern "C" void EmptyFunction_3e920(void);  // 14173e920
 extern "C" NiNode* TESObjectCELL_Get3D(TESObjectCELL* cell);  // 1402be360
-extern "C" int* sub_140664910(int* rec);
+extern "C" int* MemoryLevelManager_ctor(int* rec);  // 140664910
 extern "C" char MemoryLevelManager_FreeReleasedObjects();  // 1406649c0
 extern "C" void MemoryLevelManager_BeginMemoryFree(char* self, char* out, char a3, char a4);  // 140664d80
 extern "C" void MemoryLevelManager_EndMemoryFree(void* a1, char* g);  // 140664e00
@@ -1217,7 +1217,7 @@ extern "C" void BipedAnim_RemoveBipedWeapon(void* p, int a);  // 14021a960
 extern "C" char* DAT_1431a5720;
 extern "C" void Actor_OnItemEquipped(Actor* a1, unsigned char a2);  // 14067e360
 extern "C" char DAT_143244a95;
-extern "C" void* sub_140228cb0(void* weapon);
+extern "C" void* InventoryEntryData_GetPoison(void* weapon);  // 140228cb0
 extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, s64 callback, unsigned char param_3, unsigned param_4, unsigned param_5, s64 param_6, ...);  // 1409625f0
 extern "C" char* PlayerCharacter_PoisonWeapon(char a1);  // 140749300
 extern "C" void* RTDynamicCast_a97da(void* obj, long, void* from, void* to, int);  // 1415a97da
@@ -1373,7 +1373,7 @@ extern "C" void Actor_RemovePickedUpObjectFromWorld(void** self, char p2);  // 1
 extern "C" void Actor_AdjustArrowsInQuiver(Actor* actor, char** root3D, char* quiver);  // 1406c8690
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void BSTEventSource_Event_SendEvent_6bd90(void* src, void* evt);  // 14076bd90
-extern "C" void* sub_14076ebb0();
+extern "C" void* ItemSteal_GetEventSource();  // 14076ebb0
 extern "C" void PlayerCharacter_AutoAmmo(TESObjectREFR* a);  // 140776d10
 extern "C" long long* ProcessLists_GetActorTargetinganObject(char* a1, unsigned a2, char* a3, char* a4);  // 14077e770
 extern "C" unsigned* ProcessLists_FindOwnerSellsObject(char* a1, unsigned* a2, TESObjectREFR* a3);  // 1407844b0
@@ -1404,7 +1404,7 @@ extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
 extern "C" void PlayerCharacter_AIControlledActivate(PlayerCharacter* self);  // 140760600
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" void Actor_Dismount_5db50(void* a, int b);  // 14075db50
-extern "C" void sub_140762c30(void);
+extern "C" void PlayerCharacter_CancelDragonLanding(void);  // 140762c30
 extern "C" void* TESAudio_GetNoActivationSound(void);  // 1405e9ae0
 extern "C" void UIUtils_PlayMenuSound_92170(BGSSoundDescriptorForm* p1);  // 140992170
 struct Node1402fa190;
@@ -1428,7 +1428,7 @@ struct RefGuard {
     }
 };
 }
-extern "C" void sub_14076a620(void* arr, bool flag);
+extern "C" void BSTSmallArray_NiPointer_bhkMouseSpringAction_4_Clear(void* arr, bool flag);  // 14076a620
 extern "C" void hkpEntity_Activate(void* p);  // 140b4aff0
 extern "C" void bhkWorld_UnlockForWrite(void* p);  // 14104fd00
 extern "C" void bhkWorld_LockForWrite(void* p);  // 14104fce0
@@ -1501,15 +1501,15 @@ extern "C" void* ExtraDataList_GetLight(void* self);  // 140164450
 extern "C" void* BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
 extern "C" void* BGSEquipSlot_GetRightHandSlot();  // 14038fa40
 extern "C" void ActorEquipManager_ToggleEquipItem(void* a, void* b, void* c, void* d, char e);  // 1406dd100
-extern "C" void sub_1405c9ab0(void* a, void* b);
+extern "C" void NiPointer_NiRefObject_assign_c9ab0(void* a, void* b);  // 1405c9ab0
 extern "C" void TESObjectLIGH_Update(void* a, void* b, TESObjectREFR* c, float d);  // 140274be0
 extern "C" void* DAT_1431a42f8;
 extern "C" char DAT_143275608[];
 struct S;
 extern "C" TESObjectWEAP* Actor_GetCurrentWeapon(char* self, bool b);  // 1406ca140
 extern "C" void PlayerCharacter_ShowStealthMeter(Actor* self, float scale);  // 140756950
-extern "C" void sub_14076d1d0(long long a1, long long a2);
-extern "C" S* sub_14076f420();
+extern "C" void BSTEventSource_WeaponAttack_Event_Notify(long long a1, long long a2);  // 14076d1d0
+extern "C" S* WeaponAttack_GetEventSource();  // 14076f420
 extern "C" unsigned long long CombatDialogueManager_StartDialogue_17110(unsigned long long param_1, long long* param_2, unsigned long long param_3, int param_4, int param_5, char param_6, long long* param_7);  // 140817110
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" char Actor_ProcessVATSAttack(char* self, int mode, bool flag, char* ptr, bool b);  // 1407756b0
@@ -1533,10 +1533,10 @@ struct BSStrLocal {
 };
 }
 extern "C" char* DAT_1432113e8;
-extern "C" unsigned int sub_1406d9250(char* a);
+extern "C" unsigned int Actor_GetCurrentVoiceState(char* a);  // 1406d9250
 extern "C" unsigned long long sub_1406d9270(char* a);
 extern "C" unsigned int Actor_GetCurrentShoutLevel(char* a);  // 1406d92f0
-extern "C" unsigned char sub_1407ae0c0(char* a);
+extern "C" unsigned char PlayerControls_IsShoutButtonHeld(char* a);  // 1407ae0c0
 extern "C" int TESShout_GetHighestUnlockedVariation(char* a);  // 140387df0
 extern "C" unsigned char Actor_AddShout(Actor* a, TESShout* b);  // 1406d4200
 extern "C" void BGSNewVoicePowerEvent_ctor(void* out, TESObjectREFR* a, void* b);  // 140530880
@@ -1545,7 +1545,7 @@ extern "C" unsigned DAT_1420b3a94;
 extern "C" void Actor_UnlockWord();  // 1406d43d0
 extern "C" char TESForm_SetUnlockedFlag(void* a, bool b);  // 1401e6190
 extern "C" void BSScatterTable_Insert_664b0(char* map, unsigned long long* key, int* value, char* inserted);  // 1407664b0
-extern "C" char* sub_14076e8e0();
+extern "C" char* Bounty_GetEventSource();  // 14076e8e0
 extern "C" void BSTEventSource_Dispatch_6b6d0(void* source, void* event);  // 14076b6d0
 namespace {
 struct Entry_140758e70 {
@@ -1573,14 +1573,14 @@ struct CrimeEvent {
 }
 typedef unsigned long long u64;
 typedef unsigned char u8;
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" u64 TES_ShowLoadingMenu(char freeze, void* arg, u8 arg3, char flag4);  // 1401a6540
 extern "C" void InventoryChanges_Redress(InventoryChanges* param_1, Actor* param_2);  // 140238290
 extern "C" long long sub_14023b540(long long a1, long long a2, long long a3);
 extern "C" char* sub_140530c90(char* a, char* b, char* c, char* d, unsigned int e);
 extern "C" void AIProcess_SetEndAlarm(char* a, unsigned char b);  // 1406eb4f0
 extern "C" bool UI_GetMenuOpen_69530(char* self, void* p2);  // 141169530
-extern "C" void* sub_14076e9d0(void);
+extern "C" void* DaysJailed_GetEventSource(void);  // 14076e9d0
 extern "C" void BSTEventSource_Event_SendEvent_6b910(void* self, float* v);  // 14076b910
 extern "C" void BSTEventSource_Event_SendEvent_6e430(char* self, float* v);  // 14076e430
 extern "C" void sub_14078e5a0(Struct_14073b010* self, unsigned b);
@@ -1603,7 +1603,7 @@ extern "C" bool ActorState_DoGetMoveModeBits(char* a, char* b);  // 1406e1530
 extern "C" void AIProcess_SetArrested(char* a, char* b);  // 1406fdd60
 extern "C" long long PlayerControls_DoAction(long long param_1, int param_2, unsigned param_3);  // 1407ae440
 extern "C" void BGSPayFine_ctor(void* out, TESObjectREFR* self, TESObjectREFR* r8, char* r9, int p5);  // 140530b80
-extern "C" BSTEventSource* sub_14076eac0();
+extern "C" BSTEventSource* FinePaid_GetEventSource();  // 14076eac0
 extern "C" void BSTEventSource_Event_SendEvent_6bb50(void* a, int* b);  // 14076bb50
 namespace {
 struct RefRelease_14075a660 {
@@ -1621,7 +1621,7 @@ struct RefRelease_14075a660 {
 extern "C" void sub_140530cb0(void*, void*, void*);
 extern "C" void* Actor_IsInCombatWithGuard(Actor*);  // 1406c9040
 extern "C" void TESFaction_SetPCAnEnemy(void*, bool);  // 1403b4b40
-extern "C" void* sub_14076eca0();
+extern "C" void* JailEscape_GetEventSource();  // 14076eca0
 extern "C" void BSTEventSource_SendEvent_6bfd0(void*, void*);  // 14076bfd0
 extern "C" void ProcessLists_MoveActorsToJailMarker(void*, int, void*, int);  // 140781620
 extern "C" char* DAT_1420af9c8;
@@ -1708,7 +1708,7 @@ extern "C" char* DAT_1433d40a0;
 extern "C" float DAT_1417f4248;
 extern "C" float DAT_14219e5f0;
 extern "C" void TESObjectCELL_TestObjectAgainstMultibounds(long long param_1, long long* param_2, char param_3, char param_4);  // 1402ca230
-extern "C" bool sub_140624d50(char* a);
+extern "C" bool BGSSaveLoadManager_HasMostRecentSaveGame(char* a);  // 140624d50
 extern "C" __int64 BGSSaveLoadManager_QueueSaveLoadTask(__int64 a1, unsigned int a2);  // 140625850
 extern "C" unsigned char Actor_DoesFly(char* a);  // 140673b40
 extern "C" void Actor_HandleFailedInteractionPackage(Actor* self);  // 1406d3ad0
@@ -1839,7 +1839,7 @@ inline void releaseRef(char* p) {
         ((NiRefObject*)(p + 0x20))->DeleteThis();
 }
 }
-extern "C" unsigned int sub_14068ab20(Actor* p1, void* p2);
+extern "C" unsigned int Actor_GetAmmoCount(Actor* p1, void* p2);  // 14068ab20
 extern "C" char Actor_AttachArrow(void* a, void* b);  // 1406c82d0
 extern "C" void* InventoryEntryData_GetWornExtra(InventoryEntryData* s, char flag);  // 140228e10
 extern "C" float DAT_14207b340;
@@ -2357,7 +2357,7 @@ char* PlayerCharacter::Construct() {
     *(void**)&this->skills = memBlock2 ? sub_14073b010(memBlock2) : nullptr;
 
     BSTEventSource_MenuOpenCloseEvent_RegisterSink(UI_pInstance + 8, &character->unk2B8);
-    sub_1405eb480(UI_pInstance + 0x60, (long long)&character->unk2C0);
+    BSTEventSource_RegisterSink(UI_pInstance + 0x60, (long long)&character->unk2C0);
     sub_140771060((char*)&ControlMap_pInstance->sinks, &character->unk2C8);
 
     this->actorDoingPlayerCommand = BSUntypedPointerHandle_16_10_hNull;
@@ -2433,7 +2433,7 @@ void PlayerCharacter::InitiateVampireFeedPackage(Actor* sourceActor /* src: GUES
     unsigned int sourceValue1 = AIProcess_GetFurnitureMarkerID((char*)sourceActor->currentProcess);  // src: GUESS (low)
     AIProcess_SetMiddleHigh_CurrentFurnitureMarkerID_252e0((char*)this->currentProcess, (char*)(uintptr_t)sourceValue1);
 
-    char* sourceData = sub_140725330((char*)sourceActor->currentProcess);  // src: GUESS (low)
+    char* sourceData = AIProcess_GetFurnitureEntryPosition((char*)sourceActor->currentProcess);  // src: GUESS (low)
     AIProcess_SetFurnitureEntryPosition((char*)this->currentProcess, sourceData);
 
     float sourceFloat = AIProcess_GetFurnitureEntryAngle((char*)sourceActor->currentProcess);  // src: GUESS (low)
@@ -2527,7 +2527,7 @@ long long PlayerCharacter::ClearCellsIfTargetNotLoaded(TESObjectCELL* target /* 
         if (PlayerCharacter_PositionPlayerExterior_guard > curCount) {
             crt_Init_thread_header(&PlayerCharacter_PositionPlayerExterior_guard);
             if (PlayerCharacter_PositionPlayerExterior_guard == -1) {
-                sub_140664910((int*)PlayerCharacter_PositionPlayerExterior_static_data);
+                MemoryLevelManager_ctor((int*)PlayerCharacter_PositionPlayerExterior_static_data);
                 crt_atexit(EmptyFunction_3e920);
                 crt_Init_thread_footer(&PlayerCharacter_PositionPlayerExterior_guard);
             }
@@ -2959,7 +2959,7 @@ void PlayerCharacter::CheckPoisonWeapon(long long poison) {
                     message = sPoisonUnableToPoison;
                     goto show;
                 }
-                if (sub_140228cb0(equippedWeapon) != nullptr) {
+                if (InventoryEntryData_GetPoison(equippedWeapon) != nullptr) {
                     message = sPoisonAlreadyPoisonedMessage;
                     goto show;
                 }
@@ -3337,7 +3337,7 @@ __forceinline void Steal(PlayerCharacter* self, TESObjectREFR* object, TESForm* 
     ExtraDataList_SetOwnership((char*)&object->extraList, owner);  // it stays stolen
     self->AddPlayerAddItemEvent((char*)base, (TESFaction*)owner, nullptr, 1);
     int event = count;
-    BSTEventSource_Event_SendEvent_6bd90(sub_14076ebb0(), &event);
+    BSTEventSource_Event_SendEvent_6bd90(ItemSteal_GetEventSource(), &event);
 }
 __forceinline void Take(PlayerCharacter* self, TESObjectREFR* object, TESForm* base) {
     ExtraDataList_RemoveOwnership((char*)&object->extraList);
@@ -3516,7 +3516,7 @@ char PlayerCharacter::ActivatePickRef() {
             g_PlayerCharacter_ActivatePickRef_float = fFlyingMountLandingRequestTimer_GENERAL;
             SendHUDMessage_ShowHUDMessage(sTESVDLC2FlyingMountCancelLandingMessage, nullptr, true);
             Actor_Dismount_5db50(g_pPlayer, refDelta + 0x16);
-            sub_140762c30();
+            PlayerCharacter_CancelDragonLanding();
         }
         if (prevRef) {
             char* refObj = (char*)&prevRef->unk20;  // src: GUESS (low)
@@ -3636,7 +3636,7 @@ unsigned PlayerCharacter::DestroyMouseSprings() {
             ++i;
         } while (i < (unsigned)this->grabSpringsSize);
     }
-    sub_14076a620(&this->grabSpring, true);
+    BSTSmallArray_NiPointer_bhkMouseSpringAction_4_Clear(&this->grabSpring, true);
     this->RemovePlayerAction(4, 0);
     this->grabType = (int)(long long)lastOwner;
     *(int*)&this->grabObjectWeight = (int)(long long)lastOwner;
@@ -3660,9 +3660,9 @@ unsigned PlayerCharacter::DestroyMouseSprings() {
     return allocScope.old;
 }
 
-// sub_140754640  name: Menu::SetSelectedIndex  // src: GUESS (confidence: low) (range-checks index against a bool-derived bound, then stores it at this+0xB08)
+// sub_140754640  name: PlayerCharacter::SetDifficultyLevel  // src: GUESS (confidence: high) (range-checks and stores difficulty; every caller passes iDifficulty_GamePlay)
 // sub_140754640: if 0 <= a2 <= (bool)sub_140223650() + 4, store a2 at this+0xB08
-void PlayerCharacter::SetSelectedIndex(int index /* src: GUESS (medium) */) {
+void PlayerCharacter::SetDifficultyLevel(int index /* src: GUESS (medium) */) {
     SKD_FN(140754640);
     // Accept only indices in [0, sub_140223650() + 4]; the stored value is the index.
     if (index >= 0 && index <= (int)sub_140223650() + 4)
@@ -3796,7 +3796,7 @@ void PlayerCharacter::UpdateRefLight_140754de0() {
                                     }
                                     listOwner = this->firstPersonLight;
                                 }
-                                sub_1405c9ab0(list, listOwner->light);
+                                NiPointer_NiRefObject_assign_c9ab0(list, listOwner->light);
                             LABEL_24:
                                 TESObjectLIGH_Update(slotRef->object, list, this, -1.0f);
                                 continue;
@@ -3845,8 +3845,8 @@ char PlayerCharacter::OnPlayerAction(int opcode /* src: GUESS (low) */, TESActio
                 hasTargetAnim = BSFixedString_length((char* const*)&actionData->targetAnimEvent);
                 this->ProcessVATSAttack(0, hasTargetAnim != 0, targetRefB, 0);
                 weaponAsInt = weapon;
-                stateHolder = sub_14076f420();
-                sub_14076d1d0((long long)stateHolder, (long long)&weaponAsInt);
+                stateHolder = WeaponAttack_GetEventSource();
+                BSTEventSource_WeaponAttack_Event_Notify((long long)stateHolder, (long long)&weaponAsInt);
             }
         }
         break;
@@ -4038,8 +4038,8 @@ int32_t PlayerCharacter::GetCurrentShoutLevel() {
     if (((Struct_1407580c0_DAT_1432113e8*)g_MainInitializeAfterDataLoad_ptr)->unk30 != nullptr)
         return Actor_GetCurrentShoutLevel((char*)this);
 
-    if (!sub_1407ae0c0(PlayerControls_pInstance)) {
-        unsigned int state = sub_1406d9250((char*)this);  // src: GUESS (low)
+    if (!PlayerControls_IsShoutButtonHeld(PlayerControls_pInstance)) {
+        unsigned int state = Actor_GetCurrentVoiceState((char*)this);  // src: GUESS (low)
         if (state == 2)
             return 0;
         if (state == 3)
@@ -4153,7 +4153,7 @@ void PlayerCharacter::SetCrimeGoldValue(TESFaction* faction /* src: GUESS (high)
     ev.faction = (unsigned long long)faction;
     ev.now = violentGold + nonViolentGold;
     ev.before = before;
-    BSTEventSource_Dispatch_6b6d0(sub_14076e8e0(), &ev);
+    BSTEventSource_Dispatch_6b6d0(Bounty_GetEventSource(), &ev);
 }
 
 // sub_140758fb0  name: PlayerCharacter::ModCrimeGoldValue  // src: COMMONLIB (vtable slot 0xb6: virtual void ModCrimeGoldValue(TESFaction* a_faction, bool a_violent, std::int32_t a_amount))
@@ -4235,7 +4235,7 @@ void PlayerCharacter::RemoveCrimeGoldValue(TESFaction* faction /* src: GUESS (hi
     ev.faction = (unsigned long long)faction;
     ev.newTotal = violentGold + v1;
     ev.oldTotal = oldTotal;
-    BSTEventSource_Dispatch_6b6d0(sub_14076e8e0(), &ev);
+    BSTEventSource_Dispatch_6b6d0(Bounty_GetEventSource(), &ev);
 }
 
 // sub_140759270  name: PlayerCharacter::GetViolentCrimeGoldValue  // src: COMMONLIB (vtable slot 0x12b: virtual std::uint32_t GetViolentCrimeGoldValue(const TESFaction* a_faction) const)
@@ -4326,7 +4326,7 @@ L7:
     goldPair.q[0] = (unsigned long long)faction;
     goldPair.d[2] = 0;
     goldPair.d[3] = storedLow + storedHigh;
-    BSTEventSource* ctx = (BSTEventSource*)sub_14076e8e0();  // src: GUESS (low) (context passed to final call)
+    BSTEventSource* ctx = (BSTEventSource*)Bounty_GetEventSource();  // src: GUESS (low) (context passed to final call)
     return ((unsigned long long (*)(void* obj, void* arg))BSTEventSource_Dispatch_6b6d0)(ctx, &goldPair);
 }
 
@@ -4361,7 +4361,7 @@ void PlayerCharacter::ServePrisonTime() {
         slf_v27_t1& endTime = *reinterpret_cast<slf_v27_t1*>(slf_v27 + 0x0 + 0x4);
         static_assert(sizeof(slf_v27_t1) <= 0x4, "splitlocal_fix: endTime overruns its retail slot");
         *(unsigned*)&startTime = this->jailSentence;
-        Opaque_14075a390_uiData* uiData = (Opaque_14075a390_uiData*)sub_14076e9d0();  // src: GUESS (low) (UI data singleton)
+        Opaque_14075a390_uiData* uiData = (Opaque_14075a390_uiData*)DaysJailed_GetEventSource();  // src: GUESS (low) (UI data singleton)
         BSTEventSource_Event_SendEvent_6b910(uiData, &startTime);
         int hoursLeft = 0x18 * this->jailSentence;  // src: GUESS (medium) (days * 24)
         if (bSaveOnWait != 0)
@@ -4392,10 +4392,10 @@ void PlayerCharacter::ServePrisonTime() {
         *(int*)&sky2->flags |= 0x20;
         TESObjectREFR* actorProcess = (TESObjectREFR*)*(char**)((char*)*(long long*)&this->currentPrisonFaction + 0x78);  // src: GUESS (low) (field at +0x78)
         if (actorProcess) {
-            InventoryChanges* ownerInventory = (InventoryChanges*)ExtraDataList_GetSeedIndex(&actorProcess->extraList);  // src: GUESS (low) (sub-object at +0x70)
+            InventoryChanges* ownerInventory = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&actorProcess->extraList);  // src: GUESS (low) (sub-object at +0x70)
             if (ownerInventory) {
                 sub_14023b540((long long)ownerInventory, (long long)actorProcess, (long long)g_pPlayer);
-                InventoryChanges* playerInventory = (InventoryChanges*)ExtraDataList_GetSeedIndex(&this->extraList);  // src: GUESS (low) (sub-object at a1+0x70)
+                InventoryChanges* playerInventory = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&this->extraList);  // src: GUESS (low) (sub-object at a1+0x70)
                 InventoryChanges_Redress(playerInventory, this);
             }
         }
@@ -4436,7 +4436,7 @@ void PlayerCharacter::PayFine(TESFaction* faction, bool goToJail /* src: GUESS (
     BGSStoryEventManager* eventManager = (BGSStoryEventManager*)BGSStoryEventManager_func();  // src: GUESS (medium) callee is BGSStoryEventManager::func
     eventManager->AddEvent_Impl(BGSPayFine_uiIndex, out);
     int crimeGoldArg = crimeGold;  // src: GUESS (low)
-    BSTEventSource* fineRecordTable = sub_14076eac0();  // src: GUESS (medium) callee is GetFineRecordTable
+    BSTEventSource* fineRecordTable = FinePaid_GetEventSource();  // src: GUESS (medium) callee is GetFineRecordTable
     BSTEventSource_Event_SendEvent_6bb50(fineRecordTable, &crimeGoldArg);
     unsigned newCrimeGold = this->GetCrimeGoldValue(faction);  // src: GUESS (medium)
     Actor_PayGoldToActor(this, 0, newCrimeGold);
@@ -4446,7 +4446,7 @@ void PlayerCharacter::PayFine(TESFaction* faction, bool goToJail /* src: GUESS (
     this->SetSneaking(0);
     this->ResetAIProcessFlags();
     if (removeStolenItems) {
-        InventoryChanges* inventoryOwner = (InventoryChanges*)ExtraDataList_GetSeedIndex(&this->extraList);  // src: GUESS (medium) callee is GetInventoryOwnerRef
+        InventoryChanges* inventoryOwner = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&this->extraList);  // src: GUESS (medium) callee is GetInventoryOwnerRef
         TESObjectREFR* stolenItemList = (TESObjectREFR*)*(char**)((char*)this->currentPrisonFaction + 0x70);  // src: GUESS (low)
         if (stolenItemList)
             inventoryOwner->RemoveStolenItems(g_pPlayer, stolenItemList, 0, 1, 0);
@@ -4492,7 +4492,7 @@ void PlayerCharacter::SetEscaping(unsigned char escapingFlag /* src: GUESS (medi
             this->currentPrisonFaction = nullptr;
             this->jailSentence = 0;
             char outBuf[8];  // src: GUESS (low)
-            BSTEventSource_SendEvent_6bfd0(sub_14076eca0(), outBuf);
+            BSTEventSource_SendEvent_6bfd0(JailEscape_GetEventSource(), outBuf);
             ProcessLists_MoveActorsToJailMarker(ProcessLists_pInstance, 0, savedPtr, 0);
         }
         *(unsigned char*)&this->playerFlags.escaping &= 0xbf;
@@ -4525,8 +4525,8 @@ long long PlayerCharacter::WeaponSwingCallBack_14075ac60() {
         else
             CombatDialogueManager_StartDialogue_17110(pCombatDialogueManager, (long long*)this, 0, 3, 0x1a, 0, 0);
         TESObjectWEAP* recordHandleCopy = recordHandle;  // src: GUESS (low)
-        S* manager = sub_14076f420();  // src: GUESS (low)
-        sub_14076d1d0((long long)manager, (long long)&recordHandleCopy);
+        S* manager = WeaponAttack_GetEventSource();  // src: GUESS (low)
+        BSTEventSource_WeaponAttack_Event_Notify((long long)manager, (long long)&recordHandleCopy);
         return 0;
     }
     return (long long)record;
@@ -4955,6 +4955,7 @@ void PlayerCharacter::PositionPlayer(float* place /* src: GUESS (high) */, float
 
 // sub_1407600f0  name: PlayerCharacter::UpdateWhenAIControlledOrDead  // src: FO4_PDB (order: between 14075e410 and 140760b50; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 1865, here 1275)
 // sub_1407600f0: player character update tick (sneak/detection/timers/fade)
+// sub_140624d50  name: BGSSaveLoadManager::HasMostRecentSaveGame  // src: GUESS (confidence: high) (tests the save name at 248; callers then queue the load-most-recent task or reset the game)
 void PlayerCharacter::UpdateWhenAIControlledOrDead(float dt /* src: GUESS (high) */) {
     SKD_FN(1407600f0);
     PlayerCharacter* const self_ = this;
@@ -5040,7 +5041,7 @@ void PlayerCharacter::UpdateWhenAIControlledOrDead(float dt /* src: GUESS (high)
             if (nextTimer < 0.0f) {
                 Setting_fPlayerDeathReloadTime = kFloat_Neg1;
                 SubtitleManager_KillSubtitles(SubtitleManager_pInstance);
-                if (sub_140624d50(pSaveLoadManager)) {
+                if (BGSSaveLoadManager_HasMostRecentSaveGame(pSaveLoadManager)) {
                     BGSSaveLoadManager_QueueSaveLoadTask((__int64)pSaveLoadManager, 0xD0000100u);
                 } else {
                     *(unsigned char*)&appMain->resetGame = 1;
@@ -5049,9 +5050,9 @@ void PlayerCharacter::UpdateWhenAIControlledOrDead(float dt /* src: GUESS (high)
         }
     } else if (stateMask == 0x400000 && !bShowDeathMessage) {
         this->DetachCharController();
-        if (sub_140624d50(pSaveLoadManager)) {
+        if (BGSSaveLoadManager_HasMostRecentSaveGame(pSaveLoadManager)) {
             MessageBoxMenu_Create_625f0(sMiscPlayerDeadMessage, (long long)&sub_1407544b0, 1, 0x19, 4, sMiscPlayerDeadLoadOption, sMiscPlayerDeadMenuOption, 0LL);
-        } else if (!sub_140624d50(pSaveLoadManager)) {
+        } else if (!BGSSaveLoadManager_HasMostRecentSaveGame(pSaveLoadManager)) {
             *(unsigned char*)&appMain->resetGame = 1;
         }
         bShowDeathMessage = 1;
@@ -5739,7 +5740,7 @@ void PlayerCharacter::AttachArrow(void* /*biped*/) {
     char* label;  // src: GUESS (low)
     unsigned int length;  // src: GUESS (low)
     if (process) {
-        unsigned int procValue = sub_14068ab20(this, process->object);  // src: GUESS (low)
+        unsigned int procValue = Actor_GetAmmoCount(this, process->object);  // src: GUESS (low)
         InventoryEntryData_SetCountDelta((char*)processObj, procValue);
         label = ((ItemChange*)processObj)->GetDisplayFullName();
         length = InventoryEntryData_GetCountDelta((char*)processObj);

@@ -7,7 +7,7 @@
 
 extern "C" msvc::SharedPointer* bnet_unknown_GetShared(const bnet::SharedOperation* self, msvc::SharedPointer* session);  // 141305a60: one more share of the session
 // Makes an operation that sends a request with the retry rules of the settings. It takes the request over.
-extern "C" bnet::OwnedPointer* sub_1413e55a0(bnet::OwnedPointer* result, bnet::OwnedPointer* request, void* unk);
+extern "C" bnet::OwnedPointer* bnet_MakeHttpTask(bnet::OwnedPointer* result, bnet::OwnedPointer* request, void* unk);  // 1413e55a0
 
 namespace bnet {
 
@@ -29,7 +29,7 @@ template <class Add> __forceinline void AddRequest(void* request, void (*deleteR
     owner.object = request;
     owner.deleter = deleteRequest;
     TemporaryPointer step;
-    sub_1413e55a0(&step, &owner, nullptr);
+    bnet_MakeHttpTask(&step, &owner, nullptr);
     OwnedPointer handed = step;
     step = {};
     add(&handed);

@@ -10,7 +10,7 @@
 extern "C" void GFxTextFormat_dtor(char* self);  // 140d403b0
 extern "C" long long GFxTextParagraph_TextBuffer_CreatePosition(long long* a, long long ctx, long long idx, long long n);  // 140e3df90
 extern "C" void GRangeDataArray_GPtr_GArrayLH_GRangeData_2_GArrayDefaultPolicy_ExpandRange(char* self, long long pos, long long delta);  // 140e3e690
-extern "C" void sub_140e45670(char* self, void* ctx);
+extern "C" void GRangeDataArray_SetRange(char* self, void* ctx);  // 140e45670
 extern "C" void GFxTextParagraph_SetTermNullFormat(GFxTextParagraph* self);  // 140e45d40
 extern "C" void* crt_memcpy(void* d, const void* s, unsigned long long n);  // 1415a97ec
 extern "C" GMemoryHeap* DAT_143275ae0;
@@ -53,7 +53,7 @@ extern "C" void sub_140e43020(GFxTextParagraph* table /* src: GUESS (medium) */,
                     c.a = index;
                     c.n = len;
                     c.p = refOut;
-                    sub_140e45670((char*)&table->FormatInfo, &c);
+                    GRangeDataArray_SetRange((char*)&table->FormatInfo, &c);
                     int* cur = c.p;  // src: GUESS (medium)
                     if (cur) {
                         if ((*cur)-- == 1) {

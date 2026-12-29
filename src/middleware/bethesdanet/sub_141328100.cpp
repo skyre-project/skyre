@@ -20,7 +20,7 @@ extern "C" msvc::SharedPointer* bnet_User_GetSession_Locked_05930(void* session,
 extern "C" bool bnet_Session_HasText18_Locked(void* user);  // 141308e30: is signed in
 extern "C" void* bnet_Session_GetText_Locked_08c10(void* user);  // 141308c10: the token
 extern "C" void* bnet_User_GetText_Locked_051c0(void* session);  // 1413051c0
-extern "C" void* sub_141305620(void* session);
+extern "C" void* bnet_User_GetPersistentUuid(void* session);  // 141305620
 extern "C" void* bnet_SessionRequest_ctor_811a0(bnet::Request* self, void* unk08, void* unused, void* unk10, void* unusedToo, void* unk20, int kind,
                                                 void* sessionValue, void* sessionName, void* token, bnet::OwnedPointer* callback);  // the base class's constructor
 
@@ -42,7 +42,7 @@ extern "C" bnet::Request* sub_141328100(bnet::Request* self /* src: GUESS (high)
         }
         void* client = session->object;
         void* sessionName = bnet_User_GetText_Locked_051c0(client);
-        void* sessionValue = sub_141305620(client);
+        void* sessionValue = bnet_User_GetPersistentUuid(client);
         bnet_SessionRequest_ctor_811a0(self, parameters->unk08, nullptr, parameters->unk10, nullptr, parameters->unk20, 0, sessionValue, sessionName, token, callback);
         if (hasSignedInUser && signedInUser.count)
             signedInUser.count->Release();

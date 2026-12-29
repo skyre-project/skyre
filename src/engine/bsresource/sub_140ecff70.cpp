@@ -5,7 +5,7 @@
 
 // Opaque_140ecff70_trav: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ecff70_trav;
-extern "C" char* sub_140ec7e70(void*);
+extern "C" char* BSResource_ScopedTableAccess_ctor(void*);  // 140ec7e70
 extern "C" void sub_140ec7ee0(void*);
 extern "C" void* BSResource_EntryDB_GetSingleton();  // 140ed2f00
 extern "C" void sub_140ed08e0(void*, void*);
@@ -43,7 +43,7 @@ struct Trav {
     void* e;
     Trav(void* aa) {
         vt = (void**)vtbl_141a44e48;
-        sub_140ec7e70(sub);
+        BSResource_ScopedTableAccess_ctor(sub);
         a = aa;
         b = 0;
         c = 0;

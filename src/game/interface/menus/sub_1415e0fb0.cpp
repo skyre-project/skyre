@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1415e0fb0_records) == 0x18, "Struct_1415e0fb0_record
 }
 struct Vec;
 extern "C" char* vector_Emplace_reallocate_1de30(void* v, MarketplaceContent* where, MarketplaceContent* val);  // 14011de30
-extern "C" char* sub_14011e4b0(MarketplaceContent* self, const char* src);
+extern "C" char* MarketplaceContent_ctor(MarketplaceContent* self, const char* src);  // 14011e4b0
 extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self) noexcept;  // 1415bdb80
 extern "C" unsigned int DAT_14369adf8;
 extern "C" char* DAT_14369ade8;
@@ -37,7 +37,7 @@ extern "C" void sub_1415e0fb0(Struct_1415e0fb0_records* records /* src: GUESS (m
             if ((char*)records->unk10 == tail) {
                 vector_Emplace_reallocate_1de30(records, (MarketplaceContent*)tail, (MarketplaceContent*)entry);
             } else {
-                sub_14011e4b0((MarketplaceContent*)tail, entry);
+                MarketplaceContent_ctor((MarketplaceContent*)tail, entry);
                 *(char**)&records->unk08 += 0x170;
             }
         }

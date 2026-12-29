@@ -11,12 +11,12 @@ struct Struct_1402426d0_slot {
 static_assert(sizeof(Struct_1402426d0_slot) == 0x8, "Struct_1402426d0_slot layout");
 }
 
-extern "C" void* sub_140245630(void* s, unsigned int flags);
+extern "C" void* LipSynchAnim_dtor(void* s, unsigned int flags);  // 140245630
 
 // Release the object held in the slot, then clear the slot.
 extern "C" void sub_1402426d0(Struct_1402426d0_slot* slot /* src: GUESS (medium) */) {
     Struct_140243af0* obj = (Struct_140243af0*)(slot->unk00);  // src: GUESS (medium)
     if (obj)
-        sub_140245630(obj, 1);
+        LipSynchAnim_dtor(obj, 1);
     slot->unk00 = 0;
 }

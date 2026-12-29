@@ -78,7 +78,7 @@ struct ByteSpan {  // src: SHAPE
 
 }  // namespace
 
-extern "C" bool sub_14147b3c0(void* socket);  // the socket is closed
+extern "C" bool bnet_SocketHolder_IsClosed(void* socket);  // 14147b3c0: the socket is closed
 extern "C" void bnet_SecureSocket_ReportError_Send(SendOperation* self, long long error, const char* message);  // 141486990: ends the operation with an error
 extern "C" void FixedVector_resize_6e500(Bytes* self, size_t size);  // 14146e500: FixedVector::resize
 extern "C" int crt_memcpy_s_87880(void* to, size_t room, const void* from, size_t size);  // 141487880: memcpy_s
@@ -135,7 +135,7 @@ extern "C" void sub_141486f70(SendOperation* self) {
             self->vtbl->OnFinished((bnet::Operation*)self);
         return;
     }
-    if (sub_14147b3c0(self->socket)) {
+    if (bnet_SocketHolder_IsClosed(self->socket)) {
         bnet_SecureSocket_ReportError_Send(self, kSocketClosed, "Socket terminated during send ");
         return;
     }

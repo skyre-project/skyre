@@ -36,9 +36,9 @@ struct Tmp {
 }
 extern "C" char DAT_141b58020[];
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710: BSString::Set
-extern "C" unsigned long long sub_1415e2cc0(void* self);
+extern "C" unsigned long long FindMarketplaceItem_e2cc0(void* self);  // 1415e2cc0
 extern "C" void UI_detailsPage_OnItemChanged(void* detailsPage /* src: GUESS (low) */, void* item /* src: GUESS (low) */);  // 1415c9d80
-extern "C" void sub_1415f2070(UI_Button3* button /* src: GUESS (low) */, char flag /* src: GUESS (low) */);  // UI_Button3::SetComponentMode
+extern "C" void UI_Button3_SetHighlighted(UI_Button3* button /* src: GUESS (low) */, char flag /* src: GUESS (low) */);  // 1415f2070: UI_Button3::SetComponentMode
 extern "C" void UI_detailsPage_SetItem(void* detailsPage /* src: GUESS (low) */, void* item /* src: GUESS (low) */);  // 1415cad60: UI_detailsPage::SetItem
 
 extern "C" void sub_1415c9cc0(Struct_1415c9cc0_self* self /* src: GUESS (medium) */, Opaque_1415c9cc0_ctx* ctx /* src: GUESS (low) */, char**** nameSrc /* src: GUESS (low) */, int mode /* src: GUESS (low) */) {
@@ -50,10 +50,10 @@ extern "C" void sub_1415c9cc0(Struct_1415c9cc0_self* self /* src: GUESS (medium)
         if (***nameSrc)
             name = ***nameSrc;
         BSString_Set_0d710(&nameBuf, name, 0);
-        Struct_1415cad60* found = (Struct_1415cad60*)sub_1415e2cc0(&nameBuf);  // src: GUESS (medium)
+        Struct_1415cad60* found = (Struct_1415cad60*)FindMarketplaceItem_e2cc0(&nameBuf);  // src: GUESS (medium)
         if (found) {
             UI_detailsPage_OnItemChanged(self, found);
-            sub_1415f2070((UI_Button3*)((Struct_1415c9cc0_unk70*)self->unk70)->unk08, 1);
+            UI_Button3_SetHighlighted((UI_Button3*)((Struct_1415c9cc0_unk70*)self->unk70)->unk08, 1);
             Struct_1415c9cc0* cached = (Struct_1415c9cc0*)self->unk68;  // src: GUESS (medium)
             ((char*)self)[0x20a] = 1;
             if (cached) {

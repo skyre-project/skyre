@@ -75,7 +75,7 @@ struct BGSSaveLoadGame {
     SKD_METHOD void QueueInitPackageLocations(TESObjectREFR* ref /* src: GUESS (medium) */); // sub_14061a410
     SKD_METHOD void CancelInitPackageLocations(TESForm* form /* src: GUESS (high) */); // sub_14061a4a0
     SKD_METHOD void PerformQueuedInitPackageLocations(); // sub_14061a590
-    SKD_METHOD unsigned char CopyFromReference(TESObjectREFR* target /* src: GUESS (low) */); // sub_1406160b0
+    SKD_METHOD unsigned char LoadForm_160b0(TESObjectREFR* target /* src: GUESS (low) */); // sub_1406160b0
     SKD_METHOD bool ShutdownCellItemVisitor(TESForm* item, void* passthru__p); // sub_140616de0
     SKD_METHOD void* GetChangeFlags(void* out__p, void* src__p); // sub_140616e00
     SKD_METHOD bool ShouldRemoveChanges(const uint32_t* form /* src: GUESS (medium) */); // sub_140616e30

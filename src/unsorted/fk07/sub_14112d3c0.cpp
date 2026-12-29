@@ -1,4 +1,4 @@
-// name: fk07_ComputeClampedRemaining  // src: GUESS (confidence: low) (returns a2->+0x24 minus max0, a3->+0x8 - 8, clamped; no class context)
+// name: hkpMoppDefaultAssembler::calcRescaleBits  // src: LE_MAP (matched by reading the code, confidence: high: the bits by which a node can be rescaled, limited to the free ones)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14112d3c0: computes clamped difference between a2->+0x24 and max(0, a3->+0x8 - 8)
 #include <stdint.h>

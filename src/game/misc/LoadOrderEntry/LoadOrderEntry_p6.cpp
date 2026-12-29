@@ -53,7 +53,7 @@ __forceinline void SetAlpha(UI_Text* text, unsigned char alpha) {
 }
 
 }
-extern "C" void sub_141600640(void* unused1, UI_Text3* text, void* unused2, int size);
+extern "C" void LoadOrderEntry_SetupText(void* unused1, UI_Text3* text, void* unused2, int size);  // 141600640
 
 // sub_141620170  name: LoadOrderEntry::MakeTexts  // src: GUESS (confidence: medium) (the constructors of the load order rows call it first, sub_141620590 among them)
 // sub_141620170: makes the parts of a row of the load order box: keeps a reference to the texture of the highlight picture, makes the
@@ -72,10 +72,10 @@ void LoadOrderEntry::MakeTexts() {
     row->unk60 = ui::NewText((UI_element*)row, "");
     row->unk68 = ui::NewText((UI_element*)row, "");
     row->unk70 = ui::NewText((UI_element*)row, "");
-    sub_141600640(nullptr, row->unk58, nullptr, 0x4B);
-    sub_141600640(nullptr, row->unk60, nullptr, 0x3B);
-    sub_141600640(nullptr, row->unk68, nullptr, 0x30);
-    sub_141600640(nullptr, row->unk70, nullptr, 0x35);
+    LoadOrderEntry_SetupText(nullptr, row->unk58, nullptr, 0x4B);
+    LoadOrderEntry_SetupText(nullptr, row->unk60, nullptr, 0x3B);
+    LoadOrderEntry_SetupText(nullptr, row->unk68, nullptr, 0x30);
+    LoadOrderEntry_SetupText(nullptr, row->unk70, nullptr, 0x35);
     row->unk50 = kKind_3;
     SetAlpha(row->unk58, kHalfAlpha);
     SetAlpha(row->unk60, kHalfAlpha);

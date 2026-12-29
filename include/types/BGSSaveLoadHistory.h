@@ -14,8 +14,8 @@ struct BGSSaveLoadHistory {
     SKD_METHOD void Load(char* src /* src: GUESS (high) */); // sub_14061fc60
     SKD_METHOD void Rewind(unsigned int idx /* src: GUESS (medium) */); // sub_14061fd90
     SKD_METHOD unsigned int AddHistory(clib::BSTArray<void>* apHistory /* name src: FO4_PDB */); // sub_14061fe80
-    SKD_METHOD int AppendFormatted(const char* fmt /* src: GUESS (high) */, ...); // sub_14061f980
+    SKD_METHOD int AddNote(const char* fmt /* src: GUESS (high) */, ...); // sub_14061f980
     SKD_METHOD void SwapEntries(void* a2__p);           // sub_14061fef0
     SKD_METHOD void Destruct_140620040();               // sub_140620040
-    SKD_METHOD long long ReleasePointerArray();         // sub_14061f7c0
+    SKD_METHOD long long dtor();         // sub_14061f7c0
 };

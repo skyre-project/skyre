@@ -32,21 +32,21 @@ struct IAllocatorFunctor {
     void* vtbl;
     void* alloc;
 };
-extern "C" unsigned sub_1407a2010(unsigned* a1, char* a2);
-extern "C" unsigned sub_1407a20d0(unsigned* a1, void* const* a2);
-extern "C" void* MovementHandlerAgentDirectControl_GetAgentType_a2b00(void);
-extern "C" char* BSTArrayBase_ctor(char* a);
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* a);
-extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);
-extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);
-extern "C" float BSFixedString_Release(void* a);
-extern "C" void* MovementPathManagerArbiter_GetStaticName(void);
-extern "C" bool BSPathingStreamSimpleBufferWrite_DoWrite_ebaf0(char* a1, char** a2);
-extern "C" void* MovementPostUpdateArbiter_GetArbiterType_1b970(void);
-extern "C" MovementHandlerArbiter* MovementHandlerArbiter_GetSingleton();
-extern "C" void* MovementPlannerArbiter_GetSingleton(void);
-extern "C" void* MovementTweenerArbiter_GetSingleton();
+extern "C" unsigned BSTArray_Add_a2010(unsigned* a1, char* a2);  // 1407a2010
+extern "C" unsigned BSTArray_Add_a20d0(unsigned* a1, void* const* a2);  // 1407a20d0
+extern "C" void* MovementHandlerAgentDirectControl_GetAgentType_a2b00(void);  // 1407a2b00
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
+extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
+extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
+extern "C" float BSFixedString_Release(void* a);  // 140eb1100
+extern "C" void* MovementPathManagerArbiter_GetStaticName(void);  // 1411d34e0
+extern "C" bool BSPathingStreamSimpleBufferWrite_DoWrite_ebaf0(char* a1, char** a2);  // 1411ebaf0
+extern "C" void* MovementPostUpdateArbiter_GetArbiterType_1b970(void);  // 14121b970
+extern "C" MovementHandlerArbiter* MovementHandlerArbiter_GetSingleton();  // 141223840
+extern "C" void* MovementPlannerArbiter_GetSingleton(void);  // 141224a00
+extern "C" void* MovementTweenerArbiter_GetSingleton();  // 141230c40
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_141835d38[];
 extern "C" char vtbl_14192fac8[];
@@ -174,32 +174,32 @@ unsigned* MovementMessageRegistry::Construct_14079de50() {
 
     {
         Entry* e = new (&tmp.entry) Entry((void* const*)MovementPathManagerArbiter_GetStaticName(), &MovementManager_CurrentMovementStateInterfaceName, str_Empty_6, 4);
-        sub_1407a2010(table, (char*)e);  // src: GUESS (low)
+        BSTArray_Add_a2010(table, (char*)e);  // src: GUESS (low)
         e->~Entry();
     }
     {
         Entry* e = new (&tmp.entry) Entry((void* const*)MovementPlannerArbiter_GetSingleton(), &MovementManager_CurrentMovementStateInterfaceName, str_Empty_6, 4);
-        sub_1407a2010(table, (char*)e);  // src: GUESS (low)
+        BSTArray_Add_a2010(table, (char*)e);  // src: GUESS (low)
         e->~Entry();
     }
     {
         Entry* e = new (&tmp.entry) Entry((void* const*)MovementHandlerArbiter_GetSingleton(), &MovementManager_CurrentMovementStateInterfaceName, buf, 0x100);
-        sub_1407a2010(table, (char*)e);  // src: GUESS (low)
+        BSTArray_Add_a2010(table, (char*)e);  // src: GUESS (low)
         e->~Entry();
     }
     {
         Entry* e = new (&tmp.entry) Entry((void* const*)MovementTweenerArbiter_GetSingleton(), &MovementManager_CurrentMovementStateInterfaceName, str_Empty_6, 4);
-        sub_1407a2010(table, (char*)e);  // src: GUESS (low)
+        BSTArray_Add_a2010(table, (char*)e);  // src: GUESS (low)
         e->~Entry();
     }
     {
         Entry* e = new (&tmp.entry) Entry((void* const*)MovementPostUpdateArbiter_GetArbiterType_1b970(), &MovementManager_CurrentMovementStateInterfaceName, str_Empty_6, 4);
-        sub_1407a2010(table, (char*)e);  // src: GUESS (low)
+        BSTArray_Add_a2010(table, (char*)e);  // src: GUESS (low)
         e->~Entry();
     }
     {
         Entry* e = new (&tmp.entry) Entry((void* const*)MovementHandlerAgentDirectControl_GetAgentType_a2b00(), &MovementManager_CurrentMovementStateInterfaceName, str_Empty_6, 4);
-        sub_1407a20d0(&subArr->unk00, (void* const*)e);
+        BSTArray_Add_a20d0(&subArr->unk00, (void* const*)e);
         e->~Entry();
     }
 

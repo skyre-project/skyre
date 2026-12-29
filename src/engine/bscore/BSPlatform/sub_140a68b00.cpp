@@ -15,9 +15,9 @@ struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
 extern "C" int* BSPlatform_ContentId_assign(int* dst, int* src);  // 14058ef50
-extern "C" void* sub_1406041b0(void* a1, const char* a2);
+extern "C" void* GetCreationClubContentId(void* a1, const char* a2);  // 1406041b0
 extern "C" bool sub_140a6d1e0(void* a1, void* a2, unsigned int* a3);
-extern "C" Rec* sub_140ce7930(Rec* self, int id, void* a3, void* a4);
+extern "C" Rec* BSPlatform_ContentVersion_ctor(Rec* self, int id, void* a3, void* a4);  // 140ce7930
 extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
@@ -42,7 +42,7 @@ struct PairG {
 
 struct StrG {
     char d[0x18];
-    StrG() { sub_140ce7930((Rec*)d, 0, nullptr, nullptr); }
+    StrG() { BSPlatform_ContentVersion_ctor((Rec*)d, 0, nullptr, nullptr); }
     ~StrG() { FreeBlockAndNull_Member08(d); }
 };
 }
@@ -78,7 +78,7 @@ extern "C" bool sub_140a68b00(char* ctx /* src: GUESS (medium) */, const char* n
         }
     }
 
-    found = (int*)sub_1406041b0(recBuf, name);
+    found = (int*)GetCreationClubContentId(recBuf, name);
     BSPlatform_ContentId_assign(out, found);
     BSPlatform_ContentId_dtor(recBuf);
     ret = BSPlatform_ContentId_ContentId_Copy((Rec*)recBuf, (const Rec*)out);

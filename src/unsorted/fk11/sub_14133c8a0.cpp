@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_14133c8a0_ctx) == 0x8, "Struct_14133c8a0_ctx layout"
 extern "C" void std_shared_ptr_dtor_84e80(void* self);  // 141284e80
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" void sub_1412b71c0();
-extern "C" long long sub_1412e6950(void* a1, long long a2, void* a3, void* a4);
+extern "C" long long bnet_Mods_SearchPlayerContent(void* a1, long long a2, void* a3, void* a4);  // 1412e6950
 extern "C" void DestroyObject_3b870(void*** a);  // 14133b870
 
 extern "C" char vtbl_141ad18c8[];
@@ -115,7 +115,7 @@ extern "C" void* sub_14133c8a0(ArgGuard* handle /* src: GUESS (low) */) {
     Struct_14133c8a0_ctx* ctx = (Struct_14133c8a0_ctx*)((GetCtxFn)&sub_1412b71c0)();
 
     ResultFrame res;
-    sub_1412e6950(&res, (long long)ctx->unk00, (void*)((long long)p + 0x48), &cb.vtbl);
+    bnet_Mods_SearchPlayerContent(&res, (long long)ctx->unk00, (void*)((long long)p + 0x48), &cb.vtbl);
 
     if (cb.destroy2) {
         cb.destroy2(cb.innerPtr);

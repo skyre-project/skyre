@@ -16,7 +16,7 @@ struct Provider;
 extern "C" float* NiQuaternion_Conjugate(const void* a, void* b);  // 140ef8b10
 extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider* prov, void* unused);  // 14117a9d0
 extern "C" long long CameraTransitionState_Interpolate(void* a, void* b);  // 1409737c0
-extern "C" void sub_14096ada0();
+extern "C" void RaceSexMenu_ReleasePreloadedAssets();  // 14096ada0
 extern "C" void BSFaceGenManager_ClearModelCache(void* self);  // 1404327b0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
@@ -79,6 +79,6 @@ void RaceSexMenu::StartClose() {
     *(void**)g_RaceSexMenu_ptr = g_RaceSexMenu_float_15;
     *(float*)g_RaceSexMenu_float_9 = *(float*)fPlayerZoomTime_Interface;
     this->isClosing = 1;
-    sub_14096ada0();
+    RaceSexMenu_ReleasePreloadedAssets();
     BSFaceGenManager_ClearModelCache(BSFaceGenManager_pInstance);
 }

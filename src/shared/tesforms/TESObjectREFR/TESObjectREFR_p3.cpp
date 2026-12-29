@@ -274,7 +274,7 @@ void BaseExtraList_RemoveExtraByType_0x29(char* holder);
 void* ExtraDataList_GetPersistentCell(char* holder);
 char* BaseExtraList_GetExtraByType(char* holder, int type);
 void ExtraDataList_RemoveExtra(char* holder, char* extra, bool b);
-extern "C" void sub_14017fcd0(TESObjectREFR* ref, void*, bool b);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* ref, void*, bool b);  // 14017fcd0
 void BSReadWriteLock_LockForWrite(void* lock);
 void BSReadWriteLock_UnlockForWrite(void* lock);
 void BaseExtraList_RemoveAllDefault(char* holder, bool b);
@@ -316,7 +316,7 @@ void ExtraDataList_RemoveDroppedItem(char* holder, unsigned* id);
 void BSReadWriteLock_LockForWrite(void* lock);
 void BSReadWriteLock_UnlockForWrite(void* lock);
 void BaseExtraList_RemoveExtra(char* holder, int type);
-extern "C" void sub_14017fcd0(TESObjectREFR* ref, void*, bool b);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* ref, void*, bool b);  // 14017fcd0
 float TESNPC_GetScaledHeight(void* base);
 float* TESObjectREFR_GetMultiBoundData(char* ref);
 void MultiBoundMarkerData_ctor(void* buf);
@@ -330,7 +330,7 @@ void* Actor_GetActorHandle(char* actor, void* tmp);
 void Actor_CalculateGuard(char* actor);
 void Actor_CalculateMount(char* actor);
 char* Actor_GetActorBase(char* actor);
-void sub_1406a0380(char* actor, bool b);
+void Actor_SetNotShowOnStealthMeter(char* actor, bool b);
 char TESActorBaseData_IsLeveledBase(char* p);
 char TESObjectREFR_HasLeveledCreatureCalced(char* ref);
 char BGSSaveLoadGame_IsFormUnloaded(char* mgr, unsigned id);
@@ -398,7 +398,7 @@ void ExtraDataList_FinishLoadGame(char* holder, char* buf);
 char BGSSaveLoadGame_GetChange(char* mgr, char* ref, unsigned bits);
 char ExtraDataList_GetAction(char* holder, int flag);
 void ExtraDataList_ClearAction(char* holder, int flag);
-void sub_1402e7a40(char* ref, int flag);
+void TESObjectREFR_SetAction(char* ref, int flag);
 void NavMeshObstacleManager_OnDoorClose(char* p, char* ref);
 void NavMeshObstacleManager_OnDoorOpen(char* p, char* ref);
 void* TESObjectREFR_GetTeleport(char* ref);
@@ -407,7 +407,7 @@ void ExtraDataList_SetLastFinishedSequence(char* holder, void* x);
 void BaseExtraList_RemoveExtraByType_0x41(char* holder);
 void ExtraDataList_RemoveSavedHavokData(char* holder);
 unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);
-extern "C" void sub_14017fcd0(TESObjectREFR* ref, void*, bool b);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* ref, void*, bool b);  // 14017fcd0
 extern "C" int TES_GetCellPriority(char* a, TESObjectCELL* b, float* c);  // 1401a3b50
 void ModelLoader_QueueReference(char* p, char* ref, unsigned a, bool b);
 char IAnimationGraphManagerHolder_HasAnimationGraphManager(char* p);
@@ -421,7 +421,7 @@ typedef char (*VBool)(char*);
 extern "C" {
 extern unsigned DAT_14219e55c;  // fallback id
 void TESForm_Revert(char* ref);
-void sub_1401e64c0(char* ref, bool b);
+void TESForm_SetEmpty(char* ref, bool b);
 void TESProduceForm_UpdateProduce3D(char* ref, char* x);
 float ExtraDataList_GetObjectHealth(char* holder);
 void ExtraDataList_Revert(char* holder, char* buf);
@@ -434,7 +434,7 @@ void BGSOpenCloseForm_SetOpenState(char* ref, int a, bool b);
 char TESHavokUtilities_Should3DRagDoll(char* ref, char* x);
 unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);
 void TESObjectCELL_RemoveActivatingRef(char* owner, unsigned* id);
-void sub_1402dd640(char* p);
+void LOADED_REF_DATA_ClearReplayDelayA(char* p);
 char IAnimationGraphManagerHolder_HasAnimationGraphManager(char* p);
 void TESForm_ForceChange(char* ref, unsigned bits);
 void IAnimationGraphManagerHolder_RevertAnimationGraphManager(char* p);
@@ -553,7 +553,7 @@ struct Job {
     Sub30 sub30;                        // +0x30
     NiPtr p68;                          // +0x68
     NiPtr p70;                          // +0x70
-    __forceinline ~Job() { ((void (*)(void*))sub_1402dd640)(this); }
+    __forceinline ~Job() { ((void (*)(void*))LOADED_REF_DATA_ClearReplayDelayA)(this); }
     static __forceinline void operator delete(void* p) { operator_delete_sized(p, 0x78); }
 };
 }
@@ -643,9 +643,9 @@ static_assert(sizeof(Struct_140755b40_holderObj) == 0x18, "Struct_140755b40_hold
 }
 typedef void* P;
 extern "C" P TESObjectREFR_FindReferenceFor3D(P node);  // 1402eece0
-extern "C" NiCollisionObject* sub_1403fca90(char* a1);
+extern "C" NiCollisionObject* bhkNiCollisionObject_Getbhk(char* a1);  // 1403fca90
 extern "C" unsigned long long Actor_GetCharController(char* a);  // 140675310
-extern "C" bhkRefObject* sub_141066160(bhkCharacterController* a);
+extern "C" bhkRefObject* bhkCharacterController_GetSupportBody(bhkCharacterController* a);  // 141066160
 extern "C" char* sub_1410661d0(bhkCharacterController* a);
 namespace {
 struct RefGuard {
@@ -1199,7 +1199,7 @@ void TESObjectREFR::ClearData() {
             Struct_1402ddd00_r* r = (Struct_1402ddd00_r*)(char*)this->Get3D2();  // src: GUESS (low)
             Struct_1402ddd00_p* p = r->unk40;  // src: GUESS (low) (base form of r)
             if (p && ((char* (*)(char*))(*(const NiObject_vtbl**)((char*)p))->AsBhkAttachmentCollisionObject)((char*)p))  // class: GUESS (confidence: medium) (read, not recorded)
-                sub_14017fcd0(this, 0, true);
+                TESObjectREFR_TrySet3D(this, 0, true);
         }
     }
 
@@ -1221,7 +1221,7 @@ void TESObjectREFR::ClearData() {
     if (savedHolder)
         ExtraDataList_SetPersistentCell((char*)&this->extraList, savedHolder);
     if (((*threadFlags >> 2) & 1) == 0)
-        sub_14017fcd0(this, 0, true);
+        TESObjectREFR_TrySet3D(this, 0, true);
     if (specialExtra58)
         ExtraDataList_RemoveExtra((char*)&this->extraList, specialExtra58, true);
 }
@@ -1307,7 +1307,7 @@ void TESObjectREFR::InitItemImpl() {
         }
         this->SetDelete(true);
         this->SetAltered(true);
-        sub_14017fcd0(this, 0, false);
+        TESObjectREFR_TrySet3D(this, 0, false);
     }
 
     base = this->data.objectReference;
@@ -1373,7 +1373,7 @@ void TESObjectREFR::InitItemImpl() {
         bool dl = false;
         if (Actor_GetActorBase(actor) && ((((Struct_1402dec90_actor_b*)(Actor_GetActorBase(actor)))->unk38 >> 6) & 1))
             dl = true;
-        sub_1406a0380(actor, dl);
+        Actor_SetNotShowOnStealthMeter(actor, dl);
         Struct_1402dec90_abase* abase = (Struct_1402dec90_abase*)((Struct_1402dec90_actor*)actor)->unk40;
         if (TESActorBaseData_IsLeveledBase((char*)&abase->unk30) && !TESObjectREFR_HasLeveledCreatureCalced((char*)this) &&
             !BGSSaveLoadGame_IsFormUnloaded(pSaveLoadGame, this->formID))
@@ -1519,7 +1519,7 @@ void TESObjectREFR::FinishLoadGame(BGSLoadFormBuffer* changeBuf__p /* src: GUESS
                 if (base && base->formType == 0x1d)
                     NavMeshObstacleManager_OnDoorClose(NavMeshObstacleManager_pInstance, (char*)this);
             } else {
-                sub_1402e7a40((char*)this, 4);
+                TESObjectREFR_SetAction((char*)this, 4);
                 BGSOpenCloseForm::SnapHavokTo3D(this);
                 TESBoundObject* base = this->data.objectReference;
                 if (base && base->formType == 0x1d)
@@ -1548,7 +1548,7 @@ void TESObjectREFR::FinishLoadGame(BGSLoadFormBuffer* changeBuf__p /* src: GUESS
 
     if (((((Struct_1402dd930_DAT_143223e18*)pSaveLoadGame)->unk340 >> 1) & 1) == 0) {
         if (this->formFlags & 0x820) {
-            sub_14017fcd0(this, 0, false);
+            TESObjectREFR_TrySet3D(this, 0, false);
         } else if (!(char*)this->Get3D2()) {
             TESObjectCELL* attachCell = this->parentCell;  // src: GUESS (medium)
             if (attachCell && attachCell->cellState == 7) {
@@ -1594,7 +1594,7 @@ void TESObjectREFR::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_
 
     TESObjectREFR* isActor = (TESObjectREFR*)((this->formType == FormType::kActorCharacter) ? (char*)this : 0);  // src: GUESS (medium)
     if (!isActor && ((loadBuf->oldChangeFlags >> 0x15) & 1)) {
-        sub_1401e64c0((char*)this, false);
+        TESForm_SetEmpty((char*)this, false);
         if ((char*)this->Get3D2()) {
             if (((loadBuf->changeFlags >> 0x15) & 1) == 0)
                 TESProduceForm_UpdateProduce3D((char*)this, (char*)this->Get3D2());
@@ -1666,7 +1666,7 @@ void TESObjectREFR::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_
 
     TESObjectREFR* loadedInfo = (TESObjectREFR*)(this->loadedData);  // src: GUESS (medium)
     if (loadedInfo)
-        sub_1402dd640((char*)loadedInfo);
+        LOADED_REF_DATA_ClearReplayDelayA((char*)loadedInfo);
 
     if ((*(uint8_t*)&loadBuf->flags >> 2) & 1) {
         if (IAnimationGraphManagerHolder_HasAnimationGraphManager((char*)&(*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this)))) {
@@ -2011,12 +2011,12 @@ TESObjectREFR* TESObjectREFR::GetRefNodeFromHandle() {
 
     bhkCharacterController* refHandleObj = (bhkCharacterController*)Actor_GetCharController((char*)this);  // src: GUESS (low)
     if (refHandleObj) {
-        bhkRefObject* firstEntry = sub_141066160(refHandleObj);  // src: GUESS (low)
+        bhkRefObject* firstEntry = bhkCharacterController_GetSupportBody(refHandleObj);  // src: GUESS (low)
         if (((void*)firstEntry) != (void*)sub_1410661d0(refHandleObj)) {
             Struct_140755b40_holderObj* holderObj = (Struct_140755b40_holderObj*)sub_1410661d0(refHandleObj);  // src: GUESS (low)
             NiAVObject* sceneNode = nullptr;  // src: GUESS (medium)
             if (holderObj) {
-                NiCollisionObject* colObj = sub_1403fca90(holderObj->unk10);  // src: GUESS (medium)
+                NiCollisionObject* colObj = bhkNiCollisionObject_Getbhk(holderObj->unk10);  // src: GUESS (medium)
                 if (colObj) {
                     sceneNode = colObj->sceneObject;
                 }

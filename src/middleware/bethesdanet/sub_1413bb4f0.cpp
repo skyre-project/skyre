@@ -24,7 +24,7 @@ extern "C" void bnet_Request_AddAgentHeader_4a520(void* req);  // 14134a520
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
-extern "C" void sub_1413d4330(long long param_1, void* param_2);
+extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* param_2);  // 1413d4330
 
 namespace {
 struct EhGuard {
@@ -47,7 +47,7 @@ extern "C" void* sub_1413bb4f0(Struct_14134dc00* self, void* a2, void** a3) {
     const wchar_t* v8 = L"application/json";
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, (void**)&v8);
     self->unk00 = DAT_141b06a60;
-    sub_1413d4330((long long)self, str_emailAddress);
+    bnet_Request_AddMaskedField_d4330((long long)self, str_emailAddress);
     bnet_Request_AddStandardHeaders(self);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     JsonWriter_BeginObject((char*)&self->unk21FB8);

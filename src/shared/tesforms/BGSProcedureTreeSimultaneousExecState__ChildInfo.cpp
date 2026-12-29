@@ -30,9 +30,9 @@ struct Struct_14048c090_entry {
 };
 static_assert(sizeof(Struct_14048c090_entry) == 0x18, "Struct_14048c090_entry layout");
 }
-extern "C" void* sub_14045adc0(void);
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
-extern "C" void BSFixedString_Release(void* str);
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 // 140ce25f0
 namespace {
 struct KeyGuard {
@@ -76,7 +76,7 @@ void BGSProcedureTreeSimultaneousExecState__ChildInfo::LoadGame(BGSLoadGameBuffe
     resolved = 0;
     keyGuard.key = 0;
     buf->LoadStringA_140637c30(&keyGuard.key);
-    singleton = (Struct_14048c090_singleton*)sub_14045adc0();
+    singleton = (Struct_14048c090_singleton*)BGSProcedureTreeExecStateFactory_QInstance();
     BSCRC32_CRC_8Bytes(&hash, keyGuard.key);
     bucketTable = (char*)singleton->unk1820;
     if (bucketTable) {

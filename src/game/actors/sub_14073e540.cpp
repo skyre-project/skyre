@@ -4,10 +4,10 @@
 
 // Opaque_14073e540_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14073e540_arg;
-extern "C" void* sub_14076e9d0(void);
+extern "C" void* DaysJailed_GetEventSource(void);  // 14076e9d0
 extern "C" long long sub_14076f9e0(BSTEventSource* a, Opaque_14073e540_arg* b);
 
 extern "C" long long sub_14073e540(Opaque_14073e540_arg* arg /* src: GUESS (low) */) {
-    BSTEventSource* helperResult = (BSTEventSource*)sub_14076e9d0();  // src: GUESS (medium)
+    BSTEventSource* helperResult = (BSTEventSource*)DaysJailed_GetEventSource();  // src: GUESS (medium)
     return sub_14076f9e0(helperResult, arg);
 }

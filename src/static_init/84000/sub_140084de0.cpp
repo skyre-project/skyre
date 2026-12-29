@@ -8,9 +8,9 @@
 PKG_TC(1431ec6d8, 1418c9da8, 14178b500)
 PKG_TC(1431ec710, 1418ca360, 14178b550)
 PKG_TC(1431ec670, 1418c9040, 14178b440)
-extern "C" const void* sub_14045ee70();
+extern "C" const void* BGSPackageDataTypeCheck_GetInstance();  // 14045ee70
 extern "C" const void* GetStaticLocalInstance();  // 140468030
-extern "C" const void* sub_1404912f0();
+extern "C" const void* BGSPackageDataTypeCheck_GetInstance_912f0();  // 1404912f0
 extern "C" PkgRec DAT_1420b1df8[11];
 
 extern "C" void sub_140084de0(void)
@@ -27,7 +27,7 @@ extern "C" void sub_140084de0(void)
     DAT_1420b1df8[2].flag = 1;
     DAT_1420b1df8[2].tc = p_1431ec670;
     DAT_1420b1df8[2].name = "HoldWhenBlocked";
-    DAT_1420b1df8[3].tc = sub_14045ee70();
+    DAT_1420b1df8[3].tc = BGSPackageDataTypeCheck_GetInstance();
     DAT_1420b1df8[3].name = "CastTimeMin";
     DAT_1420b1df8[3].flag = 1;
     DAT_1420b1df8[4].tc = GetStaticLocalInstance();
@@ -42,12 +42,12 @@ extern "C" void sub_140084de0(void)
     DAT_1420b1df8[7].tc = GetStaticLocalInstance();
     DAT_1420b1df8[7].name = "NumToCastMin";
     DAT_1420b1df8[7].flag = 1;
-    DAT_1420b1df8[8].tc = sub_1404912f0();
+    DAT_1420b1df8[8].tc = BGSPackageDataTypeCheck_GetInstance_912f0();
     DAT_1420b1df8[8].name = "NumToCastMax";
     DAT_1420b1df8[8].flag = 1;
-    DAT_1420b1df8[9].tc = sub_1404912f0();
+    DAT_1420b1df8[9].tc = BGSPackageDataTypeCheck_GetInstance_912f0();
     DAT_1420b1df8[9].name = "DualCast";
     DAT_1420b1df8[9].flag = 1;
-    DAT_1420b1df8[10].tc = sub_14045ee70();
+    DAT_1420b1df8[10].tc = BGSPackageDataTypeCheck_GetInstance();
     DAT_1420b1df8[10].flag = 0;
 }

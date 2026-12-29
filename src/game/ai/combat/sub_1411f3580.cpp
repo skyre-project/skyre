@@ -1,4 +1,4 @@
-// name: CombatManager::LookupAndProcessLockedEntry  // src: GUESS (confidence: low) (read-locks owner table, hashes key, walks bucket chain, refs entry, calls sub_1411f4b40 under lock)
+// name: BSPathManager::GetRayCastPath  // src: LE_MAP (matched by reading the code, confidence: high: finds the request's PathingTaskData under the lock and forwards to its GetRayCastPath; LE map signature agrees)
 // sub_1411f3580: TLS-tagged locked hash lookup of key *a2, then call sub_1411f4b40 on the found entry
 // (held by a refcounted smart pointer) while the table lock is held.
 #include "polymorphic_object.h"

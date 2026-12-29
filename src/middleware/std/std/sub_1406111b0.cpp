@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_1406111b0_a4) == 0x18, "Struct_1406111b0_a4 layout")
 extern "C" void sub_140611ef0();
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void);  // 140eb1100
-extern "C" void sub_140610ea0(void* a, void* b);
+extern "C" void RegisterOwnedContent(void* a, void* b);  // 140610ea0
 extern "C" char DAT_1420b5248[];
 extern "C" void* DAT_143220e70;
 
@@ -64,7 +64,7 @@ extern "C" void sub_1406111b0(__int64 unusedArg /* src: GUESS (low) */, int* a2,
                                 }
                             }
                         }
-                        sub_140610ea0(g_InitGlobalManager_ptr, v9);
+                        RegisterOwnedContent(g_InitGlobalManager_ptr, v9);
                         return;
                     }
                     slotIndex = slotIndex + 1;

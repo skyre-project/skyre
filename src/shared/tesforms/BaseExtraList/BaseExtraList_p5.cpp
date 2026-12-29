@@ -43,12 +43,12 @@ static_assert(sizeof(Struct_140164b30_extra) == 0x20, "Struct_140164b30_extra la
 extern "C" int DAT_14219e55c;
 struct BSExtraData;
 extern "C" void ExtraDataList_RemoveExtra(void*, void*, bool);  // 14017fa30
-extern "C" void sub_140170980(void*, int);
+extern "C" void ExtraDataList_SetActionFlag(void*, int);  // 140170980
 
-// sub_140170980  name: BaseExtraList::SetExtraFlagByte  // src: GUESS (confidence: low) (finds extra type 0xd, creates it if absent, writes a value byte at +0x10 under the list lock)
+// sub_140170980  name: ExtraDataList::SetActionFlag  // src: LE_MAP (matched by reading the code, confidence: high: writes the whole action byte of ExtraAction, dropping the extra when default; LE map function matches)
 // sub_140170980 -- set the flag byte of extra type 0xd under tag 0x61 and the list lock: absent + value 1 does nothing; absent
 // otherwise creates it via sub_14015fcb0; present with value 1 and an empty +0x18 goes through sub_14017fa30.
-void BaseExtraList::SetExtraFlagByte(int value /* src: GUESS (medium) */) {
+void BaseExtraList::SetActionFlag(int value /* src: GUESS (medium) */) {
     SKD_FN(140170980);
     TagScope tag(0x61);  // src: GUESS (low)
     ListLock lk((char*)&((ExtraDataList*)this)->_lock);  // src: GUESS (low)
@@ -76,5 +76,5 @@ void BaseExtraList::ClearLoadFlags(int mask /* src: GUESS (medium) bit mask to c
         bits = 1;
     else
         bits = (unsigned char)flagExtra->action;  // src: GUESS (low)
-    sub_140170980(this, bits & ~mask);  // src: GUESS (low)
+    ExtraDataList_SetActionFlag(this, bits & ~mask);  // src: GUESS (low)
 }

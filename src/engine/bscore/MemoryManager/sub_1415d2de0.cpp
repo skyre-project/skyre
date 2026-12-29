@@ -1,4 +1,4 @@
-// name: BSTextLayout::MeasureStartMenuFont  // src: GUESS (confidence: low) (builds a "$StartMenuFont" fixed-string record, configures a text object via vtable calls, writes mea)
+// name: DrawMenuText  // src: GUESS (confidence: medium) (makes a StartMenuFont text field in the given rectangle, displays it and returns the text extent)
 // sub_1415d2de0: builds the "$StartMenuFont" text record from a source record, applies vtable setup, returns out.
 #include "types/DebugText.h"
 #include <intrin.h>

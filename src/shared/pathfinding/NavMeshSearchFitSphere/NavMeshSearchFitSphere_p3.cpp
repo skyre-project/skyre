@@ -19,24 +19,24 @@ static_assert(sizeof(Struct_1404eaa20_data_el) == 0x20, "Struct_1404eaa20_data_e
 struct Opaque_1404eaa20_outLoc;
 // Opaque_1404eaa20_user: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404eaa20_user;
-extern "C" bool BSPathingLocation_ResolveNavMeshInfo_b70b0(void*);
-extern "C" bool BSPathingLocation_GetNavMeshAndTriangle_b6f20(void*, void*, unsigned short*);
-extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, unsigned);
-extern "C" void BSCRC32_CRC_8Bytes(unsigned*, unsigned long long);
-extern "C" void* PageChainAllocator_AllocElement(void*);
-extern "C" void BSTScatterTable_u64_u64_insert_or_assign_eb7d0(void*, unsigned long long*, void*, void*);
-extern "C" void PathNodeList_InsertSorted(void*, void*);
-extern "C" void BSTArrayHeapAllocator_ctor(void*);
-extern "C" void BSTArrayBase_ctor(void*);
-extern "C" void BSTArrayHeapAllocator_Deallocate(void*);
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);
-extern "C" void BSTArrayHeapAllocator_dtor(void*);
-extern "C" void* BSTaskletManager_QInstance();
-extern "C" bool sub_1404ec7e0(void*);
+extern "C" bool BSPathingLocation_ResolveNavMeshInfo_b70b0(void*);  // 1411b70b0
+extern "C" bool BSPathingLocation_GetNavMeshAndTriangle_b6f20(void*, void*, unsigned short*);  // 1411b6f20
+extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, unsigned);  // 140ce0a20
+extern "C" void BSCRC32_CRC_8Bytes(unsigned*, unsigned long long);  // 140ce25f0
+extern "C" void* PageChainAllocator_AllocElement(void*);  // 1404ecd40
+extern "C" void BSTScatterTable_u64_u64_insert_or_assign_eb7d0(void*, unsigned long long*, void*, void*);  // 1404eb7d0
+extern "C" void PathNodeList_InsertSorted(void*, void*);  // 1404ebfb0
+extern "C" void BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
+extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970
+extern "C" void BSTArrayHeapAllocator_Deallocate(void*);  // 140ce0ed0
+extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
+extern "C" void* BSTaskletManager_QInstance();  // 140ec3870
+extern "C" bool AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStep(void*);  // 1404ec7e0
 extern "C" void sub_1404eb4a0(void*, void*, void*, void*);
-extern "C" void sub_1411b66b0(void*, void*);
-extern "C" void BSPathingLocation_assign(void*, void*);
-extern "C" void BSPathingLocation_dtor_b6ab0(void*);
+extern "C" void BSPathingLocation_ctor(void*, void*);  // 1411b66b0
+extern "C" void BSPathingLocation_assign(void*, void*);  // 1411b6ae0
+extern "C" void BSPathingLocation_dtor_b6ab0(void*);  // 1411b6ab0
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" extern char DAT_1417e16e8[];
@@ -95,7 +95,7 @@ struct LocalArr {
 };
 struct LocTmp {
     alignas(8) char b[0x30];  // 0x30 navmesh location: ctor sub_1411b66b0 writes to +0x2c
-    __forceinline LocTmp(void* src) { sub_1411b66b0(this, src); }
+    __forceinline LocTmp(void* src) { BSPathingLocation_ctor(this, src); }
     __forceinline ~LocTmp() { BSPathingLocation_dtor_b6ab0(this); }
 };
 struct Functor {
@@ -245,7 +245,7 @@ bool NavMeshSearchFitSphere::FindClosestLocationForSphere(void* loc__p, float ra
         unsigned spins = 0;
         bool done;
         do {
-            done = sub_1404ec7e0(self);
+            done = AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStep(self);
             if (self->threaded && ++spins == 50) {
                 spins = 0;
                 Sleep(1);

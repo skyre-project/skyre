@@ -375,7 +375,7 @@ static_assert(sizeof(Struct_1401d6010_fileArray) == 0x10, "Struct_1401d6010_file
 extern "C" char DAT_14331c670[];
 struct ShadowSceneNode;
 extern "C" ShadowSceneNode* DAT_1420d68b0;
-extern "C" void sub_1401eec60(NiAVObject* p, unsigned char* f);
+extern "C" void BSVisit_TraverseScenegraphGeometries_FloraAlphaTestSetter(NiAVObject* p, unsigned char* f);  // 1401eec60
 namespace {
 // Struct_1402e1700_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402e1700_out {
@@ -609,7 +609,7 @@ void TESProduceForm::UpdateProduce3D(TESObjectREFR* self, NiObject* target /* sr
             g_pMainShadowSceneNode->UpdateObjectLighting((NiAVObject*)target, 0);  // ShadowSceneNode::AddObject
         } else {
             unsigned char visibleFlag = (self->formFlags >> 0xd) & 1;  // src: GUESS (medium)
-            sub_1401eec60(node, &visibleFlag);  // TESObjectREFR::SetGeometryStateRecursive
+            BSVisit_TraverseScenegraphGeometries_FloraAlphaTestSetter(node, &visibleFlag);  // TESObjectREFR::SetGeometryStateRecursive
         }
     }
 }

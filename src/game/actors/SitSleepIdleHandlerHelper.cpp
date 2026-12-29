@@ -192,7 +192,7 @@ extern "C" void ExtraDataList_SetCachedScale(void* list, float a, float b);  // 
 extern "C" void Actor_ApplySpell(Actor* self, TESForm* obj, void* a3);  // 1406d6c50
 extern "C" void BSAnimationGraphManager_AddDependentManager_c0e60(void* a, void* b, void* c);  // 140bc0e60
 extern "C" void BSAnimationGraphManager_RemoveDependentManager_c0fb0(void* a, void* b);  // 140bc0fb0
-extern "C" unsigned char sub_1406bdf20(Actor* self);
+extern "C" unsigned char Actor_HasInteraction(Actor* self);  // 1406bdf20
 extern "C" bool TESObjectREFR_GetInteraction(TESObjectREFR* self, void* p);  // 1402e6710
 extern "C" bool RefrInteraction_GetActor(void* self, void* out);  // 14078c980
 extern "C" bool RefrInteraction_GetTargetAsActor(RefrInteraction* self, void* out);  // 14078c890
@@ -205,7 +205,7 @@ extern "C" void TaskQueueInterface_QueueHavokCollisionLayerGroupChange(void* a, 
 extern "C" void TaskQueueInterface_QueueHavokAdd(void* a, BSFadeNode* p1, bhkWorld* p2, unsigned d);  // 1406683f0
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" unsigned long long sub_140556050(void* flag, void* in);
-extern "C" void sub_1406b7e60(IAnimationGraphManagerHolder* self, void* arg);
+extern "C" void IAnimationGraphManagerHolder_SetRagdollPhysicsWorld(IAnimationGraphManagerHolder* self, void* arg);  // 1406b7e60
 extern "C" void AIProcess_SetupCharacterControllerForSitSleep(AIProcess* self, TESObjectREFR* p2, char* p3, unsigned p4);  // 14072b3f0
 extern "C" void sub_1402fa990(void* self, void* a2);
 namespace {
@@ -386,7 +386,7 @@ void SitSleepIdleHandlerHelper::SetActorSitSleepState(Actor* actor /* src: GUESS
                 ReleaseN((char*)stateGraphRef);
             }
             char* interaction = 0;
-            if (sub_1406bdf20(actor) && (!newState || newState == 3) && TESObjectREFR_GetInteraction(actor, &interaction)) {
+            if (Actor_HasInteraction(actor) && (!newState || newState == 3) && TESObjectREFR_GetInteraction(actor, &interaction)) {
                 Actor* sourceActor = 0;
                 Actor* targetActor = 0;
                 if (RefrInteraction_GetActor(interaction, &sourceActor) && RefrInteraction_GetTargetAsActor((RefrInteraction*)interaction, &targetActor)) {
@@ -464,7 +464,7 @@ void SitSleepIdleHandlerHelper::SetActorSitSleepState(Actor* actor /* src: GUESS
                     OutArg oa;
                     oa.p = cellWorld;
                     oa.f = 0;
-                    sub_1406b7e60(&static_cast<IAnimationGraphManagerHolder&>(*actor), &oa);
+                    IAnimationGraphManagerHolder_SetRagdollPhysicsWorld(&static_cast<IAnimationGraphManagerHolder&>(*actor), &oa);
                     self->ClearFurniture(actor);
                 }
                 goto L154;

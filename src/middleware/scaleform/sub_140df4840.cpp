@@ -89,7 +89,7 @@ extern "C" void GFxResource_AddRef_077d0(void* resource);  // 140d077d0: GFxReso
 extern "C" gfx::String* Scaleform_String_ctor(gfx::String* self, const char* first, const char* second, const char* third);  // 140cfc790: all in one string
 extern "C" void GFxLogBase_LogError_FromSubobject(void* log, const char* format, ...);  // 140d4c270: GFxLogBase::LogError
 extern "C" void Scaleform_GFx_LoadStates_BuildURL(gfx::LoadStates* states, gfx::String* url, const void* location);  // 140df8700: BuildURL
-extern "C" void* sub_140df9620(gfx::LoadStates* states, unsigned loadFlags);  // GetBindImageCreator
+extern "C" void* GFxLoadStates_GetBindImageCreator(gfx::LoadStates* states, unsigned loadFlags);  // 140df9620: GetBindImageCreator
 extern "C" void* s_OpenAndDetectFile(const char* url, unsigned loadFlags, gfx::LoadStates* states, int* fileFormat, int* dataType,
                                      gfx::String* error);  // OpenAndDetectFile
 extern "C" LoadProcess* GFxLoadProcess_ctor(void* self, MovieData* data, gfx::LoadStates* states, unsigned loadFlags);  // 140df6fd0: the constructor
@@ -118,7 +118,7 @@ struct LoadedParts {
 
 struct FileKey : gfx::ResourceKey {
     __forceinline FileKey(gfx::LoadStates* states, const char* url, unsigned loadFlags) {
-        void* imageCreator = sub_140df9620(states, loadFlags);
+        void* imageCreator = GFxLoadStates_GetBindImageCreator(states, loadFlags);
         FileOpener* opener = ((BindStates*)states->bindStates)->fileOpener;
         const long long modifyTime = opener ? opener->GetFileModifyTime(url) : 0;
         GFxMovieDataDef_CreateMovieFileKey(this, url, modifyTime, opener, imageCreator, ((BindStates*)states->bindStates)->preprocessParams);

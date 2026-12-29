@@ -42,7 +42,7 @@ struct Mgr {
 
 extern "C" Mgr* DAT_14369b048;
 extern "C" unsigned long long DAT_14369acd0;
-extern "C" void  sub_1415d4d00(void* handle);               // release handle
+extern "C" void  ReleaseMenuTexture(void* handle);  // 1415d4d00: release handle
 extern "C" void  sub_140127ee0(Rec* rec);                   // fire record event
 extern "C" Rec** RBTreeU64_FindOrInsert(Mgr* m, unsigned long long* key);  // 140128470: map operator[]
 
@@ -85,7 +85,7 @@ extern "C" void sub_140127810(void*, unsigned long long key)
         if (victim != 0) {
             if (victim->flag == 0) {
                 victim->state = 0;
-                sub_1415d4d00(&victim->handle);
+                ReleaseMenuTexture(&victim->handle);
                 victim->stamp = 0;
             }
             --m->count;

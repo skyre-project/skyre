@@ -29,7 +29,7 @@ void GFxTextDocView_SetText_50000(void* obj, void* text, long long len);
 float GFxTextDocView_GetTextHeight(void* obj);
 float GFxTextDocView_GetTextWidth(void* obj);
 void GRefCountNTSImpl_Release(void* p);
-void sub_140d4fb80(void* p);
+void GFxFontHandle_Release(void* p);
 void GFxTextParagraphFormat_FreeTabStops(void* p);
 }
 
@@ -128,7 +128,7 @@ extern "C" float* sub_141182bc0(Struct_141181360* self /* src: GUESS (high) */,
     if (obj) GRefCountNTSImpl_Release(obj);
     ReleaseTagged(tc.str, textLen);
     GFxTextParagraphFormat_FreeTabStops(&tb);
-    if (ta.p38) sub_140d4fb80((void*)ta.p38);
+    if (ta.p38) GFxFontHandle_Release((void*)ta.p38);
     if (ta.p40) GRefCountNTSImpl_Release((void*)ta.p40);
     ReleaseTagged(ta.s50[0], textLen);
     ReleaseTagged(ta.s60[0], textLen);

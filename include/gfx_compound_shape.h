@@ -40,7 +40,7 @@ static_assert(sizeof(CompoundShape) == 0x70 && offsetof(CompoundShape, currentPa
 
 extern "C" void GArrayPagedBase_allocatePage_2bf20(gfx::PagedArray<gfx::ShapePoint, 8>* array, size_t page);  // 140e2bf20: AllocatePage
 extern "C" void GCompoundShape_ctor(gfx::CompoundShape* self);  // 140e62ae0: RemoveAll
-extern "C" void sub_140e636a0(gfx::CompoundShape* self, float tolerance);                                   // SetCurveTolerance
+extern "C" void GCompoundShape_SetCurveTolerance(gfx::CompoundShape* self, float tolerance);  // 140e636a0: SetCurveTolerance
 extern "C" void GCompoundShape_BeginPath_629a0(gfx::CompoundShape* self, int leftStyle, int rightStyle, int lineStyle, float x, float y);  // 140e629a0: BeginPath
 
 namespace gfx {

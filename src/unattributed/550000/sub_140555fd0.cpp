@@ -1,4 +1,4 @@
-// name: UpdateFlagFromObjectState  // src: GUESS (confidence: low) (sets *flag from a virtual slot-2 query on the object; returns 1 always, owner class unclear)
+// name: RagdollSystemUtils::AddRagdollToWorldFunctor::operator  // src: GUESS (confidence: medium) (Per-graph visitor calling the driver's AddRagdollToWorld; sits between the Remove and SetPhysicsWorld functors)
 // sub_140555fd0 -- *flag = (obj set) ? (previous flag set || obj->vfn[2]() true) : unchanged; always returns 1.
 #include "types/BSIRagdollDriver.h"
 

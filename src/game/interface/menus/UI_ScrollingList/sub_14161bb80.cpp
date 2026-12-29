@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_14161bb80_self) == 0xB0, "Struct_14161bb80_self layo
 extern "C" char DAT_141b58020[];
 struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self /* src: GUESS (medium) */, const char* src /* src: GUESS (medium) */, unsigned int reserve /* src: GUESS (low) */);  // 14010d710
-extern "C" bool sub_1401189f0(const void* a /* src: GUESS (medium) */, void* b /* src: GUESS (medium) */);
+extern "C" bool MarketplaceItem_HasID(const void* a /* src: GUESS (medium) */, void* b /* src: GUESS (medium) */);  // 1401189f0
 
 namespace {
 struct TmpStr {
@@ -65,7 +65,7 @@ extern "C" unsigned long long sub_14161bb80(Struct_14161bb80_self* self /* src: 
             if (name)
                 nameStr = name;
             BSString_Set_0d710(&tmp, nameStr, 0);
-            if (sub_1401189f0((void*)entry->unk58, &tmp)) {
+            if (MarketplaceItem_HasID((void*)entry->unk58, &tmp)) {
                 long long vtblPtr = (long long)entry->unk00;  // src: GUESS (low)
                 entry->unk58 = (long long)newOwner;
                 (*(void (**)(void*))(entry->unk00)->unk70)(entry);

@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_141610900_self) == 0x28, "Struct_141610900_self layo
 }
 
 extern "C" long long GFxDrawTextManager_EndDisplay(GFxDrawTextManager* a1);  // 141181bb0
-extern "C" float* sub_1415d2de0(void* a1, void* a2, void* a3, long long a4, int a5, unsigned int a6);
-extern "C" long long sub_1415d3460();
+extern "C" float* DrawMenuText(void* a1, void* a2, void* a3, long long a4, int a5, unsigned int a6);  // 1415d2de0
+extern "C" long long BeginMenuDisplay();  // 1415d3460
 extern "C" int UI_textField_CursorX(const void* a1);  // 141610fb0
 
 extern "C" __m128 DAT_141b5c180;
@@ -137,7 +137,7 @@ extern "C" void sub_141610900(Struct_141610900_self* self /* src: GUESS (medium)
     }
 
     float textSize[2];  // src: GUESS (low) (measured text extents)
-    sub_1415d2de0(textSize, &self->unk20, strPtr, (unsigned int)textX, 0x3C, 0);
+    DrawMenuText(textSize, &self->unk20, strPtr, (unsigned int)textX, 0x3C, 0);
 
     float lineTop = self->unk24;
     float lineBottom = lineTop + 78.0f;
@@ -164,7 +164,7 @@ got_slot: {
     RefGuard guard(slot);
 
     if (g_MenuManager_UpdateViewportLayout_int_5 != 1) {
-        sub_1415d3460();
+        BeginMenuDisplay();
     }
 
     QuadBuf* qb = (QuadBuf*)&cur;  // src: GUESS (low) (quad built in place over scissor entry)

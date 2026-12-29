@@ -8,8 +8,8 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" unsigned int AppendMatchingStrings(const char* a, void* b, void* c);  // 140a76f60
-extern "C" char sub_140a77390(void* a1, char a2);
-extern "C" long long sub_140a6a940(void* a1);
+extern "C" char SetContentEntryEnabled(void* a1, char a2);  // 140a77390
+extern "C" long long RefreshActivePlugins(void* a1);  // 140a6a940
 
 namespace {
 struct ArrA {
@@ -38,7 +38,7 @@ extern "C" unsigned char sub_140a69280(char* self /* src: GUESS (medium) */, cli
                     for (unsigned count = arrB.n[0]; j < count; ++j) {  // src: GUESS (medium)
                         Struct_140a762e0* obj = (Struct_140a762e0*)((void**)arrA.d[0])[j];  // src: GUESS (medium)
                         if (obj && (unsigned char)(char)obj->unkA9 != flag) {
-                            sub_140a77390(obj, flag);
+                            SetContentEntryEnabled(obj, flag);
                             changed = 1;
                             count = arrB.n[0];
                         }
@@ -52,7 +52,7 @@ extern "C" unsigned char sub_140a69280(char* self /* src: GUESS (medium) */, cli
             ++idx;
         } while (idx < objList->size);
         if (changed)
-            sub_140a6a940(self);
+            RefreshActivePlugins(self);
     }
     return changed;  // src: GUESS (low)
 }

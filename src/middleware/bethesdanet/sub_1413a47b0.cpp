@@ -1,4 +1,4 @@
-// name: bnet::Legal::ListUnacceptedLegalDocumentsRequest::ListUnacceptedLegalDocumentsRequest  // src: GUESS (confidence: low) (sub_141319f60, the start of bnet::Legal::ListUnacceptedLegalDocuments, builds its request with it; its callback's RTTI names a FixedVector of bnet::Legal::Document)
+// name: bnet::Legal::ListUnacceptedLegalDocumentsRequest::ListUnacceptedLegalDocumentsRequest  // src: GUESS (confidence: medium) (sets the vtables of this class and starts a ListDocumentsRequest; started by Legal ListUnacceptedLegalDocuments)
 // sub_1413a47b0: constructor of the request for the legal documents the user has not accepted yet: the operation's
 // parts, the caller's callback (moved in), the flag and the list of the library; then a callback for the HTTP answer that
 // calls back into this request, the HTTP request itself (sub_1414242a0) for the session, and the task that runs it.
@@ -64,14 +64,14 @@ extern "C" char DAT_141ad8118[];  // vtable of the callback
 extern "C" char DAT_141ae7a98[];  // vtable of the operation's base class
 extern "C" volatile long long DAT_1433513f0;  // how many operations there are
 extern "C" void bnet_StepsOperation_ctor(LegalDocumentsRequest* self);  // 1413a4710: the base class's constructor
-extern "C" void sub_141390450(OperationPart* self);  // the operation part's constructor
+extern "C" void bnet_Subscription_ctor(OperationPart* self);  // 141390450: the operation part's constructor
 extern "C" void bnet_std_detail_FunctionImpl_DestroyInBuffer_a5c00(void* functor);  // 1413a5c00: destroys the functional in its buffer
 extern "C" void bnet_DeleteObject_a8ea0(void* callback);  // 1412a8ea0: deletes a callback
 extern "C" UserOperation* bnet_Operation_ctor(UserOperation* self, msvc::SharedPointer* session);  // 141303b60: constructor; takes the share by value
 extern "C" void* bnet_Legal_ListDocumentsRequest_ctor_242a0(void* memory, UserOperation* operation, void* parameter, bnet::OwnedPointer* callback);  // 1414242a0: the HTTP request
 extern "C" void bnet_DeleteObject_a41f0(void* request);  // 1413a41f0: deletes it
-extern "C" bnet::OwnedPointer* sub_1413e55a0(MadeTask* result, bnet::OwnedPointer* operation, void* unk);  // the task that runs an operation
-extern "C" void sub_141382d60(const void** taskOwner, bnet::OwnedPointer* task);  // takes the task over
+extern "C" bnet::OwnedPointer* bnet_MakeHttpTask(MadeTask* result, bnet::OwnedPointer* operation, void* unk);  // 1413e55a0: the task that runs an operation
+extern "C" void bnet_TaskList_AddTask(const void** taskOwner, bnet::OwnedPointer* task);  // 141382d60: takes the task over
 
 namespace {
 
@@ -109,7 +109,7 @@ __forceinline Callback* MakeAnswerCallback(LegalDocumentsRequest* request) {
 extern "C" LegalDocumentsRequest* sub_1413a47b0(LegalDocumentsRequest* self, msvc::SharedPointer* session, void* parameter, bool flag,
                                                 void** list, bnet::OwnedPointer* callback) {
     bnet_StepsOperation_ctor(self);
-    sub_141390450(&self->operation);
+    bnet_Subscription_ctor(&self->operation);
     self->vtbl = DAT_141b02548;
     self->taskOwnerVtbl = DAT_141b02598;
     self->operation.vtbl = DAT_141b025a8;
@@ -137,11 +137,11 @@ extern "C" LegalDocumentsRequest* sub_1413a47b0(LegalDocumentsRequest* self, msv
         alignas(16) MadeTask task;
         task.unk18 = nullptr;
         task.unk20 = nullptr;
-        bnet::OwnedPointer* source = sub_1413e55a0(&task, &request, nullptr);
+        bnet::OwnedPointer* source = bnet_MakeHttpTask(&task, &request, nullptr);
         alignas(16) bnet::OwnedPointer handed = *source;  // 16-aligned, as retail passes it
         source->object = nullptr;
         source->deleter = nullptr;
-        sub_141382d60(&self->taskOwnerVtbl, &handed);
+        bnet_TaskList_AddTask(&self->taskOwnerVtbl, &handed);
         task.task.Reset();
         request.Reset();
     }

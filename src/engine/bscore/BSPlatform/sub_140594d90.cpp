@@ -18,8 +18,8 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
-extern "C" void sub_1406043d0(void* p);
-extern "C" long long sub_1405f5190(void* a, unsigned int b, const void* c, const void* d);
+extern "C" void GetCreationClubContentIds(void* p);  // 1406043d0
+extern "C" long long BNETRequester_SearchContentList(void* a, unsigned int b, const void* c, const void* d);  // 1405f5190
 extern "C" char DAT_141b58020[];
 extern "C" void* DAT_1432049c0;
 
@@ -44,11 +44,11 @@ extern "C" void sub_140594d90(char* unused /* src: GUESS (low) */, Struct_140594
         char* elem;  // src: GUESS (medium) current element cursor
         unsigned remaining;  // src: GUESS (high) loop counter
         const char* name;  // src: GUESS (medium) name, falls back to default
-        sub_1406043d0(arr.v);
+        GetCreationClubContentIds(arr.v);
         name = str_Empty_19;
         if (opts->unk08)
             name = (const char*)opts->unk08;
-        sub_1405f5190(g_pRequester, 5, arr.v, name);
+        BNETRequester_SearchContentList(g_pRequester, 5, arr.v, name);
         elem = (char*)arr.v[0];
         if (elem) {
             // walk every element only when the guard count is nonzero

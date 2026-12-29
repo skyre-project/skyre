@@ -25,7 +25,7 @@ extern "C" void* DAT_143210EB0;
 extern "C" void* DAT_1421A36F8;
 
 extern "C" unsigned char InstalledContent_HasEntry(void* mgr, void* a);  // 1406081b0
-extern "C" int* sub_140a68d70(void* mgr, void* a, void* b);
+extern "C" int* GetInstalledContentVersion(void* mgr, void* a, void* b);  // 140a68d70
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
@@ -46,7 +46,7 @@ extern "C" char sub_14064a400(char* a1 /* src: GUESS (low) — unused by the bod
             BSPlatform_ContentId_ContentId_Copy(recA, &state->unkD0);
             if (InstalledContent_HasEntry(DAT_143210EB0, recA)) {
                 BSPlatform_ContentId_ContentId_Copy(recC, &state->unkD0);
-                sub_140a68d70(DAT_1421A36F8, recA, recC);
+                GetInstalledContentVersion(DAT_1421A36F8, recA, recC);
                 Rec_ctor_e7ac0(recB, &state->unk98);
                 sub_140ce82f0(recA, recB);
                 FreeBlockAndNull_Member08(recB);

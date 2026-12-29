@@ -1,4 +1,4 @@
-// name: hkpMoppAssembler::AppendCommand  // src: GUESS (confidence: low) (calls sub_14112e9b0 with 0 as its fourth argument; hkpMoppDefaultAssembler::assembleRecurse uses it)
+// name: hkArrayBase::_insertAt  // src: GUESS (confidence: high) (array, allocator, index, data and count passed on with zero elements to delete; caller joins two id arrays)
 // sub_14112e990: wrapper forwarding to sub_14112e9b0 with a zero 4th argument.
 
 // Opaque_14112e990_buffer: an object the code only passes on; src: SHAPE (class not known)

@@ -27,7 +27,7 @@ struct Struct_1405a3110_state {
 };
 static_assert(sizeof(Struct_1405a3110_state) == 0xC0, "Struct_1405a3110_state layout");
 }
-extern "C" long long sub_1405a7260(void* p);
+extern "C" long long stbi_refill_buffer_a7260(void* p);  // 1405a7260
 
 // sub_1405a2c10  name: JPEGDecoder::ReadHeader  // src: GUESS (confidence: medium) (checks SOI 0xD8, walks markers to SOF0/1/2, sets progressive flag, calls handler)
 // sub_1405a2c10: JPEG marker scanner (checks SOI, walks markers, dispatches to handlers); returns success flag.
@@ -104,7 +104,7 @@ char JPEGDecoder::stbi__get_marker() {
     if ((unsigned long long)cursor >= ((Struct_1405a3110_vtable*)this->context)->unkC0) {
         if (!state->unk30)
             return 0xFF;
-        sub_1405a7260(this->context);
+        stbi_refill_buffer_a7260(this->context);
         cursor = (char*)state->unkB8;
     }
     byte = *cursor;
@@ -117,7 +117,7 @@ char JPEGDecoder::stbi__get_marker() {
             if ((unsigned long long)cursor2 >= ((Struct_1405a3110_vtable*)this->context)->unkC0) {
                 if (!state2->unk30)
                     return 0;
-                sub_1405a7260(this->context);
+                stbi_refill_buffer_a7260(this->context);
                 cursor2 = (char*)state2->unkB8;
             }
             nextByte = *cursor2;

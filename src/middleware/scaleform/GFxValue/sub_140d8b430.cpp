@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_140d8b430_v17) == 0x18, "Struct_140d8b430_v17 layout
 struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
-extern "C" char* GASFnCall_Arg(GASFnCall* a, int b);
-extern "C" void sub_140d8de50(void* p);
+extern "C" char* GASFnCall_Arg(GASFnCall* a, int b);  // 140d0c7f0
+extern "C" void GArray_GFxStyledText_HTMLImageTagInfo_dtor(void* p);  // 140d8de50
 extern "C" void GFxEditTextCharacter_ProcessImageTags(GFxEditTextCharacter* a, void* b);  // 140d97610
 extern "C" void GFxTextDocView_AppendHtml_48610(void* a, long long b, long long c, long long d, void* e);  // 140e48610
 extern "C" GMemoryHeap* DAT_143275ae0;
@@ -59,7 +59,7 @@ extern "C" void sub_140d8b430(GASFnCall* self /* src: GUESS (medium) */) {
             Struct_140d8b430_v10* movieRoot = (Struct_140d8b430_v10*)((void* (*)(GFxEditTextCharacter*))(*(const GFxEditTextCharacter_vtbl**)editTextCharacter)->GetMovieRoot)(editTextCharacter);
             if (movieRoot)
                 movieRoot->unk25E0 |= 0x400u;
-            sub_140d8de50(pimgInfoArr);
+            GArray_GFxStyledText_HTMLImageTagInfo_dtor(pimgInfoArr);
             if (--object->unk10 == 0)
                 GASStringNode_ReleaseNode((Obj*)object);
         }

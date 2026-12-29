@@ -8,7 +8,7 @@ struct Struct_141417160_a1 {
 };
 static_assert(sizeof(Struct_141417160_a1) == 0x10, "Struct_141417160_a1 layout");
 }
-extern "C" void sub_1412fad10(void* p, unsigned int flags);
+extern "C" void bnet_SystemModel_dtor(void* p, unsigned int flags);  // 1412fad10
 
 extern "C" void* sub_141417160(Struct_141417160_a1* a1) {
     char* end = a1->unk08;
@@ -20,7 +20,7 @@ extern "C" void* sub_141417160(Struct_141417160_a1* a1) {
     }
     do {
         if (p)
-            sub_1412fad10(p, 0);
+            bnet_SystemModel_dtor(p, 0);
         p += 0xb0;
     } while (p != end);
     result = a1->unk00;

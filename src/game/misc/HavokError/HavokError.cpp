@@ -116,7 +116,7 @@ struct HavokError_1403fe3e0 : hkBaseObject {
 extern "C" __declspec(dllimport) int strcpy_s(char*, size_t, const char*);
 extern "C" __declspec(dllimport) int strcat_s(char*, size_t, const char*);
 extern "C" void* crt_strstr_a97e6(const char*, const char*);  // 1415a97e6
-extern "C" void* sub_140ce1760(void);
+extern "C" void* BSCoreMessage_QInstance(void);  // 140ce1760
 extern "C" long long sub_140ce1a10(void*, const char*, unsigned int, char*);
 struct ArrData;
 extern "C" __declspec(dllimport) int _splitpath_s(const char*, char*, size_t, char*, size_t, char*, size_t, char*, size_t);
@@ -240,7 +240,7 @@ long long HavokError::assertMessage(const char* apWhat /* name src: FO4_PDB */, 
             path = resolvedPath;
         }
     }
-    void* target = sub_140ce1760();  // src: GUESS (medium) handle passed to the forwarder
+    void* target = BSCoreMessage_QInstance();  // src: GUESS (medium) handle passed to the forwarder
     return sub_140ce1a10(target, path, aiLine, fullPath);
 }
 

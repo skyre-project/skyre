@@ -12,7 +12,7 @@ struct Struct_1413a1450_self {
 };
 static_assert(sizeof(Struct_1413a1450_self) == 0x5630, "Struct_1413a1450_self layout");
 }
-extern "C" void sub_1412a1d30(void*);
+extern "C" void bnet_Catalog_BundlePreview_dtor(void*);  // 1412a1d30
 extern "C" char DAT_143356368[];
 extern "C" char DAT_143356370[];
 
@@ -29,7 +29,7 @@ extern "C" void sub_1413a1450(void* p) {
             self->unk5620 = 0;
             self->unk5628 = 0;
         }
-        sub_1412a1d30(self);
+        bnet_Catalog_BundlePreview_dtor(self);
         if (*(void**)g_bnet_ModDetails_dtor_pItem) {
             void (*f)(void*) = *(void (**)(void*))g_bnet_ModDetails_dtor_ptr;
             if (f)

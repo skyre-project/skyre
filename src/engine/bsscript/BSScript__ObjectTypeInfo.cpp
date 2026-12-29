@@ -111,8 +111,8 @@ static __forceinline void ReleaseObj(U64 obj) {
         } \
     }
 }
-extern "C" void* sub_141496330(void* p);
-extern "C" const char* sub_141496600(const void* a, const char* b);
+extern "C" void* BSScript_PropertyTypeInfo_ctor(void* p);  // 141496330
+extern "C" const char* BSScript_ObjectTypeInfo_FindLinkedProperty(const void* a, const char* b);  // 141496600
 extern "C" char* BSScript_PropertyLink_assign(const char* a, const void* b);  // 1414964b0
 // 1414964b0
 namespace {
@@ -120,7 +120,7 @@ struct G {
     int st;
     __forceinline G(void* p) {
         st = 0;
-        sub_141496330(p);
+        BSScript_PropertyTypeInfo_ctor(p);
         st = 1;
     }
     ~G() {}
@@ -179,7 +179,7 @@ struct Struct_1414928d0_handle {
 };
 static_assert(sizeof(Struct_1414928d0_handle) == 0x8, "Struct_1414928d0_handle layout");
 }
-extern "C" void* sub_141496410(void* a1, void* a2);
+extern "C" void* BSTSmartPointer_assign_96410(void* a1, void* a2);  // 141496410
 namespace {
 struct Node {
     char pad00[0x10];
@@ -242,7 +242,7 @@ struct Struct_141492010_a1 {
 };
 static_assert(sizeof(Struct_141492010_a1) == 0x38, "Struct_141492010_a1 layout");
 }
-extern "C" long long sub_1414968b0(void* a1, const char* a2);
+extern "C" long long BSScript_ObjectTypeInfo_FindLinkedVariable(void* a1, const char* a2);  // 1414968b0
 struct ScrapHeap;
 namespace {
 // Struct_141492bd0_table: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -301,7 +301,7 @@ struct Struct_1414921a0_self {
 static_assert(sizeof(Struct_1414921a0_self) == 0x38, "Struct_1414921a0_self layout");
 }
 extern "C" unsigned int BSScript_ObjectTypeInfo_GetVariableUserFlags(void* a1, void* a2, unsigned char a4);  // 141492010
-extern "C" long long sub_141496840(void* a1, unsigned long long a2);
+extern "C" long long BSScript_ObjectTypeInfo_FindLinkedUserFlag(void* a1, unsigned long long a2);  // 141496840
 namespace {
 // Struct_141492310_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141492310_key {
@@ -544,8 +544,8 @@ void* BSScript__ObjectTypeInfo::GetProperty(void* visited /* src: GUESS (medium)
     // flags at +0x20; low two bits select the visit mode
     int flags = (int)self->unk20 & 3;  // src: GUESS (medium)
     if (flags == 3 || (!deferred && flags == 2)) {
-        // sub_141496600 = ObjectTypeInfo::FindFunctionByName (lookup by name)
-        Struct_141492310* found = (Struct_141492310*)sub_141496600(self, (const char*)*link);  // src: GUESS (low)
+        // sub_141496600 = ObjectTypeInfo::FindLinkedProperty (lookup by name)
+        Struct_141492310* found = (Struct_141492310*)BSScript_ObjectTypeInfo_FindLinkedProperty(self, (const char*)*link);  // src: GUESS (low)
         if (found)
             BSScript_PropertyLink_assign((const char*)visited, &found->unk08);  // src: GUESS (low)
     }
@@ -714,7 +714,7 @@ __int64 BSScript__ObjectTypeInfo::GetStateFunction(void* key__p, void* handle__p
                                                                  (int)bucket->key & 0x1FF, (const char*)handle->unk00);
         }
         if (entry) {
-            sub_141496410(outRef, entry);
+            BSTSmartPointer_assign_96410(outRef, entry);
             return 1;
         }
     } else if (!mode && !strict) {
@@ -916,7 +916,7 @@ unsigned int BSScript__ObjectTypeInfo::GetVariableUserFlags(const char** varName
             return 0;
     }
 
-    __int64 found = sub_1414968b0(objectInfo, *varName);
+    __int64 found = BSScript_ObjectTypeInfo_FindLinkedVariable(objectInfo, *varName);
     if (!found)
         return 0;
 
@@ -1053,7 +1053,7 @@ bool BSScript__ObjectTypeInfo::BSScript_IsKeyBitSet(void** ctx /* src: GUESS (lo
     unsigned int bitMask = 0;  // src: GUESS (medium) accumulated bit to test
     unsigned int mode = self->unk20 & 3;  // src: GUESS (low) low two bits of field at 0x20
     if (mode == 3 || (!flag && mode == 2)) {
-        long long index = sub_141496840(self, *key);  // src: GUESS (medium) bit index lookup result
+        long long index = BSScript_ObjectTypeInfo_FindLinkedUserFlag(self, *key);  // src: GUESS (medium) bit index lookup result
         if (index) {
             unsigned int delta = (unsigned int)index - self->unk30;  // src: GUESS (low) offset from base at 0x30
             bitMask = 1u << (unsigned char)((unsigned long long)delta >> 3);
@@ -1110,7 +1110,7 @@ bool BSScript__ObjectTypeInfo::IsObjectFlagSet(u64* key /* src: GUESS (medium) *
     mask = (*(int (**)(void*))(*(char**)guard.obj + 0x60))((void*)guard.obj);  // src: GUESS (medium)
     if (mask) {
         if ((self->unk20 & 3) == 3) {
-            unsigned long long* slot = ((unsigned long long* (*)(void* a1, const char* a2))sub_141496840)(self, (const char*)(*key2));  // src: GUESS (medium)
+            unsigned long long* slot = ((unsigned long long* (*)(void* a1, const char* a2))BSScript_ObjectTypeInfo_FindLinkedUserFlag)(self, (const char*)(*key2));  // src: GUESS (medium)
             if (slot)
                 bit = 1 << (int)(((unsigned long long)slot - self->unk30) >> 3);
         }
@@ -1153,7 +1153,7 @@ bool BSScript__ObjectTypeInfo::CheckPropertyAccess(s64* namePtr /* src: GUESS (m
                 if (flagBits) {
                     unsigned access = self_->unk20 & 3;  // src: GUESS (low)
                     if (access == 3 || (!allowSecondary && access == 2)) {
-                        long long index = ((long long (*)(Struct_141492010* a1, long long a2))sub_141496840)(self_, *maskKey);  // src: GUESS (low)
+                        long long index = ((long long (*)(Struct_141492010* a1, long long a2))BSScript_ObjectTypeInfo_FindLinkedUserFlag)(self_, *maskKey);  // src: GUESS (low)
                         if (index)
                             bitMask = 1 << (int)((index - *(long long*)&self_->unk30) >> 3);
                     }
@@ -1336,9 +1336,9 @@ LABEL_12: {
     return result;
 }
 
-// sub_141496600  name: BSScript::ObjectTypeInfo::FindFunctionByName  // src: GUESS (confidence: low) (binary search by _stricmp over 0x48-byte records in a type-info node; exact owner and name are guess)
+// sub_141496600  name: BSScript::ObjectTypeInfo::FindLinkedProperty  // src: GUESS (confidence: high) (binary search by name over the 0x48 byte property records of the linked data; GetProperty copies the result)
 // sub_141496600: binary-search 0x48-byte records in a type-info node by name
-const char* BSScript__ObjectTypeInfo::FindFunctionByName(const char* name /* src: GUESS (medium) */) {
+const char* BSScript__ObjectTypeInfo::FindLinkedProperty(const char* name /* src: GUESS (medium) */) {
     SKD_FN(141496600);
     const Struct_141492230* node /* src: GUESS (medium) */ = (const Struct_141492230*)this;
     unsigned word20 = node->unk20;  // src: GUESS (low) packed index word at +0x20
@@ -1367,7 +1367,7 @@ const char* BSScript__ObjectTypeInfo::FindFunctionByName(const char* name /* src
     return found;
 }
 
-// sub_1414968b0  name: BSScript::ObjectTypeInfo::FindEntryByName  // src: GUESS (confidence: low) (bucketed table, binary search within bucket, case-insensitive _stricmp key match, returns entry or 0)
+// sub_1414968b0  name: BSScript::ObjectTypeInfo::FindLinkedVariable  // src: LE_MAP (matched by reading the code, confidence: high: binary search of 16-byte records after the user flags; GetVariableUserFlags uses it; LE map has this method)
 // sub_1414968b0: binary search over a bucketed name table (16-byte entries, key via _stricmp); returns entry ptr or 0.
 __int64 BSScript__ObjectTypeInfo::FindEntryByName(const char* name /* src: GUESS (medium) */) {
     SKD_FN(1414968b0);
@@ -1406,14 +1406,14 @@ bool BSScript__ObjectTypeInfo::HasResolvedHandle(void* handle__p, bool noPartial
     if ((self->unk20 & 3) != 3) {
         // a partial match counts only when the caller allows it
         if (!noPartial && (self->unk20 & 3) == 2) {
-            const char* entry = sub_141496600(self, (const char*)handle->unk00);
+            const char* entry = BSScript_ObjectTypeInfo_FindLinkedProperty(self, (const char*)handle->unk00);
             if (entry != 0)
                 return true;
             return false;
         }
         return false;
     }
-    const char* entry = sub_141496600(self, (const char*)handle->unk00);
+    const char* entry = BSScript_ObjectTypeInfo_FindLinkedProperty(self, (const char*)handle->unk00);
     if (entry != 0)
         return true;
     return false;

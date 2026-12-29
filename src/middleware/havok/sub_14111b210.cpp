@@ -135,7 +135,7 @@ extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* ptr, int n0);  /
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
 extern "C" char* sub_14111bc50(void* out, float a2, void* a3, void* a4, void* a5);
-extern "C" void hkGeomConvexHullBuilder_findExtremeEdge(void* a1, void* a2, void* a3, __m128* a4);  // 14111c0e0
+extern "C" void hkGeomConvexHullBuilder_getCommonTangent(void* a1, void* a2, void* a3, __m128* a4);  // 14111c0e0
 extern "C" void hkGeomConvexHullBuilder_findWeightedNeighbours(void* a1, void* a2, void* a3, short a4, void* a5, void* a6, void* a7, RefSlot* a8);  // 14111c4f0
 extern "C" void sub_14111cb00(Struct_14111b210* a1, void* a2, void* a3, short a4, void* a5, void* a6, void* a7, RefSlot* a8, RefSlot* a9);
 extern "C" void sub_14111ce80(void* a1, void* a2, RefSlot* a3, RefSlot* a4, void* a5);
@@ -159,7 +159,7 @@ extern "C" __int64 sub_14111b210(Struct_14111b210* a1, Struct_14111b210_a2* a2, 
     initArr.capAndFlags = 0x80000001;
 
     __m128 baseAxis;
-    hkGeomConvexHullBuilder_findExtremeEdge(a2, a3, initArr.storage, &baseAxis);
+    hkGeomConvexHullBuilder_getCommonTangent(a2, a3, initArr.storage, &baseAxis);
 
     ArrData* curList = (ArrData*)&initArr;
     __m128 savedAxis = baseAxis;

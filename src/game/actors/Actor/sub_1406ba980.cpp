@@ -1,4 +1,4 @@
-// name: ClearRefEntryArray  // src: GUESS (confidence: low) (releases refcounted pointers in 0x18-byte entries, then frees the backing array via MemoryManager::D)
+// name: BSTScatterTableBase::~BSTScatterTableBase  // src: GUESS (confidence: medium) (releases the counted value of each live 0x18 byte entry, frees the entries, zeroes the table at scope end)
 #include "types/MemoryManager.h"
 #include "types/NiRefObject.h"
 #include <intrin.h>

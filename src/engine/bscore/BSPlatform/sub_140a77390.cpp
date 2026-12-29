@@ -1,4 +1,4 @@
-// name: BSPlatform::SetNamedFlag  // src: GUESS (confidence: low) (looks up self's name in a global table, compares and sets an entry flag, stores flag at self+0xA9, r)
+// name: SetContentEntryEnabled  // src: GUESS (confidence: medium) (sets the checked state of the entry's TESFile and stores the flag at A9, the byte read as enabled)
 // Looks up name (default if null) via global table, compares/updates flag at +0xA9, returns flag byte.
 #include "types/TESDataHandler.h"
 #include "types/Struct_140a762e0.h"

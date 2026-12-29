@@ -55,7 +55,7 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);  // 14173dc40
-extern "C" unsigned char sub_1407daac0(void* ev, BSAnimationGraphManager* a3, unsigned int a4, ProcessCallbackAdapter* a5);
+extern "C" unsigned char BGSAnimationSystemUtils_DemandAnimationSet(void* ev, BSAnimationGraphManager* a3, unsigned int a4, ProcessCallbackAdapter* a5);  // 1407daac0
 extern "C" int DAT_14219e548;
 extern "C" void* DAT_14219e540;
 extern "C" char DAT_141b58020[];
@@ -232,6 +232,6 @@ unsigned char Actor::SendAnimationEvent_1407da9b0(int* eventId /* src: GUESS (me
     }
     Handle handle(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);  // src: GUESS (medium)
     if (this->PerformDefaultAction(eventId, (Opaque_1407db1c0_outEvent*)handle.d))
-        result = sub_1407daac0(handle.d, graphManager, param4, param5);
+        result = BGSAnimationSystemUtils_DemandAnimationSet(handle.d, graphManager, param4, param5);
     return result;
 }

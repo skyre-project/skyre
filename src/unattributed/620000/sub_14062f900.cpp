@@ -1,4 +1,4 @@
-// name: UnregisterItemFromLists  // src: GUESS (confidence: low) (locks self+0x48, searches two arrays, may push_back, then compacts the self+0x30 array removing item)
+// name: BSTEventSource<BSSaveDataEvent>::RegisterSink  // src: GUESS (confidence: high) (Locked add to sinks or pending registers, drops pending unregister; callers pass the save data utility's sinks)
 // Removes a2 from one of two pointer arrays under a per-object lock, then from the a1+0x30 array (compacted via sub_140ce0980), releasing the lock on scope exit.
 #include "types/_nested.h"
 #include "types/BSGamerProfile.h"

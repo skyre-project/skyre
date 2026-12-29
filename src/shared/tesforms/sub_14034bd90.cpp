@@ -25,7 +25,7 @@ struct Struct_14034bd90_paramCount {
 static_assert(sizeof(Struct_14034bd90_paramCount) == 0x8, "Struct_14034bd90_paramCount layout");
 }
 
-extern "C" void sub_14034c670(const char* fmt, const char* name);
+extern "C" void Warning_4c670(const char* fmt, const char* name);  // 14034c670
 extern "C" char DAT_14183b170[];
 
 extern "C" void sub_14034bd90(void* unused /* src: GUESS (high) */, Struct_14034bd90_funcInfo* funcInfo /* src: GUESS (medium) */, int entryCount /* src: GUESS (medium) */) {
@@ -41,7 +41,7 @@ extern "C" void sub_14034bd90(void* unused /* src: GUESS (high) */, Struct_14034
                 do {
                     char flag = *paramFlags;  // src: GUESS (low)
                     if (!flag && sawSet) {
-                        sub_14034c670(str_ScriptFunctionSHasMisplacedOptional, funcInfo->unk00);
+                        Warning_4c670(str_ScriptFunctionSHasMisplacedOptional, funcInfo->unk00);
                         flag = *paramFlags;
                     }
                     if (flag)

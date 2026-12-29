@@ -47,21 +47,21 @@ struct Struct_1411b6f20;
 struct TES;
 struct TESObjectREFR;
 extern "C" TES* DAT_1432303b8;
-extern "C" TESForm* BGSDefaultObjectManager_func();
-extern "C" void EmptyFunction_c3370();
-extern "C" long long NavMeshInfoMap_ClearAllPrecomputedPathFlags(char* a1);
+extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
+extern "C" void EmptyFunction_c3370();  // 1404c3370
+extern "C" long long NavMeshInfoMap_ClearAllPrecomputedPathFlags(char* a1);  // 1404c6a80
 extern "C" __int64 sub_1404c8780(char* a1, unsigned char a2, unsigned long long* a3);
-extern "C" unsigned int sub_1404c8960(TESObjectCELL* a1, void* a2);
-extern "C" void* Pathing_MakePathingLocation(Pathing* self, Struct_1411b6f20* result, TESObjectREFR* owner);
-extern "C" char* BSTArrayBase_ctor(char* a) throw(...);
-extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
-extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);
-extern "C" void BSPathingLocation_dtor_b6ab0(void* a);
-extern "C" unsigned long long BSPathingLocation_GetBestNavMeshInfo(char* a);
-extern "C" unsigned char BSPathingLocation_ResolveNavMeshInfoOnly(void* a);
-extern "C" void BSPrecomputedNavmeshInfoPathMap_PrecomputePaths(void* a1, ScrapArray* a2);
+extern "C" unsigned int TESObjectCELL_CollectReferencesOfBase(TESObjectCELL* a1, void* a2);  // 1404c8960
+extern "C" void* Pathing_MakePathingLocation(Pathing* self, Struct_1411b6f20* result, TESObjectREFR* owner);  // 1404d7280
+extern "C" char* BSTArrayBase_ctor(char* a) throw(...);  // 140ce0970
+extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
+extern "C" void BSPathingLocation_dtor_b6ab0(void* a);  // 1411b6ab0
+extern "C" unsigned long long BSPathingLocation_GetBestNavMeshInfo(char* a);  // 1411b6dc0
+extern "C" unsigned char BSPathingLocation_ResolveNavMeshInfoOnly(void* a);  // 1411b7b20
+extern "C" void BSPrecomputedNavmeshInfoPathMap_PrecomputePaths(void* a1, ScrapArray* a2);  // 1411f06c0
 // 1411f06c0
 namespace {
 struct FunctorGuard {
@@ -125,7 +125,7 @@ struct DispatchArg {
     int pad;
 };
 }
-extern "C" void BSPrecomputedNavmeshInfoPathMap_ClearPrecomputedPaths(void* p);
+extern "C" void BSPrecomputedNavmeshInfoPathMap_ClearPrecomputedPaths(void* p);  // 1411f0a70
 extern "C" void sub_1411f05f0(void* p);
 namespace {
 // Struct_1411f0590_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -142,8 +142,8 @@ static_assert(sizeof(Struct_1411f0590_t) == 0x48, "Struct_1411f0590_t layout");
 }
 extern "C" long long DAT_1433508f8;
 extern "C" char DAT_1420d3ff0[];
-extern "C" char* BSTArrayHeapAllocator_ctor(void*) throw(...);
-extern "C" void BSTArrayHeapAllocator_dtor(void*);
+extern "C" char* BSTArrayHeapAllocator_ctor(void*) throw(...);  // 140ce0cb0
+extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 
 // sub_1404c8360  name: PrecomputedNavmeshInfoPathMap::PrecomputedNavmeshInfoPathMap  // src: FO4_PDB (??0PrecomputedNavmeshInfoPathMap@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.8, 8.8 above the next one)
 // sub_1404c8360 -- calls sub_1411f0590(self) and returns self.
@@ -186,7 +186,7 @@ void PrecomputedNavmeshInfoPathMap::PrecomputePathsFromRoadMarkers() {
         while (status == 1) {
             TESObjectCELL* elem = (TESObjectCELL*)(*(void**)(offset + (uintptr_t)g->interiorCells.data));  // src: GUESS (medium) (table entry)
             if (elem) {
-                status = sub_1404c8960(elem, pCtx);
+                status = TESObjectCELL_CollectReferencesOfBase(elem, pCtx);
             }
             ++idx;
             offset += 8;

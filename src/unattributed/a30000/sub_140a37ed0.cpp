@@ -10,7 +10,7 @@ struct Opaque_140a37ed0_ctx;
 
 // Opaque_140a37ed0_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a37ed0_result;
-extern "C" void* sub_1409da4d0(SkyrimVM* a, void* b);
+extern "C" void* SkyrimVM_UnregisterForTrackedStatsEvent(SkyrimVM* a, void* b);  // 1409da4d0
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 extern "C" void* sub_140a37ed0(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, Opaque_140a37ed0_ctx* ctx /* src: GUESS (low) */, TESForm* request /* src: GUESS (low) */) {
@@ -18,5 +18,5 @@ extern "C" void* sub_140a37ed0(BSScript__Internal__VirtualMachine* self /* src: 
     SkyrimVM* globalValue = GameVM_pInstance;  // src: GUESS (medium)
     // request byte at +0x1A is passed to the resolved handler as its selector
     Opaque_140a37ed0_result* result = (Opaque_140a37ed0_result*)(*(void* (**)(void*, unsigned int, void*))(*(char**)resolved + 0x20))(resolved, request->formType, request);  // src: GUESS (medium)
-    return sub_1409da4d0(globalValue, result);
+    return SkyrimVM_UnregisterForTrackedStatsEvent(globalValue, result);
 }

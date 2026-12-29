@@ -38,15 +38,15 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 extern "C" BaseExtraList* ExtraDataList_ctor(char* self);  // 140157420
 extern "C" void ExtraDataList_CopyListForContainer(char* dst, char* src, bool keepSrc);  // 14015a0b0
 extern "C" BSExtraData* BaseExtraList_GetExtraByType_0x2e(char* a);  // 140164830
-extern "C" void* ExtraDataList_GetSeedIndex(BaseExtraList* self);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(BaseExtraList* self);  // 140164c20
 extern "C" long long* ExtraDataList_dtor_c6f30(long long* list, unsigned flag) noexcept;  // 1401c6f30
 extern "C" unsigned int TESContainer_GetObjectCount(const Container* self, TESBoundObject* key);  // 1401e0b10
 extern "C" InventoryEntryData* InventoryEntryData_ctor(char* self, void* a, unsigned b);  // 140227ef0
 extern "C" void InventoryChanges_AddChangeItem(Changes* self, Entry* entry, bool deleteEntry);  // 14022cd20
-extern "C" void sub_140240a90(long long* head, long long* val, long long (*cb)(long long, void*), void* arg);
+extern "C" void BSSimpleList_AddTail(long long* head, long long* val, long long (*cb)(long long, void*), void* arg);  // 140240a90
 extern "C" unsigned int BSSimpleList_CountItems(void* self);  // 140241140
 struct MemoryManager;
-extern "C" TESContainer* TESObjectREFR_GetCalcLevel_e8660(void* self);  // 1402e8660
+extern "C" TESContainer* TESObjectREFR_GetContainer(void* self);  // 1402e8660
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
@@ -150,11 +150,11 @@ extern "C" void sub_14023ad40(InvChanges* inventory /* src: GUESS (low) */, TESO
     if (!target64)
         return;
 
-    Changes* targetChanges = (Changes*)ExtraDataList_GetSeedIndex(target64);
+    Changes* targetChanges = (Changes*)ExtraDataList_GetInventoryChanges(target64);
     if (!targetChanges)
         return;
 
-    TESContainer* cont = (TESContainer*)(inventory->owner ? (ContainerData*)TESObjectREFR_GetCalcLevel_e8660(inventory->owner) : nullptr);
+    TESContainer* cont = (TESContainer*)(inventory->owner ? (ContainerData*)TESObjectREFR_GetContainer(inventory->owner) : nullptr);
     uint32_t count = cont->numContainerObjects;
     ContainerEntry** pEntry = (ContainerEntry**)cont->containerObjects;
     if (count) {
@@ -163,7 +163,7 @@ extern "C" void sub_14023ad40(InvChanges* inventory /* src: GUESS (low) */, TESO
             TESBoundObject* form = (TESBoundObject*)((*pEntry)->item);
             RTDynamicCast_a97da(form, 0, desc_1420dba80, desc_1420e0118, 0);
             if (form) {
-                const Container* container = inventory->owner ? (const Container*)TESObjectREFR_GetCalcLevel_e8660(inventory->owner) : nullptr;
+                const Container* container = inventory->owner ? (const Container*)TESObjectREFR_GetContainer(inventory->owner) : nullptr;
                 int baseCount = TESContainer_GetObjectCount(container, form);
 
                 EntryNode* cur = inventory->entries;
@@ -201,7 +201,7 @@ extern "C" void sub_14023ad40(InvChanges* inventory /* src: GUESS (low) */, TESO
                                 ExtraListHeapObj* copyEx = new ExtraListHeapObj();
                                 long long val = (long long)copyEx;
                                 ExtraDataList_CopyListForContainer((char*)copyEx, exNode->item, true);
-                                sub_140240a90((long long*)newEntry->extraList, &val, nullptr, nullptr);
+                                BSSimpleList_AddTail((long long*)newEntry->extraList, &val, nullptr, nullptr);
                                 exNode = exNode->next;
                             } while (exNode);
                         }

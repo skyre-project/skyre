@@ -143,7 +143,7 @@ extern "C" void* GetGlobal_dd930();  // 140add930
 extern "C" void* GetGlobal_dd9f0();  // 140add9f0
 extern "C" int hkbBindable_copyVariablesToMembers(char* self, void* arg, bool only);  // 140adba30
 extern "C" void hkbBlenderGenerator_computeEndInterval(char* node);  // 140b028e0
-extern "C" float sub_140b236f0(char* node, int idx);
+extern "C" float hkbBlenderGeneratorUtils_getGeneratorWeight(char* node, int idx);  // 140b236f0
 // retail leaves r8 unset at both calls (neither callee uses it); 0 is passed for the declared slot
 extern "C" int hkbStateMachine_getStartStateId(char* node, hkbContext* ctx, long long unused);  // 140af8d30
 extern "C" int hkbStateMachine_getStateIndex(char* node, int idx, unsigned long long unused);  // 140af4a30
@@ -348,7 +348,7 @@ dispatch:
             hkbBlenderGenerator_computeEndInterval((char*)node);
         }
         for (int i = 0; i < node->unk68; ++i) {
-            float w = sub_140b236f0((char*)node, i);
+            float w = hkbBlenderGeneratorUtils_getGeneratorWeight((char*)node, i);
             Struct_140c436b0_desc* desc = (Struct_140c436b0_desc*)((char**)node->unk60)[i];
             char* child = Lookup((char*)ctx, desc->unk30);
             if (child && (flags->unk07 || w > 0.0f || (((char*)node)[0x5a] & 8))) {

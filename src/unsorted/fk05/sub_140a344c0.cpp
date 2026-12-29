@@ -12,7 +12,7 @@ namespace {
 struct Variant;
 }
 
-extern "C" unsigned long long sub_1409fdfd0(unsigned long long* self, unsigned int idx, unsigned int tag);
+extern "C" unsigned long long BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame(unsigned long long* self, unsigned int idx, unsigned int tag);  // 1409fdfd0
 extern "C" __int64 BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(int* a1);  // 140a343c0
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
@@ -50,7 +50,7 @@ struct Variant {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned int sub_140a344c0(NativeFunction1* nativeFunction /* src: GUESS (low) */, int* baseVar /* src: GUESS (low) */, Opaque_140a344c0_a3* vm /* src: GUESS (low) */, unsigned int stackId /* src: GUESS (low) */, unsigned long long* outVariable /* src: GUESS (low) */, BSScript__StackFrame* frame /* src: GUESS (low) */) {
     unsigned int tag = BSScript_Stack_GetPageForFrame(frame->parent, frame);
-    unsigned long long payload = sub_1409fdfd0((unsigned long long*)frame, 0, tag);
+    unsigned long long payload = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame((unsigned long long*)frame, 0, tag);
     void (*fn)(void*, unsigned int, __int64, unsigned long long) =
         *(void (**)(void*, unsigned int, __int64, unsigned long long))(&nativeFunction->stub);
     bool res = true;

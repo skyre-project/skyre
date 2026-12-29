@@ -1,4 +1,4 @@
-// name: GetStaticPairArray  // src: GUESS (confidence: low) (function-local static guard init of three placement-new Pair objects, atexit cleanup, returns static)
+// name: TESActivateEvent::GetEventSource  // src: GUESS (confidence: medium) (function-static event source; ActivateRef sends activator and reference through it; FO4 PDB has QSource for this event)
 // sub_1402fb8f0 -- function-local static getter for the 3-pair global at DAT_1431df370 built under guard DAT_1431df3c8.
 #include <new>
 #include <stdint.h>
@@ -12,7 +12,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" void sub_141749400();
+extern "C" void DestroyActivationEventSource();  // 141749400
 
 extern "C" __declspec(thread) int boot_tls2a08;
 
@@ -30,21 +30,21 @@ namespace {
 struct MemberA {
     char pad[0x10];
     __forceinline MemberA() { BSTArrayHeapAllocator_ctor(this); }
-    __forceinline ~MemberA() { sub_141749400(); }
+    __forceinline ~MemberA() { DestroyActivationEventSource(); }
 };
 struct MemberB {
     char pad[0x08];
     __forceinline MemberB() { BSTArrayBase_ctor(this); }
-    __forceinline ~MemberB() { sub_141749400(); }
+    __forceinline ~MemberB() { DestroyActivationEventSource(); }
 };
 struct Pair {
     MemberA a;
     MemberB b;
     __forceinline Pair() {}
-    __forceinline ~Pair() { sub_141749400(); }
+    __forceinline ~Pair() { DestroyActivationEventSource(); }
 };
 struct FooterGuard {
-    __forceinline ~FooterGuard() { sub_141749400(); }
+    __forceinline ~FooterGuard() { DestroyActivationEventSource(); }
 };
 }  // namespace
 
@@ -75,7 +75,7 @@ extern "C" void* sub_1402fb8f0(void) {
 
     GetStaticPairArray_static_qword = 0;
     GetStaticPairArray_static_flag = 0;
-    crt_atexit(sub_141749400);
+    crt_atexit(DestroyActivationEventSource);
     crt_Init_thread_footer(&GetStaticPairArray_guard);
     return GetStaticPairArray_static_data;
 }

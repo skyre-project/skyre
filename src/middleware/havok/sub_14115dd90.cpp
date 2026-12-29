@@ -87,7 +87,7 @@ extern "C" void hkpFixedBufferRayHitCollector_addRayHitImplementation(void*, voi
 extern "C" void sub_14115cab0(Struct_14115dd90_bundle* out, const __m128* origin0, const __m128* dir0,
                               const __m128* origin1, const __m128* dir1, const __m128* origin2, const __m128* dir2,
                               const __m128* origin3, const __m128* dir3, int mask);
-extern "C" void sub_14115cbb0(Struct_14115dd90_query* query, Struct_14115dd90_command* command, void* filter);
+extern "C" void hkCpuWorldRayCastCollector_init(Struct_14115dd90_query* query, Struct_14115dd90_command* command, void* filter);  // 14115cbb0
 
 extern "C" __m128 DAT_1419ba670;  // earliest hit (lower clamp)
 extern "C" __m128 DAT_141829440;  // latest hit (upper clamp)
@@ -154,7 +154,7 @@ extern "C" void sub_14115dd90(Struct_14115dd90_tree* tree /* src: GUESS (high) *
         for (long long i = 0; i < count; ++i) {
             const int idx = indices[i];
             if (RayHitsBox(boxMin, boxMax, &rays[idx])) {
-                sub_14115cbb0(queries, &commands[idx], filter);
+                hkCpuWorldRayCastCollector_init(queries, &commands[idx], filter);
                 ((void (*)(void*, Struct_14115dd90_node*))queries->unk10[1])(&queries->unk10, node);
             }
         }
@@ -177,7 +177,7 @@ extern "C" void sub_14115dd90(Struct_14115dd90_tree* tree /* src: GUESS (high) *
                 batchIndex[j] = idx;
                 Struct_14115dd90_command* command = &commands[idx];
                 Struct_14115dd90_query* query = &queries[j];
-                sub_14115cbb0(query, command, filter);
+                hkCpuWorldRayCastCollector_init(query, command, filter);
                 _mm_store_ps(query->unk90, _mm_set1_ps(fractions[idx]));
                 batchFraction[j] = fractions[idx];
                 if (command->unk40) {

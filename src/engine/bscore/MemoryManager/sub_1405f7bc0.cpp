@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1405f7bc0_lockedList) == 0x40, "Struct_1405f7bc0_loc
 
 extern "C" void operator_delete_sized(__int64 aw1, unsigned long long);  // 1415a743c
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
-extern "C" long long sub_1405fccb0(void* a1, void* a2, void* a3);
+extern "C" long long BNETRequestList_AppendCancelled(void* a1, void* a2, void* a3);  // 1405fccb0
 extern "C" void BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(void* a, void* b);  // 141257f70
 extern "C" char* DAT_1431e0138;
 
@@ -63,7 +63,7 @@ extern "C" void sub_1405f7bc0(Struct_1405f7bc0_lockedList* lockedList /* src: GU
                     _InterlockedIncrement(&ctrl->uses);  // hold a strong ref while the callback runs
                 pair[0] = cur->cbPtr;
                 pair[1] = (long long)cur->cbCtrl;
-                sub_1405fccb0(cur->key, pair, &lockedList->unk08);
+                BNETRequestList_AppendCancelled(cur->key, pair, &lockedList->unk08);
             } else {
                 BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(g_pBSPlatform_BSBethesdaPlatform, cur->key);
             }

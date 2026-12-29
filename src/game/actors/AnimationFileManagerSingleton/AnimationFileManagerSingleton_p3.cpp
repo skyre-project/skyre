@@ -23,8 +23,8 @@ struct Opaque_140be7410_c;
 // Opaque_140be7410_rawMem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140be7410_rawMem;
 extern "C" void* BSAnimationSetRequest_ctor(void*, int, void*, void*, bool, void*);  // 140be99d0
-extern "C" void sub_140bebc80(void*);  // smart-pointer release (null-safe)
-extern "C" void sub_140be9b10(void*);
+extern "C" void BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(void*);  // 140bebc80: smart-pointer release (null-safe)
+extern "C" void BSAnimationSetRequest_IsCompleted(void*);  // 140be9b10
 extern "C" void BSRecursiveLock_Lock(void*, int);  // 1401b4d80: BSSpinLock::Lock
 extern "C" void BSTPriorityQueue_Push(void*, void*);  // 140bebaf0: map insert {key, ptr}
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -39,13 +39,13 @@ struct SP {
     __forceinline SP(const SP& o) : p(o.p) {
         if (p) _InterlockedIncrement(&p->rc);
     }
-    __forceinline ~SP() { sub_140bebc80(p); }
+    __forceinline ~SP() { BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(p); }
     __forceinline SP& operator=(Obj* n) {
         if (p != n) {
             if (n) _InterlockedIncrement(&n->rc);
             Obj* old = p;
             p = n;
-            sub_140bebc80(old);
+            BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(old);
         }
         return *this;
     }
@@ -103,13 +103,13 @@ struct SP_140be75d0 {
     __forceinline SP_140be75d0(const SP_140be75d0& o) : p(o.p) {
         if (p) _InterlockedIncrement(&p->rc);
     }
-    __forceinline ~SP_140be75d0() { sub_140bebc80(p); }
+    __forceinline ~SP_140be75d0() { BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(p); }
     __forceinline SP_140be75d0& operator=(Obj_140be75d0* n) {
         if (p != n) {
             if (n) _InterlockedIncrement(&n->rc);
             Obj_140be75d0* old = p;
             p = n;
-            sub_140bebc80(old);
+            BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(old);
         }
         return *this;
     }
@@ -187,7 +187,7 @@ void* AnimationFileManagerSingleton::RequestAnimationSet(int ctorFlags /* src: G
                                                                limited && src->unk18 <= uiMaxPermanentSetSize_Animation, c)
                             : nullptr;  // src: GUESS (high)
         sp = entry;
-        sub_140be9b10(sp.p);
+        BSAnimationSetRequest_IsCompleted(sp.p);
         Guard g((SpinLock*)&this->lockA);  // owner spin lock (+0xc), held while inserting  // src: GUESS (medium)
         KeyPtr kp = {key, sp};  // src: GUESS (high)
         BSTPriorityQueue_Push(&this->requestQueue, &kp);
@@ -209,7 +209,7 @@ void* AnimationFileManagerSingleton::RequestAnimationSet(int id /* src: GUESS (m
     SP_140be75d0 sp;  // src: GUESS (medium) (returned entry)
     if (src->unk18 > 0 && fn) {
         sp = (Obj_140be75d0*)new Entry(id, (char*)src, (void*)fn, (void*)ctx0, (void*)ctx1, limited && src->unk18 <= uiMaxPermanentSetSize_Animation);
-        sub_140be9b10(sp.p);
+        BSAnimationSetRequest_IsCompleted(sp.p);
         Guard_140be75d0 g((SpinLock_140be75d0*)&this->lockA);
         KeyPtr_140be75d0 kp = {key, sp};  // src: GUESS (medium) (map node value)
         BSTPriorityQueue_Push(&this->requestQueue, &kp);

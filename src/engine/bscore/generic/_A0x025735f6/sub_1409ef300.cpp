@@ -30,7 +30,7 @@ struct Variant {
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" bool BSTArray_T_SetSize(void* a, unsigned int n);  // 1409d5630
-extern "C" long long* sub_1409e9ba0(void* a1, TESBoundObject* a2, BSScript__Internal__VirtualMachine* a3);
+extern "C" long long* BSScript_TypeTraits_TESForm_CreateVarFromValue(void* a1, TESBoundObject* a2, BSScript__Internal__VirtualMachine* a3);  // 1409e9ba0
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 
@@ -47,7 +47,7 @@ struct TagScope {
 
 struct ScopedVariant : Variant {
     __forceinline ScopedVariant(long long a2, long long a3) {
-        sub_1409e9ba0(this->data, (TESBoundObject*)a2, (BSScript__Internal__VirtualMachine*)a3);
+        BSScript_TypeTraits_TESForm_CreateVarFromValue(this->data, (TESBoundObject*)a2, (BSScript__Internal__VirtualMachine*)a3);
     }
     __forceinline ~ScopedVariant() {
         BSScript_Variable_Cleanup(this);

@@ -98,9 +98,9 @@ tail:
     out->unk04 = 0x7F7FFFFF;
 }
 
-// sub_14090f790  name: DisableHeavyItemsFunc::DisableHeavyItemsFunc  // src: LE_MAP (??0DisableHeavyItemsFunc@@QAE@AAV?$BSPointerHandle@VActor@@V?$BSUntypedPointerHandle@$0BA@$09@@@@0@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.3, 2.2 above the next one)
+// sub_14090f790  name: DisableHeavyItemsFunc::DisableHeavyItemsFunc  // src: LE_MAP (matched by reading the code, confidence: high: installs the DisableHeavyItemsFunc vtable and stores its arguments; LE map constructor)
 // sub_14090f790: sets flag at +0x10, picks int source by global compare, calls sub_14090fa80, returns self.
-Struct_14090f760* DisableHeavyItemsFunc::Construct_14090f790(int* src /* src: GUESS (medium) */, int* alt /* src: GUESS (medium) */) {
+Struct_14090f760* DisableHeavyItemsFunc::ctor(int* src /* src: GUESS (medium) */, int* alt /* src: GUESS (medium) */) {
     SKD_FN(14090f790);
     Struct_14090f760* self /* src: GUESS (high) */ = (Struct_14090f760*)this;
     // flag byte at +0x10 marks the menu value as initialised

@@ -49,7 +49,7 @@ static inline void msvc_free_block(char* p, size_t n) {
     operator_delete_sized(q, n);
 }
 
-extern "C" void sub_1415d4d00(void* p);
+extern "C" void ReleaseMenuTexture(void* p);  // 1415d4d00
 extern "C" void std_Tree_clear_283a0(void* p);  // 1401283a0
 extern "C" void* sub_1401280d0(void** hdr) {
     Struct_1401280d0_n* n = (Struct_1401280d0_n*)*(char**)*hdr;
@@ -57,7 +57,7 @@ extern "C" void* sub_1401280d0(void** hdr) {
         do {
             Struct_1401280d0_pl* pl = (Struct_1401280d0_pl*)n->unk28;
             if (pl) {
-                if (((char*)pl)[0xc] == 0) { pl->unk18 = 0; sub_1415d4d00((char*)&pl->unk10); pl->unk20 = 0; }
+                if (((char*)pl)[0xc] == 0) { pl->unk18 = 0; ReleaseMenuTexture((char*)&pl->unk10); pl->unk20 = 0; }
                 operator_delete_sized(pl, 0x28);
             }
             n = (Struct_1401280d0_n*)n->unk10;

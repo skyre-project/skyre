@@ -1,4 +1,4 @@
-// name: InitRecordRange  // src: GUESS (confidence: low) (loops over count 0x40-byte records from startIndex, calls per-record init sub_1411b65c0, writes floa)
+// name: BSTArray<OptWarpToMessage,BSTArrayHeapAllocator>::ConstructDefaultItems  // src: LE_MAP (matched by reading the code, confidence: high: constructs 0x40-byte location plus angle records; data pointer at 0 means heap allocator; LE map type)
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 // sub_14079aad0: for a3 records starting at *a1 + a2*0x40, call sub_1411b65c0 and fill float/zero tail fields

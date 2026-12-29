@@ -26,7 +26,7 @@ struct Struct_140593040_nodeHandle {
 static_assert(sizeof(Struct_140593040_nodeHandle) == 0x10, "Struct_140593040_nodeHandle layout");
 }
 // sub_140593040: classify node kind at +0x18 (returns bool), optional call on kind 0, release refcounted ptr at nodeHandle[1].
-extern "C" long long sub_140586cf0(MarketplaceContentRecord* p);
+extern "C" long long MarketplaceContent_AddOrUpdate(MarketplaceContentRecord* p);  // 140586cf0
 
 extern "C" unsigned char sub_140593040(Opaque_140593040_ctx* ctx /* src: GUESS (low) */, Struct_140593040_nodeHandle* nodeHandle /* src: GUESS (low) */) {
     Struct_140593040_node* node = (Struct_140593040_node*)nodeHandle->unk00;  // src: GUESS (medium)
@@ -53,7 +53,7 @@ extern "C" unsigned char sub_140593040(Opaque_140593040_ctx* ctx /* src: GUESS (
         break;
     }
     if (kind == 0)
-        sub_140586cf0((MarketplaceContentRecord*)&node->unk38);
+        MarketplaceContent_AddOrUpdate((MarketplaceContentRecord*)&node->unk38);
     {
         // refcounted release: free when the strong count hits zero, then the weak count
         NiRefObject* refPtr = (NiRefObject*)nodeHandle->unk08;  // src: GUESS (medium)

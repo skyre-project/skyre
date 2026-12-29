@@ -32,8 +32,8 @@ extern "C" GFxASCharacter* GASValue_ToASCharacter(char* v, void* x);  // 140d0dd
 extern "C" unsigned int GASValue_ToInt32(Val* a1, char* a2);  // 140d0dfc0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
-extern "C" char* GASFnCall_Arg(GASFnCall* self, int idx);
-extern "C" void* sub_140d48630(void* p, int x);
+extern "C" char* GASFnCall_Arg(GASFnCall* self, int idx);  // 140d0c7f0
+extern "C" void* GFxMovieRoot_GetLevelMovie(void* p, int x);  // 140d48630
 extern "C" GFxASCharacter* GASEnvironment_FindTarget(void* ctx, long long* out, int flags);  // 140d24cb0
 extern "C" void GFxMovieRoot_AddLoadQueueEntry(char* ctx, void* obj, void* def, int z, void* zp);  // 140d41da0
 extern "C" char GRefCountNTSImpl_Release(void* o);  // 140cf3270
@@ -63,7 +63,7 @@ extern "C" char sub_140d84b90(GASFnCall* object /* src: GUESS (low) */) {
                 char* v8 = GASFnCall_Arg(object, 0);
                 int v9 = GASValue_ToInt32((Val*)v8, (char*)unk30);
                 void* movieRoot = ((RetFn)GASEnvironment_GetMovieRoot)((char*)(Struct_140d192f0*)object->Env);
-                target = (Struct_140d84b90_v5*)sub_140d48630(movieRoot, v9);
+                target = (Struct_140d84b90_v5*)GFxMovieRoot_GetLevelMovie(movieRoot, v9);
                 if (target)
                     ++target->unk08;
             } else {

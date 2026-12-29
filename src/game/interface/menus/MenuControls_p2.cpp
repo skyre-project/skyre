@@ -93,7 +93,7 @@ extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" bool sub_140cf9700(char* a1, int a2, unsigned int a3, void* a4);
 extern "C" void* KeyEventQueue_AddEntry(void* a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned char a6);  // 141172b70
-extern "C" void* sub_141172c40(void* a1, unsigned int a2, unsigned int a3, float a4, float a5, float a6, unsigned int a7);
+extern "C" void* BSInputEventPool_AddMouseEvent(void* a1, unsigned int a2, unsigned int a3, float a4, float a5, float a6, unsigned int a7);  // 141172c40
 extern "C" float DAT_1417e2820;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_1420bb388;
@@ -366,7 +366,7 @@ __forceinline void* AddKeyEvent(MenuEvent type, unsigned int key) { return KeyEv
 
 __forceinline void* AddMouseEvent(MenuEvent type, unsigned int button, float wheel) {
     const float* cursor = g_UIManager_ctor_pMenuCursorState;
-    return sub_141172c40(g_BSInputDeviceManager_ctor_ptr, type, button, cursor[1], cursor[2], wheel, 0);
+    return BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, type, button, cursor[1], cursor[2], wheel, 0);
 }
 
 // The key that does the same in every menu, whatever the player's keys are. 0 if there is none.

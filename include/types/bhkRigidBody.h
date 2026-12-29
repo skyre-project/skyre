@@ -161,14 +161,14 @@ struct bhkRigidBody : public bhkEntity {
     __declspec(noinline) void SetAngularVelocity(void* arg /* src: GUESS (low) */); // sub_141058e40
     SKD_METHOD void Activate(long long callArgFirst /* src: GUESS (low) */, long long callArgSecond /* src: GUESS (low) */); // sub_141059050
     SKD_METHOD void AddLinkedObject(bhkConstraint* obj); // sub_141059220
-    SKD_METHOD void ForEachChildEntity(bhkWorld* world /* src: GUESS (low) */); // sub_141059330
+    SKD_METHOD void AddActConToWorld(bhkWorld* world /* src: GUESS (low) */); // sub_141059330
     SKD_METHOD void ApplyKeyframe(void* targetPos /* src: GUESS (medium) */, void* targetRot /* src: GUESS (medium) */, float invDt /* src: GUESS (medium) */, float blend /* src: GUESS (medium) */); // sub_141059430
     SKD_METHOD char SetMotionType(int newState /* src: GUESS (medium) */); // sub_1410586b0
     SKD_METHOD void SetActive(unsigned char flag /* src: GUESS (medium) */); // sub_141058cd0
     static SKD_METHOD unsigned int CalculateTotalCenterOfMass(long long self /* src: GUESS (low) */, void* hitResult /* src: GUESS (medium) */, unsigned int* outFlag /* src: GUESS (low) */); // sub_14105a4e0
     static SKD_METHOD bhkRigidBody* CreateObject();     // sub_141056de0
     SKD_METHOD void RemoveActionConstraints();          // sub_14105a3e0
-    SKD_METHOD long long GetWorldBoundingBox(char* outBuffer /* src: GUESS (medium) */); // sub_141058c70
+    SKD_METHOD long long GetAabbLocal(char* outBuffer /* src: GUESS (medium) */); // sub_141058c70
 };
 
 static_assert(sizeof(bhkRigidBody) == 0x40, "bhkRigidBody layout");

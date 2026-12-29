@@ -22,14 +22,14 @@ struct Vec {
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
-extern "C" MarketplaceContent* sub_1405869a0(void* obj);
-extern "C" long long sub_14058c8b0(void* a1);
+extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
+extern "C" long long MarketplaceContentCollection_GetOrCreate(void* a1);  // 14058c8b0
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 extern "C" void MarketplaceContentCollection_dtor_bfad0(void* self) noexcept;  // 1415bfad0
-extern "C" char* sub_1415bfca0(void* dst, void* src);
-extern "C" void sub_14058bd60(void* self, void* rec);
+extern "C" char* MarketplaceContentCollection_ctor(void* dst, void* src);  // 1415bfca0
+extern "C" void BSPlatform_BSUserContentCollection_FillRecord(void* self, void* rec);  // 14058bd60
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo_noreturn();
 
 namespace {
@@ -81,9 +81,9 @@ extern "C" void sub_140588720(Struct_140588720* self /* src: GUESS (medium) */) 
     nameSrc2 = str_Empty_19;
     if (self->unkC8) nameSrc2 = (char*)self->unkC8;
     BSString_Set_0d710(&nameB, nameSrc2, 0);
-    found = sub_1405869a0(&rec10);
+    found = FindMarketplaceContent(&rec10);
     BSPlatform_ContentId_dtor(&rec10);
-    if (!found) sub_14058c8b0(self);
+    if (!found) MarketplaceContentCollection_GetOrCreate(self);
     keyPtr = &rec10;
     keys14[0] = self->unkB0;
     keys14[1] = self->unkB4;
@@ -101,15 +101,15 @@ extern "C" void sub_140588720(Struct_140588720* self /* src: GUESS (medium) */) 
     rec10.vec.b = 0;
     rec10.vec.e = 0;
     BSString_Set_0d710(&rec10.vec, fallback, 0);
-    sub_1415bfca0(out, &rec10);
+    MarketplaceContentCollection_ctor(out, &rec10);
     BSPlatform_ContentId_dtor(&rec14);
-    sub_14058bd60(self, out);
+    BSPlatform_BSUserContentCollection_FillRecord(self, out);
     rec10.vec.b = 0;
     rec10.vec.e = 0;
     rec10.vec.c = 0;
     keyPtr = out;
     vector_void_ptr_Emplace_reallocate(&rec10.vec, nullptr, &keyPtr);
-    sub_1415bb460(0x3A, &rec10, 0);
+    BSPlatform_DispatchListenerEvent(0x3A, &rec10, 0);
     allocBase = (long long)rec10.vec.b;
     if (rec10.vec.b) {
         if ((unsigned long long)(8 * (((char*)rec10.vec.c - (char*)rec10.vec.b) >> 3)) >= 0x1000) {

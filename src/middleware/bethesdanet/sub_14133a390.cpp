@@ -34,7 +34,7 @@ extern "C" unsigned long long sub_1412b4b20();
 extern "C" void* bnet_CallbackParams_ctor_c83a0(void* out, void* a2);  // 1412c83a0
 extern "C" void BSPlatform_BSUserContent_ctor_5cd20(void* self);  // 14125cd20
 extern "C" int BSPlatform_GetBNetResultFromError(unsigned long long key);  // 1412b4840
-extern "C" void sub_14125e910(void* self, void* v);
+extern "C" void BSPlatform_BSUserContent_CopyFromContentDetails(void* self, void* v);  // 14125e910
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" char DAT_14217baf8[];
 extern "C" char DAT_14218f670[];
@@ -63,7 +63,7 @@ extern "C" void* sub_14133a390(void*, void* a2) {
             if (unk08 && !status) {
                 const char* v9 = (const char*)sub_1412b4b20();
                 if (_stricmp((const char*)(unk08 + 0xD8), v9) == 0)
-                    sub_14125e910(&g, (void*)unk08);
+                    BSPlatform_BSUserContent_CopyFromContentDetails(&g, (void*)unk08);
                 else
                     status = 0x24;
             }

@@ -552,7 +552,7 @@ struct AllocFunctor_1404d9a50 : AllocFunctorBase {
 extern "C" char* DoorTeleportData_GetTeleportPosition(char* a);  // 140191880
 extern "C" void TESObjectREFR_GetTeleport(char* a);  // 140301090
 extern "C" void* TESObjectREFR_GetLinkedDoorTeleportPosition(TESObjectREFR* s);  // 1403010a0
-extern "C" void sub_14036d610(char* self);
+extern "C" void BSScrapNavmeshInfoPath_dtor(char* self);  // 14036d610
 extern "C" void BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0
 extern "C" Struct_14036d610* BSScrapNavmeshInfoPath_ctor(char* self);  // 1411b8d60
 extern "C" float BSPathing_ComputeApproxPathLengthFromInfoSearchResults(void* a1, void* a2, void* a3, void* a4);  // 1411b9f00
@@ -621,7 +621,7 @@ struct LocalPathResult {
         BSScrapNavmeshInfoPath_ctor(pad0);
     }
     __forceinline ~LocalPathResult() {
-        sub_14036d610(pad0);
+        BSScrapNavmeshInfoPath_dtor(pad0);
     }
 };
 

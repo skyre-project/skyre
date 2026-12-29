@@ -1,4 +1,4 @@
-// name: BGSMaterialObject_ClearPayloadArray  // src: GUESS (confidence: low) (loops over 16-byte entries freeing each payload via MemoryManager::Deallocate, optionally frees hold)
+// name: BSTArray<BGSMaterialObject::FILE_DATA,BSTArrayHeapAllocator>::Clear  // src: LE_MAP (matched by reading the code, confidence: high: frees each 16-byte entry's buffer, optionally the block, count to 0; LE map bool)
 // sub_140321e60: clear a 16-byte-entry array at [a1] via sub_140cde6a0 (optionally free holder), then zero count at +0x10.
 #include "types/MemoryManager.h"
 #include "types/_nested.h"

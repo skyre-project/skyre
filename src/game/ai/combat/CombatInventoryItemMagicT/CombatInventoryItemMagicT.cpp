@@ -410,7 +410,7 @@ struct CII_140846bb0;
 extern "C" char DAT_14194e858[];
 extern "C" char DAT_14194e978[];
 extern "C" bool CombatMagicCasterRestore_CheckShouldEquip(CombatController* self, CombatInventoryItemMagicT* actor);  // 140834cb0
-extern "C" float sub_1408f2700(int a1);
+extern "C" float CombatAIFormulas_CalcRestoreRestrictTime(int a1);  // 1408f2700
 extern "C" void* BSTPointerHashMap_FindOrInsert(void* self, unsigned long long key, unsigned long long* valp);  // 14084a5b0
 extern "C" float DAT_14324430c;
 extern "C" char DAT_143254a10[];
@@ -3578,7 +3578,7 @@ struct RestrictionTime {
 // body: MUDCRAB (unmapped/support/Obj847100.cpp)
 void CombatInventoryItemMagicT::Unequip_CombatInventoryItemScroll(CombatController* controller) {
     SKD_FN(140847100);
-    const float value = sub_1408f2700(*(unsigned int*)((char*)*(void**)((char*)this->effect + 0x10) + 0xC4));
+    const float value = CombatAIFormulas_CalcRestoreRestrictTime(*(unsigned int*)((char*)*(void**)((char*)this->effect + 0x10) + 0xC4));
     RestrictionTime entry;
     entry.time = AITimer_fTimer;
     entry.value = value;
@@ -3642,7 +3642,7 @@ __int64 CombatInventoryItemMagicT::Unequip_CombatInventoryItemPotion(CombatContr
     CombatController* ctx = ctx__p;
     SKD_FN(140847440);
     float args[2];  // src: GUESS (medium) pair {constant, fetched value} passed by pointer
-    float value = sub_1408f2700(this->effect->baseEffect->data.primaryAV);  // src: GUESS (medium) float fetched from the chain
+    float value = CombatAIFormulas_CalcRestoreRestrictTime(this->effect->baseEffect->data.primaryAV);  // src: GUESS (medium) float fetched from the chain
     args[0] = AITimer_fTimer;
     args[1] = value;
     return ((__int64)BSTPointerHashMap_FindOrInsert(ctx->blackboard, (unsigned long long)unk_143254a10, (unsigned long long*)args));
@@ -3692,7 +3692,7 @@ bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemStaff_Combat
 // body: MUDCRAB (unmapped/support/Obj8476e0.cpp)
 void CombatInventoryItemMagicT::Unequip_CombatInventoryItemStaff(CombatController* controller) {
     SKD_FN(1408476e0);
-    const float value = sub_1408f2700(*(unsigned int*)(*(long long*)((long long)this->effect + 0x10) + 0xC4));
+    const float value = CombatAIFormulas_CalcRestoreRestrictTime(*(unsigned int*)(*(long long*)((long long)this->effect + 0x10) + 0xC4));
     RestrictionTime entry;
     entry.time = AITimer_fTimer;
     entry.value = value;
@@ -3746,7 +3746,7 @@ long long CombatInventoryItemMagicT::Unequip_CombatInventoryItemShout(CombatCont
         float a;
         float b;
     } arg;
-    float scale = sub_1408f2700(this->effect->baseEffect->data.primaryAV);  // src: GUESS (low)
+    float scale = CombatAIFormulas_CalcRestoreRestrictTime(this->effect->baseEffect->data.primaryAV);  // src: GUESS (low)
     Struct_140563540* target = ctx->blackboard;  // src: GUESS (low)
     arg.a = AITimer_fTimer;
     arg.b = scale;
@@ -3807,7 +3807,7 @@ long long CombatInventoryItemMagicT::Unequip_CombatInventoryItemMagic(CombatCont
     CombatController* owner = owner__p;
     SKD_FN(140847ba0);
     float params[2];  // src: GUESS (low)
-    float value = sub_1408f2700(this->effect->baseEffect->data.primaryAV);  // src: GUESS (medium)
+    float value = CombatAIFormulas_CalcRestoreRestrictTime(this->effect->baseEffect->data.primaryAV);  // src: GUESS (medium)
     Struct_140563540* target = owner->blackboard;  // src: GUESS (medium)
     params[0] = AITimer_fTimer;
     params[1] = value;

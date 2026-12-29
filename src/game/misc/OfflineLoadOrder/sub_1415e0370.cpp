@@ -13,16 +13,16 @@ struct Struct_1415e0370_argList {
 static_assert(sizeof(Struct_1415e0370_argList) == 0x10, "Struct_1415e0370_argList layout");
 }
 
-extern "C" long long sub_1415e00f0(OfflineLoadOrder* self);
-extern "C" void sub_1415c1c10(unsigned int code);
+extern "C" long long OfflineLoadOrder_ResetView(OfflineLoadOrder* self);  // 1415e00f0
+extern "C" void SendMarketplaceEvent(unsigned int code);  // 1415c1c10
 
 extern "C" void sub_1415e0370(OfflineLoadOrder* self /* src: GUESS (high) */, int kind /* src: GUESS (low) */, Struct_1415e0370_argList* argList /* src: GUESS (low) */, int flags /* src: GUESS (low) */) {
     if (!flags) {
         // argList is a begin/end pair; only proceed when it holds at least one element
         if (kind == 7 && ((argList->unk08 - (long long)argList->unk00) >> 3) != 0) {
             if (self->loadOrderBox->FindAndRemoveByName((void*)*(long long*)argList->unk00))
-                sub_1415e00f0(self);
+                OfflineLoadOrder_ResetView(self);
         }
-        sub_1415c1c10(0x3Du);
+        SendMarketplaceEvent(0x3Du);
     }
 }

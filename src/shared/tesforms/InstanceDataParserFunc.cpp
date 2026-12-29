@@ -17,15 +17,15 @@ struct DialogueResponseEntry;
 struct TESBoundObject;
 struct TESForm;
 struct TESQuest;
-extern "C" void* InputEvent_QUserEvent_7eed0(void);
-extern "C" void ExtraTextDisplayData_ParseDisplayName(DialogueResponseEntry* out, const BGSMessage* obj, const TESBoundObject* b, const TESQuest* c, unsigned int d);
-extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);
+extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
+extern "C" void ExtraTextDisplayData_ParseDisplayName(DialogueResponseEntry* out, const BGSMessage* obj, const TESBoundObject* b, const TESQuest* c, unsigned int d);  // 140189690
+extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" long long sub_1402fb870(BGSBaseAlias* key);
 struct BSStringPool__Entry;
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" void BSFixedString_Release(void* str);
-extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);
-extern "C" BGSRefAlias* sub_1403d3220(const void* a, const void* b);
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
+extern "C" BGSRefAlias* TESQuest_GetAlias_d3220(const void* a, const void* b);  // 1403d3220
 extern "C" char DAT_141b58020[];
 extern "C" char* DAT_1431e0228;
 extern "C" char* DAT_1431e0290;
@@ -54,8 +54,8 @@ static_assert(sizeof(Struct_14039a950_found2) == 0x20, "Struct_14039a950_found2 
 struct Opaque_14039a950_fallback1;
 // Opaque_14039a950_fallback2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14039a950_fallback2;
-extern "C" const BGSRelationship* BGSRelationship_GetRelationship(void* p1, const TESNPC* p2);
-extern "C" TESActorBase* Actor_GetActorBase(Actor* a);
+extern "C" const BGSRelationship* BGSRelationship_GetRelationship(void* p1, const TESNPC* p2);  // 1403a5290
+extern "C" TESActorBase* Actor_GetActorBase(Actor* a);  // 14069dcd0
 namespace {
 struct Ref {
     char* handle;  // src: GUESS (medium)
@@ -82,7 +82,7 @@ const char* InstanceDataParserFunc::GetAliasText(const char* secondaryKey /* src
     if (keyStr == PlayerLabel) {
         resultForm = (char*)g_pPlayer->data.objectReference;
     } else if (ctx->textData) {
-        typeInfo = sub_1403d3220((char*)ctx->quest, &keyStr);
+        typeInfo = TESQuest_GetAlias_d3220((char*)ctx->quest, &keyStr);
         if (typeInfo) {
             unsigned typeKey = typeInfo->aliasID;  // src: GUESS (medium) record id
             Struct_14039a790* table = ctx->textData;  // src: GUESS (medium) lookup table
@@ -141,7 +141,7 @@ unsigned long long InstanceDataParserFunc::GetRelationshipText(const char* name1
     if (key1.handle == PlayerLabel) {
         form1 = (char*)Actor_GetActorBase((Actor*)(*(char**)&g_pPlayer));
     } else if (handles->textData) {
-        BGSRefAlias* entry1 = sub_1403d3220((char*)handles->quest, &key1);  // src: GUESS (medium)
+        BGSRefAlias* entry1 = TESQuest_GetAlias_d3220((char*)handles->quest, &key1);  // src: GUESS (medium)
         if (entry1) {
             int entryKey1 = entry1->aliasID;  // src: GUESS (medium)
             Struct_14039a790* list1 = handles->textData;  // src: GUESS (medium)
@@ -171,7 +171,7 @@ unsigned long long InstanceDataParserFunc::GetRelationshipText(const char* name1
     if (key2.handle == PlayerLabel) {
         form2 = (char*)Actor_GetActorBase((Actor*)(*(char**)&g_pPlayer));
     } else if (handles->textData) {
-        BGSRefAlias* entry2 = sub_1403d3220((char*)handles->quest, &key2);  // src: GUESS (medium)
+        BGSRefAlias* entry2 = TESQuest_GetAlias_d3220((char*)handles->quest, &key2);  // src: GUESS (medium)
         if (entry2) {
             int entryKey2 = entry2->aliasID;  // src: GUESS (medium)
             Struct_14039a790* list2 = handles->textData;  // src: GUESS (medium)

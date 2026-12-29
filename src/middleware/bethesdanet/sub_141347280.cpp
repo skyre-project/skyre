@@ -1,4 +1,4 @@
-// name: bnet::JobWorker::~JobWorker  // src: GUESS (confidence: low) (an item of the array that bnet::JobQueue's destructor deletes)
+// name: bnet::HttpWorker::~HttpWorker  // src: GUESS (confidence: medium) (destroys an object of 0x8698 bytes, the item size that Client CreateHttpWorkers allocates, with its connections)
 // Destroys a worker: its requests, two locks and a thread; flag 1 also frees the memory.
 #include <intrin.h>
 #include "bnet_vector.h"
@@ -30,7 +30,7 @@ extern "C" char DAT_141af1a68[];
 extern "C" char DAT_141ae63e8[];
 extern "C" volatile long long DAT_143351400;  // the number of these objects
 extern "C" void bnet_HttpConnection_dtor(void* self);  // 1413d2cf0: destructors
-extern "C" void sub_1412f9f40(Request* self);
+extern "C" void bnet_ServerAddress_dtor(Request* self);  // 1412f9f40
 extern "C" void bnet_JobShard_dtor_f9f20(void* lock);  // 1412f9f20
 extern "C" void bnet_TaskList_dtor(void* self);  // 1413825b0
 extern "C" void CRT_EHVectorDestructorIterator(void* items, size_t size, size_t count, void (*destroy)(void*));  // 1415a7e5c: `eh vector destructor iterator'
@@ -38,7 +38,7 @@ extern "C" void operator_delete_sized(void* block, size_t bytes);  // 1415a743c:
 
 static __forceinline void DestroyRequest(Request* request) {
     bnet_HttpConnection_dtor(request->unk448);
-    sub_1412f9f40(request);
+    bnet_ServerAddress_dtor(request);
 }
 
 extern "C" Worker* sub_141347280(Worker* self, unsigned flags) {

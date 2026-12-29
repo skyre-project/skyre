@@ -21,7 +21,7 @@ struct Struct_14042f1b0_owner {
 
 extern "C" char* DAT_1431e1180;
 
-extern "C" void sub_14042ee60(void* base, void* val, unsigned int count);
+extern "C" void BSResource_EntryQueue_Push_2ee60(void* base, void* val, unsigned int count);  // 14042ee60
 
 // name: BSResource::Entry::DecRef  // src: GUESS (confidence: medium) (refcount drop, queues entry at state 0x30000001)
 
@@ -42,7 +42,7 @@ extern "C" void sub_14042f1b0(Struct_14042d8f0* entry /* src: GUESS (high) */) {
             current = _InterlockedCompareExchange(refcount, 0x40000000L, expected);  // src: GUESS (medium) (CAS result)
             if (current == expected) {
                 Struct_14042f1b0_unk1F8* queue = &owner->unk1F8;
-                sub_14042ee60(queue, entry, queue->unk30 + 1);
+                BSResource_EntryQueue_Push_2ee60(queue, entry, queue->unk30 + 1);
                 return;
             }
             done = false;

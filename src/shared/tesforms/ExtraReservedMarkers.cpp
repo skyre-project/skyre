@@ -88,7 +88,7 @@ struct Struct_1401824d0_obj {
 static_assert(sizeof(Struct_1401824d0_obj) == 0xC, "Struct_1401824d0_obj layout");
 }
 
-// sub_1401824d0  name: FindValidHandleLocked  // src: GUESS (confidence: low) (takes a BSReadWriteLock at +0x28, scans 12-byte entries by key, validates handle against global tabl)
+// sub_1401824d0  name: ExtraReservedMarkers::GetMarkerReserver  // src: LE_MAP (matched by reading the code, confidence: high: returns the actor handle for a marker index unless expired; used by TESObjectREFR::GetMarkerUser; LE map name)
 // sub_1401824d0 -- locked variant of the handle lookup: under the lock at this+0x28, find the
 // 12-byte entry (array at +0x10, count +0x20) whose key (+4) equals `key`; if its float (+8)
 // exceeds DAT_14324430c and the handle still resolves in the global handle table, return it via

@@ -1,4 +1,4 @@
-// name: BSScript::Internal::VirtualMachine::ValidateAndRegisterObjectPair  // src: GUESS (confidence: low) (resolves two object handles via GetHandle, gates each through global vtable checks slots 1, 2, then )
+// name: BSScript::TypeTraits<IngredientItem *>::ExtractFromVariable  // src: GUESS (confidence: high) (resolves a variable's object handle as form type 0x1e; used by the IngredientItem native functions)
 // sub_140a2efd0: tag-checked service dispatch via global vtable (tail-jumps +0x40 slot)
 #include "types/BSScript__IObjectHandlePolicy.h"
 #include "types/BSScript__Object.h"

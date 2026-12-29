@@ -39,9 +39,9 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
-extern "C" long long sub_1409b5d90(char* a1, int a2, void** a3);
+extern "C" long long SkyrimScript_FragmentSystem_GetOrCreateSceneFragments(char* a1, int a2, void** a3);  // 1409b5d90
 extern "C" char BSScatterTable_Insert_b6330(char* map, const unsigned int* key, void* val, void* out);  // 1409b6330
-extern "C" long long sub_1409b8f50(char* a1);
+extern "C" long long BSTSmartPointerIntrusiveRefCount_Release(char* a1);  // 1409b8f50
 extern "C" void ReleaseRefCountedObject_b90e0(char* a1);  // 1409b90e0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
@@ -106,7 +106,7 @@ struct Guard8F50 {
     char* p;
     __forceinline Guard8F50() : p(nullptr) {}
     __forceinline ~Guard8F50() {
-        sub_1409b8f50(p);
+        BSTSmartPointerIntrusiveRefCount_Release(p);
     }
 };
 
@@ -175,7 +175,7 @@ extern "C" void sub_1409b3e00(Struct_1409b3e00_map* map /* src: GUESS (medium) *
     LockGuard lock((char*)&map->unkA0);
 
     Guard90E0 lookup;  // src: GUESS (medium)
-    sub_1409b5d90((char*)map, index, (void**)&lookup.p);
+    SkyrimScript_FragmentSystem_GetOrCreateSceneFragments((char*)map, index, (void**)&lookup.p);
 
     Guard8F50 valGuard;  // src: GUESS (medium)
     Struct_1409b3e00_bucketBase* bucketBase = (Struct_1409b3e00_bucketBase*)lookup.p;  // src: GUESS (medium)
@@ -195,7 +195,7 @@ extern "C" void sub_1409b3e00(Struct_1409b3e00_map* map /* src: GUESS (medium) *
                     break;
                 _InterlockedIncrement(&found->refCount);
                 valGuard.p = (char*)found;
-                sub_1409b8f50(nullptr);
+                BSTSmartPointerIntrusiveRefCount_Release(nullptr);
                 goto label_14;
             }
             entry = entry->next;
@@ -208,9 +208,9 @@ extern "C" void sub_1409b3e00(Struct_1409b3e00_map* map /* src: GUESS (medium) *
             _InterlockedIncrement(&item->refCount);
             _InterlockedIncrement(&item->refCount);
             valGuard.p = (char*)item;
-            sub_1409b8f50(nullptr);
+            BSTSmartPointerIntrusiveRefCount_Release(nullptr);
         }
-        sub_1409b8f50((char*)item);
+        BSTSmartPointerIntrusiveRefCount_Release((char*)item);
         Opaque_1409b3e00_dummy* dummy;
         BSScatterTable_Insert_b6330((char*)&bucketBase->unk50, &key, &valGuard.p, &dummy);
     }

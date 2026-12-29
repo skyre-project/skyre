@@ -1,4 +1,4 @@
-// name: hkpJacobianBuilder_Build1dBilateralType9  // src: GUESS (confidence: low) (called by the constraint builder sub_140c1f070 (its InCone record) and sub_140b78a80: writes one 0x40-byte Jacobian row {dir, angA, angB, rhs/params} and tags it with schema byte 9)
+// name: hk1dLinearFrictionBuildJacobian  // src: GUESS (confidence: high) (one linear row with maximum friction force and last solver result, schema 9; the linear friction atom calls it)
 // in: +0 pivot (world), +0x10 direction, +0x20 float, +0x28 ptr (float at +4). ctx: +4, +0x20, +0x24 floats,
 // +0x30 / +0x38 the two bodies (rotation rows +0x40..+0x60, inverse inertia/mass +0x30, centre +0x70).
 // Row: [0] = dir, [1] = angular A (body space), [2] = angular B; [1].w = ctx+0x24 / effective mass,

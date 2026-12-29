@@ -1,4 +1,4 @@
-// name: FindHandleByName  // src: GUESS (confidence: low) (string-keyed tree search returns the node's value, then releases the *keyRef handle via MemoryManage)
+// name: FindMarketplaceCollection  // src: GUESS (confidence: medium) (looks a name up in the global map of 0xF8 byte records, which are copied into MarketplaceContentCollection)
 // Tree lookup of a string key (SSO-aware, memcmp order), freeing the key buffer and releasing the mm-guarded *keyRef handle.
 #include "types/MemoryHandleTreeNode.h"
 #include "types/MemoryManager.h"

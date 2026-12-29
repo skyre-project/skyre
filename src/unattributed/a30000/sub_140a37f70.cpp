@@ -14,7 +14,7 @@ struct Opaque_140a37f70_arg2;
 // Opaque_140a37f70_value: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a37f70_value;
 
-extern "C" unsigned int sub_1409d9990(SkyrimVM* a, void* b);
+extern "C" unsigned int SkyrimVM_UnregisterForUpdateGameTime(SkyrimVM* a, void* b);  // 1409d9990
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 extern "C" unsigned int sub_140a37f70(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, Opaque_140a37f70_arg2* arg2 /* src: GUESS (low) */, TESForm* record /* src: GUESS (low) */) {
@@ -23,5 +23,5 @@ extern "C" unsigned int sub_140a37f70(BSScript__Internal__VirtualMachine* self /
     SkyrimVM* globalObj = GameVM_pInstance;  // src: GUESS (medium)
     // record->formType is the byte at +0x1A that selects the handler
     Opaque_140a37f70_value* value = (Opaque_140a37f70_value*)obj->GetHandleForObject(record->formType, record);  // src: GUESS (low)
-    return sub_1409d9990(globalObj, value);  // src: GUESS (low)
+    return SkyrimVM_UnregisterForUpdateGameTime(globalObj, value);  // src: GUESS (low)
 }

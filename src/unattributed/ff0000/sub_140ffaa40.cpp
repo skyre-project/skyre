@@ -7,7 +7,7 @@ extern "C" __declspec(dllimport) int strcpy_s(char*, size_t, const char*);
 extern "C" __declspec(dllimport) int _splitpath_s(const char*, char*, size_t, char*, size_t, char*, size_t, char*, size_t);
 extern "C" __declspec(dllimport) int _makepath_s(char*, size_t, const char*, const char*, const char*, const char*);
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
-extern "C" unsigned int sub_140ec0d80(const void* path /* src: GUESS (low) */);
+extern "C" unsigned int BSSystemDir_MakeDir(const void* path /* src: GUESS (low) */);  // 140ec0d80
 extern "C" char sub_140ffaa40(const char* path /* src: GUESS (medium) */);
 
 typedef int (*FnPathCheck)(void*);
@@ -31,7 +31,7 @@ extern "C" char sub_140ffaa40(const char* path /* src: GUESS (medium) */) {
     // Trim a trailing '/' or '\\'.
     if (lastChar == 0x2F || lastChar == 0x5C)
         Destination[pathLen - 1] = 0;
-    if (!((FnPathCheck)sub_140ec0d80)(Destination))
+    if (!((FnPathCheck)BSSystemDir_MakeDir)(Destination))
         return 1;
     crt_memset(Dir, 0, 0x104);
     crt_memset(Drive, 0, 0x104);
@@ -45,6 +45,6 @@ extern "C" char sub_140ffaa40(const char* path /* src: GUESS (medium) */) {
     _makepath_s(Source, 0x104, Drive, Dir, nullptr, nullptr);
     result = sub_140ffaa40(Source);
     if (result)
-        return ((FnPathCheck)sub_140ec0d80)(Destination) == 0;
+        return ((FnPathCheck)BSSystemDir_MakeDir)(Destination) == 0;
     return result;
 }

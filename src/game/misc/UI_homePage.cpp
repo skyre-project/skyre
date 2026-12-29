@@ -365,17 +365,17 @@ struct Struct_1415fdb30_sizer {
 };
 static_assert(sizeof(Struct_1415fdb30_sizer) == 0x68, "Struct_1415fdb30_sizer layout");
 }
-extern "C" void sub_1415f2070(char* self, char flag);
+extern "C" void UI_Button3_SetHighlighted(char* self, char flag);  // 1415f2070
 extern "C" char DAT_141b59cc8[];
 // sub_1415fd710: dispatch on request kind; forwards to sub_1415fee40 or per-state vtable calls.
 struct Menu;
 extern "C" void UI_homePage_SetSelectedItem(Menu* m, unsigned a2, int a3, bool a4);  // 1415fee40
 extern "C" char vtbl_141b5b570[];
-extern "C" void sub_1415c1c10(unsigned code);
-extern "C" void sub_1415c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
+extern "C" void SendMarketplaceEvent(unsigned code);  // 1415c1c10
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
 extern "C" void UI_detailsPage_SetItem(void* a1, void* a2);  // 1415cad60
-extern "C" unsigned long long sub_1415ee420(const void** a1, int a2, long long a3, char a4);
-extern "C" void sub_1415f12d0(void* a1, unsigned a2, void* p1, void* p2);
+extern "C" unsigned long long UIPageManager_NavigateToPage_ee420(const void** a1, int a2, long long a3, char a4);  // 1415ee420
+extern "C" void UIPageManager_OpenSearchResults(void* a1, unsigned a2, void* p1, void* p2);  // 1415f12d0
 extern "C" void** sub_1415fe5b0(char* a1, __int64 a2);
 extern "C" void** sub_1415fe6d0(char* a1, long long a2);
 extern "C" void sub_1415fe7b0(char* a1);
@@ -426,7 +426,7 @@ char UI_homePage::HitTest(float* point /* src: GUESS (medium) */, Opaque_1415fd2
                     if (point[0] <= child->unk14 && point[0] >= child->unk0C) {
                         float pointY = point[1];  // src: GUESS (medium)
                         if (pointY <= child->unk18 && pointY >= child->unk10) {
-                            sub_1415f2070((char*)this->unkB0, 1);
+                            UI_Button3_SetHighlighted((char*)this->unkB0, 1);
                             hit->data = child;
                             hit->pad14 = child->unk50;
                             this->unkB8 = 1;
@@ -436,7 +436,7 @@ char UI_homePage::HitTest(float* point /* src: GUESS (medium) */, Opaque_1415fd2
                 }
             }
         }
-        sub_1415f2070((char*)this->unkB0, 0);
+        UI_Button3_SetHighlighted((char*)this->unkB0, 0);
     LABEL_16: {
         char* sub = (char*)this->unkC0;  // src: GUESS (medium)
         this->unkB8 = 0;
@@ -562,7 +562,7 @@ void UI_homePage::ProcessPendingInput(Struct_1415fd800* state /* src: GUESS (med
 
         if (item) {
             UI_detailsPage_SetItem(((Struct_1415fd800_unk60*)this->unk60)->unk30, item);
-            sub_1415ee420((const void**)this->unk60, 1, 0, 0);
+            UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 1, 0, 0);
         } else {
             Struct_1415fd800_listEntry2* listEntry2 = (Struct_1415fd800_listEntry2*)((char**)this->scrollingLists.data)[this->unk68];  // src: GUESS (medium)
             Struct_1415fd800_vtbl2* vtbl2 = listEntry2->unk00;  // src: GUESS (high)
@@ -578,16 +578,16 @@ void UI_homePage::ProcessPendingInput(Struct_1415fd800* state /* src: GUESS (med
                 strPtr = stringGetter((char*)listEntry2);
             }
             *(uint8_t*)&state = 0;
-            sub_1415f12d0(this->unk60, (unsigned)(uintptr_t)stringGetter, strPtr, state);
+            UIPageManager_OpenSearchResults(this->unk60, (unsigned)(uintptr_t)stringGetter, strPtr, state);
         }
-        sub_1415c1cc0(3, "UIMenuOK", nullptr, nullptr);
+        SendMarketplaceEvent_c1cc0(3, "UIMenuOK", nullptr, nullptr);
     }
 
     uint8_t pendingCancel = state->unk178;  // src: GUESS (medium)
     state->unk178 = 0;
     if (pendingCancel) {
-        sub_1415c1c10(2);
-        sub_1415c1cc0(3, "UIMenuCancel", nullptr, nullptr);
+        SendMarketplaceEvent(2);
+        SendMarketplaceEvent_c1cc0(3, "UIMenuCancel", nullptr, nullptr);
     }
 
     uint8_t pendingA = state->unk60;  // src: GUESS (low)
@@ -633,36 +633,36 @@ void UI_homePage::ProcessPendingInput(Struct_1415fd800* state /* src: GUESS (med
     uint8_t pendingE = state->unkB0;  // src: GUESS (low)
     state->unkB0 = 0;
     if (pendingE) {
-        sub_1415c1c10(0x4B);
-        sub_1415c1cc0(3, "UIMenuOK", nullptr, nullptr);
+        SendMarketplaceEvent(0x4B);
+        SendMarketplaceEvent_c1cc0(3, "UIMenuOK", nullptr, nullptr);
     }
 
     uint8_t pendingF = state->unk114;  // src: GUESS (low)
     state->unk114 = 0;
     if (pendingF) {
-        sub_1415ee420((const void**)this->unk60, 7, 0, 0);
-        sub_1415c1cc0(3, "UIMenuOK", nullptr, nullptr);
+        UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 7, 0, 0);
+        SendMarketplaceEvent_c1cc0(3, "UIMenuOK", nullptr, nullptr);
     }
 
     uint8_t pendingG = state->unkC4;  // src: GUESS (low)
     state->unkC4 = 0;
     if (pendingG) {
-        sub_1415ee420((const void**)this->unk60, 2, 0, 0);
-        sub_1415c1cc0(3, "UIMenuOK", nullptr, nullptr);
+        UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 2, 0, 0);
+        SendMarketplaceEvent_c1cc0(3, "UIMenuOK", nullptr, nullptr);
     }
 
     uint8_t pendingH = state->unkD8;  // src: GUESS (low)
     state->unkD8 = 0;
     if (pendingH) {
-        sub_1415ee420((const void**)this->unk60, 3, 0, 0);
-        sub_1415c1cc0(3, "UIMenuOK", nullptr, nullptr);
+        UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 3, 0, 0);
+        SendMarketplaceEvent_c1cc0(3, "UIMenuOK", nullptr, nullptr);
     }
 
     uint8_t pendingI = state->unk88;  // src: GUESS (low)
     state->unk88 = 0;
     if (pendingI) {
-        sub_1415ee420((const void**)this->unk60, 5, 0, 1);
-        sub_1415c1cc0(3, "UIMenuOK", nullptr, nullptr);
+        UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 5, 0, 1);
+        SendMarketplaceEvent_c1cc0(3, "UIMenuOK", nullptr, nullptr);
     }
 
     // drain the scroll counters; each step consumes one pending unit

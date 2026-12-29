@@ -78,7 +78,7 @@ extern "C" char DAT_1420a2a40[];
 extern "C" char CombatMagicCaster_CheckStartCast_339f0(void**, void*);  // 1408339f0
 extern "C" char CombatMagicCaster_CheckAlreadyCast_33bb0(CombatMagicCasterWard*, CombatController*);  // 140833bb0
 extern "C" bool CombatMagicCasterWard_CheckForIncomingProjectile(CombatMagicCasterWard* self, char* owner__p);  // 140834b30
-extern "C" char sub_140856750(void*);
+extern "C" char CombatState_CheckTargetEngaged(void*);  // 140856750
 extern "C" char DAT_1420a2cc8[];
 extern "C" char DAT_1420a2c98[];
 extern "C" char DAT_14324430c[];
@@ -185,7 +185,7 @@ char CombatMagicCasterWard::CheckStartCast_1408343c0(CombatController* apCombatC
     float gateValue = this->inventoryItem->tacticalDuration;  // src: GUESS (low)
     if (gateValue > *(float*)fCombatMagicDefaultLongDuration)
         return ((Struct_1408343c0_state*)apCombatController->state)->unk05;
-    return (gateValue > *(float*)fCombatMagicDefaultShortDuration) ? sub_140856750(apCombatController->state) : this->CheckForHostileTarget((char*)apCombatController, 0) || CombatMagicCasterWard_CheckForIncomingProjectile(this, (char*)apCombatController);
+    return (gateValue > *(float*)fCombatMagicDefaultShortDuration) ? CombatState_CheckTargetEngaged(apCombatController->state) : this->CheckForHostileTarget((char*)apCombatController, 0) || CombatMagicCasterWard_CheckForIncomingProjectile(this, (char*)apCombatController);
 }
 
 // sub_140834480  name: CombatMagicCasterWard::CheckStopCast  // src: COMMONLIB (vtable slot 0x7: bool CheckStopCast(CombatController* a_combatController) override)

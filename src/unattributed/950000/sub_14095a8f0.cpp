@@ -1,4 +1,4 @@
-// name: Main::UpdateArchiveLoading  // src: GUESS (confidence: low) (called from Main::Update; gates on global state, then resolves a name list into archive entries and )
+// name: MainMenu::OpenMainMenu  // src: GUESS (confidence: high) (shows the fader if needed and queues the show message for the main menu; bool goes into the message)
 // Frame-update pass: gates on global state, resolves handle array entries, rebuilds the list and tears down temporaries.
 #include "types/TESDataHandler.h"
 #include "types/Struct_140352f10.h"

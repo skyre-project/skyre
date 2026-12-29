@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_140ecd910_job) == 0x18, "Struct_140ecd910_job layout
 }
 typedef long long (*VF)(...);
 __declspec(dllimport) void __stdcall Sleep(unsigned long);
-extern "C" void sub_140ecde40(long long*, long long, long long*, long long);
+extern "C" void BSResource_EntryQueue_PushList(long long*, long long, long long*, long long);  // 140ecde40
 extern "C" void (*PTR_FUN_142079500)();
 
 // sub_140ecd910  name: BSQueuedResourceCollection::ProcessDeferredJobs  // src: GUESS (confidence: medium) (8-bucket job queue pass)
@@ -111,7 +111,7 @@ int BSResource__IEntryDB::ProcessDeferredJobs(long long context /* src: GUESS (m
             }
         }
         if (requeuedCount != 0) {
-            sub_140ecde40(((long long*)this) + (unsigned long long)((lastBucket + 1) & 7) * 3 + 1, requeueHead, requeueTail, extra);
+            BSResource_EntryQueue_PushList(((long long*)this) + (unsigned long long)((lastBucket + 1) & 7) * 3 + 1, requeueHead, requeueTail, extra);
             PTR_FUN_142079500();
         }
     } while (remaining != 0);

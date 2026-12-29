@@ -1,4 +1,4 @@
-// name: hkpEntity_RequestDeactivationWithCounters  // src: GUESS (confidence: low) (looks at the island's state, clears the marks and changes the deactivation counters; water activation calls it)
+// name: hkpEntity::deactivate  // src: GUESS (confidence: high) (counterpart of activate with the world's lock counters; bhkRigidBody::SetActivefalse calls it)
 // sub_140b4b0c0 -- (when the object at +0x130 has a nonzero mode in byte +0x32 bits 2..3) refresh it: if flag bits in byte +0x31
 // are set, temporarily zero the world field +0x124, clear/set flag bits and run sub_140b608c0; then reset each child's two
 // float limits to FLT_MAX-ish (0x7f7fffee) and finish with sub_140b61da0.

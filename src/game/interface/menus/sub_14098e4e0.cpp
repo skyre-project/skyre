@@ -1,4 +1,4 @@
-// name: UIMessageQueue::PostMenuMessage  // src: GUESS (confidence: low) (allocates message, copies BSFixedString, sets flag byte, then calls AddMessage with TLS tag guard)
+// name: DialogueMenuUtils::ShowDialogueTopicList  // src: LE_MAP (matched by reading the code, confidence: high: sends the showList message with a bool to the dialogue menu; LE map name and signature)
 // sub_14098e4e0: sets TLS tag 0x46 around allocate/init/dispatch sequence, restores on exit.
 #include "types/UIMessageQueue.h"
 #include "types/IUIMessageData.h"

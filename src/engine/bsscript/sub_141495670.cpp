@@ -1,4 +1,4 @@
-// name: CollectNodeEntriesRecursive  // src: GUESS (confidence: low) (recurses over child nodes, copies 16-byte entries into a scrap array via ReserveSlot)
+// name: BSScript::ObjectTypeInfo::ForEachVariable  // src: GUESS (confidence: medium) (walks the linked variable records and parents by mode; body appends each name to MemberArrayBuilderFunctor's array)
 // sub_141495670: recursive walk over a node's entries, appending each 16-byte entry into a BSScrapArray of 8-byte slots.
 #include "types/Struct_141495670.h"
 

@@ -9,7 +9,7 @@ struct PtrVec;
 
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 
 namespace {
@@ -41,5 +41,5 @@ struct PtrVec {
 extern "C" void sub_14058cae0(u64 value /* src: GUESS (low) */, unsigned int eventCode /* src: GUESS (medium) */) {
     PtrVec vec;  // src: GUESS (high) single-element vector holding value
     vector_void_ptr_Emplace_reallocate(&vec, nullptr, &value);
-    sub_1415bb460(eventCode, &vec, 0);
+    BSPlatform_DispatchListenerEvent(eventCode, &vec, 0);
 }

@@ -92,7 +92,7 @@ void UI_DialogYesNo_InitChildWidgets(char* a1, long long a2, long long a3, char*
 void* UIMessageManager_CreateDialogMessage(void* a1, void* a2);
 void* UI_Dialog_ctor(void* self);
 
-void sub_1415c5530(void*);
+void I_detailsPage_OnPromptDeclined(void*);
 void sub_1415c55d0(void*);
 __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 
@@ -230,7 +230,7 @@ extern "C" void sub_1415c6900(Struct_1415c6900_page* page /* src: GUESS (medium)
 
         FuncObj noCallback;  // src: GUESS (low)
         noCallback.vtbl = vtbl_141b58418;
-        noCallback.fn = (void*)&sub_1415c5530;
+        noCallback.fn = (void*)&I_detailsPage_OnPromptDeclined;
         noCallback.obj = page;
         noCallback.self = &noCallback;
 

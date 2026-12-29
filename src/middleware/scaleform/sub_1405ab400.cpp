@@ -30,7 +30,7 @@ struct BSStr {
     unsigned n;
 };
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void* sub_1405869a0(Struct_1405869a0* obj);
+extern "C" void* FindMarketplaceContent(Struct_1405869a0* obj);
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" bool NamedEntry_GetFlag0x8C(void* p);  // 1405891d0
 extern "C" long long BNETRequester_StartRequest_f4ee0(void* mgr, unsigned id, const char* s, bool flag);  // 1405f4ee0
@@ -39,7 +39,7 @@ extern "C" void* DAT_1432049c0;
 
 // returns sub_1405f4ee0's result (retail tail-jumps; the caller at 0x1405a7cb6 compares it with -1)
 extern "C" long long sub_1405ab400(Struct_1405869a0* object /* src: GUESS (low) */, unsigned a2) {
-    MarketplaceContent* namedEntry = (MarketplaceContent*)sub_1405869a0(object);
+    MarketplaceContent* namedEntry = (MarketplaceContent*)FindMarketplaceContent(object);
     const char* unk18 = str_Empty_19;
     bool bpl = false;
     if (namedEntry) {

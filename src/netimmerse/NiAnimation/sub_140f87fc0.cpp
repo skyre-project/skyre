@@ -1,4 +1,4 @@
-// name: NiTArray<NiPointer<NiTransformController>,NiTNewInterface<NiPointer<NiTransformController> > >::SetSize  // src: FO4_PDB (?SetSize@?$NiTArray@V?$NiPointer@VNiTransformController@@@@V?$NiTNewInterface@V?$NiPointer@VNiTransformController@@@@@@@@QEAAXI@Z, best candidate within its source file (tools: small pool), confidence: low: score 17.3, 14.9 above the next one)
+// name: NiTArray<NiPointer<NiTransformController>,NiTNewInterface<NiPointer<NiTransformController> > >::SetSize  // src: GUESS (confidence: high) (resizes the counted pointer array that NiSequence creates for its controllers)
 // Resize refcounted-pointer array at this+8 (count +0x10, cap +0x12, live +0x14) to new size a2, releasing/copying slots.
 #include "types/NiRefObject.h"
 #include <windows.h>
@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140f87fc0_newPtr) == 0xC, "Struct_140f87fc0_newPtr l
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr /* src: GUESS (medium) */, unsigned long long size /* src: GUESS (medium) */, unsigned long long count /* src: GUESS (medium) */, void (*dtor)(void*) /* src: GUESS (medium) */);  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 extern "C" void* sub_140f87cd0(unsigned int size /* src: GUESS (medium) */);
-extern "C" void sub_140f72890(void* ptr /* src: GUESS (medium) */);
+extern "C" void NiPointer_NiTransformController_dtor(void* ptr /* src: GUESS (medium) */);  // 140f72890
 
 namespace {
 struct Rel {
@@ -92,7 +92,7 @@ extern "C" long long sub_140f87fc0(clib::NiTArray<void>* self /* src: GUESS (med
             self->data = nullptr;
         }
         if (oldArr) {
-            CRT_EHVectorDestructorIterator((void*)oldArr, 8, *(unsigned long long*)(oldArr - 8), sub_140f72890);
+            CRT_EHVectorDestructorIterator((void*)oldArr, 8, *(unsigned long long*)(oldArr - 8), NiPointer_NiTransformController_dtor);
             return ((long long (*)(void*, unsigned long long))operator_delete_array_sized)((void*)(oldArr - 8), 8ULL * *(unsigned long long*)(oldArr - 8) + 8);
         }
     }

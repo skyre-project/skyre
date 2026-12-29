@@ -3,7 +3,7 @@
 // Destroys elements in the array at *a1 (0x680-byte stride, teardown at +0x448 and base), then rebinds begin/end/cap.
 #include "global_names.h"  // global names
 extern "C" void bnet_HttpConnection_dtor(void* p);  // 1413d2cf0
-extern "C" void sub_1412f9f40(void* p);
+extern "C" void bnet_ServerAddress_dtor(void* p);  // 1412f9f40
 extern "C" char DAT_143356368[];
 extern "C" void (*DAT_143356370)(void*);
 
@@ -15,7 +15,7 @@ extern "C" __int64 sub_1413e4f00(__int64* a1, __int64 a2, __int64 a3, __int64 a4
             do {
                 if (position) {
                     bnet_HttpConnection_dtor((void*)(position + 0x448));
-                    sub_1412f9f40((void*)position);
+                    bnet_ServerAddress_dtor((void*)position);
                 }
                 position += 0x680;
             } while (position != last);

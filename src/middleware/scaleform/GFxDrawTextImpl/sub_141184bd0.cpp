@@ -43,7 +43,7 @@ extern "C" void GFxValue_ctor_fcc30(void* self, void* arg);  // 140cfcc30
 extern "C" void GFxTextDocView_SetTextFormat(char* self, char* obj, unsigned long long key, long long adj);  // 140e50030
 extern "C" unsigned int* GFxTextFormat_Merge(long long param_1, unsigned int* param_2, long long param_3);  // 140dffb60
 extern "C" void GFxStyledText_SetDefaultTextFormat_45180(char* self, void* src);  // 140e45180
-extern "C" void sub_140d4fb80(int* self);
+extern "C" void GFxFontHandle_Release(int* self);  // 140d4fb80
 extern "C" void GFxTextFormat_SetUnderline(void* self, unsigned char b);  // 140e00970
 namespace {
 struct Blk {
@@ -96,7 +96,7 @@ extern "C" long long sub_141184bd0(GFxDrawTextImpl* self, unsigned char mode /* 
     char* tmpPtrC = (char*)((Struct_141184bd0_o70*)b.o70)->unk28;  // src: GUESS (low)
     Struct_140d4fb80* tmpPtrD = (Struct_140d4fb80*)((Struct_141184bd0_o70*)b.o70)->unk30;  // src: GUESS (low)
     if (tmpPtrD)
-        sub_140d4fb80((int*)tmpPtrD);
+        GFxFontHandle_Release((int*)tmpPtrD);
     if (tmpPtrC)
         GRefCountNTSImpl_Release(tmpPtrC);
     if (dec_ref(tmpRefB) == 1)
@@ -104,7 +104,7 @@ extern "C" long long sub_141184bd0(GFxDrawTextImpl* self, unsigned char mode /* 
     if (dec_ref(tmpNodeA) == 1)
         rel_tail(tmpNodeA);
     if (b.v12)
-        sub_140d4fb80((int*)b.v12);
+        GFxFontHandle_Release((int*)b.v12);
     if (b.v11)
         GRefCountNTSImpl_Release((void*)b.v11);
     long long ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&((Struct_141184bd0_LL*)(b.v10 & -4LL))->unk08[0], -1);  // src: GUESS (low)

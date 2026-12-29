@@ -1,4 +1,4 @@
-// name: GFxLoadProcess_CleanupFrameBindData  // src: GUESS (confidence: low) (by the number at +0x390 calls slot 0xE of the stream or two functions one after the other; the end of a frame uses it)
+// name: GFxLoadProcess::CommitFrameTags  // src: GUESS (confidence: high) (turns collected tags into a frame for the sprite or movie timeline, then the init action tags)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Dispatch on this+0x390: one vfunc call (slot 0x70) or two chained vfunc calls (slots 0x10, 0x18).
 #include "types/Struct_140d7f5e0.h"

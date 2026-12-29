@@ -39,7 +39,7 @@ using StatusResult = bnet::Optional<int>;
 extern "C" bool bnet_Entitlements_Converter_ConvertData(const void* json, EntitlementData* out, const char* idName, long long* error, const void* request);  // 14143a690: bnet::Entitlements::Converter::ConvertData
 extern "C" bool ReadJsonObject_38350(const JsonReadContext* context, const char* name, JsonConvertFunction convert, void* out);  // 141438350: an object that must be there
 extern "C" void bnet_Entitlements_ConvertPublisherID(const void* json, void* out, long long* error, const void* request);  // 14143b1d0: ConvertData with "publisherID"
-extern "C" StatusResult* sub_141326480(StatusResult* result, const char* text);  // the status with that name
+extern "C" StatusResult* bnet_Entitlements_ParseStatus(StatusResult* result, const char* text);  // 141326480: the status with that name
 extern "C" bool ReadJsonEnum_38460(const JsonReadContext* context, const char* name, StatusResult* (*convert)(StatusResult*, const char*), int* out,
                                    bool optional);  // ReadJsonEnum
 extern "C" bool ReadJsonString_38650(const JsonReadContext* context, const char* name, bnet::InlineString<0x100>* out, bool optional, bool nullable);  // 141438650
@@ -70,7 +70,7 @@ extern "C" void sub_14143a780(const void* json, Entitlement* entitlement, long l
         !ReadData(&context, "product", &entitlement->product, "productID") ||
         !ReadData(&context, "franchise", &entitlement->franchise, "franchiseID") ||
         !ReadJsonString_38d60(&context, "description", &entitlement->description, false, false) ||
-        !ReadJsonEnum_38460(&context, "consolidatedStatus", sub_141326480, &entitlement->status, false) ||
+        !ReadJsonEnum_38460(&context, "consolidatedStatus", bnet_Entitlements_ParseStatus, &entitlement->status, false) ||
         !ReadJsonBool(&context, "stackable", &entitlement->isStackable, false, false) ||
         !ReadJsonBool(&context, "consumable", &entitlement->isConsumable, false, false) ||
         !ReadJsonBool(&context, "expired", &entitlement->isExpired, false, false))

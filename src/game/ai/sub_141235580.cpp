@@ -40,8 +40,8 @@ extern "C" void EmptyDtor(void* self);  // 141218890
 #include "types/_nested.h"
 extern "C" unsigned int sub_141218bc0(void* a, void* b, void* c, void* d);
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" char sub_1412365f0(void* a, void* b);
-extern "C" void* sub_141236cd0();
+extern "C" char MovementSelectIdleUtils_LargeDeltaIdleSelectorWorld_BuildSelectionData(void* a, void* b);  // 1412365f0
+extern "C" void* BSTSingletonImplicit_QInstance_36cd0();  // 141236cd0
 
 namespace {
 struct Blk {
@@ -91,10 +91,10 @@ extern "C" unsigned char sub_141235580(char* ctx /* src: GUESS (low) */, char** 
     blk.v19 = 0;
     blk.v20 = 0;
     // BuildShapeQueryRecord fills the query block; nonzero means it was built
-    if (sub_1412365f0(ctx, blk.v14)) {
+    if (MovementSelectIdleUtils_LargeDeltaIdleSelectorWorld_BuildSelectionData(ctx, blk.v14)) {
         char* vtbl = *(char**)visitor;  // src: GUESS (medium)
         // GetThreadLocalAIInstance supplies the per-thread result object
-        Opaque_141234f40_cdata* resultObj = (Opaque_141234f40_cdata*)sub_141236cd0();  // src: GUESS (low)
+        Opaque_141234f40_cdata* resultObj = (Opaque_141234f40_cdata*)BSTSingletonImplicit_QInstance_36cd0();  // src: GUESS (low)
         if ((*(unsigned char (**)(void*, void*, void*, void*))(vtbl + 8))(visitor, blk.v14, resultObj, &pathRecord)) {
             sub_141218bc0(&result, &pathRecord, ((Struct_141235580_ctx*)ctx)->unk10, ((Struct_141235580_ctx*)ctx)->unk08);
             success = 1;

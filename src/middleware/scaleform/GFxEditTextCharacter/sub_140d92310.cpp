@@ -102,7 +102,7 @@ void RefCountImpl_Release(long long p);
 void GFxLogBase_LogError_FromSubobject(long long dst, const char* fmt, ...);
 void GFxResource_AddRef_077d0(long long p);
 void GFxResource_Release_07fb0(long long p);
-void sub_140d4fb80(long long p);
+void GFxFontHandle_Release(long long p);
 void GStringLH_ctor_fd1b0(void* p);
 long long GFxTextParagraphFormat_FreeTabStops(void* p);
 extern void* DAT_143275ae0;
@@ -167,7 +167,7 @@ extern "C" long long sub_140d92310(GFxEditTextCharacter* textField /* src: GUESS
                         }
                         GFxTextFormat_SetImageDesc(effectRec, (long long)record);
                         if (record)
-                            sub_140d4fb80((long long)record);
+                            GFxFontHandle_Release((long long)record);
                     }
                 }
             } else {

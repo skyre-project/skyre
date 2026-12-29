@@ -80,7 +80,7 @@ extern "C" int DAT_143338a90;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" void sub_141090d30(bhkSerializable* self, bhkSerializable* dst, void* a3);
+extern "C" void bhkUnaryAction_CopyMembers(bhkSerializable* self, bhkSerializable* dst, void* a3);  // 141090d30
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
@@ -99,7 +99,7 @@ typedef uint64_t u64;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" float DAT_1419ba670[4];
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" long long sub_141090fa0(bhkRefObject* refObj /* src: GUESS (low) */, void* block /* src: GUESS (low) */);
+extern "C" long long bhkUnaryAction_CopyCinfo(bhkRefObject* refObj /* src: GUESS (low) */, void* block /* src: GUESS (low) */);  // 141090fa0
 namespace {
 struct TagScope {
     unsigned old;
@@ -158,7 +158,7 @@ extern "C" char* bhkUnaryAction_LoadBinary(bhkUnaryAction* self, NiStream* strea
 extern "C" long long bhkUnaryAction_SaveBinary(bhkUnaryAction* a1, NiStream* stream /* src: GUESS (medium) */);  // 141090af0
 extern "C" void operator_delete_sized(void**, unsigned long long) throw(...);  // 1415a743c
 struct MemoryManager;
-extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);
+extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
 // module TLS +0x768
 namespace {
 struct TagScope_1410bf7a0 {
@@ -229,7 +229,7 @@ bhkMotorAction* bhkMotorAction::Create(void* context /* src: GUESS (low) */) {
         action = 0;
     }
     SpinLock_Acquire();
-    sub_141090d30(this, action, context);  // src: GUESS (low)
+    bhkUnaryAction_CopyMembers(this, action, context);  // src: GUESS (low)
     SpinLock_Release();
     return action;  // src: GUESS (low)
 }
@@ -245,7 +245,7 @@ bhkSerializable* bhkMotorAction::GetOrCreateSerializable(bool* createdOut /* src
         Block30* b = new Block30();  // src: GUESS (medium)
         *(Block30**)&this->serializable = b;
         if (this->referencedObject != nullptr) {
-            sub_141090fa0(this, b);
+            bhkUnaryAction_CopyCinfo(this, b);
             b->f28 = 1;
             Struct_1410bf990_refObj* refObj = (Struct_1410bf990_refObj*)this->referencedObject;  // src: GUESS (medium)
             const float* src = refObj ? (const float*)&refObj->unk40 : kVec4_Zero_copy2;  // src: GUESS (low)

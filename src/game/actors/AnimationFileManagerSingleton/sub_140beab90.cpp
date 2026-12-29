@@ -45,7 +45,7 @@ struct V128 {
 };
 }
 
-extern "C" void sub_140bebc80(void* p);
+extern "C" void BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(void* p);  // 140bebc80
 extern "C" void MemSwapViaTemp(void* a, void* b, void* c, unsigned int n);  // 140ce0f40
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
@@ -82,12 +82,12 @@ extern "C" unsigned char sub_140beab90(Struct_140beab90_entries* entries /* src:
             if (((Struct_140beab90_offset*)((char*)offset + entries->unk00))->unk08 == *key) {
                 lastIndex = count - 1;
                 if (index == lastIndex) {
-                    sub_140bebc80(((Struct_140beab90_data_el*)data)[lastIndex].unk08);
+                    BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(((Struct_140beab90_data_el*)data)[lastIndex].unk08);
                     --entries->unk10;
                     goto LABEL_24;
                 }
                 MemSwapViaTemp((void*)(offset + entries->unk00), (void*)&((Struct_140beab90_data_el*)data)[lastIndex], tmp, 0x10u);
-                sub_140bebc80(((Struct_140beab90_data_el*)entries->unk00)[(unsigned)(entries->unk10 - 1)].unk08);
+                BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(((Struct_140beab90_data_el*)entries->unk00)[(unsigned)(entries->unk10 - 1)].unk08);
                 newCount = entries->unk10 - 1;
                 entries->unk10 = newCount;
                 hole = index;

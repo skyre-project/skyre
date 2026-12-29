@@ -254,7 +254,7 @@ extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 1
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
 extern "C" float NiPoint3_GetUnclampedZAngleFromVector(float* p);  // 140edbe70
 extern "C" void* BSPathingLocation_ctor_b65c0(void* a1);  // 1411b65c0
-extern "C" char* sub_1411b66b0(char* out, char* src);
+extern "C" char* BSPathingLocation_ctor(char* out, char* src);  // 1411b66b0
 extern "C" unsigned* BSPathingLocation_ctor_b6950(unsigned* param_1, unsigned* param_2, long long param_3);  // 1411b6950
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" bool BSPathingLocation_GetFastNavMeshTriLocation(unsigned* self, long long* out);  // 1411b6fc0
@@ -460,7 +460,7 @@ struct Struct_14089b4b0_dst {
 static_assert(sizeof(Struct_14089b4b0_dst) == 0x58, "Struct_14089b4b0_dst layout");
 }
 extern "C" void EmptyFunction_9e360(void*, void*);  // 14089e360
-extern "C" long long sub_14089c090(void* a, void* b);
+extern "C" long long BSTHashMapBase_ForEach(void* a, void* b);  // 14089c090
 extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
@@ -672,7 +672,7 @@ not_found_1:
             float fromLocation[12];
             int candidateLocation[12];
             if (candidateList && candidateList->unk40 != 0) {
-                sub_1411b66b0((char*)fromLocation, (char*)&fromNode->unk08);
+                BSPathingLocation_ctor((char*)fromLocation, (char*)&fromNode->unk08);
                 GuardAb0 fromLocationGuard{fromLocation};
 
                 uint32_t candidateCount = policy->unk10->unk40;
@@ -870,13 +870,13 @@ not_found_1:
                 BSPathingLocation_dtor_b6ab0(fromLocation);
                 parentNode = v132_ptr;
             } else {
-                sub_1411b66b0((char*)candidateLocation, (char*)&fromNode->unk08);
+                BSPathingLocation_ctor((char*)candidateLocation, (char*)&fromNode->unk08);
                 GuardAb0 candidateLocationGuard{candidateLocation};
 
                 void* navSearchBase = policy->unk50;
                 int policyClassId = CombatPathingGoalPolicyFlank_GetClassType();
                 Opaque_140899e80_v90* goalPolicy = (Opaque_140899e80_v90*)((CombatNavmeshSearch*)navSearchBase)->GetGoalPolicy(policyClassId);
-                sub_1411b66b0((char*)fromLocation, (char*)goalPolicy);
+                BSPathingLocation_ctor((char*)fromLocation, (char*)goalPolicy);
 
                 if (BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)fromLocation) &&
                     CombatNavmeshSearch_HasReachableNavmeshPath(policy->unk50->builder, (long long)candidateLocation, fromLocation)) {
@@ -1081,7 +1081,7 @@ not_found_1:
             try_cand: {
                 int v163_c[12];
                 float v161_c[12];
-                sub_1411b66b0((char*)v163_c, (char*)&fromNode->unk08);
+                BSPathingLocation_ctor((char*)v163_c, (char*)&fromNode->unk08);
                 GuardAb0 g163_c{v163_c};
                 BSPathingLocation_ctor_b65c0(v161_c);
                 GuardAb0 g161_c{v161_c};
@@ -1398,7 +1398,7 @@ long long CombatPathingSearchPolicyFlank::sub_14089b4b0(void* srcp__p) {
         dst->unk30 = count;
         dst->unk34 = count;
         char* arrayRef = (char*)&dst->unk20;  // src: GUESS (low)
-        sub_14089c090(&src->unk20, &arrayRef);
+        BSTHashMapBase_ForEach(&src->unk20, &arrayRef);
     }
 
     long long value = src->unk50;  // src: GUESS (medium)

@@ -1,4 +1,4 @@
-// name: hkaSplineCompressedAnimation::getBlockDataAndSize  // src: GUESS (confidence: low) (the address of a block's data: buffer, block offset and the offset inside the block)
+// name: hkaSplineCompressedAnimation::getBlockData  // src: GUESS (confidence: medium) (returns data + blockOffsets[block] + offset without the top flag bit; callers are the sampling functions)
 // Lazy-init guarded table lookup: a1 + a2[a3] + (a4 & 0x7FFFFFFF); returns 0 if init fails.
 extern "C" void ValidateKeycode(void* p, unsigned long long, unsigned long long, unsigned int);  // 140cb9370
 extern "C" char DAT_143272f60[];

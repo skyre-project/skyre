@@ -4,7 +4,7 @@
 // `start` (first field at +8 of the array held at *param_1), call sub_140c42d70
 // on each record address.
 
-extern "C" void sub_140c42d70(long long rec /* src: GUESS (medium) */);
+extern "C" void BSTArray_dtor_42d70(long long rec /* src: GUESS (medium) */);  // 140c42d70
 
 extern "C" void sub_140c42f50(s64* records /* src: GUESS (low) */, unsigned int start /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     if (count == 0)
@@ -12,7 +12,7 @@ extern "C" void sub_140c42f50(s64* records /* src: GUESS (low) */, unsigned int 
     long long rec = (unsigned long long)start * 0x20 + 8 + *records;  // src: GUESS (medium)
     unsigned int remaining = count;  // src: GUESS (medium)
     do {
-        sub_140c42d70(rec);
+        BSTArray_dtor_42d70(rec);
         rec += 0x20;
         --remaining;
     } while (remaining != 0);

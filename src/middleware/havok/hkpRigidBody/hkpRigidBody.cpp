@@ -398,9 +398,9 @@ char* hkpRigidBody::clone() {
     return (char*)body;
 }
 
-// sub_1403fca90  name: hkpRigidBody::Actor_GetHavokRigidBody  // src: GUESS (confidence: low) (fetches a collision object, returns it only if its RTTI chain reaches a fixed type; callers are cont)
+// sub_1403fca90  name: bhkNiCollisionObject::Getbhk  // src: GUESS (confidence: high) (takes property 2 of a hkpWorldObject and returns it if its RTTI chain is bhkNiCollisionObject)
 // sub_1403fca90: fetch object via sub_141047d80, call vslot+0x10, walk +8 chain until DAT_143337690 is reached.
-NiCollisionObject* hkpRigidBody::Actor_GetHavokRigidBody() {
+NiCollisionObject* hkpRigidBody::Getbhk() {
     SKD_FN(1403fca90);
     u64 fetched;  // src: GUESS (medium) out buffer for sub_141047d80
     NiCollisionObject* obj = (NiCollisionObject*)*hkpWorldObject_GetProperty_47d80(&fetched, this, 2);  // src: GUESS (medium) fetched collision object

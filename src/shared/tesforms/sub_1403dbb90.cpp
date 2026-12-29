@@ -1,4 +1,4 @@
-// name: FindMatchingEntryByType  // src: GUESS (confidence: low) (loops entries, matches type id at +0x32, calls matcher, breaks on first success)
+// name: BSTArray<TESTopic *,BSTArrayHeapAllocator>::ForEach  // src: GUESS (confidence: medium) (collects valid infos of topics with wanted subtype until found; LE map has ForEach with GetAllMatchingInfosFunctor)
 // Runs the matcher over every entry whose type id equals the query's, stopping at the first success.
 #include "types/TESObjectREFR.h"
 #include "types/BSHandleRefObject.h"

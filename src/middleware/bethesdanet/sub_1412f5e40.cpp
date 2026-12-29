@@ -33,7 +33,7 @@ extern "C" void bnet_User_GetSharedSession_Locked(void* a3, void* outSharedPtr);
 extern "C" bool bnet_Session_HasText18_Locked(void* p);  // 141308e30
 extern "C" void* bnet_Session_GetText_Locked_08c10(void* p);  // 141308c10
 extern "C" void* bnet_User_GetText_Locked_051c0(void* a3);  // 1413051c0
-extern "C" void* sub_141305620(void* a3);
+extern "C" void* bnet_User_GetPersistentUuid(void* a3);  // 141305620
 extern "C" void bnet_detail_CallbackImpl_1_EventResponse_HttpResponseInfo_ctor(void* dst, void* srcFunctor);  // 1412f52b0
 extern "C" void bnet_EventCallback_EventCallback_Move(void* dst, void* src);  // 1412f51b0
 extern "C" void bnet_Callback_dtor_8b440(void* functorObj);  // 14128b440
@@ -121,7 +121,7 @@ extern "C" void* sub_1412f5e40(void* a1, long long a2, void* a3, Struct_1412f5e4
     void* cbObj[2] = {cb, (void*)bnet_DeleteObject_8ae50};
     bnet_Callback_dtor_8b440(functorTmp);
 
-    void* v38 = sub_141305620(a3);
+    void* v38 = bnet_User_GetPersistentUuid(a3);
     void* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
     void* req[2];
     req[0] = bnet_TelemetryEventsRequest_ctor(mem, a2, a5, v38, body, v50, a4, cbObj);

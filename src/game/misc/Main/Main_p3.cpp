@@ -97,7 +97,7 @@ static_assert(sizeof(Struct_140652600_MainObj_mgr) == 0x10, "Struct_140652600_Ma
 struct BSTCommonScrapHeapMessageQueue;
 struct FileObj;
 extern "C" void BSTArray_BSFixedString_dtor(void* self);  // 1401c6510
-extern "C" void sub_1405b9bd0(void* a1, void* a2);
+extern "C" void BSTEventSource_BSGamerProfileEvent_UnregisterSink(void* a1, void* a2);  // 1405b9bd0
 extern "C" void* BSTCommonScrapHeapMessageQueue_BSPackedTask_dtor(BSTCommonScrapHeapMessageQueue* a1);  // 140660360
 extern "C" void sub_140660460(void* a1);
 extern "C" void BSTEventSource_RemoveEventSink_64370(void* a1, void* a2);  // 140664370
@@ -235,7 +235,7 @@ struct MainObj : Base0, Base1 {
         vtbl1 = vtbl_141914170;
 
         Struct_140652600_MainObj_mgr* mgr = (Struct_140652600_MainObj_mgr*)BSWin32GamerProfile_GetSingleton();  // src: GUESS (medium) manager singleton
-        sub_1405b9bd0(mgr->unk08, &vtbl1);
+        BSTEventSource_BSGamerProfileEvent_UnregisterSink(mgr->unk08, &vtbl1);
         ArchiveManager_CloseAll();
 
         Main_pLandLOD = nullptr;
@@ -405,7 +405,7 @@ struct Obj;
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
-extern "C" void sub_14014d460();
+extern "C" void EffectSettingCollection_DestroyEffectSettings();  // 14014d460
 extern "C" void ModelLoader_CancelAllFiles(long long param_1);  // 140197440
 extern "C" void ShutdownGameSubsystems();  // 1401a9660
 extern "C" INISettingCollection* SettingT_INIPrefSettingCollection_InitCollection();  // 1401b5310
@@ -438,7 +438,7 @@ extern "C" long long BSTreeManager_dtor(void* self);  // 14043e460
 extern "C" void sub_140442f60(char* a1);
 extern "C" void sub_140456550();
 extern "C" void BSTempEffectWeaponBlood_ClearAllEffects();  // 1404b5de0
-extern "C" Struct_140650a90* sub_1404d45c0(void);
+extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" unsigned int BGSTerrainManager_KillSDM();  // 140516c90
 extern "C" void* sub_14051d6f0();
 extern "C" long long ReleaseGlobalSubsystems();  // 140549be0
@@ -461,11 +461,11 @@ extern "C" unsigned int Calendar_dtor(char* a);  // 140645d30
 extern "C" void sub_140648d70(void* self);
 extern "C" void sub_140660270(void** a1);
 extern "C" void sub_140660a60(char* self);
-extern "C" __int64 sub_140660ef0(int* a1);
-extern "C" void sub_140661010(int* a1);
+extern "C" __int64 DestroyMovementActiveSet(int* a1);  // 140660ef0
+extern "C" void DestroyMovementNameSet(int* a1);  // 140661010
 extern "C" void sub_1406611a0(char* self);
-extern "C" int sub_1406629f0(void* self, void* a2);
-extern "C" void* sub_140662e10();
+extern "C" int BSTEventSource_MainStatus_StageEvent_Notify(void* self, void* a2);  // 1406629f0
+extern "C" void* BSTSingletonImplicit_StageEventSource_QInstance();  // 140662e10
 extern "C" void RemoveItemFromTrackedArrays(void* self, void* a2);  // 140664500
 extern "C" long long Actor_RegisterStaticTables();  // 14066f070
 extern "C" void EmptyFunction_6f680();  // 14066f680
@@ -484,7 +484,7 @@ extern "C" void sub_140909da0();
 extern "C" void Console_ExecuteCommand_09f90(const char* a1, Opaque_140909f90_a2* a2, void* a3, unsigned long long a4);
 extern "C" void LockpickingMenu_ReleaseNodes();  // 14094dbf0
 extern "C" void UI3DSceneManager_dtor(char* a1);  // 140989240
-extern "C" void* sub_1409a0020(unsigned char a1);
+extern "C" void* WorldCameraMode_ReturnAllToNormal(unsigned char a1);  // 1409a0020
 extern "C" void ReleaseSharedSingleton_a0890();  // 1409a0890
 extern "C" long long SkyrimVM_BeginShutdown(char* a1);  // 1409d6f20
 extern "C" void sub_140a67fa0(void* a1);
@@ -511,7 +511,7 @@ extern "C" void BSModelDB_KillSDM();  // 140fc8cf0
 extern "C" void BSResource_Shutdown();  // 140fd6180
 extern "C" void sub_141008580(void* a1);
 extern "C" BOOL __fastcall BSGraphics_Renderer_Shutdown(char* a1);  // 1410085a0
-extern "C" void sub_14105e2c0();
+extern "C" void DecalCaster_DestroyInstances();  // 14105e2c0
 extern "C" long long sub_1411693c0(char* a1);
 extern "C" void UIMessageQueue_Shutdown(Obj* a1);  // 14116df10
 extern "C" void BSScaleformManager_dtor(char* self);  // 14116fc90
@@ -528,7 +528,7 @@ extern "C" void BSRenderPassCache_Kill(void);  // 141555be0
 extern "C" void BSBatchRenderer_KillSDM();  // 141561200
 extern "C" void BSShaderSDM_KillSDM(void);  // 1415623d0
 extern "C" long long sub_141563ce0(char* a1);
-extern "C" void*** sub_14159de50();
+extern "C" void*** BSStreamSystemUtility_QInstance();  // 14159de50
 extern "C" unsigned char DAT_1420b64a0;
 extern "C" long long DAT_14219e5e8;
 extern "C" char* DAT_14219e570;
@@ -885,18 +885,18 @@ extern "C" void* DAT_1431fd0e8;
 extern "C" void* DAT_1432035e8;
 extern "C" unsigned int DAT_1432307d8;
 extern "C" void* MemoryManager_func_0b9b0(void);  // 14010b9b0
-extern "C" void sub_140197870(long long param_1, char param_2, void* param_3, void* param_4);
-extern "C" void sub_14019de10(char* self, u32* node, int depth);
+extern "C" void ModelLoader_ClearUnusedModels(long long param_1, char param_2, void* param_3, void* param_4);  // 140197870
+extern "C" void BSResource_EntryDB_BSModelDB_DBTraits_TryDestroyEntry(char* self, u32* node, int depth);  // 14019de10
 extern "C" void BSFaceGenDB_FlushReleases(unsigned char b);  // 1404290e0
 extern "C" void BSFaceGenManager_ClearModelCache(char* self);  // 1404327b0
 extern "C" void GarbageCollector_FlushGarbage(char* a1);  // 14064eab0
-extern "C" int* sub_140664910(int* rec);
+extern "C" int* MemoryLevelManager_ctor(int* rec);  // 140664910
 extern "C" void MemoryLevelManager_CheckMemoryLevel(char* a1);  // 140664950
 extern "C" void sub_140bc5540(char* a);
 extern "C" void sub_140cdd4d0(char* a, char* b);
 extern "C" void* CompactingStore_BatchDeallocateOperation_ctor(void* a1);  // 140ce7260
 extern "C" void CompactingStore_BatchDeallocateOperation_dtor(long long a1);  // 140ce72b0
-extern "C" void sub_140eec730(char flag);
+extern "C" void FlushDeferredReleaseQueue(char flag);  // 140eec730
 extern "C" void BSTextureDB_PurgeUnusedTextures(char* a);  // 140fd6590
 extern "C" void BSScaleformFileOpener_FlushReleases(unsigned char flag);  // 141174580
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -1106,14 +1106,14 @@ extern "C" void BSGraphics_InitializeGlobalTables();  // 1402a6af0
 extern "C" void TESObjectCELL_RemoveReference_bfe20(long long* param_1, TESObjectREFR* param_2);  // 1402bfe20
 extern "C" void TESObjectREFRSync_ClearSyncControllerFrom3D(char* a);  // 140305060
 extern "C" void ActorValue_RegisterActorValues(void* self);  // 140443660
-extern "C" void sub_1404b8a50(char* a1, void* a2);
+extern "C" void BSTEventSource_PositionPlayerEvent_RegisterSink(char* a1, void* a2);  // 1404b8a50
 extern "C" void NavMeshObstacleManager_ClearAllObstacles(char* a1);  // 1404c9450
 extern "C" void BGSTerrainManager_UnloadAll(char* a1, bool a2, unsigned char a3);  // 1405169f0
 extern "C" char TESWaterSystem_Disable(char* a1, char a2, char a3);  // 14052d2d0
 extern "C" bool TESAudio_StopPlayerHeartbeatSound();  // 1405e9ca0
 extern "C" long long InstalledContent_Init(void* a1);  // 140607ee0
 extern "C" void EmptyFunction_07f30();  // 140607f30
-extern "C" void sub_14060ebd0();
+extern "C" void JobListManager_WaitForAllJobLists();  // 14060ebd0
 extern "C" void BGSSaveLoadGame_RevertAllChanges(void* a1);  // 140617070
 extern "C" void BGSSaveLoadManager_Autosave(void* a1);  // 140623160
 extern "C" void sub_140626e00(void* a1);
@@ -1122,13 +1122,13 @@ extern "C" unsigned long GarbageCollector_ClearAll(long long param_1, char param
 extern "C" void Main_CreatePlayerCharacter();  // 14065d250
 extern "C" void Main_InitTES();  // 14065d510
 extern "C" void TESDataHandler_BuildFileList_5de40();  // 14065de40
-extern "C" __int64 sub_140667130(__int64* a1);
+extern "C" __int64 TaskQueueInterface_RunQueuedTasks(__int64* a1);  // 140667130
 extern "C" void EmptyFunction_6f690();  // 14066f690
 extern "C" void PlayerCharacter_Show1stPerson(PlayerCharacter* self, unsigned char b);  // 140748d10
 extern "C" void sub_140757410();
 extern "C" void sub_140757420();
 extern "C" long long CharacterProgression_InitializeData(long long* a1);  // 14078e940
-extern "C" char sub_14095a8f0(unsigned char a1);
+extern "C" char MainMenu_OpenMainMenu(unsigned char a1);  // 14095a8f0
 extern "C" MistMenu* MistMenu_Show(char a1);  // 140965710
 extern "C" MistMenu* MistMenu_Open(void);  // 140965a30
 extern "C" long long SkyrimVM_StartSaveLoad(char* a1);  // 1409e19e0
@@ -1142,7 +1142,7 @@ extern "C" void NiNode_DetachAllChildren(char* self);  // 140ee2030
 extern "C" void BSCullingProcess_Reset(char* a1);  // 140fee050
 extern "C" void PostUIMessage(void* a1, int a2, int a3);  // 14116ec00
 extern "C" unsigned int sub_1411b4780(char* a1);
-extern "C" bool sub_1411f3b30(char** a1);
+extern "C" bool BSPathManager_Resume(char** a1);  // 1411f3b30
 extern "C" void BSPathManager_CancelCurrentPathsAndPause(unsigned __int64* a1);  // 1411f3c60
 extern "C" unsigned MovementNavmeshBoundsManager_RemoveAllPendingOperations(char* a1);  // 141212860
 extern "C" bool BSSystemUtility_CallVirtualSlot8(void*** a);  // 1415993d0
@@ -1287,11 +1287,11 @@ extern "C" void UIMessageQueue_AddMessage(UIMessageQueue* self, void* src, int t
 extern "C" long long BGSSoundCategory_LoadVolumeFromSettings(void* self);  // 1403297b0
 extern "C" void* TESAudio_QMasterAudioVolumeSetting();  // 1405e9f60
 extern "C" IUIMessageData* BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(void* key);  // 14062e6a0
-extern "C" void sub_140754640(PlayerCharacter* a1, int a2);
+extern "C" void PlayerCharacter_SetDifficultyLevel(PlayerCharacter* a1, int a2);  // 140754640
 extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);  // 1409625f0
 extern "C" void EmptyFunction_66aa0();  // 140a66aa0
 extern "C" unsigned char BSAudioManager_QInitialized();  // 140cca630
-extern "C" void sub_140cd0db0(BSAudioManager* a1);
+extern "C" void BSAudioManager_RefreshAllSounds(BSAudioManager* a1);  // 140cd0db0
 extern "C" void SetGlobal_ee6e0(unsigned char a);  // 140cee6e0
 extern "C" unsigned char sub_140ceee40(void* a1, void* a2, unsigned int a3, int a4);
 extern "C" unsigned short sub_140cfac50(void* a);
@@ -1327,7 +1327,7 @@ extern "C" float DAT_14331c458[];
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
-extern "C" void sub_14034c670(const char* fmt, ...);
+extern "C" void Warning_4c670(const char* fmt, ...);  // 14034c670
 // 14078e940
 namespace {
 struct TagScope_14065d510 {
@@ -1420,10 +1420,10 @@ void Main::Shutdown() {
     LockpickingMenu_ReleaseNodes();
 
     int mode = 2;
-    sub_1406629f0(sub_140662e10(), &mode);
+    BSTEventSource_MainStatus_StageEvent_Notify(BSTSingletonImplicit_StageEventSource_QInstance(), &mode);
     Actor_RegisterStaticTables();
     MiscStatManager_KillSDM();
-    sub_1409a0020(0);
+    WorldCameraMode_ReturnAllToNormal(0);
     ReleaseSharedSingleton_a0890();
     ProcessListJobs_Clear();
     JobListManager_Kill();
@@ -1490,7 +1490,7 @@ void Main::Shutdown() {
         ReleaseRefObj(*(void**)&NiPointer_BSParticleSystemManager_BSParticleSystemManager_spInstance);
     }
 
-    sub_14105e2c0();
+    DecalCaster_DestroyInstances();
     sub_1403ff440();
 
     if (PlayerControls_pInstance) {
@@ -1617,45 +1617,45 @@ void Main::Shutdown() {
         Struct_140654610_p* p = (Struct_140654610_p*)g_MainInitializeAfterDataLoad_ptr_2;
         if (p) {
             g_Main_Shutdown_ptr_6 = nullptr;
-            sub_140660ef0(&p->unk5FE8);
+            DestroyMovementActiveSet(&p->unk5FE8);
             g_Main_Shutdown_ptr = nullptr;
-            sub_140660ef0(&p->unk59C8);
+            DestroyMovementActiveSet(&p->unk59C8);
             g_Main_Shutdown_ptr_2 = nullptr;
-            sub_140660ef0(&p->unk53A0);
+            DestroyMovementActiveSet(&p->unk53A0);
             ActiveSetForMotionDrivenFlightLo_pInstance = nullptr;
-            sub_140660ef0(&p->unk4E80);
+            DestroyMovementActiveSet(&p->unk4E80);
             ActiveSetForMotionDrivenLandLowA_pInstance = nullptr;
-            sub_140660ef0(&p->unk4960);
+            DestroyMovementActiveSet(&p->unk4960);
             g_Main_Shutdown_ptr_3 = nullptr;
-            sub_140660ef0(&p->unk4340);
+            DestroyMovementActiveSet(&p->unk4340);
             g_Main_Shutdown_ptr_4 = nullptr;
-            sub_140660ef0(&p->unk3D18);
+            DestroyMovementActiveSet(&p->unk3D18);
             g_Main_Shutdown_ptr_5 = nullptr;
-            sub_140660ef0(&p->unk36D8);
+            DestroyMovementActiveSet(&p->unk36D8);
             g_Main_Shutdown_ptr_7 = nullptr;
-            sub_140660ef0(&p->unk30B0);
+            DestroyMovementActiveSet(&p->unk30B0);
             g_Main_Shutdown_ptr_8 = nullptr;
-            sub_140660ef0(&p->unk2A88);
+            DestroyMovementActiveSet(&p->unk2A88);
             g_Main_Shutdown_ptr_9 = nullptr;
-            sub_140660ef0(&p->unk2468);
+            DestroyMovementActiveSet(&p->unk2468);
             ActiveSetForNodeFollowingActorDe_pInstance = nullptr;
-            sub_140660ef0(&p->unk1E48);
+            DestroyMovementActiveSet(&p->unk1E48);
             g_Main_Shutdown_ptr_10 = nullptr;
-            sub_140660ef0(&p->unk1820);
+            DestroyMovementActiveSet(&p->unk1820);
             g_Main_Shutdown_pMovementSetup = nullptr;
-            sub_140660ef0(&p->unk11E8);
+            DestroyMovementActiveSet(&p->unk11E8);
             ActiveSetForMotionDrivenFlightAc_pInstance = nullptr;
-            sub_140660ef0(&p->unkBC8);
+            DestroyMovementActiveSet(&p->unkBC8);
             ActiveSetForMotionDrivenActorDes_pInstance = nullptr;
-            sub_140660ef0(&p->unk588);
+            DestroyMovementActiveSet(&p->unk588);
             g_Main_Shutdown_ptr_11 = nullptr;
-            sub_140661010(&p->unk428);
+            DestroyMovementNameSet(&p->unk428);
             g_Main_Shutdown_ptr_12 = nullptr;
-            sub_140661010(&p->unk2C8);
+            DestroyMovementNameSet(&p->unk2C8);
             g_Main_Shutdown_ptr_13 = nullptr;
-            sub_140661010(&p->unk168);
+            DestroyMovementNameSet(&p->unk168);
             g_Main_Shutdown_ptr_14 = nullptr;
-            sub_140661010(&p->unk08);
+            DestroyMovementNameSet(&p->unk08);
             g_MainInitializeAfterDataLoad_ptr_2 = nullptr;
         }
         if (StaticAvoidNodeManager_pInstance) {
@@ -1671,7 +1671,7 @@ void Main::Shutdown() {
 
     {
         TagScope tag4e(0x4e);
-        sub_1411f3000((__int64*)sub_1404d45c0());
+        sub_1411f3000((__int64*)BSPathManager_GetSingleton());
     }
 
     {
@@ -1702,7 +1702,7 @@ void Main::Shutdown() {
         g_pMainCullingCamera = nullptr;
     }
     sub_1402965b0();
-    sub_14014d460();
+    EffectSettingCollection_DestroyEffectSettings();
     if (BGSGrassManager_pInstance) {
         GrassManager_dtor(BGSGrassManager_pInstance);
         BGSGrassManager_pInstance = nullptr;
@@ -1923,7 +1923,7 @@ void Main::Shutdown() {
     BShkbHkxDB_KillSDM();
     BSResource_KillSDM();
 
-    void*** obj59d = sub_14159de50();
+    void*** obj59d = BSStreamSystemUtility_QInstance();
     ((BSStreamSystemUtility*)obj59d)->vf1();  // class: GUESS (confidence: medium) (read, not recorded)
 
     sub_1403fd7e0();
@@ -2112,7 +2112,7 @@ void Main::OnIdle_MemoryCleanup() {
         crt_Init_thread_header(&PlayerCharacter_PositionPlayerExterior_guard);
         if (PlayerCharacter_PositionPlayerExterior_guard == -1) {
             structStaticInitGuard initGuard{&PlayerCharacter_PositionPlayerExterior_guard};  // src: GUESS (medium) (one-time init guard)
-            sub_140664910(reinterpret_cast<int*>(PlayerCharacter_PositionPlayerExterior_static_data));
+            MemoryLevelManager_ctor(reinterpret_cast<int*>(PlayerCharacter_PositionPlayerExterior_static_data));
             crt_atexit(dtor_14173e920);
             initGuard.guard = nullptr;
             crt_Init_thread_footer(&PlayerCharacter_PositionPlayerExterior_guard);
@@ -2144,7 +2144,7 @@ void Main::OnIdle_MemoryCleanup() {
         sub_140cdd4d0(mgr, reinterpret_cast<char*>(&scope2));
         BSFaceGenManager_ClearModelCache(BSFaceGenManager_pInstance);
         BSFaceGenDB_FlushReleases(0);
-        sub_140197870(ModelLoader_pInstance, 0, nullptr, nullptr);
+        ModelLoader_ClearUnusedModels(ModelLoader_pInstance, 0, nullptr, nullptr);
 
         Struct_140659620_qbase* qbase = (Struct_140659620_qbase*)(BSResource_EntryDB_BSModelDB_D_pInstance + 0xD0);  // src: GUESS (low) (work queue base)
         uintptr_t pass = 2;  // src: GUESS (low) (drain pass counter)
@@ -2188,7 +2188,7 @@ void Main::OnIdle_MemoryCleanup() {
                 if (!popped) {
                     break;
                 }
-                sub_14019de10((char*)qbase, node, idx);
+                BSResource_EntryDB_BSModelDB_DBTraits_TryDestroyEntry((char*)qbase, node, idx);
             }
             --pass;
         } while (pass);
@@ -2205,7 +2205,7 @@ void Main::OnIdle_MemoryCleanup() {
         break;
     }
     case 5:
-        sub_140eec730(0);
+        FlushDeferredReleaseQueue(0);
         break;
     case 6:
         sub_140bc5540(nullptr);
@@ -2515,7 +2515,7 @@ void Main::PerformGameReset() {
     sky->globalFlags |= 1u;
 
     BSAudioManager_KillAll((char*)BSAudioManager_GetSingleton_ca610(), 0, 0x3e8);
-    BSPathManager_CancelCurrentPathsAndPause((unsigned __int64*)sub_1404d45c0());
+    BSPathManager_CancelCurrentPathsAndPause((unsigned __int64*)BSPathManager_GetSingleton());
 
     TESObjectREFR* player = g_pPlayer;
     long long* playerCellLink = (long long*)player->parentCell;
@@ -2538,7 +2538,7 @@ void Main::PerformGameReset() {
     }
 
     GarbageCollector_ClearAll((*(long long*)&g_pGarbageCollector), 0);
-    sub_140eec730(0);
+    FlushDeferredReleaseQueue(0);
     PlayerCharacter_Show1stPerson(g_pPlayer, 1);
 
     {
@@ -2604,7 +2604,7 @@ void Main::PerformGameReset() {
         MistMenu_Open();
         sub_1401e6d60();
         TESForm::InitializeFormDataStructures();
-        sub_140667130((__int64*)(*(char**)&TaskQueueInterface_pInstance));
+        TaskQueueInterface_RunQueuedTasks((__int64*)(*(char**)&TaskQueueInterface_pInstance));
         pSaveLoadGame->globalFlags |= 1u;
 
         Struct_14067d590* mgr = (Struct_14067d590*)VATS_pInstance;
@@ -2625,7 +2625,7 @@ void Main::PerformGameReset() {
 
         TESAudio_KillSDM();
         TESDataHandler_ClearData((longlong)g_pTESDataHandler);
-        ((void* (*)())sub_14014d460)();
+        ((void* (*)())EffectSettingCollection_DestroyEffectSettings)();
 
         if (GameVM_pInstance) {
             ((PolymorphicObject*)GameVM_pInstance)->DeletingDtor(0);
@@ -2671,15 +2671,15 @@ void Main::PerformGameReset() {
         InstalledContent_Init(g_pInstalledContent);
         Main_InitTES();
 
-        sub_1404b8a50((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, g_MovementAvoidBoxEventAdapter);
-        sub_1404b8a50((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, (void*)(*(long long*)&g_pGarbageCollector));
-        sub_1404b8a50((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, appMain);
-        sub_1404b8a50((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, MenuTopicManager_pInstance ? ((char*)&MenuTopicManager_pInstance->unk08) : 0);
-        sub_1404b8a50((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, g_tes ? ((char*)((Struct_14065b6c0_DAT_1432303b8*)g_tes)->unk68) : 0);
-        sub_1404b8a50((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, g_PathManagerPositionPlayerAdapter);
-        sub_1404b8a50((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, g_CharacterCollisionMessagePlayerAdapter);
-        sub_1404b8a50((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, g_PlayerSleepWaitMovementControllerAdapter_5);
-        sub_1404b8a50((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, GameVM_pInstance ? (GameVM_pInstance + 0x1a0) : 0);
+        BSTEventSource_PositionPlayerEvent_RegisterSink((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, g_MovementAvoidBoxEventAdapter);
+        BSTEventSource_PositionPlayerEvent_RegisterSink((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, (void*)(*(long long*)&g_pGarbageCollector));
+        BSTEventSource_PositionPlayerEvent_RegisterSink((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, appMain);
+        BSTEventSource_PositionPlayerEvent_RegisterSink((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, MenuTopicManager_pInstance ? ((char*)&MenuTopicManager_pInstance->unk08) : 0);
+        BSTEventSource_PositionPlayerEvent_RegisterSink((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, g_tes ? ((char*)((Struct_14065b6c0_DAT_1432303b8*)g_tes)->unk68) : 0);
+        BSTEventSource_PositionPlayerEvent_RegisterSink((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, g_PathManagerPositionPlayerAdapter);
+        BSTEventSource_PositionPlayerEvent_RegisterSink((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, g_CharacterCollisionMessagePlayerAdapter);
+        BSTEventSource_PositionPlayerEvent_RegisterSink((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, g_PlayerSleepWaitMovementControllerAdapter_5);
+        BSTEventSource_PositionPlayerEvent_RegisterSink((char*)((Struct_14065b6c0_DAT_143230778*)g_pPlayer)->unk390, GameVM_pInstance ? (GameVM_pInstance + 0x1a0) : 0);
 
         void* arg = 0;
         NiNode* worldRootNode = (NiNode*)(*(SceneGraph**)&Main_spWorldRoot);
@@ -2700,11 +2700,11 @@ void Main::PerformGameReset() {
         *(unsigned short*)&this->resetGame = 0;
     }
 
-    sub_14095a8f0(signOut.flag);
+    MainMenu_OpenMainMenu(signOut.flag);
     PostUIMessage(&(*(InterfaceStrings**)&g_pInterfaceStrings)->loadWaitSpinner, 0, 2);
     TES_ShowLoadingMenu(0, 0, 0, 1);
     ProcessListJobs_Clear();
-    sub_14060ebd0();
+    JobListManager_WaitForAllJobLists();
 
     if (BGSTerrainManager_pActiveManager) {
         BGSTerrainManager_UnloadAll(BGSTerrainManager_pActiveManager, true, 1);
@@ -2721,7 +2721,7 @@ void Main::PerformGameReset() {
         g_tes->PurgeBufferedCells();
     }
 
-    sub_1411f3b30((char**)sub_1404d45c0());
+    BSPathManager_Resume((char**)BSPathManager_GetSingleton());
     Main_bDoneNewOrLoad = 0;
     sub_140626e00(pSaveLoadManager);
 }
@@ -2940,7 +2940,7 @@ int Main::ProcessEvent_14065cdf0(void* a2__p) {
             messageRecord->unk20 = 1;
             BSFixedString_assign_b11e0((char**)((long long)messageRecord + 0x18), &(*(InterfaceStrings**)&g_pInterfaceStrings)->userSettingsLoaded);
             UIMessageQueue_AddMessage((UIMessageQueue*)(*(char**)&g_pUIMessageQueue), &(*(InterfaceStrings**)&g_pInterfaceStrings)->mainMenu, 0, (IUIMessageData*)messageRecord);
-            sub_140754640((PlayerCharacter*)(*(void**)&g_pPlayer), iDifficulty_GamePlay);
+            PlayerCharacter_SetDifficultyLevel((PlayerCharacter*)(*(void**)&g_pPlayer), iDifficulty_GamePlay);
 
             TESDataHandler* dataHandler = (TESDataHandler*)g_pTESDataHandler;
             if (dataHandler) {
@@ -2960,7 +2960,7 @@ int Main::ProcessEvent_14065cdf0(void* a2__p) {
                 float f = *((float*)TESAudio_QMasterAudioVolumeSetting() + 2);
                 Struct_14065cdf0_p* p = (Struct_14065cdf0_p*)BSAudioManager_GetSingleton_ca610();
                 p->unk170 = f;
-                sub_140cd0db0((BSAudioManager*)p);
+                BSAudioManager_RefreshAllSounds((BSAudioManager*)p);
             }
 
             unsigned char b = (bGamePadRumble_Controls && bGamepadEnable) ? 1 : 0;
@@ -2998,7 +2998,7 @@ void Main::CleanUpWorld(void* param2__p) {
     Opaque_14065d070_context* context /* src: GUESS (low) */ = (Opaque_14065d070_context*)this;
     Opaque_14065d070_param2* param2 /* src: GUESS (low) */ = (Opaque_14065d070_param2*)param2__p;
     ((void (*)(void* a, void* b))ProcessListJobs_Clear)(context, param2);
-    sub_14060ebd0();
+    JobListManager_WaitForAllJobLists();
     // Known as BGSTerrainManager::UnloadAll (called with a true flag)
     BGSTerrainManager* terrainManager = (BGSTerrainManager*)(*(void**)&BGSTerrainManager_pActiveManager);  // src: GUESS (medium)
     if (terrainManager)
@@ -3040,7 +3040,7 @@ void Main::InitTES() {
 
     // Health check: if the value is 0 and the bound object's source file resolves, report it.
     if (((ActorValueOwner*)((Struct_14065d510_DAT_143230778*)g_pPlayer)->unkB8)->GetActorValue(0x18) == 0.0f && TESForm_GetFile(boundObj, 0)) {
-        sub_14034c670("ERROR: Health value is 0 on the Player. Fix '%s' with the editor.",
+        Warning_4c670("ERROR: Health value is 0 on the Player. Fix '%s' with the editor.",
                       TESForm_GetFile(boundObj, 0)->fileName);
     }
 }

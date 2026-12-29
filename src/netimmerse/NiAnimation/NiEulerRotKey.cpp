@@ -128,14 +128,14 @@ struct Struct_140f6dff0_recordOut {
 static_assert(sizeof(Struct_140f6dff0_recordOut) == 0x8, "Struct_140f6dff0_recordOut layout");
 }
 extern "C" void* DAT_14331e820[];
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
-extern "C" char* sub_140f60860(void* p);
-extern "C" void EmptyFunction_608c0(void* p);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
+extern "C" char* NiEulerRotKey_ctor(void* p);  // 140f60860
+extern "C" void EmptyFunction_608c0(void* p);  // 140f608c0
 // Opaque_140f6e150_a3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f6e150_a3;
-extern "C" float NiFloatKey_GenInterp(float t, void* keys, int a3, unsigned int a4, void* idxCache, unsigned char stride);
-extern "C" __m128 sincosf_a8050(float v);
+extern "C" float NiFloatKey_GenInterp(float t, void* keys, int a3, unsigned int a4, void* idxCache, unsigned char stride);  // 140f6ecb0
+extern "C" __m128 sincosf_a8050(float v);  // 1415a8050
 extern "C" char DAT_141b5be14[];
 extern "C" bool (*DAT_14331e3a0[])(const char*, const char*);
 namespace {
@@ -151,8 +151,8 @@ struct ChannelTrack {
 
 }
 extern "C" char DAT_14331e700[];
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
-extern "C" void operator_delete_array_sized(void* block, unsigned long long size);
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 extern "C" void dtor_140f608c0(void* p);
 namespace {
 // Struct_140f6e440_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -262,7 +262,7 @@ bool NiEulerRotKey::Insert(float t /* src: GUESS (low) time or delta passed to s
         if (allocated) {
             allocated->unk00 = 1;
             rec = (char*)&allocated->unk08;
-            EHVectorConstructorIterator(rec, 0x58, 1, (void(__cdecl*)(void*))sub_140f60860, (void(__cdecl*)(void*))EmptyFunction_608c0);
+            EHVectorConstructorIterator(rec, 0x58, 1, (void(__cdecl*)(void*))NiEulerRotKey_ctor, (void(__cdecl*)(void*))EmptyFunction_608c0);
         } else {
             rec = 0;
         }

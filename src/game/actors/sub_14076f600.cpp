@@ -1,4 +1,4 @@
-// name: GetLazyActorStatics  // src: GUESS (confidence: low) (function-local static guarded init, atexit teardown registration, returns the static block)
+// name: WordUnlocked::GetEventSource  // src: GUESS (confidence: high) (static event source of the word-unlocked notice; WordUnlockedToMiscStatHandler registers on it)
 // sub_14076f600 -- thread-safe lazy construction of a function-local static: three {handle, array} pairs
 // (sub_140ce0cb0 / sub_140ce0970 initialisers at +0x00/+0x10, +0x18/+0x28, +0x30/+0x40), a qword at +0x48 and a
 // byte at +0x50, registered with atexit (sub_14179bba0); the guard dword is at +0x58.  Returns the static.

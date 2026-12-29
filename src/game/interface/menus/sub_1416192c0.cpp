@@ -82,11 +82,11 @@ extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, 
 extern "C" void BSTArray_EmplaceMove(char* arr, Elem16* src) noexcept;  // 140111c10
 extern "C" ControlBlock* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(ControlBlock* cb, int* key, Func* src, int* prio);  // 14012af60
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void sub_1415e6c50(void* self, MenuPageHost* arg);
+extern "C" void UI_bottomBar_Initialize(void* self, MenuPageHost* arg);  // 1415e6c50
 extern "C" UI_Text3* UI_Text3_ctor(UI_Text3* self, void* a2, Str s, void* /*a4*/, const Rect* r);  // 1415e8bd0
 extern "C" char* UI_image_ctor(char* self, void* a2);  // 1415f5e30
 extern "C" void MarketplaceMenu_DispatchStatusMessage(long long a1, int a2, long long a3, int a4);  // 141618110
-extern "C" void sub_1416181d0(char* a1, int a2, void*** a3);
+extern "C" void LoadOrderArchive_OnContentEvent(char* a1, int a2, void*** a3);  // 1416181d0
 
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -192,13 +192,13 @@ extern "C" void sub_1416192c0(Struct_1416192c0_self* self /* src: GUESS (high) *
     UI_bottomBar* menu_widget = menu_mem ? menu_mem->Construct(self) : nullptr;  // src: GUESS (medium)
     self->unk58 = menu_widget;
 
-    sub_1415e6c50(menu_widget, arg);
+    UI_bottomBar_Initialize(menu_widget, arg);
     (*(void (**)(char*))(*(char**)self + 0x88))((char*)self);
 
     unsigned char mem_lo_byte = (unsigned char)(uintptr_t)((void*)menu_mem);  // src: GUESS (low)
-    register_cb((char*)self, (void*)&sub_1416181d0, 0x20, mem_lo_byte);
-    register_cb((char*)self, (void*)&sub_1416181d0, 0x21, 0);
-    register_cb((char*)self, (void*)&sub_1416181d0, 0x05, 0);
+    register_cb((char*)self, (void*)&LoadOrderArchive_OnContentEvent, 0x20, mem_lo_byte);
+    register_cb((char*)self, (void*)&LoadOrderArchive_OnContentEvent, 0x21, 0);
+    register_cb((char*)self, (void*)&LoadOrderArchive_OnContentEvent, 0x05, 0);
     register_cb((char*)self, (void*)&MarketplaceMenu_DispatchStatusMessage, 0x3a, 0);
     register_cb((char*)self, (void*)&MarketplaceMenu_DispatchStatusMessage, 0x3b, 0);
     register_cb((char*)self, (void*)&MarketplaceMenu_DispatchStatusMessage, 0x3c, 0);

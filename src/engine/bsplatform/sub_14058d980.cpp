@@ -79,13 +79,13 @@ extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" void sub_14058d370(MarketplaceContent* a1);
+extern "C" void MarketplaceContent_UpdateBundles(MarketplaceContent* a1);  // 14058d370
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void operator_delete_sized(void* p);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
-extern "C" bool sub_1415bd060(void* a1);
-extern "C" void sub_1415bd7c0(MarketplaceContentEntry* a, unsigned long long b);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
+extern "C" bool MarketplaceContent_RefreshFromLookup(void* a1);  // 1415bd060
+extern "C" void MarketplaceContentEntry_SetSize(MarketplaceContentEntry* a, unsigned long long b);  // 1415bd7c0
 extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self) noexcept;  // 1415bdb80
 extern "C" void* MarketplaceContent_ctor_bde20(char* p1, long long* p2);  // 1415bde20
 
@@ -212,15 +212,15 @@ extern "C" void sub_14058d980(MarketplaceContent* self /* src: GUESS (medium) */
     BSString_Set_0d710(&name_str, def, 0);
 
     StreamObj strm(&name_str);
-    if (sub_1415bd060(strm.buf)) {
+    if (MarketplaceContent_RefreshFromLookup(strm.buf)) {
         uint64_t next_pos = strm.fB0 + (const uint64_t)desc->unk138;
         if (next_pos != strm.fB0) {
-            sub_1415bd7c0((MarketplaceContentEntry*)strm.buf, next_pos);
+            MarketplaceContentEntry_SetSize((MarketplaceContentEntry*)strm.buf, next_pos);
             VecGuard vec;
             u64 strm_ptr = (unsigned long long)strm.buf;
             vector_void_ptr_Emplace_reallocate(&vec.v, nullptr, &strm_ptr);
-            sub_14058d370((MarketplaceContent*)strm.buf);
-            sub_1415bb460(3, &vec.v, 0);
+            MarketplaceContent_UpdateBundles((MarketplaceContent*)strm.buf);
+            BSPlatform_DispatchListenerEvent(3, &vec.v, 0);
         }
     }
 }

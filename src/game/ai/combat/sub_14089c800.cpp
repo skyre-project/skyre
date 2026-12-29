@@ -25,10 +25,10 @@ struct Struct_14089c800_self {
 static_assert(sizeof(Struct_14089c800_self) == 0x40, "Struct_14089c800_self layout");
 }
 // Destroys member sub-objects at +0x40, +0x38, +0x28, +0x0 with refcount release (XADD/dispose).
-extern "C" void sub_14089c980(void* p);
+extern "C" void CombatPathingSearchPolicyFlank_dtor(void* p);  // 14089c980
 
 extern "C" void sub_14089c800(Struct_14089c800_self* self /* src: GUESS (low) */) {
-    sub_14089c980((long long*)self + 8);
+    CombatPathingSearchPolicyFlank_dtor((long long*)self + 8);
     NiRefObject* refA = (NiRefObject*)self->unk38;  // src: GUESS (medium) member at +0x38, refcounted
     if (refA) {
         if (_InterlockedExchangeAdd((volatile long*)&refA->_refCount, -1) == 1)

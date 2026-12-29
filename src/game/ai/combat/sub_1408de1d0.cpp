@@ -1,4 +1,4 @@
-// name: CombatLOSQuery::Run  // src: GUESS (confidence: low) (copies two 0x30-byte records into self, runs an immediate or queued query by thread, returns stored )
+// name: CombatRayCastPath::BuildPath  // src: GUESS (confidence: medium) (the overload with two locations; fills the ray cast request and runs or queues it)
 // sub_1408de1d0: dispatches or queues a two-record operation depending on the current thread
 #include "types/Struct_140650a90.h"
 #include "polymorphic_object.h"
@@ -23,7 +23,7 @@ struct ScrapArray {
     unsigned int pad1C;
 };
 
-extern "C" Struct_140650a90* sub_1404d45c0(void);
+extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" char BSTArray_CopyTo_f3240(void* a1, void* a2);  // 1404f3240
 extern "C" void CombatRayCastPath_BuildPath_deb50(void* a1, void* a2);  // 1408deb50
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
@@ -36,7 +36,7 @@ extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec387
 extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
-extern "C" unsigned int sub_1411f3580(void* a1, void* a2, void* a3, void* a4, void* a5);
+extern "C" unsigned int BSPathManager_GetRayCastPath(void* a1, void* a2, void* a3, void* a4, void* a5);  // 1411f3580
 
 namespace {
 
@@ -138,8 +138,8 @@ extern "C" bool sub_1408de1d0(Struct_1408de410* self /* src: GUESS (medium) */, 
         ScrapRecArray scrap;  // src: GUESS (medium)
         {
             SmartPtr sp(((RefObj*)self->unk00));  // src: GUESS (medium)
-            Struct_140650a90* ctx = sub_1404d45c0();  // src: GUESS (low)
-            self->result = sub_1411f3580(
+            Struct_140650a90* ctx = BSPathManager_GetSingleton();  // src: GUESS (low)
+            self->result = BSPathManager_GetRayCastPath(
                 ctx,
                 &sp.p,
                 &self->unk08[0],

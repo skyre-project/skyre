@@ -14,13 +14,13 @@ struct Struct_1410cfd30_p {
 };
 static_assert(sizeof(Struct_1410cfd30_p) == 0x30, "Struct_1410cfd30_p layout");
 }
-extern "C" void LoadLimitedForceMotor(NiStream* a, void* b);  // 141104050
+extern "C" void bhkLimitedForceConstraintMotor_LoadBinary(NiStream* a, void* b);  // 141104050
 
 extern "C" int sub_1410cfd30(void* a1, NiStream* a2) {
     Struct_1410cfd30_p* p = (Struct_1410cfd30_p*)a1;
     int tmp;
     int r;
-    LoadLimitedForceMotor(a2, a1);
+    bhkLimitedForceConstraintMotor_LoadBinary(a2, a1);
     NiBinaryStream* o = a2->iStr;
     tmp = 4;
     r = ((int (*)(void*, void*, int, int*, int))(o->_readFn))(o, &p->unk20, 4, &tmp, 1);

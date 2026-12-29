@@ -77,7 +77,7 @@ extern "C" char* BGSSaveLoadManager_GetSaveFileList(void* list /* src: GUESS (lo
 extern "C" IUIMessageData* BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(void* key /* src: GUESS (low) */);  // 14062e6a0
 extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1 /* src: GUESS (low) */, long long param_2 /* src: GUESS (low) */, unsigned char param_3 /* src: GUESS (low) */, unsigned param_4 /* src: GUESS (low) */, unsigned param_5 /* src: GUESS (low) */, long long param_6 /* src: GUESS (low) */, ...);  // 1409625f0
 extern "C" void* BSFixedString_assign_b11e0(void* self /* src: GUESS (low) */, void* other /* src: GUESS (low) */);  // 140eb11e0
-extern "C" char sub_140614900(BGSSaveLoadFileEntry* p /* src: GUESS (low) */);
+extern "C" char BGSSaveLoadFileEntry_IsCorrupt(BGSSaveLoadFileEntry* p /* src: GUESS (low) */);  // 140614900
 
 extern "C" void sub_1409912d0(Opaque_1409912d0_ctx* ctx /* src: GUESS (low) */, Struct_1409912d0_msg* msg /* src: GUESS (low) */) {
     // index is read from the message payload as a double, then truncated to unsigned
@@ -91,7 +91,7 @@ extern "C" void sub_1409912d0(Opaque_1409912d0_ctx* ctx /* src: GUESS (low) */, 
         // entries are indexed back-to-front from the end of the array
         unsigned reverseIndex = count - (int)index - 1;  // src: GUESS (high)
         BGSSaveLoadFileEntry* entry = (BGSSaveLoadFileEntry*)(((long long*)items->unk00)[reverseIndex]);  // src: GUESS (medium)
-        if (!entry || sub_140614900(entry))
+        if (!entry || BGSSaveLoadFileEntry_IsCorrupt(entry))
             goto fail;
         Struct_1409912d0_record* record = (Struct_1409912d0_record*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(g_strBSUIMessageData);  // src: GUESS (medium)
         record->unk20 = 2;

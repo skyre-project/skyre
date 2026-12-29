@@ -1,4 +1,4 @@
-// name: CutOffTail  // src: GUESS (confidence: low) (ends a text in front of its last n characters)
+// name: hkXmlTagfileWriter::Indenter::pop  // src: GUESS (confidence: high) (shortens the indent text by one step after a nested struct is written)
 // Ends a text in front of the characters at its end that do not belong to it.
 #include "havok_node_children.h"
 #include "havok_object.h"

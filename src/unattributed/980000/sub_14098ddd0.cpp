@@ -1,4 +1,4 @@
-// name: QueueEventRecord  // src: GUESS (confidence: low) (pops pooled record, stores float weight/threshold and refcounted owner, then submits via sub_14098ee)
+// name: StartLoadingScreenFadeIn  // src: GUESS (confidence: high) (fills FaderData with fade seconds, done callback, minimum time, black and remainVisible; doors, load game and fast travel use it)
 // sub_14098ddd0: build record from global pool, set fields, swap refcounted ptr, tail-call sub_14098ee00
 #include "polymorphic_object.h"
 #include "types/IUIMessageData.h"

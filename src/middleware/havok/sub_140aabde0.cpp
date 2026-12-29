@@ -1,4 +1,4 @@
-// name: hkMath::hkToIntFast_140aabde0  // src: GUESS (confidence: low) (the largest whole number that is not above the value, from the bits of the float)
+// name: hkMath::hkToIntFast  // src: GUESS (confidence: medium) (rounds a float down to an int; MOPP assembler uses it for quantising)
 // Rounds a number down to a whole number, without the floating point unit. Retail does it without any branch. For numbers that do not fit into
 // an int the result means nothing, but it is the same as retail's.
 #include <string.h>

@@ -25,7 +25,7 @@ extern "C" void hkDataObject_Value_assign_const_hkDataObjectImpl(char* a, char* 
 extern "C" char* hkCachedHashMap_getValue(char* a, char* b);  // 140ab5aa0
 extern "C" char* hkCachedHashMap_isValid(char* a, char* b, char* c);  // 140ab5ce0
 extern "C" char* hkRefPtr_ctor(char* a, char* b);  // 140c5a8f0
-extern "C" unsigned long long sub_140c5af50(void* a, void* b);
+extern "C" unsigned long long hkDataArray_Value_assign(void* a, void* b);  // 140c5af50
 
 // Opaque_140c6e1e0_cursor: an iterator cursor the code only passes on, never accesses; src: SHAPE (opaque placeholder, class not known)
 struct Opaque_140c6e1e0_cursor;
@@ -54,7 +54,7 @@ extern "C" __int64 sub_140c6e1e0(Struct_140c6e1e0_self* self /* src: GUESS (medi
             do {
                 Opaque_140c6e1e0_tmp* tmp;  // src: GUESS (medium) (scratch value)
                 hkRefPtr_ctor((char*)&tmp, (char*)entry->unk00);
-                sub_140c5af50((char*)entry->unk08 + ((long long)j << 4), &tmp);
+                hkDataArray_Value_assign((char*)entry->unk08 + ((long long)j << 4), &tmp);
                 hkRefPtr_Release(&tmp);
                 ++j;
             } while (j < entry->unk10);

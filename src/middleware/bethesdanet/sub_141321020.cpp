@@ -19,7 +19,7 @@ constexpr size_t kRequestSize = 0x1B8;
 
 extern "C" void* DAT_143358f98;  // what the lookup finds for a user without a session  // src: GUESS (confidence: low)
 extern "C" Operation* bnet_MakeOperation_AndQueueCallback_1f0b0(Operation* result, long long error, bnet::OwnedPointer* callback);  // 14131f0b0: an operation that has failed already
-extern "C" void* sub_1413b7260(void* memory, msvc::SharedPointer* session, void* userName, void* password, void* servicePart, List** list,
+extern "C" void* bnet_Account_CredentialsAuthenticateRequest_ctor(void* memory, msvc::SharedPointer* session, void* userName, void* password, void* servicePart, List** list,
                                bnet::OwnedPointer* callback);  // constructor
 extern "C" void bnet_DeleteObject_1d970(void* request);  // 14131d970: deletes it
 
@@ -33,7 +33,7 @@ extern "C" bnet::AsyncOperationProxy* sub_141321020(bnet::AsyncOperationProxy* r
             List* list = ListOfService();  // src: GUESS (high)
             void* memory = g_bnet_ModDetails_dtor_pItem(kRequestSize);  // src: GUESS (high)
             msvc::SharedPointer share;  // src: GUESS (high)
-            return sub_1413b7260(memory, Share(&share, session), userName, password, service ? service->part08 : nullptr, &list, callback);
+            return bnet_Account_CredentialsAuthenticateRequest_ctor(memory, Share(&share, session), userName, password, service ? service->part08 : nullptr, &list, callback);
         },
         bnet_DeleteObject_1d970);
 }

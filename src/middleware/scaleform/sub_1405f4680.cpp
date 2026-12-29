@@ -25,7 +25,7 @@ extern "C" long long DAT_1431e0138;
 extern "C" char DAT_1418efa58[];
 extern "C" void sub_1405f9f20(int a1, long long a2, int a3);
 extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
-extern "C" void sub_1405f7140(char* self, unsigned id, void* a, void* b);
+extern "C" void BNETRequestList_Add(char* self, unsigned id, void* a, void* b);  // 1405f7140
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 
 extern "C" long long sub_1405f4680(Struct_1405f4680_a1* self /* src: GUESS (medium) */, unsigned a2, Struct_1405f4680_a3* object /* src: GUESS (low) */, unsigned char* a4) {
@@ -40,7 +40,7 @@ extern "C" long long sub_1405f4680(Struct_1405f4680_a1* self /* src: GUESS (medi
         if (result == -1) {
             BNETRequester_QueueRequestResponse((long long)self, a2, a4, 2);
         } else {
-            sub_1405f7140((char*)&self->unk08, a2, a4, (void*)result);
+            BNETRequestList_Add((char*)&self->unk08, a2, a4, (void*)result);
         }
         return result;
     } else {

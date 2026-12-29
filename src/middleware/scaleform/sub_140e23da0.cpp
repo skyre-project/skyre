@@ -126,7 +126,7 @@ struct Struct_140e23da0_v57 {
 static_assert(sizeof(Struct_140e23da0_v57) == 0x38, "Struct_140e23da0_v57 layout");
 }
 extern "C" unsigned int GCompoundShape_ctor(char* a);  // 140e62ae0
-extern "C" void sub_140e636a0(char* a, float f);
+extern "C" void GCompoundShape_SetCurveTolerance(char* a, float f);  // 140e636a0
 extern "C" void ComputeQuantizationScale(void* sink, void* mat, float f);  // 140e68470
 extern "C" void GFxScale9GridInfo_Compute(void* a5);  // 140dedb80
 extern "C" float* GFxScale9GridInfo_AdjustBounds(void* a1, float* a2, float* a3);  // 140deda30
@@ -144,7 +144,7 @@ extern "C" unsigned char sub_140e05000(char* a, void* out, void* a4, float f, vo
 extern "C" void GFxFillStyle_SetFillType(char* p, char v);  // 140e061b0
 extern "C" void GFxShapeBase_AddShapeToMesh(char* a1, void* a2, char* a3, void* a4, void* a5);  // 140e26380
 extern "C" void GFxScale9GridInfo_ComputeImgAdjustMatrices(void* a5);  // 140deea00
-extern "C" void sub_140e68270(void* a1, long long* a2);
+extern "C" void GFxMeshSet_SetImgAdjustMatrices(void* a1, long long* a2);  // 140e68270
 
 namespace {
 struct Iter {  // path-iterator state built by sub_140e24b00 (state byte at +0x34, flags at +0x84)
@@ -179,7 +179,7 @@ extern "C" void sub_140e23da0(Struct_140e23da0_a1* self, GFxMeshSet* meshSet, fl
     long long one;
 
     GCompoundShape_ctor(em);
-    sub_140e636a0(em, tolerance);
+    GCompoundShape_SetCurveTolerance(em, tolerance);
     rsi->unk78 = ((unsigned char)((char*)self)[0x38] >> 3) & 1;
     if (((char*)self)[0x38] & 0x10)
         ComputeQuantizationScale(meshSet, &self->unk08, maxStrokeExtent);
@@ -344,6 +344,6 @@ label71:
     GCompoundShape_ctor(em);
     if (scale9GridInfo && scale9GridInfo->unk170) {
         GFxScale9GridInfo_ComputeImgAdjustMatrices(scale9GridInfo);
-        sub_140e68270(meshSet, (long long*)&scale9GridInfo->ImgAdjustments);
+        GFxMeshSet_SetImgAdjustMatrices(meshSet, (long long*)&scale9GridInfo->ImgAdjustments);
     }
 }

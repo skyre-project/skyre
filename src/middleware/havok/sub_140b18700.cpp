@@ -51,7 +51,7 @@ extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb
 extern "C" void hkbClosestLocalFrameCollector_setMinimumDistance(char* a, float b);  // 140b27b90
 extern "C" void hkbClosestLocalFrameCollector_setGroup(char* a, unsigned long long b);  // 140b27ba0
 extern "C" void hkbClosestLocalFrameCollector_ctor(char* out, unsigned long long p);  // 140b279a0
-extern "C" void sub_140b27b50(char* out, char* obj);
+extern "C" void hkbClosestLocalFrameCollector_setRigidBody(char* out, char* obj);  // 140b27b50
 extern "C" void sub_140b18940(char* self, const __m128* a2, float f, char* node, char* out);
 
 extern "C" unsigned long long sub_140b18700(hkbSenseHandleModifier* a1, const __m128* a2, float f3, float f4) {
@@ -92,7 +92,7 @@ extern "C" unsigned long long sub_140b18700(hkbSenseHandleModifier* a1, const __
                     Struct_140b18700_v* v = (Struct_140b18700_v*)*(char**)(off + (char*)arr->unk10);
                     hkVector4_setTransformedInversePos(v22, (const __m128*)&v->unk170, a2);
                     if (v->unk2B0) {
-                        sub_140b27b50(v23, (char*)v);
+                        hkbClosestLocalFrameCollector_setRigidBody(v23, (char*)v);
                         (*(void (**)(void*, void*, float, void*))(*(char**)v->unk2B0 + 0x30))(
                             v->unk2B0, v22, f4, v23);
                     }
@@ -103,7 +103,7 @@ extern "C" unsigned long long sub_140b18700(hkbSenseHandleModifier* a1, const __
         } else {
             hkVector4_setTransformedInversePos(v22, (const __m128*)&rbx->motion.motionState.transform.rotation.col0.x, a2);
             if (rbx->localFrame) {
-                sub_140b27b50(v23, (char*)rbx);
+                hkbClosestLocalFrameCollector_setRigidBody(v23, (char*)rbx);
                 ((void (*)(void*, void*, float, void*))(*(hkLocalFrame_vtbl**)rbx->localFrame)->getNearbyFrames)(
                     rbx->localFrame, v22, f4, v23);
             }

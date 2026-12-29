@@ -1,4 +1,4 @@
-// name: FindCubicParamAtDistance  // src: GUESS (confidence: low) (bisection over a cubic segment's parameter, stopping when the point is within tolerance of a target )
+// name: PathCurve::FindParameterAtDistance  // src: GUESS (confidence: medium) (bisects the cubic segment for the point a given distance from a target; path followers step with it)
 #include <math.h>
 // sub_1411b5fa0: bisection search along a cubic segment (control block a1) for the parameter where the curve
 // point is at distance a4 (+/- a8) from the point **a2. a5 selects the search direction. Writes the parameter to

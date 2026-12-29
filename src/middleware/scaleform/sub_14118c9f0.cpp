@@ -32,7 +32,7 @@ struct Struct_14118c9f0_p {
 static_assert(sizeof(Struct_14118c9f0_p) == 0x80, "Struct_14118c9f0_p layout");
 }
 
-extern "C" void sub_1411a45a0(void* self, unsigned int flag);
+extern "C" void GTexture_CallHandlers_a45a0(void* self, unsigned int flag);  // 1411a45a0
 
 extern "C" char sub_14118c9f0(Struct_14118c9f0_p* self, void** a2) {
     Struct_14118c9f0_p* p = self;
@@ -63,6 +63,6 @@ extern "C" char sub_14118c9f0(Struct_14118c9f0_p* self, void** a2) {
             return 0;
         }
     }
-    sub_1411a45a0(self, 0);
+    GTexture_CallHandlers_a45a0(self, 0);
     return 1;
 }

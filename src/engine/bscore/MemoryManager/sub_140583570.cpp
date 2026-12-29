@@ -1,4 +1,4 @@
-// name: CompareSlotStringCI  // src: GUESS (confidence: low) (compares slot string or default case-insensitively with name; null name returns emptiness check)
+// name: BSString::EqualsNoCase  // src: GUESS (confidence: medium) (_stricmp of the string at offset 0 with a text; a null text matches only an empty string)
 #include <string.h>
 #include "global_names.h"  // global names
 // sub_140583570: returns (*a1 or Default) stricmp a2 == 0 if a2 set, else (*a1 == NULL).

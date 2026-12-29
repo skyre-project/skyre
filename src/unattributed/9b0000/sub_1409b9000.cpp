@@ -1,4 +1,4 @@
-// name: ReleaseRefHolder3  // src: GUESS (confidence: low) (refcount decrement-to-zero, releases three child refcounted blocks at +8/+0x10/+0x18, then frees 0x2)
+// name: BSTSmartPointerIntrusiveRefCount<SkyrimScript::FragmentSystem::PackageFragments>::Release  // src: GUESS (confidence: high) (drops a reference on a record of three fragments: begin, end and change of a package)
 // Releases a refcounted triple holder: when its count drops to zero, drops the three child
 // refcounted blocks (+0x18, +0x10, +8; each 0x18 bytes: two members destroyed via sub_140eb1100)
 // and frees the holder itself (0x20 bytes).

@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1415de580_hdr) == 0x10, "Struct_1415de580_hdr layout
 }
 extern "C" int sub_1415d9950(void*);
 extern "C" long long sub_1415d99d0(void*, void*, void*, void*);
-extern "C" int sub_1415d8370(void*);
+extern "C" int stbi_check_png_header_d8370(void*);  // 1415d8370
 extern "C" int stbi_parse_png_file(void*);  // 1415d6020
 
 extern "C" MemoryManager DAT_14369a810;
@@ -43,7 +43,7 @@ extern "C" long long sub_1415de580(Struct_1415d5db0* ctx /* src: GUESS (medium) 
     if (sub_1415d9950(ctx)) {
         res = sub_1415d99d0(ctx, outW, outH, outComp);
     } else {
-        int ok = sub_1415d8370(ctx);  // src: GUESS (medium) (generic decoder status)
+        int ok = stbi_check_png_header_d8370(ctx);  // src: GUESS (medium) (generic decoder status)
         res = 0;
         ctx->unkB8 = ctx->unkC8;
         if (ok) {

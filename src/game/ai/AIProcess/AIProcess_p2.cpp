@@ -183,7 +183,7 @@ static_assert(sizeof(Struct_1406f2770_guard) == 0x8, "Struct_1406f2770_guard lay
 }
 struct InstantInteractionCallback;
 struct MemoryManager;
-extern "C" void* sub_1407da170(void* a1, Actor* a2, int a3, int a4, void* a5, void* a6, char a7);
+extern "C" void* BGSAnimationSystemUtils_RequestAnimationSet(void* a1, Actor* a2, int a3, int a4, void* a5, void* a6, char a7);  // 1407da170
 extern "C" long long BSFixedString_length(void* self);  // 140eb1380
 extern "C" void* BSTSmartPointer_InstantInteractionCallback_assign(void* a, InstantInteractionCallback* b);  // 14071cb30
 namespace {
@@ -201,7 +201,7 @@ extern "C" float DAT_14209fe78;
 extern "C" float DAT_14209fea8;
 extern "C" float DAT_1419216d0;
 extern "C" int TESPackage_GetEscortFollowDistance(TESPackage*);  // 14049cf90
-extern "C" Struct_140650a90* sub_1404d45c0(void);
+extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" void* Pathing_MakePathingLocation_d71a0(void* self, void* out, char* key);  // 1404d71a0
 extern "C" float Actor_GetBoundRadius(char* obj);  // 140685900
 extern "C" unsigned char Actor_IsPathing(char* obj);  // 1406a6980
@@ -339,7 +339,7 @@ __forceinline void AskForPath(AIProcess* process, Walker who, TESObjectREFR* wal
     }
     Assign(QueriesOf(process).answers[who], MakeAnswer());
     Queries& queries = QueriesOf(process);
-    BSPathManager_BuildPath((Struct_1411f2e50*)sub_1404d45c0(), (char**)&queries.requests[who], (char**)&queries.answers[who], true);
+    BSPathManager_BuildPath((Struct_1411f2e50*)BSPathManager_GetSingleton(), (char**)&queries.requests[who], (char**)&queries.answers[who], true);
 }
 
 __forceinline void AskForPaths(AIProcess* process, TESObjectREFR* guide, TESObjectREFR* follower, const void* destination) {
@@ -544,7 +544,7 @@ bool AIProcess::LoadInstantInteractionAnimations(Actor* animSource /* src: GUESS
             BSTSmartPointer_InstantInteractionCallback_assign(&this->middleHigh->instantInteractionCallback, newObj);
             MiddleHighProcessData* inner2 = this->middleHigh;  // src: GUESS (low)
             Struct_1406f2770_child* child = (Struct_1406f2770_child*)inner2->subGraphHandles.data;  // src: GUESS (low)
-            child->unk80 = sub_1407da170(&actionData->animEvent, animSource, 4, 5, inner2->instantInteractionCallback, &inner2->lock, 1);
+            child->unk80 = BGSAnimationSystemUtils_RequestAnimationSet(&actionData->animEvent, animSource, 4, 5, inner2->instantInteractionCallback, &inner2->lock, 1);
             initialized = ((Struct_1406f2770_data*)this->middleHigh->subGraphHandles.data)->unk80 != 0;
         }
         Struct_1406f2770_guard* lockHeld = guard;  // src: GUESS (low)

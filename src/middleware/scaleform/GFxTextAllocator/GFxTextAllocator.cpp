@@ -9,7 +9,7 @@
 struct GFxTextParagraphFormat;
 typedef uint32_t u32;
 typedef uint64_t u64;
-extern "C" unsigned long long sub_140dfda60(void* unused, void* p2);
+extern "C" unsigned long long GFxTextFormatPtrWrapper_HashFunctor_operator(void* unused, void* p2);  // 140dfda60
 extern "C" void GHashsetCachedEntry_Clear(void* self);  // 140dfe490
 extern "C" bool GFxTextParagraphFormat_TabStopsEqual(GFxTextParagraphFormat* t, void* o);  // 140e00ab0
 extern "C" long long BSTHashMap_Resize_00d10(void* tbl, void* ctx, unsigned long long count);  // 140e00d10
@@ -36,7 +36,7 @@ static __forceinline bool KeyEq(char* aArg /* src: GUESS (medium) */, char* bArg
 }
 }
 struct Format;
-extern "C" bool sub_140dfd7a0(void* a, void* b);
+extern "C" bool GFxTextFormat_equals(void* a, void* b);  // 140dfd7a0
 extern "C" unsigned long long BSScaleformTextFormat_ComputeHash(void* self, void* f);  // 140dfdb70
 extern "C" void sub_140dfe430(void* self);
 extern "C" long long BSTHashMap_Resize_00b00(void* tbl, void* ctx, unsigned long long count);  // 140e00b00
@@ -84,7 +84,7 @@ bool GFxTextAllocator::GFxTextAllocator_PurgeUnreferenced(bool noShrink /* src: 
         Entry* cur = &t->e[idx];  // src: GUESS (low)
         if (*(int*)cur->value == 1) {
             char tmp[8];  // src: GUESS (low)
-            long long i = sub_140dfda60(tmp, &cur->value) & mask;  // src: GUESS (low)
+            long long i = GFxTextFormatPtrWrapper_HashFunctor_operator(tmp, &cur->value) & mask;  // src: GUESS (low)
             Entry* e = &t->e[i];  // src: GUESS (low)
             if (e->next != -2 && (long long)e->hash == i) {
                 s64 natural = i;  // src: GUESS (low)
@@ -189,7 +189,7 @@ bool GFxTextAllocator::GFxTextAllocator_PurgeUnreferencedEntries(bool noShrink /
                 long long homeBucket = bucket;  // src: GUESS (low) (bucket the chain starts from)
                 long long prevBucket = -1;  // src: GUESS (low) (previous link in chain)
                 for (;;) {
-                    if ((long long)probe->hash == homeBucket && sub_140dfd7a0(probe->value, curEntry->value)) {
+                    if ((long long)probe->hash == homeBucket && GFxTextFormat_equals(probe->value, curEntry->value)) {
                         if (bucket == slot) {
                             long long nextIdx = probe->next;  // src: GUESS (medium) (next chain index)
                             if (homeBucket == bucket) {

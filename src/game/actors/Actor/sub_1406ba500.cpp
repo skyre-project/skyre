@@ -1,4 +1,4 @@
-// name: Actor::ClearEntryList  // src: GUESS (confidence: low) (drains a 16-byte-stride pointer array with virtual release calls, then resets the count to zero)
+// name: BSScrapArray::~BSScrapArray  // src: GUESS (confidence: medium) (releases the play idle result of each 16 byte entry, frees the scrap block, destroys the array base)
 // sub_1406ba500: drain entries at a1->+8 (16-byte stride, count at +0x18), reset via sub_140ce11f0, then tail-call sub_140ce0ca0(&count).
 #include "polymorphic_object.h"
 #include "types/IMovementPlayIdleResult.h"

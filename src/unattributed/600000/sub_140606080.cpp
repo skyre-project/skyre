@@ -3,7 +3,7 @@
 #include "types/Struct_140605670.h"
 #include <stdint.h>
 
-extern "C" long long sub_140605bc0(void* a1, void* a2, void* a3);
+extern "C" long long DownloadAll_SetCallbacks(void* a1, void* a2, void* a3);  // 140605bc0
 
 namespace {
 struct Buf64 {
@@ -33,5 +33,5 @@ extern "C" long long sub_140606080(Struct_140605670* self /* src: GUESS (high) *
     Buf64 firstBuffer;  // src: GUESS (low)
     secondBuffer.tail = 0;
     firstBuffer.tail = 0;
-    return sub_140605bc0(self, &firstBuffer, &secondBuffer);
+    return DownloadAll_SetCallbacks(self, &firstBuffer, &secondBuffer);
 }

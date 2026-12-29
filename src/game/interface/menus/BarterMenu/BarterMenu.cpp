@@ -133,8 +133,8 @@ extern "C" void ItemList_ClearItems(char* a1);  // 140904f70
 extern "C" void SendHUDMessage_PopHUDMode(char* a);  // 1409350a0
 extern "C" bool Inventory3DManager_ToggleItemZoom(char* a1);  // 14093e2a0
 extern "C" unsigned char ItemMenu_InvokeSelectCategory(char* a1, double a2);  // 140942370
-extern "C" double sub_140942450(char* a1);
-extern "C" void* sub_140947110(char* a1, void** a2);
+extern "C" double GetItemCategoryIndex(char* a1);  // 140942450
+extern "C" void* ItemCard_ctor(char* a1, void** a2);  // 140947110
 extern "C" void* PlayerInfoUpdater_ctor(MenuItemEntry* a1, void** a2);  // 140966cc0
 extern "C" void TutorialMenu_OpenTutorialMenu(int param_1);  // 140987240
 extern "C" void Menu_SendUserEvent(void* a1, unsigned char a2);  // 14098e7b0
@@ -738,7 +738,7 @@ __int64 BarterMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */)
         this->itemList = itemList;
 
         Opaque_140900580_card* card = (Opaque_140900580_card*)MMAlloc(0x40);
-        void* cardRes = card ? sub_140947110((char*)card, &this->uiMovie) : nullptr;
+        void* cardRes = card ? ItemCard_ctor((char*)card, &this->uiMovie) : nullptr;
         *(void**)&this->itemCard = cardRes;
 
         MenuItemEntry* bar = (MenuItemEntry*)MMAlloc(0x18);
@@ -931,7 +931,7 @@ __int64 BarterMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */)
     case 12: {
         Struct_140900580_msgData* msgData = (Struct_140900580_msgData*)*(char**)&message->data;
         if (!msgData) break;
-        double d = sub_140942450((char*)&msgData->unk10);
+        double d = GetItemCategoryIndex((char*)&msgData->unk10);
         unsigned char handled = 1;
         if (d != kDouble_Neg1) {
             handled = ItemMenu_InvokeSelectCategory((char*)&this->root, d);

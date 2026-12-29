@@ -38,8 +38,8 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" void DestroyElementVector(void* p);  // 14011d100
 extern "C" void std_vector_resize(void* v, void*, void* al);  // 140125070
 extern "C" MarketplaceContentEntry* MarketplaceContent_assign(MarketplaceContentEntry* a1, void* a2);  // 1415bd0a0
-extern "C" char sub_1415d0480(void* a1, void* a2);
-extern "C" unsigned long long sub_1415e2970(const void* name);
+extern "C" char MarketplaceCategory_Contains(void* a1, void* a2);  // 1415d0480
+extern "C" unsigned long long FindMarketplaceItem(const void* name);  // 1415e2970
 extern "C" void* MarketplaceItems_GetOrCreate(void* s);  // 1415e25d0
 extern "C" void MarketplaceCategory_AddItems(void* a1, const void* a2, bool a3, bool a4);  // 1415d0a20
 
@@ -67,7 +67,7 @@ extern "C" void sub_1415e2230(void* unusedCtx /* src: GUESS (high) */, char*** e
         return;
 
     Struct_1415e2230_entry* entry = (Struct_1415e2230_entry*)**entryPtr;  // src: GUESS (medium)
-    MarketplaceContentEntry* marketEntry = (MarketplaceContentEntry*)sub_1415e2970(&entry->unk80);  // src: GUESS (medium)
+    MarketplaceContentEntry* marketEntry = (MarketplaceContentEntry*)FindMarketplaceItem(&entry->unk80);  // src: GUESS (medium)
     if (!marketEntry) {
         // No cached content for this name: build a temporary string and create one.
         BSStr nameBuf;  // src: GUESS (medium)
@@ -95,7 +95,7 @@ extern "C" void sub_1415e2230(void* unusedCtx /* src: GUESS (high) */, char*** e
                     return;
             }
             if (listener) {
-                if (!sub_1415d0480(listener, marketEntry)) {
+                if (!MarketplaceCategory_Contains(listener, marketEntry)) {
                     Vec pendingVec;  // src: GUESS (low)
                     MarketplaceContent_assign((MarketplaceContentEntry*)pendingVec.first, marketEntry);
                     MarketplaceCategory_AddItems((char*)listener, &pendingVec, nullptr, nullptr);

@@ -12,7 +12,7 @@ struct UISaveLoadManager;
 
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
-extern "C" bool sub_140990c40(UISaveLoadManager* a);
+extern "C" bool UISaveLoadManager_PerformSaveValidityChecks(UISaveLoadManager* a);  // 140990c40
 extern "C" void Main_DoBeforeNewOrLoad(void);  // 14065c000
 extern "C" void BGSSaveLoadManager_Load_Impl(void* a, void* b, int c, unsigned d, char e);  // 140622f30
 
@@ -29,7 +29,7 @@ extern "C" char sub_140375220(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     // sub_140344ca0 = Script::ParseParameters
     char parsed = Script_ParseParameters((char*)apParameters, (char*)apCompiledParams, auiOffset, apRefObject, (long long)apContainer, apScript, (long long)apScriptLocals, saveBuf, &flag0, &flag1, &flag2, &flag3);  // src: GUESS (low)
     if (parsed) {
-        if (sub_140990c40(UISaveLoadManager_pInstance)) {
+        if (UISaveLoadManager_PerformSaveValidityChecks(UISaveLoadManager_pInstance)) {
             Main_bGameSystemsShouldUpdate = 1;
             // sub_14065c000 = FinalizeGameLoadState
             Main_DoBeforeNewOrLoad();

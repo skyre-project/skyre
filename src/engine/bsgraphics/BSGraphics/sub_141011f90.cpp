@@ -12,7 +12,7 @@ struct Struct_141011f90_slot {
 };
 static_assert(sizeof(Struct_141011f90_slot) == 0x10, "Struct_141011f90_slot layout");
 }
-extern "C" void sub_141015100(void* p);
+extern "C" void BSGraphics_CollectGPUTimerResults(void* p);  // 141015100
 extern "C" int DAT_143331a84;
 extern "C" void* DAT_143331f30;
 extern "C" char DAT_143334780[];
@@ -31,5 +31,5 @@ extern "C" void sub_141011f90(void) {
         nextIndex = 0;
         g_BSGraphics_SubmitAndAdvanceRingSlot_index = 0;
     }
-    sub_141015100(g_RegisterStaticObjectArrayInit_data + 0x50 * ((nextIndex + 1) % 6u));
+    BSGraphics_CollectGPUTimerResults(g_RegisterStaticObjectArrayInit_data + 0x50 * ((nextIndex + 1) % 6u));
 }

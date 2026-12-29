@@ -28,7 +28,7 @@ struct BSStr;
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
-extern "C" char sub_1405fd110(int a1, const char* a2, long long* a3, int* a4, long long* a5);
+extern "C" char BNETRequestList_CancelRequest(int a1, const char* a2, long long* a3, int* a4, long long* a5);  // 1405fd110
 extern "C" char DAT_141b58020[];
 
 namespace {
@@ -53,7 +53,7 @@ extern "C" __int64 sub_1405f69e0(Struct_1405f69e0_a1* self /* src: GUESS (medium
     foundLength = 0;
     char* unk18 = (char*)&self->unk18;
     EnterCriticalSection((LPCRITICAL_SECTION)unk18);
-    unsigned char keyAndName = sub_1405fd110(a2, a3, (long long*)unk08, v12, (long long*)&unk08->unk08);
+    unsigned char keyAndName = BNETRequestList_CancelRequest(a2, a3, (long long*)unk08, v12, (long long*)&unk08->unk08);
     if (unk18)
         LeaveCriticalSection((LPCRITICAL_SECTION)unk18);
     if (keyAndName) {

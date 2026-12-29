@@ -1,7 +1,7 @@
 #include "types/Struct_14020b8d0_a0.h"
 #include "types/Struct_14020c050_base.h"
 #include "types/Struct_140428120.h"
-// name: BSResource::ReturnToLockFreeSlotTable  // src: GUESS (confidence: low) (range-checks item in base block, ticket from InterlockedExchangeAdd, CAS into slot with Sleep backof)
+// name: BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>::FreeLoadRequest  // src: GUESS (confidence: medium) (puts a request block back into the lock-free ring of free ones; called when an entry's load ended)
 // sub_14042c8e0 -- return `item` to the lock-free slot table that starts at `base`: if item lies inside [base, base+0x2000),
 // pre-process it (sub_140eb1100(item+8)), take a ticket from the counter at base+0x3000 and CAS the item into slot[ticket]
 // at base+0x2000, spinning with Sleep(0) (Sleep(1) after 10000 tries) until the slot is free.

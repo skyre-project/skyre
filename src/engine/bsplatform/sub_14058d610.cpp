@@ -77,8 +77,8 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
 extern "C" void sub_14058ddc0(void* a1, void* a2);
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
-extern "C" bool sub_1415bd060(void* a1);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
+extern "C" bool MarketplaceContent_RefreshFromLookup(void* a1);  // 1415bd060
 extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self) noexcept;  // 1415bdb80
 extern "C" void* MarketplaceContent_ctor_bde20(char* p1, long long* p2, Opaque_1415bde20_arg3* p3, Opaque_1415bde20_arg4* p4);
 
@@ -139,12 +139,12 @@ extern "C" void sub_14058d610(Struct_14058d610_query* query /* src: GUESS (low) 
         BSString_Set_0d710(&s, src, 0);
 
         Entry entry(&s);  // src: GUESS (medium)
-        if (sub_1415bd060(entry.data)) {
+        if (MarketplaceContent_RefreshFromLookup(entry.data)) {
             sub_14058ddc0(item, entry.data);
             PtrVec vec;  // src: GUESS (medium)
             u64 ptr = (unsigned long long)entry.data;  // src: GUESS (medium)
             vector_void_ptr_Emplace_reallocate(&vec, nullptr, &ptr);
-            sub_1415bb460(3, &vec, 0);
+            BSPlatform_DispatchListenerEvent(3, &vec, 0);
         }
     }
 }

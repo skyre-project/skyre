@@ -1,4 +1,4 @@
-// name: BSRenderManager::DrainCommandQueues  // src: GUESS (confidence: low) (flips double-buffer index via CAS, spin-locks each queue, pops and runs commands; callers are menu c)
+// name: ModelLoader::ClearUnusedModels  // src: LE_MAP (matched by reading the code, confidence: high: called on the ModelLoader singleton with a bool, drains the model database release queue; LE map has this signature)
 // sub_140197870 -- drain the render thread's double-buffered command queues (DAT_14219dee8+0x1f8)
 // under TLS alloc-tag 0xd: when param_2 is set, flip the active index (CAS at +0x228) and, for
 // both buffers, spin-lock the queue, pop its singly-linked command list and run each via
@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_140197870_head) == 0x20, "Struct_140197870_head layo
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" void DrainDoubleBufferedQueue(void*);  // 14019ca40
-extern "C" void sub_14019de10(long long, long long, unsigned, void*);
+extern "C" void BSResource_EntryDB_BSModelDB_DBTraits_TryDestroyEntry(long long, long long, unsigned, void*);  // 14019de10
 extern "C" long long DAT_14219dee8;
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 
@@ -107,7 +107,7 @@ extern "C" void sub_140197870(Struct_1401952c0* reader /* src: GUESS (low) */, c
                 }
                 *(unsigned*)&ARRAY_ELEMENT(Struct_140197870_queues_el, ((Struct_140197870_queues_h*)queues)->unk1F8, u)->unk00 = 0;
                 if (!have) break;
-                sub_14019de10(base, (long long)head, idx, userData);
+                BSResource_EntryDB_BSModelDB_DBTraits_TryDestroyEntry(base, (long long)head, idx, userData);
             }
             --pass;
         } while (pass != 0);

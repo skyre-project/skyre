@@ -99,7 +99,7 @@ extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb
 extern "C" char* hkbContext_getWorld(void* a1);  // 140acae70
 extern "C" void hkbSenseHandleModifier_filterCandidates(void* a1, void* a2, unsigned a3, void* a4);  // 140b18c60
 extern "C" void hkbClosestLocalFrameCollector_ctor(void* a1, const char* a2);  // 140b279a0
-extern "C" void sub_140b27b50(void* a1, void* a2);
+extern "C" void hkbClosestLocalFrameCollector_setRigidBody(void* a1, void* a2);  // 140b27b50
 extern "C" void hkbClosestLocalFrameCollector_setMinimumDistance(char* a, float b);  // 140b27b90
 extern "C" __int64 hkpWorld_lock(__int64 a1);  // 140b58b50
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
@@ -241,7 +241,7 @@ extern "C" void sub_140b17fc0(hkbSenseHandleModifier* a1, const __m128* a2, floa
             hkVector4_setTransformedInversePos(&localVec, (const __m128*)((Struct_140b17fc0_item_2*)item)->unk170, a2);
             void* subObj = item->unk2B0;
             if (subObj) {
-                sub_140b27b50(&q, item);
+                hkbClosestLocalFrameCollector_setRigidBody(&q, item);
                 Struct_140b17fc0_vtbl* vtbl = (Struct_140b17fc0_vtbl*)*(void**)subObj;
                 (*(void(__fastcall**)(void*, __m128*, float, QueryStruct*))vtbl->unk30)(
                     subObj, &localVec, a4, &q);

@@ -79,11 +79,11 @@ struct Struct_140e41f10_run {
 static_assert(sizeof(Struct_140e41f10_run) == 0x18, "Struct_140e41f10_run layout");
 }
 
-extern "C" long long* sub_140e405e0(char* self, long long* it, long long target);
+extern "C" long long* GFxTextParagraph_GetIteratorAt(char* self, long long* it, long long target);  // 140e405e0
 extern "C" void GFxTextFormat_dtor(void* self);  // 140d403b0
 extern "C" long long* GFxTextParagraph_StyledTextRun_Set(void* out, long long a, long long b, long long c, void* d);  // 140e45020
 extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
-extern "C" void sub_140d4fb80(void* self);
+extern "C" void GFxFontHandle_Release(void* self);  // 140d4fb80
 extern "C" unsigned long long GStringDH_CopyConstructHelper(void* out, void* in, void* p);  // 140cfe3d0
 extern "C" unsigned long long* GFxValue_ctor_fcc30(void* out, GMemoryHeap* ctx);  // 140cfcc30
 extern "C" char* GFxTextFormat_Intersection(GFxTextFormatRecord* a1, GFxTextFormat* a2, GFxTextFormatRecord* a3);  // 140dff1d0
@@ -145,7 +145,7 @@ inline void assignTF(TF& L, const char* sArg) {
     if (p30)
         ++*p30;
     if (L.p30)
-        sub_140d4fb80(L.p30);
+        GFxFontHandle_Release(L.p30);
     L.p30 = (int* const)s->unk30;
     L.d38 = s->unk38;
     L.w3c = s->unk3C;
@@ -159,7 +159,7 @@ inline void assignTF(TF& L, const char* sArg) {
 extern "C" GFxTextFormatRecord* sub_140e41f10(ScaleformStyledTextBuffer* text /* src: GUESS (medium) */, GFxTextFormatRecord* out /* src: GUESS (medium) */, unsigned long long begin /* src: GUESS (medium) */, u64 end /* src: GUESS (medium) */) {
     GFxTextFormatRecord* textFormatRecord = out;
     It it;
-    sub_140e405e0((char*)text, (long long*)&it, begin);
+    GFxTextParagraph_GetIteratorAt((char*)text, (long long*)&it, begin);
     unsigned long long curBegin = begin;
     if (end >= begin)
         curBegin = end;
@@ -223,7 +223,7 @@ extern "C" GFxTextFormatRecord* sub_140e41f10(ScaleformStyledTextBuffer* text /*
                     Opaque_140e41f10_v26* intersection = (Opaque_140e41f10_v26*)GFxTextFormat_Intersection(unk18, (GFxTextFormat*)&T, (GFxTextFormatRecord*)&L);
                     assignTF(L, (char*)intersection);
                     if (T.p30)
-                        sub_140d4fb80(T.p30);
+                        GFxFontHandle_Release(T.p30);
                     if (T.p28)
                         GRefCountNTSImpl_Release((void*)T.p28);
                     if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e41f10_xfffffffffffffffcULL*)(T.o2a & 0xfffffffffffffffcULL))->unk08[0], -1) == 1)
@@ -267,7 +267,7 @@ extern "C" GFxTextFormatRecord* sub_140e41f10(ScaleformStyledTextBuffer* text /*
     textFormatRecord->unk40 = L.b40;
     textFormatRecord->unk42 = L.w42;
     if (L.p30)
-        sub_140d4fb80(L.p30);
+        GFxFontHandle_Release(L.p30);
     if (L.p28)
         GRefCountNTSImpl_Release((void*)L.p28);
     if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e41f10_xfffffffffffffffcULL_c*)(L.o2a & 0xfffffffffffffffcULL))->unk08[0], -1) == 1)

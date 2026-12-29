@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_1405f9440_record) == 0x28, "Struct_1405f9440_record 
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" char* BSTArray_ModListRecord_ctor(void* a1, void* a2);  // 1405fbd30
-extern "C" void sub_1405f7ea0(void* self, void* pair);
+extern "C" void BNETRequester_QueueResponse(void* self, void* pair);  // 1405f7ea0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1418ffe70[];
@@ -130,5 +130,5 @@ extern "C" void sub_1405f9440(Struct_1405f9440_list* list /* src: GUESS (medium)
     }
     pair.a = firstRef;
     pair.b = obj;
-    sub_1405f7ea0(&list->unk48, &pair);
+    BNETRequester_QueueResponse(&list->unk48, &pair);
 }

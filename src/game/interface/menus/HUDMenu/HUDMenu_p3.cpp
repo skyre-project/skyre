@@ -39,15 +39,15 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
-extern "C" void sub_14093d020(void* a, void* b);
+extern "C" void BSTEventSource_BSRemoteGamepadEvent_UnregisterSink(void* a, void* b);  // 14093d020
 extern "C" void MenuEventSource_RemoveListener(void* a, void* b);  // 140774b50
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;
-extern "C" bool BSString_Set_0d710(void* dst, const char* s, unsigned int z);
+extern "C" bool BSString_Set_0d710(void* dst, const char* s, unsigned int z);  // 14010d710
 struct PlayerCharacter;
-extern "C" const char* TESForm_GetFullName(void);
-extern "C" int crt_sprintf_s_18990(char* buf, size_t n, const char* fmt, ...);
-extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);
+extern "C" const char* TESForm_GetFullName(void);  // 1401e8460
+extern "C" int crt_sprintf_s_18990(char* buf, size_t n, const char* fmt, ...);  // 140118990
+extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" char str_141976e90[];
 extern "C" char str_141817260[];
 extern "C" const char* DAT_1420abea0;
@@ -66,8 +66,8 @@ extern "C" char* DAT_14219e5c0;
 extern "C" unsigned int DAT_14369a278;
 extern "C" float DAT_143257c68;
 extern "C" float DAT_1420add90;
-extern "C" void TutorialMenu_OpenTutorialMenu(int flags /* src: GUESS (low) */);
-extern "C" bool UI_GetMenuOpen_69530(char* self /* src: GUESS (medium) */, void* p2 /* src: GUESS (low) */);
+extern "C" void TutorialMenu_OpenTutorialMenu(int flags /* src: GUESS (low) */);  // 140987240
+extern "C" bool UI_GetMenuOpen_69530(char* self /* src: GUESS (medium) */, void* p2 /* src: GUESS (low) */);  // 141169530
 
 // sub_14093be70  name: HUDMenu::~HUDMenu  // src: COMMONLIB (vtable slot 0x0: ~HUDMenu() override)
 // HUDMenu::~HUDMenu(this, flags) -- teardown with optional deleting path (sub_14093be70)
@@ -93,7 +93,7 @@ HUDMenu* HUDMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium) */) {
         BSTArrayHeapAllocator_Deallocate(&this->objects);  // src: GUESS (low)
         this->objects.size = 0;
     }
-    sub_14093d020(((Struct_14093be70_DAT_143204b30*)g_Main_ctor_ptr)->unk98, &static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this));  // src: GUESS (low)
+    BSTEventSource_BSRemoteGamepadEvent_UnregisterSink(((Struct_14093be70_DAT_143204b30*)g_Main_ctor_ptr)->unk98, &static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this));  // src: GUESS (low)
     MenuEventSource_RemoveListener(&ControlMap_pInstance->sinks, &static_cast<BSTEventSinkT<UserEventEnabledEvent>&>(*this));  // src: GUESS (low)
     g_HUDMenu_dtor_33000_flag = 0;
     if ((this->root.type >> 6) & 1) {

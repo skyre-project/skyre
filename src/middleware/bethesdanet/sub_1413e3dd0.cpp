@@ -9,12 +9,12 @@ struct Record {
 using FixedVector = bnet::SmallVector<Record, 1>;  // how many records fit into it does not matter here
 
 extern "C" void bnet_HttpConnection_dtor(void* second);  // 1413d2cf0: the destructors of the two parts
-extern "C" void sub_1412f9f40(void* first);
+extern "C" void bnet_ServerAddress_dtor(void* first);  // 1412f9f40
 extern "C" void std_vector_dtor_e3f20(bnet::Vector<Record>* vector);  // 1413e3f20: std::vector::~vector
 
 static __forceinline void Destroy(Record* record) {
     bnet_HttpConnection_dtor(record->second);
-    sub_1412f9f40(record->first);
+    bnet_ServerAddress_dtor(record->first);
 }
 
 extern "C" void sub_1413e3dd0(FixedVector* self) {

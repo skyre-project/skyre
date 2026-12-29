@@ -1,4 +1,4 @@
-// name: BSImagespaceShader::SetShaderConstants  // src: GUESS (confidence: low) (copies a 0x130-byte parameter block from src or zero-fills it, guarded by isComputeShader, then noti)
+// name: BSImagespaceShader::SetBlurConstants  // src: GUESS (confidence: medium) (uploads a 0x130-byte constant block to slot 2; depth of field passes blur taps and kernel weights)
 // sub_14158ad50: guarded state reset/copy of a 0x130-byte record, with errno/invalid-param fallback and vtable notifications.
 #include "d3d11_slots.h"
 #include "types/BSShader.h"

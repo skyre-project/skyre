@@ -12,10 +12,10 @@ struct Struct_1405aa230_ptr {
 static_assert(sizeof(Struct_1405aa230_ptr) == 0x1C, "Struct_1405aa230_ptr layout");
 }
 
-extern "C" bool sub_140591b80(int a1);
+extern "C" bool BSPlatform_IsErrorResult(int a1);  // 140591b80
 extern "C" void MarketplaceContentCollection_AddOrUpdateContent(void* a1);  // 140588720
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 
 namespace {
@@ -73,7 +73,7 @@ struct TempVec {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1405aa230(SharedObj owner /* src: GUESS (medium) */) {
-    if (sub_140591b80(((Struct_1405aa230_ptr*)owner.ptr)->unk18)) {
+    if (BSPlatform_IsErrorResult(((Struct_1405aa230_ptr*)owner.ptr)->unk18)) {
         return false;
     }
     unsigned int status = ((Struct_1405aa230_ptr*)owner.ptr)->unk18;
@@ -82,7 +82,7 @@ extern "C" bool sub_1405aa230(SharedObj owner /* src: GUESS (medium) */) {
     } else {
         TempVec v;
         unsigned int errorCode = (status == 0x91) ? 0xFFFFFFFCu : 0xFFFFFFF8u;
-        sub_1415bb460(0x3A, &v, errorCode);
+        BSPlatform_DispatchListenerEvent(0x3A, &v, errorCode);
     }
     return true;
 }

@@ -60,7 +60,7 @@ extern "C" char* DAT_143267470;
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* arr, void* functor, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
-extern "C" int sub_140bc21e0(void* a, void* b, unsigned int c, void* d);
+extern "C" int FindAnimationGraphChannel(void* a, void* b, unsigned int c, void* d);  // 140bc21e0
 extern "C" void BShkbAnimationGraph_SetVariables(char* a1, char* a2);  // 140bcf570
 extern "C" void sub_140bcedb0(char* a1, char* a2, char* a3);
 extern "C" long long sub_140bcf360(void* a1, void* a2);
@@ -139,7 +139,7 @@ extern "C" void sub_140bc0680(BSAnimationGraphManager* a1, AnimationUpdateData* 
         char** p = (char**)a1->boundChannels.data;
         char** end = p + nEvt;
         for (; p != end; ++p) {
-            bool miss = (unsigned int)sub_140bc21e0(&a1->bumpedChannels, *p + 0x10, 0, &v40) == 0xFFFFFFFFu;
+            bool miss = (unsigned int)FindAnimationGraphChannel(&a1->bumpedChannels, *p + 0x10, 0, &v40) == 0xFFFFFFFFu;
             (*(void(__fastcall**)(void*, bool))(**(char***)p + 8))(*p, miss);
         }
     }

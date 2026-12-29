@@ -25,7 +25,7 @@ struct Struct_140570fa0_a4 {
 static_assert(sizeof(Struct_140570fa0_a4) == 0x18, "Struct_140570fa0_a4 layout");
 }
 
-extern "C" void* sub_14125dfb0(char* self, unsigned long long* out, __int64);
+extern "C" void* BSPlatform_BSUserContent_GetImage(char* self, unsigned long long* out, __int64);  // 14125dfb0
 extern "C" int BSTArray_BSTSmartPointer_Add(char* a, void* b);  // 140575bd0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
@@ -48,7 +48,7 @@ struct Frame {
 extern "C" __int64 sub_140570fa0(Struct_140570fa0_a1* menu /* src: GUESS (medium) */, __int64 a2, __int64 a3, Struct_140570fa0_a4* movieObject /* src: GUESS (medium) */) {
     Guard g;
     Frame f;
-    void* image = sub_14125dfb0((char*)a2, (unsigned long long*)&f.v10, a3);
+    void* image = BSPlatform_BSUserContent_GetImage((char*)a2, (unsigned long long*)&f.v10, a3);
     int imageIndex = BSTArray_BSTSmartPointer_Add((char*)&menu->unkE0, image);
     volatile long* controlBlock = f.v11;
     if (controlBlock) {

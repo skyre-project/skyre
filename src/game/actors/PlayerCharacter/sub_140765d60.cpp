@@ -33,7 +33,7 @@ struct Struct_140765d60_holder {
 static_assert(sizeof(Struct_140765d60_holder) == 0x40, "Struct_140765d60_holder layout");
 }
 
-extern "C" char sub_140765b90(void* a1, unsigned int a2, void* a3);
+extern "C" char AnimationSystemUtils_GetEventSourcePointerFromGraph(void* a1, unsigned int a2, void* a3);  // 140765b90
 
 namespace {
 struct RefGuard {
@@ -57,6 +57,6 @@ extern "C" unsigned char sub_140765d60(Struct_140765d60_holder* holder /* src: G
             resolved = ((Struct_140765d60_p*)guard.p)->unkB0;
         index = resolved;
     }
-    unsigned char status = sub_140765b90(&guard.p, index, outRef);  // src: GUESS (medium) lookup status
+    unsigned char status = AnimationSystemUtils_GetEventSourcePointerFromGraph(&guard.p, index, outRef);  // src: GUESS (medium) lookup status
     return status;  // src: GUESS (low)
 }

@@ -594,8 +594,8 @@ extern "C" void TESFile_LoadTESInfo(TESFile* file, char a2);  // 1401caf90
 extern "C" void TESFile_GenIndexTable(TESFile* file, void* files, char a3);  // 1401cbaf0
 extern "C" char TESFile_GetChecked(TESFile* file);  // 1401ce510
 extern "C" void TESFile_MastersChanged(TESFile* file);  // 1401cc400
-extern "C" void sub_1401bdb30(TESDataHandler* self, TESFile* file);
-extern "C" char sub_14159a0a0(const char* fileName);
+extern "C" void TESDataHandler_AddCompiledFile(TESDataHandler* self, TESFile* file);  // 1401bdb30
+extern "C" char BSGameDataSystemUtility_IsCCFile(const char* fileName);  // 14159a0a0
 extern "C" void TESDataHandler_RegisterBaseArchivesForFile(const char* fileName);  // 1401c4cb0
 extern "C" char TESFile_OpenTES_ca460(TESFile* file, int a2, char a3);  // 1401ca460
 extern "C" void TESDataHandler_GenerateDefaultObjects(TESDataHandler* self);  // 1401b72e0
@@ -633,8 +633,8 @@ __forceinline void NotNegative(volatile long& count) {
 }
 
 __forceinline void AddFile(TESDataHandler* self, TESFile* file, const char* fileName) {
-    sub_1401bdb30(self, file);
-    if (sub_14159a0a0(fileName))
+    TESDataHandler_AddCompiledFile(self, file);
+    if (BSGameDataSystemUtility_IsCCFile(fileName))
         TESDataHandler_RegisterBaseArchivesForFile(fileName);
 }
 

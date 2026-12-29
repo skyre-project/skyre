@@ -1,4 +1,4 @@
-// name: SkyrimScript::ResolveCachedResult  // src: GUESS (confidence: low) (one-time guard, self+0x10 done-flag, vtable callback fills refcounted result, then scrap-array clean)
+// name: SkyrimScript::ProfileCallQueryTranslator::FetchCallInfo  // src: GUESS (confidence: medium) (asks the frame query once for function name, type, self and arguments and keeps them; the getters call it first)
 // sub_1409c5620: lazy per-thread init guard, builds a scrap-array callback result, releases elements and a refcounted object.
 #include <intrin.h>
 #include "global_names.h"  // global names

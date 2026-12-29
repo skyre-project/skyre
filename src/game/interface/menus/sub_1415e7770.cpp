@@ -1,4 +1,4 @@
-// name: UI_element::SetField08  // src: GUESS (confidence: low) (writes the field at that offset; nothing else happens)
+// name: UI_element::SetVisible  // src: GUESS (confidence: high) (writes the visible byte; slot 5, and lists and dialogs show or hide their children through it)
 #include "types/UI_element.h"
 
 extern "C" void sub_1415e7770(UI_element* self, unsigned char b) {

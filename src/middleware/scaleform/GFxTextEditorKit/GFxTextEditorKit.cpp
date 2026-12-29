@@ -28,11 +28,11 @@ struct Struct_140e50d20_r2 {
 };
 static_assert(sizeof(Struct_140e50d20_r2) == 0x10, "Struct_140e50d20_r2 layout");
 }
-extern "C" unsigned int GFxTextDocView_GetBottomVScroll(GFxTextDocView* a1);
-extern "C" long long GFxTextDocView_GetCursorPosInLine(void* a1, unsigned int a2, float a3);
-extern "C" unsigned int GFxTextDocView_GetLinesCount(GFxTextDocView* a1);
-extern "C" long long GFxTextDocView_GetViewRect(void* a1);
-extern "C" char GFxTextEditorKit_SetCursorPos(ScaleformTextEditState* a1, unsigned long long a2, bool a3);
+extern "C" unsigned int GFxTextDocView_GetBottomVScroll(GFxTextDocView* a1);  // 140e4c7b0
+extern "C" long long GFxTextDocView_GetCursorPosInLine(void* a1, unsigned int a2, float a3);  // 140e4cec0
+extern "C" unsigned int GFxTextDocView_GetLinesCount(GFxTextDocView* a1);  // 140e4da50
+extern "C" long long GFxTextDocView_GetViewRect(void* a1);  // 140e4df10
+extern "C" char GFxTextEditorKit_SetCursorPos(ScaleformTextEditState* a1, unsigned long long a2, bool a3);  // 140e536d0
 // 140e536d0
 namespace {
 __forceinline bool bit_u8(unsigned char v, int n) {
@@ -57,14 +57,14 @@ struct Struct_140e51dd0_found {
 };
 static_assert(sizeof(Struct_140e51dd0_found) == 0x8, "Struct_140e51dd0_found layout");
 }
-extern "C" long long GFxTextDocView_GetLineIndexOfChar(void* p, unsigned long long);
+extern "C" long long GFxTextDocView_GetLineIndexOfChar(void* p, unsigned long long);  // 140e4d6a0
 extern "C" void* sub_140e33220(void* a1, unsigned int a2);
-extern "C" long long* GFxTextLineBuffer_Line_Begin(void* src, void* dst);
-extern "C" void GFxTextLineBuffer_GlyphIterator_UpdateDesc(void* s);
-extern "C" bool GHighlighterPosIterator_IsFinished(void* a);
-extern "C" char* GHighlighterPosIterator_add(void*, void*);
-extern "C" void GRefCountNTSImpl_Release(void* p);
-extern "C" void sub_140d4fb80(void* p);
+extern "C" long long* GFxTextLineBuffer_Line_Begin(void* src, void* dst);  // 140e087c0
+extern "C" void GFxTextLineBuffer_GlyphIterator_UpdateDesc(void* s);  // 140e33f40
+extern "C" bool GHighlighterPosIterator_IsFinished(void* a);  // 140e77690
+extern "C" char* GHighlighterPosIterator_add(void*, void*);  // 140e76010
+extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
+extern "C" void GFxFontHandle_Release(void* p);  // 140d4fb80
 namespace {
 struct GlyphIter {
     char* cur;                          // +0x00
@@ -118,13 +118,13 @@ struct Struct_140e52cb0_para {
 };
 static_assert(sizeof(Struct_140e52cb0_para) == 0x40, "Struct_140e52cb0_para layout");
 }
-extern "C" unsigned long long GTimer_GetTicks(void);
-extern "C" unsigned long long GetWideStringLength_40870(const void* a1);
-extern "C" void* GFxStyledText_GetParagraphByIndex(GFxStyledText* self, void* out, unsigned long long key, void* outOff);
-extern "C" long long GFxTextDocView_GetCursorPosAtPoint(void* a1, float f1, float f2);
-extern "C" char* GFxTextDocView_SetSelection(void* a1, unsigned long long a2, unsigned long long a3);
+extern "C" unsigned long long GTimer_GetTicks(void);  // 140df0f70
+extern "C" unsigned long long GetWideStringLength_40870(const void* a1);  // 140e40870
+extern "C" void* GFxStyledText_GetParagraphByIndex(GFxStyledText* self, void* out, unsigned long long key, void* outOff);  // 140e41280
+extern "C" long long GFxTextDocView_GetCursorPosAtPoint(void* a1, float f1, float f2);  // 140e4cd90
+extern "C" char* GFxTextDocView_SetSelection(void* a1, unsigned long long a2, unsigned long long a3);  // 140e4fe30
 extern "C" int sub_140e51b90(unsigned short c);
-extern "C" int IsUnicodeWordChar(unsigned short c);
+extern "C" int IsUnicodeWordChar(unsigned short c);  // 140e51be0
 extern "C" uint16_t DAT_141a24260[];
 extern "C" uint16_t DAT_141a25360[];
 namespace {
@@ -163,7 +163,7 @@ __forceinline int check_table_word(uint16_t c /* src: GUESS (high) */) {
 }
 
 }
-extern "C" double crt_floor(double);
+extern "C" double crt_floor(double);  // 1415a9a6e
 
 // sub_140e50d20  name: GFxTextEditorKit::Advance  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.758, 8 matched callees agree; declared void GFxTextEditorKit::Advance(double))
 // sub_140e50d20: updates timer/blink flags at +0x58/+0x60/+0x88 and scrolls selection when cursor at +0x70 leaves bounds
@@ -293,7 +293,7 @@ void* GFxTextEditorKit::GFxLineBuffer_FindGlyphAtTextPos(unsigned long long text
     if (it.obj88)
         GRefCountNTSImpl_Release(it.obj88);
     if (it.obj80)
-        sub_140d4fb80(it.obj80);
+        GFxFontHandle_Release(it.obj80);
     return found;
 }
 

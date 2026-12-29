@@ -46,7 +46,7 @@ extern "C" __declspec(thread) char tls_9ec;
 
 int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
 unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
-DWORD sub_14154ad10(long long a1, int a2);
+DWORD BSLightingShader_ReleasePixelShader(long long a1, int a2);
 void SortTechniqueIDs(void* arr, void* cmp, unsigned int lo, unsigned int hi);
 void BSShaderPackageManager_LoadShaderFile(void* a1, const char* a2, const char* a3, int a4, void* a5, void* a6);
 unsigned int Return59();
@@ -179,7 +179,7 @@ void BSLightingShader::FlushShaderLoads() {
                 unsigned int flag = Return59();
                 // shader+0x28 / shader+0x58 are the vertex/pixel shader tables of BSLightingShader.
                 BSShaderPackageManager_LoadShaderFile(mgr, "Lighting", buffer, flag, (void*)((long long)this + 0x28), (void*)((long long)this + 0x58));
-                sub_14154ad10((long long)this, g_BSLightingShader_FlushShaderLoads_data[j]);
+                BSLightingShader_ReleasePixelShader((long long)this, g_BSLightingShader_FlushShaderLoads_data[j]);
                 ++j;
                 n = g_BSLightingShader_FlushShaderLoads_BSTArrayBase;
             } while (j < n);

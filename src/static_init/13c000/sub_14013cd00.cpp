@@ -2,7 +2,7 @@
 // sub_14013cd00: reset {begin,end,cap} to a2 + 0x58*n, releasing the previous block if present.
 #include <stdint.h>
 
-extern "C" void sub_14013c6e0(char* first, char* last);
+extern "C" void UI_MarkdownText_DestroyRecordRange(char* first, char* last);  // 14013c6e0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void _invalid_parameter_noinfo_noreturn();
 
@@ -10,7 +10,7 @@ extern "C" __int64 sub_14013cd00(void* a1, char* newBuffer /* src: GUESS (medium
     char** p = (char**)a1;
     char* v9 = p[0];
     if (v9) {
-        sub_14013c6e0(v9, p[1]);
+        UI_MarkdownText_DestroyRecordRange(v9, p[1]);
         v9 = p[0];
         __int64 q = ((__int64)(p[2] - p[0])) / 0x58;
         unsigned long long sz = (unsigned long long)(q * 0x58);

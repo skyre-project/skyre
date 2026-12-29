@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_1410a2190_v13) == 0x20, "Struct_1410a2190_v13 layout
 extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_141a8b040[];
 extern "C" char DAT_1419c09c0[];
-extern "C" void sub_1410a20d0(void* p, int z);
+extern "C" void hkpConstraintProjector_ctor(void* p, int z);  // 1410a20d0
 extern "C" void hkpConstraintProjectorInternal_project(void* c, void* a2, void* a3, float a4);  // 1410a2a60
 extern "C" unsigned long long hkpConstraintProjectorInternal_dtor(void* c, unsigned long long hi, void* tls);  // 1410a2550
 
@@ -80,7 +80,7 @@ extern "C" unsigned long long sub_1410a2190(__m128i* self, Opaque_1410a2190_a2* 
         Value->unk08 = (unsigned long long)&unk08->unk10;
     }
     Cons c;
-    sub_1410a20d0(&c, 0);
+    hkpConstraintProjector_ctor(&c, 0);
     __m128i x1 = self[1];
     c.v[0] = self[0];
     __m128i x2 = self[2];

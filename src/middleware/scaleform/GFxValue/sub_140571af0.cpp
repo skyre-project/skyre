@@ -61,7 +61,7 @@ extern "C" char* DAT_1431e0138;  // blacklist
 extern "C" void GFxValue_ObjectInterface_RemoveElements(void* iface, void* data, long long a, long long b);  // 140cf6f40
 extern "C" void BSTArrayHeapAllocator_ctor(void* arr);  // 140ce0cb0
 extern "C" void BSTArrayBase_ctor(void* sizeField);  // 140ce0970
-extern "C" void sub_140a694a0(char* registry, void* arr);
+extern "C" void GetInstalledContentList(char* registry, void* arr);  // 140a694a0
 extern "C" void GFxMovieView_CreateString(void* movie, void* outValue, long long str);  // 14116f100
 extern "C" void GFxValue_ObjectInterface_SetMember(void* iface, void* data, const char* name, void* value, bool isDisplayObject);  // 140cf8350
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* iface, void* value, unsigned long long data);  // 140cf6890
@@ -120,7 +120,7 @@ extern "C" void sub_140571af0(Struct_140571af0_a1* a1) {
     Entries arr;
     BSTArrayHeapAllocator_ctor(&arr);
     BSTArrayBase_ctor(&arr.size);
-    sub_140a694a0(g_Main_Init_ptr, &arr);
+    GetInstalledContentList(g_Main_Init_ptr, &arr);
 
     for (unsigned i = 0; i < arr.size; ++i) {
         Struct_140571af0_e* e = &((Struct_140571af0_e*)arr.data)[i];

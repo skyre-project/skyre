@@ -52,8 +52,8 @@ extern "C" float DAT_14186a100;
 extern "C" void* DAT_1421a05d0;
 struct BSTEventSource;
 extern "C" unsigned int Date_GetDaysInMonth(int);  // 140223420
-extern "C" void* sub_1406470c0(void);
-extern "C" int sub_140646e80(BSTEventSource*, void*);
+extern "C" void* DaysPassed_QEventSource(void);  // 1406470c0
+extern "C" int BSTEventSource_DaysPassed_Event_SendEvent(BSTEventSource*, void*);  // 140646e80
 extern "C" float DAT_14185c194;
 extern "C" float DAT_14183f3b8;
 extern "C" float DAT_1418cf9d8;
@@ -289,8 +289,8 @@ TESGlobal* Calendar::Update(float timeDelta /* src: GUESS (medium) time delta */
         int flag = 1;  // src: GUESS (low) out-param for sub_140646e80
         nodeR->value = counterA;
         ++*(int*)&self_->midnightsPassed;
-        BSTEventSource* handle = (BSTEventSource*)sub_1406470c0();  // src: GUESS (low) returned object
-        sub_140646e80(handle, &flag);
+        BSTEventSource* handle = (BSTEventSource*)DaysPassed_QEventSource();  // src: GUESS (low) returned object
+        BSTEventSource_DaysPassed_Event_SendEvent(handle, &flag);
         result = self_->rawDaysPassed + one;
         self_->rawDaysPassed = result;
     } else {

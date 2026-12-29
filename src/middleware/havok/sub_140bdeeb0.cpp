@@ -5,7 +5,7 @@
 #include "types/_hk.h"
 
 extern "C" clib::BSFixedString* InputEvent_QUserEvent_7eed0(void);  // 14017eed0: the empty text
-extern "C" void sub_140be44c0(clib::BSTArray<clib::BSFixedString>* array, unsigned int first, unsigned int count);  // constructs texts
+extern "C" void BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems(clib::BSTArray<clib::BSFixedString>* array, unsigned int first, unsigned int count);  // 140be44c0: constructs texts
 extern "C" void sub_140be4c00(clib::BSTArray<clib::BSFixedString>* array, unsigned int first, unsigned int count);  // destroys texts
 extern "C" bool BSTScrapHashMap_BSFixedString_int_Insert(clib::BSTScatterTableBody* map, const clib::BSFixedString* name, const int* index);  // 140be2ad0: inserts or changes
 extern "C" void* BSFixedString_ctor_b0f90(clib::BSFixedString* self, const char* text);  // 140eb0f90: BSFixedString(const char*)
@@ -22,7 +22,7 @@ extern "C" void sub_140bdeeb0(const clib::hkArrayOf<clib::hkStringPtr>* source, 
         BSTArrayHeapAllocator_Deallocate((void**)names);
         names->size = 0;
     }
-    bstarray::Resize(*names, source->size, sub_140be4c00, sub_140be44c0);
+    bstarray::Resize(*names, source->size, sub_140be4c00, BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems);
 
     for (int i = 0; i < source->size; ++i) {
         const char* text = Text(source->items[i]);

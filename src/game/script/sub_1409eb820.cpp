@@ -1,4 +1,4 @@
-// name: BSScript_PriorityHeap_RemoveByKey  // src: GUESS (confidence: low) (min-heap of refcounted objects keyed by prio; removes matching key via swap-to-end and sift-down)
+// name: SkyrimVM::RemoveQueuedUpdateEvent  // src: GUESS (confidence: medium) (removes the handle's entry from a due-time heap and reports it; both UnregisterForUpdate functions pass their queue)
 // flags: -Ot -MD
 // sub_1409eb820: find the entry whose key equals entry->key in the refcounted min-heap heap (data@0, count@0x10), remove it
 // (swap with the last element, release it, sift the moved element down) and return true; entry->flag latches "seen".

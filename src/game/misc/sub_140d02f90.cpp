@@ -1,4 +1,4 @@
-// name: ReleaseThreeHandleSlots  // src: GUESS (confidence: low) (three slots at +0x00/+0x18/+0x30 each conditionally released via ed0 or ca0, then f30 tail)
+// name: BSTEventSource<BSGamerProfileEvent>::~BSTEventSource  // src: GUESS (confidence: medium) (destroys the three sink arrays of an event source; BSGamerProfile runs it on its profileEventSource)
 // Three-slot conditional release: ed0+zero-dword or ca0 per slot, then f30 tail for each.
 
 namespace {

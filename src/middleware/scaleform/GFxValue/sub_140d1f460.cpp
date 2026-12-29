@@ -137,7 +137,7 @@ extern "C" void GFxASCharacter_CloneDisplayObject(Character* character, ActionSt
 extern "C" unsigned GFxCharacter_GetVersion(const char* character);  // 140d35710: GFxCharacter::GetVersion
 extern "C" void GFxASCharacter_RemoveDisplayObject(Character* character);  // 140d36ac0: RemoveDisplayObject
 // AddLoadQueueEntry
-extern "C" void sub_140d42010(char* movieRoot, const char* target, const char* url, Environment* environment, int method, void* loader);
+extern "C" void GFxMovieRoot_AddMovieLoadQueueEntry_42010(char* movieRoot, const char* target, const char* url, Environment* environment, int method, void* loader);  // 140d42010
 extern "C" void GFxMovieRoot_AddVarLoadQueueEntry_437d0(char* movieRoot, const char* target, const char* url, int method);  // 140d437d0: AddVarLoadQueueEntry
 extern "C" unsigned long long GFxMovieRoot_GetASTimerMs(char* movieRoot);  // 140d47f90: GetASTimerMs
 extern "C" int GFxMovieRoot_ParseLevelName(const char* name, const char** tail, bool isCaseSensitive);  // 140d4c9c0: ParseLevelName
@@ -1753,7 +1753,7 @@ private:
         constexpr unsigned kFSCommandId = 0x14;
         const char* target = url + strlen(url) + 1;
         if (!IsCommand(url)) {
-            sub_140d42010(MovieRoot(), target, url, env, 0, nullptr);
+            GFxMovieRoot_AddMovieLoadQueueEntry_42010(MovieRoot(), target, url, env, 0, nullptr);
             return;
         }
         ScopeFunctionTimer timer;
@@ -1783,7 +1783,7 @@ private:
             if (flags & kLoadsVariables)
                 GFxMovieRoot_AddVarLoadQueueEntry_437d0(MovieRoot(), target->text, url->text, loadMethod);
             else if ((flags & kIsTargetClip) || (level != kNoLevel && !*tail))
-                sub_140d42010(MovieRoot(), target->text, url->text, env, loadMethod, nullptr);
+                GFxMovieRoot_AddMovieLoadQueueEntry_42010(MovieRoot(), target->text, url->text, env, loadMethod, nullptr);
         }
         PopTwo();
         gfx::ReleaseString(target);

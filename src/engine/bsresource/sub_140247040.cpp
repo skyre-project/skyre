@@ -9,7 +9,7 @@
 #include "global_names.h"  // global names
 extern "C" {
 bool LipSynchAnimDB_DBTraits_IsReleasable(void*, void*);
-void sub_140245630(void*, int);
+void LipSynchAnim_dtor(void*, int);
 void operator_delete_sized(void*, unsigned long long);
 void BSResource_QueueEntryForDeferredRelease(void*, void*, int);
 extern char DAT_142079f40[];
@@ -85,7 +85,7 @@ extern "C" void sub_140247040(Table* t, Entry* e, int tries) {
         if (status == 0 ||
             (status == 3 && (!e->payload || !e->payload->busy) &&
              _InterlockedCompareExchange(&e->state, 0x70000000, 0x40000000) == 0x40000000)) {
-            if (e->payload) sub_140245630(e->payload, 1);
+            if (e->payload) LipSynchAnim_dtor(e->payload, 1);
             e->payload = nullptr;
             delete e;
             return;

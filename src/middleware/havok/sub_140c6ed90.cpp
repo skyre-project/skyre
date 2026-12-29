@@ -38,9 +38,9 @@ extern "C" bool* hkXmlStreamParser_hasAttribute(__int64 a1, bool* a2, __int64 a3
 
 extern "C" char* hkSubString_equals_bb490(void* a1, void* a2, const char* a3);  // 140abb490
 extern "C" void hkRefPtr_Release(void* a1);  // 140c5aa10
-extern "C" void sub_140c5aa80(void* a1, int a2);
+extern "C" void hkDataObject_Value_assign(void* a1, int a2);  // 140c5aa80
 extern "C" void hkDataObject_Value_assign_hkReal(void* a1, float a2);  // 140c5aac0
-extern "C" void sub_140c5ab30(void* a1, __int64 a2);
+extern "C" void hkDataObject_Value_assign_5ab30(void* a1, __int64 a2);  // 140c5ab30
 extern "C" void hkDataObject_Value_assign_const_hkDataObject(void* a1, void* a2);  // 140c5ab70
 extern "C" void hkDataArray_dtor(void* a1);  // 140c5b120
 extern "C" unsigned int Reader_parseArrayItems(void* a1, unsigned int a2, void* a3);  // 140c6e6b0
@@ -114,7 +114,7 @@ extern "C" __int64 sub_140c6ed90(Struct_140c6d970* self /* src: GUESS (medium) *
             int res = Reader_readIntBlock(self, (char*)v13, (char*)&v20);
             if (res)
                 return res;
-            sub_140c5aa80(a3, *(int*)&v20);
+            hkDataObject_Value_assign(a3, *(int*)&v20);
             return 0;
         }
         case 3: {
@@ -149,7 +149,7 @@ extern "C" __int64 sub_140c6ed90(Struct_140c6d970* self /* src: GUESS (medium) *
         case 10:
             if (Reader_parseString(self, &v20))
                 return 1;
-            sub_140c5ab30(a3, v20);
+            hkDataObject_Value_assign_5ab30(a3, v20);
             return 0;
         default:
             return 1;

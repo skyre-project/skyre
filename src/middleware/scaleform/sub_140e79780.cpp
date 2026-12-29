@@ -31,13 +31,13 @@ static_assert(offsetof(MorphCharacterDef, paths) == 0x160, "GFxMorphCharacterDef
 }  // namespace
 
 extern "C" void GCompoundShape_ctor(GCompoundShape* shape);  // 140e62ae0: RemoveAll
-extern "C" void sub_140e636a0(GCompoundShape* shape, float curveTolerance);  // SetCurveTolerance
+extern "C" void GCompoundShape_SetCurveTolerance(GCompoundShape* shape, float curveTolerance);  // 140e636a0: SetCurveTolerance
 extern "C" void GCompoundShape_BeginPath_629a0(GCompoundShape* shape, int fill0, int fill1, int line, float x, float y);  // 140e629a0: begins a path
 extern "C" void GCompoundShape_AddCurve(GCompoundShape* shape, float controlX, float controlY, float anchorX, float anchorY);  // 140e62780: adds a curve
 
 extern "C" void sub_140e79780(const MorphCharacterDef* self, GCompoundShape* shape, float curveTolerance) {
     GCompoundShape_ctor(shape);
-    sub_140e636a0(shape, curveTolerance);
+    GCompoundShape_SetCurveTolerance(shape, curveTolerance);
     const size_t numPaths = self->numPaths;
     for (size_t i = 0; i < numPaths; ++i) {
         const Path& path = self->paths[i];

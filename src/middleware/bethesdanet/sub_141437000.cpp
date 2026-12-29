@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_141437000_v12) == 0x10, "Struct_141437000_v12 layout
 }
 extern "C" void SessionTokenRequest_ctor(void*, const char*, int, void*, int);  // 14145a330
 extern "C" char DAT_141b168c0[];
-extern "C" void sub_1413d4330(long long param_1, void* param_2);
-extern "C" long long sub_141305380(long long);
+extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* param_2);  // 1413d4330
+extern "C" long long bnet_UserRegistry_FindKey(long long);  // 141305380
 extern "C" void sub_1413d70e0(char* a, unsigned long long b);
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
@@ -37,9 +37,9 @@ extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 extern "C" void* sub_141437000(Struct_141437000_a1* self, long long* a2, void* a3, void* a4, void* a5) {
     SessionTokenRequest_ctor(self, "/login", 0, a5, 0x10);
     self->unk00 = DAT_141b168c0;
-    sub_1413d4330((long long)self, "username");
-    sub_1413d4330((long long)self, "password");
-    long long key = sub_141305380(*a2);
+    bnet_Request_AddMaskedField_d4330((long long)self, "username");
+    bnet_Request_AddMaskedField_d4330((long long)self, "password");
+    long long key = bnet_UserRegistry_FindKey(*a2);
     sub_1413d70e0((char*)self, key);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
     JsonWriter_WriteTextMember(&self->unk21FB8, "username", a3);

@@ -1,4 +1,4 @@
-// name: TESNPC::FindMinMaxEntry  // src: GUESS (confidence: low) (scans pointer array, tracks max and min of a computed int into out-struct)
+// name: BGSRelationship::FindBestAndWorst  // src: GUESS (confidence: medium) (scans relationship array for highest and lowest level value; serves GetBestRelationship and GetWorstRelationship)
 // sub_1403c9eb0: scan pointer array, track max/min of sub_1403a4ef0(sub_1403a4a80(p)) into out-struct
 #include <stdint.h>
 

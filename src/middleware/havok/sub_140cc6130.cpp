@@ -5,7 +5,7 @@
 #include <stdint.h>
 
 extern "C" int hkGskPenetration_UpdateBounds(Struct_140cc6130* a1, __m128* a2, int* a3, int* a4);  // 140cc64a0
-extern "C" int sub_140cc8be0(int* a1, char* a2, __m128* a3, int* a4, void** a5);
+extern "C" int hkGskPolytope_FindHorizon(int* a1, char* a2, __m128* a3, int* a4, void** a5);  // 140cc8be0
 extern "C" int hkGskPolytope_ConnectHorizon(int* a1, int a2, void* a3, __m128* a4);  // 140cc8500
 
 extern "C" int sub_140cc6130(const __m128* a1, int* a2, Struct_140cc6130* a3, __m128* a4, int* a5) {
@@ -40,7 +40,7 @@ extern "C" int sub_140cc6130(const __m128* a1, int* a2, Struct_140cc6130* a3, __
 
     int r = hkGskPenetration_UpdateBounds(a3, a4, a2, a2 + 1);
     a3->unk74 = r;
-    if (r == 1 && sub_140cc8be0(a2, (char*)a3, a4, &v15, &v16) == 0) {
+    if (r == 1 && hkGskPolytope_FindHorizon(a2, (char*)a3, a4, &v15, &v16) == 0) {
         if (a2[3] - a2[4] + 100 < v15) {
             *a5 = 2;
             return 1;

@@ -1,4 +1,4 @@
-// name: NiPointer::Release  // src: GUESS (confidence: low) (decrements refcount via lock xadd, calls vtbl[0] on last release; atexit static smart-pointer teardo)
+// name: BSTSmartPointer<MapCameraStates::World>::~BSTSmartPointer  // src: GUESS (confidence: medium) (drops one reference; element destructor for the two worldStates pointers of MapCamera)
 // sub_1409971a0: releases the reference held by a smart pointer (atexit destructor of a static pointer).
 // Not in the function list (reached only through a pointer); written from the raw retail bytes:
 //   mov rcx,[rcx]; test rcx,rcx; je ret; mov eax,-1; lock xadd [rcx+8],eax; cmp eax,1; jne ret;

@@ -127,7 +127,7 @@ static_assert(sizeof(Struct_140d1b110_v21) == 0x18, "Struct_140d1b110_v21 layout
 }
 
 extern "C" void GHash_GASString_GASFunctionRef_SetRawCapacity(void* tbl, long long hash, long long newCap);  // 140d2f520
-extern "C" void sub_140d1c150(void* dst, void* src);
+extern "C" void GHashsetNodeEntry_GHashNode_GASString_GASFunctionRef_ctor(void* dst, void* src);  // 140d1c150
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* p2);  // 140d16820
 extern "C" void GASFunctionRefBase_SetLocalFrame(char* v, char* ref, char weak);  // 140d17890
@@ -174,7 +174,7 @@ L6:
         } while (freeEntry->unk10 != -2);
         unsigned long long naturalIndex = (unsigned long long)unk00->unk18->unk14 & (unsigned long long)unk08;
         if (naturalIndex == (unsigned long long)slotIndex) {
-            sub_140d1c150(&freeEntry->unk10, &unk00->unk10);
+            GHashsetNodeEntry_GHashNode_GASString_GASFunctionRef_ctor(&freeEntry->unk10, &unk00->unk10);
             Struct_140d1b110_v20* storedNode = (Struct_140d1b110_v20*)key->unk00;
             ++storedNode->unk10;
             Struct_140d1b110_v21* unk18 = (Struct_140d1b110_v21*)unk00->unk18;
@@ -192,7 +192,7 @@ L6:
                 chainLink = (long long*)&((Struct_140d1b110_unk10_el*)(&tableData->unk10))[i];
                 i = *chainLink;
             }
-            sub_140d1c150(&freeEntry->unk10, &unk00->unk10);
+            GHashsetNodeEntry_GHashNode_GASString_GASFunctionRef_ctor(&freeEntry->unk10, &unk00->unk10);
             *chainLink = unk10;
             Struct_140d1b110_v25* saved = (Struct_140d1b110_v25*)key->unk00;
             ++saved->unk10;

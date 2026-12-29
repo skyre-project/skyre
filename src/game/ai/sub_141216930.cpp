@@ -1,4 +1,4 @@
-// name: BSTSmallArray::Destroy  // src: GUESS (confidence: low) (sign bit of self[0] picks inline vs heap storage; count at +0x10; releases refcounted elements, then)
+// name: BSTSmallArray<MovementControllerAI::ActiveAgentSmartPtr,1>::~BSTSmallArray  // src: LE_MAP (matched by reading the code, confidence: high: releases tagged counted pointers and frees the controller's agent array; one inline slot; LE map type)
 #include "polymorphic_object.h"
 #include <intrin.h>
 

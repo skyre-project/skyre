@@ -1,4 +1,4 @@
-// name: BSShadowLightList::BSShadowLightList  // src: GUESS (confidence: low) (constructs two subobjects then reserves an allocator-backed array of capacity n; called from ShadowS)
+// name: BSTArray::BSTArray  // src: GUESS (confidence: high) (runs the allocator and base constructors, then reserves the given count of 8-byte items)
 // sub_140222890: init two sub-objects at a1 and a1+0x10, then run BSTArrayAllocatorFunctor-based array init with (n=a2, align 8); returns a1.
 #include "global_names.h"  // global names
 

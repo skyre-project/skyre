@@ -181,9 +181,9 @@ static_assert(sizeof(Struct_141602860_key) == 0x88, "Struct_141602860_key layout
 }
 extern "C" char DAT_141b58020[];
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" void sub_141603c60(LoadOrderBox* s);
+extern "C" void LoadOrderBox_ResetSelection(LoadOrderBox* s);  // 141603c60
 extern "C" char DAT_141b59cc8[];
-extern "C" void sub_1415c1cc0(unsigned code, void* a2, void* a3, void* a4);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2, void* a3, void* a4);  // 1415c1cc0
 extern "C" char DAT_141b58fa0[];
 namespace {
 __forceinline void setBtn(char* o, bool v) {
@@ -213,7 +213,7 @@ struct Vec {
 };
 
 extern "C" char* vector_Emplace_reallocate_1de30(Vec* v, char* where, const void* val);  // 14011de30
-extern "C" char* sub_14011e4b0(char* self, const char* src);
+extern "C" char* MarketplaceContent_ctor(char* self, const char* src);  // 14011e4b0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 
 Vec::~Vec() {
@@ -402,14 +402,14 @@ char LoadOrderBox::RemoveEntryByName(Struct_141602860* key__p) {
     if (*slotCount == 1) {
         if (slots) {
             *slotCount = 0;
-            sub_141603c60(this);
+            LoadOrderBox_ResetSelection(this);
             return 1;
         }
     } else {
         BSTArrayBase_MoveItems(slotCount, (char*)slots, slot, slot + 1, *slotCount - slot - 1, 8);
         --*slotCount;
     }
-    sub_141603c60(this);
+    LoadOrderBox_ResetSelection(this);
     return 1;
 }
 
@@ -559,7 +559,7 @@ void LoadOrderBox::MoveFocusNext() {
                 char** items = *(char***)&this->entries;  // src: GUESS (medium)
                 this->selectedIndex = newIndex;
                 items[newIndex][0x98] = 1;
-                sub_1415c1cc0(3u, str_UIMenuFocus_copy2, 0, 0);
+                SendMarketplaceEvent_c1cc0(3u, str_UIMenuFocus_copy2, 0, 0);
                 focusCount = this->entries.size;
             }
             bool canGoPrev = (unsigned)focusCount > 5u;  // src: GUESS (low)
@@ -616,7 +616,7 @@ void LoadOrderBox::UpdateFocusIndex() {
                 this->selectedIndex = newFocus;
                 *(char*)(items[newFocus] + 0x98) = 1;
                 Opaque_141602f10_u* u;  // src: GUESS (low)
-                sub_1415c1cc0(3u, str_141b58fa0, u, u);  // DispatchUIEvent
+                SendMarketplaceEvent_c1cc0(3u, str_141b58fa0, u, u);  // DispatchUIEvent
             }
             unsigned char enableFlag = (newFocus > 0 && *(int*)&this->entries.size > 5);  // src: GUESS (medium)
             char* widget = (char*)this->unkA8;  // src: GUESS (medium)
@@ -708,14 +708,14 @@ LABEL_18: {
     if (*countPtr == 1) {
         if (list2) {
             *countPtr = 0;
-            sub_141603c60(this);
+            LoadOrderBox_ResetSelection(this);
             return 1;
         }
     } else {
         BSTArrayBase_MoveItems(countPtr, (char*)list2, idx, idx + 1, *countPtr - idx - 1, 8);
         --*countPtr;
     }
-    sub_141603c60(this);
+    LoadOrderBox_ResetSelection(this);
     return 1;
 }
 
@@ -735,7 +735,7 @@ void* LoadOrderBox::BuildEntryNameList(Opaque_1416032b0_outVec__p* outVec__p) {
         const char* nameStr = (const char*)elemAddr->unkA0;  // src: GUESS (low)
         char* curEnd = outVec->end;  // src: GUESS (low)
         if (outVec->cap != curEnd) {
-            sub_14011e4b0(curEnd, nameStr);
+            MarketplaceContent_ctor(curEnd, nameStr);
             outVec->end += 0x170;
         } else {
             vector_Emplace_reallocate_1de30(outVec, curEnd, nameStr);  // src: GUESS (low)
@@ -763,14 +763,14 @@ void* LoadOrderBox::SetFocusIndex(unsigned newIndex /* src: GUESS (high) */) {
             this->selectedIndex = newIndex;
             Struct_1416033c0_entry* entry = (Struct_1416033c0_entry*)arr[newIndex];  // src: GUESS (medium) newly focused entry
             entry->unk98 = 1;  // set the new entry's focus flag
-            ((void (*)(unsigned, const char*))sub_1415c1cc0)(3u, "UIMenuFocus");
+            ((void (*)(unsigned, const char*))SendMarketplaceEvent_c1cc0)(3u, "UIMenuFocus");
             return entry;  // src: GUESS (low)
         }
     }
     return res;
 }
 
-// sub_141603c60  name: LoadOrderBox::ResetSelection  // src: GUESS (confidence: low) (LoadOrderBox folder; clears mode fields, sets two child buttons, re-selects first entry)
+// sub_141603c60  name: LoadOrderBox::ResetSelection  // src: GUESS (confidence: medium) (clears the scroll values, moves the selected flag back to the first entry and sets selectedIndex to 0)
 // sub_141603c60 -- UI_Button3-style reset: roll the +0x64 float into +0x68, clear the mode fields, set the
 // two button children (+0x98: enabled if count>5; +0xa8: disabled) and re-select the first entry.
 void LoadOrderBox::ResetSelection() {

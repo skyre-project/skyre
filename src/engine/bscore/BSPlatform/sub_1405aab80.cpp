@@ -50,7 +50,7 @@ extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(void* rec);  // 14125b1d0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 extern "C" void sub_1405889a0(void* self, void* rec);
 extern "C" unsigned int InstalledContent_ActivateNamedEntry(void* mgr, void* s);  // 140609440
 extern "C" unsigned int InstalledContent_ProcessModChange(void* mgr, void* rec, bool reserve);  // 1406092d0
@@ -149,7 +149,7 @@ extern "C" void sub_1405aab80(Struct_1405aab80_query* query /* src: GUESS (low) 
     char buf[24];  // src: GUESS (medium) 24-byte PtrVec-like buffer
     memset(buf, 0, sizeof(buf));
     vector_void_ptr_Emplace_reallocate(buf, nullptr, &recordPtr);
-    sub_1415bb460(7, buf, flags);
+    BSPlatform_DispatchListenerEvent(7, buf, flags);
     Opaque_1405aab80_v9* bufBase = (Opaque_1405aab80_v9*)*(void**)buf;  // src: GUESS (low) buffer begin pointer
     if (bufBase) {
         if ((unsigned long long)(8 * ((((Struct_1405aab80_buf*)buf)->unk10 - (long long)bufBase) >> 3)) >= 0x1000) {

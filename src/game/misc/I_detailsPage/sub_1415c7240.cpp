@@ -30,10 +30,10 @@ static_assert(sizeof(Struct_1415c7240_self) == 0x198, "Struct_1415c7240_self lay
 
 extern "C" char DAT_141b58fa0[];
 
-extern "C" void sub_1415c1cc0(unsigned int code, const void* a2, void* a3, void* a4);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const void* a2, void* a3, void* a4);  // 1415c1cc0
 extern "C" long long I_detailsPage_SetFocused(DetailsPageEntry* detailsItem /* src: GUESS (low) */, bool notify /* src: GUESS (low) */);  // 1415c5000
 extern "C" void I_detailsPage_StepToPrevIndex(DescriptionBox* item /* src: GUESS (low) */);  // 1415ea900
-extern "C" void sub_1415f2070(UI_Button3* self, char flag);
+extern "C" void UI_Button3_SetHighlighted(UI_Button3* self, char flag);  // 1415f2070
 
 extern "C" void sub_1415c7240(Struct_1415c7240_self* self /* src: GUESS (medium) */, bool reset /* src: GUESS (low) */) {
     if (reset) {
@@ -46,24 +46,24 @@ extern "C" void sub_1415c7240(Struct_1415c7240_self* self /* src: GUESS (medium)
         if (prev < 0) {
             // wrapped past the first item: deselect current, select last-row entry
             char** items = (char**)self->unk70;  // src: GUESS (medium)
-            sub_1415f2070((UI_Button3*)items[(uint32_t)cur], 0);
-            sub_1415f2070((UI_Button3*)self->unkE0, 1);
+            UI_Button3_SetHighlighted((UI_Button3*)items[(uint32_t)cur], 0);
+            UI_Button3_SetHighlighted((UI_Button3*)self->unkE0, 1);
             self->unk88 = 3;
-            sub_1415c1cc0(3u, str_UIMenuFocus_copy2, nullptr, nullptr);
+            SendMarketplaceEvent_c1cc0(3u, str_UIMenuFocus_copy2, nullptr, nullptr);
         } else if (prev != cur) {
-            sub_1415c1cc0(3u, str_UIMenuFocus_copy2, nullptr, nullptr);
+            SendMarketplaceEvent_c1cc0(3u, str_UIMenuFocus_copy2, nullptr, nullptr);
             int curNow = self->unkD0;  // src: GUESS (medium)
             int count = self->unkD4;  // src: GUESS (medium)
             char** items = (char**)self->unk70;  // src: GUESS (medium)
             if (curNow < count) {
-                sub_1415f2070((UI_Button3*)items[(uint32_t)curNow], 0);
+                UI_Button3_SetHighlighted((UI_Button3*)items[(uint32_t)curNow], 0);
                 char** itemsAfter = (char**)self->unk70;  // src: GUESS (medium)
                 self->unkD0 = prev;
-                sub_1415f2070((UI_Button3*)itemsAfter[(uint32_t)prev], 1);
+                UI_Button3_SetHighlighted((UI_Button3*)itemsAfter[(uint32_t)prev], 1);
             } else {
                 int last = count - 1;  // src: GUESS (medium)
                 self->unkD0 = last;
-                sub_1415f2070((UI_Button3*)items[(uint32_t)last], 1);
+                UI_Button3_SetHighlighted((UI_Button3*)items[(uint32_t)last], 1);
                 I_detailsPage_SetFocused((DetailsPageEntry*)self->unk190, false);
             }
         }

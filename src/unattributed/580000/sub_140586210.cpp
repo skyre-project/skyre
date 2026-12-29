@@ -22,7 +22,7 @@ struct Struct_140586210_slots {
 static_assert(sizeof(Struct_140586210_slots) == 0x10, "Struct_140586210_slots layout");
 }
 // sub_140586210: conditional global update via sub_140586370, then release of a refcounted handle at a1[1].
-extern "C" void sub_140586370(long long);
+extern "C" void SetMarketplaceBalance(long long);  // 140586370
 extern "C" long long DAT_143210e78;
 
 extern "C" long long sub_140586210(Struct_140586210_slots* slots /* src: GUESS (low) */) {
@@ -31,7 +31,7 @@ extern "C" long long sub_140586210(Struct_140586210_slots* slots /* src: GUESS (
         long long formId = ((Struct_140586210_result*)result)->unk38;  // src: GUESS (medium) 32-bit id at +0x38
         if (formId != g_Marketplace_HandleBalanceCommand_qword) {
             g_Marketplace_HandleBalanceCommand_qword = ((Struct_140586210_result*)result)->unk38;
-            sub_140586370(formId);
+            SetMarketplaceBalance(formId);
         }
     }
     volatile long* obj = (volatile long*)slots->unk08;  // src: GUESS (low) refcounted object at slots[1]

@@ -65,7 +65,7 @@ extern "C" void bnet_JobShard_dtor_f9f20(void* queue);  // 1412f9f20: destroys a
 extern "C" const void* bnet_ServerTable_Get(const void* table, int index);  // 141384da0: an address of the table
 extern "C" bool bnet_ServerAddress_equals(const void* first, const void* second);  // 141384690: the addresses are the same
 extern "C" void* sub_141384030(char (*self)[kServerSize], const void* other);  // copy constructor of an address
-extern "C" void sub_1412f9f40(char (*self)[kServerSize]);  // its destructor
+extern "C" void bnet_ServerAddress_dtor(char (*self)[kServerSize]);  // 1412f9f40: its destructor
 extern "C" void* bnet_RequestBuffers_ctor(ServerState* self);  // 1413d2cc0: constructor
 extern "C" void bnet_HttpConnection_dtor(ServerState* self);  // 1413d2cf0: destructor
 extern "C" void bnet_FixedVector_bnet_ConnectionEntry_20_push_back(Servers* self, Server* server);  // 1413e50f0: push_back, moves the server
@@ -105,7 +105,7 @@ struct NewServer : Server {
     }
     __forceinline ~NewServer() {
         bnet_HttpConnection_dtor(&state);
-        sub_1412f9f40(&address);
+        bnet_ServerAddress_dtor(&address);
     }
 };
 

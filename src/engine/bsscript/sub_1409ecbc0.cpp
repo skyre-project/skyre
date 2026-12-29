@@ -35,7 +35,7 @@ struct Struct_1409ecbc0_self {
 static_assert(sizeof(Struct_1409ecbc0_self) == 0x28, "Struct_1409ecbc0_self layout");
 }
 extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;  // 140383b70
-extern "C" void sub_140630200(void* self);
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" void EmptyFunction_f1910(void*, void*);  // 1409f1910
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -52,8 +52,8 @@ extern "C" void sub_1409ecbc0(Struct_1409ecbc0_self* self /* src: GUESS (high) *
                     EmptyFunction_f1910(elementBase, (char*)record - 0x10);
                     record->unk10 = 0;
                     if (((Struct_1409ecbc0_record_b*)record)[-1].unk00 == 1) {
-                        sub_140630200(record->unk08);
-                        sub_140630200(*(void**)record);
+                        BSScript_BoundScript_DecRef(record->unk08);
+                        BSScript_BoundScript_DecRef(*(void**)record);
                         BSScript_Object_ReleaseHeld((char*)record - 8);
                     }
                 }

@@ -1,4 +1,4 @@
-// name: Actor_GetStaticPairTable  // src: GUESS (confidence: low) (thread-safe static guard constructs a three-Pair object once, then returns its address)
+// name: AssaultCrime::GetEventSource  // src: GUESS (confidence: high) (static event source notified when the attack alarm accuses the player; the AssaultCrime stat incrementer registers on it)
 // sub_1406c0cc0 -- function-local static getter for the 3-pair object at 143243150 (pairs built by
 // sub_140ce0cb0 / sub_140ce0970), under the MSVC thread-safe-static guard 1432431a8.
 #include <new>

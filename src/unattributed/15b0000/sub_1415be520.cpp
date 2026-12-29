@@ -22,7 +22,7 @@ struct BSStr {
 };
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710: BSString::Set
-extern "C" long long sub_1415becb0(void* s);  // FindHandleByName
+extern "C" long long FindMarketplaceCollection(void* s);  // 1415becb0: FindHandleByName
 extern "C" NamedObjectRecord* GetOrCreateNamedRecord(void* s);  // 1415be800: GetOrCreateNamedRecord
 extern "C" char DAT_141b58020[];
 
@@ -36,7 +36,7 @@ extern "C" void sub_1415be520(Opaque_1415be520_out* out /* src: GUESS (low) */, 
     bstr.n = 0;
     // Fall back to the default string when the field is null.
     BSString_Set_0d710(&bstr, name ? name : str_Empty_19, 0);
-    NamedObjectRecord* result = (NamedObjectRecord*)sub_1415becb0(&bstr);  // src: GUESS (medium)
+    NamedObjectRecord* result = (NamedObjectRecord*)FindMarketplaceCollection(&bstr);  // src: GUESS (medium)
     if (!result) {
         // Retry with the alternate lookup, reloading the field.
         char* name2 = (char*)obj->name;  // src: GUESS (medium)

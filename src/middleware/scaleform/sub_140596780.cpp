@@ -29,17 +29,17 @@ extern unsigned int DAT_143210fbc;
 extern char DAT_141b58020[];
 
 void FreeBlockAndNull(void** pp);
-long long sub_140597d50(void);
+long long ClearMissingContentDownload(void);
 void MemoryManager_ReportStatusEvent(unsigned a1, int a2);
-long long sub_1405985d0();
-void sub_140598760(unsigned a1, int a2);
+long long ClearContentDownload();
+void ReportDownloadProgress(unsigned a1, int a2);
 unsigned int BNETRequester_HasRequest(char* a1, long long a2);
 unsigned char BNETRequester_CancelRequest(char* a1, char* a2);
 void BSTArrayHeapAllocator_Deallocate(void** holder);
 void sub_141257f60(char* a, char* b);
 void BSPlatform_ContentId_dtor(char* self);
 void operator_delete_sized(void* p, size_t sz);
-void sub_1415bb460(unsigned code, void* arg2, unsigned arg3);
+void BSPlatform_DispatchListenerEvent(unsigned code, void* arg2, unsigned arg3);
 __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 }
 
@@ -145,13 +145,13 @@ extern "C" void sub_140596780(void) {
             BNETRequester_CancelRequest(g_pRequester, (char*)g_MissingContent_CancelAndClear_qword);
             g_MissingContent_CancelAndClear_qword = -1;
         }
-        sub_140597d50();
+        ClearMissingContentDownload();
 
         if (g_MissingContent_CancelAndClear_qword_2 != -1) {
             BNETRequester_CancelRequest(g_pRequester, (char*)g_MissingContent_CancelAndClear_qword_2);
             g_MissingContent_CancelAndClear_qword_2 = -1;
         }
-        sub_1405985d0();
+        ClearContentDownload();
     }
 
     for (unsigned int i = 0; i < g_MissingContent_CancelAndClear_BSTArrayBase; ++i) {
@@ -171,7 +171,7 @@ extern "C" void sub_140596780(void) {
                 *vec.last = tmp_str;
                 ++vec.last;
             }
-            sub_1415bb460(4, &vec, 0);
+            BSPlatform_DispatchListenerEvent(4, &vec, 0);
         }
     }
 
@@ -194,10 +194,10 @@ extern "C" void sub_140596780(void) {
             unsigned int val = CalcProgress(g_pBSPlatform_BSBethesdaPlatform, g_MissingContent_CancelAndClear_qword_2);
             if (val >= g_MissingContent_CancelAndClear_int_2) {
                 g_MissingContent_CancelAndClear_int_2 = val;
-                sub_140598760(0x17, val);
+                ReportDownloadProgress(0x17, val);
             }
         } else if (st == 0xFE) {
-            sub_140598760(0x17, 0);
+            ReportDownloadProgress(0x17, 0);
         }
     }
 }

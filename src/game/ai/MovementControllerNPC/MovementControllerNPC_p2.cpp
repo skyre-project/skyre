@@ -283,7 +283,7 @@ extern "C" long long MovementControllerNPC_DoSetMotionDrivenFlightLow(MovementCo
 extern "C" long long MovementControllerNPC_DoSetStaticPathing(MovementControllerNPC* a1);  // 140798880
 extern "C" long long MovementControllerNPC_DoSetKeepOffsetFromActor(MovementControllerNPC* a1);  // 140798900
 extern "C" long long MovementControllerNPC_DoSetMotionDrivenHorseControls(MovementControllerNPC* a1);  // 1407985d0
-extern "C" long long sub_1406a98a0(void* p1, MovementMessageMovementTypeChange* p2);
+extern "C" long long Actor_HandleMovementMessage(void* p1, MovementMessageMovementTypeChange* p2);  // 1406a98a0
 extern "C" int Actor_GetDesiredProcessLevel(void*);  // 140688e40
 extern "C" unsigned char FindArbiterByNameFunctor_16030(void* p, void* a2, void* a3);  // 141216030
 extern "C" bool FindAgentByNameFunctor_160b0(void* obj, void* arg);  // 1412160b0
@@ -305,9 +305,9 @@ void MovementControllerNPC::Shutdown() {
     self->MovementControllerNPC_140794e70::~MovementControllerNPC_140794e70();
 }
 
-// sub_140798400  name: MovementControllerNPC::SetMovementEnabled  // src: GUESS (confidence: low) (Guards on state 0xE, queries a sub-interface via vtable slot, then passes the inverted flag to its s)
+// sub_140798400  name: MovementControllerNPC::SetTranslationControllerType  // src: GUESS (confidence: high) (Passes the ability to strafe on to IMovementSetTranslationControllerType of the controller)
 // sub_140798400: if this->[0x1c0] != 0xE, query vslot+0x18 with &DAT_143350f88 and call its vslot+8 with !a2.
-void MovementControllerNPC::SetMovementEnabled(bool enable /* src: GUESS (low) */) {
+void MovementControllerNPC::SetTranslationControllerType(bool enable /* src: GUESS (low) */) {
     SKD_FN(140798400);
     if ((int)this->movementType != 0xE) {
         void* query = ((void* (*)(void*, void*))(*(MovementControllerNPC_vtbl**)(this))->GetInterface_3)(this, IMovementSetTranslationControllerType_TypeString);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
@@ -505,7 +505,7 @@ __int64 MovementControllerNPC::ResetCurrentMovementType() {
 // sub_140799040: call sub_1406a98a0(self->[0x1b8], a2), then vcall slot +0xa0 on self; return first result.
 unsigned int MovementControllerNPC::HandleMovementTypeChange(MovementMessageMovementTypeChange* request /* src: GUESS (low) */) {
     SKD_FN(140799040);
-    unsigned int firstResult = sub_1406a98a0((void*)this->actorPtr, request);  // src: GUESS (medium)
+    unsigned int firstResult = Actor_HandleMovementMessage((void*)this->actorPtr, request);  // src: GUESS (medium)
     this->MessageDelivered(request);  // slot 0x14 is unnamed in the header
     return firstResult;  // src: GUESS (low)
 }
@@ -515,7 +515,7 @@ unsigned int MovementControllerNPC::HandleMovementTypeChange(MovementMessageMove
 // unless the id (sub_140688e40) differs from `id` or the +0x10 flags carry 0x820.
 unsigned MovementControllerNPC::ProcessMessageAndCheckProcessLevel(MovementMessageWarpToLocation* message /* src: GUESS (medium) */, int id) {
     SKD_FN(140799090);
-    unsigned r = ((unsigned (*)(void*, void*))sub_1406a98a0)((void*)(long long)this->actorPtr, message);
+    unsigned r = ((unsigned (*)(void*, void*))Actor_HandleMovementMessage)((void*)(long long)this->actorPtr, message);
     this->MessageDelivered((MovementMessageMovementTypeChange*)message);
     int v = Actor_GetDesiredProcessLevel((void*)(long long)this->actorPtr);
     if (v != id || (this->actorPtr->formFlags & 0x820) != 0) r = 0;

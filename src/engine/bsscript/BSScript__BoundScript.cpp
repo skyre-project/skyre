@@ -46,9 +46,9 @@ static_assert(sizeof(Struct_141497ef0_packed) == 0x20, "Struct_141497ef0_packed 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" void* BSScript_BoundScript_ctor(void* mem, void* name, int type, unsigned int count, void* items);
-extern "C" void sub_140630200(void* self);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void* BSScript_BoundScript_ctor(void* mem, void* name, int type, unsigned int count, void* items);  // 141498a40
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 namespace {
 struct TagScope {
     unsigned old;
@@ -74,9 +74,9 @@ struct Struct_141498000_cur {
 static_assert(sizeof(Struct_141498000_cur) == 0x28, "Struct_141498000_cur layout");
 }
 extern "C" unsigned DAT_14369a278;
-extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);
-extern "C" void BSScript_BoundScript_SimpleValue_DestructValue(char** self);
-extern "C" void* BSScript_BoundScript_SimpleValue_ctor(void* self, VariantBufferDescriptor* other);
+extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
+extern "C" void BSScript_BoundScript_SimpleValue_DestructValue(char** self);  // 141497c50
+extern "C" void* BSScript_BoundScript_SimpleValue_ctor(void* self, VariantBufferDescriptor* other);  // 141497140
 // 141497140
 namespace {
 struct TagScope_141498000 {
@@ -129,10 +129,10 @@ struct TagScope_1414982c0 {
 };
 }
 extern "C" char DAT_1420bca20[];
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
-extern "C" void BSScript_MergeScripts(void* a, void* b, void* out);
-extern "C" int* BSScript_BoundScript_Create_98000(void* a, void* b, int c, void* d);
-extern "C" long long sub_1409bff00(void* p);
+extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
+extern "C" void BSScript_MergeScripts(void* a, void* b, void* out);  // 141499850
+extern "C" int* BSScript_BoundScript_Create_98000(void* a, void* b, int c, void* d);  // 141498000
+extern "C" long long BSTScatterTableBase_dtor_bff00(void* p);  // 1409bff00
 namespace {
 // Struct_1414983b0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414983b0_slot {
@@ -171,13 +171,13 @@ struct IAllocatorFunctor {
 };
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];
-extern "C" char* BSTArrayBase_ctor(void* a);
-extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
-extern "C" void BSTArrayBase_dtor_e0ca0();
-extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
-extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);
-extern "C" void BSFixedString_Release(void* str);
+extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
+extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
+extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 namespace {
 // Struct_1414987c0_lastSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414987c0_lastSlot {
@@ -238,8 +238,8 @@ static_assert(sizeof(Struct_141498960_table) == 0x10, "Struct_141498960_table la
 }
 namespace {
 }
-extern "C" char BSTScatterTable_Insert_8cb20(char* a, char* b, char* c, char* d);
-extern "C" void EmptyFunction_c1380(void*, void*);
+extern "C" char BSTScatterTable_Insert_8cb20(char* a, char* b, char* c, char* d);  // 14148cb20
+extern "C" void EmptyFunction_c1380(void*, void*);  // 1409c1380
 namespace {
 // Struct_141498a40_dstEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141498a40_dstEntry {
@@ -280,7 +280,7 @@ struct Struct_141498a40_defaultEntry {
 };
 static_assert(sizeof(Struct_141498a40_defaultEntry) == 0x38, "Struct_141498a40_defaultEntry layout");
 }
-extern "C" void* InputEvent_QUserEvent_7eed0(void);
+extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 namespace {
 // Struct_141499be0_arrayBase_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141499be0_arrayBase_el {
@@ -296,7 +296,7 @@ struct Struct_141499be0_startPtr {
     unsigned char unk40[0x8];           // 40
 };
 }
-extern "C" void* crt_memmove(void*, const void*, unsigned long long);
+extern "C" void* crt_memmove(void*, const void*, unsigned long long);  // 1415a97f2
 extern "C" int* _errno(void);
 extern "C" void _invalid_parameter_noinfo(void);
 
@@ -321,7 +321,7 @@ void BSScript__BoundScript::Create(volatile long** slot /* src: GUESS (medium) *
         if (obj)
             _InterlockedIncrement(obj);
         *slot = obj;
-        sub_140630200((int*)prev);
+        BSScript_BoundScript_DecRef((int*)prev);
     }
 }
 
@@ -347,7 +347,7 @@ int* BSScript__BoundScript::Create_141498000(volatile int** entries /* src: GUES
         if (newRef)
             _InterlockedIncrement((volatile long*)newRef);
         *entries = newRef;
-        sub_140630200((int*)oldRef);
+        BSScript_BoundScript_DecRef((int*)oldRef);
     }
 
     Struct_141498000_cur* cur = 0;  // src: GUESS (medium)
@@ -408,7 +408,7 @@ void BSScript__BoundScript::Copy(volatile long** smartPtr /* src: GUESS (medium)
         if (obj)
             _InterlockedIncrement(obj);
         *smartPtr = obj;
-        sub_140630200((int*)prev);
+        BSScript_BoundScript_DecRef((int*)prev);
     }
 }
 
@@ -440,7 +440,7 @@ long long BSScript__BoundScript::MergeWithParent(void* dst__p, void* input__p, v
     char(&padView)[8] = vo.pad;  // src: GUESS (low)
     BSScript_MergeScripts(input, aux, &vo);
     BSScript_BoundScript_Create_98000(dst, &input->type, ((input->unk10) << 29) >> 29, &vo);
-    long long result = sub_1409bff00(&obj);
+    long long result = BSTScatterTableBase_dtor_bff00(&obj);
     return result;
 }
 
@@ -511,7 +511,7 @@ void BSScript__BoundScript::MakeDiff(volatile long** outRef /* src: GUESS (mediu
             if (newTable)
                 _InterlockedIncrement(newTable);
             *outRef = newTable;
-            sub_140630200((int*)oldTable);
+            BSScript_BoundScript_DecRef((int*)oldTable);
         }
     }
 

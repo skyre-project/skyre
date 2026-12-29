@@ -1,4 +1,4 @@
-// name: GetStaticTableInstance  // src: GUESS (confidence: low) (thread-safe guarded init of static table at 0x1432529d0, registers atexit cleanup, returns its addre)
+// name: InventoryKill::GetEventSource  // src: GUESS (confidence: high) (lazily built static event source; InventoryKill::NotifyOfInventoryKill sends its victim, killer, projectile event through it)
 // sub_1408053c0: thread-safe lazy init of the static table at 0x1432529d0 (three ctor/ctor pairs, atexit); returns its address.
 #include <intrin.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block

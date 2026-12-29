@@ -44,7 +44,7 @@ extern "C" void bnet_ReportLog_bdk_network_f81e0(void* ctx, const char* fmt, ...
 extern "C" long long bnet_ErrorFromLastWinSockError(void);  // 1413e2fe0
 extern "C" u64 ErrorFromWinSock(int code);  // 1413e3200
 extern "C" __int64 ResolveHost(__int64 a1, __int64 a2, __int64* a3, const wchar_t* a4);  // 14147b410
-extern "C" unsigned long long sub_14147b5e0(unsigned long long* a1, unsigned long long a2, long long a3);
+extern "C" unsigned long long ConnectOperation_Fail(unsigned long long* a1, unsigned long long a2, long long a3);  // 14147b5e0
 extern "C" void* FixedString_FixedString_Format_7c280(void* a1, void* a2, ...);  // 14147c280
 
 namespace {
@@ -95,7 +95,7 @@ extern "C" void sub_14147bcf0(Struct_14147bcf0_a1* a1, Struct_14147bcf0_a2* a2, 
     *(u64*)a1->unk40 = socket(2, 1, 0);
     if (*(u64*)a1->unk40 == ~0ULL) {
         long long err = bnet_ErrorFromLastWinSockError();
-        sub_14147b5e0((unsigned long long*)a1, err, (long long)"Socket init");
+        ConnectOperation_Fail((unsigned long long*)a1, err, (long long)"Socket init");
         return;
     }
 
@@ -137,7 +137,7 @@ extern "C" void sub_14147bcf0(Struct_14147bcf0_a1* a1, Struct_14147bcf0_a2* a2, 
     if (ai) {
         if (WSAEventSelect(*(u64*)a1->unk40, a1->unkF8, 0x10) == -1) {
             u64 err = bnet_ErrorFromLastWinSockError();
-            sub_14147b5e0((unsigned long long*)a1, err, (long long)"Event select");
+            ConnectOperation_Fail((unsigned long long*)a1, err, (long long)"Event select");
         } else {
             if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 1)) {
                 const wchar_t* defName = L"(empty)";
@@ -172,7 +172,7 @@ extern "C" void sub_14147bcf0(Struct_14147bcf0_a1* a1, Struct_14147bcf0_a2* a2, 
                 int wsaErr = WSAGetLastError();
                 if (wsaErr != 10035) {
                     u64 err = ErrorFromWinSock(wsaErr);
-                    sub_14147b5e0((unsigned long long*)a1, err, (long long)"Connect start error");
+                    ConnectOperation_Fail((unsigned long long*)a1, err, (long long)"Connect start error");
                 }
             }
         }

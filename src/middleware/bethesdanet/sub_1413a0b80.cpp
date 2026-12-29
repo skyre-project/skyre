@@ -37,8 +37,8 @@ extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  /
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddAgentHeader_73540(void* self);  // 141373540
 extern "C" void bnet_Request_AddNumberHeader(void* self);  // 1413d3e90
-extern "C" void sub_1413d3e40(void* self);
-extern "C" void sub_1413d3f00(void* self, SP* sp);
+extern "C" void bnet_Request_AddGameSessionHeader(void* self);  // 1413d3e40
+extern "C" void bnet_Request_AddPersistentUserIdHeader(void* self, SP* sp);  // 1413d3f00
 extern "C" void JsonWriter_WritePriceId_a1220(void* self, void* body);  // 1413a1220
 
 extern "C" void* sub_1413a0b80(Struct_14134dc00* self, SP* object /* src: GUESS (low) */, void* a3, SP* a4) {
@@ -68,7 +68,7 @@ extern "C" void* sub_1413a0b80(Struct_14134dc00* self, SP* object /* src: GUESS 
     v14.rc = rc;
     bnet_Request_AddSessionToken((Client*)self, v14, false);
     bnet_Request_AddNumberHeader(self);
-    sub_1413d3e40(self);
+    bnet_Request_AddGameSessionHeader(self);
 
     SP copy;
     copy.p = 0;
@@ -80,7 +80,7 @@ extern "C" void* sub_1413a0b80(Struct_14134dc00* self, SP* object /* src: GUESS 
     }
     copy.p = object->p;
     copy.rc = rc;
-    sub_1413d3f00(self, &copy);
+    bnet_Request_AddPersistentUserIdHeader(self, &copy);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
     JsonWriter_WritePriceId_a1220(&self->unk21FB8, a3);

@@ -1,4 +1,4 @@
-// name: BSScript::Internal::VirtualMachine::GetOrCreateObjectInstance  // src: GUESS (confidence: low) (hashmap lookup at self+0x70, else allocates a refcounted 0x78-byte object and inserts it at self+0x7)
+// name: SkyrimScript::FragmentSystem::GetOrCreateSceneFragments  // src: GUESS (confidence: medium) (form id lookup, creates the record if missing; users load the scene form's begin, end and phase fragments)
 // Reconstructed sub_1409b5d90: TLS-tagged lookup/alloc of a 0x78-byte refcounted object, swap into *a3, then sub_1409b6e70.
 #include "types/Struct_1409b5d90.h"
 #include "types/MemoryManager.h"

@@ -16,6 +16,7 @@ extern "C" char DAT_141a08df8[];
 extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
+// sub_140be3740  name: hkbAssetLoader::~hkbAssetLoader  // src: GUESS (confidence: high) (sets the hkbAssetLoader vtable, frees the listener array, falls back to hkBaseObject; NullAssetLoader's destructor calls it)
 extern "C" void* sub_140be3740(Struct_140be3740_self* self) {
     // Install the first vtable while the buffer is torn down.
     *(void**)self = hkbAssetLoader_vftable;

@@ -30,7 +30,7 @@ struct TES;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
-extern "C" void sub_14017fcd0(TESObjectREFR* self, void* a, bool b);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* self, void* a, bool b);  // 14017fcd0
 extern "C" void ModelLoader_QueueReference(Struct_140195980* param_1, long long* param_2, unsigned param_3, char param_4);  // 140195c90
 extern "C" unsigned char TES_IsCellLoaded(long long, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
 extern "C" unsigned long long TESObjectREFR_MoveToEditorLocation(long long* param_1, void* param_2, char param_3);  // 1402dfbd0
@@ -90,7 +90,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__ResetFunctor::Reset(unsigned lon
             }
             Actor_RecalcLeveledActor(actor, 0xFFFFFFFFu);
             if ((*(const Actor_vtbl**)(actor))->Get3D2(actor)) {
-                sub_14017fcd0(actor, nullptr, false);
+                TESObjectREFR_TrySet3D(actor, nullptr, false);
             }
             ((void (*)(void*, unsigned int, unsigned int))(*(const Actor_vtbl**)(actor))->Resurrect)(actor, true, 0);
         } else {
@@ -107,7 +107,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__ResetFunctor::Reset(unsigned lon
         if (parentCell) {
             if (self->Get3D2() &&
                 !TES_IsCellLoaded(g_tes, parentCell, 0)) {
-                sub_14017fcd0(self, nullptr, true);
+                TESObjectREFR_TrySet3D(self, nullptr, true);
             } else if (!self->Get3D2() &&
                        TES_IsCellLoaded(g_tes, parentCell, 0)) {
                 Struct_140195980* soundHandle = (Struct_140195980*)ModelLoader_pInstance;  // src: GUESS (low)

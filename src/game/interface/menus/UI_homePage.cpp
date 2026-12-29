@@ -21,7 +21,7 @@ extern "C" char DAT_141b5c180[];
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void UI_homePage_SelectNextList(UI_homePage* page);  // 1415fe890
-extern "C" void sub_1415c1cc0(unsigned int code, const char* event);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const char* event);  // 1415c1cc0
 extern "C" bool sub_1415d0ee0(void* category, unsigned int count);
 // asks the server for more entries
 namespace {
@@ -171,7 +171,7 @@ void UI_homePage::SelectNextList() {
 
     const int emptyAbove = CountEmptyAbove(this, this->unk68);  // src: GUESS (high)
     ui::Slots(List(this, this->unk68))->SetFocus(true);
-    sub_1415c1cc0(3, "UIMenuFocus");
+    SendMarketplaceEvent_c1cc0(3, "UIMenuFocus");
     ScrollTo(this, this->unk68 - emptyAbove);
 
     const unsigned int comingIntoView = this->unk68 + 3;  // src: GUESS (medium)
@@ -203,7 +203,7 @@ void UI_homePage::SetSelectedItem(unsigned index /* src: GUESS (high) */, int se
             sel = ((Struct_1415fee40_item*)item)->unk80;
         else
             sel = item->GetSel();
-        if (sel != selection) ((void (*)(int, const char*))sub_1415c1cc0)(3, "UIMenuFocus");
+        if (sel != selection) ((void (*)(int, const char*))SendMarketplaceEvent_c1cc0)(3, "UIMenuFocus");
         menu->items[menu->cur]->SetSel(selection);
         if (index == 0) *((char*)menu->items[menu->cur] + 0x99) = 1;
         menu->items[menu->cur]->SetFocus(true);

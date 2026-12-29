@@ -36,7 +36,7 @@ extern "C" char off_141a2f778[];
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" long long GRefCountWeakSupportImpl_CreateWeakProxy(char* self);  // 140cf31f0
-extern "C" long long sub_140d27aa0(long long p);
+extern "C" long long GASGlobalContext_GetGC(long long p);  // 140d27aa0
 extern "C" void GASObject_ctor_10ed0(char* self, long long b);  // 140d10ed0
 
 namespace {
@@ -60,7 +60,7 @@ extern "C" void* sub_140d94160(GFxEditTextCharacter* self) {
     GMemoryHeap* mgr = GMemory_pGlobalHeap;
     GASTextFieldObject* textFieldObject = (GASTextFieldObject*)((void* (*)(void*, void*, size_t, unsigned*))GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E)(mgr, self, 0x78, &v17);
     if (textFieldObject) {
-        long long v5 = sub_140d27aa0((long long)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetGC)(self));
+        long long v5 = GASGlobalContext_GetGC((long long)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetGC)(self));
         GASObject_ctor_10ed0((char*)textFieldObject, v5);
         *(void**)textFieldObject = vtbl_141a2f730;
         textFieldObject->unk20 = off_141a2f778;

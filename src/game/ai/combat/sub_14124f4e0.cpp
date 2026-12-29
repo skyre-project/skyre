@@ -1,4 +1,4 @@
-// name: NavMesh::IsEdgeValid  // src: GUESS (confidence: low) (tests a candidate edge against every edge in a list for segment crossings, plus a midpoint inside ch)
+// name: BSNavmeshObstacleCutter::CheckPotentialEdgeAgainstRunningEdgeList  // src: LE_MAP (matched by reading the code, confidence: high: takes two vertices, tests the new edge against every listed edge for duplicates and crossings)
 #include "types/BSNavmesh.h"
 #include "types/Struct_14124b080.h"
 #include <windows.h>
@@ -13,7 +13,7 @@ struct Struct_14124f4e0_edgeA {
 };
 static_assert(sizeof(Struct_14124f4e0_edgeA) == 0x8, "Struct_14124f4e0_edgeA layout");
 }
-extern "C" char sub_14124fa90(void* self, void* m);
+extern "C" char BSNavmeshObstacleCutter_IsPointInOverlappedArea(void* self, void* m);  // 14124fa90
 extern "C" bool BSNavmeshMath_Find2DIntersection_facd0(const NiPoint3* a, const NiPoint3* b, void* c, void* d);  // 1411facd0
 
 extern "C" bool sub_14124f4e0(Struct_14124b080* self, Struct_14124f4e0_edgeA* edgeA /* src: GUESS (medium) */, Struct_14124f4e0_edgeA* edgeB /* src: GUESS (medium) */) {
@@ -42,7 +42,7 @@ extern "C" bool sub_14124f4e0(Struct_14124b080* self, Struct_14124f4e0_edgeA* ed
         mid[0] = (verts[3 * idxB] + verts[3 * idxA]) * 0.5f;
         mid[1] = (verts[3 * idxB + 1] + verts[3 * idxA + 1]) * 0.5f;
         mid[2] = (verts[3 * idxB + 2] + verts[3 * idxA + 2]) * 0.5f;
-        if (!sub_14124fa90(self, mid)) return false;
+        if (!BSNavmeshObstacleCutter_IsPointInOverlappedArea(self, mid)) return false;
     }
 
     // walk the edge list backwards from its last entry

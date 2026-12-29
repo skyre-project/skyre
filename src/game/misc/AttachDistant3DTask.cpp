@@ -26,7 +26,7 @@ struct TES;
 
 extern "C" void TESObjectREFR_Set3DSimple(TESObjectREFR* self, NiAVObject* a);  // 1402eb8f0
 extern "C" NiNode* TESObjectREFR_Get3D2(void* ref);  // 1402ebce0
-extern "C" void sub_1402e4a30(TESObjectREFR* self, bool b);
+extern "C" void TESObjectREFR_SetHasTemp3D(TESObjectREFR* self, bool b);  // 1402e4a30
 extern "C" TES* DAT_1432303b8;
 extern "C" void BSTask_dtor_c26b0(BSTask* self) throw(...);  // 140fc26b0
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
@@ -48,7 +48,7 @@ void AttachDistant3DTask::PostProcess_140192e40() {
         // ref is still loaded but not yet attached: finish the attach and lock its 3D
         TESObjectREFR_Set3DSimple((TESObjectREFR*)this->ref, this->node);
         g_tes->AttachModel((TESObjectREFR*)this->ref, (TESObjectCELL*)((Struct_140192e40_ref*)this->ref)->unk60, 0, false, 0);
-        sub_1402e4a30((TESObjectREFR*)this->ref, true);
+        TESObjectREFR_SetHasTemp3D((TESObjectREFR*)this->ref, true);
     }
 }
 

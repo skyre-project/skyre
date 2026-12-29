@@ -1,4 +1,4 @@
-// name: NiPoint3Interpolator::Evaluate  // src: GUESS (confidence: low) (checks key count, forwards to keyed evaluator, else writes a default 3-float vector)
+// name: BoundAnimationData::GetTranslationAtTime  // src: GUESS (confidence: high) (evaluates the translation keys at a time into a NiPoint3, zero without keys; GetDeltaTransform uses it)
 // sub_14053ff70 -- evaluate the clip channel at time t into the 3-float out: forwards to sub_1405400c0 (EvaluateVector3KeyTable) when the
 // channel (tagged pointer at +0, count at +8) has more than (~flag & 1) keys, else writes the default vector
 // at DAT_14331c458 (12 bytes). xmm1 (t) is passed through.

@@ -16,7 +16,7 @@ extern "C" void* CompactingStore_Accessor_dtor(void* a);  // 140ce48c0
 extern "C" unsigned long long BSDynamicTriShape_LockDynamicDataForRead(void* p);  // 140efd6b0
 extern "C" unsigned int BSDynamicTriShape_Unlock(void* self);  // 140efd710
 extern "C" void BSDynamicTriShape_UpdateDynamicPositions(BSDynamicTriShape* s, void* p2, char flag);  // 140efd7c0
-extern "C" void sub_141018b60(void* src, void* dst, int count);
+extern "C" void BSGraphics_CopyVec4ArrayToVec3Array(void* src, void* dst, int count);  // 141018b60
 
 extern "C" void sub_140437050(Struct_140436ff0* morph /* src: GUESS (low) */, NiObject* obj /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */) {
     if (!obj) return;
@@ -41,7 +41,7 @@ extern "C" void sub_140437050(Struct_140436ff0* morph /* src: GUESS (low) */, Ni
         records = nullptr;
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0((MemoryManager*)MemoryManager_func_0b9b0(), nullptr);  // src: GUESS (medium)
     float* scratch = (float*)heap->Allocate(12ull * vertexLimit, 8);  // src: GUESS (medium)
-    sub_141018b60(vertexSrc, scratch, vertexLimit);
+    BSGraphics_CopyVec4ArrayToVec3Array(vertexSrc, scratch, vertexLimit);
     float* cursor = scratch;  // src: GUESS (medium)
     CompactingStore_Accessor_ctor_e4800(stackObj22);
     short* deltas = morph->unk20 ? (short*)morph->unk10 : nullptr;  // src: GUESS (medium)

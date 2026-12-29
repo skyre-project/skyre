@@ -52,7 +52,7 @@ extern "C" void DestroyObject_fd0a0(void* functional);  // 1412fd0a0: its destru
 extern "C" void bnet_UserRegistry_NotifyAll(bnet::OwnedPointer* functional);  // 141304e40: calls it for each listener
 extern "C" void bnet_Engine_SendRunningEvent(Service* self);  // 1412fea40: starts the service
 extern "C" void bnet_Network_Update(Service* self);  // 141348180: lets it work
-extern "C" void sub_141348890(Service* self);  // asks the connections to end
+extern "C" void bnet_Network_SignalStop(Service* self);  // 141348890: asks the connections to end
 extern "C" bool HasPendingWorkItems(void* workQueues);  // 141383070: HasPendingWorkItems
 extern "C" long long crt_Xtime_get_ticks();  // 1415a6ede: the time now
 
@@ -104,7 +104,7 @@ extern "C" void sub_1412fd140(Service* self) {
         bnet_Network_Update(self);
         if (self->jobs.vtbl->IsDone(&self->jobs)) {
             self->state = ServiceState::kEndingNetwork;
-            sub_141348890(self);
+            bnet_Network_SignalStop(self);
         }
         break;
     case ServiceState::kEndingNetwork:

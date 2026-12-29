@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_1405a69a0_state_el) == 0x690, "Struct_1405a69a0_stat
 }
 
 extern "C" unsigned int ReadBigEndianUInt16(MemoryManager* a1);  // 1405a3060
-extern "C" long long sub_1405a7260(void* a1);
+extern "C" long long stbi_refill_buffer_a7260(void* a1);  // 1405a7260
 extern "C" void BufferedStream_Skip_a72d0(void* a1, int a2);  // 1405a72d0
 extern "C" int BuildHuffmanTable(void* a1, void* a2);  // 1405a0c90
 
@@ -52,7 +52,7 @@ __forceinline unsigned char get8(char* state /* src: GUESS (medium) */) {
         return *cur;  // src: GUESS (low)
     }
     if (*(int*)(state + 0x30) != 0) {
-        sub_1405a7260(state);
+        stbi_refill_buffer_a7260(state);
         cur = *(unsigned char**)(state + 0xB8);
         *(unsigned char**)(state + 0xB8) = cur + 1;
         return *cur;  // src: GUESS (low)

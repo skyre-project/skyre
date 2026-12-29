@@ -1,4 +1,4 @@
-// name: BSPlatform::ModDetails::ModDetails  // src: GUESS (confidence: low) (sub_141287110 and sub_141286db0 make the records of the mod menu with it)
+// name: BSPlatform::CatalogItem::CatalogItem  // src: GUESS (confidence: medium) (builds the game's item from the library's: longname, shortname, description, prices with currency, fulfillments)
 // Makes the game's record of a mod from what the server says. If there are several prices, the lowest one comes first, and the mod counts as
 // discounted if the next one differs.
 #include <string.h>
@@ -9,17 +9,17 @@ struct ByPrice {};  // the comparison for the sort; it has no state
 }
 
 extern "C" int sub_1412b4ae0(int state);
-extern "C" void sub_1412f2690(ModRecord* self, const ServerMod* mod, const char* name, const char* defaultValue, msvc::String* result);  // GetSetting
+extern "C" void BSPlatform_CatalogItem_GetLocalizedText(ModRecord* self, const ServerMod* mod, const char* name, const char* defaultValue, msvc::String* result);  // 1412f2690: GetSetting
 extern "C" bool sub_141286ae0(const char* platform);  // events of this platform are wanted
 extern "C" ModEvent* sub_141380a20(ModEvent* self, const ServerEvent* event);  // constructor
-extern "C" void sub_1412f3fa0(msvc::Vector<ModEvent>* list, ModEvent* self, ModEvent* other);  // move constructor
+extern "C" void BSPlatform_CatalogPrice_ctor(msvc::Vector<ModEvent>* list, ModEvent* self, ModEvent* other);  // 1412f3fa0: move constructor
 extern "C" ModEvent* std_vector_Emplace_reallocate_f2c10(msvc::Vector<ModEvent>* self, ModEvent* place, ModEvent* event);  // 1412f2c10: _Emplace_reallocate
 extern "C" void std_vector_Reallocate_f4850(msvc::Vector<ModEvent>* self, size_t capacity);  // 1412f4850: _Reallocate
 extern "C" void std_vector_Xlen_8a710();  // 14128a710: _Xlen
 extern "C" void std_vector_Tidy_8a250(ModNames* self);  // 14128a250: ~vector
 extern "C" ModPrice* sub_141380e50(ModPrice* self, const ServerPrice* price);  // constructor
-extern "C" ModPrice* sub_1412f4160(ModPrice* self, const ModPrice* other);  // copy constructor
-extern "C" ModPrice* sub_1412f42f0(ModPrice* self, const ModPrice* other);  // copy assignment
+extern "C" ModPrice* BSPlatform_CatalogFulfillment_ctor(ModPrice* self, const ModPrice* other);  // 1412f4160: copy constructor
+extern "C" ModPrice* BSPlatform_CatalogFulfillment_assign(ModPrice* self, const ModPrice* other);  // 1412f42f0: copy assignment
 extern "C" ModPrice* std_Move_backward_0x58(ModPrice* first, ModPrice* last, ModPrice* toEnd);  // 1412f33a0: _Move_backward
 extern "C" ModPrice* std_vector_Emplace_reallocate_f2a80(msvc::Vector<ModPrice>* self, ModPrice* place, const ModPrice* price);  // 1412f2a80: _Emplace_reallocate
 extern "C" void std_vector_Reallocate_f47a0(msvc::Vector<ModPrice>* self, size_t capacity);  // 1412f47a0: _Reallocate
@@ -41,7 +41,7 @@ __forceinline void AddEvents(ModRecord* self, const ServerMod* mod) {
         ModEvent* const added = sub_141380a20(&memory, event);
         ++self->eventCounts[(unsigned)added->kind];
         if (self->events.endOfBlock != self->events.last) {
-            sub_1412f3fa0(&self->events, self->events.last, added);
+            BSPlatform_CatalogPrice_ctor(&self->events, self->events.last, added);
             ++self->events.last;
         } else {
             std_vector_Emplace_reallocate_f2c10(&self->events, self->events.last, added);
@@ -54,7 +54,7 @@ __forceinline void AddEvents(ModRecord* self, const ServerMod* mod) {
 // vector::push_back
 __forceinline void PushBack(msvc::Vector<ModPrice>* self, const ModPrice* price) {
     if (self->endOfBlock != self->last) {
-        sub_1412f4160(self->last, price);
+        BSPlatform_CatalogFulfillment_ctor(self->last, price);
         ++self->last;
     } else {
         std_vector_Emplace_reallocate_f2a80(self, self->last, price);
@@ -67,15 +67,15 @@ __forceinline void PushFront(msvc::Vector<ModPrice>* self, const ModPrice* price
     if (self->endOfBlock == last) {
         std_vector_Emplace_reallocate_f2a80(self, first, price);
     } else if (first == last) {
-        sub_1412f4160(last, price);
+        BSPlatform_CatalogFulfillment_ctor(last, price);
         ++self->last;
     } else {
         ModPrice copy;
-        sub_1412f4160(&copy, price);
-        sub_1412f4160(last, last - 1);
+        BSPlatform_CatalogFulfillment_ctor(&copy, price);
+        BSPlatform_CatalogFulfillment_ctor(last, last - 1);
         ++self->last;
         std_Move_backward_0x58(first, last - 1, last);
-        sub_1412f42f0(first, &copy);
+        BSPlatform_CatalogFulfillment_assign(first, &copy);
     }
 }
 
@@ -117,16 +117,16 @@ extern "C" ModRecord* sub_1412f1c60(ModRecord* self, const ServerMod* mod) {
     Construct(&self->unk0B0, mod->unk0860.Get());
     Construct(&self->unk0C0, mod->unk07A0.Get());
     Construct(&self->unk0D0, mod->unk0800.Get());
-    sub_1412869a0(&self->time, &mod->time);
+    ModTime_ctor(&self->time, &mod->time);
     SetEmpty(&self->events);
     SetEmpty(&self->prices);
     self->isDiscounted = false;
     SetEmpty(&self->names);
     self->eventCounts[0] = 0;
 
-    sub_1412f2690(self, mod, DAT_1420d5e10, mod->unk08C8.Get(), &self->settings[0]);
-    sub_1412f2690(self, mod, DAT_1420d5e18, mod->unk08C8.Get(), &self->settings[1]);
-    sub_1412f2690(self, mod, DAT_1420d5e20, mod->unk0930.Get(), &self->settings[2]);
+    BSPlatform_CatalogItem_GetLocalizedText(self, mod, DAT_1420d5e10, mod->unk08C8.Get(), &self->settings[0]);
+    BSPlatform_CatalogItem_GetLocalizedText(self, mod, DAT_1420d5e18, mod->unk08C8.Get(), &self->settings[1]);
+    BSPlatform_CatalogItem_GetLocalizedText(self, mod, DAT_1420d5e20, mod->unk0930.Get(), &self->settings[2]);
 
     AddEvents(self, mod);
     AddPrices(self, mod);

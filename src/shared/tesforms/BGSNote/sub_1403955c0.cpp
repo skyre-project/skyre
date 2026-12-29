@@ -1,4 +1,4 @@
-// name: BSSimpleList_Clear  // src: GUESS (confidence: low) (drains singly linked list via head at +8, optional callback per node, else recursive free and cleanu)
+// name: BSSimpleList<TESQuest *>::RemoveAll  // src: LE_MAP (matched by reading the code, confidence: high: empties the list, optional node free function with user data; BGSNote quests; LE map signature)
 #include "skd_ints.h"
 // sub_1403955c0: drain singly linked list at a1 (head at +8), invoking callback a2 or recursively freeing each node.
 

@@ -30,7 +30,7 @@ extern "C" float DAT_141b5be28;
 
 extern "C" void UI_ProcessMessages(void* self);  // 141169d20
 extern "C" void UI_AdvanceMenus(void* self);  // 14116aa10
-extern "C" char* sub_140992740(void);
+extern "C" char* GetConsoleCommandQueue(void);  // 140992740
 struct Struct_141169d20;
 extern "C" UIMessageQueueNode* Console_ProcessConsoleCommandQueue(void* p);  // 1409928f0
 extern "C" bool UI_GetMenuOpen_69530(void* self, void* lookupKey);  // 141169530
@@ -62,7 +62,7 @@ extern "C" Struct_140352f10* sub_14095f9d0(Struct_14095f9d0_self* self /* src: G
 
     UI_ProcessMessages(UI_pInstance);
     UI_AdvanceMenus(UI_pInstance);
-    Struct_140992a70* handle = (Struct_140992a70*)sub_140992740();  // src: GUESS (low)
+    Struct_140992a70* handle = (Struct_140992a70*)GetConsoleCommandQueue();  // src: GUESS (low)
     Console_ProcessConsoleCommandQueue(handle);
     Struct_141169070* target = (Struct_141169070*)UI_pInstance;  // src: GUESS (medium)
     if ((unsigned)((UI*)UI_pInstance)->numPausesGame == 0) {

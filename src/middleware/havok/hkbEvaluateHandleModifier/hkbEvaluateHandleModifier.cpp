@@ -28,11 +28,11 @@ struct Struct_140b09690_v5 {
 };
 static_assert(sizeof(Struct_140b09690_v5) == 0x38, "Struct_140b09690_v5 layout");
 }
-extern "C" void hkQuaternion_set(unsigned* param_1, float* param_2);
-extern "C" void hkQuaternion_setSlerp(__m128* a1, __m128* a2, __m128* a3, float a4);
-extern "C" void hkbHandle_getWorldFromHandleTransform(char* a1, char* a2, __m128* a3, char* a4, int a5);
-extern "C" void sub_140b1e810(char* a1, char* a2, float t);
-extern "C" unsigned char hkbHandle_areHandlesSame(char* a, char* b);
+extern "C" void hkQuaternion_set(unsigned* param_1, float* param_2);  // 140aa4730
+extern "C" void hkQuaternion_setSlerp(__m128* a1, __m128* a2, __m128* a3, float a4);  // 140aa4ee0
+extern "C" void hkbHandle_getWorldFromHandleTransform(char* a1, char* a2, __m128* a3, char* a4, int a5);  // 140b1e440
+extern "C" void hkbHandle_getExtrapolatedWorldFromHandle(char* a1, char* a2, float t);  // 140b1e810
+extern "C" unsigned char hkbHandle_areHandlesSame(char* a, char* b);  // 140b1e980
 extern "C" __m128 DAT_1417ed6c0;
 extern "C" float DAT_141b5bdc4;
 extern "C" float DAT_141b5be14;
@@ -71,7 +71,7 @@ void hkbEvaluateHandleModifier::modify_140b09690(u64* a2, void* a3__p) {
         float t;
 
         if (v4->rigidBody && (t = this->extrapolationTimeStep, _mm_comigt_ss(_mm_set_ss(t), zero))) {
-            sub_140b1e810((char*)v4, (char*)&tf, t);
+            hkbHandle_getExtrapolatedWorldFromHandle((char*)v4, (char*)&tf, t);
         } else if ((uint64_t)v4->character == *a2) {
             Struct_140b09690_v5* v5 = (Struct_140b09690_v5*)a3->unk00;
             int v6 = (v5->unk04 <= 2) ? 0 : (int16_t)v5->unk32;

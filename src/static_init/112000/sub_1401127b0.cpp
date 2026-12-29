@@ -12,11 +12,11 @@ static_assert(sizeof(Struct_1401127b0_v7) == 0x28, "Struct_1401127b0_v7 layout")
 }
 struct Node;
 struct Str;
-extern "C" void* sub_140112970(void* a1, Node** a2, void* a5, void*);
+extern "C" void* std_Tree_Buynode_12970(void* a1, Node** a2, void* a5, void*);  // 140112970
 extern "C" Node** std_Tree_Insert_hint_129d0(void* a1, Node** out, Node* where, Str* key, Node* nn);  // 1401129d0
 
 extern "C" Node** sub_1401127b0(void* a1, Node** a2, Node* a3, void* keyArgs /* src: GUESS (medium) */, void* a5) {
-    Node* entry = (Node*)sub_140112970(a1, a2, a5, keyArgs);
+    Node* entry = (Node*)std_Tree_Buynode_12970(a1, a2, a5, keyArgs);
     void* unusedTree = nullptr;    // HARMLESS: rcx is the dead this of a std::map over a fixed global (callee re-derives the tree from DAT_14369ad10; rcx only forwarded/home-spilled)
     std_Tree_Insert_hint_129d0(unusedTree, a2, a3, (Str*)((Struct_1401127b0_v7*)entry)->unk20, entry);
     return a2;

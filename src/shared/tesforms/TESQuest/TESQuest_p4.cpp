@@ -31,8 +31,8 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
-extern "C" void* sub_1402057e0(void* guard);
-extern "C" unsigned long GlobalRecursiveLock_Release(void* guard);  // 140205810
+extern "C" void* BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(void* guard);  // 1402057e0
+extern "C" unsigned long BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor(void* guard);  // 140205810
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* lock);  // 140ce3510
 extern "C" char* BSTScatterTable_Init(char* a1, unsigned int a2);  // 1403ddd80
@@ -47,7 +47,7 @@ extern "C" unsigned sub_1403def40(QueuedPromoteQuestTask* a1, int a2, BGSLocatio
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char TESDataHandler_IsFormIDCreated(char* a, unsigned b);  // 1401c3680
 extern "C" void ExtraDataList_SetLinkedRef(void* self, long long param_2, long long param_3);  // 1401675c0
-extern "C" char* TESObjectREFR_GetCalcLevel_e8660(void* self);  // 1402e8660
+extern "C" char* TESObjectREFR_GetContainer(void* self);  // 1402e8660
 extern "C" long long TESObjectREFR_AddReferenceItem(char* a1, unsigned* a2, int a3, unsigned char a4, char a5);  // 1402e7b60
 extern "C" void TESObjectREFR_MarkAsPickedUp(char* a1);  // 1402f38a0
 extern "C" void HUDMenu_ShowPlayerItemMessage(TESBoundObject* item, unsigned n, bool added, bool notify, const char* name);  // 140935d60
@@ -78,8 +78,8 @@ struct TagScope {
 
 struct GlobalLock {
     unsigned char pad[4];  // src: GUESS (low) lock guard storage
-    __forceinline GlobalLock() { sub_1402057e0(pad); }
-    __forceinline ~GlobalLock() { GlobalRecursiveLock_Release(pad); }
+    __forceinline GlobalLock() { BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(pad); }
+    __forceinline ~GlobalLock() { BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor(pad); }
 };
 
 struct ReadLock {
@@ -126,7 +126,7 @@ struct Ent {
     void* used;
 };
 extern "C" char BSTHashMap_Find_df8c0(void* map, void* key, void** out);  // 1403df8c0
-extern "C" void sub_1403dbb90(void* handler, Struct_1403d90a0* msg);
+extern "C" void BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach(void* handler, Struct_1403d90a0* msg);  // 1403dbb90
 
 namespace promote_references {
 
@@ -209,7 +209,7 @@ __forceinline void PutIntoContainer(TESObjectREFR* object) {
         return;
     char* const owner = (char*)ExtraDataList_GetLinkedRef(extra, 0);
     ExtraDataList_SetLinkedRef(extra, 0, 0);
-    if (!TESObjectREFR_GetCalcLevel_e8660(owner))
+    if (!TESObjectREFR_GetContainer(owner))
         return;
     TESObjectREFR_AddReferenceItem(owner, (unsigned*)object, 1, true, false);
     TESObjectREFR_MarkAsPickedUp((char*)object);
@@ -359,12 +359,12 @@ unsigned char TESQuest::GetAllMatchingInfos(Struct_1403d90a0* msg /* src: GUESS 
     if (msg->unk10 != 0 && msg->unk28 < 2) {
         Opaque_1403d90a0_handler* handler = 0;  // src: GUESS (medium) out-param of the map lookup
         if (BSTHashMap_Find_df8c0(((Struct_1403d90a0_branchedDialogue_el*)this->branchedDialogue)[(long long)msg->unk28].unk00, &msg->unk10, (void**)&handler) != 0 && handler != 0)
-            sub_1403dbb90(handler, msg);
+            BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach(handler, msg);
         return msg->unk32;
     }
     int kind = msg->unk28;  // src: GUESS (medium) message kind
     if (kind > 1) {
-        sub_1403dbb90(((Struct_1403d90a0_topics_el*)this->topics)[(unsigned long long)(kind - 2)].unk00, msg);
+        BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach(((Struct_1403d90a0_topics_el*)this->topics)[(unsigned long long)(kind - 2)].unk00, msg);
         return msg->unk32;
     }
     Struct_1403d90a0_kindTable* kindTable = (Struct_1403d90a0_kindTable*)&((Struct_1403d90a0_this_el*)this)[((long long)kind + 6)];  // src: GUESS (medium) per-kind table
@@ -390,7 +390,7 @@ unsigned char TESQuest::GetAllMatchingInfos(Struct_1403d90a0* msg /* src: GUESS 
     for (;;) {
         if (cursor == endPtr) return msg->unk32;
         Ent* entry = cursor;  // src: GUESS (medium) entry being delivered to
-        if (entry->v != 0) sub_1403dbb90(entry->v, msg);
+        if (entry->v != 0) BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach(entry->v, msg);
         for (;;) {
             cursor = entry + 1;
             if (limit <= cursor) break;

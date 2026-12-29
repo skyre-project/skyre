@@ -12,8 +12,8 @@ struct Struct_14104daa0_info {
 };
 static_assert(sizeof(Struct_14104daa0_info) == 0x14, "Struct_14104daa0_info layout");
 }
-extern "C" long long sub_141048300(bhkRefObject* obj, int value);
-extern "C" unsigned long long sub_141048340(bhkRefObject* obj, bool flag);
+extern "C" long long bhkWorldObject_SetCollisionGroup(bhkRefObject* obj, int value);  // 141048300
+extern "C" unsigned long long bhkWorldObject_EnableCollision(bhkRefObject* obj, bool flag);  // 141048340
 
 // sub_14104daa0  name: bhkCollisionObject::SetCollisionGroup  // src: GUESS (confidence: medium) (reads body at +0x20, returns if null, else passes a2+0x10 value to a function storing into filter in)
 // sub_14104daa0: bhkCollisionObject virtual (rtargs: this = bhkCollisionObject in a recorded retail session): when the
@@ -26,7 +26,7 @@ unsigned long long bhkCollisionObject::SetCollisionGroup(char* info /* src: GUES
     bhkWorldObject* world = this->body;  // src: GUESS (medium)
     if (!world)
         return (unsigned long long)world;
-    return sub_141048300((bhkRefObject*)world, ((Struct_14104daa0_info*)info)->unk10);
+    return bhkWorldObject_SetCollisionGroup((bhkRefObject*)world, ((Struct_14104daa0_info*)info)->unk10);
 }
 
 // sub_14104dd50  name: bhkCollisionObject::SetFilterFlagFromSource  // src: GUESS (confidence: low) (forwards body at this+0x20 and a bool from a2+0x10 to a bit-0x4000 filter setter; name is a guess)
@@ -40,5 +40,5 @@ unsigned long long bhkCollisionObject::SetFilterFlagFromSource(char* source /* s
     bhkWorldObject* body = this->body;
     if (!body)
         return (unsigned long long)body;
-    return sub_141048340((bhkRefObject*)body, ((Struct_14104daa0_info*)source)->unk10 != 0);
+    return bhkWorldObject_EnableCollision((bhkRefObject*)body, ((Struct_14104daa0_info*)source)->unk10 != 0);
 }

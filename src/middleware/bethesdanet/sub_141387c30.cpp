@@ -17,21 +17,21 @@ extern "C" void bnet_Log_BDK_User(int level, const char* text, ...);  // 14131a5
 extern "C" void bnet_ReportLog_bdk_user(int level, const char* text, ...);  // 14131a580: report, the same channel
 extern "C" const char* BNetErrorCodeToString(long long error);  // 141326980: the error's name
 extern "C" bnet::InlineString<250>* FixedString_ctor_03900(bnet::InlineString<250>* self, const char* format, ...);  // 141303900
-extern "C" void sub_1412fd760(int event, long long error, const char* message);  // tells the service
+extern "C" void bnet_Library_AddEvent(int event, long long error, const char* message);  // 1412fd760: tells the service
 extern "C" bool bnet_Session_IsLoggedIn_Locked(User* self);  // 141308e90: the user has a session
-extern "C" void sub_1413090b0(User* self, bnet::OwnedPointer* session);  // takes over a new session
+extern "C" void bnet_Session_SetAuthInfo_Locked(User* self, bnet::OwnedPointer* session);  // 1413090b0: takes over a new session
 
 extern "C" void sub_141387c30(const Callable* self, Params* params) {
     long long error = params->error;
     bool hasSession = bnet_Session_IsLoggedIn_Locked(self->user);
     if (params->error == 0) {
         bnet::Log(DAT_1420d5044, bnet_Log_BDK_User, bnet_ReportLog_bdk_user, 0, "User - SessionRefresh: Session refreshed");
-        sub_1413090b0(self->user, &params->answer);
+        bnet_Session_SetAuthInfo_Locked(self->user, &params->answer);
     } else if (error != kCancelled && hasSession) {
         bnet::InlineString<250> text;
         const char* report = FixedString_ctor_03900(&text, "SessionRefresh: Session refresh error %s: %s", BNetErrorCodeToString(params->error), params->response.serverMessage.text)
                                  ->text;
-        sub_1412fd760(kRefreshFailed, params->error, report);
+        bnet_Library_AddEvent(kRefreshFailed, params->error, report);
     }
     _InterlockedExchange8(self->isRunning, 0);
 }

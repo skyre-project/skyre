@@ -97,7 +97,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, size_t size, size_t count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, size_t size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
-extern "C" void** sub_14017b040(void** self);
+extern "C" void** NiPointer_ctor_7b040(void** self);  // 14017b040
 extern "C" long long NiSmartPointerRelease(volatile long** a1);  // 140152030
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -146,7 +146,7 @@ extern "C" char DAT_141a4dd50[];
 extern "C" void NiPointer_Release_131d0(void*);  // 140f131d0
 extern "C" char DAT_141a51d50[];
 extern "C" void dtor_140220e30(void* p);
-extern "C" void sub_140f53d80(NiTObjectArray* a1, unsigned int a2);
+extern "C" void NiTArray_SetSize_53d80(NiTObjectArray* a1, unsigned int a2);  // 140f53d80
 extern "C" void ReleaseGlobalRefCountedObject_b2090();  // 1417b2090
 extern "C" void* DAT_14331dd68;
 extern "C" int DAT_14331dd70;
@@ -157,7 +157,7 @@ struct RefObj {
     volatile long refCount;
 };
 }
-extern "C" void* sub_140f53810(unsigned int n);
+extern "C" void* NiTNewInterface_NiPointer_NiControllerSequence_Allocate(unsigned int n);  // 140f53810
 extern "C" void NiPointer_Release_20e30(void*);  // 140220e30
 namespace {
 // Drops one reference; when the count hits zero, calls the object's release vfunc (slot +8).
@@ -167,7 +167,7 @@ __forceinline void RcRelease(char* obj /* src: GUESS (high) */) {
 }
 }
 extern "C" char DAT_141a5b778[];
-extern "C" void sub_140f72890(void* p);
+extern "C" void NiPointer_NiTransformController_dtor(void* p);  // 140f72890
 extern "C" char DAT_141a65d58[];
 extern "C" void NiPointerRelease_b5fc0(void* p);  // 1402b5fc0
 extern "C" void NiPointer_Release_b46f0(void*);  // 140fb46f0
@@ -254,7 +254,7 @@ void NiTObjectArray::Shrink() {
         if (block) {
             *block = count;
             newArr = (Obj_14021fa20**)(block + 1);
-            EHVectorConstructorIterator(newArr, 8, count, (void(__cdecl*)(void*))sub_14017b040, (void(__cdecl*)(void*))NiSmartPointerRelease);
+            EHVectorConstructorIterator(newArr, 8, count, (void(__cdecl*)(void*))NiPointer_ctor_7b040, (void(__cdecl*)(void*))NiSmartPointerRelease);
         } else {
             newArr = nullptr;
         }
@@ -327,7 +327,7 @@ void NiTObjectArray::Resize(unsigned int newCount) {
         if (header) {
             *header = elemCount;
             newData = (void**)(header + 1);
-            EHVectorConstructorIterator(newData, 8, elemCount, (void(__cdecl*)(void*)) & sub_14017b040, (void(__cdecl*)(void*)) & NiSmartPointerRelease);
+            EHVectorConstructorIterator(newData, 8, elemCount, (void(__cdecl*)(void*)) & NiPointer_ctor_7b040, (void(__cdecl*)(void*)) & NiSmartPointerRelease);
         }
         *(void***)&this->_data = newData;
 
@@ -656,7 +656,7 @@ unsigned int NiTObjectArray::InsertRef(void* newRef__p) {
 
     unsigned int result = count;  // src: GUESS (medium)
     if (count >= (unsigned int)this->_capacity) {
-        sub_140f53d80(this, count + (unsigned int)this->_growthSize);
+        NiTArray_SetSize_53d80(this, count + (unsigned int)this->_growthSize);
     }
 
     // Per-thread guard: wait for the global init lock when the TLS counter is behind.
@@ -732,8 +732,8 @@ void NiTObjectArray::ClearSequences() {
     }
 }
 
-// sub_140f53d80  name: NiTArray<NiPointer<NiControllerSequence>,NiTNewInterface<NiPointer<NiControllerSequence> > >::SetSize  // src: FO4_PDB (?SetSize@?$NiTArray@V?$NiPointer@VNiControllerSequence@@@@V?$NiTNewInterface@V?$NiPointer@VNiControllerSequence@@@@@@@@QEAAXI@Z, best candidate within its source file (tools: small pool), confidence: low: score 16.0, 11.2 above the next one)
-void NiTObjectArray::Resize_140f53d80(unsigned int newCount /* src: GUESS (high) */) {
+// sub_140f53d80  name: NiTArray<NiPointer<NiControllerSequence>,NiTNewInterface<NiPointer<NiControllerSequence> > >::SetSize  // src: GUESS (confidence: high) (resizes NiControllerManager's sequenceArray, keeping counted pointers)
+void NiTObjectArray::SetSize(unsigned int newCount /* src: GUESS (high) */) {
     SKD_FN(140f53d80);
     try {
         // +0x10 = logical count, +0x12 = slots in use, +0x14 = live (non-null) slot count
@@ -758,7 +758,7 @@ void NiTObjectArray::Resize_140f53d80(unsigned int newCount /* src: GUESS (high)
         char* oldArr = (char*)this->_data;  // src: GUESS (medium)
         this->_capacity = newCount;
         if (newCount) {
-            *(char**)&this->_data = (char*)sub_140f53810((unsigned short)newCount);
+            *(char**)&this->_data = (char*)NiTNewInterface_NiPointer_NiControllerSequence_Allocate((unsigned short)newCount);
             unsigned short i = 0;  // src: GUESS (medium)
             unsigned short count = this->_freeIdx;  // src: GUESS (medium)
             if (count) {
@@ -807,7 +807,7 @@ NiTObjectArray* NiTObjectArray::DeletingDtor_NiTransformController(unsigned int 
     char* elems = (char*)this->_data;  // src: GUESS (medium)
     if (elems) {
         char* hdr = elems - 8;  // src: GUESS (high)
-        CRT_EHVectorDestructorIterator(elems, 8, *(unsigned long long*)hdr, sub_140f72890);
+        CRT_EHVectorDestructorIterator(elems, 8, *(unsigned long long*)hdr, NiPointer_NiTransformController_dtor);
         operator_delete_array_sized(hdr, 8ULL * *(unsigned long long*)hdr + 8);
     }
     if ((freeFlag & 1) != 0)

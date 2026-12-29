@@ -333,7 +333,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" bool PlayerCamera_QFreeRotationMode(TESCamera* self);  // 1408f8ff0
-extern "C" unsigned char sub_14120eb60(char* a);
+extern "C" unsigned char MovementUtils_CanStrafe(char* a);  // 14120eb60
 extern "C" bool BaseExtraList_HasExtra(char* self, unsigned idx);  // 1401573e0
 extern "C" float PlayerControls_GetLerpGraphValue(PlayerControls* a1, int a2, float a3);  // 1407ae280
 extern "C" char PlayerControls_QIsRunning(void* a1);  // 1407ae080
@@ -585,7 +585,7 @@ void MovementHandlerAgentPlayerControls::UpdateSmallDelta(Struct_1407a3fd0* io /
     float heading = angles[2];  // src: GUESS (low)
     float inX = PlayerControls_pInstance->data.moveInputVec.x;  // src: GUESS (medium)
     float inY = PlayerControls_pInstance->data.moveInputVec.y;  // src: GUESS (medium)
-    if (!sub_14120eb60((char*)params))
+    if (!MovementUtils_CanStrafe((char*)params))
         inX = 0.0f;
 
     if (!((g_pPlayer->boolFlags >> 1) & 1)) {

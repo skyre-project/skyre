@@ -18,7 +18,7 @@ struct Struct_14059dc40_self {
 static_assert(sizeof(Struct_14059dc40_self) == 0x10, "Struct_14059dc40_self layout");
 }
 
-extern "C" unsigned int sub_14059ee10(void* p);
+extern "C" unsigned int SynchronizedQueue_ReclaimRetiredNodes(void* p);  // 14059ee10
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -29,7 +29,7 @@ extern "C" BOOL sub_14059dc40(Struct_14059dc40_self* self /* src: GUESS (medium)
         Struct_14059e680* entry = (Struct_14059e680*)*(char**)((char*)self->unk08 + 0x10 * index + 8);  // src: GUESS (medium)
         if (entry) {
             while (entry->unk18)
-                sub_14059ee10(entry);
+                SynchronizedQueue_ReclaimRetiredNodes(entry);
             operator_delete_sized(entry, 0x28);
         }
     }

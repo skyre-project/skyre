@@ -1,4 +1,4 @@
-// name: NodeTable_FindAndRemoveByKey  // src: GUESS (confidence: low) (walks two linked lists by 64-bit key, unlinks the match, copies its strings into out, frees it under)
+// name: BNETRequestList::Take  // src: GUESS (confidence: medium) (removes the request with this operation id and copies its data out; false when it was cancelled)
 // Find node by key in a1's two lists; unlink it, copy/release its payload, leave the critical section.
 #include "types/NiRefObject.h"
 #include "types/MemoryManager.h"
@@ -81,7 +81,7 @@ static_assert(sizeof(Struct_1405f7950_node) == 0x50, "Struct_1405f7950_node layo
 struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void sub_1405fcc20(void* p, int flag);
+extern "C" void BNETRequester_DeleteRequest(void* p, int flag);  // 1405fcc20
 extern "C" char DAT_141b58020[];
 
 namespace {
@@ -120,7 +120,7 @@ extern "C" bool sub_1405f7950(Struct_1405f7950_table* table /* src: GUESS (low) 
         if (node->unk20) defaultStr = (char*)node->unk20;
         BSString_Set_0d710(out + 8, defaultStr, 0);
         found = true;
-        sub_1405fcc20(node, 1);
+        BNETRequester_DeleteRequest(node, 1);
         --table->unk38;
     } else {
         // second list: entries keyed by the same value

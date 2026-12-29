@@ -39,7 +39,7 @@ extern "C" void DestroyObject_b0010(void* callable);  // 1413b0010: destroys the
 extern "C" void bnet_DeleteObject_0b720(void* callback);  // 14130b720: deletes the callback
 extern "C" void* bnet_SessionQuickCreateRequest_ctor(void* self, msvc::SharedPointer* session, void* parameter, bnet::OwnedPointer* callback);  // 141434be0: the request's constructor; takes the session and the callback over
 extern "C" void bnet_DeleteObject_af8f0(void* request);  // 1413af8f0: deletes the request
-extern "C" void sub_141382d60(const void** steps, bnet::OwnedPointer* step);  // AddStep; takes the step over
+extern "C" void bnet_TaskList_AddTask(const void** steps, bnet::OwnedPointer* step);  // 141382d60: AddStep; takes the step over
 
 namespace {
 __forceinline void Destroy(bnet::OwnedPointer* self) {
@@ -69,14 +69,14 @@ extern "C" Operation* sub_1413afaa0(Operation* self /* src: GUESS (high) */, msv
     owner.object = bnet_SessionQuickCreateRequest_ctor(memory, &requestShare, parameter, &ownCallback);
     owner.deleter = bnet_DeleteObject_af8f0;
     bnet::OwnedPointer step;  // src: GUESS (high)
-    sub_1413e55a0(&step, &owner, nullptr);
+    bnet_MakeHttpTask(&step, &owner, nullptr);
     bnet::OwnedPointer handed = step;  // src: GUESS (high)
     step.object = nullptr;
     step.deleter = nullptr;
     if (bnet::BorrowedSession(&self->session).Get()) {
         bnet::OwnedPointer moved = handed;  // src: GUESS (high)
         handed = {};
-        sub_141382d60(&self->secondVtbl, &moved);
+        bnet_TaskList_AddTask(&self->secondVtbl, &moved);
     }
     Destroy(&handed);
     Destroy(&step);

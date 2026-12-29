@@ -57,7 +57,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" void BSResource_PushDeferredRelease(void* base, void* val, unsigned int count);  // 14050f110
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" unsigned int BSResourceEntry_LoadModel(void* a1, void* a2, void* a3, BSResourceCacheSlot* a4, int a5);  // 14050ebe0
-extern "C" long long sub_14050e210(void* pool, unsigned long long node);
+extern "C" long long BSResource_EntryDB_BGSBttDB_DBTraits_FreeLoadRequest(void* pool, unsigned long long node);  // 14050e210
 
 // Releases one reference on a queue entry whose state word (+0xc) packs the refcount (low 27 bits), a pending bit
 // (0x8000000) and a state (0x70000000, bit 31 = busy). Drops of the last reference either hand the entry to
@@ -133,7 +133,7 @@ extern "C" long long sub_14050ee90(Struct_14050ee90_owner* owner /* src: GUESS (
     BSResourceCacheSlot* payload = (BSResourceCacheSlot*)entry->unk10;  // src: GUESS (medium) payload node
     entry->unk10 = nullptr;
     int done = BSResourceEntry_LoadModel(owner, entry, payload->payload, payload, stateBits);  // src: GUESS (medium) completion result
-    sub_14050e210(&owner->unk168, (unsigned long long)payload);
+    BSResource_EntryDB_BGSBttDB_DBTraits_FreeLoadRequest(&owner->unk168, (unsigned long long)payload);
     if (done) {
         long cur = entry->unk0C;  // src: GUESS (medium) current state word
         for (;;) {

@@ -1,4 +1,4 @@
-// name: hkbGeneratorOutput_ComputeBoneModelSpace  // src: GUESS (confidence: medium) (the model transform of one bone: directly when the mask has it, else from a filled copy of the pose on the stack allocator)
+// name: hkbLodUtils::computeFullPoseModelFromPartialPoseLocal  // src: LE_MAP (matched by reading the code, confidence: high: the model transforms of all bones, from the reference pose where the partial pose has none)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ad8530: TLS-scoped bump allocation with bitmap-gated fast path, then release-and-return.
 #include "types/hkMemoryRouter.h"
@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_140ad8530_result) == 0x30, "Struct_140ad8530_result 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* self, int n0);  // 140aa31a0
 extern "C" void* hkLifoAllocator_slowBlockFree(void* self, void* p, int n);  // 140aa3430
 extern "C" void* hkaSkeletonUtils_transformLocalPoseToModelPose(unsigned int v5, void* p, void* a1, void* a5);  // 140bf1250
-extern "C" void hkbGeneratorOutput_CopyPoseFillMissing(void* a1, int a2, hkaSkeleton* a3, void** a4, void* a5);  // 140ad8720
+extern "C" void hkbLodUtils_initPoseFromPartialPoseLocal(void* a1, int a2, hkaSkeleton* a3, void** a4, void* a5);  // 140ad8720
 extern "C" unsigned int DAT_14325a844;
 
 struct Opaque_140ad8530_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
@@ -53,7 +53,7 @@ extern "C" void* sub_140ad8530(Opaque_140ad8530_a1* a1, int a2, hkaSkeleton* ske
     else
         Value->stack.cur = newCurrent;
 
-    hkbGeneratorOutput_CopyPoseFillMissing(a1, a2, skeleton, a4, current);
+    hkbLodUtils_initPoseFromPartialPoseLocal(a1, a2, skeleton, a4, current);
     hkaSkeletonUtils_transformLocalPoseToModelPose(v5, skeleton->parentIndices.data, current, a5);
 
     hkMemoryRouter* result = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

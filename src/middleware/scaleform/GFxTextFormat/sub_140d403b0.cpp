@@ -10,7 +10,7 @@
 #include "global_names.h"  // global names
 
 extern "C" void** DAT_143275ae0;
-extern "C" void sub_140d4fb80(void*);
+extern "C" void GFxFontHandle_Release(void*);  // 140d4fb80
 extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 
 namespace {
@@ -23,7 +23,7 @@ static __forceinline void ReleaseTagged(unsigned long long tagged /* src: GUESS 
 
 extern "C" void sub_140d403b0(GFxTextFormat* self /* src: GUESS (high) */) {
     long d = -1;  // src: GUESS (medium) -- refcount decrement delta
-    if ((void*)self->pFontHandle) sub_140d4fb80((void*)self->pFontHandle);
+    if ((void*)self->pFontHandle) GFxFontHandle_Release((void*)self->pFontHandle);
     if (((void*)self->pImageDesc)) GRefCountNTSImpl_Release(((void*)self->pImageDesc));
     ReleaseTagged((unsigned long long)((self->Url_pData)), d);
     ReleaseTagged(self->FontList_pData, d);

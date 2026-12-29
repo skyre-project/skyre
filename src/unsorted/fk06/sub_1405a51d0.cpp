@@ -10,13 +10,13 @@
 struct InfState;
 struct MemoryManager;
 
-extern "C" long long sub_1401211b0(void* p1, void* p2);
+extern "C" long long MemoryManager_Reallocate(void* p1, void* p2);  // 1401211b0
 extern "C" void MemoryManager_Free_21210(void* p);  // 140121210
 extern "C" int ValidatePNGSignature(char* a1);  // 1405a0e20
 extern "C" int stbi_create_png_image_a1910(void* a1, void* raw_data, unsigned int raw_len, int out_n, int depth, int color, int interlace);  // 1405a1910
 extern "C" unsigned int ReadBigEndianUInt16(char* a1);  // 1405a3060
 extern "C" int sub_1405a60a0(InfState* a, int parse_header);
-extern "C" long long sub_1405a7260(char* a1);
+extern "C" long long stbi_refill_buffer_a7260(char* a1);  // 1405a7260
 extern "C" void BufferedStream_Skip_a72d0(char* a1, int n);  // 1405a72d0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 
@@ -78,7 +78,7 @@ __forceinline unsigned char get8(StbiContext* s) {
     if (s->img_buffer < s->img_buffer_end)
         return *s->img_buffer++;
     if (s->read_from_callbacks) {
-        sub_1405a7260((char*)s);
+        stbi_refill_buffer_a7260((char*)s);
         return *s->img_buffer++;
     }
     return 0;
@@ -262,7 +262,7 @@ extern "C" int sub_1405a51d0(StbiPng* z, int scan, int req_comp) {
                     idata_limit = c.length > 4096 ? c.length : 4096;
                 while (ioff + c.length > idata_limit)
                     idata_limit *= 2;
-                p = (unsigned char*)sub_1401211b0(z->idata, (void*)(uintptr_t)idata_limit);
+                p = (unsigned char*)MemoryManager_Reallocate(z->idata, (void*)(uintptr_t)idata_limit);
                 if (p == nullptr)
                     return err("outofmem");
                 z->idata = p;

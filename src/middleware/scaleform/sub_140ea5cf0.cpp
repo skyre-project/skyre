@@ -1,4 +1,4 @@
-// name: libScePad::SendControlReport_140ea5cf0  // src: GUESS (confidence: low) (writes report 14, E2 or 8 with HidD_SetFeature)
+// name: scePad_SendControlReport  // src: GUESS (confidence: medium) (reads the device's HID capabilities and sends an on or off report)
 // Switches a function of the pad on or off with a feature report. Pads that are connected by radio need a larger report with a checksum.
 #include <windows.h>
 #include "sce_pad_devices.h"

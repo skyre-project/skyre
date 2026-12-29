@@ -1,4 +1,4 @@
-// name: MemoryStream_ReadHeader12  // src: GUESS (confidence: low) (copies three dwords from a memory cursor, byte-swaps if flag +0x19 set, advances 12 bytes)
+// name: TESFileChunkBuffer::ReadPoint3  // src: GUESS (confidence: medium) (bounds checked read of three dwords with byte swap from a TESFileChunkBuffer; fills positions and rotations)
 // sub_1401cec70 -- stream reader: read a 12-byte (three dword) header from the in-memory stream at cursor
 #include <stdlib.h>
 

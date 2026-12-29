@@ -197,7 +197,7 @@ extern "C" int* sub_14125b580(int* a1, char* a2);
 extern "C" void BSPlatform_BSUserContent_Reset_75330(char* a1);  // 141275330
 extern "C" void BSPlatform_ContentTable_SetEntry(void* a1, Rec* a2, void* a3, const char* a4, Arr* a5);  // 141277cd0
 extern "C" void CopyTrimmedText_7b1e0(char* Source, BSStr* a2);  // 14127b1e0
-extern "C" unsigned int sub_1412b4530(uint64_t a1);
+extern "C" unsigned int BSPlatform_GetPlatformFlag(uint64_t a1);  // 1412b4530
 extern "C" void** BSTSmartPointer_assign_MakeShared(void** a1, long long a2);  // 1412ea760
 
 namespace {
@@ -315,7 +315,7 @@ extern "C" void sub_141279fa0(Struct_141279fa0_a1* target /* src: GUESS (low) */
     if (categoryCursor != p888_end) {
         Arr* arr168 = (Arr*)&targetCopy->unk168;
         do {
-            unsigned int val = sub_1412b4530(*categoryCursor);
+            unsigned int val = BSPlatform_GetPlatformFlag(*categoryCursor);
             unsigned int sz = arr168->size;
             unsigned int* cur = sz ? (unsigned int*)arr168->data : nullptr;
             for (;;) {

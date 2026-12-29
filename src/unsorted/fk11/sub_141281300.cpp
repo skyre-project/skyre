@@ -1,4 +1,4 @@
-// name: bnet::Mods::SearchPlayerContentRequest::SearchPlayerContentRequest  // src: GUESS (confidence: low) (zeroes a large block of fields with barriers and returns `this`; the caller is the SearchPlayerConte)
+// name: bnet::Mods::SearchParams::SearchParams  // src: GUESS (confidence: medium) (empties all optional search parameters of the 0x680 object that ~SearchParams destroys)
 // sub_141281300: field initializer (constructor)
 #include <stdint.h>
 #include <intrin.h>

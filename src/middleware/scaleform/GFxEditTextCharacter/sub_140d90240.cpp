@@ -40,7 +40,7 @@ extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
 extern "C" int G_towlower(unsigned short a1);  // 140cfc3e0
 extern "C" int G_towupper(unsigned short a1);  // 140cfc470
 extern "C" uint64_t crt_wcslen(const unsigned short* a1);  // 140cfc570
-extern "C" GlyphIter* sub_140d92710(void* a1, GlyphIter* out, int64_t ch);
+extern "C" GlyphIter* GRangeDataArray_GetIteratorAt(void* a1, GlyphIter* out, int64_t ch);  // 140d92710
 extern "C" bool sub_140d94d30(GFxEditTextCharacter* a1);
 extern "C" bool GFxEditTextCharacter_IsSelectable(void* a1);  // 140d94d60
 extern "C" char* GFxEditTextCharacter_NotifyChanged(GFxEditTextCharacter* a1);  // 140d95550
@@ -109,7 +109,7 @@ extern "C" void sub_140d90240(GFxEditTextCharacter* self /* src: GUESS (high) */
                     goto insert_char;
 
                 GlyphIter it1;  // src: GUESS (low)
-                GlyphIter* r1 = sub_140d92710(fontCheck, &it1, glyph);  // src: GUESS (low)
+                GlyphIter* r1 = GRangeDataArray_GetIteratorAt(fontCheck, &it1, glyph);  // src: GUESS (low)
                 if (r1->index >= 0 && (uint64_t)r1->index < r1->container->unk08)
                     goto insert_char;
 
@@ -121,7 +121,7 @@ extern "C" void sub_140d90240(GFxEditTextCharacter* self /* src: GUESS (high) */
                 glyph = lower;
 
                 GlyphIter it2;  // src: GUESS (low)
-                GlyphIter* r2 = sub_140d92710(self->unk1A0, &it2, glyph);  // src: GUESS (low)
+                GlyphIter* r2 = GRangeDataArray_GetIteratorAt(self->unk1A0, &it2, glyph);  // src: GUESS (low)
                 if (r2->index >= 0 && (uint64_t)r2->index < r2->container->unk08) {
                 insert_char:
                     ++inserted;

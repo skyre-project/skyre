@@ -1,4 +1,4 @@
-// name: NiTransform_ScaleVectors  // src: GUESS (confidence: low) (multiplies two 16-byte vectors at +0x30/+0x40 by one scalar, skipping when scale is 1.0)
+// name: hkBallAndSocketConstraintCinfo::ApplyScale  // src: GUESS (confidence: high) (multiplies both pivots of ball-and-socket constraint data by a float; called for that constraint type)
 // sub_1410b5ab0: scales two __m128 vectors at +0x30 and +0x40 of a2 by a1 if a1 != 1.0f
 #include <intrin.h>
 

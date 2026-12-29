@@ -453,7 +453,7 @@ extern "C" unsigned int AIProcess_ClearTarget(char* a);  // 1406e97b0
 extern "C" void AIProcess_SetTargetActivated(char* self, char on);  // 1406ea920
 extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* p1, Actor* p2, long long p3, long long p4);  // 1406f5520
 extern "C" bool PlayerCharacter_IsSleepingorResting(char* a);  // 140741350
-extern "C" void sub_140741580(char* a);
+extern "C" void PlayerCharacter_InterruptSleep(char* a);  // 140741580
 extern "C" float DAT_141820e34;
 extern "C" float DAT_1420a0280;
 extern "C" char* DAT_143230778;
@@ -1654,7 +1654,7 @@ unsigned char AIProcess::SetupPathFinding(Actor* obj, void* a, TESObjectCELL* b,
 // Reconstruct sub_1406eb9f0: populates target items from an inventory container or runs a spatial cell search.
 void AIProcess::BuildMultiTargetObjectList(Actor* actor /* src: GUESS (medium) */, TESObjectREFR* container /* src: GUESS (medium) */, int itemType /* src: GUESS (medium) */) {
     SKD_FN(1406eb9f0);
-    if (container && container->GetCalcLevel()) {
+    if (container && container->GetContainer()) {
         InventoryChanges* inv = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)container);  // src: GUESS (medium) inventory container of container
         if (inv) {
             if (itemType == 0xB || (itemType > 0xF && (itemType <= 0x11 || (unsigned int)(itemType - 0x13) <= 1))) {
@@ -2012,7 +2012,7 @@ char AIProcess::ProcessActivateOneHour(Actor* actor /* src: GUESS (medium) */) {
             bool cond = PlayerCharacter_IsSleepingorResting(player);
             player = g_pPlayer;
             if (cond && (((Struct_1406f13b0_player*)player)->unkBE8 & 2) == 0) {
-                sub_140741580(player);
+                PlayerCharacter_InterruptSleep(player);
                 this->AddToProcedureIndexRunning(actor, -2);
                 return 0;
             }
@@ -2108,7 +2108,7 @@ char AIProcess::ProcessActivateOneHour(Actor* actor /* src: GUESS (medium) */) {
         bool cond = PlayerCharacter_IsSleepingorResting(player);
         player = g_pPlayer;
         if (cond && (((Struct_1406f13b0_player*)player)->unkBE8 & 2) == 0) {
-            sub_140741580(player);
+            PlayerCharacter_InterruptSleep(player);
             this->AddToProcedureIndexRunning(actor, -2);
             return 0;
         }
@@ -2125,7 +2125,7 @@ char AIProcess::ProcessActivateOneHour(Actor* actor /* src: GUESS (medium) */) {
     if ((char*)middleTarget == player && PlayerCharacter_IsSleepingorResting(player)) {
         player = g_pPlayer;
         if ((((Struct_1406f13b0_player*)player)->unkBE8 & 2) == 0) {
-            sub_140741580(player);
+            PlayerCharacter_InterruptSleep(player);
             this->AddToProcedureIndexRunning(actor, -1);
             return 0;
         }

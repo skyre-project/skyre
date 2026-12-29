@@ -81,9 +81,9 @@ extern "C" void* GetPlatformName_d2850(uint64_t a1);  // 1413d2850
 extern "C" void* GetReportReasonString(uint64_t a1);  // 1413d29c0
 extern "C" void* GetSourceTypeName(uint64_t a1);  // 1413d2a80
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
-extern "C" void* sub_1413d3e40(void* a1);
+extern "C" void* bnet_Request_AddGameSessionHeader(void* a1);  // 1413d3e40
 extern "C" void* bnet_Request_AddNumberHeader(void* a1);  // 1413d3e90
-extern "C" long long sub_1413d3f00(void* a1, SP* a2);
+extern "C" long long bnet_Request_AddPersistentUserIdHeader(void* a1, SP* a2);  // 1413d3f00
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  // 1413d48b0
@@ -180,7 +180,7 @@ extern "C" void* sub_141366b00(Struct_141366b00_a1_2* request /* src: GUESS (med
     }
 
     bnet_Request_AddNumberHeader(request);
-    sub_1413d3e40(request);
+    bnet_Request_AddGameSessionHeader(request);
 
     {
         SP secondSession = {nullptr, nullptr};
@@ -191,7 +191,7 @@ extern "C" void* sub_141366b00(Struct_141366b00_a1_2* request /* src: GUESS (med
         }
         secondSession.ptr = session.ptr;
         secondSession.ctrl = secondCtrl;
-        sub_1413d3f00(request, &secondSession);
+        bnet_Request_AddPersistentUserIdHeader(request, &secondSession);
     }
 
     bnet_Request_AddHeader_d4050(request, "application/json");

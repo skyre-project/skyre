@@ -84,7 +84,7 @@ struct Struct_14051b040_quad {
 static_assert(sizeof(Struct_14051b040_quad) == 0x48, "Struct_14051b040_quad layout");
 }
 extern "C" unsigned BGSBtoDB_Request(long long* dst /* src: GUESS (low) */, char* src /* src: GUESS (low) */, int size /* src: GUESS (low) */, short arg4 /* src: GUESS (low) */, short arg5 /* src: GUESS (low) */);  // 140504da0
-extern "C" void sub_140506dd0(void* a);
+extern "C" void BGSBtoDB_ReleaseEntry(void* a);  // 140506dd0
 extern "C" char* sub_14051c170(char* a);
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" char vtbl_1418e30f8[];
@@ -95,7 +95,7 @@ struct SubItem {
         sub_14051c170((char*)this);
     }
     ~SubItem() {
-        sub_140506dd0(this);
+        BGSBtoDB_ReleaseEntry(this);
     }
 };
 
@@ -294,7 +294,7 @@ namespace {
 struct SlotArray_14051c2e0 {
     BGSQueuedObjectUpgrade* owner;
     ~SlotArray_14051c2e0() {
-        CRT_EHVectorDestructorIterator(&owner->newBlocks[0], 8, 4, sub_140506dd0);  // src: GUESS (low)
+        CRT_EHVectorDestructorIterator(&owner->newBlocks[0], 8, 4, BGSBtoDB_ReleaseEntry);  // src: GUESS (low)
     }
 };
 

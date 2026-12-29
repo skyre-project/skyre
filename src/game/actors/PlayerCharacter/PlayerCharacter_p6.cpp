@@ -93,7 +93,7 @@ extern "C" char DAT_1420aa128[];
 extern "C" char DAT_1420aa140[];
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" char* Actor_GetCharController(char* actor);  // 140675310
-extern "C" char* sub_141066160(char* p);
+extern "C" char* bhkCharacterController_GetSupportBody(char* p);  // 141066160
 extern "C" char* TESObjectCELL_GetbhkWorld(void* cell);  // 1402be9b0
 extern "C" unsigned* Actor_GetCollisionFilter(void* actor, unsigned* out);  // 140690be0
 extern "C" void* hkpAllRayHitTempCollector_ctor(void* collector);  // 1406b9ee0
@@ -106,7 +106,7 @@ extern "C" int hkpEntity_getNumConstraints(char* entity);  // 140b4b270
 extern "C" char* GetIndexedEntryValue(char* entity, int i);  // 140b4b290
 extern "C" float bhkRigidBody_GetInverseMass(void* motion);  // 140b4f4b0
 extern "C" char* NiObjectNET_GetTypedExtraData(void* obj);  // 140fd2f90
-extern "C" char* sub_1403fca90(char* entity);
+extern "C" char* bhkNiCollisionObject_Getbhk(char* entity);  // 1403fca90
 extern "C" float NiAVObject_GetHierarchyMass(char* obj);  // 1404058f0
 extern "C" void bhkRigidBody_SetLinearVelocity(char* body, __m128* v);  // 141058d70
 extern "C" long long TESHavokUtilities_AddVelocity(void* obj, float* v, bool flag);  // 140404e40
@@ -292,7 +292,7 @@ static __forceinline void Body(char* self /* src: GUESS (high) */, char* ref /* 
                     if (c0)
                         obj = c0;
                 }
-                char* p = sub_1403fca90(hk);
+                char* p = bhkNiCollisionObject_Getbhk(hk);
                 if (p)
                     p = *(char**)(p + 0x10);
                 for (; p; p = *(char**)(p + 0x30)) {
@@ -454,7 +454,7 @@ extern "C" void* MagicSystem_GetCannotCastString(int);  // 1401537e0
 extern "C" void SendHUDMessage_ShowHUDMessage(void*, Struct_1401bb0c0*, bool);  // 140991a30
 extern "C" void TutorialMenu_OpenTutorialMenu(int);  // 140987240
 extern "C" void BSPointerHandleManager_GetHandle(void*, TESObjectREFR*);  // 14017e4b0
-extern "C" void* ExtraDataList_GetSeedIndex(void*);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void*);  // 140164c20
 extern "C" void InventoryChanges_MarkCurrentlyWornItems(InventoryChanges*);  // 1402381a0
 namespace {
 struct Node40 {
@@ -559,7 +559,7 @@ extern "C" void AIProcess_SetArrested(void* a, void* b);  // 1406fdd60
 extern "C" Actor* PlayerCharacter_GetActorDoingPlayerCommand(PlayerCharacter* self);  // 14075adf0
 extern "C" void PlayerCharacter_RemoveItemsInJail(PlayerCharacter* a1, char a2);  // 14075f920
 extern "C" void BSTEventSource_Event_SendEvent_6c210(BSTEventSource* src, void* evt);  // 14076c210
-extern "C" char* sub_14076ed90(void);
+extern "C" char* Jailing_GetEventSource(void);  // 14076ed90
 extern "C" unsigned int DAT_1420a8e88;
 extern "C" int DAT_1420a8ea0;
 extern "C" unsigned int DAT_1420b3abc;
@@ -601,7 +601,7 @@ void PlayerCharacter::UpdateMouseSprings() {
                 Struct_140753580_a2* springEntry = (Struct_140753580_a2*)*(char**)(Elems((char*)this)[0] + 0x10);
                 Struct_140753580_hk* rigidBody = (Struct_140753580_hk*)(springEntry ? (char*)springEntry->unk30 : 0);
                 char* bhk2 = rigidBody ? (char*)rigidBody->unk18 : 0;
-                if (sub_141066160((char*)held) == bhk2 && (int)held->supportCount == 1)
+                if (bhkCharacterController_GetSupportBody((char*)held) == bhk2 && (int)held->supportCount == 1)
                     ok = false;
             }
         }
@@ -778,7 +778,7 @@ void PlayerCharacter::RefreshCachedState() {
     (*(void***)((char*)this + 0xbe0))[5] = *(void**)((char*)this + 0x1e8);
     (*(void***)((char*)this + 0xbe0))[4] = *(void**)((char*)this + 0x1f8);
     // sub_140164c20 is TESObjectREFR::GetInventoryOwnerRef, applied to the +0x70 sub-object
-    InventoryChanges* inventoryOwner = (InventoryChanges*)ExtraDataList_GetSeedIndex(&this->extraList);  // src: GUESS (medium) inventory owner ref from +0x70
+    InventoryChanges* inventoryOwner = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&this->extraList);  // src: GUESS (medium) inventory owner ref from +0x70
     if (inventoryOwner) InventoryChanges_MarkCurrentlyWornItems(inventoryOwner);
     (*(void***)((char*)this + 0xbe0))[6] = *(void**)((char*)this + 0xa08);
     (*(void***)((char*)this + 0xbe0))[7] = *(void**)((char*)this + 0xa10);
@@ -807,10 +807,10 @@ bool PlayerCharacter::IsStandingOnFurniture() {
     bool below = false;  // src: GUESS (medium)
     bhkCharacterController* handle = ((bhkCharacterController * (*)(Actor * a)) Actor_GetCharController)((Actor*)ref);  // src: GUESS (low)
     if (handle) {
-        bhkRefObject* holder = ((bhkRefObject * (*)(bhkCharacterController * a)) sub_141066160)(handle);  // src: GUESS (low)
+        bhkRefObject* holder = ((bhkRefObject * (*)(bhkCharacterController * a)) bhkCharacterController_GetSupportBody)(handle);  // src: GUESS (low)
         NiCollisionObject* node;  // src: GUESS (low)
         NiAVObject* sceneObj;  // src: GUESS (low)
-        if (holder && (node = ((NiCollisionObject * (*)(hkpRigidBody * a1)) sub_1403fca90)((hkpRigidBody*)holder->referencedObject)) != 0)
+        if (holder && (node = ((NiCollisionObject * (*)(hkpRigidBody * a1)) bhkNiCollisionObject_Getbhk)((hkpRigidBody*)holder->referencedObject)) != 0)
             sceneObj = node->sceneObject;
         else
             sceneObj = 0;
@@ -920,7 +920,7 @@ void PlayerCharacter::GoToPrison_140759e50(TESFaction* faction, char removeStole
     BGSStoryEventManager* storyEventManager = (BGSStoryEventManager*)BGSStoryEventManager_func();
     storyEventManager->AddEvent_Impl(BGSJailEvent_uiIndex, buffer);
 
-    Source* prisonStaticData = (Source*)sub_14076ed90();
+    Source* prisonStaticData = (Source*)Jailing_GetEventSource();
     int eventPayload;
     BSTEventSource_Event_SendEvent_6c210((BSTEventSource*)prisonStaticData, &eventPayload);
 

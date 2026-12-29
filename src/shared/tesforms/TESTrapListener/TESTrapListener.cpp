@@ -200,7 +200,7 @@ struct M128DU {
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void* ScriptEventSourceHolder_GetSingleton(void);  // 1401da8f0
 extern "C" long long BGSZoneTargetListener_RemoveTargetFromZone_f7620(char* a1, void* a2, int* a3);  // 1403f7620
-extern "C" int sub_140409000(void* self, void* a2);
+extern "C" int BSTEventSource_TESTrapHitEvent_SendEvent(void* self, void* a2);  // 140409000
 namespace {
 
 struct RefPtr {
@@ -246,7 +246,7 @@ extern "C" char DAT_141867ef0[];
 extern "C" char DAT_141867f48[];
 extern "C" char DAT_141867d88[];
 extern "C" char DAT_141823fe8[];
-extern "C" void sub_1403f67b0(void*);
+extern "C" void BSTList_NiPointer_bhkEntity_BSTListHeapAllocator_dtor(void*);  // 1403f67b0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_141867e40[];
 extern "C" void ZoneEntry_ctor(void* self, int* p, void* a3);  // 1403f6cd0
@@ -558,7 +558,7 @@ bool TESTrapListener::ContactPointRemovedCallback(Struct_140408200* collisionEve
             xmm_val,
             0,
             0};
-        sub_140409000(&scriptHolder->unkF78, &ev);
+        BSTEventSource_TESTrapHitEvent_SendEvent(&scriptHolder->unkF78, &ev);
     }
     return hit;  // src: GUESS (low)
 }
@@ -580,7 +580,7 @@ TESTrapListener* TESTrapListener::DeletingDtor(unsigned int freeSelf /* src: GUE
     }
     this->unk30 = 0;
     this->__vftable_hkpPhantomListener_ = hkpPhantomListener_vftable;
-    sub_1403f67b0(&this->trackedObjects);
+    BSTList_NiPointer_bhkEntity_BSTListHeapAllocator_dtor(&this->trackedObjects);
     (*(void**)&static_cast<bhkTrapListener&>(*this)) = hkpEntityListener_vftable;
     this->Destruct();
     if (freeSelf & 1)

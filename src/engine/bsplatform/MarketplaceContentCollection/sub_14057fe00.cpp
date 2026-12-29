@@ -25,7 +25,7 @@ extern "C" void sub_14010e7d0(msvc::Vector<msvc::String>* vector, msvc::String* 
 extern "C" msvc::String* std_vector_std_string_Emplace_reallocate_0e7e0(msvc::Vector<msvc::String>* vector, msvc::String* where, const msvc::String* value);  // 14010e7e0: _Emplace_reallocate (copies)
 extern "C" void DestroyStringRange(msvc::String* first, msvc::String* last);  // 14010ea70: destroys a range of strings
 extern "C" void** vector_void_ptr_Emplace_reallocate(msvc::Vector<void*>* vector, void** where, void** value);  // 14011a950: _Emplace_reallocate
-extern "C" void sub_1415bb460(unsigned int event, msvc::Vector<void*>* arguments, unsigned int unk);  // BSPlatform: tells the listeners
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int event, msvc::Vector<void*>* arguments, unsigned int unk);  // 1415bb460: BSPlatform: tells the listeners
 
 namespace {
 template <class T, class Reallocate>
@@ -65,7 +65,7 @@ extern "C" void sub_14057fe00() {
     msvc::Vector<void*> arguments = {};  // src: GUESS (high)
     PushBack<void*>(&arguments, &codes, vector_void_ptr_Emplace_reallocate);
     PushBack<void*>(&arguments, &names, vector_void_ptr_Emplace_reallocate);
-    sub_1415bb460(0x3D, &arguments, 0);
+    BSPlatform_DispatchListenerEvent(0x3D, &arguments, 0);
     arguments.Tidy();
     if (names.first) {
         DestroyStringRange(names.first, names.last);

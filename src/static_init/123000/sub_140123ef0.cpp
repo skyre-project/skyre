@@ -28,8 +28,8 @@ static inline void msvc_free_block(char* p, size_t n) {
 }
 
 extern "C" void* DAT_14369ae40;
-extern "C" void sub_140124040(void);
+extern "C" void std_Tree_clear(void);  // 140124040
 extern "C" void sub_140123ef0(void) {
-    sub_140124040();
+    std_Tree_clear();
     operator_delete_sized(g_pMapNode, 0x48);
 }

@@ -2,7 +2,7 @@
 // Layout: types/Script__CompiledBufferHolder.h
 #include "types/Script__CompiledBufferHolder.h"
 #include "types/Script.h"
-extern "C" void sub_140ce3e00(Script* a1);
+extern "C" void BSTimer_dtor(Script* a1);  // 140ce3e00
 
 // sub_140611120  name: Script::CompiledBufferHolder::~CompiledBufferHolder  // src: GUESS (confidence: medium) (calls Script::ReleaseCompiledBuffer)
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -11,7 +11,7 @@ void Script__CompiledBufferHolder::Destruct_140611120() {
     SKD_FN(140611120);
     Script* script = (Script*)this;
     try {
-        sub_140ce3e00(script);
+        BSTimer_dtor(script);
     } catch (...) {
         throw;
     }

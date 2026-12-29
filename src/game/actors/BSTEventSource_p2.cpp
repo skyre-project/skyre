@@ -48,9 +48,9 @@ static __forceinline unsigned Find_1406c3be0(Arr_1406c3be0* a, unsigned long lon
 }
 }
 
-// sub_1406c3a50  name: BSTEventSource::RemoveDeferredUpdate  // src: GUESS (confidence: low) (takes a recursive lock, erases item from deferred arrays at self+0x18/0x30, and both callers are pos)
+// sub_1406c3a50  name: BSTEventSource::UnregisterSink  // src: GUESS (confidence: high) (removes the sink, or queues it in pendingUnregisters while notifying, and drops a pending register)
 // sub_1406c3a50 - remove an entry from a deferred-update container under its recursive lock
-void BSTEventSource::RemoveDeferredUpdate(unsigned long long item /* src: GUESS (medium) */) {
+void BSTEventSource::UnregisterSink_c3a50(unsigned long long item /* src: GUESS (medium) */) {
     SKD_FN(1406c3a50);
     if (!item) return;
     unsigned long long key = item;  // src: GUESS (low)
@@ -74,9 +74,9 @@ void BSTEventSource::RemoveDeferredUpdate(unsigned long long item /* src: GUESS 
     }
 }
 
-// sub_1406c3be0  name: BSTEventSource::RemoveFromDeferredUpdateList  // src: GUESS (confidence: low) (takes a 64-bit handle, locks self+0x48, removes it from the arrays at +0x0/+0x18 and decrements the )
+// sub_1406c3be0  name: BSTEventSource::UnregisterSink  // src: GUESS (confidence: high) (same shape on the character controller's sinks: removes or queues removal, drops a pending register)
 // sub_1406c3be0 - remove an entry from a deferred-update container under its recursive lock
-void BSTEventSource::RemoveFromDeferredUpdateList(unsigned long long item /* src: GUESS (medium) (handle to remove) */) {
+void BSTEventSource::UnregisterSink_c3be0(unsigned long long item /* src: GUESS (medium) (handle to remove) */) {
     SKD_FN(1406c3be0);
     if (!item) return;
     unsigned long long key = item;  // src: GUESS (low) (copy of handle passed by address)

@@ -1,4 +1,4 @@
-// name: std::swap<bnet::Account::ExternalAccount>  // src: GUESS (confidence: low) (move-constructs a pair of SSO strings {data,cursor,capEnd,len,inline[]} (first at +0, second at +0x48): each target is initialised empty)
+// name: bnet::Account::ExternalAccount::operator=  // src: GUESS (confidence: high) (moves both texts over; swap, heap and insertion sort of the account records assign with it)
 // flags: -Ot -EHs
 // sub_1413c24f0: move-constructs a pair of SSO strings {data,cursor,capEnd,len,inline[]}
 // (first at +0, second at +0x48): each target is initialised empty, then takes over the source's

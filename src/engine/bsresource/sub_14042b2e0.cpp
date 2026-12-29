@@ -11,8 +11,8 @@ struct Struct_14042b2e0_C_c_d {
 static_assert(sizeof(Struct_14042b2e0_C_c_d) == 0x14, "Struct_14042b2e0_C_c_d layout");
 }
 
-extern "C" void sub_14042c4a0(void*, unsigned char);
-extern "C" void sub_14042c550(void*, unsigned char);
+extern "C" void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear(void*, unsigned char);  // 14042c4a0
+extern "C" void BSTArray_FffTriStatMorphS_BSTArrayHeapAllocator_Clear(void*, unsigned char);  // 14042c550
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
@@ -20,7 +20,7 @@ namespace {
 struct M0 {
     char d[0x18];
     ~M0() {
-        sub_14042c4a0(this, 1);
+        BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear(this, 1);
         BSTArrayBase_dtor_e0ca0(d + 0x10);
         BSTArrayHeapAllocator_dtor(this);
     }
@@ -28,7 +28,7 @@ struct M0 {
 struct M18 {
     char d[0x18];
     ~M18() {
-        sub_14042c550(this, 1);
+        BSTArray_FffTriStatMorphS_BSTArrayHeapAllocator_Clear(this, 1);
         BSTArrayBase_dtor_e0ca0(d + 0x10);
         BSTArrayHeapAllocator_dtor(this);
     }
@@ -49,8 +49,8 @@ struct C {
     M18 b;
     M30 c;
     ~C() {
-        sub_14042c4a0(&a, 1);
-        sub_14042c550(&b, 1);
+        BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear(&a, 1);
+        BSTArray_FffTriStatMorphS_BSTArrayHeapAllocator_Clear(&b, 1);
         if (*(long long*)c.d != 0) {
             BSTArrayHeapAllocator_Deallocate(&c);
             ((Struct_14042b2e0_C_c_d*)c.d)->unk10 = 0;

@@ -41,14 +41,14 @@ __forceinline bool IsAttached(TESObjectCELL* cell /* src: GUESS (high) */) {
 }
 }
 
-// sub_1402e8660  name: TESObjectREFR::GetCalcLevel  // src: FO4_PDB (?GetCalcLevel@TESObjectREFR@@QEBAFXZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.8, 2.2 above the next one)
-// sub_1402e8660: get TESFullName subobject from base form at +0x40 (Book +0x30, NPC +0x88)
-TESContainer* TESObjectREFR::GetCalcLevel() {
+// sub_1402e8660  name: TESObjectREFR::GetContainer  // src: GUESS (confidence: high) (the TESContainer part of the base form: of a container 0x1C or an actor 0x2B)
+// sub_1402e8660: the TESContainer part of the base form (container +0x30, NPC +0x88)
+TESContainer* TESObjectREFR::GetContainer() {
     SKD_FN(1402e8660);
     TESBoundObject* base = this->data.objectReference;  // src: GUESS (medium)
     if (base) {
         uint8_t formType = base->formType;
-        // form type 0x1C = Book, 0x2B = NPC; each stores its name subobject at a different offset
+        // form type 0x1C = container, 0x2B = NPC; each has its TESContainer at a different offset
         if (formType == 0x1C)
             return (TESContainer*)((Struct_1402e8660_base*)base)->unk30;
         if (formType == 0x2B)

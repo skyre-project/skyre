@@ -84,7 +84,7 @@ struct RefObj;
 extern "C" long RefCountImpl_AddRef(void* self);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" long long GHashSet_Add_e6a70(void* a1, void* a2, void* a3, unsigned long long a4);  // 140de6a70
-extern "C" void sub_140deb080(void* a1, void* a2, long long a3);
+extern "C" void GArrayDataBase_GFxAmpMovieFunctionStats_FuncStats_Reserve(void* a1, void* a2, long long a3);  // 140deb080
 
 extern "C" void sub_140e5be70(Struct_140e5be70_dst* dst /* src: GUESS (medium) */, Struct_140e5be70_src* src /* src: GUESS (medium) */) {
     u64 skipCount = 0;  // src: GUESS (low)
@@ -116,11 +116,11 @@ extern "C" void sub_140e5be70(Struct_140e5be70_dst* dst /* src: GUESS (medium) *
             if (oldCount + 1 >= oldCount) {
                 if (newCount >= dstCap) {
                     long long newCap = newCount + (newCount >> 2);  // src: GUESS (low)
-                    sub_140deb080(&dst->unk10, &dst->unk10, newCap);
+                    GArrayDataBase_GFxAmpMovieFunctionStats_FuncStats_Reserve(&dst->unk10, &dst->unk10, newCap);
                 }
             } else if (newCount < (dstCap >> 1)) {
                 long long newCap = oldCount + 1;  // src: GUESS (low)
-                sub_140deb080(&dst->unk10, &dst->unk10, newCap);
+                GArrayDataBase_GFxAmpMovieFunctionStats_FuncStats_Reserve(&dst->unk10, &dst->unk10, newCap);
             }
             long long dstData = dst->unk10;  // src: GUESS (medium)
             dst->unk18 = newCount;

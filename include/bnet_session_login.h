@@ -32,7 +32,7 @@ struct LoginAnswerFunction {
 
 extern "C" void* StepsOperation_ctor(bnet::LoginOperation* self, msvc::SharedPointer* session, bnet::SessionService* service, bnet::TaskList* const* list,
                                bnet::OwnedPointer* callback, bool hasExtraStep);  // the base class's constructor
-extern "C" void sub_141382d60(const void** task, bnet::OwnedPointer* step);          // hands a step to the operation's queue; takes it over
+extern "C" void bnet_TaskList_AddTask(const void** task, bnet::OwnedPointer* step);  // 141382d60: hands a step to the operation's queue; takes it over
 extern "C" void bnet_DeleteObject_0b720(void* callback);  // 14130b720: deletes the callback
 extern "C" void* bnet_AsyncOperationProxy_ctor_ed4b0(bnet::user_request::Operation* result, const void* async);  // 1412ed4b0: the caller's view of the operation
 extern "C" const char vtbl_141ae91c0[];
@@ -79,14 +79,14 @@ __forceinline void SendLoginRequest(LoginOperation* self, const void* functionVt
     request.object = construct(DAT_143356368(kLoginRequestSize), &callback);
     request.deleter = deleteRequest;
     TemporaryPointer made;
-    OwnedPointer* const source = sub_1413e55a0(&made, &request, nullptr);
+    OwnedPointer* const source = bnet_MakeHttpTask(&made, &request, nullptr);
     TemporaryPointer step;
     *(OwnedPointer*)&step = *source;
     *source = {};
     if (BorrowedSession(&self->shared).Get()) {
         OwnedPointer handed = step;
         *(OwnedPointer*)&step = {};
-        sub_141382d60(&self->taskVtbl, &handed);
+        bnet_TaskList_AddTask(&self->taskVtbl, &handed);
     }
 }
 

@@ -84,7 +84,7 @@ extern "C" void* BSPlatform_ContentId_ctor_5ac80(ContentKey* self);  // 14125ac8
 extern "C" void BSPlatform_ContentId_dtor(ContentKey* self);  // 14125ad10: ~ContentKey
 extern "C" ContentKey* BSPlatform_ContentId_ContentId_Copy(ContentKey* destination, const ContentKey* source);  // 140584b00: ContentKey(const ContentKey&)
 extern "C" bool ContentIdVector_GetFirst(CommandArguments* arguments, ContentKey* key);  // 140588f30: the key out of the first argument; false: none
-extern "C" ContentEntry* sub_1405869a0(ContentKey* key);  // the entry of a key, or null
+extern "C" ContentEntry* FindMarketplaceContent(ContentKey* key);  // 1405869a0: the entry of a key, or null
 extern "C" void MarketplaceMenu_ShowError(void* menu, unsigned state);  // 14057f5d0
 extern "C" long long BNETRequester_StartRequest_f4380(bethesda::Requester* self, unsigned requestId, const char* name, const void* request);  // 1405f4380
 extern "C" long long BNETRequester_StartRequest_f4ee0(bethesda::Requester* self, unsigned requestId, const char* name, bool flag);  // 1405f4ee0
@@ -102,14 +102,14 @@ extern "C" void sub_1405aba40();
 extern "C" void sub_1405abe20(unsigned char a, unsigned char b);
 extern "C" void sub_1405ac260(unsigned char flag);
 extern "C" void std_vector_T_ctor_acd00(msvc::Vector<void*>* out, const CommandArguments* source);  // 1405acd00: vector(const vector&)
-extern "C" void sub_1405ae7b0(BSTArray<ListedContent>* contents, BSTArray<ContentKey>* pending);
+extern "C" void CollectEnabledContent(BSTArray<ListedContent>* contents, BSTArray<ContentKey>* pending);  // 1405ae7b0
 extern "C" void sub_1405aeaf0(BSTArray<ContentKey>* pending, Function* onDone);
 extern "C" bool sub_1405aed00(ContentKey* key);  // takes the key by value
 extern "C" bool NamedEntry_GetFlag0x8C(ContentKey* key);  // 1405891d0
 extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(ContentKey* key);  // 14125b1d0: takes the key by value
-extern "C" void sub_140604800(Function* callback);
+extern "C" void QueryCreationClubEntitlements(Function* callback);  // 140604800
 extern "C" long long BSPlatform_BSBethesdaPlatform_DeleteCollection(BethesdaPlatform* self, ContentKey* key, Function* onResult);  // 141256b10: DeleteCollection
-extern "C" void sub_1415bb460(unsigned event, msvc::Vector<unsigned long long>* arguments, unsigned unk);  // tells the listeners
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned event, msvc::Vector<unsigned long long>* arguments, unsigned unk);  // 1415bb460: tells the listeners
 extern "C" void vector_void_ptr_Emplace_reallocate(msvc::Vector<unsigned long long>* vector, unsigned long long* where, unsigned long long* value);  // 14011a950
 extern "C" void BSTArrayHeapAllocator_ctor(void* allocator);  // 140ce0cb0: BSTArrayHeapAllocator()
 extern "C" void BSTArrayBase_ctor(unsigned int* size);  // 140ce0970: BSTArrayBase()
@@ -175,7 +175,7 @@ __forceinline long long StartEntryRequest(ContentKey& key, unsigned requestId, l
     bool notFlagged = false;
     {
         ContentKey copy(key);
-        ContentEntry* entry = sub_1405869a0(&copy);
+        ContentEntry* entry = FindMarketplaceContent(&copy);
         if (entry)
             notFlagged = !entry->vtbl->IsFlag10(entry);
     }
@@ -268,7 +268,7 @@ extern "C" bool sub_1405a77b0(unsigned int command /* src: GUESS (high) */, Comm
     case 0x1A: {
         sub_1405abe20(0, 0);
         msvc::Vector<unsigned long long> values = {};
-        sub_1415bb460(0x15, &values, 0);
+        BSPlatform_DispatchListenerEvent(0x15, &values, 0);
         if (values.first)
             values.FreeBlock();
         return true;
@@ -278,7 +278,7 @@ extern "C" bool sub_1405a77b0(unsigned int command /* src: GUESS (high) */, Comm
         if (!ContentIdVector_GetFirst(arguments, &key))
             return true;
         operation = bethesda::kNoOperation;
-        ContentEntry* entry = sub_1405869a0(&key);
+        ContentEntry* entry = FindMarketplaceContent(&key);
         if (entry && entry->vtbl->CanRequest(entry)) {
             ContentKey copy(entry->key);
             const char* text40 = TextOf(entry->text40.text);
@@ -296,7 +296,7 @@ extern "C" bool sub_1405a77b0(unsigned int command /* src: GUESS (high) */, Comm
         callback.storage[2] = values.last;
         callback.storage[3] = values.endOfBlock;
         callback.impl = &callback;
-        sub_140604800(&callback);
+        QueryCreationClubEntitlements(&callback);
         return true;
     }
     case 0x3F: {
@@ -316,7 +316,7 @@ extern "C" bool sub_1405a77b0(unsigned int command /* src: GUESS (high) */, Comm
     case 0x44: {
         alignas(16) ContentArray<ListedContent> contents;
         ContentArray<ContentKey> pending;
-        sub_1405ae7b0(&contents, &pending);
+        CollectEnabledContent(&contents, &pending);
         if (pending.size) {
             Function onDone;
             onDone.storage[0] = vtbl_1418f37e0;
@@ -379,7 +379,7 @@ extern "C" bool sub_1405a77b0(unsigned int command /* src: GUESS (high) */, Comm
         msvc::Vector<unsigned long long> values = {};
         PushBack(values, &total);
         PushBack(values, &available);
-        sub_1415bb460(0x41, &values, 0);
+        BSPlatform_DispatchListenerEvent(0x41, &values, 0);
         if (values.first)
             values.FreeBlock();
         return true;

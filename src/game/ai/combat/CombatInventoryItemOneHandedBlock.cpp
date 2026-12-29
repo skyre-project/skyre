@@ -32,7 +32,7 @@ extern "C" char DAT_141947728[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int CombatController_IsFleeing(void* a);  // 140561300
 extern "C" void* BGSEquipSlot_GetRightHandSlot();  // 14038fa40
-extern "C" unsigned int sub_140825340(void* a, BGSEquipSlot* b);
+extern "C" unsigned int CombatInventory_GetSlot(void* a, BGSEquipSlot* b);  // 140825340
 extern "C" CombatInventoryItem* CombatEquipment_GetItem(void* p, unsigned int v);  // 140823510
 extern "C" int DAT_143254414;
 extern "C" unsigned DAT_143254410;
@@ -97,7 +97,7 @@ unsigned int CombatInventoryItemOneHandedBlock::CheckShouldEquip(Struct_14082e1e
     if (CombatController_IsFleeing(context))
         return (unsigned int)(bool)(false);
     BGSEquipSlot* dispatchCtx = (BGSEquipSlot*)(BGSEquipSlot_GetRightHandSlot());  // src: GUESS (low)
-    int dispatchKey = sub_140825340(context->unk10, dispatchCtx);  // src: GUESS (low)
+    int dispatchKey = CombatInventory_GetSlot(context->unk10, dispatchCtx);  // src: GUESS (low)
     CombatInventoryItem* dispatchItem = CombatEquipment_GetItem(((Struct_14082e1e0_unk10*)context->unk10)->unk148, dispatchKey);  // src: GUESS (medium)
     if (!dispatchItem)
         return (unsigned int)(bool)(false);

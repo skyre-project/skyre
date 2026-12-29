@@ -47,5 +47,5 @@ struct Crime {
     SKD_METHOD int CalculateValueofStolenItem();        // sub_1407b7de0
     SKD_METHOD void Destruct_1407b6e80();               // sub_1407b6e80
     SKD_METHOD void RemoveActorKnowList(int* key /* src: GUESS (medium) */); // sub_1407b72f0
-    SKD_METHOD bool IsCrimeViolent();                   // sub_1407b7810
+    SKD_METHOD bool IsCrimeViolent_b7810();                   // sub_1407b7810
 };

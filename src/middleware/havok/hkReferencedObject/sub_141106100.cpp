@@ -171,7 +171,7 @@ constexpr unsigned long long kStringOwnedFlag = 1;  // src: HAVOK_SDK (hkStringP
 extern "C" Struct_141106100_builtinTypes* DAT_143260f70;
 extern "C" char DAT_143260400[];  // the class of hkbStateMachineInternalState
 
-extern "C" Character* sub_141104fb0(Client* client, unsigned long long id);  // finds a character by id
+extern "C" Character* hkbBehaviorClient_getCharacterStateById(Client* client, unsigned long long id);  // 141104fb0: finds a character by id
 extern "C" unsigned long long* hkStringPtr_ctor_a7740(unsigned long long* self, const unsigned long long* other);  // 140aa7740: hkStringPtr copy constructor
 extern "C" void hkStringPtr_dtor(unsigned long long* self);  // 140aa77d0: hkStringPtr::~hkStringPtr
 extern "C" int hkString_strCmp(const char* left, const char* right);  // 140aa58f0: hkString::strCmp
@@ -349,7 +349,7 @@ __forceinline void CopyInfos(Struct_141106100_infoArray& to, const Struct_141106
 }  // namespace
 
 extern "C" void sub_141106100(Client* client /* src: GUESS (high) */, const Command* command /* src: GUESS (high) */) {
-    Character* character = sub_141104fb0(client, command->characterId);
+    Character* character = hkbBehaviorClient_getCharacterStateById(client, command->characterId);
     if (!character)
         return;
 

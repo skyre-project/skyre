@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1415e7f10_a2) == 0x190, "Struct_1415e7f10_a2 layout"
 }
 
 extern "C" void UIListMenu_SetSelectedIndex(UI_Dialog* a1, int a2);  // 141607460
-extern "C" unsigned long long sub_141609bc0(UIButtonControl* a1);
+extern "C" unsigned long long UI_button2_Activate(UIButtonControl* a1);  // 141609bc0
 
 extern "C" void sub_1415e7f10(UI_DialogYesNo* dialog /* src: GUESS (medium) */, Struct_1415e7f10_a2* input /* src: GUESS (medium) */) {
     unsigned char enter = input->unk18C;
@@ -35,7 +35,7 @@ extern "C" void sub_1415e7f10(UI_DialogYesNo* dialog /* src: GUESS (medium) */, 
             if ((uintptr_t)idx < (uintptr_t)(end - begin)) {
                 UIButtonControl* item = (UIButtonControl*)begin[idx];
                 if (item) {
-                    sub_141609bc0(item);
+                    UI_button2_Activate(item);
                 }
             }
         }

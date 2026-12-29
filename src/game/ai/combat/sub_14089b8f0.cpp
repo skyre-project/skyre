@@ -50,7 +50,7 @@ struct Struct_14089b8f0_srcObj {
 static_assert(sizeof(Struct_14089b8f0_srcObj) == 0x30, "Struct_14089b8f0_srcObj layout");
 }
 extern "C" void EmptyFunction_9e360(void*, void*);  // 14089e360
-extern "C" long long sub_14089c090(void* a, void* b);
+extern "C" long long BSTHashMapBase_ForEach(void* a, void* b);  // 14089c090
 
 extern "C" __int64 sub_14089b8f0(__int64 dst /* src: GUESS (medium) */, __int64 src /* src: GUESS (medium) */) {
     s64 result;
@@ -78,7 +78,7 @@ extern "C" __int64 sub_14089b8f0(__int64 dst /* src: GUESS (medium) */, __int64 
         srcObj->unk10 = remaining;
         srcObj->unk14 = remaining;
         Struct_14089b8f0_src* srcArg = (Struct_14089b8f0_src*)src;  // src: GUESS (medium)
-        return sub_14089c090((void*)dst, &srcArg);
+        return BSTHashMapBase_ForEach((void*)dst, &srcArg);
     }
     return result;
 }

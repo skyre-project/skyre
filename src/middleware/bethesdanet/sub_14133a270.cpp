@@ -25,7 +25,7 @@ extern "C" bool BSPlatform_BSAsyncRequestMap_Remove(unsigned long long operation
 extern "C" BNetResult BSPlatform_GetBNetResultFromError(long long error);  // 1412b4840
 extern "C" ContentList* BSUserContentCollection_ctor_74f70(ContentList* self);  // 141274f70: constructor
 extern "C" void BSPlatform_BSUserCollection_assign(ContentList* self, const Collection* collection);  // 1412755e0: takes over the library's values
-extern "C" void sub_141275170(ContentList* self);  // destructor
+extern "C" void BSPlatform_BSUserContentCollection_dtor(ContentList* self);  // 141275170: destructor
 
 static __forceinline void Finish(AsyncRequest* request, BNetResult result, unsigned long long operation, const Collection* collection) {
     ContentList contents;
@@ -36,7 +36,7 @@ static __forceinline void Finish(AsyncRequest* request, BNetResult result, unsig
         using Call = void(msvc::FunctionImplementation * self, BNetResult*, unsigned long long*, ContentList*);
         ((Call*)callable->vtbl->doCall)(callable, &result, &operation, &contents);
     }
-    sub_141275170(&contents);
+    BSPlatform_BSUserContentCollection_dtor(&contents);
 }
 
 extern "C" void sub_14133a270(void* self, Params* params) {

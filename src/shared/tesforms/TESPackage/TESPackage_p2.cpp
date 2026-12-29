@@ -135,7 +135,7 @@ extern "C" void* SwapEndianU32(void* v);  // 1404a5650
 extern "C" void* PackageSchedule_ctor(void* obj, void* v);  // 1404a5680
 extern "C" void sub_1404a5700(char* list, void* obj);
 extern "C" void PackageSchedule_dtor(void* obj);  // 1404a56c0
-extern "C" void* sub_1404a57e0(void* v);
+extern "C" void* PACK_TARG_FILE_Endian(void* v);  // 1404a57e0
 extern "C" void* ByteSwapWordPair(void* v);  // 1404a5800
 extern "C" void* PackageTarget_ctor(void* mem);  // 1404a5820
 extern "C" void* TESPackage_CopyPackageTarget(void* obj, void* v);  // 1404a5840
@@ -481,9 +481,9 @@ bool TESPackage::Load(TESFile* mod) {
                 D16 v;
                 v.a = 0;
                 v.b = 0;
-                if (isBE((char*)mod) && mod->actualChunkSize < 0x10u) sub_1404a57e0(&v);
+                if (isBE((char*)mod) && mod->actualChunkSize < 0x10u) PACK_TARG_FILE_Endian(&v);
                 mod->ReadData(&v, 0x10);
-                if (isBE((char*)mod)) sub_1404a57e0(&v);
+                if (isBE((char*)mod)) PACK_TARG_FILE_Endian(&v);
                 if (this->packData.packType == 0x10) {
                     Struct_1404989d0_d* d = (Struct_1404989d0_d*)this->data;
                     void* old = d->unk08;
@@ -540,9 +540,9 @@ bool TESPackage::Load(TESFile* mod) {
                 D16 v;
                 v.a = 0;
                 v.b = 0;
-                if (isBE((char*)mod) && mod->actualChunkSize < 0x10u) sub_1404a57e0(&v);
+                if (isBE((char*)mod) && mod->actualChunkSize < 0x10u) PACK_TARG_FILE_Endian(&v);
                 mod->ReadData(&v, 0x10);
-                if (isBE((char*)mod)) sub_1404a57e0(&v);
+                if (isBE((char*)mod)) PACK_TARG_FILE_Endian(&v);
                 Tmp t;
                 TESPackage_CopyPackageTarget(&t, &v);
                 PackageTarget_Copy(ptdList((char*)this), &t);

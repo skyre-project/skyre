@@ -239,7 +239,7 @@ struct OutStruct {
 #pragma pack(pop)
 
 }
-extern "C" unsigned sub_1406204c0(char* self, unsigned flags);
+extern "C" unsigned BGSSaveLoadInitialData_GetInitialDataType_204c0(char* self, unsigned flags);  // 1406204c0
 extern "C" unsigned short BGSSaveLoadFormIDMap_AddFormID(char* self, unsigned key);  // 140614cf0
 extern "C" unsigned short TESObjectCELL_GetDataX(char* a);  // 1402bc620
 extern "C" unsigned short TESObjectCELL_GetDataY(char* a);  // 1402bc640
@@ -853,7 +853,7 @@ unsigned BGSSaveLoadInitialData::SaveInitialData(BGSSaveGameBuffer* buf, TESForm
     using namespace initial_data;
     TESObjectCELL* const cell = (TESObjectCELL*)form;
     TESObjectREFR* const reference = (TESObjectREFR*)form;
-    const unsigned type = sub_1406204c0((char*)form, flags);
+    const unsigned type = BGSSaveLoadInitialData_GetInitialDataType_204c0((char*)form, flags);
     switch (type) {
     case kExteriorCellChar: {
         ExteriorCellChar data;

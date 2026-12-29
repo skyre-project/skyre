@@ -1,4 +1,4 @@
-// name: Sizing::ComputeSize  // src: GUESS (confidence: low) (null-obj branch returns range difference; otherwise a virtual base value plus flag-gated int terms)
+// name: Sizing::GetItemHeight  // src: GUESS (confidence: high) (bottom minus top, or the control's height plus top and bottom border; the box sizer sums it)
 // Computes a float from a flagged record: vfunc(obj) plus flag-gated scaled int terms, or a range difference when obj is null.
 #include "types/Struct_1415f9d60.h"
 #include <windows.h>

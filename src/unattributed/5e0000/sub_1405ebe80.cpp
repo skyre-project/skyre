@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1405ebe80_list) == 0x18, "Struct_1405ebe80_list layo
 }
 extern "C" unsigned char sub_1403f0ab0(void* a);
 extern "C" void DialogueItem_dtor(DialogueItem* self);  // 1405ec640
-extern "C" void* sub_1403f0740(Struct_1403f0740* p);
+extern "C" void* BSSimpleList_dtor_f0740(Struct_1403f0740* p);
 extern "C" void sized_free_1415a743c(void* p, unsigned int n);
 #pragma comment(linker, "/alternatename:sized_free_1415a743c=sub_1415a743c")
 
@@ -35,7 +35,7 @@ extern "C" void* sub_1405ebe80(Struct_1403f0740* list /* src: GUESS (medium) */)
                 list->unk08 = next->unk08;
                 list->unk00 = next->unk00;
                 next->unk08 = 0;
-                sub_1403f0740(next);
+                BSSimpleList_dtor_f0740(next);
                 sized_free_1415a743c(next, 0x10);
             } else {
                 list->unk00 = 0;
@@ -44,7 +44,7 @@ extern "C" void* sub_1405ebe80(Struct_1403f0740* list /* src: GUESS (medium) */)
     }
     list->unk10 = 0;
     // Tail call; per the known-name table this is ClearChildNodes.
-    return sub_1403f0740(list);
+    return BSSimpleList_dtor_f0740(list);
 }
 
 #pragma comment(linker, "/include:sub_1415a743c")

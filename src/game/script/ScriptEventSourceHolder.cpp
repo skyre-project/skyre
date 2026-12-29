@@ -87,10 +87,10 @@ struct Guard {
     }
 };
 }
-extern "C" void BSTArrayHeapAllocator_ctor(void* p);
-extern "C" void BSTArrayBase_ctor(void* p);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* p);
-extern "C" void BSTArrayHeapAllocator_dtor(void* p);
+extern "C" void BSTArrayHeapAllocator_ctor(void* p);  // 140ce0cb0
+extern "C" void BSTArrayBase_ctor(void* p);  // 140ce0970
+extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_dtor(void* p);  // 140ce0f30
 // 140ce0f30: data block destructor
 namespace {
 struct ArrData {  // data block (ce0cb0 / ce0f30)
@@ -316,7 +316,7 @@ struct Struct_1406c2af0_objSlot {
 };
 static_assert(sizeof(Struct_1406c2af0_objSlot) == 0x8, "Struct_1406c2af0_objSlot layout");
 }
-extern "C" int sub_1406c0230(void*, void*);
+extern "C" int BSTEventSource_TESEquipEvent_Notify(void*, void*);  // 1406c0230
 namespace {
 struct Rec19 {
     char* obj;
@@ -391,9 +391,9 @@ void* ScriptEventSourceHolder::Construct_1401acfc0() {
     return new (self) Table();
 }
 
-// sub_1402fbd10  name: ScriptEventSourceHolder::InsertLockChangeEntry  // src: GUESS (confidence: low) (takes a refcounted pointer copy, increments refcount at +0x28, forwards into member at this+0x6e0; c)
+// sub_1402fbd10  name: ScriptEventSourceHolder::SendLockChangedEvent  // src: GUESS (confidence: medium) (sends the reference through the source at 6E0, TESLockChangedEvent; AddLockChange and RemoveLock call it)
 // sub_1402fbd10 -- pass a temporary smart-pointer copy of *pp to sub_1402fb290(this+0x6e0, &tmp)
-void ScriptEventSourceHolder::InsertLockChangeEntry(void* srcPtr__p) {
+void ScriptEventSourceHolder::SendLockChangedEvent(void* srcPtr__p) {
     SKD_FN(1402fbd10);
     Struct_1402fbd10_self* self = (Struct_1402fbd10_self*)this;
     Struct_1402fbd10_srcPtr* srcPtr /* src: GUESS (medium) */ = (Struct_1402fbd10_srcPtr*)srcPtr__p;
@@ -448,5 +448,5 @@ void ScriptEventSourceHolder::SendEquipEvent(void* objSlot__p, int a /* src: GUE
     rec.b = b;
     rec.c = c;
     rec.d = d;
-    sub_1406c0230(&self->unk478, &rec);
+    BSTEventSource_TESEquipEvent_Notify(&self->unk478, &rec);
 }

@@ -3,9 +3,9 @@
 #include "types/BGSLocation.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 
-extern "C" void sub_140299c40(TESForm* location, bool cleared);  // sets BGSLocation::cleared and notifies
+extern "C" void BGSLocation_SetLocationCleared(TESForm* location, bool cleared);  // 140299c40: sets BGSLocation::cleared and notifies
 
 extern "C" void sub_140a18b80(BSScript__Internal__VirtualMachine* vm /* src: EXE (Papyrus native) */, unsigned int stackId /* src: EXE (Papyrus native) */,
                               BGSLocation* location /* src: EXE (Papyrus native: self) */, bool cleared /* src: COMMUNITY (Papyrus parameter name: abCleared) */) {
-    sub_140299c40(location, cleared);
+    BGSLocation_SetLocationCleared(location, cleared);
 }

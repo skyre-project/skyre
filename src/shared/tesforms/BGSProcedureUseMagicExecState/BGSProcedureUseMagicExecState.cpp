@@ -75,7 +75,7 @@ struct Opaque_140491020_singleton;
 extern "C" char DAT_1418d1d60[];
 extern "C" char DAT_1418d1db0[];
 extern "C" int DAT_14219e55c;
-extern "C" void sub_140485650(void*, void*);
+extern "C" void BSTEventSource_TESSpellCastEvent_RegisterSink(void*, void*);  // 140485650
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 namespace {
 struct RefHold {
@@ -102,7 +102,7 @@ extern "C" void AIProcess_SetMiddleHigh_DoNoDamage(char* a, char* b);  // 140727
 extern "C" void* BSTSingletonImplicit_QInstance(void) throw(...);  // 140449860
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-extern "C" void* sub_14045adc0(void) throw(...);
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void) throw(...);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr) throw(...);  // 14045d070
 extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, u64* keyPtr) throw(...);  // 140461a70
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* buf, unsigned long long v, unsigned zero);  // 140639b00
@@ -186,7 +186,7 @@ BGSProcedureUseMagicExecState* BGSProcedureUseMagicExecState::Construct() {
     this->spellsToCast = 0;
     *(long long*)&this->timer = 0;  // 8-byte store spans unk54; keep width
     Struct_140490420_singleton* singleton = (Struct_140490420_singleton*)ScriptEventSourceHolder::GetSingleton();  // ScriptEventSourceHolder singleton  // src: GUESS (medium)
-    sub_140485650(&singleton->unkE18, &static_cast<BSTEventSinkT<TESSpellCastEvent>&>(*this));
+    BSTEventSource_TESSpellCastEvent_RegisterSink(&singleton->unkE18, &static_cast<BSTEventSinkT<TESSpellCastEvent>&>(*this));
     return this;
 }
 
@@ -267,7 +267,7 @@ void BGSProcedureUseMagicExecState::RecycleChildren() {
     this->targetLocation = nullptr;
     if (held30) {
         Opaque_140490770_key30* key30 = (Opaque_140490770_key30*)(*(void* (**)(char*))(*(char**)held30 + 0x28))(held30);  // src: GUESS (medium)
-        Opaque_140490770_mgr30* mgr30 = (Opaque_140490770_mgr30*)sub_14045adc0();  // src: GUESS (medium)
+        Opaque_140490770_mgr30* mgr30 = (Opaque_140490770_mgr30*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium)
         char* entry30 = (char*)BSTScatterTable_Lookup_5d070((char*)mgr30, (unsigned long long*)key30);  // src: GUESS (medium)
         if (entry30)
             (*(void (**)(char*, char*))(*(char**)entry30 + 0x10))(entry30, held30);
@@ -346,7 +346,7 @@ void BGSProcedureUseMagicExecState::LoadGame(BGSLoadGameBuffer* stream /* src: G
     BGSLoadGameBuffer_LoadDataEndian(stream, &flag3, 1, 1);
     if (flag3) {
         void* obj = nullptr;  // src: GUESS (medium)
-        Opaque_140490a60_mgr* mgr = (Opaque_140490a60_mgr*)sub_14045adc0();  // src: GUESS (medium)
+        Opaque_140490a60_mgr* mgr = (Opaque_140490a60_mgr*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium)
         u64 fac = BSTScatterTable_Lookup_5d070((char*)mgr, &BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (medium)
         if (fac) {
             obj = (*(void* (**)(u64))(*(u64*)fac + 0x8))(fac);
@@ -410,7 +410,7 @@ char* BGSProcedureUseMagicExecState::DeletingDtor(unsigned int flags /* src: GUE
     this->targetLocation = 0;
     void* heldC = this->travelExecState;  // src: GUESS (medium)
     if (heldC) {
-        u64 sinkC = BSTScatterTable_Lookup_5d070((char*)sub_14045adc0(), (u64*)((u64(*)(void*))(*(const IProcedureTreeExecState_vtbl**)heldC)->QType)(heldC));  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
+        u64 sinkC = BSTScatterTable_Lookup_5d070((char*)BGSProcedureTreeExecStateFactory_QInstance(), (u64*)((u64(*)(void*))(*(const IProcedureTreeExecState_vtbl**)heldC)->QType)(heldC));  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
         if (sinkC)
             ((void (*)(void*, void*))(*(const AutoRegisterCreator_vtbl**)sinkC)->Destroy)((void*)sinkC, heldC);
     }

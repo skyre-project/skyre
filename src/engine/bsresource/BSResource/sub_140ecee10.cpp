@@ -8,7 +8,7 @@
 struct Opaque_140ecee10_extra;
 
 extern "C" void BSResource_Location_DoUnmount();  // 14020bd10
-extern "C" char* sub_140ec7ef0(void* self);
+extern "C" char* BSResource_ScopedGlobalRef_ctor(void* self);  // 140ec7ef0
 extern "C" void sub_140ec7f60(void*);
 extern "C" bool BSResource_GlobalTree_OpenRecordStream(void* a1, void* a2, void* a3);  // 140ec8d00
 extern "C" int BSResource_LocationTree_DoCreateAsyncStream(char* self, void* a2, void* a3, void* a4, bool a5);  // 140ed13b0
@@ -24,7 +24,7 @@ namespace {
 // ScopedGlobalRef-style guard: ctor takes a global ref, dtor releases it.
 struct Guard8 {
     char* p;
-    __forceinline Guard8(char* q) : p(q) { sub_140ec7ef0(q); }
+    __forceinline Guard8(char* q) : p(q) { BSResource_ScopedGlobalRef_ctor(q); }
     __forceinline ~Guard8() { sub_140ec7f60(p); }
 };
 // Lookup tree object handed to LocationTree::Lookup via vtable.

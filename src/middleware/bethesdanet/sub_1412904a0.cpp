@@ -1,4 +1,4 @@
-// name: bnet::Account::HasUserFlag  // src: GUESS (confidence: low) (Calls bnet::UserRegistry::FindSession to fill an object/control pair, compares obj to DAT_143351490, else calls bnet::Session::IsLoggedIn_Locked)
+// name: bnet::Account::IsLoggedIn  // src: GUESS (confidence: medium) (finds the user's session and asks Session::IsLoggedIn; callers return not signed in when it is false)
 #include <intrin.h>
 // Calls sub_141306f00 to fill an object/control pair, compares obj to DAT_143351490, else calls sub_141308e90; releases the control block on exit.
 #include <windows.h>

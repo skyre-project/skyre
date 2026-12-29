@@ -21,7 +21,7 @@ extern "C" TESObjectCELL* DoorTeleportData_GetTeleportCell(void* self);  // 1401
 extern "C" unsigned char TES_IsCellLoaded(TES*, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
 extern "C" void TES_MoveInteriorCellToBufferPosition(void* a1, TESObjectCELL* a2, unsigned int a3);  // 1401a2280
 extern "C" void sub_1401a6ec0(void* p1, TESObjectCELL* p2);
-extern "C" void sub_1401a73c0(TES* p1, TESForm* p2);
+extern "C" void TES_PreloadInterior(TES* p1, TESForm* p2);  // 1401a73c0
 extern "C" long long ExteriorCellLoader_RemoveCell(ExteriorCellLoader* a1, int a2);  // 1402a2680
 extern "C" void* TESObjectREFR_GetTeleport(TESObjectREFR* a);  // 140301090
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
@@ -94,7 +94,7 @@ extern "C" int sub_1407651c0(PtrArray* cellList /* src: GUESS (medium) */, Visit
                     if (TES_IsCellLoaded((TES*)g_tes, (TESObjectCELL*)obj, 0))
                         TES_MoveInteriorCellToBufferPosition(g_tes, (TESObjectCELL*)obj, *visitor->count);
                     else
-                        sub_1401a73c0((TES*)g_tes, obj);
+                        TES_PreloadInterior((TES*)g_tes, obj);
                     PushBack(visitor->arr, (char*)obj);
                     ++(*visitor->count);
                 } else {

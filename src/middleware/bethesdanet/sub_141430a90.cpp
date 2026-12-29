@@ -1,4 +1,4 @@
-// name: bnet::Account::MakeSchemeText  // src: GUESS (confidence: low) (initialize string buffer and append translated status string)
+// name: bnet::Account::MakePlatformUrl  // src: GUESS (confidence: medium) (makes a Url from the text and appends the path of the configured platform's name)
 // sub_141430a90: initialize string buffer and append translated status string
 #include <stdint.h>
 

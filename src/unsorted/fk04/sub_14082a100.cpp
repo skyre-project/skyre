@@ -1,4 +1,4 @@
-// name: CompareSortEntriesByValueDesc  // src: GUESS (confidence: low) (qsort-style comparator; float at +0x18 sorted descending, ties broken by sub-object IDs)
+// name: CompareCombatInventoryItems  // src: GUESS (confidence: medium) (orders combat inventory items by score descending, then by form ids; sort and binary search use it)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14082a100: comparator sorting entries by float at +0x18, then sub-object IDs at +0x10/+0x20
 #include <stdint.h>

@@ -452,9 +452,9 @@ void MagicFavorites::RemoveFavorite(uint64_t val) {
     }
 }
 
-// sub_140951230  name: MagicFavorites::IsFavorite  // src: LE_MAP (?IsFavorite@MagicFavorites@@QAE_NPAVTESForm@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.9, 5.6 above the next one)
+// sub_140951230  name: MagicFavorites::IsFavorite  // src: LE_MAP (matched by reading the code, confidence: high: looks the form up in the sorted spells array; MagicMenu toggles the favourite by it; LE map name)
 // sub_140951230: calls sub_140951ab0(a1 + 0x10, &a2_copy) and returns its result
-bool MagicFavorites::IsFavorite(SpellItem* value /* src: GUESS (low) */) {
+bool MagicFavorites::IsFavorite_51230(SpellItem* value /* src: GUESS (low) */) {
     SKD_FN(140951230);
     SpellItem* copy = value;  // src: GUESS (low)
     return SortedFormSet_Contains(&this->spells, &copy);  // +0x10 is the spells array

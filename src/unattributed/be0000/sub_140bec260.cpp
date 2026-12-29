@@ -36,7 +36,7 @@ extern "C" char DAT_1420c5d30;
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" bool BShkbAnimationGraph_GetGraphVariableInt_d34e0(BShkbAnimationGraph* self, void* key, void* out);  // 140bd34e0
 extern "C" long long BShkbAnimationGraph_TryFindLazyVariableValue(long long* a, char* self, unsigned long long idx);  // 140bec7e0
-extern "C" unsigned int sub_140bec1d0(char* t, long long* a, long long v);
+extern "C" unsigned int BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_Add(char* t, long long* a, long long v);  // 140bec1d0
 
 namespace {
 struct LockRec {
@@ -101,7 +101,7 @@ extern "C" unsigned char sub_140bec260(Struct_140bca010* key /* src: GUESS (medi
         // No match: insert a new slot if the table still has room.
         if (count < table->capacity) {
             long long hash = BShkbAnimationGraph_TryFindLazyVariableValue((long long*)key, (char*)selfRef->unk00, idx);  // src: GUESS (low)
-            entry = (Struct_140bec260_entry*)&((Struct_140bec260_table_el*)(*(char**)table))[(unsigned int)sub_140bec1d0((char*)table, (long long*)key, hash)];
+            entry = (Struct_140bec260_entry*)&((Struct_140bec260_table_el*)(*(char**)table))[(unsigned int)BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_Add((char*)table, (long long*)key, hash)];
         }
     LABEL_15:
         useFallback = entry == 0;

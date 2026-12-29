@@ -36,10 +36,10 @@ static_assert(sizeof(Struct_140c69610_a1) == 0x10, "Struct_140c69610_a1 layout")
 
 extern "C" char* hkRefPtr_ctor(char* a, char* b);  // 140c5a8f0
 extern "C" void hkRefPtr_Release(void* a);  // 140c5aa10
-extern "C" void sub_140c5aa80(void* a, unsigned b);  // forwards edx as r8d (mov r8d, edx) to vfunc +0x88
+extern "C" void hkDataObject_Value_assign(void* a, unsigned b);  // 140c5aa80: forwards edx as r8d (mov r8d, edx) to vfunc +0x88
 extern "C" void hkDataObject_Value_assign_hkInt64(void* a, unsigned long long b);  // 140c5aaa0
 extern "C" void hkDataObject_Value_assign_hkReal(void* a, float b);  // 140c5aac0
-extern "C" void sub_140c5ab30(void* a, void* b);
+extern "C" void hkDataObject_Value_assign_5ab30(void* a, void* b);  // 140c5ab30
 extern "C" void hkDataObject_Value_assign_const_hkDataObject(void* a, void* b);  // 140c5ab70
 extern "C" unsigned int hkDataObject_Value_getType(long long* a1);  // 140c5acb0
 extern "C" void sub_140c5ad30(char* a, char* b, char* c);
@@ -51,7 +51,7 @@ extern "C" unsigned int ReadPackedInt(char* a1);  // 140c68470
 extern "C" unsigned long long hkBinaryTagfileReader_ReadPackedInt64(char* a1);  // 140c68680
 extern "C" void* ReadObjectInto_68880(Struct_140c68730* a1, char* a2);  // 140c68880
 extern "C" void Reader_readArrayItems(char* a1, void* a2, int a3);  // 140c68df0
-extern "C" void* sub_140c69c20(Struct_140c68730* a1, char* a2, int a3, char* a4);
+extern "C" void* hkBinaryTagfileReader_Reader_readObjectTopLevel(Struct_140c68730* a1, char* a2, int a3, char* a4);  // 140c69c20
 extern "C" void* Reader_readString(char* a1);  // 140c6a500
 extern "C" void hkIArchive_readArrayGeneric(char* self, unsigned char* p, int size, unsigned count);  // 140cc05c0
 
@@ -105,7 +105,7 @@ extern "C" void sub_140c69610(Struct_140c68730* a1, long long* a2, Desc48* a3) {
     case 1: {
         unsigned char b;
         hkIArchive_readArrayGeneric((char*)((Struct_140c69610_a1*)a1)->unk08, &b, 1, 1);
-        sub_140c5aa80(a2, b);  // retail +0x163: movzx edx, byte [rbp+0x38] (the raw byte, zero-extended)
+        hkDataObject_Value_assign(a2, b);  // retail +0x163: movzx edx, byte [rbp+0x38] (the raw byte, zero-extended)
         break;
     }
     case 2: {
@@ -140,7 +140,7 @@ extern "C" void sub_140c69610(Struct_140c68730* a1, long long* a2, Desc48* a3) {
     }
     case 9: {
         if (a1->unk00 >= 2) {
-            void* s = sub_140c69c20(a1, (char*)&v22, 3, (char*)((Struct_140c69610_a3*)a3)->unk18);
+            void* s = hkBinaryTagfileReader_Reader_readObjectTopLevel(a1, (char*)&v22, 3, (char*)((Struct_140c69610_a3*)a3)->unk18);
             hkDataObject_Value_assign_const_hkDataObject(a2, s);
             hkRefPtr_Release(&v22);
         } else {
@@ -152,7 +152,7 @@ extern "C" void sub_140c69610(Struct_140c68730* a1, long long* a2, Desc48* a3) {
     }
     case 10: {
         void* p = Reader_readString((char*)a1);
-        sub_140c5ab30(a2, p);
+        hkDataObject_Value_assign_5ab30(a2, p);
         break;
     }
     default:

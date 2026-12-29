@@ -65,7 +65,7 @@ extern "C" short GFxPathData_PathsIterator_AddForTessellation(char* a1, unsigned
 extern "C" short GFxPathData_PathsIterator_SkipComplex(void* a1);  // 140e2bc10
 extern "C" unsigned int GCompoundShape_ctor(char* a);  // 140e62ae0
 extern "C" void GCompoundShape_PerceiveCoherence(char* a1, float tol);  // 140e632a0
-extern "C" void sub_140e636a0(char* a1, float a2);
+extern "C" void GCompoundShape_SetCurveTolerance(char* a1, float a2);  // 140e636a0
 extern "C" GFxMeshSet* GFxMeshSet_ctor(char* a1, float a2, float a3, char a4, char a5);  // 140e63af0
 extern "C" long long GFxMeshSet_AddTessellatedShape(char* a1, char* a2, char* a3, unsigned long long a4, char* a5, char* a6);  // 140e646c0
 extern "C" void ComputeQuantizationScale(void* a1, void* a2, float a3);  // 140e68470
@@ -122,7 +122,7 @@ extern "C" void sub_140e22ec0(Struct_140e22ec0_a1* a1, float a2, Struct_140e22ec
     char* tessInner = (char*)&tess->unk10;
     a1->unk30 = mesh;
     GCompoundShape_ctor(tessInner);
-    sub_140e636a0(tessInner, tol);
+    GCompoundShape_SetCurveTolerance(tessInner, tol);
 
     tess->unk78 = (a1->unk38 >> 3) & 1;
     uint8_t flags = a1->unk38;

@@ -30,7 +30,7 @@ struct Struct_140671c80_handle {
 static_assert(sizeof(Struct_140671c80_handle) == 0x8, "Struct_140671c80_handle layout");
 }
 
-extern "C" void sub_1406b77a0(void* a1p, void* a2p);  // Actor_TransferChunkedQueue
+extern "C" void TransferQueueItems(void* a1p, void* a2p);  // 1406b77a0: Actor_TransferChunkedQueue
 extern "C" void Free_e3eb0(Struct_14021eab0* unused, Struct_140218000* p);  // 140ce3eb0: Free
 extern "C" void NiPointer_Release_9adc0(void* p);  // 14019adc0
 
@@ -38,7 +38,7 @@ extern "C" char sub_140671c80(Struct_140671c80_handle* handle /* src: GUESS (low
     if (obj->unk58 == 0)
         return 1;
     Struct_14021eab0* nodeList = (Struct_14021eab0*)&obj->unk28;  // src: GUESS (medium) intrusive list header
-    sub_1406b77a0(nodeList, handle->unk00);
+    TransferQueueItems(nodeList, handle->unk00);
     Struct_140218000* head;  // src: GUESS (medium) current first node
     unsigned long long nextHead;  // src: GUESS (medium) node after head
     unsigned long long nextLink;  // src: GUESS (medium) link read from node+0x80

@@ -47,13 +47,13 @@ struct Struct_1408131c0_rec {
 };
 static_assert(sizeof(Struct_1408131c0_rec) == 0x18, "Struct_1408131c0_rec layout");
 }
-extern "C" unsigned char sub_1411df5a0(unsigned long long, unsigned short, unsigned short, void*, void*);
-extern "C" void sub_140813630(void*, void*);
+extern "C" unsigned char BSNavmesh_GetCoverData(unsigned long long, unsigned short, unsigned short, void*, void*);  // 1411df5a0
+extern "C" void CombatCoverEdge_Init(void*, void*);  // 140813630
 
 extern "C" void* sub_1408131c0(Struct_1408131c0_out* self /* src: GUESS (medium) */, Struct_1408131c0_rec* record /* src: GUESS (medium) */) {
     Struct_1408131c0_out_2* out = (Struct_1408131c0_out_2*)self;  // src: GUESS (medium) (same object as self, byte-addressed)
     Struct_1408131c0_rec* rec = record;  // src: GUESS (medium) (byte-addressed view of record)
-    unsigned char status = sub_1411df5a0(rec->unk00,  // src: GUESS (low)
+    unsigned char status = BSNavmesh_GetCoverData(rec->unk00,  // src: GUESS (low)
                                          rec->unk08,
                                          rec->unk10,
                                          ((Struct_1408131c0_out_3*)out)->unk01,
@@ -68,6 +68,6 @@ extern "C" void* sub_1408131c0(Struct_1408131c0_out* self /* src: GUESS (medium)
     *(unsigned long long*)out->unk3C = 0;
     *(unsigned long long*)out->unk44 = 0;
     *(unsigned long long*)out->unk4C = 0;
-    sub_140813630(self, record);  // src: GUESS (low)
+    CombatCoverEdge_Init(self, record);  // src: GUESS (low)
     return self;  // src: GUESS (low)
 }

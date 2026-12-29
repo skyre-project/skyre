@@ -29,7 +29,7 @@ struct Struct_141520610_group {
 static_assert(sizeof(Struct_141520610_group) == 0x70, "Struct_141520610_group layout");
 }
 extern "C" char DAT_1436939f0[];
-extern "C" int sub_1415613c0(BSSimpleListNode*, void*);  // src: GUESS (medium) (known as ReleaseRenderPassToPool)
+extern "C" int BSBatchRenderer_ReturnPassListNodeToPool(BSSimpleListNode*, void*);  // 1415613c0: src: GUESS (medium) (known as ReleaseRenderPassToPool)
 extern "C" long long sub_14155ee00(void*);
 
 extern "C" long long sub_141520610(Struct_141520610_self* self /* src: GUESS (medium) */) {
@@ -42,7 +42,7 @@ extern "C" long long sub_141520610(Struct_141520610_self* self /* src: GUESS (me
                 void** nextLink = (void**)&entry->next;  // src: GUESS (medium)
                 entry = entry->next;
                 *nextLink = 0;
-                sub_1415613c0((BSSimpleListNode*)group->unk60, g_BSBatchRenderer_GeometryGroup_Render_data);
+                BSBatchRenderer_ReturnPassListNodeToPool((BSSimpleListNode*)group->unk60, g_BSBatchRenderer_GeometryGroup_Render_data);
                 group->unk60 = entry;
             }
             group->unk58 = 0;

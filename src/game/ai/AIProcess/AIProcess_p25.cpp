@@ -65,7 +65,7 @@ extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" RunActionAnimationLoadedCallback* TESActionData_TESActionData_copy(void*, void*, void*, void*, void*, void*, bool);  // 14071bdf0
 extern "C" void* RefCountedPtr_Assign(void*, void*);  // 14071cb80
-extern "C" void* sub_1407da170(void*, Actor*, int, int, void*, void*, char);
+extern "C" void* BGSAnimationSystemUtils_RequestAnimationSet(void*, Actor*, int, int, void*, void*, char);  // 1407da170
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* DAT_1431e0b30;
@@ -136,7 +136,7 @@ bool AIProcess::LoadAnimationAndSetupCallbackOrPlayIdle(Actor* auxPtr /* src: GU
                     RefCountedPtr_Assign((char*)&this->high->animationSetCallbackFunctor, item);
                     MiddleHighProcessData* middleHighBase = this->middleHigh;  // src: GUESS (medium)
                     Struct_140703360_slotBlock* slotBlock = (Struct_140703360_slotBlock*)middleHighBase->subGraphHandles.data;  // src: GUESS (medium)
-                    slotBlock->unk60 = sub_1407da170(&actionData->animEvent, auxPtr, 3, (((void*)auxPtr) == TESObjectREFR_pPlayerRefr) + 1, this->high->animationSetCallbackFunctor, &middleHighBase->lock, true);
+                    slotBlock->unk60 = BGSAnimationSystemUtils_RequestAnimationSet(&actionData->animEvent, auxPtr, 3, (((void*)auxPtr) == TESObjectREFR_pPlayerRefr) + 1, this->high->animationSetCallbackFunctor, &middleHighBase->lock, true);
                     job = (Opaque_1406f1190_pendingItem*)(((Struct_MiddleHighProcessData_unk1B8_data*)this->middleHigh->subGraphHandles.data)->unk60);
                     accepted = job != 0;
                     if (!job) {

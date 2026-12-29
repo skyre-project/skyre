@@ -437,7 +437,7 @@ extern "C" void TESObjectREFR_GetBaseFullName(char* a);  // 1402f0b30
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void UpdateTaggedString(void* a, const char* b);  // 14020d150
 extern "C" void GFxValueArray_PushBack(void* a, void* b);  // 140905790
-extern "C" void* sub_1409676e0();
+extern "C" void* RaceSexMenuEvent_GetNameChangedEventSource();  // 1409676e0
 extern "C" void BSTEventSource_SendEvent_742a0(void* a, void* b);  // 1409742a0
 extern "C" void ReleaseGFxValueArray(void* a, void* b);  // 140905220
 namespace {
@@ -473,10 +473,10 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
-extern "C" void sub_14096ada0();
+extern "C" void RaceSexMenu_ReleasePreloadedAssets();  // 14096ada0
 extern "C" void TESCamera_dtor_58cf0(void* p);  // 140558cf0
-extern "C" void sub_140972740(void* p);
-extern "C" void sub_140390cf0(void* p);
+extern "C" void BSTArray_dtor_72740(void* p);  // 140972740
+extern "C" void BSTArray_BGSHeadPart_BSTArrayHeapAllocator_dtor(void* p);  // 140390cf0
 struct Actor;
 struct TESActorBase;
 struct TESNPC;
@@ -519,7 +519,7 @@ struct Provider_1409694c0 {
     long long p2;
 };
 extern "C" void* AppResourceCaching_Pause();  // 14063bf40
-extern "C" void sub_1403c39c0(TESNPC* a1, void* a2);
+extern "C" void TESNPC_GenerateFlattenedHeadPartArray(TESNPC* a1, void* a2);  // 1403c39c0
 extern "C" void RaceSexMenu_RefreshHeadParts();  // 14096ab10
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" char vtbl_14196f3b0[];
@@ -720,7 +720,7 @@ struct BSStr_140969ea0;
 }
 extern "C" long long RaceSexMenu_ChangeHeadPreset_6ae30(RaceSexMenu* self, char flag, unsigned int index, unsigned int slot);  // 14096ae30
 extern "C" void UIMessageQueue_AddScaleformEvent(void* a1, void* a2);  // 14116eca0
-extern "C" char* sub_141172c40(void* self, int a, int b, float c, float d, float e, int f);
+extern "C" char* BSInputEventPool_AddMouseEvent(void* self, int a, int b, float c, float d, float e, int f);  // 141172c40
 extern "C" void* vtbl_14197eec8[];
 extern "C" const char* DAT_1420af110;
 extern "C" char* DAT_143210e30;
@@ -909,7 +909,7 @@ struct Struct_14096b480_a1 {
 static_assert(sizeof(Struct_14096b480_a1) == 0x178, "Struct_14096b480_a1 layout");
 }
 extern "C" const float DAT_141b5be10;
-extern "C" void sub_1409723f0(void* a, void* b);
+extern "C" void BSAnimationGraphManager_ForEachAnimationGraph_723f0(void* a, void* b);  // 1409723f0
 extern "C" int sub_140972150(char** a1);
 namespace {
 struct RefGuard {
@@ -981,7 +981,7 @@ extern "C" char DAT_14197f028[];
 extern "C" NiSourceTexture* NiSourceTexture_Create_f3b40(void* arg);  // 140ef3b40
 extern "C" NiNode* BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0
 extern "C" Node* sub_14100dd60(char* self, unsigned idx);
-extern "C" Struct_1403be3c0* sub_14073f650(void* a);
+extern "C" Struct_1403be3c0* GetActiveTintingTextureArray(void* a);  // 14073f650
 extern "C" unsigned char BSFaceGenUtils_GenerateFaceTintTexture(Struct_14043c530* a, int b);
 namespace {
 // Struct_1409713a0_defOpt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -2063,7 +2063,7 @@ void RaceSexMenu::ChangeName(const char* name /* src: GUESS (high) */) {
     // Queue SetNameText on the Fx provider using the args gathered above.
     FxValue_AssignAndInvokeCall(this->uiMovie, "SetNameText", (Provider*)&fxArgs, unusedArg);
     unsigned long long textId = ((unsigned long long (*)(char*))TESObjectREFR_GetBaseFullName)((char*)g_pPlayer);  // src: GUESS (low)
-    void* textObj = sub_1409676e0();  // src: GUESS (low)
+    void* textObj = RaceSexMenuEvent_GetNameChangedEventSource();  // src: GUESS (low)
     BSTEventSource_SendEvent_742a0(textObj, &textId);
     self->StartClose();
     ReleaseGFxValueArray((void*)fxArgs.lo, (void*)fxArgs.hi);
@@ -2086,7 +2086,7 @@ RaceSexMenu* RaceSexMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium)
         (*(int*)&g_pPlayer->actorState2.weaponState) &= ~8;
         g_pMenuControls->UnregisterHandler(&static_cast<MenuEventHandler&>(*self));
         (*(void (**)(void*, int))((Struct_140972f20_vftable*)this->camera.__vftable)->unk08)(&self->camera, 0);
-        sub_14096ada0();
+        RaceSexMenu_ReleasePreloadedAssets();
         g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->faderMenu, 3, 0);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -2105,10 +2105,10 @@ RaceSexMenu* RaceSexMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium)
         }
         BSTArrayBase_dtor_e0ca0(subobj);
         BSTArrayHeapAllocator_dtor(&self->unk170);
-        CRT_EHVectorDestructorIterator(&self->racesBySex[0], 0x18, 2, sub_140972740);
+        CRT_EHVectorDestructorIterator(&self->racesBySex[0], 0x18, 2, BSTArray_dtor_72740);
         this->camera.__vftable = RaceSexCamera_vftable;
         TESCamera_dtor_58cf0(&self->camera);
-        CRT_EHVectorDestructorIterator(&self->headPartsByType[0], 0x18, 7, sub_140390cf0);
+        CRT_EHVectorDestructorIterator(&self->headPartsByType[0], 0x18, 7, BSTArray_BGSHeadPart_BSTArrayHeapAllocator_dtor);
         *(void**)(&static_cast<MenuEventHandler&>(*self)) = MenuEventHandler_vftable;
         self->Destruct();
         if ((flags & 1) != 0) {
@@ -2150,10 +2150,10 @@ void RaceSexMenu::ChangeRace(FxDelegateArgs* self /* src: GUESS (medium) */) {
 
         ScrapArrayScope sa;
         TESNPC* movieA = (TESNPC*)((TESActorBase * (*)(Actor * a)) Actor_GetActorBase)(g_pPlayer);  // src: GUESS (low) (movie handle)
-        sub_1403c39c0(movieA, &sa.arr);
+        TESNPC_GenerateFlattenedHeadPartArray(movieA, &sa.arr);
         TESNPC* movieB = (TESNPC*)((TESActorBase * (*)(Actor * a)) Actor_GetActorBase)(g_pPlayer);  // src: GUESS (low) (movie handle)
         movieB->CopyHeadPartsFrom((Struct_1403c5b80*)&sa.arr);
-        sub_14096ada0();
+        RaceSexMenu_ReleasePreloadedAssets();
         RaceSexMenu_RefreshHeadParts();
 
         ResponseArgsScope args;
@@ -2197,9 +2197,9 @@ void RaceSexMenu::ChangeSex(FxDelegateArgs* self /* src: GUESS (high) */) {
     AIProcess_Set3DUpdateFlag(g_pPlayer->currentProcess, (char*)0x20);
 
     HeadPartArray parts;
-    sub_1403c39c0(PlayerBase(), &parts);
+    TESNPC_GenerateFlattenedHeadPartArray(PlayerBase(), &parts);
     PlayerBase()->CopyHeadPartsFrom((Struct_1403c5b80*)&parts);
-    sub_14096ada0();
+    RaceSexMenu_ReleasePreloadedAssets();
     RaceSexMenu_RefreshHeadParts();
     menu->sexChangePending = 1;
 }
@@ -2313,7 +2313,7 @@ void RaceSexMenu::ChangeHeadPreset(FxDelegateArgs* self /* src: GUESS (high) */)
     }
 
     const float* fade = (const float*)g_UIManager_ctor_pMenuCursorState;  // src: GUESS (low)
-    char* message = sub_141172c40(g_BSInputDeviceManager_ctor_ptr, 3, 0, fade[1], fade[2], 0.0f, 0);  // src: GUESS (low)
+    char* message = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 3, 0, fade[1], fade[2], 0.0f, 0);  // src: GUESS (low)
     UIMessageQueue_AddScaleformEvent(&g_pInterfaceStrings->raceSexMenu, message);
 
     BSStr_140969ea0 question(sRSMConfirmDestruction);
@@ -2427,7 +2427,7 @@ void RaceSexMenu::ResetPlayer3D() {
     IAnimationGraphManagerHolder* subObj = &static_cast<IAnimationGraphManagerHolder&>(*menuObj);  // src: GUESS (low) (sub-object at +0x38)
     // Out-param is filled through a locked ref-released interface call.
     if (subObj->GetAnimationGraphManagerImpl(&g.p))
-        sub_1409723f0(g.p, (void*)sub_140972150);
+        BSAnimationGraphManager_ForEachAnimationGraph_723f0(g.p, (void*)sub_140972150);
 }
 
 // sub_14096be70  name: RaceSexMenu::OnTintingDataChanged  // src: LE_MAP (?OnTintingDataChanged@RaceSexMenu@@IAEXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 3.3)
@@ -2447,7 +2447,7 @@ long long RaceSexMenu::OnTintingDataChanged() {
     scrapSize[0] = 0;
     BSTArrayBase_ctor((char*)scrapSize);
     TESNPC* mgr = (TESNPC*)Actor_GetActorBase((char*)g_pPlayer);  // src: GUESS (low)
-    ((void (*)(TESNPC* param_1, void** param_2, void* param_3, void* param_4))sub_1403c39c0)(mgr, (void**)&scrapArr, 0, 0);
+    ((void (*)(TESNPC* param_1, void** param_2, void* param_3, void* param_4))TESNPC_GenerateFlattenedHeadPartArray)(mgr, (void**)&scrapArr, 0, 0);
     unsigned i = 0;  // src: GUESS (high) loop index
     Struct_14096be70_match* match = 0;  // src: GUESS (high) first entry with type 1
     if (scrapSize[0]) {
@@ -2475,7 +2475,7 @@ long long RaceSexMenu::OnTintingDataChanged() {
                     if ((void*)tintSrc->GetRTTI() == (void*)BSLightingShaderProperty_ms_RTTI) {
                         Struct_14096be70_faceRec* faceRec = (Struct_14096be70_faceRec*)*(char**)((char*)((Struct_14096be70_match_2*)match)->unk78 - 0x78 + 0x78);  // src: GUESS (low)
                         faceRec = (Struct_14096be70_faceRec*)tintSrc->material;
-                        Struct_14043c530* tintSlot = (Struct_14043c530*)sub_14073f650(&g_pPlayer->tintMasks);  // src: GUESS (medium)
+                        Struct_14043c530* tintSlot = (Struct_14043c530*)GetActiveTintingTextureArray(&g_pPlayer->tintMasks);  // src: GUESS (medium)
                         if (BSFaceGenUtils_GenerateFaceTintTexture(tintSlot, 0)) {
                             char* texName;  // src: GUESS (medium) BSFixedString built from literal (its own slot in retail, rsp+0x70)
                             NiSourceTexture* sourceTex = NiSourceTexture_Create_f3b40(BSFixedString_ctor_b0f90(&texName, str_PlayerFaceTint));  // src: GUESS (high) NiSourceTexture::Create
@@ -2546,7 +2546,7 @@ void RaceSexMenu::FindTintIndex(TESNPC* targetNpc /* src: GUESS (medium) */, uns
         uint32_t targetId;
         float targetVal;
         if ((unsigned long long)targetNpc == Actor_GetActorBase((char*)g_pPlayer)) {
-            Struct_1403be3c0* list = ((Struct_1403be3c0 * (*)(char* self)) sub_14073f650)((char*)&g_pPlayer->tintMasks);
+            Struct_1403be3c0* list = ((Struct_1403be3c0 * (*)(char* self)) GetActiveTintingTextureArray)((char*)&g_pPlayer->tintMasks);
             Struct_1409713a0_item* item = (Struct_1409713a0_item*)((char**)list->unk00)[(uint64_t)entryIdx];
             targetId = item->unk08;
             targetVal = item->unk0C;

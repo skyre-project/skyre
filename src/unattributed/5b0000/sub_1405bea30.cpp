@@ -1,4 +1,4 @@
-// name: HitEffectNode::~HitEffectNode  // src: GUESS (confidence: low) (recursively frees a self[1] linked chain, nulls vtable, deletes 0x10-byte object when flags&1; calle)
+// name: BSSimpleList::DeletingDtor  // src: GUESS (confidence: high) (Deletes all following 16-byte nodes, clears the item, frees itself when flag bit one is set)
 // sub_1405bea30 -- singly-linked chain scalar-deleting dtor (sibling instantiation of sub_1405be9a0)
 #include "try_catch_rethrow_wrapper.h"
 

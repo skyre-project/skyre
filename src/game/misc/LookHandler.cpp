@@ -81,8 +81,8 @@ extern "C" float DAT_1420ccacc;
 extern "C" bool Character_IsRangedAttackState(char* a);  // 1406cb9f0
 extern "C" unsigned long long AIProcess_GetEquippedRightHand(char* a);  // 1406eb4b0
 extern "C" int BGSEquipType_GetEquipTypeID(char* p);  // 1401d74a0
-extern "C" bool sub_1407b4490(void* unused, int a2);
-extern "C" void sub_1407b4d10(void* p);
+extern "C" bool LookHandler_CanAimCurrentSpell(void* unused, int a2);  // 1407b4490
+extern "C" void LookHandler_ResetSixaxis(void* p);  // 1407b4d10
 extern "C" char* sub_1407b1790(char* self, char* other);
 extern "C" float* NiQuaternion_UnitInverse(float* out, const float* in);  // 140ef8d30
 extern "C" bool NiMatrix3_ToEulerAnglesZXY(float* m, float* a, float* b, float* c);  // 140edf800
@@ -150,7 +150,7 @@ struct Struct_1407b4d10_out {
 };
 static_assert(sizeof(Struct_1407b4d10_out) == 0xB8, "Struct_1407b4d10_out layout");
 }
-extern "C" SixaxisEvent* AttackBlockHandler_ctor(char* out, int ctorArg2 /* src: GUESS (low) */, int ctorArg3 /* src: GUESS (low) */, int ctorArg4 /* src: GUESS (low) */);  // 1407b1380
+extern "C" SixaxisEvent* SixaxisEvent_ctor(char* out, int ctorArg2 /* src: GUESS (low) */, int ctorArg3 /* src: GUESS (low) */, int ctorArg4 /* src: GUESS (low) */);  // 1407b1380
 extern "C" char* BSFixedString_MoveAssign(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */);  // 140eb1250
 
 // sub_1407b1bc0  name: LookHandler::~LookHandler  // src: COMMONLIB (vtable slot 0x0: ~LookHandler() override)
@@ -183,7 +183,7 @@ void LookHandler::ProcessSixaxis(MouseMoveEvent* ev /* src: GUESS (medium) */, P
         int type = (short)BGSEquipType_GetEquipTypeID((char*)AIProcess_GetEquippedRightHand((char*)pc->currentProcess));  // src: GUESS (medium) weapon type
         if (type == 7) {
             if (state - 8 > 2) {
-                sub_1407b4d10(this);
+                LookHandler_ResetSixaxis(this);
                 return;
             }
             goto run;
@@ -195,17 +195,17 @@ void LookHandler::ProcessSixaxis(MouseMoveEvent* ev /* src: GUESS (medium) */, P
     }
     active = false;
     if (bEnableSixaxisMagicAiming_Controls) {
-        if (sub_1407b4490(this, 0) || sub_1407b4490(this, 1))
+        if (LookHandler_CanAimCurrentSpell(this, 0) || LookHandler_CanAimCurrentSpell(this, 1))
             active = true;
     }
 check:
     if (!active) {
-        sub_1407b4d10(this);
+        LookHandler_ResetSixaxis(this);
         return;
     }
 run:
     if (NiPoint2_ZERO != data->lookInputVec.x || g_PlayerControls_Ctor_float != data->lookInputVec.y) {
-        sub_1407b4d10(this);
+        LookHandler_ResetSixaxis(this);
         return;
     }
 
@@ -339,9 +339,9 @@ void LookHandler::ProcessMouseMove_1407b3270(const MouseMoveEvent* mouseMoveEven
     out[3] = -(float)(const int)mouseMoveEvent->mouseInputY;
 }
 
-// sub_1407b4490  name: LookHandler::Actor_CanCastCurrentSpell  // src: GUESS (confidence: low) (resolves a caster by handle, checks currentSpell, vcall gate, then a conditional validity check)
+// sub_1407b4490  name: LookHandler::CanAimCurrentSpell  // src: GUESS (confidence: medium) (caster has a spell whose delivery is not self and that works while swimming; gates bEnableSixaxisMagicAiming)
 // sub_1407b4490: resolve object via global manager, vcall +0x2b8, then gated check via sub_1406e1530/sub_1401502e0.
-bool LookHandler::Actor_CanCastCurrentSpell(int handle /* src: GUESS (low) */) {
+bool LookHandler::CanAimCurrentSpell(int handle /* src: GUESS (low) */) {
     SKD_FN(1407b4490);
     MagicCaster* caster = Actor_GetMagicCasterAt((Actor*)g_pPlayer, handle);  // src: GUESS (medium)
     if (!caster)
@@ -360,10 +360,10 @@ bool LookHandler::Actor_CanCastCurrentSpell(int handle /* src: GUESS (low) */) {
     return true;
 }
 
-// sub_1407b4d10  name: LookHandler::BuildSixaxisLookSample  // src: GUESS (confidence: low) (builds a temp 0x98 block via sub_1407b1380, copies its fields into out, and is called from LookHandl)
+// sub_1407b4d10  name: LookHandler::ResetSixaxis  // src: GUESS (confidence: medium) (puts a fresh SixaxisEvent into the handler and sets the active id to -1 and the sample count to 0)
 // locals: src: GUESS (confidence: low) (named from their use)
 // sub_1407b4d10: copy fields from sub_1407b1380 result into *out, init tail fields, return 0
-long long LookHandler::BuildSixaxisLookSample(int sourceDevice /* src: GUESS (low) */, int sourceKind /* src: GUESS (low) */, int sourceIndex /* src: GUESS (low) */) {
+long long LookHandler::ResetSixaxis(int sourceDevice /* src: GUESS (low) */, int sourceKind /* src: GUESS (low) */, int sourceIndex /* src: GUESS (low) */) {
     SKD_FN(1407b4d10);
     Struct_1407b4d10_out* out /* src: GUESS (medium) */ = (Struct_1407b4d10_out*)this;
     // ONE 0x98 object (retail rsp0-0xa0): v7 (+0x0) and payloadBuf (+0x18, retail rsp0-0x88); sub_1407b1380 builds all of it
@@ -373,7 +373,7 @@ long long LookHandler::BuildSixaxisLookSample(int sourceDevice /* src: GUESS (lo
     } o;
     static_assert(sizeof(o) == 0x98, "retail size");
     char(&payloadBuf)[128] = o.v8;
-    SixaxisEvent* built = AttackBlockHandler_ctor((char*)&o, sourceDevice, sourceKind, sourceIndex);  // src: GUESS (medium) result block filled by sub_1407b1380
+    SixaxisEvent* built = SixaxisEvent_ctor((char*)&o, sourceDevice, sourceKind, sourceIndex);  // src: GUESS (medium) result block filled by sub_1407b1380
     out->unk20 = built->device;
     out->unk24 = built->eventType;
     out->unk28 = (long long)built->next;

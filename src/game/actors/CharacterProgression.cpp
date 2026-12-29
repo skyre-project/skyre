@@ -32,7 +32,7 @@ struct Struct_14078e940_recOffset {
 }
 struct Actor;
 struct PlayerCharacter;
-extern "C" void Actor_GetLevel(Actor* a);
+extern "C" void Actor_GetLevel(Actor* a);  // 1406797a0
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" float DAT_1420a8cd8;
 extern "C" float DAT_1420a8cc0;
@@ -43,18 +43,18 @@ struct TESQuest;
 namespace {
 struct Obj;
 }
-extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
-extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);
-extern "C" void* ActorValueList_GetActorValueName(unsigned int a1);
-extern "C" unsigned char sub_1404454e0(char* a, char* b, char* c, char* d, unsigned long long e);
+extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
+extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
+extern "C" void* ActorValueList_GetActorValueName(unsigned int a1);  // 140442fd0
+extern "C" unsigned char ActorValueList_GetSkillUsageData(char* a, char* b, char* c, char* d, unsigned long long e);  // 1404454e0
 extern "C" char* sub_140530970(char* a, char* b);
-extern "C" BGSStoryEventManager* BGSStoryEventManager_ctor_32f90(void* self);
-extern "C" unsigned int BGSStoryEventManager_AddEvent_Impl(BGSStoryEventManager* self, unsigned int a, void* b);
-extern "C" long long SkillIncrease_SendSkillIncreaseEvent(void* a, unsigned int b);
-extern "C" HUDData* HUDNotifications_ShowNotification(int a1, const char* a2, TESQuest* a3, BGSQuestObjective* a4);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
+extern "C" BGSStoryEventManager* BGSStoryEventManager_ctor_32f90(void* self);  // 140532f90
+extern "C" unsigned int BGSStoryEventManager_AddEvent_Impl(BGSStoryEventManager* self, unsigned int a, void* b);  // 1405339b0
+extern "C" long long SkillIncrease_SendSkillIncreaseEvent(void* a, unsigned int b);  // 14073af50
+extern "C" HUDData* HUDNotifications_ShowNotification(int a1, const char* a2, TESQuest* a3, BGSQuestObjective* a4);  // 1409364b0
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void dtor_14174a530();
 extern "C" float DAT_1420a8ca8;
 extern "C" float DAT_1420a8cf0;
@@ -90,12 +90,12 @@ struct Struct_14078e270_range {
 static_assert(sizeof(Struct_14078e270_range) == 0x8, "Struct_14078e270_range layout");
 }
 extern "C" unsigned DAT_1420b3aa0;
-extern "C" void TESActorBaseData_SetLevel(TESActorBaseData* a, void* b);
-extern "C" void* BGSStoryEventManager_func();
+extern "C" void TESActorBaseData_SetLevel(TESActorBaseData* a, void* b);  // 1401dd430
+extern "C" void* BGSStoryEventManager_func();  // 14036dc90
 extern "C" char* sub_140530980(char* a, char* b);
-extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();
-extern "C" __int64 LevelIncrease_SendEvent(PlayerCharacter* a1, int a2);
-extern "C" float crt_powf(float a, float b);
+extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
+extern "C" __int64 LevelIncrease_SendEvent(PlayerCharacter* a1, int a2);  // 14073afe0
+extern "C" float crt_powf(float a, float b);  // 1415a98ca
 extern "C" float DAT_141b5bf14;
 
 // sub_14078dc60  name: CharacterProgression::GetLevelInfo  // src: LE_MAP (?GetLevelInfo@CharacterProgression@@QAEXAAM0@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.6, 8.0 above the next one)
@@ -111,6 +111,7 @@ __int64 CharacterProgression::GetLevelInfo(unsigned int* outValue /* src: GUESS 
 
 // sub_14078dcb0  name: CharacterProgression::UseSkill  // src: LE_MAP (?UseSkill@CharacterProgression@@QAEXW4Index@ActorValue@@MPAVTESForm@@W4SkillAction@@_N3@Z, matched within its source file (tools: small pool), confidence: medium: score 12.8, gap 12.8)
 // sub_14078dcb0: awards skill XP, processes skill level-ups, and triggers notifications
+// sub_1404454e0  name: ActorValueList::GetSkillUsageData  // src: GUESS (confidence: medium) (copies the four floats of the value info's skill record at +0x108; UseSkill scales experience with them)
 void CharacterProgression::UseSkill(unsigned int skillId /* src: GUESS (high) */, float xpGain /* src: GUESS (medium) */, TESForm* xpSource /* src: GUESS (low) */, int xpSourceId /* src: GUESS (low) */, bool applyMult /* src: GUESS (medium) */, bool suppressNotify /* src: GUESS (medium) */) {
     SKD_FN(14078dcb0);
     if (skillId - 6 > 0x11) {
@@ -129,7 +130,7 @@ void CharacterProgression::UseSkill(unsigned int skillId /* src: GUESS (high) */
     float useMult = 1.0f;  // src: GUESS (low) level requirement multiplier
     float useOffset = 0.0f;  // src: GUESS (low) level requirement offset
 
-    if (!sub_1404454e0((char*)(uintptr_t)skillId, (char*)&mult, (char*)&offset, (char*)&useMult, (unsigned long long)&useOffset)) {
+    if (!ActorValueList_GetSkillUsageData((char*)(uintptr_t)skillId, (char*)&mult, (char*)&offset, (char*)&useMult, (unsigned long long)&useOffset)) {
         return;
     }
 
@@ -257,7 +258,7 @@ long long CharacterProgression::InitializeData() {
         int zeroBits = 0;  // src: GUESS (medium) float 0.0 bit pattern
         float scale = 1.0f;  // src: GUESS (medium) multiplier passed to sub_1404454e0
         float bias = 0.0f;  // src: GUESS (medium) additive term passed to sub_1404454e0
-        sub_1404454e0((char*)(unsigned long long)slotIndex, (char*)&oneBits, (char*)&zeroBits, (char*)&scale,
+        ActorValueList_GetSkillUsageData((char*)(unsigned long long)slotIndex, (char*)&oneBits, (char*)&zeroBits, (char*)&scale,
                       (unsigned long long)&bias);
         ActorValueOwner* provider = (ActorValueOwner*)((*(char**)&g_pPlayer) + 0xb8);  // src: GUESS (low) object whose vtable getter is called
         float slotValue = provider->GetPermanentActorValue(slotIndex);  // src: GUESS (medium) value returned by getter

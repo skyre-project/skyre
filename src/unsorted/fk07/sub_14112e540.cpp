@@ -1,4 +1,4 @@
-// name: EmitIntegerConstant  // src: GUESS (confidence: low) (range-picks 1/2/4-byte writer, opcode bases 0x60/0x64/0x68 suggest immediate emission)
+// name: hkpMoppDefaultAssembler::addProperty  // src: GUESS (confidence: high) (emits property commands 0x60, 0x64 or 0x68 plus property index with an 8, 16 or 32 bit value)
 // sub_14112e540: range-based dispatch to 1/2/4-byte integer writers on *(rcx + 0x20)
 #include "types/Struct_14112c2d0.h"
 #include <stdint.h>

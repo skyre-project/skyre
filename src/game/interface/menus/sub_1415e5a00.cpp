@@ -1,4 +1,4 @@
-// name: Menu::ProcessFlaggedChildren  // src: GUESS (confidence: low) (nested loop over containers at self+0x78, calls child vfunc+0x30 with flag when child type at +0x50 )
+// name: UI_bottomBar::SetButtonsEnabled  // src: GUESS (confidence: medium) (passes the flag to slot 6, which sets enabled, on every button of every row; pages pass 0 when leaving)
 // Walks sizer children of each container in a1+0x78 and dispatches vfunc+0x30 on flagged children.
 #include "global_names.h"  // global names
 

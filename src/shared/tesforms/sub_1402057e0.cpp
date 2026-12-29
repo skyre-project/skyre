@@ -1,4 +1,4 @@
-// name: BGSDynamicPersistenceManager::AcquireLock  // src: GUESS (confidence: low) (takes spin lock on DAT_1421a3e28 shared with persistence manager; returns its argument unchanged)
+// name: BGSDynamicPersistenceManager::RefPromoteAutoLock::RefPromoteAutoLock  // src: LE_MAP (matched by reading the code, confidence: high: takes the global promote lock and returns this; LE map and FO4 PDB have this constructor)
 // sub_1402057e0: sub_1401b4d80(&DAT_1421a3e28, 0); return lockHolder.
 #include "global_names.h"  // global names
 

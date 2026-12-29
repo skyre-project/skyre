@@ -84,7 +84,7 @@ extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void PostUIMessage(void* a1, int a2, int a3);  // 14116ec00
 extern "C" void UIMessageQueue_AddScaleformEvent(void* a1, void* a2);  // 14116eca0
 extern "C" void IMenu_dtor_6ed80(void** self);  // 14116ed80
-extern "C" char* sub_141172c40(void* self, int entryKind, int entryFlags, float x, float y, float z, int entryParam);
+extern "C" char* BSInputEventPool_AddMouseEvent(void* self, int entryKind, int entryFlags, float x, float y, float z, int entryParam);  // 141172c40
 extern "C" char vtbl_141974498[];
 extern "C" char vtbl_1419744e8[];
 extern "C" char vtbl_1418ef260[];
@@ -121,7 +121,7 @@ struct CreditsMenuObj : BaseIMenu, BaseGFxFH {
         // PostUIMessage (sub_14116ec00)
         PostUIMessage(&g_pInterfaceStrings->mainMenu, 0, 0xD);
         float* f = g_UIManager_ctor_pMenuCursorState;  // src: GUESS (medium) float table holding layout values
-        char* msg = sub_141172c40(g_BSInputDeviceManager_ctor_ptr, 3, 0, f[1], f[2], 0.0f, 0);  // src: GUESS (medium) message string
+        char* msg = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 3, 0, f[1], f[2], 0.0f, 0);  // src: GUESS (medium) message string
         // QueueUIMessage (sub_14116eca0)
         UIMessageQueue_AddScaleformEvent(&g_pInterfaceStrings->topMenu, msg);
     }
@@ -203,10 +203,10 @@ extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 struct BSResourceNiBinaryStream;
 // Opaque_140929910_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140929910_ctx;
-extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned int count, char resolve);
-extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_011e0(void* self, const void* path, bool a3, void* a4);
-extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* param_1);
-extern "C" unsigned int BSResourceNiBinaryStream_GetLine(BSResourceNiBinaryStream* a1, void* a2, int a3, int a4);
+extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned int count, char resolve);  // 140cf6160
+extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_011e0(void* self, const void* path, bool a3, void* a4);  // 140f011e0
+extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* param_1);  // 140f014c0
+extern "C" unsigned int BSResourceNiBinaryStream_GetLine(BSResourceNiBinaryStream* a1, void* a2, int a3, int a4);  // 140f01720
 // 140f01720
 namespace {
 struct FileStream {
@@ -415,7 +415,7 @@ CreditsMenu* CreditsMenu::DeletingDtor(unsigned int flags /* src: GUESS (medium)
     PostUIMessage(&g_pInterfaceStrings->mainMenu, 0, 0xd);
     float sizeY = *(float*)((char*)(*(void**)&g_UIManager_ctor_pMenuCursorState) + 8);  // src: GUESS (low)
     float sizeX = *(float*)((char*)(*(void**)&g_UIManager_ctor_pMenuCursorState) + 4);  // src: GUESS (low)
-    void* handle = sub_141172c40(g_BSInputDeviceManager_ctor_ptr, 3, 0, sizeX, sizeY, 0.0f, 0);  // src: GUESS (low)
+    void* handle = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 3, 0, sizeX, sizeY, 0.0f, 0);  // src: GUESS (low)
     UIMessageQueue_AddScaleformEvent(&g_pInterfaceStrings->topMenu, handle);
     this->__vftable_GFxFunctionHandler_ = GFxFunctionHandler_vftable;
     GRefCountImplCore_dtor_f3100((void**)&this->__vftable_GFxFunctionHandler_);

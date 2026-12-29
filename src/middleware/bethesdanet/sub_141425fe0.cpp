@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_141425fe0_a1) == 0x1810, "Struct_141425fe0_a1 layout
 }
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
-extern "C" void sub_141343410(void* p);
+extern "C" void bnet_JsonNode_ClearChildren(void* p);  // 141343410
 extern "C" void bnet_BlockAllocator_dtor(void* p);  // 1413e3640
 
 // Tears down an object: calls optional callback, clears 0x1800 field, releases subobject at 0x17d8, releases 0x20 handle, final free-hook on self.
@@ -28,7 +28,7 @@ extern "C" void sub_141425fe0(Struct_141425fe0_a1* self /* src: GUESS (medium) *
         if (function)
             function(self->unk1800);
         self->unk1800 = nullptr;
-        sub_141343410(&self->unk17D8);
+        bnet_JsonNode_ClearChildren(&self->unk17D8);
         void* document = self->unk20;
         if (document) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)

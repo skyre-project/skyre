@@ -32,7 +32,7 @@ struct ControlBlock {
 
 extern "C" char vtbl_141b59768[];   // _Ref_count_obj<MarketplaceEvent::make_EventHandlerEnabler>
 
-extern "C" void sub_1415e4910(int key, Func* fn, int prio, Handler* h);
+extern "C" void RegisterEventCallbackIfReady(int key, Func* fn, int prio, Handler* h);  // 1415e4910
 
 typedef Callable* (*CloneFn)(Callable*, void*);
 typedef void (*DestroyFn)(Callable*, bool);
@@ -67,7 +67,7 @@ extern "C" ControlBlock* sub_14012af60(ControlBlock* cb, int* key, Func* src, in
         t3.impl = 0;
         if (h->fn.impl != 0)
             t3.impl = ((CloneFn)h->fn.impl->vtbl[0])(h->fn.impl, t3.inl);
-        sub_1415e4910(h->key, &t3, p, h);
+        RegisterEventCallbackIfReady(h->key, &t3, p, h);
 
         if (t2.impl != 0)
             ((DestroyFn)t2.impl->vtbl[4])(t2.impl, t2.impl != (Callable*)t2.inl);

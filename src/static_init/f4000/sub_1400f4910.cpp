@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 extern "C" void* ai_GetSpeedPassThroughString();  // 14122bed0
 extern "C" void BSTScatterTable_InsertOrAssign_a3560(void* table, void* key, void** creatorRef, char* flag);  // 1407a3560
-extern "C" void sub_141220170(char mode, void* key);
+extern "C" void MovementAgent_RegisterSaveType(char mode, void* key);  // 141220170
 extern "C" void* crt_memset(void* p, int c, unsigned long long n);  // 1415a97f8
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -34,7 +34,7 @@ extern "C" int sub_1400f4910() {
         char flag;
         BSTScatterTable_InsertOrAssign_a3560(MovementControllerAI_LoadSet_static_data_4, key, &ref, &flag);
         DAT_1433510b8 = (void*)AutoRegisterMovementAgentCreator_MovementHandlerAgentSpeedPassThrough_vftable;
-        sub_141220170(0x7, key);
+        MovementAgent_RegisterSaveType(0x7, key);
         goto done;
     init:
         crt_Init_thread_header(&MovementControllerAI_LoadSet_guard_2);

@@ -15,7 +15,7 @@ extern "C" void BSFaceGenAnimationData_ClearEntryArray();  // 140423cc0
 extern "C" void sub_140435be0();
 extern "C" void sub_140438db0();
 extern "C" void sub_14025bf30(void* global /* src: GUESS (low) */);
-extern "C" void sub_14105e2c0();
+extern "C" void DecalCaster_DestroyInstances();  // 14105e2c0
 extern "C" void sub_1403ff440();
 extern "C" void sub_14024c510();
 extern "C" void sub_1402b7960(char enable /* src: GUESS (low) */);
@@ -71,7 +71,7 @@ extern "C" void sub_1401a9660() {
         TESIdleManager_pInstance = 0;
     }
     sub_14025bf30(cachePtr);
-    sub_14105e2c0();
+    DecalCaster_DestroyInstances();
     sub_1403ff440();
     sub_14024c510();
     sub_1402b7960(true);

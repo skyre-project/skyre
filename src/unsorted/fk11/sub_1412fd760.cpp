@@ -1,4 +1,4 @@
-// name: ForwardToSubsystemIfPresent  // src: GUESS (confidence: low) (null-checks a global-held object pointer at +0x1A70, then forwards its args)
+// name: bnet::Library::AddEvent  // src: GUESS (confidence: medium) (passes event number, error and text to the network object's event list if the library runs)
 // sub_1412fd760: forwards (a1, a2, a3) to sub_1413486a0 on *(DAT_143356608 + 0x1A70) if non-null
 #include "global_names.h"  // global names
 
@@ -20,10 +20,10 @@ struct Opaque_1412fd760_a3;
 // Opaque_1412fd760_v: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1412fd760_v;
 extern "C" char* DAT_143356608;
-extern "C" void sub_1413486a0(void* a1, int a2, void* a3, const char* a4);
+extern "C" void bnet_Client_AddEvent(void* a1, int a2, void* a3, const char* a4);  // 1413486a0
 
 extern "C" void sub_1412fd760(int code /* src: GUESS (low) */, Opaque_1412fd760_a2* a2, Opaque_1412fd760_a3* message /* src: GUESS (low) */) {
     Opaque_1412fd760_v* v = (Opaque_1412fd760_v*)((Struct_1412fd760_DAT_143356608*)g_bnet_Library_Create_ptr)->unk1A70;
     if (v)
-        sub_1413486a0(v, code, a2, (const char*)message);
+        bnet_Client_AddEvent(v, code, a2, (const char*)message);
 }

@@ -1,4 +1,4 @@
-// name: ManagedObjectList::ApplyPendingAndVisit  // src: GUESS (confidence: low) (Lock at +0x48, deferred remove/keep lists flushed under a re-entrancy flag, then a vtable[1] callbac)
+// name: BSTEventSource<TESTrapHitEvent>::SendEvent  // src: GUESS (confidence: high) (sends the trap hit to all sinks under the lock and applies pending changes; trap code is the only caller)
 // Recursive-lock-guarded array reconciliation: removes pending entries from two arrays and dispatches virtual callbacks.
 #include "types/BSTEventSink.h"
 #include "types/BSTEventSource.h"

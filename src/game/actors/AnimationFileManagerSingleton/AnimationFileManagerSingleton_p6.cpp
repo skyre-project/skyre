@@ -8,9 +8,9 @@
 struct Opaque_140be7b60_pendingObj;
 extern "C" char vtbl_1417e16e8[];
 extern "C" void BSRecursiveLock_Lock(void*, unsigned int);  // 1401b4d80
-extern "C" bool sub_140bea050(void*);
+extern "C" bool BSAnimationSetRequest_DemandSet(void*);  // 140bea050
 extern "C" void BSTArray_AppendRefcounted(void*, void*);  // 140beb3b0
-extern "C" void sub_140bebc80(void*);
+extern "C" void BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(void*);  // 140bebc80
 extern "C" void MemSwapViaTemp(void*, void*, void*, unsigned int);  // 140ce0f40
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
@@ -53,7 +53,7 @@ struct HeapAllocFunctor {  // retail BSTArrayAllocatorFunctor pair: {vtable, arr
 struct Holder {
     volatile long* p;
     Holder() : p(0) {}
-    ~Holder() { sub_140bebc80((void*)p); }
+    ~Holder() { BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release((void*)p); }
 };
 struct Item {
     unsigned key;
@@ -74,11 +74,11 @@ unsigned AnimationFileManagerSingleton::FlushPendingRequests() {
     {
         Guard lk((Lock*)&this->lockA);  // src: GUESS (medium) RAII lock guard on lockA
         void*& pend = this->activeRequest;  // src: GUESS (medium) pending task pointer
-        if (pend && sub_140bea050(pend)) BSTArray_AppendRefcounted(&this->completedRequests, &this->activeRequest);
+        if (pend && BSAnimationSetRequest_DemandSet(pend)) BSTArray_AppendRefcounted(&this->completedRequests, &this->activeRequest);
         Opaque_140be7b60_pendingObj* pendingObj = (Opaque_140be7b60_pendingObj*)pend;  // src: GUESS (medium) copy of pending task
         if (pendingObj) {
             pend = 0;
-            sub_140bebc80(pendingObj);
+            BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(pendingObj);
         }
         {
             Holder h;  // src: GUESS (medium) holds ref on the last popped object
@@ -92,23 +92,23 @@ unsigned AnimationFileManagerSingleton::FlushPendingRequests() {
                     volatile long* old = h.p;  // src: GUESS (medium) previously held object
                     if (objPtr) _InterlockedIncrement(objPtr);
                     h.p = objPtr;
-                    sub_140bebc80((void*)old);
+                    BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release((void*)old);
                 }
                 unsigned n = cnt;  // src: GUESS (medium) entry count snapshot
                 if (!n) break;
                 Item* arr = (Item*)this->requestQueue.data;  // src: GUESS (medium) heap base
                 if (n == 1) {
-                    sub_140bebc80((void*)arr->obj);
+                    BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release((void*)arr->obj);
                     BSTArrayBase_MoveItems(&cnt, this->requestQueue.data, 0, cnt, 0, 0x10);
                     --cnt;
                 } else {
                     char src[0x50];  // src: GUESS (low) scratch buffer for heap sift
                     MemSwapViaTemp(arr, arr + (n - 1), src, 0x10);
-                    sub_140bebc80((void*)((Item*)this->requestQueue.data)[cnt - 1].obj);
+                    BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release((void*)((Item*)this->requestQueue.data)[cnt - 1].obj);
                     --cnt;
                     SiftDownHeapElement(&this->requestQueue, 0);
                 }
-                if (h.p && sub_140bea050((void*)h.p)) {
+                if (h.p && BSAnimationSetRequest_DemandSet((void*)h.p)) {
                     unsigned idx;  // src: GUESS (medium) retry-array slot index
                     {
                         HeapAllocFunctor f(&this->completedRequests);  // src: GUESS (medium) allocator for retry array

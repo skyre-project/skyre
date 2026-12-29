@@ -110,7 +110,7 @@ static_assert(sizeof(Struct_141343c60_request) == 0x31A8, "layout");
 }  // namespace
 
 extern "C" void bnet_JobQueueSet_Push_dd9e0(void* self, void* rec);  // 1412dd9e0
-extern "C" void sub_141343410(void* p);
+extern "C" void bnet_JsonNode_ClearChildren(void* p);  // 141343410
 extern "C" void bnet_WinHttpTransport_CloseRequestHandle(void* self);  // 1413437f0
 extern "C" Struct_141343c60_callback* bnet_HttpTransport_FinishWithAnswer(void* self, Struct_141343c60_callback* out, void* shared);  // 1413dc9f0
 extern "C" Struct_141343c60_callback* sub_1413dca90(void* self, Struct_141343c60_callback* out, void* shared, void* response);
@@ -163,7 +163,7 @@ __forceinline void ReleaseShared(Struct_141343c60_shared* shared) {
 }
 
 __forceinline void DestroyResponse(Struct_141343c60_response* response) {
-    sub_141343410(response->unk1E00);
+    bnet_JsonNode_ClearChildren(response->unk1E00);
     if (response->unk648) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             g_bnet_ModDetails_dtor_ptr(response->unk648);

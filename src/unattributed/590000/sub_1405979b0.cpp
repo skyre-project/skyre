@@ -40,11 +40,11 @@ void BSString_Clear(char* a);
 void FreeBlockAndNull(void** pp);
 bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);
 Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);
-void sub_140588950(char* self, BSStr* out);
+void GetContentIdPath(char* self, BSStr* out);
 void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);
 void BSPlatform_ContentId_dtor(char* self);
 void operator_delete_sized(void* ptr, size_t size) noexcept;
-void sub_1415bb460(unsigned code, void* arg2, unsigned arg3);
+void BSPlatform_DispatchListenerEvent(unsigned code, void* arg2, unsigned arg3);
 
 __declspec(dllimport) int __cdecl _stricmp(const char* str1, const char* str2);
 __declspec(dllimport) __declspec(noreturn) void __cdecl _invalid_parameter_noinfo_noreturn(void);
@@ -104,7 +104,7 @@ extern "C" void sub_1405979b0(Opaque_1405979b0_rec* rec /* src: GUESS (medium) *
     BSStr name;  // src: GUESS (medium) (name string from record lookup)
     Rec tempRec;  // src: GUESS (medium) (scratch copy of input record)
     Rec* recPtr = BSPlatform_ContentId_ContentId_Copy(&tempRec, (const Rec*)rec);
-    sub_140588950((char*)recPtr, &name);
+    GetContentIdPath((char*)recPtr, &name);
 
     uint32_t idx = 0;  // src: GUESS (high) (loop index over array)
     const char* defStr = str_Empty_19;  // src: GUESS (medium) (default string when entry is null)
@@ -172,7 +172,7 @@ extern "C" void sub_1405979b0(Opaque_1405979b0_rec* rec /* src: GUESS (medium) *
 done_array: {
     TempVec vec;  // src: GUESS (medium) (scratch vector for dispatch)
     // BSPlatform::DispatchListenerEvent, code 0x20
-    sub_1415bb460(0x20, &vec, 0);
+    BSPlatform_DispatchListenerEvent(0x20, &vec, 0);
 }
     BSPlatform_ContentId_dtor((char*)rec);
 }

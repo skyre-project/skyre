@@ -68,7 +68,7 @@ extern "C" void* vtbl_1417e16e8[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" BSPlatform__BSUserContent* BSUserContentCollection_ctor_5d0a0(void* self, long long a2, int aw3, int aw4);  // 14125d0a0
 extern "C" void BSPlatform_BSUserContent_dtor_5d0f0(void* self);  // 14125d0f0
-extern "C" char sub_14125d340(void* self);
+extern "C" char BSPlatform_BSUserContent_IsDownloaded(void* self);  // 14125d340
 extern "C" bool bnet_IsForThisPlatform(const void* a1);  // 1412b4760
 extern "C" void* BSPlatform_BSUserContent_ctor_84ba0(void* dst, const void* src);  // 140584ba0
 
@@ -135,7 +135,7 @@ extern "C" bool sub_14133d1a0(Struct_14133d1a0_a1* target /* src: GUESS (low) */
                 StrView viewCopy = view;
                 if (bnet_IsForThisPlatform(&viewCopy)) {
                     UserContent item((long long)cur);
-                    if (sub_14125d340(&item)) {
+                    if (BSPlatform_BSUserContent_IsDownloaded(&item)) {
                         Struct_14133d1a0_arr* arr = (Struct_14133d1a0_arr*)&target->unk680;
                         unsigned idx;
                         {

@@ -1,4 +1,4 @@
-// name: bnet::(unknown)::Start  // src: GUESS (confidence: low) (BSUserContentSearcherAgent starts a search request with it; the steps are bnet_user_request.h's)
+// name: bnet::Mods::SearchPlayerBundles  // src: GUESS (confidence: high) (starts the request that every caller registers under the name bnet::Mods::SearchPlayerBundles)
 // sub_1412e6530: starts a request for the session of a user (bnet_user_request.h), with a callback that gets an answer (bnet::UniquePtr): the
 // request (sub_1413671e0) gets a share of the session, the parameter and the callback. Returns `result`.
 #include "bnet_user_request.h"

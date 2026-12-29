@@ -40,9 +40,9 @@ struct Struct_1415cf770_entryKey {
 };
 static_assert(sizeof(Struct_1415cf770_entryKey) == 0x20, "Struct_1415cf770_entryKey layout");
 }
-extern "C" void* sub_1415cfa00(const char* p);
+extern "C" void* FindMarketplaceCategory(const char* p);  // 1415cfa00
 extern "C" MemoryManager* sub_1415cfca0(void* p, bool x);
-extern "C" void* sub_1415cffd0(int a, void* b, int c, unsigned int d);
+extern "C" void* RequestMarketplaceCategoryItems(int a, void* b, int c, unsigned int d);  // 1415cffd0
 
 extern "C" void sub_1415cf770(void* unusedArg /* src: GUESS (low) */, long long*** ctxRef /* src: GUESS (medium) */, int skipFlag /* src: GUESS (low) */) {
     Struct_1415cf770_container* container;  // src: GUESS (medium)
@@ -67,7 +67,7 @@ extern "C" void sub_1415cf770(void* unusedArg /* src: GUESS (low) */, long long*
         // long inline key at +0x18 means the real key is stored behind a pointer
         if (entryKey->unk18 >= 0x10)
             entryKey = (Struct_1415cf770_entryKey*)entryKey->unk00;
-        if (sub_1415cfa00((const char*)entryKey))
+        if (FindMarketplaceCategory((const char*)entryKey))
             goto next_entry;  // src: GUESS (low)
         record = (Struct_1415cf770_record*)sub_1415cfca0(entryKey, 0);
         retryDelay = 0xA;
@@ -90,7 +90,7 @@ extern "C" void sub_1415cf770(void* unusedArg /* src: GUESS (low) */, long long*
         target = (MemoryManager*)record;
         if (record->unk18 >= 0x10)
             target = (MemoryManager*)record->unk00;
-        sub_1415cffd0(record->unk50, target, retryDelay, record->unk64);
+        RequestMarketplaceCategoryItems(record->unk50, target, retryDelay, record->unk64);
     next_entry:
         entryCount = (container->unk08 - container->unk00) >> 5;
         if (++entryIndex >= entryCount)

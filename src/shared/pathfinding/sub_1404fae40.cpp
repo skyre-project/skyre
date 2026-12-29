@@ -1,4 +1,4 @@
-// name: BSTArray<BSVirtualPathingNode,BSTSmallArrayHeapAllocator<112> >::Add<NiPoint3,BSNavmeshInfo const *>  // src: FO4_PDB (??$Add@VNiPoint3@@PEBVBSNavmeshInfo@@@?$BSTArray@VBSVirtualPathingNode@@V?$BSTSmallArrayHeapAllocator@$0HA@@@@@QEAAIVNiPoint3@@PEBVBSNavmeshInfo@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 19.3, 19.3 above the next one)
+// name: BSPathingSolution::AddVirtualPathingNode  // src: LE_MAP (matched by reading the code, confidence: high: adds BSVirtualPathingNode from point and navmesh info to the solution's array; LE map)
 // sub_1404fae40: BSTArray (small-heap alloc, 0x38-byte elems) emplace of a float3 record; returns index or -1.
 #include "types/Struct_141204a20.h"
 #include "global_names.h"  // global names

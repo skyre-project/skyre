@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_1409aea20_target) == 0x58, "Struct_1409aea20_target 
 }
 
 extern "C" bool BSTHashMap_FindAndAssignRef(void* self, void* a2, void* a3);  // 1409b16c0
-extern "C" long long sub_1409b2430(SkyrimScript__Internal__CallbackList* obj, void* a3);
+extern "C" long long SkyrimScript_Internal_CallbackList_RemoveEvent(SkyrimScript__Internal__CallbackList* obj, void* a3);  // 1409b2430
 extern "C" long long BSTHashMap_erase(void* a1, BSAnimationGraphEvent* a2);  // 1409b2150
 extern "C" unsigned int DAT_14369a278;
 
@@ -60,7 +60,7 @@ extern "C" __int64 sub_1409aea20(Struct_1409aea20_self* self /* src: GUESS (low)
     result = found;
     if (found && target) {
         TagScope tagGuard(0x14);  // holds TLS tag 0x14 for the dispatch (src: GUESS (low))
-        result = sub_1409b2430(target, ctx);
+        result = SkyrimScript_Internal_CallbackList_RemoveEvent(target, ctx);
         if (!target->pendingLatentReturns.size) {
             result = target->registeredHandles.capacity;
             if ((unsigned int)result == target->registeredHandles.free)

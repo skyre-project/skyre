@@ -1,4 +1,4 @@
-// name: BSResource_PushToSpinLockedSlot  // src: GUESS (confidence: low) (spin-lock acquire, appends val at tail of one of two slot pairs, releases; only shape is clear)
+// name: BSResource::EntryQueue::Push  // src: GUESS (confidence: medium) (same body as the named EntryQueue Push at another address: locks one of two queues, appends entry at tail)
 // sub_14042ee60: same spin-lock slot push as sub_140509820.
 #include <intrin.h>
 

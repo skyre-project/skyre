@@ -1,4 +1,4 @@
-// name: bnet::DeleteSubscriptionHolder_141417720  // src: GUESS (confidence: low) (releases the subscription and the reference of the holder and frees it)
+// name: bnet::DeleteSubscriptionHolder  // src: GUESS (confidence: medium) (clears the holder, drops its reference count and frees it; stored as the deleter)
 #include <intrin.h>
 #include "global_names.h"  // global names
 

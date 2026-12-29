@@ -92,7 +92,7 @@ static_assert(sizeof(Struct_140e9e080_self) == 0xA90, "Struct_140e9e080_self lay
 extern "C" void GFxGlyphRasterCache_releaseAllTextures(void* p);  // 140e9ec10
 extern "C" void GFxGlyphSlotQueue_dtor(void* p);  // 140e9e220
 extern "C" void GFxGlyphFitter_dtor(void* p);  // 140e9e010
-extern "C" void sub_140e2c480(void* p);
+extern "C" void GRasterizer_dtor(void* p);  // 140e2c480
 extern "C" void GArrayPagedBase_ClearAndRelease_25250(void* p);  // 140e25250
 extern "C" void GArrayPagedBase_ClearAndRelease_251c0(void* p);  // 140e251c0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
@@ -104,7 +104,7 @@ extern "C" void* sub_140e9e080(Struct_140e9e080_self* self) {
     GFxGlyphRasterCache_releaseAllTextures(self);
     GFxGlyphSlotQueue_dtor(&self->unkA88);
     GFxGlyphFitter_dtor(&self->unk9C0);
-    sub_140e2c480(&self->unk620);
+    GRasterizer_dtor(&self->unk620);
     GArrayPagedBase_ClearAndRelease_25250(&self->unk5D8);
     GArrayPagedBase_ClearAndRelease_251c0(&self->unk5B8);
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk598);

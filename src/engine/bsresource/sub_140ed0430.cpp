@@ -1,4 +1,4 @@
-// name: BSResource::ReleaseThreeSlots  // src: GUESS (confidence: low) (three ptr/paired-word slots at 0x0, 0x18, 0x30 each released via ed0 or initialised via ca0, then f3)
+// name: BSTEventSource<BSResource::NameFoundEvent>::~BSTEventSource  // src: GUESS (confidence: medium) (frees three sink arrays of the source at 0x68, where the name-found sinks are removed)
 // sub_140ed0430: three-slot member teardown (ptr-guarded ed0/ca0 + f30 per slot)
 
 namespace {

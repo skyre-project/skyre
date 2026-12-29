@@ -10,9 +10,9 @@ struct Struct_1413e3fc0_self {
 static_assert(sizeof(Struct_1413e3fc0_self) == 0x450, "Struct_1413e3fc0_self layout");
 }
 extern "C" void bnet_HttpConnection_dtor(void* p);  // 1413d2cf0
-extern "C" void sub_1412f9f40(void* p);
+extern "C" void bnet_ServerAddress_dtor(void* p);  // 1412f9f40
 
 extern "C" void sub_1413e3fc0(Struct_1413e3fc0_self* self) {
     bnet_HttpConnection_dtor(&self->unk448);
-    sub_1412f9f40(self);
+    bnet_ServerAddress_dtor(self);
 }

@@ -171,7 +171,7 @@ extern BGSSaveLoadGame* DAT_143223e18;
 extern char* DAT_1421a05d0;
 extern char vtbl_1417efb40[];  // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>
 extern char vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
-void sub_1402d49e0(void*, void*);
+void BSTEventSource_CellAttachDetachEvent_Notify(void*, void*);
 void ModelLoader_CancelReferencesForCell(void*, void*);
 void BSRecursiveLock_Lock(void*, int);
 void ExtraDataList_GetAddGrassTask(void*, void*);
@@ -235,7 +235,7 @@ extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR*);  // 1402ebce0
 extern "C" char* GetQueuedAttachMap();  // 1402dcbf0
 extern "C" void BSTHashMap_Remove_dcfd0(void*, void*);  // 1402dcfd0
 extern "C" void QueuedAttachRecord_assign(void*, void*);  // 1402dc530
-extern "C" void sub_1402dc4a0(void*);
+extern "C" void QueuedAttachRecord_dtor(void*);  // 1402dc4a0
 extern "C" void dtor_141749200();
 extern "C" int DAT_1431df230;
 extern "C" void* DAT_1431df228;
@@ -308,7 +308,7 @@ struct ReqCopy : Req {
         prev = o.prev;
         flag = o.flag;
     }
-    __forceinline ~ReqCopy() { sub_1402dc4a0(this); }
+    __forceinline ~ReqCopy() { QueuedAttachRecord_dtor(this); }
 };
 }
 namespace {
@@ -632,7 +632,7 @@ __forceinline void Tell(TESObjectCELL* cell, int type) {
     if (!g_pTES)
         return;
     CellEvent event = {cell, type};
-    sub_1402d49e0(g_pTES + 8, &event);
+    BSTEventSource_CellAttachDetachEvent_Notify(g_pTES + 8, &event);
 }
 
 __forceinline bool IsInterior(const TESObjectCELL* cell) {

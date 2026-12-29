@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140973680_obj) == 0x10, "Struct_140973680_obj layout
 }
 // sub_140973680: release-loop over ref-counted array at a1 (count at +0x10), optional sub_140ce0ed0, zero count.
 extern "C" char* DAT_1431e1180;
-extern "C" void sub_14042ee60(void* base, void* val, unsigned int param3);
+extern "C" void BSResource_EntryQueue_Push_2ee60(void* base, void* val, unsigned int param3);  // 14042ee60
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 
 extern "C" void sub_140973680(clib::BSTArray<void>* arr /* src: GUESS (medium) */, char releaseHolder /* src: GUESS (low) */) {
@@ -50,7 +50,7 @@ extern "C" void sub_140973680(clib::BSTArray<void>* arr /* src: GUESS (medium) *
                         }
                         refCount = _InterlockedCompareExchange((volatile long*)&obj->unk0C, 0x40000000, 0x30000001);
                     } while (refCount != 0x30000001);
-                    sub_14042ee60(&base->unk1F8, obj, base->unk228 + 1);
+                    BSResource_EntryQueue_Push_2ee60(&base->unk1F8, obj, base->unk228 + 1);
                 }
             LABEL_9:
                 ++entries;

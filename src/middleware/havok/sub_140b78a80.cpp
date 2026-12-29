@@ -15,7 +15,7 @@ struct Struct_140b78a80_a5 {
 static_assert(sizeof(Struct_140b78a80_a5) == 0xC4, "Struct_140b78a80_a5 layout");
 }
 // sub_140b78a80: builds a 0x30-byte record {diff, a5[idx+2], int, ptr} on stack, calls sub_140c23e50, bumps counter at a5+0xC0.
-extern "C" long long sub_140c23e50(void* a, void* b, void* c);
+extern "C" long long hk1dLinearFrictionBuildJacobian(void* a, void* b, void* c);  // 140c23e50
 
 namespace {
 struct Rec {
@@ -39,7 +39,7 @@ extern "C" long long sub_140b78a80(hkpGenericConstraintData* self, int** current
     long long unkC0 = ((Struct_140b78a80_a5*)vars)->unkC0;
     r.v14 = frictionAxis;
     r.v15 = constraintRuntime + 8 * unkC0;
-    long long result = sub_140c23e50(&r, constraintQueryIn, out);
+    long long result = hk1dLinearFrictionBuildJacobian(&r, constraintQueryIn, out);
     ++((Struct_140b78a80_a5*)vars)->unkC0;
     return result;
 }

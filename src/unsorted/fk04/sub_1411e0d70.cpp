@@ -11,7 +11,7 @@ struct Struct_1411e0d70_a1 {
 static_assert(sizeof(Struct_1411e0d70_a1) == 0x30, "Struct_1411e0d70_a1 layout");
 }
 
-extern "C" void sub_1411fe0d0(void* a1, unsigned short a2, unsigned short a3, unsigned char a4, unsigned char a5);
+extern "C" void BSNavmeshTriangle_SetEdgeCover(void* a1, unsigned short a2, unsigned short a3, unsigned char a4, unsigned char a5);  // 1411fe0d0
 
 namespace {
 struct Entry {
@@ -48,7 +48,7 @@ extern "C" void sub_1411e0d70(Struct_1411e0d70_a1* table /* src: GUESS (low) */,
     if ((newFlags & 0x0FFF0000u) > 0) {
         uint16_t secondFlags = newFlags >> 16;
         uint16_t firstFlags = newFlags >> 22;
-        sub_1411fe0d0(p, 0, firstFlags & 0xF, (firstFlags & 0x20) > 0, (firstFlags & 0x10) > 0);
-        sub_1411fe0d0(p, 1, secondFlags & 0xF, (secondFlags & 0x20) > 0, (secondFlags & 0x10) > 0);
+        BSNavmeshTriangle_SetEdgeCover(p, 0, firstFlags & 0xF, (firstFlags & 0x20) > 0, (firstFlags & 0x10) > 0);
+        BSNavmeshTriangle_SetEdgeCover(p, 1, secondFlags & 0xF, (secondFlags & 0x20) > 0, (secondFlags & 0x10) > 0);
     }
 }

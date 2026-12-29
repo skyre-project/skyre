@@ -12,13 +12,13 @@ extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
 extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
 extern "C" void BarterMenu_RefreshContainerItemList(BarterMenu* a1);  // 1409026a0
 extern "C" void ContainerMenu_RefreshItemList(char* a1);  // 140902810
-extern "C" void sub_1409030c0(__int64* a1, __int64 a2, unsigned int a3, unsigned int a4);
+extern "C" void ItemList_SortItemsByValue(__int64* a1, __int64 a2, unsigned int a3, unsigned int a4);  // 1409030c0
 extern "C" void ItemList_QuickSort(long long* a1, long long a2, unsigned int lo, unsigned int hi);  // 140903200
-extern "C" void sub_140903340(long long* a1, long long a2, unsigned int a3, unsigned int a4);
+extern "C" void ItemList_SortItemsByName(long long* a1, long long a2, unsigned int a3, unsigned int a4);  // 140903340
 extern "C" void ItemList_CalcItemWeight(char* a1, char* a2);  // 1409401d0
 extern "C" void ItemList_CalcItemValue(void* a1, char* a2);  // 140940240
 extern "C" void ItemList_FindSelectedItem(SearchCtx* a1, void** a2, ItemList* a3);  // 1409402c0
-extern "C" void* BestInClassEquipment_Construct(void* a1);  // 140941ce0
+extern "C" void* InventoryListUtils_TheBestFunctor_ctor(void* a1);  // 140941ce0
 extern "C" long long BestInClass_AddItem(long long a1, long long a2);  // 140941da0
 extern "C" void BestInClassEquipment_MarkItems(char* a1);  // 140941f20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a1);  // 140ce0ca0
@@ -71,7 +71,7 @@ struct Visitor {
     char tail[0x1B0];  // the visitor is 0x1e0 bytes (sub_140941ce0 writes up to +0x1dc; retail frame rsp+0x60..+0x240): 0x1a0 let it overrun the saved registers
 
     __forceinline Visitor() {
-        BestInClassEquipment_Construct(this);
+        InventoryListUtils_TheBestFunctor_ctor(this);
     }
     __forceinline ~Visitor() {}
 };
@@ -114,7 +114,7 @@ extern "C" void sub_140902270(BarterMenu* a1) {
         GFxValue_ObjectInterface_RemoveElements(h->entryList.objectInterface, (char*)h->entryList.value, 0, -1);
         unsigned int n = h->items.size;
         if (n > 1) {
-            sub_140903340((long long*)&*(char***)&h->items.data, (long long)&flag, 0, n - 1);
+            ItemList_SortItemsByName((long long*)&*(char***)&h->items.data, (long long)&flag, 0, n - 1);
             n = h->items.size;
         }
         char** it = n ? (char**)h->items.data : nullptr;
@@ -170,7 +170,7 @@ extern "C" void sub_140902270(BarterMenu* a1) {
         }
         n = h->items.size;
         if (n > 1) {
-            sub_1409030c0((__int64*)&*(char***)&h->items.data, (__int64)&flag, 0, n - 1);
+            ItemList_SortItemsByValue((__int64*)&*(char***)&h->items.data, (__int64)&flag, 0, n - 1);
             n = h->items.size;
         }
         char** it = n ? (char**)h->items.data : nullptr;

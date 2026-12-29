@@ -19,8 +19,8 @@ struct Struct_14051fc10_owner {
 static_assert(sizeof(Struct_14051fc10_owner) == 0x2C0, "Struct_14051fc10_owner layout");
 }
 
-extern "C" long long sub_14051eea0(void* a1, unsigned long long a2);
-extern "C" void sub_14051fe80(void* param_1, void* param_2, unsigned int param_3);
+extern "C" long long BSResource_EntryDB_FreeLoadRequest_1eea0(void* a1, unsigned long long a2);  // 14051eea0
+extern "C" void BSResource_EntryBucketQueue_Push(void* param_1, void* param_2, unsigned int param_3);  // 14051fe80
 extern "C" unsigned int sub_14051faa0(BSResourceManager* a1, void* a2, unsigned long long a3, void* a4, int a5);
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
@@ -40,7 +40,7 @@ extern "C" void sub_14051fc10(Struct_14051fc10_owner* owner /* src: GUESS (low) 
             state = prev;
             if (prev == prevState) {
                 if (!refBits)
-                    sub_14051fe80(&owner->unk128, entry, owner->unk2A8 + 0xF);
+                    BSResource_EntryBucketQueue_Push(&owner->unk128, entry, owner->unk2A8 + 0xF);
                 return;
             }
             continue;
@@ -93,7 +93,7 @@ extern "C" void sub_14051fc10(Struct_14051fc10_owner* owner /* src: GUESS (low) 
     Struct_14051fc10* node = (Struct_14051fc10*)entry->unk10;  // src: GUESS (medium) detached node
     entry->unk10 = 0;
     int needsRelease = sub_14051faa0((BSResourceManager*)owner, entry, node->unk08, node, typeBits);  // src: GUESS (low)
-    sub_14051eea0(&owner->unk2B8, (unsigned long long)node);
+    BSResource_EntryDB_FreeLoadRequest_1eea0(&owner->unk2B8, (unsigned long long)node);
     if (needsRelease) {
         unsigned int cur = *statePtr;
         unsigned int prev;
@@ -107,7 +107,7 @@ extern "C" void sub_14051fc10(Struct_14051fc10_owner* owner /* src: GUESS (low) 
             if ((pendingState & 0x07FFFFFFu) == 0) {
                 pendingState = _InterlockedCompareExchange(statePtr, 0x40000000L, pendingState);
                 if (pendingState == prev) {
-                    sub_14051fe80(&owner->unk128, entry, owner->unk2A8 + 0xF);
+                    BSResource_EntryBucketQueue_Push(&owner->unk128, entry, owner->unk2A8 + 0xF);
                     return;
                 }
             } else {

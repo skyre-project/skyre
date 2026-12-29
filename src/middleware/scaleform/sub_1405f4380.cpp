@@ -36,8 +36,8 @@ extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned p2, un
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, void* b);  // 14125ac30
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
-extern "C" void sub_1405f72e0(void* p1, unsigned p2, unsigned char* p3, long long p4, unsigned char* p5);
-extern "C" void sub_1405f9ea0(int a1, void* a2);
+extern "C" void BNETRequestList_AddWithText(void* p1, unsigned p2, unsigned char* p3, long long p4, unsigned char* p5);  // 1405f72e0
+extern "C" void BNETRequester_OnRequestDone(int a1, void* a2);  // 1405f9ea0
 extern "C" char DAT_1418efac8[];
 extern "C" char DAT_141b58020[];
 extern "C" long long DAT_1431e0138;
@@ -74,7 +74,7 @@ extern "C" long long sub_1405f4380(Struct_1405f4380_a1* self /* src: GUESS (medi
         int n;
     } nameText, messageText;
     fobj[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int;
-    fobj[1] = (void*)sub_1405f9ea0;
+    fobj[1] = (void*)BNETRequester_OnRequestDone;
     fobj[7] = fobj;
     curFobj = fobj;
     contentIdSlot = contentId;
@@ -94,6 +94,6 @@ extern "C" long long sub_1405f4380(Struct_1405f4380_a1* self /* src: GUESS (medi
     if (v11 == -1)
         BNETRequester_QueueRequestResponse((long long)self, a2, a3, 2);
     else
-        sub_1405f72e0(&self->unk08, a2, a3, v11, a3);
+        BNETRequestList_AddWithText(&self->unk08, a2, a3, v11, a3);
     return result;
 }

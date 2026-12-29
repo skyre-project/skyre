@@ -15,7 +15,7 @@ extern "C" int DAT_141a41400;  // from the beginning (seek)
 extern "C" int crt_sprintf_s_18990(char* text, size_t size, const char* format, ...);  // 140118990: sprintf_s
 extern "C" BSFile* BSFile_ctor_be730(BSFile* self, const char* name, int mode, unsigned long long bufferSize, char unk4);  // 140ebe730: BSFile()
 extern "C" unsigned int BSResource_DeleteFile(const void* path);  // 140ec0250: BSResource::DeleteFile
-extern "C" unsigned int sub_140ec0d80(const void* path);  // makes a folder
+extern "C" unsigned int BSSystemDir_MakeDir(const void* path);  // 140ec0d80: makes a folder
 extern "C" char NiMatrix3_ToEulerAnglesXYZ(void* rotation, void* x, void* y, void* z);  // 140eddc30: NiMatrix3::ToEulerAnglesXYZ
 
 namespace {
@@ -86,7 +86,7 @@ extern "C" void sub_1402c6a00(const cellrender::RENDER_FAILURE_DATA* failure /* 
         TESObjectCELL_SaveRenderFailureData_pLastFailedCell = nullptr;
         return;
     }
-    sub_140ec0d80("RTF");
+    BSSystemDir_MakeDir("RTF");
     char path[kTextSize];  // src: GUESS (high)
     BuildPath(path, failure);
     char text[kTextSize];  // src: GUESS (high)

@@ -1,4 +1,4 @@
-// name: AIData::CopyFrom  // src: GUESS (confidence: low) (copies a 0x88-byte struct with a 0x78-byte body, memcpy_s-style errno/invalid-parameter fallback)
+// name: MovementCorrection::operator=  // src: LE_MAP (matched by reading the code, confidence: high: copies a whole 0x88-byte correction and returns it; SetupTweenerForNextAnim passes arCorrection; LE map lists it)
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>

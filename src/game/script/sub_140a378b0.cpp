@@ -12,7 +12,7 @@ struct TESObjectREFR;
 struct SkyrimVM;
 
 extern "C" char SkyrimScript_CheckRegisterLOSValid(Actor*, TESObjectREFR*, BSScript__IVirtualMachine*, unsigned int);  // 1409d1a40
-extern "C" unsigned int sub_1409d9b80(SkyrimVM*, long long, int, int);
+extern "C" unsigned int SkyrimVM_RegisterForSingleLOSGain(SkyrimVM*, long long, int, int);  // 1409d9b80
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 extern "C" char sub_140a378b0(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, unsigned int mode /* src: GUESS (low) */, TESForm* form /* src: GUESS (low) */, Actor* ownerForm /* src: GUESS (low) */, TESObjectREFR* targetForm /* src: GUESS (low) */) {
@@ -22,7 +22,7 @@ extern "C" char sub_140a378b0(BSScript__Internal__VirtualMachine* self /* src: G
         void* target = self->GetObjectHandlePolicy1();  // src: GUESS (low)
         // Slot 0x20 of target resolves a lookup key from form's type byte.
         long long lookupResult = (*(long long (**)(void*, unsigned int, void*))(*(char**)target + 0x20))(target, form->formType, form);  // retail mov rdx, rax: the 64-bit handle (cellfix5)  // src: GUESS (low)
-        return sub_1409d9b80(GameVM_pInstance, lookupResult, ownerForm->formID, targetForm->formID);
+        return SkyrimVM_RegisterForSingleLOSGain(GameVM_pInstance, lookupResult, ownerForm->formID, targetForm->formID);
     }
     return result;
 }

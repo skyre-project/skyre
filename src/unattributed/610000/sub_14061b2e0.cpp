@@ -1,4 +1,4 @@
-// name: CopyPairedRecordRange  // src: GUESS (confidence: low) (copies a 16-byte record block, then an 8-byte block at +0x48 with a 9-slot offset; purpose unclear)
+// name: BSTBTreePolicy::CopyEntries  // src: GUESS (confidence: medium) (Copies 16-byte entries and their right child pointers between tree nodes; the split in the insert calls it)
 // sub_14061b2e0: if a5 != 0, copy a5 16-byte records into a1 at index a2 from a3 at index a4, then a5 8-byte records into a1 at index a2+9 from a3 at offset 0x48 + a4*8.
 // sub_14010c240 is memcpy_s (known name, comment only).
 #include "types/Struct_14061b270.h"

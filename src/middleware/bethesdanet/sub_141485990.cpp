@@ -10,7 +10,7 @@ struct Struct_141485990_v1 {
 };
 static_assert(sizeof(Struct_141485990_v1) == 0x1A8, "Struct_141485990_v1 layout");
 }
-extern "C" char sub_14147b3c0(void* p);
+extern "C" char bnet_SocketHolder_IsClosed(void* p);  // 14147b3c0
 
 extern "C" char sub_141485990(void* a1) {
     char* p = *(char**)a1;
@@ -19,7 +19,7 @@ extern "C" char sub_141485990(void* a1) {
         return 1;
     if (((char*)channel)[0x1250])
         return 1;
-    char r = sub_14147b3c0(&channel->unk1A0);
+    char r = bnet_SocketHolder_IsClosed(&channel->unk1A0);
     if (r)
         return 1;
     return r;

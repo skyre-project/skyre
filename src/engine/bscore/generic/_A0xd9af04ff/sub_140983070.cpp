@@ -92,12 +92,12 @@ static_assert(sizeof(Struct_140983070_target) == 0x48, "Struct_140983070_target 
 }
 
 extern "C" ActorValueInfo* ActorValueList_GetActorValueInfo(unsigned int a1);  // 1404432f0
-extern "C" char* sub_1404469c0(void* a1);
+extern "C" char* BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor(void* a1);  // 1404469c0
 extern "C" long long ActorValueInfo_FreeEntryArray(void* a1);  // 140446b20
 extern "C" bool TESCondition_IsTrue_a6e20(void* p1, void* p2, void* p3);  // 1404a6e20
 extern "C" void Actor_GetLevel(Actor* a);  // 1406797a0
 extern "C" void Actor_HasPerk(void* a, BGSPerk* b);  // 14069f920
-extern "C" int sub_1409812b0(BGSSkillPerkTreeNode* a1, void* a2);
+extern "C" int BGSSkillPerkTreeNode_ForEachNode_GetPerkNode(BGSSkillPerkTreeNode* a1, void* a2);  // 1409812b0
 
 extern "C" char* DAT_143230778;
 extern "C" char DAT_1432589c8[];
@@ -114,7 +114,7 @@ struct Visitor140983070 {
     int pad;
 
     __forceinline Visitor140983070(int v) {
-        sub_1404469c0(base);
+        BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor(base);
         res = nullptr;
         val = v;
     }
@@ -133,7 +133,7 @@ extern "C" unsigned int sub_140983070(_A0xd9af04ff__pdateConstellationAnims* sel
 
         Visitor140983070 vis(condValue);
         unsigned int idx = 0;  // src: GUESS (medium)
-        sub_1409812b0(perkTree, &vis);
+        BGSSkillPerkTreeNode_ForEachNode_GetPerkNode(perkTree, &vis);
 
         Struct_140983070_hit* hit = (Struct_140983070_hit*)vis.res;  // src: GUESS (medium)
         if (hit) {

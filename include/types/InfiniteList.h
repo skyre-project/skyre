@@ -60,7 +60,7 @@ struct InfiniteList : public UI_element {
     SKD_METHOD long long ProcessAllExceptSelected();    // sub_141613430
     SKD_METHOD InfiniteList* Construct(void* parent /* src: GUESS (high) */);           // sub_141613860
     SKD_METHOD void Destruct();                         // sub_1416137e0
-    SKD_METHOD void SetFocusedIndex(int newIndex /* src: GUESS (high) */); // sub_141612f70
+    SKD_METHOD void SetFocusedIndex_12f70(int newIndex /* src: GUESS (high) */); // sub_141612f70
 };
 
 static_assert(sizeof(InfiniteList) == 0x90, "InfiniteList layout");

@@ -7,7 +7,7 @@ extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void bnet_DeleteObject_193b0(__int64 a);  // 1413193b0
 extern "C" void bnet_client_MakeErrorResult_19700(void* a, unsigned long long b, void* c);  // 141319700
 extern "C" void bnet_Client_QueueTask_19670(void* a, void* b, void* c);  // 141319670
-extern "C" __int64 sub_1413a4ac0(void* a, int b, int c, __int64 d, char e, __int64* f, __int64 g);
+extern "C" __int64 bnet_Legal_ListUnacceptedLegalDocumentsRequest_ctor_a4ac0(void* a, int b, int c, __int64 d, char e, __int64* f, __int64 g);  // 1413a4ac0
 extern "C" void* (*DAT_143356368)(unsigned int n);
 
 namespace {
@@ -35,7 +35,7 @@ extern "C" void** sub_141319c00(void** object /* src: GUESS (low) */, int a2, in
         __int64 requestList = *(__int64*)((char*)bnet_GetGlobalContext() + 0x1a70) + 0x6b0;
         void* memory = g_bnet_ModDetails_dtor_pItem(0x170);
         Holder h;
-        h.val = sub_1413a4ac0(memory, a2, a3, a4, includeAccepted, &requestList, taskCallback);
+        h.val = bnet_Legal_ListUnacceptedLegalDocumentsRequest_ctor_a4ac0(memory, a2, a3, a4, includeAccepted, &requestList, taskCallback);
         h.fn = (void (*)(__int64))bnet_DeleteObject_193b0;
         if (p20.fn) p20.fn(p20.val);
         p20.val = 0;

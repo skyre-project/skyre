@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1402b7850_self) == 0x18, "Struct_1402b7850_self layo
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 struct Buf24;
-extern "C" void sub_14051cf40(void* pp);
+extern "C" void BGSTerrainVisibilityData_dtor(void* pp);  // 14051cf40
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" void sub_1402b7850(Struct_1402b7850_self* self /* src: GUESS (medium) */) {
@@ -32,7 +32,7 @@ extern "C" void sub_1402b7850(Struct_1402b7850_self* self /* src: GUESS (medium)
     MemoryManager_Instance_cbuffer.Deallocate(ownedBlock, false);
     Opaque_1402b7850_optObj* optObj = (Opaque_1402b7850_optObj*)self->unk10;  // src: GUESS (low) // optional sub-object at +0x10
     if (optObj) {
-        sub_14051cf40(optObj);
+        BGSTerrainVisibilityData_dtor(optObj);
         operator_delete_sized(optObj, 8);
     }
 }

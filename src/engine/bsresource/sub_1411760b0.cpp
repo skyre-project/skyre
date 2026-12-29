@@ -39,7 +39,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
 extern "C" void sub_1411768e0(void* a1, void* a3, long long a2, long long cfg, unsigned** out);
-extern "C" void* sub_141177190();
+extern "C" void* ScaleformFile_GetDefaultFile();  // 141177190
 extern "C" void BSResource_ReleaseNodeRef(void* entry);  // 141177370: ref release
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 #include <stdint.h>
@@ -157,7 +157,7 @@ extern "C" unsigned long long sub_1411760b0(Struct_1411760b0_mgr* mgr /* src: GU
         unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
         unsigned savedTag = *tlsTag;  // src: GUESS (medium)
         *tlsTag = 0x47;
-        unsigned* buffer = (unsigned*)sub_141177190();
+        unsigned* buffer = (unsigned*)ScaleformFile_GetDefaultFile();
         do {
             long long cur = (long)resourceStream[4];
             if (cur == _InterlockedCompareExchange((volatile long*)&resourceStream[4], cur | 8, cur))

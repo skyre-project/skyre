@@ -155,7 +155,7 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
-extern "C" void sub_14173c080();
+extern "C" void DestroyDefaultObjectManagerAtExit();  // 14173c080
 extern "C" bool Actor_IsCasting(char* self, long long key);  // 1406d6780
 extern "C" float FirstPersonState_GetInitialPitchOffsetMult(FirstPersonState* a1);  // 1408f5970
 extern "C" bool NiMatrix3_ToEulerAnglesZXY(float* m, float* a, float* b, float* c);  // 140edf800
@@ -325,7 +325,7 @@ void FirstPersonState::Update() {
             crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
             if (Papyrus_ObjectReference_Say_guard == -1) {
                 BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-                crt_atexit(sub_14173c080);
+                crt_atexit(DestroyDefaultObjectManagerAtExit);
                 crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
             }
         }
@@ -860,7 +860,7 @@ void FirstPersonState::UpdateSittingRotation() {
                 ((void (*)(void* guard))crt_Init_thread_header)(&Papyrus_ObjectReference_Say_guard);
                 if (Papyrus_ObjectReference_Say_guard == -1) {
                     ((BGSDefaultObjectManager * (*)(void* self)) BGSDefaultObjectManager_ctor)(g_BGSDefaultObjectManager);
-                    crt_atexit(sub_14173c080);
+                    crt_atexit(DestroyDefaultObjectManagerAtExit);
                     ((void (*)(void* guard))crt_Init_thread_footer)(&Papyrus_ObjectReference_Say_guard);
                 }
             } catch (...) {

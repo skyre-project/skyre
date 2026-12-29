@@ -1,4 +1,4 @@
-// name: InitRecordFromGlobalDefaults  // src: GUESS (confidence: low) (copies four dwords from global defaults, zeroes a trailing word, returns the record; owning class un)
+// name: MemoryLevelManager::MemoryLevelManager  // src: GUESS (confidence: high) (fills the static instance from the four uiMemoryLevel settings and clears two flags; stands before CheckMemoryLevel)
 // sub_140664910 - initialise a 0x12-byte record: four dwords copied from four
 // global defaults, plus a zero word at +0x10. Returns the record.
 #include "global_names.h"  // global names

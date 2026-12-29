@@ -78,7 +78,7 @@ struct CombatPathT {
     SKD_METHOD void* GetRequest_CombatPathingGoalPolicyFindCover(); // sub_1408d5870
     SKD_METHOD void Save(BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_1408db1a0
     SKD_METHOD void CopyFieldTo(BGSSaveGameBuffer* ctx /* src: GUESS (low) */); // sub_1408db7a0
-    SKD_METHOD void SetPathTarget(BGSSaveGameBuffer* arg /* src: GUESS (low) */); // sub_1408ddef0
+    SKD_METHOD void SaveGame_ddef0(BGSSaveGameBuffer* arg /* src: GUESS (low) */); // sub_1408ddef0
     SKD_METHOD void* GetRequest_CombatPathRequestFlight_CombatPathDestinationLocation(); // sub_1408ea5c0
     SKD_METHOD void* GetRequest_CombatPathRequestStandard_CombatPathDestinationLocation(); // sub_1408ea7b0
     SKD_METHOD void* GetRequest_CombatPathRequestFlight_CombatPathDestinationRef(); // sub_1408ea990

@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_14058e1b0_result) == 0x10, "Struct_14058e1b0_result 
 }
 
 extern "C" __declspec(dllimport) int _stricmp(const char* a, const char* b);
-extern "C" unsigned long long sub_14058f790(void* a1, const void* a3);
+extern "C" unsigned long long BSTStringHashSet_GetBucketIndex(void* a1, const void* a3);  // 14058f790
 extern "C" long long BSScatterTable_CheckLoadFactor(void* a1);  // 14058f260
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -50,7 +50,7 @@ extern "C" __int64 sub_14058e1b0(Struct_14058f260* map /* src: GUESS (high) */, 
     s64* next;  // src: GUESS (low)
     __int64 nextOfHead;  // src: GUESS (low)
 
-    bucketIdx = sub_14058f790(map, key);
+    bucketIdx = BSTStringHashSet_GetBucketIndex(map, key);
     buckets = (__int64)map->unk18;
     cur = map->unk08;
     bucketOff = 2 * bucketIdx;

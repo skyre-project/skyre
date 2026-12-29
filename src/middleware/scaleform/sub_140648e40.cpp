@@ -25,14 +25,14 @@ struct FnImpl {
 extern "C" char DAT_1419000d8[];
 extern "C" void* DAT_1431e0138;
 extern "C" void BSPlatform_OnUserContentListResult();  // 1406498a0
-extern "C" void sub_14064a4f0(Struct_140648d70* self);
+extern "C" void CancelContentUpdates(Struct_140648d70* self);  // 14064a4f0
 extern "C" void CallableFunction_assign_const_CallableFunction(void* self, void* other);  // 14064ab40
 extern "C" long long BSPlatform_BSBethesdaPlatform_CallProvider_577a0(void* mgr, void* func);  // 1412577a0
 
 extern "C" unsigned int sub_140648e40(Struct_140648d70* object /* src: GUESS (low) */, Struct_140648e40_a2* a2) {
     unsigned int result = 1;
     if ((long long)object->unkC8 == -1) {
-        sub_14064a4f0(object);
+        CancelContentUpdates(object);
         CallableFunction_assign_const_CallableFunction(&object->unk08, a2);
         FnImpl f;
         f.vt = std_BSUserContent_BSTArrayHeapAllocator_Ref_vftable;

@@ -47,7 +47,7 @@ struct SimplexSolver {
 extern "C" void ConstrainPointToAsymmetricCone(SimplexSolver* self, void* a, void* b, void* out);  // 140c2d7a0
 extern "C" void hkSimplexSolverSolve2d(SimplexSolver* self, void* a, void* b, void* c, void* out);  // 140c2da90
 extern "C" void hkSimplexSolverSolve3d(SimplexSolver* self, void* a, void* b, void* c, int flag, void* d, void* out);  // 140c2de50
-extern "C" bool* sub_140c2e130(bool* out, void* a, const void* b);
+extern "C" bool* hkSimplexSolverSolveTest1d(bool* out, void* a, const void* b);  // 140c2e130
 extern "C" void sub_140c2e170(SimplexSolver* self);
 
 extern "C" void sub_140c2d310(SimplexSolver* self) {
@@ -61,7 +61,7 @@ extern "C" void sub_140c2d310(SimplexSolver* self) {
             __m128 tmp;
             bool f;
             ConstrainPointToAsymmetricCone(self, self->entries[1].p8, self->p68 + 0x10, &tmp);
-            sub_140c2e130(&f, self->entries[0].p8, &tmp);
+            hkSimplexSolverSolveTest1d(&f, self->entries[0].p8, &tmp);
             Struct_140c2d310_p70* p70 = (Struct_140c2d310_p70*)self->p70;
             if (f) {
                 hkSimplexSolverSolve2d(self, self->entries[0].p8, self->entries[1].p8, self->p68 + 0x10, &p70->unk10);
@@ -77,14 +77,14 @@ extern "C" void sub_140c2d310(SimplexSolver* self) {
             __m128 tmp;
             bool f0, f1;
             ConstrainPointToAsymmetricCone(self, self->entries[2].p8, self->p68 + 0x10, &tmp);
-            sub_140c2e130(&f0, self->entries[0].p8, &tmp);
-            if (f0 || (sub_140c2e130(&f1, self->entries[1].p8, &tmp), f1)) {
+            hkSimplexSolverSolveTest1d(&f0, self->entries[0].p8, &tmp);
+            if (f0 || (hkSimplexSolverSolveTest1d(&f1, self->entries[1].p8, &tmp), f1)) {
                 long long idx = 0;
                 for (; idx < 2; ++idx) {
                     __m128 edgeOut;
                     bool f2;
                     hkSimplexSolverSolve2d(self, self->entries[idx].p8, self->entries[2].p8, self->p68 + 0x10, &edgeOut);
-                    if (!*sub_140c2e130(&f2, self->entries[1 - idx].p8, &edgeOut))
+                    if (!*hkSimplexSolverSolveTest1d(&f2, self->entries[1 - idx].p8, &edgeOut))
                         break;
                 }
                 if (idx >= 2) {
@@ -113,7 +113,7 @@ extern "C" void sub_140c2d310(SimplexSolver* self) {
                 bool f;
                 hkSimplexSolverSolve3d(self, self->entries[v3 % 3].p8, self->entries[(v3 + 1) % 3].p8, self->entries[3].p8, 0,
                                        self->p68 + 0x10, &faceOut);
-                sub_140c2e130(&f, self->entries[j].p8, &faceOut);
+                hkSimplexSolverSolveTest1d(&f, self->entries[j].p8, &faceOut);
                 if (!f) {
                     self->entries[j] = self->entries[2];
                     self->entries[2] = self->entries[3];

@@ -1,4 +1,4 @@
-// name: PathingManager::GetSingleton  // src: GUESS (confidence: low) (thread-safe function-local static singleton getter; callers are pathing/movement tasks plus save and)
+// name: BSPathManager::GetSingleton  // src: GUESS (confidence: medium) (Guarded function static; callers pass the result as this to BSPathManager::BuildPath)
 // sub_1404d45c0 -- function-local-static getter: first use (guard DAT_1431ecca8) constructs the
 // object at DAT_1431ecc98 via sub_1411f2d90 and registers atexit dtor_14178dcb0.
 #include "types/Struct_140650a90.h"

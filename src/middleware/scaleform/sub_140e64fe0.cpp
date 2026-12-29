@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140e64fe0_a1) == 0x88, "Struct_140e64fe0_a1 layout")
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GArrayDataBase_GFxCachedStroke_Reserve(void** a1, void* a2, unsigned long long a3);  // 140e67b90
-extern "C" void sub_140e67c30(void** a1, void* a2, unsigned long long a3);
+extern "C" void GArrayDataBase_GFxMeshSet_MeshSubShape_Reserve_67c30(void** a1, void* a2, unsigned long long a3);  // 140e67c30
 extern "C" void GFxTexture9Grid_ctor(void* a1, const void* a2);  // 140e63be0
 
 namespace {
@@ -81,10 +81,10 @@ extern "C" unsigned int sub_140e64fe0(GFxMeshSet* a1, const void* a2) {
     uint64_t newSize2 = oldSize2 + 1;
     if (newSize2 < oldSize2) {
         if (newSize2 < (cap2 >> 1)) {
-            sub_140e67c30((void**)arr2, arr2, newSize2);
+            GArrayDataBase_GFxMeshSet_MeshSubShape_Reserve_67c30((void**)arr2, arr2, newSize2);
         }
     } else if (newSize2 >= cap2) {
-        sub_140e67c30((void**)arr2, arr2, newSize2 + (newSize2 >> 2));
+        GArrayDataBase_GFxMeshSet_MeshSubShape_Reserve_67c30((void**)arr2, arr2, newSize2 + (newSize2 >> 2));
     }
 
     Entry20* data2 = (Entry20*)arr2->data;

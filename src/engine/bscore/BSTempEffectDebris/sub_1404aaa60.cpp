@@ -63,7 +63,7 @@ extern "C" NiNode* TESObjectCELL_Get3D(TESObjectCELL*);  // 1402be360
 extern "C" void BSTempEffectDebris_InitHavok(BSTempEffectDebris*, Actor*);  // 1404aa630
 extern "C" void NiAVObject_Update(NiAVObject*, NiUpdateData*);  // 140ee0930
 extern "C" long long TESHavokUtilities_AddVelocity(NiObject*, void*, bool);  // 140404e40
-extern "C" void sub_140404f90(void*, void*, unsigned char);
+extern "C" void TESHavokUtilities_AddAngularVelocity(void*, void*, unsigned char);  // 140404f90
 extern "C" void ProcessLists_AddTempEffect(ProcessLists*, BSTempEffect*);  // 140784ad0
 extern "C" TES* DAT_1432303b8;
 extern "C" int DAT_14331c600;
@@ -155,7 +155,7 @@ extern "C" void sub_1404aaa60(BSTempEffectDebris* self, Actor* actor /* src: GUE
             flagPair[1] = 1;
             NiAVObject_Update((NiAVObject*)*debrisSlot, (NiUpdateData*)flagPair);
             TESHavokUtilities_AddVelocity((NiObject*)*debrisSlot, velocity, true);
-            sub_140404f90(*debrisSlot, angularVelocity, true);
+            TESHavokUtilities_AddAngularVelocity(*debrisSlot, angularVelocity, true);
             ProcessLists_AddTempEffect(ProcessLists_pInstance, self);
             if ((*(char*)&self->useDebrisCounter)) {
                 BSTempEffectDebrisNode* node = (BSTempEffectDebrisNode*)((void* (**)(void*))g_BSList_BSTempEffectDebris_Ptr[0])[1](g_BSList_BSTempEffectDebris_Ptr);  // src: GUESS (medium)

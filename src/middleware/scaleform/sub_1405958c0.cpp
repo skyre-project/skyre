@@ -18,7 +18,7 @@ extern "C" void* DAT_1431e0138;
 extern "C" void* DAT_1432049c0;
 
 extern "C" unsigned char sub_141256710(void* a, char* b, void** c);
-extern "C" void sub_1405f5270(void* g, unsigned id, void* v, unsigned code);
+extern "C" void BNETRequester_RequestCuratedList(void* g, unsigned id, void* v, unsigned code);  // 1405f5270
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
@@ -34,7 +34,7 @@ extern "C" void sub_1405958c0(void* unusedArg /* src: GUESS (low) */, Struct_140
     char* requestName = (char*)*unk08;
     char* v5 = requestName ? requestName : str_Empty_19;
     if (sub_141256710(g_pBSPlatform_BSBethesdaPlatform, v5, &v11)) {
-        sub_1405f5270(g_pRequester, 0x13, v11, ((unsigned int*)a2)[0]);
+        BNETRequester_RequestCuratedList(g_pRequester, 0x13, v11, ((unsigned int*)a2)[0]);
     } else {
         // one BSTArray (retail rsp+0x28): {data, cap} with the size at +0x10
         struct {

@@ -1,4 +1,4 @@
-// name: UnregisterEventSink  // src: GUESS (confidence: low) (removes a key from two pointer arrays under a spin lock, guarded by a lock object at +0x48; PlayerCo)
+// name: BSTEventSource<TESFurnitureEvent>::RegisterSink  // src: GUESS (confidence: high) (Locked add to sinks; callers pass the script event holder's source at 0x528 and TESFurnitureEvent sinks)
 // sub_1407b49d0: remove an entry from two pointer arrays under a per-object lock, then release the lock guard.
 #include "types/_nested.h"
 #include "types/BSTEventSource.h"

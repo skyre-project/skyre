@@ -1,4 +1,4 @@
-// name: BSSimpleList_PushOldHeadAndAssign  // src: GUESS (confidence: low) (pushes old list head into a 16-byte chain node via alloc callback or MMAlloc, then takes other's hea)
+// name: BSSimpleList::AddHead  // src: GUESS (confidence: high) (moves the old first item to a new second node and stores the new item in front)
 // sub_1402409f0 -- (list, other, alloc, arg): singly-linked 16-byte node chain {value, next} with the head value in
 // list[0] and the chain in list[1]: if `other` has a head value and the list already has one, push a node holding the old
 // head (allocated through the callback or the MemoryManager) onto the chain; then take other's head.

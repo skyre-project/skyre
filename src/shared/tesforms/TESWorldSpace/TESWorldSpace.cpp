@@ -524,7 +524,7 @@ extern "C" unsigned TESWorldSpace_GetKeyForWorldCoord(void* p);  // 14030e860
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" char* BSTArray_ctor_14200(void* mem);  // 140314200
 extern "C" void BSTScatterTable_Insert_13d40(void* map, unsigned* key, void* val, void* mem);  // 140313d40
-extern "C" void sub_1402db7c0(void* list, TESObjectREFR* obj);
+extern "C" void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add(void* list, TESObjectREFR* obj);  // 1402db7c0
 extern "C" char DAT_1431df4d8[];
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 namespace {
@@ -567,7 +567,7 @@ struct Ent {
 }
 extern "C" unsigned BSTArray_FindPtrIndex(void* list, void* obj);  // 1403134c0
 extern "C" void BSTArray_NiPointer_RemoveRange(void* list, unsigned idx, int flag);  // 1403156b0
-extern "C" void sub_1402d0fb0(clib::BSTArray<void>* self);
+extern "C" void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor(clib::BSTArray<void>* self);  // 1402d0fb0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" bool BSTHashSet_Remove(clib::BSTScatterTable* self, int* pkey);  // 1403154f0
 namespace {
@@ -760,7 +760,7 @@ __forceinline float absf_(float x) {
 extern "C" char* TESFile_GetThreadSafeParent(char*);  // 1401ce8b0
 extern "C" void BSCRC32_CRC_8Bytes(unsigned*, long long);  // 140ce25f0
 extern "C" void TESWorldSpace_dtor_0afe0(void* p);  // 14030afe0
-extern "C" int sub_1403deaf0(void* queue /* src: GUESS (low) */, void* form /* src: GUESS (low) */);
+extern "C" int CheckRefAgainstConditionsFunc_operator(void* queue /* src: GUESS (low) */, void* form /* src: GUESS (low) */);  // 1403deaf0
 extern "C" __declspec(thread) unsigned char game11_tls5d8;
 namespace {
 struct LockG {
@@ -1063,7 +1063,7 @@ struct Struct_140310ea0_node {
 };
 static_assert(sizeof(Struct_140310ea0_node) == 0x160, "Struct_140310ea0_node layout");
 }
-extern "C" unsigned int sub_1402c1800(void* a, void* b);
+extern "C" unsigned int TESObjectCELL_AddMapMarkersToList(void* a, void* b);  // 1402c1800
 extern "C" void TESObjectCELL_AssignPersistentRefsToCell(TESForm* form /* src: GUESS (medium) TESForm::FlushScrapRefs target */, TESObjectCELL* skyCell /* src: GUESS (medium) sky cell paired with form */);  // 1402c2730
 namespace {
 // Struct_140311c40_listNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1863,7 +1863,7 @@ void TESWorldSpace::AddToPersistentRefData(TESObjectREFR* refr /* src: GUESS (hi
             }
             list = bucket;
         }
-        sub_1402db7c0(list, refr);
+        BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add(list, refr);
     }
 }
 
@@ -1905,7 +1905,7 @@ void TESWorldSpace::RemoveFromPersistentRefData(TESObjectREFR* ref /* src: GUESS
                             if (idx != 0xFFFFFFFFu) BSTArray_NiPointer_RemoveRange(bucketList, idx, 1);
                             // bucket empty: free it and drop its map entry
                             if (!bucketList->unk10) {
-                                sub_1402d0fb0((clib::BSTArray<void>*)bucketList);
+                                BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor((clib::BSTArray<void>*)bucketList);
                                 operator_delete_sized(bucketList, 0x18);
                                 BSTHashSet_Remove(&this->fixedPersistentRefMap, (int*)&key);
                             }
@@ -1995,7 +1995,7 @@ void TESWorldSpace::AssignPersistentRefsToCell(TESObjectCELL* cell /* src: GUESS
                             }
                         }
                         if (arr->size == 0) {
-                            sub_1402d0fb0((clib::BSTArray<void>*)arr);
+                            BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor((clib::BSTArray<void>*)arr);
                             operator_delete_sized(arr, 0x18);
                             BSTHashSet_Remove(&this->fixedPersistentRefMap, &keyCopy);
                         }
@@ -2274,7 +2274,7 @@ __int64 TESWorldSpace::ForEachFixedPersistentRef(Opaque_1403dbec0_filter* filter
                                         TESObjectREFR** end = &it[count];  // src: GUESS (medium)
                                         // Run the filter over each ref in this cell's bucket; stop on first non-1 result.
                                         for (; it != end; ++it) {
-                                            result = sub_1403deaf0(filter, *it);
+                                            result = CheckRefAgainstConditionsFunc_operator(filter, *it);
                                             if (result != 1)
                                                 break;
                                         }
@@ -2836,7 +2836,7 @@ unsigned int TESWorldSpace::ClearPersistentRefData() {
                 if (*slot) {
                     long long owned = (long long)RECORD_OF(HashTableSlot, next, slot)->value;  // src: GUESS (medium)
                     if (owned) {
-                        ((void (*)(void* self))sub_1402d0fb0)((long long*)owned);
+                        ((void (*)(void* self))BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor)((long long*)owned);
                         ((void (*)(void* block, unsigned long long size))operator_delete_sized)((void*)owned, 0x18);
                     }
                     *slot = 0;
@@ -2883,7 +2883,7 @@ __int64 TESWorldSpace::BuildMapMarkerList(char* other /* src: GUESS (medium) */,
     }
     attachedRoot = (Opaque_140310ea0_attachedRoot*)node->unk88;
     if (attachedRoot)
-        result = sub_1402c1800(attachedRoot, other);
+        result = TESObjectCELL_AddMapMarkersToList(attachedRoot, other);
     if (!stopAtSelf) {
         // Visit every entry of the global list, matching those under the same root.
         TESDataHandler* globals = g_pTESDataHandler;  // src: GUESS (medium) (global list holder)
@@ -2905,7 +2905,7 @@ __int64 TESWorldSpace::BuildMapMarkerList(char* other /* src: GUESS (medium) */,
                 if (entryParent == (__int64)node) {
                     Opaque_140310ea0_entryChild* entryChild = (Opaque_140310ea0_entryChild*)entry->unk88;  // src: GUESS (medium) (+0x88 child of entry)
                     if (entryChild)
-                        sub_1402c1800(entryChild, other);
+                        TESObjectCELL_AddMapMarkersToList(entryChild, other);
                 }
             }
             ++listIt;

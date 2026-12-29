@@ -1,4 +1,4 @@
-// name: UIMovie::RegisterFrameCallback  // src: GUESS (confidence: low) (resolves a movie path/frame target, allocates a 0xD0 entry, registers it via sub_140d42820)
+// name: GFxMovieRoot::AddMovieLoadQueueEntry  // src: GUESS (confidence: high) (resolves the target path to a character or level, builds a load entry for the URL and queues it)
 // sub_140d42010: resolves a Scaleform member/frame target and allocates/registers a 0xD0-byte entry
 #include "types/GASEnvironment.h"
 #include "types/GFxCharacterHandle.h"

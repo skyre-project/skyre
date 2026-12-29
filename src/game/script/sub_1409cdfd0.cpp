@@ -1,4 +1,4 @@
-// name: ReleaseSlotRefs  // src: GUESS (confidence: low) (refcount release loop over 0x18-stride array)
+// name: SkyrimScript::SoundCallbackMgr::ClearCallbacks  // src: GUESS (confidence: medium) (hash map clear for the manager's only table: releases every refcounted value, optionally frees it; both destructors call it)
 // Releases refcounted slot entries in a 0x18-stride array at a1+0x20 (count a1+4); optionally frees the array via sub_140cde6a0 under a lock.
 #include "types/MemoryManager.h"
 #include <windows.h>

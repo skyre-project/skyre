@@ -17,7 +17,7 @@ struct Content {
 static_assert(offsetof(Content, unk5cf8) == 0x5CF8 && offsetof(Content, unka0f8) == 0xA0F8, "Content layout");
 static_assert(offsetof(Content, lists) == 0xAA18 && sizeof(Content) == 0xAB58, "Content layout");
 
-extern "C" void bnet_ContentDetails_ctor(void* details);  // 14134f4e0: constructors
+extern "C" void bnet_Mods_ContentBase_ctor(void* details);  // 14134f4e0: constructors
 extern "C" void bnet_Mods_MediaInfo_ctor(void* author);  // 14134ddb0
 extern "C" void std_vector_ctor_4f4c0(void* list);  // 14134f4c0: constructor and destructor of a list
 extern "C" void std_vector_dtor_6e7a0(void* list);  // 14126e7a0
@@ -29,7 +29,7 @@ extern "C" bnet::JsonConverter sub_141401e10;
 static __forceinline Content* NewContent() {
     Content* content = (Content*)g_bnet_ModDetails_dtor_pItem(sizeof(Content));
     memset(content, 0, sizeof(Content));
-    bnet_ContentDetails_ctor(content->details);
+    bnet_Mods_ContentBase_ctor(content->details);
     memset(content->author, 0, sizeof(content->author));
     bnet_Mods_MediaInfo_ctor(content->author);
     for (void*& word : content->unk5cf8)

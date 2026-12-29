@@ -346,7 +346,7 @@ extern "C" char DAT_141b5adc8[];
 extern "C" void sub_14160e5f0(void*, unsigned long long);
 extern "C" char AnimatedFloat_Update(char* p, float a2);  // 1415ed0f0
 extern "C" void UIElement_ArrangeRowLayout(void* p);  // 14160ade0
-extern "C" void sub_1415f1b00(void* p, float a2, float a3);
+extern "C" void UI_Button3_CenterImageAt(void* p, float a2, float a3);  // 1415f1b00
 extern "C" char vtbl_141b59880[];
 extern "C" char vtbl_141b59a38[];
 extern "C" char vtbl_141b59cc8[];
@@ -732,7 +732,7 @@ void DescriptionBox::Update(float dt) {
     (*(void (**)(void*, Rect4*))(leftButton->unk00)->unk40)(leftButton, &rect);
 
     if (this->unk88 != 0) {
-        sub_1415f1b00(this->unk80, 70.0f, 40.0f);
+        UI_Button3_CenterImageAt(this->unk80, 70.0f, 40.0f);
     }
 
     Struct_1415e8ed0_c90* rightButton = (Struct_1415e8ed0_c90*)this->unk90;
@@ -755,7 +755,7 @@ void DescriptionBox::Update(float dt) {
     (*(void (**)(void*, Rect4*))(rightButton->unk00)->unk40)(rightButton, &rect);
 
     if (this->unk98 != 0) {
-        sub_1415f1b00(this->unk90, 70.0f, 15.0f);
+        UI_Button3_CenterImageAt(this->unk90, 70.0f, 15.0f);
     }
 
     rightButton = (Struct_1415e8ed0_c90*)this->unk90;

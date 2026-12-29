@@ -1,4 +1,4 @@
-// name: MemoryManager::LookupHeapByKey  // src: GUESS (confidence: low) (RB-tree lower_bound on a 64-bit key, -1 scans a type-0x18 registry list, hash-bucket fallback)
+// name: RecordCache::GetTexture  // src: GUESS (confidence: medium) (tree lookup by picture key, requests it on a miss; menus put the result in image slots)
 // sub_1415e3c30 -- look up an entry by 64-bit key in an RB-tree (lower_bound); -1 = scan the registry list for type 0x18; falls back to a hash-table default
 #include "types/UIImageTextureSlot.h"
 #include "global_names.h"  // global names

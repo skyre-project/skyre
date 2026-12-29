@@ -57,8 +57,8 @@ struct TreeNode {
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" char* vector_Emplace_reallocate_1de30(void* v, MarketplaceContent* where, MarketplaceContent* val);  // 14011de30
-extern "C" char* sub_14011e4b0(MarketplaceContent* self, const char* src);
-extern "C" bool sub_1415bd060(void* a1);
+extern "C" char* MarketplaceContent_ctor(MarketplaceContent* self, const char* src);  // 14011e4b0
+extern "C" bool MarketplaceContent_RefreshFromLookup(void* a1);  // 1415bd060
 extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self) noexcept;  // 1415bdb80
 extern "C" void* MarketplaceContent_ctor_bde20(char* p1, long long* p2, Opaque_1415bde20_arg3* p3, Opaque_1415bde20_arg4* p4);
 
@@ -109,7 +109,7 @@ extern "C" void sub_14058cb80(Vec* output /* src: GUESS (medium) */, const StrLi
                 if (entry->name)
                     s = entry->name;
                 Obj170 obj{TempBSStr(s)};
-                if (sub_1415bd060(obj.pad)) {
+                if (MarketplaceContent_RefreshFromLookup(obj.pad)) {
                     unsigned int i = 0;
                     if (wantedNames->count > 0) {
                         StdStr* end = obj.end;
@@ -149,12 +149,12 @@ extern "C" void sub_14058cb80(Vec* output /* src: GUESS (medium) */, const StrLi
                 if (entry->name)
                     s = entry->name;
                 Obj170 obj{TempBSStr(s)};
-                if (sub_1415bd060(obj.pad)) {
+                if (MarketplaceContent_RefreshFromLookup(obj.pad)) {
                     char* curEnd = output->end;
                     if (output->cap == curEnd) {
                         vector_Emplace_reallocate_1de30(output, (MarketplaceContent*)curEnd, (MarketplaceContent*)obj.pad);
                     } else {
-                        sub_14011e4b0((MarketplaceContent*)curEnd, obj.pad);
+                        MarketplaceContent_ctor((MarketplaceContent*)curEnd, obj.pad);
                         output->end += 0x170;
                     }
                 }

@@ -1,4 +1,4 @@
-// name: BarrierProjectile_ReleaseHavokObject  // src: GUESS (confidence: low) (Releases the hkReferencedObject at +0x20 via RemoveReference, nulls the slot; caller is BarrierProje)
+// name: Projectile::ImpactData::~ImpactData  // src: GUESS (confidence: high) (Releases the Havok object at 0x20; callers then free the 0x50-byte items of the impacts list)
 
 namespace {
 // Struct_1407f6c40_self: the part of an object this function uses; src: SHAPE (a view, class not known)

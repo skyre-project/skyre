@@ -1,4 +1,4 @@
-// name: PlayerCharacter::GetScrapArrayEntry  // src: GUESS (confidence: low) (gathers item+0x68 from locked container array into scrap array, returns element idx)
+// name: GetAnimationGraphEventSource  // src: GUESS (confidence: medium) (collects graph+0x68, the BSAnimationGraphEvent source, of all graphs and returns the one at the index)
 // sub_140765930 -- collect (item+0x68) for every non-null entry of the container's pointer array
 // into a scrap array under the container lock, then return element [idx] through *out.
 #include "types/BSAnimationGraphManager.h"

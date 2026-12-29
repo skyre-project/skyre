@@ -68,7 +68,7 @@ struct BaseExtraList {
     SKD_METHOD BSExtraData* AddExtraData(BSExtraData* node /* src: GUESS (high) */); // sub_140156dc0
     SKD_METHOD void* TransferExtraData(BSExtraData* extra /* src: GUESS (medium) */, BaseExtraList* owner /* src: GUESS (low) */); // sub_140157170
     SKD_METHOD bool GetExtraFlag(bool* outFlag /* src: GUESS (medium) */); // sub_140164740
-    SKD_METHOD void* GetInventoryOwnerRef();            // sub_140164c20
+    SKD_METHOD void* GetInventoryChanges();            // sub_140164c20
     SKD_METHOD unsigned* GetCount(unsigned* out /* src: GUESS (medium) caller-supplied result slot */); // sub_140164c80
     SKD_METHOD unsigned char GetLookupFlagBit0();       // sub_140164cf0
     SKD_METHOD unsigned char IsGhost();                 // sub_140164d20
@@ -101,7 +101,7 @@ struct BaseExtraList {
     SKD_METHOD void SetStartingPosition(BGSLocation* value /* src: GUESS (low) */, long long unusedArg3 /* src: GUESS (low) */, long long unusedArg4 /* src: GUESS (low) */); // sub_14016a370
     SKD_METHOD void SetMultiBound(BSMultiBound* multiBound /* src: GUESS (high) */); // sub_14016a8a0
     SKD_METHOD void SetLinkedRefExtra(BSPortal* newRef /* src: GUESS (medium) */); // sub_14016abf0
-    SKD_METHOD void SetExtraFlagByte(int value /* src: GUESS (medium) */); // sub_140170980
+    SKD_METHOD void SetActionFlag(int value /* src: GUESS (medium) */); // sub_140170980
     SKD_METHOD void ClearLoadFlags(int mask /* src: GUESS (medium) bit mask to clear */); // sub_140170ad0
     SKD_METHOD void SetLastFinishedSequence(void* sequence /* src: GUESS (medium) */); // sub_140162670
     SKD_METHOD void GetOrCreateExtraAndApply(MultiBoundMarkerData* payload /* src: GUESS (low) */); // sub_14016a770
@@ -150,7 +150,7 @@ struct BaseExtraList {
     SKD_METHOD BSExtraData* GetOrCreateExtra();         // sub_14015fcb0
     SKD_METHOD void SetExtraType0xA3(TESObjectCELL* cell /* src: GUESS (medium) */); // sub_140163740
     SKD_METHOD void SetAttachRef(int* value /* src: GUESS (medium) */); // sub_140165cf0
-    SKD_METHOD void StopSoundCallBack();                // sub_14016edb0
+    SKD_METHOD void RemoveSayToInfoExtra();                // sub_14016edb0
     static SKD_METHOD void SetLastExtra(void* apList__p, BSExtraData* item /* src: FO4_PDB */ /* src: GUESS (medium) */); // sub_140156770
     SKD_METHOD unsigned long long ItemsInList();        // sub_1401573b0
     SKD_METHOD bool HasExtra(unsigned idx /* src: GUESS (medium) */); // sub_1401573e0

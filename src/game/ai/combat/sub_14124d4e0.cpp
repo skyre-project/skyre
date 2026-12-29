@@ -129,11 +129,11 @@ extern "C" float DAT_1420d4d80;
 
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char* AllocateFromScrapHeap(char* a, char* b);  // 140ce3f70
-extern "C" uint16_t BSNavmesh_AppendRecord(MeshData* a1, Vec3* a2);  // 1411df2c0
+extern "C" uint16_t BSNavmesh_AddVertex(MeshData* a1, Vec3* a2);  // 1411df2c0
 extern "C" bool BSNavmesh_ComputeNavMeshZForLocation_e3bc0(MeshData* a1, Vec3* a2, float a3, float a4, float* a5);  // 1411e3bc0
 extern "C" int QuantizeNavcutCoord(float a1, bool a2, int a3);  // 1411fe480
-extern "C" char sub_14124fa90(long long* a1, void* a2);
-extern "C" char* sub_14124fd30(Pool** a1, long long a2, long long a3, int a4);
+extern "C" char BSNavmeshObstacleCutter_IsPointInOverlappedArea(long long* a1, void* a2);  // 14124fa90
+extern "C" char* BSNavmeshObstacleCutter_CreateEdge(Pool** a1, long long a2, long long a3, int a4);  // 14124fd30
 
 namespace {
 
@@ -201,7 +201,7 @@ extern "C" void sub_14124d4e0(Builder* self) {
     VertexNode* verts[4];
     for (int i = 0; i < 4; ++i) {
         Vec3 pt = worldPts[i];
-        uint16_t idx = BSNavmesh_AppendRecord(self->mesh, &pt);
+        uint16_t idx = BSNavmesh_AddVertex(self->mesh, &pt);
 
         BlockPool* pool = self->pool;
         Struct_14124d4e0_page* page = (Struct_14124d4e0_page*)pool->curPage;
@@ -229,7 +229,7 @@ extern "C" void sub_14124d4e0(Builder* self) {
         vnode->vertIdx = idx;
         *(uint32_t*)&vnode->f2 = 1;
         vnode->f6 = 0;
-        vnode->f5 = sub_14124fa90((long long*)self, &self->mesh->verts[idx * 3]);
+        vnode->f5 = BSNavmeshObstacleCutter_IsPointInOverlappedArea((long long*)self, &self->mesh->verts[idx * 3]);
         verts[i] = vnode;
 
         {
@@ -243,7 +243,7 @@ extern "C" void sub_14124d4e0(Builder* self) {
 
     EdgeNode* edges[4];
     for (int i = 0; i < 4; ++i) {
-        EdgeNode* edge = (EdgeNode*)sub_14124fd30(
+        EdgeNode* edge = (EdgeNode*)BSNavmeshObstacleCutter_CreateEdge(
             (Pool**)self,
             (long long)verts[i],
             (long long)verts[(i + 1) & 3],

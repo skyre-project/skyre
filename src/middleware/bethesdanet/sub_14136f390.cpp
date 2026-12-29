@@ -45,8 +45,8 @@ extern "C" void bnet_Request_AddSessionToken(void* self, void* sp, bool flag);  
 extern "C" char* bnet_Url_ctor(void* self, void* s);  // 1413e5980
 extern "C" void bnet_Url_AppendPath(void* self, const void* s);  // 1413e5f70
 extern "C" void bnet_Request_AddNumberHeader(void* self);  // 1413d3e90
-extern "C" void sub_1413d3e40(void* self);
-extern "C" void sub_1413d3f00(void* self, void* sp);
+extern "C" void bnet_Request_AddGameSessionHeader(void* self);  // 1413d3e40
+extern "C" void bnet_Request_AddPersistentUserIdHeader(void* self, void* sp);  // 1413d3f00
 extern "C" void WritePreferenceRequest(void* out, void* src);  // 1413d2740
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
@@ -108,7 +108,7 @@ extern "C" void* sub_14136f390(Struct_14134b2f0* self, unsigned long long* a2, S
     tokenSession[1] = a2[1];
     bnet_Request_AddSessionToken(self, tokenSession, false);
     bnet_Request_AddNumberHeader(self);
-    sub_1413d3e40(self);
+    bnet_Request_AddGameSessionHeader(self);
     userSession[0] = 0;
     userSession[1] = 0;
     sessionBlock = (Struct_14136f390_v10p*)a2[1];
@@ -117,7 +117,7 @@ extern "C" void* sub_14136f390(Struct_14134b2f0* self, unsigned long long* a2, S
     }
     userSession[0] = a2[0];
     userSession[1] = a2[1];
-    sub_1413d3f00(self, userSession);
+    bnet_Request_AddPersistentUserIdHeader(self, userSession);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     WritePreferenceRequest(a3, &self->unk21FB8);
     controlBlock = (volatile long*)a2[1];

@@ -38,7 +38,7 @@ struct Struct_141466f10_v1 {
 static_assert(sizeof(Struct_141466f10_v1) == 0x200, "Struct_141466f10_v1 layout");
 }
 
-extern "C" void* sub_141467870(void* p);
+extern "C" void* bnet_FindHttpMessageEnd(void* p);  // 141467870
 
 namespace {
 struct Pair16 {
@@ -56,5 +56,5 @@ extern "C" bool sub_141466f10(Struct_141466f10_a1* self /* src: GUESS (medium) *
     Pair16 pair;
     pair.lo = rax;
     pair.hi = rdx;
-    return sub_141467870(&pair) != 0;
+    return bnet_FindHttpMessageEnd(&pair) != 0;
 }

@@ -112,7 +112,7 @@ extern "C" void EmptyFunction_00b30();  // 140f00b30
 extern "C" char DAT_1417fffb8[];
 extern "C" volatile long DAT_14331c620;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void sub_140f00830(void*);
+extern "C" void BSTScatterTableBase_dtor_00830(void*);  // 140f00830
 namespace {
 struct Node140f00a70 {
     unsigned long long key;
@@ -361,7 +361,7 @@ void* NiDefaultAVObjectPalette::DeletingDtor(unsigned int flags /* src: GUESS (m
     SKD_FN(140f00a10);
     Struct_140f00a10_base* base = (Struct_140f00a10_base*)this;  // src: GUESS (medium) raw byte view of the object for offset writes
     (*(void**)this) = NiDefaultAVObjectPalette_vftable;
-    sub_140f00830(&base->unk18);  // 0x18 = embedded paletteMap member (src: GUESS (low))
+    BSTScatterTableBase_dtor_00830(&base->unk18);  // 0x18 = embedded paletteMap member (src: GUESS (low))
     (*(void**)this) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1)

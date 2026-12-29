@@ -42,7 +42,7 @@ struct Struct_14126cd50_tag {};
 }  // namespace
 
 extern "C" void sub_14126cf30(Struct_14126cd50_base* self, const Struct_14126cd50_base* other);  // copy constructors
-extern "C" void sub_14126d710(Struct_14126cd50_entry* self, const Struct_14126cd50_entry* other);
+extern "C" void bnet_Mods_MediaInfo_ctor_6d710(Struct_14126cd50_entry* self, const Struct_14126cd50_entry* other);  // 14126d710
 extern "C" void unknown_copy_constructor(Struct_14126cd50_item* self, const Struct_14126cd50_item* other);  // 1412638b0
 extern "C" void std_vector_ctor_6c790(bnet::Vector<Struct_14126cd50_entry>* self, const bnet::Vector<Struct_14126cd50_entry>* other);  // 14126c790: the heap parts
 extern "C" void std_vector_ctor_6cad0(bnet::Vector<Struct_14126cd50_item>* self, const bnet::Vector<Struct_14126cd50_item>* other);  // 14126cad0
@@ -81,8 +81,8 @@ __forceinline void CopyVector(bnet::SmallVector<T, 12>* self, const bnet::SmallV
 
 extern "C" Struct_14126cd50_record* sub_14126cd50(Struct_14126cd50_record* self /* src: GUESS (high) */, Struct_14126cd50_record* other /* src: GUESS (high) */) {
     sub_14126cf30(&self->base, &other->base);
-    sub_14126d710(&self->unk5750, &other->unk5750);
-    CopyVector(&self->entries, &other->entries, std_vector_ctor_6c790, bnet_FixedVector_clear_74700, std_vector_assign_0x5A8, sub_14126d710);
+    bnet_Mods_MediaInfo_ctor_6d710(&self->unk5750, &other->unk5750);
+    CopyVector(&self->entries, &other->entries, std_vector_ctor_6c790, bnet_FixedVector_clear_74700, std_vector_assign_0x5A8, bnet_Mods_MediaInfo_ctor_6d710);
     CopyVector(&self->items, &other->items, std_vector_ctor_6cad0, bnet_FixedVector_clear_74840, std_vector_assign_0xC0, unknown_copy_constructor);
     EHVectorCopyConstructorIterator(self->lists, other->lists, sizeof(Struct_14126cd50_list), 12, std_vector_ctor_6c910, std_vector_dtor_6e7a0);
     std_vector_ctor_6c5e0(&self->unkAB38, &other->unkAB38);

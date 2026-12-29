@@ -101,11 +101,11 @@ extern "C" char DAT_1420b8ba8;
 extern "C" unsigned DAT_14219e55c;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" char Actor_ShouldBeRagdolled(void* self);  // 140687c20
-extern "C" void sub_1406b7c40(IAnimationGraphManagerHolder* self, void* arg);
+extern "C" void IAnimationGraphManagerHolder_HasRagdoll(IAnimationGraphManagerHolder* self, void* arg);  // 1406b7c40
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
-extern "C" long long sub_140555fd0(char* flag, long long** pp);
+extern "C" long long RagdollSystemUtils_AddRagdollToWorldFunctor_operator(char* flag, long long** pp);  // 140555fd0
 extern "C" NiNode* TESObjectREFR_Get3D2(char* ref);  // 1402ebce0
-extern "C" void sub_1406b8190(IAnimationGraphManagerHolder* self, void* arg);
+extern "C" void IAnimationGraphManagerHolder_InitRagdoll(IAnimationGraphManagerHolder* self, void* arg);  // 1406b8190
 namespace {
 inline char* SlotBase(char* arrayArg /* src: GUESS (high) */) {
     Struct_1407dc2e0_SlotBase_array* array = (Struct_1407dc2e0_SlotBase_array*)arrayArg;
@@ -167,7 +167,7 @@ bool BSPhysicsHitHandler::Hit(unsigned* handle /* src: GUESS (medium) */, unsign
                     if (!Actor_ShouldBeRagdolled(actor) && (actor->unkC8 & 0x3C000) == 0) {
                         char flag = 0;
                         IAnimationGraphManagerHolder* comp = (IAnimationGraphManagerHolder*)((Struct_1407dc2e0_actor_2*)actor)->unk38;
-                        sub_1406b7c40(comp, &flag);
+                        IAnimationGraphManagerHolder_HasRagdoll(comp, &flag);
                         if (flag) {
                             char ok = 0;
                             obj = 0;
@@ -180,7 +180,7 @@ bool BSPhysicsHitHandler::Hit(unsigned* handle /* src: GUESS (medium) */, unsign
                                 for (unsigned i = 0; i < obj->unk50 && r == 1; ++i) {
                                     char* arr = (char*)&obj->unk48;
                                     if (obj->unk40 >= 0) arr = *(char**)arr;
-                                    r = sub_140555fd0(&ok, &((long long**)arr)[i]);
+                                    r = RagdollSystemUtils_AddRagdollToWorldFunctor_operator(&ok, &((long long**)arr)[i]);
                                 }
                                 UnlockGuard(guard);
                                 core1_tlsAllocTag = oldTag;
@@ -191,7 +191,7 @@ bool BSPhysicsHitHandler::Hit(unsigned* handle /* src: GUESS (medium) */, unsign
                             }
                             TESObjectREFR_Get3D2((char*)actor)->UpdateRigidConstraints(1, 1, 0);
                             char zero = 0;
-                            sub_1406b8190(comp, &zero);
+                            IAnimationGraphManagerHolder_InitRagdoll(comp, &zero);
                         }
                     }
                 }

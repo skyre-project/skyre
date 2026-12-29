@@ -72,9 +72,9 @@ struct Struct_140c0b130_handles {
 static_assert(sizeof(Struct_140c0b130_handles) == 0x8, "Struct_140c0b130_handles layout");
 }
 
-extern "C" long long sub_140c10cd0(char* grid, char* node, int id, char* other, void* pairs);
+extern "C" long long hkp3AxisSweep_beginOverlapCheckMarker(char* grid, char* node, int id, char* other, void* pairs);  // 140c10cd0
 extern "C" long long hkp3AxisSweep_endOverlapCheckMarker(char* grid, char* node, int id, char* other, void* pairs);  // 140c10da0
-extern "C" long long hkp3AxisSweep_addPair_10e90(char* node, char* other, void* pairs);  // 140c10e90
+extern "C" long long hkp3AxisSweep_beginOverlap(char* node, char* other, void* pairs);  // 140c10e90
 extern "C" long long hkp3AxisSweep_addPair_10f10(char* node, char* other, void* pairs);  // 140c10f10
 
 namespace {
@@ -113,9 +113,9 @@ __forceinline bool Overlap(char* n, char* o) {
 template <int axis>
 __forceinline void AddPair(char* sweep, char* n, unsigned id, char* o, void* pairs) {
     if (axis == 0)
-        sub_140c10cd0(((Struct_AddPair_a0_2*)sweep)->unkF8, n, (int)id, o, pairs);
+        hkp3AxisSweep_beginOverlapCheckMarker(((Struct_AddPair_a0_2*)sweep)->unkF8, n, (int)id, o, pairs);
     else
-        hkp3AxisSweep_addPair_10e90(n, o, pairs);
+        hkp3AxisSweep_beginOverlap(n, o, pairs);
 }
 
 template <int axis>

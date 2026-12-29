@@ -123,7 +123,7 @@ extern "C" char DAT_1431df561;
 extern "C" char* DAT_1431a5720;
 extern "C" int DAT_14219e55c;
 extern "C" void TESModel_dtor_ea9e0(void** self /* src: GUESS (medium) */);  // 1401ea9e0
-extern "C" void sub_14020c650(char* node /* src: GUESS (medium) */);
+extern "C" void BSModelDB_ReleaseEntry(char* node /* src: GUESS (medium) */);  // 14020c650
 extern "C" bool BSSoundHandle_Play(int* self);  // 140cc95d0
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 // BSAudioManager::GetSingleton
@@ -271,7 +271,7 @@ void BGSCameraShot::Destruct() {
     Struct_140152b50* cameraHandlePtr = (Struct_140152b50*)*(char**)&this->cameraHandle;  // src: GUESS (low)
     if (cameraHandlePtr) {
         *(void**)&this->cameraHandle = 0;
-        sub_14020c650((char*)cameraHandlePtr);
+        BSModelDB_ReleaseEntry((char*)cameraHandlePtr);
     }
     if (bPlayCameraZoomSounds && !((Struct_1403189e0_DAT_1431a5720*)VATS_pInstance)->unk18) {
         bPlayCameraZoomSounds = 0;
@@ -279,7 +279,7 @@ void BGSCameraShot::Destruct() {
         BSAudioManager* audioManager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (high)
         audioManager->GetSoundHandleByName(&g.v, str_UIVATSCameraOut, 0x1a);
     }
-    sub_14020c650(*(char**)&this->cameraHandle);
+    BSModelDB_ReleaseEntry(*(char**)&this->cameraHandle);
     release_keep((char*)&this->avObject);
     release_keep((char*)&this->cameraNode);
     release_keep((char*)&this->targetNode);

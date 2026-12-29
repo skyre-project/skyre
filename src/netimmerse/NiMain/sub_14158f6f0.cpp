@@ -1,4 +1,4 @@
-// name: NiGeometryData_AppendStreams  // src: GUESS (confidence: low) (appends 12B, 16B and 1B strided records at a shared count, bumps count; 0xFFFF limit and refcounted )
+// name: BSNiLinesConstructor::AddLines  // src: GUESS (confidence: medium) (appends lines to the constructor's shape and flushes when full)
 // sub_14158f6f0: grow-check/rebind buffer slot at +0x128 when count overflows 0xFFFF, then append n records (12B, 16B, 1B strides) and bump count.
 #include "types/Struct_14158f5b0.h"
 #include "types/NiRefObject.h"
@@ -10,7 +10,7 @@
 // Opaque_14158f6f0_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14158f6f0_result;
 
-extern "C" unsigned long long sub_14158f9d0(void*);
+extern "C" unsigned long long BSNiLinesConstructor_CreateGeometry(void*);  // 14158f9d0
 extern "C" void* crt_memcpy(void* d, const void* s, unsigned long long n);  // 1415a97ec
 extern "C" void* DAT_14331d7c0;
 
@@ -18,7 +18,7 @@ extern "C" void* sub_14158f6f0(unsigned int* buf /* src: GUESS (medium) */, unsi
     size_t count = addCount;  // src: GUESS (medium)
     if (addCount + *buf > 0xFFFF) {
         // Count would overflow the 16-bit limit: rebind the slot at +0x128 to a fresh object.
-        Struct_14158f5b0* ext = (Struct_14158f5b0*)sub_14158f9d0(buf);  // src: GUESS (medium)
+        Struct_14158f5b0* ext = (Struct_14158f5b0*)BSNiLinesConstructor_CreateGeometry(buf);  // src: GUESS (medium)
         if (ext) {
             NiRefObject* obj = (NiRefObject*)(*(void* (**)(void*, bool))(*(char**)IRendererResourceManager_pInstance + 0x100))(IRendererResourceManager_pInstance, true);  // src: GUESS (low)
             NiRefObject* newRef = obj;  // src: GUESS (low)

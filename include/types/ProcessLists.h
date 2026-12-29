@@ -102,7 +102,7 @@ struct ProcessLists {
     SKD_METHOD void RemoveStateEntriesForOwner(char* owner /* src: GUESS (medium) */); // sub_140784cc0
     SKD_METHOD unsigned sub_140784e70(float amount /* src: GUESS (low) */); // sub_140784e70
     SKD_METHOD int NotifyEntriesRemoved(TESObjectREFR* key /* src: GUESS (low) */, TESEffectShader* owner /* src: GUESS (low) */); // sub_140785310
-    SKD_METHOD int MarkRemovedCallbacks(TESObjectREFR* ref /* src: GUESS (low) (passed to TESObjectREFR::GetHandle) */, BGSArtObject* form /* src: GUESS (low) (compared against entry+0xb8) */); // sub_140785420
+    SKD_METHOD int FinishModelEffect(TESObjectREFR* ref /* src: GUESS (low) (passed to TESObjectREFR::GetHandle) */, BGSArtObject* form /* src: GUESS (low) (compared against entry+0xb8) */); // sub_140785420
     SKD_METHOD int DetachTempEffects();                 // sub_140785670
     SKD_METHOD unsigned char AreHostileActorsNear(Opaque_140785b30_outList* outList /* src: GUESS (low) */); // sub_140785b30
     SKD_METHOD int RequestHighestDetectionLevelAgainstActor(TESObjectREFR* target /* src: GUESS (medium) */, int* count /* src: GUESS (high) */); // sub_140786350

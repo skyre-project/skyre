@@ -52,7 +52,7 @@ struct BSStr {
 };
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" bool sub_1401189f0(const void* a, void* b);
+extern "C" bool MarketplaceItem_HasID(const void* a, void* b);  // 1401189f0
 extern "C" char DAT_141b58020[];
 
 extern "C" void sub_1415ff0a0(Struct_1415ff0a0_self* mgr /* src: GUESS (medium) */, Struct_1415ff0a0_a2* replacement /* src: GUESS (medium) */) {
@@ -75,7 +75,7 @@ extern "C" void sub_1415ff0a0(Struct_1415ff0a0_self* mgr /* src: GUESS (medium) 
                     if (newName)
                         nameSrc = newName;
                     BSString_Set_0d710(&s, nameSrc, 0);
-                    if (sub_1401189f0((void*)sub->unk58, &s)) {
+                    if (MarketplaceItem_HasID((void*)sub->unk58, &s)) {
                         long long vtbl = sub->unk00;  // src: GUESS (medium) vtable pointer
                         sub->unk58 = (long long)obj;
                         (*(void (**)(void*))(vtbl + 0x70))(sub);  // vfunc +0x70 rebind

@@ -19,7 +19,7 @@ extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" long long sub_140fffef0(void* arr, unsigned int want, unsigned int n);
-extern "C" void* sub_140fffea0(void* arr, unsigned int start, unsigned int n);
+extern "C" void* BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_ConstructItems(void* arr, unsigned int start, unsigned int n);  // 140fffea0
 
 extern "C" bool sub_141000020(Opaque_141000020_arr* arr /* src: GUESS (high) */, unsigned want /* src: GUESS (high) */) {
     clib::BSTArray<void>* self = (clib::BSTArray<void>*)arr;  // header: +0 data ptr, +8 capacity, +0x10 count
@@ -63,7 +63,7 @@ extern "C" bool sub_141000020(Opaque_141000020_arr* arr /* src: GUESS (high) */,
         return result;
     oldCount = self->size;
 fill:
-    sub_140fffea0(arr, oldCount, want - oldCount);
+    BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_ConstructItems(arr, oldCount, want - oldCount);
 done:
     self->size = want;
     return result;

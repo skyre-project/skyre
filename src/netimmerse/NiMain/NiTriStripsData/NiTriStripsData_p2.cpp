@@ -24,7 +24,7 @@ struct Opaque_140f19030_ownerSave;
 
 // Opaque_140f19030_ownerSave2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f19030_ownerSave2;
-extern "C" void sub_140f06bb0(void* a);
+extern "C" void NiObjectGroup_dtor(void* a);  // 140f06bb0
 extern "C" void crt_NiFree(const char* a);  // 140eaca30
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
@@ -54,7 +54,7 @@ short NiTriStripsData::Replace(unsigned short stripCount /* src: GUESS (high) */
             Opaque_140f19030_ownerSave* ownerSave = (Opaque_140f19030_ownerSave*)owner;  // src: GUESS (low)
             // drop this owner's reference; free the group when the last one releases
             if (--owner->unk18 == 0) {
-                sub_140f06bb0(owner);  // src: GUESS (low)
+                NiObjectGroup_dtor(owner);  // src: GUESS (low)
                 operator_delete_sized(ownerSave, 0x20);
             }
         }
@@ -63,7 +63,7 @@ short NiTriStripsData::Replace(unsigned short stripCount /* src: GUESS (high) */
             Opaque_140f19030_ownerSave2* ownerSave2 = (Opaque_140f19030_ownerSave2*)owner;  // src: GUESS (low)
             // same release for the strip-list owner
             if (--owner->unk18 == 0) {
-                sub_140f06bb0(owner);  // src: GUESS (low)
+                NiObjectGroup_dtor(owner);  // src: GUESS (low)
                 operator_delete_sized(ownerSave2, 0x20);
             }
         }

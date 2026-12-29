@@ -33,7 +33,7 @@ struct Struct_140e470f0_newSlot {
 static_assert(sizeof(Struct_140e470f0_newSlot) == 0x28, "Struct_140e470f0_newSlot layout");
 }
 extern "C" unsigned long long* GFxHashTable_Resize(GFxHashTableRef* self, void* heap /* src: GUESS (low) */, unsigned long long cap);  // 140e503e0
-extern "C" void sub_140d4fb80(void* self);
+extern "C" void GFxFontHandle_Release(void* self);  // 140d4fb80
 
 extern "C" int* sub_140e470f0(GFxHashTableRef* table /* src: GUESS (medium) */, void* heap /* src: GUESS (low) */, Struct_140e470f0_pair* pair /* src: GUESS (medium) */, u64 hash /* src: GUESS (medium) */) {
     Struct_140e503e0* hdr = table->buckets;  // src: GUESS (medium) header: [0]=count, [1]=bucket mask
@@ -90,7 +90,7 @@ L6:;
                 ++**valueSlot2;
             unsigned long long oldValue = slot->unk20;  // src: GUESS (medium)
             if (oldValue)
-                sub_140d4fb80((int*)oldValue);
+                GFxFontHandle_Release((int*)oldValue);
             result = *valueSlot2;
             slot->unk20 = (unsigned long long)result;
             slot->unk10 = probe;
@@ -117,7 +117,7 @@ L6:;
                 ++**valueSlot3;
             unsigned long long oldValue = slot->unk20;  // src: GUESS (medium)
             if (oldValue)
-                sub_140d4fb80((int*)oldValue);
+                GFxFontHandle_Release((int*)oldValue);
             result = *valueSlot3;
             slot->unk20 = (unsigned long long)result;
             slot->unk10 = 0xFFFFFFFFFFFFFFFFULL;

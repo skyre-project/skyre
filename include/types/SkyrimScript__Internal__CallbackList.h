@@ -41,7 +41,7 @@ struct SkyrimScript__Internal__CallbackList : public BSIntrusiveRefCounted {
     SKD_METHOD unsigned char LoadStreamedEntryTables(void* reader /* src: GUESS (medium) */, char* stream /* src: GUESS (medium) */); // sub_1409ae1c0
     SKD_METHOD SkyrimScript__Internal__CallbackList* Destruct_1409b1150(unsigned flags /* src: GUESS (high) */); // sub_1409b1150
     SKD_METHOD long long FindAndAcquire(long long key /* src: GUESS (medium) */); // sub_1409b1300
-    SKD_METHOD unsigned int UnregisterKey(unsigned long long key /* src: GUESS (medium) */); // sub_1409b2430
+    SKD_METHOD unsigned int RemoveEvent(unsigned long long key /* src: GUESS (medium) */); // sub_1409b2430
     SKD_METHOD void FlushPendingEvents();               // sub_1409add90
 };
 

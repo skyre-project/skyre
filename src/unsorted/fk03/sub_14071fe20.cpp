@@ -1,4 +1,4 @@
-// name: BGSProcedure_GetOwnerField240  // src: GUESS (confidence: low) (null-checks self+0x8 then returns pointer at offset 0x240 of that object)
+// name: AIProcess::GetCurrentPackageSpell  // src: GUESS (confidence: high) (returns middle-high spell at +0x240, chosen by the find-a-spell code and used by package procedures)
 // sub_14071fe20: returns *(void**)((char*)(*(void**)((char*)self + 0x8)) + 0x240) if *(self + 0x8) is non-null, else nullptr
 #include "types/Struct_14071fe20.h"
 #include "types/PackageProcedureContext.h"

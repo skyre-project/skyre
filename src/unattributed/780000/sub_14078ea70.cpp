@@ -3,7 +3,7 @@
 #include "types/ActorValueOwner.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-extern "C" unsigned char sub_1404454e0(char* a, char* b, char* c, char* d, unsigned long long e);
+extern "C" unsigned char ActorValueList_GetSkillUsageData(char* a, char* b, char* c, char* d, unsigned long long e);  // 1404454e0
 extern "C" float crt_powf(float base, float exp);  // 1415a98ca
 extern "C" char* DAT_143230778;
 extern "C" float DAT_1420a8ca8;
@@ -15,7 +15,7 @@ extern "C" void sub_14078ea70(char** table /* src: GUESS (low) */, unsigned int 
     float scale = 1.0f;  // src: GUESS (medium) multiplier passed by address
     float result = 0.0f;  // src: GUESS (high) returned value, starts at zero
     float offsetTerm = 0.0f;  // src: GUESS (medium) written by the query, added after scaling
-    sub_1404454e0((char*)(unsigned long long)(index + 6), (char*)&one, (char*)&zero, (char*)&scale, (unsigned long long)&offsetTerm);
+    ActorValueList_GetSkillUsageData((char*)(unsigned long long)(index + 6), (char*)&one, (char*)&zero, (char*)&scale, (unsigned long long)&offsetTerm);
     ActorValueOwner* queryObj = (ActorValueOwner*)(g_pPlayer + 0xB8);  // src: GUESS (medium) object at fixed global offset
     float dist = queryObj->GetPermanentActorValue(index + 6);  // src: GUESS (low) query result
     if (dist < kFloat_100) {

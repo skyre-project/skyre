@@ -45,13 +45,13 @@ extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, cons
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
-extern "C" MarketplaceContent* sub_1405869a0(void* obj);
-extern "C" void sub_140598760(unsigned int a1, int a2);
+extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
+extern "C" void ReportDownloadProgress(unsigned int a1, int a2);  // 140598760
 extern "C" unsigned int BNETRequester_HasRequest(void* a1, long long a2);  // 1405f3e70
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 
 extern "C" char DAT_141b58020[];
@@ -151,12 +151,12 @@ extern "C" void sub_1405988a0(Struct_1405869a0* src /* src: GUESS (medium) */, s
 
     g_MissingContent_CancelAndClear_qword_2 = value;
 
-    MarketplaceContent* listener = sub_1405869a0(src);  // src: GUESS (low)
+    MarketplaceContent* listener = FindMarketplaceContent(src);  // src: GUESS (low)
     if (listener) {
         ((void (*)(void*, char**))(*(MarketplaceContent_vtbl**)listener)->vf3)(listener, &g_InitializeGlobalState_data);
     }
 
-    sub_140598760(0x16, -1);
+    ReportDownloadProgress(0x16, -1);
 
     if (BNETRequester_HasRequest(g_pRequester, g_MissingContent_CancelAndClear_qword_2) == 0x101) {
         uint32_t eventCount = g_InitializeGlobalState_int_2 + 1;  // src: GUESS (low)
@@ -178,7 +178,7 @@ extern "C" void sub_1405988a0(Struct_1405869a0* src /* src: GUESS (medium) */, s
                 *argList.last = argVal;
                 argList.last += 1;
             }
-            sub_1415bb460(4, &argList, 0);
+            BSPlatform_DispatchListenerEvent(4, &argList, 0);
         }
     }
 

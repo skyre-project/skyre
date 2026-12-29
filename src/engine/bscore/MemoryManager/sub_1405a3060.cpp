@@ -2,7 +2,7 @@
 // sub_1405a3060: read a big-endian 16-bit value from a buffered reader (cur @+0xB8, end @+0xC0, refill flag @+0x30).
 #include "types/MemoryManager.h"
 
-extern "C" void sub_1405a7260(void* self);
+extern "C" void stbi_refill_buffer_a7260(void* self);  // 1405a7260
 
 namespace {
 // Reader_1405a3060: the part of the object this reader uses; src: SHAPE (a view, class not known)
@@ -23,7 +23,7 @@ unsigned char ReadByte_1405a3060(MemoryManager* self) {
     if (reader->cursor < reader->end)
         return *reader->cursor++;
     if (reader->refillEnabled != 0) {
-        sub_1405a7260(self);
+        stbi_refill_buffer_a7260(self);
         return *reader->cursor++;
     }
     return 0;

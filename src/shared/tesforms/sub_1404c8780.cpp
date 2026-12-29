@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_1404c8780_out) == 0x18, "Struct_1404c8780_out layout
 extern "C" unsigned long long TESWorldSpace_GetPersistentCell(char* a);  // 140310820
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
-extern "C" int sub_1404c8960(unsigned long long a, unsigned long long b);
+extern "C" int TESObjectCELL_CollectReferencesOfBase(unsigned long long a, unsigned long long b);  // 1404c8960
 extern "C" char DAT_1431df4d0[];
 
 namespace {
@@ -76,7 +76,7 @@ extern "C" __int64 sub_1404c8780(char* owner /* src: GUESS (medium) */, unsigned
         if (TESWorldSpace_GetPersistentCell((char*)form)) {
             unsigned long long resolved = TESWorldSpace_GetPersistentCell((char*)form);  // src: GUESS (medium)
             if (resolved)
-                status = sub_1404c8960(resolved, *ctx);
+                status = TESObjectCELL_CollectReferencesOfBase(resolved, *ctx);
             need = (status == 1);
         }
         if (need) {
@@ -111,7 +111,7 @@ extern "C" __int64 sub_1404c8780(char* owner /* src: GUESS (medium) */, unsigned
                     matchAll = true;
                     status = 1;
                     if (cb)
-                        status = sub_1404c8960(cb, *ctx);
+                        status = TESObjectCELL_CollectReferencesOfBase(cb, *ctx);
                 }
                 prevStatus = status;
                 do

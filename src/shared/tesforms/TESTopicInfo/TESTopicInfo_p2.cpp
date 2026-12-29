@@ -41,8 +41,8 @@ static_assert(sizeof(Struct_1403f3300_newNode) == 0x48, "Struct_1403f3300_newNod
 struct BSStringPool__Entry;
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(BSStringPool__Entry* str);  // 140eb1100
-extern "C" void sub_1403f5a10(TESTopicInfo* self, int flag);
-extern "C" long long TESTopicInfo_UpdateInfoLookupEntry(TESTopicInfo* self, int flag);  // 1403f5b80
+extern "C" void TESTopicInfo_SetSpeaker(TESTopicInfo* self, int flag);  // 1403f5a10
+extern "C" long long TESTopicInfo_SetWalkAwayTopic(TESTopicInfo* self, int flag);  // 1403f5b80
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 extern "C" long long DAT_14209ded0;
@@ -58,7 +58,7 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(char* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
-extern "C" Struct_1403ec8a0* sub_1403ec8a0(void* self);
+extern "C" Struct_1403ec8a0* TESResponse_ctor(void* self);
 extern "C" unsigned long long TESTopicInfo_ResponseData_assign(char* a1, char* a2);  // 1403ec920
 extern "C" void TESResponse_Load(char* a1, TESFile* a2);  // 1403ec980
 extern "C" void TESTopicInfo_TESResponse_LoadResponseText_TESTopicInfo_ResponseData_PopulateResponseText(char* a, char* b);  // 1403ecb00
@@ -89,7 +89,7 @@ struct ResponseNodeInlined {
     }
     __forceinline static void operator delete(void*, size_t) noexcept {}
     __forceinline ResponseNodeInlined() {
-        sub_1403ec8a0(this);
+        TESResponse_ctor(this);
     }
 };
 
@@ -100,7 +100,7 @@ struct ResponseNodeOutline {
     }
     __forceinline static void operator delete(void*, size_t) noexcept {}
     __forceinline ResponseNodeOutline() {
-        sub_1403ec8a0(this);
+        TESResponse_ctor(this);
     }
 };
 
@@ -157,8 +157,8 @@ void TESTopicInfo::InitializeData() {
         }
     }
 LABEL16:
-    sub_1403f5a10(this, 0);
-    return (void)(TESTopicInfo_UpdateInfoLookupEntry(this, 0));
+    TESTopicInfo_SetSpeaker(this, 0);
+    return (void)(TESTopicInfo_SetWalkAwayTopic(this, 0));
 }
 
 // sub_1403f3300  name: TESTopicInfo::GetResponseList  // src: COMMONLIB (CommonLibSSE-po3)

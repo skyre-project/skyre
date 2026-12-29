@@ -90,8 +90,8 @@ extern "C" long HidP_GetValueCaps_b941e(int reportType, ValueCaps* valueCaps, un
 extern "C" void scePad_CloseDeviceRecord(void* pad);  // 140ea5ba0: forgets the pad (with the devices locked)
 extern "C" void scePad_RemoveDevice(void* pad);  // 140ea7fd0: the same, locking them itself
 extern "C" int crt_libpadDeleteDevice(int handle);  // 140ea4000: _libpadDeleteDevice
-extern "C" void sub_140ea9c90(void* pad, const void* report);  // keeps what the firmware report says
-extern "C" unsigned sub_140ea5cf0(HANDLE file, bool isOn);
+extern "C" void scePad_StoreFirmwareInfo(void* pad, const void* report);  // 140ea9c90: keeps what the firmware report says
+extern "C" unsigned scePad_SendControlReport(HANDLE file, bool isOn);  // 140ea5cf0
 extern "C" unsigned short libScePad_ReadUInt16(const unsigned char* bytes);  // 140ea3ab0: a number of two bytes, the lower one first
 extern "C" void* scePad_AddDevice(const PadInfo* info, const void* path, bool isBehindAdapter);  // 140ea7b40: opens a pad::Device like `info`
 extern "C" void libScePad_SwitchOrDeletePad(void* pad);  // 140eaa200: the pad goes on by its other path
@@ -269,7 +269,7 @@ extern "C" void sub_140ea6a80(PadInfo* device /* src: GUESS (high) (a pad::Devic
         if (!GetFeature(device->file, report, 0x31))
             goto close;
         if (scePad_LockDeviceTable() == 0) {
-            sub_140ea9c90(device, report);
+            scePad_StoreFirmwareInfo(device, report);
             scePad_UnlockDeviceTable();
         }
         if (!scePad_IsInitialized())
@@ -344,7 +344,7 @@ extern "C" void sub_140ea6a80(PadInfo* device /* src: GUESS (high) (a pad::Devic
                 }
                 if (other) {
                     // The pad is open by another way already: it stays there.
-                    if (sub_140ea5cf0(device->file, true)) {
+                    if (scePad_SendControlReport(device->file, true)) {
                         GetLastError();
                         goto close;
                     }
@@ -353,7 +353,7 @@ extern "C" void sub_140ea6a80(PadInfo* device /* src: GUESS (high) (a pad::Devic
                 } else {
                     pad = (PadInfo*)scePad_AddDevice(&info, device->report, true);
                     if (!pad) {
-                        if (sub_140ea5cf0(device->file, true)) {
+                        if (scePad_SendControlReport(device->file, true)) {
                             GetLastError();
                             goto close;
                         }
@@ -367,11 +367,11 @@ extern "C" void sub_140ea6a80(PadInfo* device /* src: GUESS (high) (a pad::Devic
                         if (!GetFeature(device->file, report, 0x31))
                             goto close;
                         if (scePad_LockDeviceTable() == 0) {
-                            sub_140ea9c90(pad, report);
+                            scePad_StoreFirmwareInfo(pad, report);
                             scePad_UnlockDeviceTable();
                         }
                         if (pad->firmwareVersion < kMinFirmwareVersion) {
-                            sub_140ea5cf0(pad->file, pad->isClosed);
+                            scePad_SendControlReport(pad->file, pad->isClosed);
                             isWaiting = true;
                             SleepAMoment();
                             continue;

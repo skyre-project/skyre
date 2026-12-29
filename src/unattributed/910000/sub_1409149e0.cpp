@@ -1,4 +1,4 @@
-// name: ItemCard::~ItemCard  // src: GUESS (confidence: low) (releases two holder slots at +0x0 and +0x18, then frees self via the final call; destructor-shaped)
+// name: InventoryListUtils::ItemChangeComparator::~ItemChangeComparator  // src: GUESS (confidence: high) (frees the two per-slot arrays of the worn armour table that 1409413c0 builds for comparing items)
 // Two-stage holder teardown: conditional release of +0x18/+0x28 and +0x0/+0x10 slots, then final release of self.
 
 namespace {

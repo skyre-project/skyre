@@ -322,7 +322,7 @@ void* ExtraDataList::UpdateDistantData(TESObjectLAND* arg /* src: GUESS (medium)
     return ret;  // src: GUESS (low)
 }
 
-// sub_140162d10  name: ExtraDataList::RemoveExtraByTypeLocked  // src: GUESS (confidence: low) (takes _lock, checks type 0x1D via sub_14017e840, then calls RemoveExtraByType0x1D under the lock)
+// sub_140162d10  name: ExtraDataList::RemoveFollowerExtra  // src: LE_MAP (matched by reading the code, confidence: high: removes extra 0x1D once actorFollowers is empty; the LE map function has the same body)
 // sub_140162d10: lock a1+0x18, optionally run sub_14017f8b0(a1,0x1d) if sub_14017e840 succeeds, unlock.
 void ExtraDataList::RemoveExtraByTypeLocked() {
     SKD_FN(140162d10);

@@ -114,15 +114,15 @@ extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, vo
 extern "C" char* std_vector_Emplace_reallocate_1db90(void* v, void* where, const void* val);  // 14011db90
 extern "C" char* sub_14011e180(void* self, const char* src);
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" long long sub_14058a840(void* a1, unsigned char c, void* out);
-extern "C" void sub_14058bd60(void* a1, void* a2);
-extern "C" long long sub_14058c8b0(void* a1);
+extern "C" long long MakeContentImageName(void* a1, unsigned char c, void* out);  // 14058a840
+extern "C" void BSPlatform_BSUserContentCollection_FillRecord(void* a1, void* a2);  // 14058bd60
+extern "C" long long MarketplaceContentCollection_GetOrCreate(void* a1);  // 14058c8b0
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void operator_delete_sized(void* p, unsigned long long sz);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 extern "C" void* sub_1415bf520(void* self, void* a2);
 extern "C" void MarketplaceContentCollection_dtor_bfad0(void* self) noexcept;  // 1415bfad0
-extern "C" char* sub_1415bfca0(void* a1, void* a2);
+extern "C" char* MarketplaceContentCollection_ctor(void* a1, void* a2);  // 1415bfca0
 
 namespace {
 struct RefBlock {
@@ -171,7 +171,7 @@ struct TempRec {
 struct EntryObj {
     char buf[0xF8];
     __forceinline EntryObj(char** a2) {
-        sub_1415bfca0(buf, a2);
+        MarketplaceContentCollection_ctor(buf, a2);
     }
     __forceinline ~EntryObj() noexcept {
         MarketplaceContentCollection_dtor_bfad0(buf);
@@ -273,7 +273,7 @@ extern "C" void sub_140587e10(unsigned int eventCode /* src: GUESS (low) */, Str
         if ((char*)item == end)
             break;
 
-        Struct_140587e10_v9* resolved = (Struct_140587e10_v9*)sub_14058c8b0(item);
+        Struct_140587e10_v9* resolved = (Struct_140587e10_v9*)MarketplaceContentCollection_GetOrCreate(item);
 
         Rec entryRecord;
         entryRecord.d0 = *(unsigned int*)((char*)i - 8);
@@ -297,7 +297,7 @@ extern "C" void sub_140587e10(unsigned int eventCode /* src: GUESS (low) */, Str
         BSString_Set_0d710(&copyStr, nameCopy.s.data ? nameCopy.s.data : str_Empty_19, 0);
 
         EntryObj entryHolder(&copyStr.data);
-        sub_14058bd60(item, entryHolder.buf);
+        BSPlatform_BSUserContentCollection_FillRecord(item, entryHolder.buf);
 
         RefBlock* r14_ref = (RefBlock*)resolved->unkC0;
         if (r14_ref) {
@@ -318,7 +318,7 @@ extern "C" void sub_140587e10(unsigned int eventCode /* src: GUESS (low) */, Str
                 StdStr str;
                 TempRec recordCopy;
                 BSPlatform_ContentId_ContentId_Copy(&recordCopy.r, (char*)i - 8);
-                sub_14058a840(&recordCopy.r, 0x42, &str.s);
+                MakeContentImageName(&recordCopy.r, 0x42, &str.s);
                 Opaque_140587e10_pstr* pstr = (Opaque_140587e10_pstr*)((str.s.cap >= 0x10) ? (void*)str.s.u.ptr : (void*)&str.s);
                 sub_1415bf520(entryHolder.buf, pstr);
             }
@@ -345,5 +345,5 @@ extern "C" void sub_140587e10(unsigned int eventCode /* src: GUESS (low) */, Str
     }
 
     // BSPlatform::DispatchListenerEvent (known name, comment only)
-    sub_1415bb460(eventCode, &ptrVec.v, 0);
+    BSPlatform_DispatchListenerEvent(eventCode, &ptrVec.v, 0);
 }

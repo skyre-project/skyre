@@ -7,8 +7,8 @@ struct SynchronizedQueue;
 // Opaque_140fc7530_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fc7530_arg;
 // sub_140fc7530 -- for each child (array at +8, count +0x10): under its lock (+0x34) ask the child's handler; on the first accept, call vfn 0x10 and return true.
-extern "C" void* sub_14019cdb0(SynchronizedQueue*);
-extern "C" bool sub_14019d160(void*, void*) throw(...);
+extern "C" void* SynchronizedQueue_GetThreadInterface_9cdb0(SynchronizedQueue*);  // 14019cdb0
+extern "C" bool LockFreeQueue_Pop_9d160(void*, void*) throw(...);  // 14019d160
 extern "C" bool sub_140fc7530(SynchronizedPriorityQueue* self, Opaque_140fc7530_arg* arg) throw(...) {
     unsigned index = 0;  // src: GUESS (medium) loop index over child array
     if (self->queueCount > index) {
@@ -17,7 +17,7 @@ extern "C" bool sub_140fc7530(SynchronizedPriorityQueue* self, Opaque_140fc7530_
             char accepted;  // src: GUESS (medium) handler's accept result
             {
                 LockGuard guard(((char*)&child->queueLock));  // src: GUESS (medium) lock held while querying handler
-                accepted = sub_14019d160(sub_14019cdb0(child), arg);
+                accepted = LockFreeQueue_Pop_9d160(SynchronizedQueue_GetThreadInterface_9cdb0(child), arg);
             }
             if (accepted) {
                 self->ReleaseInterface();

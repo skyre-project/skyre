@@ -1,4 +1,4 @@
-// name: MoveChildSlotWithSelfFixup  // src: GUESS (confidence: low) (moves src+0x38 to dst+0x38, clears source, vtable dispatch when child points to self)
+// name: std::_Func_class::_Reset_move  // src: GUESS (confidence: high) (takes over another std::function's target, by its move slot when stored inline; swap and move assignment use it)
 // Move-with-self-fixup of the +0x38 child slot: src->child to dst->child (vtbl dispatch when self-referential).
 
 namespace {

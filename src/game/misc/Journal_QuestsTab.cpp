@@ -22,7 +22,7 @@ extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141987f18[];
 struct GFxValue;
 extern "C" char MapMarker_CreatePlayerMarker();  // 14099a1a0
-extern "C" void sub_14099a280();
+extern "C" void MapMarker_DeletePlayerMarker();  // 14099a280
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" void GRefCountImplCore_dtor_f3100(void* a);  // 140cf3100
 extern "C" char DAT_141987ef0[];
@@ -73,17 +73,17 @@ struct Journal_QuestsTab_1409a3210 : JournalTab {
     __forceinline ~Journal_QuestsTab_1409a3210() {
         vtbl = vtbl_141987f18;
         if (flag30) {
-            sub_14099a280();
+            MapMarker_DeletePlayerMarker();
         }
     }
 };
 }
-extern "C" void Journal_QuestsTab_RequestQuestsData(Journal_QuestsTab* a1);
-extern "C" void Journal_QuestsTab_RequestObjectivesData(FxDelegateArgs* a1);
-extern "C" void Journal_QuestsTab_ToggleQuestActiveStatus(Journal_QuestsTab* a1);
+extern "C" void Journal_QuestsTab_RequestQuestsData(Journal_QuestsTab* a1);  // 1409a16f0
+extern "C" void Journal_QuestsTab_RequestObjectivesData(FxDelegateArgs* a1);  // 1409a1e00
+extern "C" void Journal_QuestsTab_ToggleQuestActiveStatus(Journal_QuestsTab* a1);  // 1409a2760
 extern "C" void sub_1409a2910(char* a);
-extern "C" void Journal_QuestsTab_ShowTargetOnMap(FxDelegateArgs* a1);
-extern "C" void* GString_ctor_fc860(void* out, const char* str);
+extern "C" void Journal_QuestsTab_ShowTargetOnMap(FxDelegateArgs* a1);  // 1409a2d60
+extern "C" void* GString_ctor_fc860(void* out, const char* str);  // 140cfc860
 extern "C" char str_141987f38[];
 extern "C" char str_141987f50[];
 extern "C" char str_141987f68[];
@@ -114,9 +114,9 @@ struct HandlerReg {
 
 }
 struct TESForm;
-extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);
-extern "C" bool UI_GetMenuOpen_69530(void* self, void* p2);
-extern "C" void UIMessageQueue_PostIntMessage_8df90(void* self, int flag, void* p);
+extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
+extern "C" bool UI_GetMenuOpen_69530(void* self, void* p2);  // 141169530
+extern "C" void UIMessageQueue_PostIntMessage_8df90(void* self, int flag, void* p);  // 14098df90
 extern "C" void sub_1409885a0();
 extern "C" InterfaceStrings* DAT_1421a05c8;
 extern "C" char* DAT_14219e5c0;
@@ -152,7 +152,7 @@ void Journal_QuestsTab::Destruct() {
     try {
         *(void**)self = Journal_QuestsTab_vftable;
         if (self->ownsPlayerMarker)
-            sub_14099a280();
+            MapMarker_DeletePlayerMarker();
         // flag 0x40 marks an owned GFxValue; release it before clearing the slot
         if ((int)self->titleList.type & 0x40) {
             GFxValue_ObjectInterface_ObjectRelease(self->titleList.objectInterface, &self->titleList, (int*)self->titleList.value);

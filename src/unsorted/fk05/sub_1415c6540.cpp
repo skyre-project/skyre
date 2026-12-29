@@ -1,4 +1,4 @@
-// name: DownloadMenu::ConfigureLayout  // src: GUESS (confidence: low) (sets ARGB 0xFF000000 colors, sizer flags 0x400, progress bar bounds from child node rect)
+// name: I_detailsPage::StartDownload  // src: GUESS (confidence: medium) (shows the progress bar with the content's size, sends event 10 and marks the content as downloading)
 // sub_1415c6540: configures download UI colors, sizer flags, and progress bar bounds
 #include "types/Struct_1415c6540.h"
 #include <stdint.h>
@@ -136,7 +136,7 @@ static_assert(sizeof(Struct_1415c6540_node) == 0xA0, "Struct_1415c6540_node layo
 struct RefCountObj;
 
 extern "C" void GRefCountNTSImpl_Release(RefCountObj* self);  // 140cf3270
-extern "C" void sub_1415c1930(unsigned id, char* ev);
+extern "C" void SendMarketplaceItemEvent(unsigned id, char* ev);  // 1415c1930
 
 extern "C" char vtbl_141b582f0[];
 extern "C" char vtbl_141b5a398[];
@@ -248,6 +248,6 @@ extern "C" void sub_1415c6540(Struct_1415c6540* self) {
     }
 
     bar->unk70 = 1;
-    sub_1415c1930(0xAu, (char*)self->unk68);
+    SendMarketplaceItemEvent(0xAu, (char*)self->unk68);
     ((Struct_1415c6540_unk68*)self->unk68)->unkDF = 1;
 }

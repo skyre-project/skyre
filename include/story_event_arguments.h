@@ -14,8 +14,8 @@ struct TESForm;
 
 extern "C" TESForm* BGSStoryEvent_QForm(const StoryEventPayload* event, unsigned int index);  // 140532a10: a form of the event
 extern "C" BGSLocation* BGSStoryEvent_QLocation(const StoryEventPayload* event, unsigned int index);  // 140532a20: a location of the event
-extern "C" ScriptVariable* sub_1409d2180(ScriptVariable* result, TESForm* form, BSScript__IVirtualMachine* vm);      // the script object of a form
-extern "C" ScriptVariable* sub_1409d1ed0(ScriptVariable* result, BGSLocation* location, BSScript__IVirtualMachine* vm);  // ... of a location
+extern "C" ScriptVariable* SkyrimScript_PackForm(ScriptVariable* result, TESForm* form, BSScript__IVirtualMachine* vm);  // 1409d2180: the script object of a form
+extern "C" ScriptVariable* SkyrimScript_PackLocation(ScriptVariable* result, BGSLocation* location, BSScript__IVirtualMachine* vm);  // 1409d1ed0: ... of a location
 extern "C" void SkyrimScript_ReturnNone(const void* converter, const StoryEventPayload* event, BSScript__IVirtualMachine* vm, ScriptVariable* result);  // 1409d5420: EmptyStoryEventArgConverter
 extern "C" void SkyrimScript_ConvertHandleToVariant(const void* converter, const StoryEventPayload* event, BSScript__IVirtualMachine* vm, ScriptVariable* result);  // 1409d54a0: RefStoryEventArgConverter
 extern "C" bool BSTArray_T_SetSize(void* variables, unsigned int size);  // 1409d5630: BSScrapArray<BSScript::Variable>::resize
@@ -44,7 +44,7 @@ struct LocationConverter {
     unsigned int index;
     __forceinline void Convert(const StoryEventPayload* event, BSScript__IVirtualMachine* vm, ScriptVariable* result) const {
         TemporaryVariable variable;
-        sub_1409d1ed0(&variable, BGSStoryEvent_QLocation(event, index), vm);
+        SkyrimScript_PackLocation(&variable, BGSStoryEvent_QLocation(event, index), vm);
         BSScript_Variable_Assign(result, &variable);
     }
 };
@@ -53,7 +53,7 @@ struct FormConverter {
     unsigned int index;
     __forceinline void Convert(const StoryEventPayload* event, BSScript__IVirtualMachine* vm, ScriptVariable* result) const {
         TemporaryVariable variable;
-        sub_1409d2180(&variable, BGSStoryEvent_QForm(event, index), vm);
+        SkyrimScript_PackForm(&variable, BGSStoryEvent_QForm(event, index), vm);
         BSScript_Variable_Assign(result, &variable);
     }
 };

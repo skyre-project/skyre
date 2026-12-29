@@ -140,7 +140,7 @@ struct BGSSaveLoadGame;
 struct Opaque_1402bbc80_oldSubObject;
 
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" void sub_1402d38c0(void*, int);
+extern "C" void EXTERIOR_DATA_DeletingDtor(void*, int);  // 1402d38c0
 extern "C" void LightingColors_Init(void*);  // 140203e90
 // big: +0x28 member ctor
 namespace {
@@ -188,7 +188,7 @@ struct Small {
 extern "C" {
 void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // recursive lock acquire
 void* TESObjectREFR_Get3D2(void*);
-extern "C" void sub_14017fcd0(void*, void*, int);
+extern "C" void TESObjectREFR_TrySet3D(void*, void*, int);  // 14017fcd0
 extern long long DAT_1431df300;
 __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 }
@@ -222,7 +222,7 @@ extern "C" void TESObjectCELL_UpdateReferences3DandProcess(char* self);  // 1402
 extern "C" void sub_1402ad3a0(TESObjectLAND* self, float v);
 extern "C" char* sub_1402db5e0(char* a1, char* a2, unsigned char a3);
 extern "C" int TES_GetCellPriority(char* a, char* b, float* c);  // 1401a3b50
-extern "C" long long sub_1402d1fe0(int** a1, long long* a2);
+extern "C" long long TESObjectCELL_AttachReferenceModelInPass(int** a1, long long* a2);  // 1402d1fe0
 extern "C" char* TESObjectCELL_SetupCellHfCollision(char* self);  // 1402be9d0
 extern "C" void TESObjectCELL_SetWaterObjectsDisabled(char* self, unsigned char flag);  // 1402c1330
 extern "C" char* DAT_1432303b8;
@@ -255,7 +255,7 @@ __forceinline void dropRef(char* o) {
 }
 extern "C" {
 void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // recursive lock acquire
-void sub_1402057e0(void*);  // scoped-guard ctor
+void BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(void*);  // scoped-guard ctor
 void dtor_140205810(void*);  // scoped-guard dtor
 void BSTArrayBase_ctor(void*);  // counted-state ctor
 void BSTArrayBase_dtor_e0ca0(void*);  // counted-state dtor
@@ -287,7 +287,7 @@ struct TagHold {  // held-pointer tag scope (retail keeps &tag in a callee-saved
 };
 struct ScopeGuard {
     char b[0x10];
-    ScopeGuard() { sub_1402057e0(this); }
+    ScopeGuard() { BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(this); }
     ~ScopeGuard() { dtor_140205810(this); }
 };
 __forceinline void ReleaseObj(TESObjectREFR* p) {  // refcount at +0x28, low-10-bit zero -> vfunc 1
@@ -553,7 +553,7 @@ static_assert(sizeof(Struct_1402dae30_entryObj) == 0x2C, "Struct_1402dae30_entry
 }
 extern "C" void TESObjectCELL_Lock(char* a);  // 1402cbed0
 extern "C" unsigned BSRecursiveLock_Unlock_cbef0(TESObjectCELL* self);  // 1402cbef0
-extern "C" void sub_140296650(char* self, char* obj);
+extern "C" void BGSLoadedReferenceCollection_AddReference(char* self, char* obj);  // 140296650
 extern "C" char* DAT_1431a5730;
 namespace {
 
@@ -706,7 +706,7 @@ void TESObjectCELL::CreateCellData() {
         if ((*(unsigned char*)&this->cellFlags) & 1)
             operator_delete_sized(oldSubObject, 0x60);
         else
-            sub_1402d38c0(oldSubObject, 1);
+            EXTERIOR_DATA_DeletingDtor(oldSubObject, 1);
         (*(void**)&this->cellData) = 0;
     }
     if ((*(unsigned char*)&this->cellFlags) & 1)
@@ -803,7 +803,7 @@ void TESObjectCELL::ClearReference3D() {
                     fade->flags &= ~0x4000u;
                 }
             }
-            sub_14017fcd0(ref, 0, 0);
+            TESObjectREFR_TrySet3D(ref, 0, 0);
         }
         do entry2 += 2;
         while ((unsigned long long)entry2 < entryEnd2 && !*(long long*)&((Struct_1401ace20*)entry2)->unk08);
@@ -914,7 +914,7 @@ unsigned TESObjectCELL::AttachModels(char flag /* src: GUESS (medium) */) {
                     if (entry)
                         _InterlockedIncrement((volatile long*)&((TESObjectREFR*)entry)->_refCount);
                     long long heldRef = (long long)entry;  // src: GUESS (low) (entry handed to callee)
-                    status = sub_1402d1fe0((int**)passCtx, &heldRef);
+                    status = TESObjectCELL_AttachReferenceModelInPass((int**)passCtx, &heldRef);
                     unsigned char found = 0;
                     Struct_1402c1f60_scan* scan = (Struct_1402c1f60_scan*)cursor;  // src: GUESS (low) (scan position)
                     do {
@@ -1441,7 +1441,7 @@ unsigned TESObjectCELL::ProcessEntries() {
                 _InterlockedIncrement((volatile long*)&entryObj->unk28);
             held = (char*)entryObj;
             if (entryObj) {
-                sub_140296650(pLoadedReferenceCollection, (char*)entryObj);
+                BGSLoadedReferenceCollection_AddReference(pLoadedReferenceCollection, (char*)entryObj);
                 entryObj = (Struct_1402dae30_entryObj*)held;
             }
             if (entryObj) {

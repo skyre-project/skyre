@@ -31,7 +31,7 @@ struct Opaque_1404d9c30_tri;
 extern "C" {
 bool BSPathingLocation_ResolveNavMeshInfo_b70b0(void*);
 void BSScrapNavmeshInfoPath_ctor(void*);  // search result ctor
-void sub_14036d610(void*);  // search result dtor
+void BSScrapNavmeshInfoPath_dtor(void*);  // search result dtor
 void* PathingCell_GetWorldSpace(void*);
 void* PathingCell_GetInteriorCell(void*);
 unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, unsigned);
@@ -102,7 +102,7 @@ struct SearchResult {
     unsigned portalCount;  // +0x38
     char pad3c[4];
     __forceinline SearchResult() { BSScrapNavmeshInfoPath_ctor(this); }
-    __forceinline ~SearchResult() { sub_14036d610(this); }
+    __forceinline ~SearchResult() { BSScrapNavmeshInfoPath_dtor(this); }
 };
 struct Fallback {
     char b[0x1e0];

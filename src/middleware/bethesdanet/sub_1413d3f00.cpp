@@ -1,4 +1,4 @@
-// name: bnet::Request::AddUserHeader  // src: GUESS (confidence: low) (copy shared handle, call helpers, release control block refs)
+// name: bnet::Request::AddPersistentUserIdHeader  // src: GUESS (confidence: high) (adds the header X-Persistent-User-ID with the text of the user it is given)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1413d3f00: copy shared handle, call helpers, release control block refs
 #include <windows.h>
@@ -33,7 +33,7 @@ struct SP {
 }
 
 extern "C" bool std_shared_ptr_ReleaseAndTest(SP* p);  // 141305bc0
-extern "C" void* sub_141305620(void* p);
+extern "C" void* bnet_User_GetPersistentUuid(void* p);  // 141305620
 extern "C" long long bnet_Request_AddHeader_FixedString(void* self, void* tbl, void* out);  // 1413d32b0
 extern "C" char DAT_1420d6210[];
 
@@ -49,7 +49,7 @@ extern "C" long long sub_1413d3f00(void* object /* src: GUESS (low) */, SP* a2) 
     v7.p = a2->p;
     v7.c = &r8->unk00;
     std_shared_ptr_ReleaseAndTest(&v7);
-    void* text = sub_141305620(a2->p);
+    void* text = bnet_User_GetPersistentUuid(a2->p);
     long long result = bnet_Request_AddHeader_FixedString(object, DAT_1420d6210, &text);
     volatile Struct_1413d3f00_v6* controlBlock = (Struct_1413d3f00_v6*)a2->c;
     if (controlBlock) {

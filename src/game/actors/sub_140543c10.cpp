@@ -14,7 +14,7 @@ struct Struct_140543c10_self {
 static_assert(sizeof(Struct_140543c10_self) == 0x10, "Struct_140543c10_self layout");
 }
 
-extern "C" unsigned int sub_140544260(BSAnimationGraphManager* target /* src: GUESS (low) */, void* eventParams /* src: GUESS (low) */);
+extern "C" unsigned int BSAnimationGraphManager_ForEachAnimationGraph(BSAnimationGraphManager* target /* src: GUESS (low) */, void* eventParams /* src: GUESS (low) */);  // 140544260
 
 extern "C" unsigned __int64 sub_140543c10(Struct_140543c10_self* self /* src: GUESS (low) */, char* source /* src: GUESS (low) */, s64 arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */, s64 arg5 /* src: GUESS (low) */) {
     BSAnimationGraphManager* handle = 0;  // src: GUESS (low) refcounted object returned through source's vtable slot 0x10
@@ -31,7 +31,7 @@ extern "C" unsigned __int64 sub_140543c10(Struct_140543c10_self* self /* src: GU
         params.values[2] = arg5;
         params.values[3] = arg3;
         params.isRequested = true;
-        sub_140544260(handle, &params);
+        BSAnimationGraphManager_ForEachAnimationGraph(handle, &params);
         result = params.isRequested;
     } else {
         result = 0;

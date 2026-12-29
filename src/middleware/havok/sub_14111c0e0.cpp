@@ -1,9 +1,9 @@
-// name: hkGeomConvexHullBuilder::findExtremeEdge  // src: GUESS (confidence: medium) (walks both hulls to the pair of vertices that is the farthest along a direction; mergeHulls calls it)
+// name: hkGeomConvexHullBuilder::getCommonTangent  // src: LE_MAP (matched by reading the code, confidence: high: walks both hulls to the edge that touches both)
 // sub_14111c0e0: iteratively refines an extreme vertex pair along a direction vector
 #include <intrin.h>
 #include <stdint.h>
 
-extern "C" void sub_14111c2c0(__m128* a1, __m128* a2, __m128* a3);
+extern "C" void hkGeomConvexHullBuilder_getPlaneEquationZaxis(__m128* a1, __m128* a2, __m128* a3);  // 14111c2c0
 extern "C" float DAT_1419f6ab8;
 
 namespace {
@@ -35,7 +35,7 @@ extern "C" void sub_14111c0e0(MeshObj* a1, MeshObj* a2, OutPair* a3, __m128* a4)
 
     __m128* v1 = &((__m128*)verts)[e1[0]];
     __m128* v0 = &((__m128*)verts)[e0[0]];
-    sub_14111c2c0(v0, v1, a4);
+    hkGeomConvexHullBuilder_getPlaneEquationZaxis(v0, v1, a4);
 
     int maxIter = 2 * (a2->count + a1->count);
     if (maxIter > 0) {
@@ -53,7 +53,7 @@ extern "C" void sub_14111c0e0(MeshObj* a1, MeshObj* a2, OutPair* a3, __m128* a4)
                 if (dot > eps) {
                     a3->e0 = candEdge;
                     v0 = candVert;
-                    sub_14111c2c0(candVert, v1, a4);
+                    hkGeomConvexHullBuilder_getPlaneEquationZaxis(candVert, v1, a4);
                     changed = true;
                 }
             }
@@ -68,13 +68,13 @@ extern "C" void sub_14111c0e0(MeshObj* a1, MeshObj* a2, OutPair* a3, __m128* a4)
                 if (dot > eps) {
                     a3->e1 = candEdge;
                     v1 = candVert;
-                    sub_14111c2c0(v0, candVert, a4);
+                    hkGeomConvexHullBuilder_getPlaneEquationZaxis(v0, candVert, a4);
                     changed = true;
                 }
             }
             if (!changed)
                 break;
-            sub_14111c2c0(v0, v1, a4);
+            hkGeomConvexHullBuilder_getPlaneEquationZaxis(v0, v1, a4);
             ++iter;
         } while (iter < maxIter);
     }

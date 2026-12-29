@@ -1,7 +1,7 @@
 // name: bnet::Entitlements::ConsumeResponse::~ConsumeResponse  // src: GUESS (confidence: low) (release two owned slot groups via global free callback, then tail-call bnet::Entitlements::CombinedItem::~CombinedItem)
 // sub_1413d0e60: release two owned slot groups via global free callback, then tail-call sub_1413cf970
 #include "global_names.h"  // global names
-extern "C" void sub_1413cf970(void* p);
+extern "C" void bnet_Entitlements_CombinedItem_dtor(void* p);  // 1413cf970
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
@@ -23,7 +23,7 @@ extern "C" void sub_1413d0e60(void** a1) {
             a1[0xEE] = 0;
             a1[0xEF] = 0;
         }
-        sub_1413cf970(a1);
+        bnet_Entitlements_CombinedItem_dtor(a1);
     } catch (...) {
         throw;
     }

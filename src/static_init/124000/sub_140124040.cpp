@@ -1,4 +1,4 @@
-// name: ReleaseGlobalMapHeader  // src: GUESS (confidence: low) (relinks sentinel node of global DAT_14369ae40 around an erase helper, then nulls its size field)
+// name: std::_Tree::clear  // src: GUESS (confidence: high) (erases all nodes from the root, resets the head links to itself and the size to zero)
 // Relinks the global list head (DAT_14369ae40) around sub_1401243b0 and clears DAT_14369ae48.
 #include "global_names.h"  // global names
 

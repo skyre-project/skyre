@@ -39,7 +39,7 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void** TESObjectCELL_ctor(void** param_1);  // 1402b7ce0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void sub_1402bb150(char* self, bool v);
+extern "C" void TESObjectCELL_SetPersistentCell(char* self, bool v);  // 1402bb150
 namespace {
 struct TagScope_140310830 {
     int* p;
@@ -205,7 +205,7 @@ TESObjectCELL* TESWorldSpace::CreatePersistentCell() {
             obj = (TESObjectCELL*)TESObjectCELL_ctor((void**)alloc);
         else
             obj = 0;
-        sub_1402bb150((char*)obj, true);
+        TESObjectCELL_SetPersistentCell((char*)obj, true);
         obj->CreateCellData();
         this->AddCell(obj);
     }

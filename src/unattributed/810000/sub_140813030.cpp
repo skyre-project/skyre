@@ -12,11 +12,11 @@ struct Struct_140813030_in {
 };
 static_assert(sizeof(Struct_140813030_in) == 0x18, "Struct_140813030_in layout");
 }
-extern "C" unsigned char sub_1411df5a0(void* p, unsigned short a, unsigned short b, void* c, void* d);
+extern "C" unsigned char BSNavmesh_GetCoverData(void* p, unsigned short a, unsigned short b, void* c, void* d);  // 1411df5a0
 
 extern "C" unsigned char* sub_140813030(unsigned char* out /* src: GUESS (medium) */, Struct_140813030_in* in /* src: GUESS (low) */) {
     // Result code is stored in out[0]; out[1] and out[2] are passed to the callee as output buffers.
-    unsigned char result = sub_1411df5a0(in->unk00, in->unk08, in->unk10, out + 1, out + 2);  // src: GUESS (medium)
+    unsigned char result = BSNavmesh_GetCoverData(in->unk00, in->unk08, in->unk10, out + 1, out + 2);  // src: GUESS (medium)
     *out = result;
     out[3] = result == 2;
     if (result < 4)

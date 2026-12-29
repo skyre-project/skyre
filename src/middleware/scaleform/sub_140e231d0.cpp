@@ -48,7 +48,7 @@ extern "C" long long GFxSwfPathData_PathsIterator_AddForTessellation(char* a1, u
 extern "C" void GFxSwfPathData_PathsIterator_ReadNext(char* a1);  // 140e2a5f0
 extern "C" unsigned int GCompoundShape_ctor(char* a);  // 140e62ae0
 extern "C" void GCompoundShape_PerceiveCoherence(char* a1, float tol);  // 140e632a0
-extern "C" void sub_140e636a0(char* a1, float a2);
+extern "C" void GCompoundShape_SetCurveTolerance(char* a1, float a2);  // 140e636a0
 extern "C" GFxMeshSet* GFxMeshSet_ctor(char* a1, float a2, float a3, char a4, char a5);  // 140e63af0
 extern "C" long long GFxMeshSet_AddTessellatedShape(char* a1, char* a2, char* a3, unsigned long long a4, char* a5, char* a6);  // 140e646c0
 extern "C" void ComputeQuantizationScale(void* a1, void* a2, float a3);  // 140e68470
@@ -98,7 +98,7 @@ extern "C" void sub_140e231d0(GFxShapeBase* a1, float a2, Struct_140e231d0_a3* a
 
     a1->unk30 = v13;
     GCompoundShape_ctor((char*)&v9->unk10);
-    sub_140e636a0((char*)&v9->unk10, tol);
+    GCompoundShape_SetCurveTolerance((char*)&v9->unk10, tol);
     v9->unk78 = (a1->unk38 >> 3) & 1;
     if ((a1->unk38 & 0x10) != 0)
         ComputeQuantizationScale(a1->unk30, &a1->unk08, a4);

@@ -192,7 +192,7 @@ extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
 extern "C" void TESForm_ClearData();  // 1401e36b0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void sub_140309f90(Struct_140307d00* head, int visit, Opaque_140309f90_ctx* ctx);
+extern "C" void BSSimpleList_WeatherEntry_RemoveAll(Struct_140307d00* head, int visit, Opaque_140309f90_ctx* ctx);
 struct TESForm;
 struct TESModel;
 typedef void (*NodeFn)(void*, void*);
@@ -236,7 +236,7 @@ struct WeatherList {
             next->next = nullptr;
             WeatherList* old = next;
             if (old) {
-                ((void (*)(void** a1, NodeFn a2, void* a3))sub_140309f90)((void**)old, nullptr, nullptr);
+                ((void (*)(void** a1, NodeFn a2, void* a3))BSSimpleList_WeatherEntry_RemoveAll)((void**)old, nullptr, nullptr);
                 ((void (*)(__int64 aw1))operator_delete_sized)((__int64)old);
             }
             next = n;
@@ -965,7 +965,7 @@ void TESWeather::ClearData() {
         *nextSlot = 0;
         Opaque_140309420_pendingNode* pendingNode = (Opaque_140309420_pendingNode*)this->sounds.unk08;  // src: GUESS (medium) node being released
         if (pendingNode) {
-            sub_140309f90((Struct_140307d00*)pendingNode, 0, 0);
+            BSSimpleList_WeatherEntry_RemoveAll((Struct_140307d00*)pendingNode, 0, 0);
             operator_delete_sized(pendingNode, 16);
         }
     }

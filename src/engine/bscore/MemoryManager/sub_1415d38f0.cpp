@@ -1,4 +1,4 @@
-// name: QueueRefCountedRequest  // src: GUESS (confidence: low) (builds a 0x24-byte request on stack, refcounts refOut, then dispatches via vtable+0x130 on a global)
+// name: DrawMenuImage  // src: GUESS (confidence: medium) (draws one rectangle with full texture coordinates and white colour using the slot's texture)
 // Copies a 16-byte value into a stack struct, then calls vtable+0x130 on the global object with a refcounted pointer ref'd around the call.
 #include "polymorphic_object.h"
 #include "types/UIImageTextureSlot.h"
@@ -31,7 +31,7 @@ struct Opaque_1415d38f0_ref;
 // Opaque_1415d38f0_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415d38f0_src;
 
-extern "C" void sub_1415d3460();
+extern "C" void BeginMenuDisplay();  // 1415d3460
 extern "C" int DAT_14369acb0;
 extern "C" void* DAT_14369ae18;
 extern "C" char DAT_1420cce50[];
@@ -52,7 +52,7 @@ struct RefGuard {
 
 extern "C" void sub_1415d38f0(Opaque_1415d38f0_src* src /* src: GUESS (medium) */, UIImageTextureSlot* refOut /* src: GUESS (medium) */) {
     if (g_MenuManager_UpdateViewportLayout_int_5 != 1)
-        sub_1415d3460();
+        BeginMenuDisplay();
     if (refOut) {
         // (fix 2026-10-27 split-local: retail v5 @rsp+0x48 0x24 as ONE object: OWORD | OWORD | v6 at +0x20; not 16-aligned, so no __m128)
         unsigned char stackBuf[0x24];  // src: GUESS (medium)

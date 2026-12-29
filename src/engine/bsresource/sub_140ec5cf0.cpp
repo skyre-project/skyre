@@ -39,7 +39,7 @@ extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" unsigned char BSFixedString_EqualsNoCase(void*, const void*);  // 140eb1280
 extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" void BSResource_ParseCommaListItems(const char*, void*);  // 140ec9840
-extern "C" void sub_140ecbf70(void*, void*, int*, unsigned long long);  // reads a part of a file into a buffer
+extern "C" void BSResource_MappedWindow_Lookup(void*, void*, int*, unsigned long long);  // 140ecbf70: reads a part of a file into a buffer
 extern "C" void BSTSmartPointer_assign_ca3b0(void*, void*);  // 140eca3b0
 extern "C" void BSResource_ArchiveStream_dtor_ca520(void*, int);  // 140eca520
 extern "C" void sub_140eca340(void*, void*);  // sets a counted pointer to the index
@@ -141,7 +141,7 @@ __forceinline ArchiveStream* ReadWhole(Stream* const& stream, void* location) {
     int read = 0;
     while (_InterlockedCompareExchange(&archive->lock, 1, 0)) Sleep(0);
     _mm_mfence();
-    sub_140ecbf70(&archive->window, &archive->buffer, &read, 0);
+    BSResource_MappedWindow_Lookup(&archive->window, &archive->buffer, &read, 0);
     const unsigned kIsStale = 1 << 0;  // src: GUESS (low)
     archive->window.flags &= ~kIsStale;
     archive->lock = 0;

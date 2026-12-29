@@ -1,4 +1,4 @@
-// name: ClearLinkedNodeList  // src: GUESS (confidence: low) (walks the chain at list+8, frees each 16-byte node via sub_1415a743c, nulls head; called from Projec)
+// name: BSSimpleList::~BSSimpleList  // src: GUESS (confidence: high) (Destroys and frees each following 16-byte node, then clears the item; a local list's destructor in Projectile)
 // sub_1406d0360: recursive list teardown; frees nodes at a1[1] chain (size 16), clears head/link fields.
 
 namespace {

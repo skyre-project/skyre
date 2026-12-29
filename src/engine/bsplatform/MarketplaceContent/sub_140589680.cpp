@@ -14,7 +14,7 @@ struct Opaque_140589680_arg4;
 extern "C" bool BSString_Set_0d710(struct BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self) noexcept;  // 1415bdb80
 extern "C" void* MarketplaceContent_ctor_bde20(char* p1, long long* p2, void* p3, void* p4);  // 1415bde20
-extern "C" bool sub_1415bd060(void* self);
+extern "C" bool MarketplaceContent_RefreshFromLookup(void* self);  // 1415bd060
 extern "C" char DAT_141b58020[];
 
 namespace {
@@ -39,7 +39,7 @@ extern "C" unsigned char sub_140589680(MarketplaceContent* self /* src: GUESS (m
     Opaque_140589680_arg3* arg3;  // src: GUESS (low)
     Opaque_140589680_arg4* arg4;  // src: GUESS (low)
     MarketplaceContent_ctor_bde20(probe.d, &str, arg3, arg4);  // MarketplaceContent::MarketplaceContent (result object ctor); src: GUESS (low)
-    bool ok = sub_1415bd060(probe.d);  // MarketplaceContent::RefreshFromLookup; src: GUESS (low)
+    bool ok = MarketplaceContent_RefreshFromLookup(probe.d);  // MarketplaceContent::RefreshFromLookup; src: GUESS (low)
     unsigned char flagByte = probe.d[0xE5];  // result object flag byte (src: GUESS (low))
     flag = ok ? flagByte : flag;
     (void)len;

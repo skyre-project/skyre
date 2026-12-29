@@ -8,7 +8,7 @@
 PKG_TC(1431ec6d8, 1418c9da8, 14178b500)
 PKG_TC(1431ec710, 1418ca360, 14178b550)
 PKG_TC(1431ec770, 1418cad68, 14178b5e0)
-extern "C" const void* sub_14045ee70();
+extern "C" const void* BGSPackageDataTypeCheck_GetInstance();  // 14045ee70
 extern "C" PkgRec DAT_1420b1378[5];
 
 extern "C" void sub_140082c90(void)
@@ -25,9 +25,9 @@ extern "C" void sub_140082c90(void)
     DAT_1420b1378[2].flag = 0;
     DAT_1420b1378[2].tc = p_1431ec770;
     DAT_1420b1378[2].name = "SearchOwnInventory";
-    DAT_1420b1378[3].tc = sub_14045ee70();
+    DAT_1420b1378[3].tc = BGSPackageDataTypeCheck_GetInstance();
     DAT_1420b1378[3].name = "RandomizeList";
     DAT_1420b1378[3].flag = 0;
-    DAT_1420b1378[4].tc = sub_14045ee70();
+    DAT_1420b1378[4].tc = BGSPackageDataTypeCheck_GetInstance();
     DAT_1420b1378[4].flag = 0;
 }

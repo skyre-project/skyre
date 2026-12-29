@@ -123,7 +123,7 @@ static_assert(sizeof(Struct_1414e9f80_vtbl) == 0x10, "Struct_1414e9f80_vtbl layo
 }
 struct NiCamera;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" long long sub_140202350(void* a1);
+extern "C" long long NiPointer_BSShaderAccumulator_dtor(void* a1);  // 140202350
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void sub_1414ed480(void* a1);
 extern "C" int* BSGraphics_GetVolumetricLightingDefaults();  // 141530c50
@@ -154,7 +154,7 @@ struct Elem {
 struct SmartPtr {
     RefObj* p;
     ~SmartPtr() {
-        sub_140202350(&p);
+        NiPointer_BSShaderAccumulator_dtor(&p);
     }
     static void operator delete[](void* ptr, size_t sz) noexcept {
         operator_delete_array_sized(ptr, sz);
@@ -927,9 +927,9 @@ void BSShaderManager::SetRenderMode(unsigned int idx /* src: GUESS (medium) tabl
     g_BSShaderManager_ptr_2 = pass2Entry;
 }
 
-// sub_1414eb370  name: BSShaderManager::RefreshTextureSlot  // src: GUESS (confidence: low) (fetches a ref via GetTexture, swaps it into *slot with refcount inc/dec and vtable-1 release)
+// sub_1414eb370  name: BSShaderManager::LoadTexture  // src: GUESS (confidence: medium) (callers pass a .dds path and a texture pointer; GetTexture result is stored there with counting)
 // Refcounted smart-pointer swap: fetch new ref via sub_1414ec0a0, store into *slot, release old and temp.
-void BSShaderManager::RefreshTextureSlot(void* slot__p) {
+void BSShaderManager::LoadTexture(void* slot__p) {
     SKD_FN(1414eb370);
     char* manager /* src: GUESS (low) */ = (char*)this;
     Struct_1414eb370_slot* slot /* src: GUESS (medium) */ = (Struct_1414eb370_slot*)slot__p;

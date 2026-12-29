@@ -95,7 +95,7 @@ extern "C" void bhkRigidBody_AddLinkedObject(RigidBody* self, void* constraint);
 extern "C" Collidable* bhkWorldObject_GetCollidable(RigidBody* self);  // 141047b20: bhkWorldObject::GetCollidable
 extern "C" void bhkWorldObject_UpdateCFilter(RigidBody* self);  // 141047ba0: bhkWorldObject::RemoveFromWorld
 extern "C" void* NiDynamicCast(const void* type, void* object);  // 1402163f0: NiDynamicCast
-extern "C" void sub_141059330(RigidBody* self, void* world);
+extern "C" void bhkRigidBody_AddActConToWorld(RigidBody* self, void* world);  // 141059330
 extern "C" void hkConstraintCinfo_SetData(ConstraintInfo* info, void* data);  // 141091250: sets the data and lets the old one go
 
 extern "C" const char vtbl_141a82c08[];  // hkLimitedHingeConstraintCinfo
@@ -186,7 +186,7 @@ extern "C" void sub_1410800b0(bool isAttached, int collisionGroup, SceneNode* no
     }
     if (world && aboveBody->body && aboveBody->body->world) {
         if (body->GetWorld())
-            sub_141059330(body, world);
+            bhkRigidBody_AddActConToWorld(body, world);
         else
             body->AddToWorld(world);
     }

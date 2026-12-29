@@ -76,7 +76,7 @@ struct BaseInitGuard {
 };
 }
 extern "C" __int64 ImageSpaceEffect_dtor_53a30(ImageSpaceEffect* self);  // 141553a30
-extern "C" void sub_141553df0(ImageSpaceEffect* self, unsigned n);
+extern "C" void ImageSpaceEffect_SetEffectCount(ImageSpaceEffect* self, unsigned n);  // 141553df0
 extern "C" void ImageSpaceShaderParam_AllocateConstantGroups(void* self, int a, int b);  // 14150b630
 extern "C" void ImageSpaceShaderParam_SetBlurClearMode(void* self);  // 14152b1e0
 extern "C" void* ImageSpaceShaderParam_ctor(void* self);  // 14152ae10
@@ -156,7 +156,7 @@ __int64 ImageSpaceEffectBlur::Destruct() {
 void ImageSpaceEffectBlur::Setup(ImageSpaceManager* srcTargets__p /* src: GUESS (low) */, ImageSpaceEffectParam* param) {
     SKD_FN(141583400);
     ImageSpaceManager* srcTargets = srcTargets__p;
-    sub_141553df0(this, 2);
+    ImageSpaceEffect_SetEffectCount(this, 2);
     unsigned texIdx = 4;  // src: GUESS (medium) selects pass texture set from unk94
     if (!this->brightPass) texIdx = 3;
     NiTArray_SetSize(&this->effectTextures, texIdx);

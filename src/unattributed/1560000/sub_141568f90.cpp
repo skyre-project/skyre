@@ -16,7 +16,7 @@ struct Struct_141568f90_arr {
 };
 static_assert(sizeof(Struct_141568f90_arr) == 0x20, "Struct_141568f90_arr layout");
 }
-extern "C" void sub_141569cc0(void*, BSGeometry*, void*);
+extern "C" void NiTListBase_Remove(void*, BSGeometry*, void*);  // 141569cc0
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 extern "C" void sub_141568f90(Struct_141568f90_arr* arr /* src: GUESS (medium) */, BSGeometry* key /* src: GUESS (medium) */) {
     long long* it;  // src: GUESS (medium) current entry pointer, starts at data
@@ -32,7 +32,7 @@ extern "C" void sub_141568f90(Struct_141568f90_arr* arr /* src: GUESS (medium) *
             else
                 end = &((long long*)arr->unk00)[(unsigned long long)arr->unk10];
             if (it == end) break;
-            sub_141569cc0((void*)(*it + 0x18), key, 0);
+            NiTListBase_Remove((void*)(*it + 0x18), key, 0);
             unsigned long long idx = ((long long)it - arr->unk00) >> 3;  // src: GUESS (medium) index of current entry
             unsigned t = arr->unk10 - (unsigned)idx - 1;  // src: GUESS (low) entries after current
             unsigned k = 1;  // src: GUESS (low) number of entries to move, capped by t

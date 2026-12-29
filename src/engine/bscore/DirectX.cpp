@@ -337,7 +337,7 @@ struct TexDesc {
 struct Opaque_14102bc90_ctx;
 // Opaque_14102bc90_ctxPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14102bc90_ctxPtr;
-extern "C" bool sub_1410208c0(int id, void* out);
+extern "C" bool DirectX_DXGIToWIC(int id, void* out);  // 1410208c0
 extern "C" int sub_1410312d0(const void* a1, void* v16, void* v17, int a3, float a4, void* v11);
 extern "C" int DirectX_ConvertUsingWIC_30d30(char* a1, void* v16, unsigned a3, float a4, void* v11);  // 141030d30
 extern "C" unsigned int DirectX_ConvertUsingWIC_30ff0(const void* a1, const void* v17, unsigned int a3, float a4, const void* v11);  // 141030ff0
@@ -2058,12 +2058,12 @@ int DirectX::Convert(Struct_14102bc90* self /* src: GUESS (low) */, int targetId
         Opaque_14102bc90_ctxPtr* ctxPtr = (Opaque_14102bc90_ctxPtr*)((void* (*)(const void* p, unsigned long long b, unsigned long long c, unsigned long long d))DirectX_ScratchImage_GetImage)(ctx, 0, 0, 0);  // src: GUESS (medium)
         if (ctxPtr) {
             int dispatchResult;  // src: GUESS (medium)
-            if (sub_1410208c0(self->unk10, outA)) {
-                if (sub_1410208c0(targetId, outB))
+            if (DirectX_DXGIToWIC(self->unk10, outA)) {
+                if (DirectX_DXGIToWIC(targetId, outB))
                     dispatchResult = sub_1410312d0(self, outA, outB, flags, scale, ctxPtr);  // src: GUESS (low)
                 else
                     dispatchResult = DirectX_ConvertUsingWIC_30d30((char*)self, outA, flags, scale, ctxPtr);  // src: GUESS (low)
-            } else if (sub_1410208c0(targetId, outB)) {
+            } else if (DirectX_DXGIToWIC(targetId, outB)) {
                 dispatchResult = DirectX_ConvertUsingWIC_30ff0(self, outB, flags, scale, ctxPtr);  // src: GUESS (low)
             } else {
                 dispatchResult = DirectX_ConvertSurface(self, flags, ctxPtr);  // src: GUESS (low)
@@ -2126,9 +2126,9 @@ int DirectX::Convert_14102be80(void* srcImages__p, size_t nimages /* src: GUESS 
     }
 
     ConvParams srcParams;  // src: GUESS (medium) (conversion params for source format)
-    bool isSrcSpecial = sub_1410208c0(metadata->format, &srcParams);  // src: GUESS (medium) (source format needs special path)
+    bool isSrcSpecial = DirectX_DXGIToWIC(metadata->format, &srcParams);  // src: GUESS (medium) (source format needs special path)
     ConvParams dstParams;  // src: GUESS (medium) (conversion params for target format)
-    bool isDstSpecial = sub_1410208c0(format, &dstParams);  // src: GUESS (medium) (target format needs special path)
+    bool isDstSpecial = DirectX_DXGIToWIC(format, &dstParams);  // src: GUESS (medium) (target format needs special path)
 
     for (size_t idx = 0; idx < nimages; ++idx) {  // src: GUESS (high) (loop index over image array)
         const Image* s = &srcImages[idx];  // src: GUESS (high) (source image at idx)
@@ -3667,7 +3667,7 @@ int DirectX::GenerateMipMaps(void* srcImage__p, uint32_t filter, size_t levels, 
     }
 
     GUID16 wicpf;
-    if (sub_1410208c0(fmt, &wicpf)) {
+    if (DirectX_DXGIToWIC(fmt, &wicpf)) {
         size_t h = srcImage->height;  // src: GUESS (medium) (source height, reused for 2D path)
         int hr;  // src: GUESS (medium) (HRESULT of the 1D/2D scratch init)
         size_t lv;  // src: GUESS (medium) (mip level count)
@@ -3727,7 +3727,7 @@ long DirectX::GenerateMipMaps_1410317f0(char* images /* src: GUESS (medium) */, 
         return 0x80070032L;
 
     void* bcFunc[2];  // src: GUESS (medium) block-compression function pair
-    bool isBC = sub_1410208c0(fmt, bcFunc);  // src: GUESS (medium)
+    bool isBC = DirectX_DXGIToWIC(fmt, bcFunc);  // src: GUESS (medium)
 
     TexMetadata_1410317f0 metaCopy = *metadata;  // src: GUESS (medium) metadata copy with new mip count
     if (isBC) {

@@ -6,7 +6,7 @@ struct Opaque_1409bf2b0_unusedA;
 struct Opaque_1409bf2b0_unusedB;
 
 extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;  // 140383b70
-extern "C" void sub_140630200(void* self);
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" void ClearRefCountedEntryArray(void* entry /* src: GUESS (medium) */);  // 1409c0c40
 // BSScript::Object::IncRef
 extern "C" unsigned int BSScript_Object_IncRef(BSScript__Object* obj /* src: GUESS (medium) */);  // 14148eeb0
@@ -46,8 +46,8 @@ struct Payload {
 
     __forceinline ~Payload() {
         if (type == 1) {
-            sub_140630200((int*)r2);
-            sub_140630200((int*)r1);
+            BSScript_BoundScript_DecRef((int*)r2);
+            BSScript_BoundScript_DecRef((int*)r1);
         } else {
             s.p = nullptr;
         }

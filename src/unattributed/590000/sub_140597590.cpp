@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" void sub_14059b270(void* str, void* temp, long long value);
+extern "C" void InitDownloadEntry(void* str, void* temp, long long value);  // 14059b270
 extern "C" void BSString_Clear(void* self);  // 14010c3b0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
@@ -68,7 +68,7 @@ extern "C" void sub_140597590(void* record /* src: GUESS (high) */, long long ke
 
         if (g_MissingContent_CancelAndClear_BSTArrayBase == 0) {
             void* first = BSPlatform_ContentId_ContentId_Copy(&tempRecord, record);
-            sub_14059b270(&g_StaticInit_NameTable_data, first, key);
+            InitDownloadEntry(&g_StaticInit_NameTable_data, first, key);
         }
         void* temp = BSPlatform_ContentId_ContentId_Copy(&tempRecord, record);
 
@@ -81,7 +81,7 @@ extern "C" void sub_140597590(void* record /* src: GUESS (high) */, long long ke
 
         Struct_140597590_recordCopy copy;
         void* copied = BSPlatform_ContentId_ContentId_Copy(&copy, temp);
-        sub_14059b270(&entry, copied, key);
+        InitDownloadEntry(&entry, copied, key);
         BSPlatform_ContentId_dtor(temp);
 
         functor.vtbl = &vtbl_1417e16e8;

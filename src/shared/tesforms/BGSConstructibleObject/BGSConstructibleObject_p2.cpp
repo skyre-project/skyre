@@ -33,9 +33,9 @@ struct QuestFilter {
 };
 }
 
-// sub_14025e420  name: BGSConstructibleObject::CheckRequirementsMet  // src: GUESS (confidence: low) (loops entries, early-exits when score falls below abskey, returns pass/fail; the name is a guess)
+// sub_14025e420  name: BGSConstructibleObject::PlayerHasRequiredItems  // src: LE_MAP (matched by reading the code, confidence: high: player's inventory count against every required item, beside PlayerPassesConditions; LE map)
 // sub_14025e420: iterates filter entries, scoring each against abs(key) via sub_140239600; returns last score >= abs(key).
-bool BGSConstructibleObject::CheckRequirementsMet() {
+bool BGSConstructibleObject::PlayerHasRequiredItems() {
     SKD_FN(14025e420);
     // Scorer object resolved once; null means every entry scores 0.
     Opaque_14025e420_scorer* scorer = (Opaque_14025e420_scorer*)TESObjectREFR_GetInventoryChanges(g_pPlayer);  // src: GUESS (medium)

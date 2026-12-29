@@ -41,7 +41,7 @@ struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void* hkpWorldCinfo_ctor_4dfa0(char* s);  // 140b4dfa0
 extern "C" void hkpWorld_updateCollisionFilterOnWorld(hkpWorld* self, int mode, int flag);  // 140b57a30
-extern "C" void sub_140c2e590(hkpCollisionDispatcher* s);
+extern "C" void hkpAgentRegisterUtil_registerAllAgents_2e590(hkpCollisionDispatcher* s);  // 140c2e590
 extern "C" void* hkpWorld_ctor_531c0(void* self, void* p, unsigned int x);  // 140b531c0
 extern "C" void hkpWorld_addPhysicsSystem(void* self, void* p);  // 140b56c70
 extern "C" void hkpSaveContactPointsUtil_loadContactPoints(void* out, void* elem, void* self);  // 140ba9950
@@ -91,7 +91,7 @@ extern "C" hkpWorld* sub_140ba1dc0(hkpPhysicsData* a1, char a2) {
         v8 = (hkpWorld*)hkpWorld_ctor_531c0(p, &c, 0x132b468);
     }
     if (arg2)
-        sub_140c2e590(v8->collisionDispatcher);
+        hkpAgentRegisterUtil_registerAllAgents_2e590(v8->collisionDispatcher);
     int v9 = 0;
     if (a1->systems.size > 0) {
         long long off = 0;

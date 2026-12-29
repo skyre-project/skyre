@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_140dfe0d0_tbl0) == 0x10, "Struct_140dfe0d0_tbl0 layo
 
 typedef unsigned long long u64;
 extern "C" char*** DAT_143275ae0;
-extern "C" unsigned long long sub_140dfda60(void*, void*);
+extern "C" unsigned long long GFxTextFormatPtrWrapper_HashFunctor_operator(void*, void*);  // 140dfda60
 extern "C" bool GFxTextParagraphFormat_TabStopsEqual(GFxTextParagraphFormat*, void*);  // 140e00ab0
 extern "C" bool GFxTextAllocator_PurgeUnreferenced(void*, bool);  // 140dfe5b0
 extern "C" u64 GFxTextParagraphFormat_ctor(long long, int*);  // 140dfd600
@@ -70,7 +70,7 @@ extern "C" u64 sub_140dfe0d0(Struct_140dfe0d0* self /* src: GUESS (medium) */, S
         }
         int* keyPtr = (int*)key;  // src: GUESS (low)
         u64 tmpOut;  // src: GUESS (low)
-        u64 hash = sub_140dfda60(&tmpOut, &keyPtr);  // src: GUESS (medium) (hashes the key object)
+        u64 hash = GFxTextFormatPtrWrapper_HashFunctor_operator(&tmpOut, &keyPtr);  // src: GUESS (medium) (hashes the key object)
         hash = hash & (u64)tbl0->unk08;
         if (key != 0) {
             *(int*)key = *(int*)key - 1;

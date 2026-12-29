@@ -17,7 +17,7 @@ static const long long ELEM = 0x170;
 static const unsigned long long MAXN = 0xb21642c8590b21ULL;
 
 extern "C" char* MemoryManager_AllocAligned_0ec50(unsigned long long bytes);  // 14010ec50: allocate
-extern "C" void  sub_14011e4b0(void* dst, const void* src);                        // element copy-ctor
+extern "C" void  MarketplaceContent_ctor(void* dst, const void* src);  // 14011e4b0: element copy-ctor
 extern "C" void  UninitializedCopyConstruct170(void* first, void* last, void* dest, Vec* v);  // 14011fbb0: move range (append)
 extern "C" void  UninitializedCopyElements(Vec* v, void* first, void* last, void* dest);  // 14011ef20: move range
 extern "C" void  std_vector_Change_array_1edd0(Vec* v, void* newFirst, unsigned long long newSize, unsigned long long newCap);  // 14011edd0
@@ -48,7 +48,7 @@ extern "C" char* sub_14011de30(Vec* v, char* where, const void* val)
         long long off = whereIdx * ELEM;
         char* slot = nv + off;
         char* afterSlot = slot + ELEM;
-        sub_14011e4b0(slot, val);
+        MarketplaceContent_ctor(slot, val);
 
         if (where == v->last) {
             UninitializedCopyConstruct170(v->first, v->last, nv, v);

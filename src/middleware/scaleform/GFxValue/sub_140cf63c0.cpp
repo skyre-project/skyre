@@ -23,7 +23,7 @@ struct Struct_140cf63c0_v5 {
 };
 static_assert(sizeof(Struct_140cf63c0_v5) == 0x78, "Struct_140cf63c0_v5 layout");
 }
-extern "C" char sub_140d0d810(char* a1, char* a2);
+extern "C" char GASValue_SetAsObjectInterface(char* a1, char* a2);  // 140d0d810
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" void GFxMovieRoot_ASValue2GFxValue(char* a1, void* a2, const unsigned char* a3, char* a4);  // 140cf3700
@@ -94,7 +94,7 @@ extern "C" long long sub_140cf63c0(char* a1, GASFnCall* fnCall) {
     unsigned char storage[32];
     storage[0] = 0;
     if (fnCall->ThisPtr) {
-        sub_140d0d810((char*)storage, (char*)fnCall->ThisPtr);
+        GASValue_SetAsObjectInterface((char*)storage, (char*)fnCall->ThisPtr);
     } else {
         GASValue_DropRefs(storage);
         storage[0] = 1;

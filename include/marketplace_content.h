@@ -2,7 +2,7 @@
 // size and its copy operations are needed there.
 #pragma once
 
-extern "C" char* sub_14011e4b0(char* self, const char* source);   // copy constructor
+extern "C" char* MarketplaceContent_ctor(char* self, const char* source);  // 14011e4b0: copy constructor
 extern "C" void MarketplaceContent_assign(char* self, const char* source);  // 1415bd0a0: MarketplaceContent::operator=
 extern "C" void MarketplaceContent_dtor_bdb80(char* self) noexcept;  // 1415bdb80: MarketplaceContent::~MarketplaceContent
 
@@ -10,7 +10,7 @@ namespace {
 struct MarketplaceContent {
     char bytes[0x170];
 
-    __forceinline MarketplaceContent(const MarketplaceContent& source) { sub_14011e4b0(bytes, source.bytes); }
+    __forceinline MarketplaceContent(const MarketplaceContent& source) { MarketplaceContent_ctor(bytes, source.bytes); }
     __forceinline void operator=(const MarketplaceContent& source) { MarketplaceContent_assign(bytes, source.bytes); }
     __forceinline ~MarketplaceContent() { MarketplaceContent_dtor_bdb80(bytes); }
 };
@@ -47,13 +47,13 @@ __forceinline MarketplaceContent* Insert(MarketplaceVector* vector, MarketplaceC
     if (last == vector->endOfBlock)
         return vector_Emplace_reallocate_1de30(vector, where, value);
     if (where == last) {
-        sub_14011e4b0(last->bytes, value->bytes);
+        MarketplaceContent_ctor(last->bytes, value->bytes);
         ++vector->last;
         return where;
     }
     MarketplaceContent copy(*value);
     MarketplaceContent* from = last - 1;
-    sub_14011e4b0(last->bytes, from->bytes);
+    MarketplaceContent_ctor(last->bytes, from->bytes);
     ++vector->last;
     for (; from != where; --from)
         from[0] = from[-1];

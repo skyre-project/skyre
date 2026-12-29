@@ -13,7 +13,7 @@ struct Struct_141617e90_self {
 };
 static_assert(sizeof(Struct_141617e90_self) == 0xE0, "Struct_141617e90_self layout");
 }
-extern "C" void sub_1415f2070(UI_Button3* self, char flag);
+extern "C" void UI_Button3_SetHighlighted(UI_Button3* self, char flag);  // 1415f2070
 
 extern "C" void sub_141617e90(Struct_141617e90_self* self) {
     int index = self->unkD8;  // src: GUESS (medium) current entry index
@@ -22,8 +22,8 @@ extern "C" void sub_141617e90(Struct_141617e90_self* self) {
         clamped = index - 1;
     if (clamped != index) {
         // release the current entry before switching to the clamped one
-        sub_1415f2070((UI_Button3*)((char**)self->unkC0)[(long long)index], 0);
+        UI_Button3_SetHighlighted((UI_Button3*)((char**)self->unkC0)[(long long)index], 0);
         self->unkD8 = clamped;
-        sub_1415f2070((UI_Button3*)((char**)self->unkC0)[(long long)clamped], 1);
+        UI_Button3_SetHighlighted((UI_Button3*)((char**)self->unkC0)[(long long)clamped], 1);
     }
 }

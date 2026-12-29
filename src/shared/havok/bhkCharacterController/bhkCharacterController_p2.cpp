@@ -80,16 +80,16 @@ extern "C" void* vtbl_1419568f0[];
 extern "C" void* vtbl_1418683e8[];
 extern "C" void* vtbl_141867170[];
 extern "C" __m128 DAT_14183dd50;
-extern "C" void bhkWorld_LockForWrite(void*);
-extern "C" void bhkWorld_UnlockForWrite(void*);
-extern "C" void bhkWorld_LockForRead(void*);
-extern "C" void bhkWorld_UnlockForRead(void*);
-extern "C" void bhkCharacterController_SetHavokPosition(Actor*, void*);
-extern "C" void hkpWorld_LinearCast(void*, void*, void*, void*, void*);
-extern "C" bool bhkCharacterController_CheckLayerForGoodPos(unsigned, Struct_141063e80*);
-extern "C" void QuickSortRecords_96300(void*);
-extern "C" void bhkCollisionFilter_SetLayerCollisionMask(void*, unsigned, unsigned long long);
-extern "C" void sub_140b3b520(void*);
+extern "C" void bhkWorld_LockForWrite(void*);  // 14104fce0
+extern "C" void bhkWorld_UnlockForWrite(void*);  // 14104fd00
+extern "C" void bhkWorld_LockForRead(void*);  // 14104fca0
+extern "C" void bhkWorld_UnlockForRead(void*);  // 14104fcc0
+extern "C" void bhkCharacterController_SetHavokPosition(Actor*, void*);  // 1406c2c50
+extern "C" void hkpWorld_LinearCast(void*, void*, void*, void*, void*);  // 140b59d80
+extern "C" bool bhkCharacterController_CheckLayerForGoodPos(unsigned, Struct_141063e80*);  // 1410669f0
+extern "C" void QuickSortRecords_96300(void*);  // 141096300
+extern "C" void bhkCollisionFilter_SetLayerCollisionMask(void*, unsigned, unsigned long long);  // 14107cb70
+extern "C" void hkpCollidable_BoundingVolumeData_ctor(void*);  // 140b3b520
 namespace {
 typedef void* (*VFn)(void*);
 template <int Off>
@@ -255,8 +255,8 @@ struct Struct_141064c30_self {
 static_assert(sizeof(Struct_141064c30_self) == 0x278, "Struct_141064c30_self layout");
 }
 struct RefObj;
-extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);
-extern "C" Character* hkpWorldObject_GetProperty_668a0(int key, hkpWorldObject* obj);
+extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);  // 140aa2770
+extern "C" Character* hkpWorldObject_GetProperty_668a0(int key, hkpWorldObject* obj);  // 1410668a0
 
 // sub_1406c2c50  name: bhkCharacterController::SetHavokPosition  // src: GUESS (confidence: medium) (scales input by 1/70 game units to Havok metres, passes vec4 to virtual slot 0x18; callers are posit)
 // sub_1406c2c50 -- scale a vec3 by 0.0142875 (game units -> metres) into a vec4 and call virtual 0x18.
@@ -372,7 +372,7 @@ bool bhkCharacterController::CheckGoodPos(void* arg__p, const Struct_141063e80* 
             body.f28 = 0x7f00;
             body.filterInfo = 0;
             body.f2a = 0xff;
-            sub_140b3b520(body.bp);
+            hkpCollidable_BoundingVolumeData_ctor(body.bp);
             body.allowedPen = kFloat_Neg1;
             body.f2b = 0xdc;
             body.ppu = 8;
@@ -464,9 +464,9 @@ void bhkCharacterController::SyncSubobjectActiveState(bool flag /* src: GUESS (m
     }
 }
 
-// sub_141066160  name: bhkCharacterController::GetGrabbedObjectHandle  // src: GUESS (confidence: low) (reads pointer at +0x2b0, returns its +0x18 field; both callers are player grab/update paths)
+// sub_141066160  name: bhkCharacterController::GetSupportBody  // src: LE_MAP (matched by reading the code, confidence: high: returns the bhkRigidBody in supportBody's userData; LE map)
 // sub_141066160: returns ((obj at +0x2b0) ? obj->+0x18 : 0)
-bhkRefObject* bhkCharacterController::GetGrabbedObjectHandle() {
+bhkRefObject* bhkCharacterController::GetSupportBody() {
     SKD_FN(141066160);
     hkpRigidBody* child = this->supportBody;  // src: GUESS (medium)
     if (child)

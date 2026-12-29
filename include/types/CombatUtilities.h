@@ -36,7 +36,7 @@ struct CombatUtilities {
     static SKD_METHOD float GetAttackerTargetExtents(TESObjectREFR* self_1408669a0, Actor* rhs /* src: GUESS (medium) */);           // sub_1408669a0
     static SKD_METHOD float GetWeaponReach(TESObjectREFR* self_140866b20, TESObjectWEAP* other /* src: GUESS (low) */); // sub_140866b20
     static SKD_METHOD void CalculateAnticipatedLocation(TESObjectREFR* self, float t /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */); // sub_140869020
-    static SKD_METHOD float* CalculateMovementAngle(float* out /* src: GUESS (high) */, float* support /* src: GUESS (medium) */, float* dir /* src: GUESS (high) */); // sub_1405691d0
+    static SKD_METHOD float* GetCapsuleSupportPoint(float* out /* src: GUESS (high) */, float* support /* src: GUESS (medium) */, float* dir /* src: GUESS (high) */); // sub_1405691d0
     static SKD_METHOD float* GetTargetAttackLocation(float* out /* src: GUESS (high) (written as the result vec3) */, TESObjectREFR* obj /* src: GUESS (high) (formType and vtbl accessed) */, int mode /* src: GUESS (medium) (0 selects default mode 3) */); // sub_140866d90
     static SKD_METHOD float* GetAngleToProjectedTarget(float* out /* src: GUESS (medium) */, float* targetPos /* src: GUESS (low) */, TESObjectREFR* obj /* src: GUESS (medium) */, float scaleX /* src: GUESS (low) */, float scaleY /* src: GUESS (low) */, int boneIndex /* src: GUESS (low) */); // sub_140866ea0
     static SKD_METHOD float* GetAngleToProjectedPoint(float* out /* src: GUESS (high) output euler triple */, const float* from /* src: GUESS (high) origin point */, const float* to /* src: GUESS (high) target point */); // sub_140867050

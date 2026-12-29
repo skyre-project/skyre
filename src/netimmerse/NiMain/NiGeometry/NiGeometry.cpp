@@ -163,7 +163,7 @@ extern "C" unsigned long long NiGeometryData_SetConsistency(char* a, char* b);  
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void NiObjectNET_PostLinkObject(NiObjectNET* self);  // 140eeb800
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
-extern "C" void sub_140efce00(void* p);
+extern "C" void NiPointer_NiProperty_ctor(void* p);  // 140efce00
 extern "C" void NiBound_Update(float* dst, float* src, float* m);  // 140efcf20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" NiGeometry* NiGeometry_dtor_0cab0(NiGeometry* self /* src: GUESS (high) */, char freeFlags /* src: GUESS (medium) */);  // 140f0cab0
@@ -831,7 +831,7 @@ NiGeometry* NiGeometry::Construct_140f0c430() {
     SKD_FN(140f0c430);
     this->Construct_140ee10b0();
     (*(void**)this) = NiGeometry_vftable;
-    EHVectorConstructorIterator(&this->spPropertyState, 8, 2, sub_140efce00, ReleaseRefCountedObject_21bb0);
+    EHVectorConstructorIterator(&this->spPropertyState, 8, 2, NiPointer_NiProperty_ctor, ReleaseRefCountedObject_21bb0);
     this->spModelData = nullptr;
     this->spSkinInstance = nullptr;
     this->unk130 = 0;
@@ -858,7 +858,7 @@ NiGeometry* NiGeometry::Construct_140f0c510(NiSkinInstance* skinInstance /* src:
     SKD_FN(140f0c510);
     this->Construct_140ee10b0();
     (*(void**)this) = NiGeometry_vftable;
-    EHVectorConstructorIterator(&this->spPropertyState, 8, 2, sub_140efce00, ReleaseRefCountedObject_21bb0);
+    EHVectorConstructorIterator(&this->spPropertyState, 8, 2, NiPointer_NiProperty_ctor, ReleaseRefCountedObject_21bb0);
     this->spModelData = (NiGeometryData*)skinInstance;  // the parameter is the model data
     // addref the model data (refcount at +8)
     if (skinInstance)

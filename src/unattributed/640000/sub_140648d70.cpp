@@ -3,16 +3,16 @@
 #include "public_slots.h"
 #include "types/Struct_140648d70.h"
 #include "global_names.h"  // global names
-extern "C" long long sub_14064a4f0(void*);
-extern "C" void sub_14064ade0(void*, char);
+extern "C" long long CancelContentUpdates(void*);  // 14064a4f0
+extern "C" void BSPlatform_ClearUserContentEntries(void*, char);  // 14064ade0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void* DAT_143220820;
 
 extern "C" void sub_140648d70(Struct_140648d70* self /* src: GUESS (medium) */) {
     try {
-        sub_14064a4f0(self);
-        sub_14064ade0(&self->unkD8, true);
+        CancelContentUpdates(self);
+        BSPlatform_ClearUserContentEntries(&self->unkD8, true);
         BSTArrayBase_dtor_e0ca0(&self->unkE8);
         BSTArrayHeapAllocator_dtor(&self->unkD8);
 

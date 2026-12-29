@@ -1,4 +1,4 @@
-// name: MenuEntry::SetValue  // src: GUESS (confidence: low) (sets slot value by mode, then re-measures text and updates the entry's rect via vtable slot 8)
+// name: UI_MarkdownText::SetLineFontSize  // src: GUESS (confidence: medium) (scales the size by line kind and heading level, sets it on the last text and measures again)
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 struct UI_Text;
@@ -34,7 +34,7 @@ struct Struct_14160b6e0_entry {
 static_assert(sizeof(Struct_14160b6e0_entry) == 0xE8, "Struct_14160b6e0_entry layout");
 }
 typedef void (*VFr)(void*, float*);
-extern "C" void sub_1415f53a0(UI_Text*, int);
+extern "C" void UI_Text_SetFontSize(UI_Text*, int);  // 1415f53a0
 extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 extern "C" float* MeasureTextExtent(void*, void*, const void*, float, const void*);  // 141182970
 extern "C" void* DAT_14369ade0;
@@ -50,7 +50,7 @@ extern "C" void sub_14160b6e0(int* slot /* src: GUESS (low) */, int input /* src
     } else if ((unsigned)(mode - 4) < 2) {
         long long scaled = (float)input * 0.8f;  // src: GUESS (low)
         slot[0x14] = scaled;
-        sub_1415f53a0((UI_Text*)*(void**)((Struct_14160b6e0_slot*)slot)->unk28, scaled);
+        UI_Text_SetFontSize((UI_Text*)*(void**)((Struct_14160b6e0_slot*)slot)->unk28, scaled);
         mode = *slot;
     } else {
         slot[0x14] = input;

@@ -55,7 +55,7 @@ static_assert(sizeof(Struct_140fd4870_entry) == 0x30, "Struct_140fd4870_entry la
 
 extern "C" void BSResource_AcquireEntryReference(char* a1, char* a3, long long a2, void* pool, void** out);  // 140509070
 extern "C" void BSFixedString_Release(void* p);  // 140eb1100
-extern "C" void sub_140fd5c30(void** resolverSlot, long long a2, long long a5, void* outSlot);
+extern "C" void BSTextureDB_DBTraits_Create(void** resolverSlot, long long a2, long long a5, void* outSlot);  // 140fd5c30
 extern "C" void ReleasePooledNodeRef(NiRefObject* oldEntry);  // 14024dc20
 
 namespace {
@@ -169,7 +169,7 @@ extern "C" unsigned sub_140fd4870(BSResourceLoaderContext* table /* src: GUESS (
     }
     if (!key && resolver->DoGetName(resolvedOut))
         key = resolvedOut[0];
-    sub_140fd5c30((void**)&resolver, key, outCtx, &entry->unk28);  // src: GUESS (low)
+    BSTextureDB_DBTraits_Create((void**)&resolver, key, outCtx, &entry->unk28);  // src: GUESS (low)
     {
         // Publish the new state bits; the state depends on which path was taken.
         unsigned newBits = 0x38000000u;  // src: GUESS (low)

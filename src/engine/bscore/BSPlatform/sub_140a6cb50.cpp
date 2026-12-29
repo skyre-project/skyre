@@ -93,7 +93,7 @@ extern "C" char BSTArray_BSFixedString_assign(void* a1, void* a2);  // 140581c10
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" int* BSPlatform_ContentId_assign(void* dst, void* src);  // 14058ef50
 extern "C" void sub_1406040c0(void* a1, void* a2, void* a3);
-extern "C" char* sub_140a6dbd0(void* a1, void* a2, void* a3, const char* a4, void* a5, void* a6, void* a7, unsigned char a8);
+extern "C" char* InitContentCatalogEntry(void* a1, void* a2, void* a3, const char* a4, void* a5, void* a6, void* a7, unsigned char a8);  // 140a6dbd0
 extern "C" long long ContentCatalog_Load(void* a1);  // 140a6eb30
 extern "C" void* BSPlatform_FindEntryByNameAndKey(void* a1, void* a2);  // 140a6ff20
 extern "C" void sub_140a70130(void* a1, unsigned int a2, unsigned int a3, void* a4);
@@ -105,12 +105,13 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
-extern "C" bool sub_140ce8230(void* a, void* b);
+extern "C" bool IsVersionOlder(void* a, void* b);  // 140ce8230
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 
 // locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140ce8230  name: IsVersionOlder  // src: GUESS (confidence: medium) (true when the first version number is smaller, -1 counting as 0; callers then replace the stored version)
 extern "C" void sub_140a6cb50(
     Struct_140a6cb50_mgr* mgr /* src: GUESS (low) */,
     Rec* key /* src: GUESS (medium) */,
@@ -173,13 +174,13 @@ extern "C" void sub_140a6cb50(
     Rec* keyCopy = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp42, key);
 
     EntryData entry;
-    sub_140a6dbd0(&entry, keyCopy, refRecCopy, name, &arr, ctx, (void*)curTime, flag);
+    InitContentCatalogEntry(&entry, keyCopy, refRecCopy, name, &arr, ctx, (void*)curTime, flag);
 
     Rec tmp43;
     Rec* pKey = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp43, key);
     Struct_140a6d280* found = (Struct_140a6d280*)BSPlatform_FindEntryByNameAndKey(mgr, pKey);
     if (found) {
-        if (sub_140ce8230(&found->unk28, refRec)) {
+        if (IsVersionOlder(&found->unk28, refRec)) {
             Rec tmp31;
             Rec tmp41;
             Rec tmp44;

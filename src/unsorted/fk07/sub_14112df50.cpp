@@ -13,18 +13,18 @@ struct Struct_14112df50_a3 {
 static_assert(sizeof(Struct_14112df50_a3) == 0x48, "Struct_14112df50_a3 layout");
 }
 
-extern "C" long long sub_14112e540(void* a1, int a2, int a3);
+extern "C" long long hkpMoppDefaultAssembler_addProperty(void* a1, int a2, int a3);  // 14112e540
 
 extern "C" void sub_14112df50(Struct_14112c2d0* ctx /* src: GUESS (low) */, u64* dataPtr /* src: GUESS (low) */, Struct_14112df50_a3* entryInfo /* src: GUESS (low) */, uint32_t* stateWords /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: stateWords -> uint32_t*)
     if (*dataPtr) {
         if (stateWords[17] == 0 && entryInfo->unk44 != 0) {
-            sub_14112e540(ctx, 0, stateWords[16]);
+            hkpMoppDefaultAssembler_addProperty(ctx, 0, stateWords[16]);
         }
     } else {
         if (stateWords[17] == 0) {
             uint32_t v = stateWords[16];
             if (v != 0) {
-                sub_14112e540(ctx, 0, v);
+                hkpMoppDefaultAssembler_addProperty(ctx, 0, v);
             }
         }
     }

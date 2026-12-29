@@ -155,7 +155,7 @@ struct TempVar : Variant {
 extern "C" char* BGSStoryEvent_QLocation(char* a, char* b);  // 140532a20
 extern "C" char* BGSStoryEvent_QKeyword(char* a, char* b);  // 140532a40
 extern "C" uint64_t* BSScript_LoadVariant(uint64_t* a1, uint64_t a2, void* a3);  // 1409d1c20
-extern "C" unsigned long long* sub_1409d1ed0(unsigned long long* result, long long key, BSScript__IVirtualMachine* context);
+extern "C" unsigned long long* SkyrimScript_PackLocation(unsigned long long* result, long long key, BSScript__IVirtualMachine* context);  // 1409d1ed0
 extern "C" void SkyrimScript_ConvertHandleToVariant(unsigned* handle, char* owner, BSScript__Internal__VirtualMachine* source, unsigned long long* dst) throw(...);  // 1409d54a0
 namespace {
 struct TagScope_1409d2df0 {
@@ -182,7 +182,7 @@ struct TempVar1 : Variant {
 
 struct TempVar2 : Variant {
     __forceinline TempVar2(long long value /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */) {
-        sub_1409d1ed0(&this->type, value, (BSScript__IVirtualMachine*)ctx);  // src: GUESS (low)
+        SkyrimScript_PackLocation(&this->type, value, (BSScript__IVirtualMachine*)ctx);  // src: GUESS (low)
     }
     __forceinline ~TempVar2() {
         BSScript_Variable_Cleanup(this);
@@ -206,7 +206,7 @@ struct Arr_1409d2fd0;
 struct Variant_1409d2fd0;
 }
 extern "C" char* BGSStoryEvent_QForm(char* a, char* b);  // 140532a10
-extern "C" long long* sub_1409d2180(long long* ret, TESForm* binding, void** vm);
+extern "C" long long* SkyrimScript_PackForm(long long* ret, TESForm* binding, void** vm);  // 1409d2180
 namespace {
 struct Arr_1409d2fd0 {
     void* pad0;
@@ -218,10 +218,10 @@ struct Variant_1409d2fd0 {
 
     // Constructors wrap SkyrimScript_ResolveHandleToValue / ResolveVariableBinding.
     __forceinline Variant_1409d2fd0(char* a, void* b) {
-        sub_1409d1ed0(d, (long long)a, (BSScript__IVirtualMachine*)b);
+        SkyrimScript_PackLocation(d, (long long)a, (BSScript__IVirtualMachine*)b);
     }
     __forceinline Variant_1409d2fd0(char* a, long long b, int) {
-        sub_1409d2180((long long*)d, (TESForm*)a, (void**)b);
+        SkyrimScript_PackForm((long long*)d, (TESForm*)a, (void**)b);
     }
     // Destructor clears the Variant_1409d2fd0 (BSScript::Variant_1409d2fd0::Clear).
     __forceinline ~Variant_1409d2fd0() {
@@ -253,10 +253,10 @@ struct Variant_1409d3160 {
     unsigned long long d[2];
 
     __forceinline Variant_1409d3160(char* a, void* b) {
-        sub_1409d1ed0(d, (long long)a, (BSScript__IVirtualMachine*)b);
+        SkyrimScript_PackLocation(d, (long long)a, (BSScript__IVirtualMachine*)b);
     }
     __forceinline Variant_1409d3160(char* a, long long b, int) {
-        sub_1409d2180((long long*)d, (TESForm*)a, (void**)b);
+        SkyrimScript_PackForm((long long*)d, (TESForm*)a, (void**)b);
     }
     __forceinline Variant_1409d3160(unsigned int v) {
         unsigned long long hdr = 0;
@@ -293,7 +293,7 @@ struct Variant_1409d3340 {
     unsigned long long d[2];
 
     __forceinline Variant_1409d3340(char* a, void* b) {
-        sub_1409d1ed0(d, (long long)a, (BSScript__IVirtualMachine*)b);
+        SkyrimScript_PackLocation(d, (long long)a, (BSScript__IVirtualMachine*)b);
     }
     __forceinline ~Variant_1409d3340() {
         BSScript_Variable_Cleanup((Variant*)this);
@@ -324,7 +324,7 @@ struct Variant_1409d34a0 {
     unsigned long long d[2];
 
     __forceinline Variant_1409d34a0(char* a, void* b) {
-        sub_1409d1ed0(d, (long long)a, (BSScript__IVirtualMachine*)b);  // SkyrimScript_ResolveHandleToValue
+        SkyrimScript_PackLocation(d, (long long)a, (BSScript__IVirtualMachine*)b);  // SkyrimScript_ResolveHandleToValue
     }
     __forceinline ~Variant_1409d34a0() {
         BSScript_Variable_Cleanup((Variant*)this);  // BSScript::Variant_1409d34a0::Clear
@@ -373,7 +373,7 @@ struct Variant_1409d3730 {
     unsigned long long val;
 
     __forceinline Variant_1409d3730(char* form, long long vm) {
-        sub_1409d2180((long long*)this, (TESForm*)form, (void**)vm);
+        SkyrimScript_PackForm((long long*)this, (TESForm*)form, (void**)vm);
     }
     __forceinline Variant_1409d3730(unsigned int u) {
         unsigned long long t = 0;
@@ -405,7 +405,7 @@ struct Variant_1409d38f0 {
     unsigned long long val;
 
     __forceinline Variant_1409d38f0(char* form, long long vm) {
-        sub_1409d2180((long long*)this, (TESForm*)form, (void**)vm);
+        SkyrimScript_PackForm((long long*)this, (TESForm*)form, (void**)vm);
     }
     __forceinline Variant_1409d38f0(unsigned int u) {
         unsigned long long t = 0;
@@ -438,7 +438,7 @@ struct Variant_1409d3a80 {
     unsigned long long val;
 
     __forceinline Variant_1409d3a80(char* obj, void* vm) {
-        sub_1409d1ed0(&type, (long long)obj, (BSScript__IVirtualMachine*)vm);
+        SkyrimScript_PackLocation(&type, (long long)obj, (BSScript__IVirtualMachine*)vm);
     }
     __forceinline ~Variant_1409d3a80() {
         BSScript_Variable_Cleanup((Variant*)this);
@@ -464,10 +464,10 @@ struct TagScope_1409d3be0 {
 struct VarGuard {
     Variant_1409d3be0 v;
     __forceinline VarGuard(long long a2, void* a3) {
-        sub_1409d1ed0(&v.type, a2, (BSScript__IVirtualMachine*)a3);
+        SkyrimScript_PackLocation(&v.type, a2, (BSScript__IVirtualMachine*)a3);
     }
     __forceinline VarGuard(long long a2, long long a3, int) {
-        sub_1409d2180((long long*)&v.type, (TESForm*)a2, (void**)a3);
+        SkyrimScript_PackForm((long long*)&v.type, (TESForm*)a2, (void**)a3);
     }
     __forceinline ~VarGuard() { BSScript_Variable_Cleanup((Variant*)&v); }
 };
@@ -491,10 +491,10 @@ struct TagScope_1409d3d70 {
 struct VarGuard_1409d3d70 {
     Variant_1409d3d70 v;
     __forceinline VarGuard_1409d3d70(long long a2, void* a3) {
-        sub_1409d1ed0(&v.type, a2, (BSScript__IVirtualMachine*)a3);
+        SkyrimScript_PackLocation(&v.type, a2, (BSScript__IVirtualMachine*)a3);
     }
     __forceinline VarGuard_1409d3d70(long long a2, long long a3, int) {
-        sub_1409d2180((long long*)&v.type, (TESForm*)a2, (void**)a3);
+        SkyrimScript_PackForm((long long*)&v.type, (TESForm*)a2, (void**)a3);
     }
     __forceinline VarGuard_1409d3d70(unsigned int iv) {
         volatile unsigned long long t = 0;
@@ -563,7 +563,7 @@ struct TagScope_1409d4530 {
 struct Variant_1409d4530 {
     unsigned long long d[2];
     __forceinline Variant_1409d4530(long long a2, long long a3) {
-        sub_1409d2180((long long*)d, (TESForm*)a2, (void**)a3);
+        SkyrimScript_PackForm((long long*)d, (TESForm*)a2, (void**)a3);
     }
     __forceinline ~Variant_1409d4530() {
         BSScript_Variable_Cleanup((Variant*)this);
@@ -588,10 +588,10 @@ struct TagScope_1409d4690 {
 struct Variant_1409d4690 {
     unsigned long long d[2];
     __forceinline Variant_1409d4690(long long a2, long long a3) {
-        sub_1409d2180((long long*)d, (TESForm*)a2, (void**)a3);
+        SkyrimScript_PackForm((long long*)d, (TESForm*)a2, (void**)a3);
     }
     __forceinline Variant_1409d4690(long long a2, void* a3) {
-        sub_1409d1ed0(d, a2, (BSScript__IVirtualMachine*)a3);
+        SkyrimScript_PackLocation(d, a2, (BSScript__IVirtualMachine*)a3);
     }
     __forceinline Variant_1409d4690(unsigned int val) {
         volatile unsigned long long tag = 0;
@@ -622,7 +622,7 @@ struct TagScope_1409d4840 {
 struct Variant_1409d4840 {
     unsigned long long d[2];
     __forceinline Variant_1409d4840(long long resolved /* src: GUESS (low) */, void* owner /* src: GUESS (low) */) {
-        sub_1409d1ed0(d, resolved, (BSScript__IVirtualMachine*)owner);
+        SkyrimScript_PackLocation(d, resolved, (BSScript__IVirtualMachine*)owner);
     }
     __forceinline ~Variant_1409d4840() {
         BSScript_Variable_Cleanup((Variant*)this);
@@ -728,7 +728,7 @@ struct Struct_1409d26f0_self {
 };
 static_assert(sizeof(Struct_1409d26f0_self) == 0x38, "Struct_1409d26f0_self layout");
 }
-extern "C" void* BGSStoryEventManager_func();
+extern "C" void* BGSStoryEventManager_func();  // 14036dc90
 extern "C" char DAT_14198d940[];
 
 // sub_1409d2ac0  name: SkyrimScript::`anonymous namespace'::StoryEventArguments<SkyrimScript::`anonymous namespace'::ActorValueStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter,SkyrimScript::A0x946ba6a1::EmptyStoryEventArgConverter>::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSScript::IFunctionArguments; the LE vtable of the class has the same number of slots and this function there; 16 of 16 other sourced functions in this slot have the name)

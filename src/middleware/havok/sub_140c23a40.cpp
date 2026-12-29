@@ -1,4 +1,4 @@
-// name: buildAngularJacobian  // src: GUESS (confidence: low) (writes one 0x20-byte solver element: an axis in the axes of both bodies, the inverse of the mass it meets, and the target speed)
+// name: hk1dAngularBilateralConstraintBuildJacobian  // src: GUESS (confidence: high) (one angular row from constrained axis and the zero-error axes; schema type 12)
 // Adds a constraint on the rotation around one axis to the list that the solver works through.
 #include <float.h>
 #include "havok_simd.h"

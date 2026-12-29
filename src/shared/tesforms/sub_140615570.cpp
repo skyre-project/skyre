@@ -10,13 +10,13 @@ struct Opaque_140615570_sub330;
 
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 
-extern "C" long long sub_140613050(void* p);
+extern "C" long long BGSSaveLoadChangesMap_dtor(void* p);  // 140613050
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" long long sub_140612e60(void*);
-extern "C" long long sub_14061f7c0(void* p);
+extern "C" long long BGSSaveLoadHistory_dtor(void* p);  // 14061f7c0
 extern "C" long long BGSSaveLoadFormIDMap_dtor(void* p);  // 140614b40
 extern "C" void BGSSaveLoadQueuedSubBufferMap_dtor(void* p);  // 140638900
 extern "C" long long BSTHashMap_dtor_93b10(void* p);  // 140293b10
@@ -33,7 +33,7 @@ extern "C" void sub_140615570() {
         // sub-object at +0x330 is released first, then its storage is freed
         Opaque_140615570_sub330* sub330 = (Opaque_140615570_sub330*)singleton->changesMap;  // src: GUESS (low)
         if (sub330) {
-            sub_140613050(sub330);
+            BGSSaveLoadChangesMap_dtor(sub330);
             ((fn_pu)operator_delete_sized)(sub330, 0x38);
         }
         if (singleton->loadFormData.data) {
@@ -42,7 +42,7 @@ extern "C" void sub_140615570() {
         }
         BSTArrayBase_dtor_e0ca0(&singleton->loadFormData.size);
         BSTArrayHeapAllocator_dtor(&singleton->loadFormData);
-        sub_14061f7c0(&singleton->history);
+        BGSSaveLoadHistory_dtor(&singleton->history);
         BGSSaveLoadFormIDMap_dtor(&singleton->formIDMap);
         BGSSaveLoadQueuedSubBufferMap_dtor(&singleton->queuedSubBuffersMap);
         sub_140612e60(&singleton->reconstructFormsMap);

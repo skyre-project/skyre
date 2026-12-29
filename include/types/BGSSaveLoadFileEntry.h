@@ -47,10 +47,10 @@ struct BGSSaveLoadFileEntry {
     SKD_METHOD void GetOrLoadNode(void* outRef__p);     // sub_1406146d0
     SKD_METHOD char SaveGame();                         // sub_1406145c0
     SKD_METHOD void CalculateFileTime();                // sub_1406147a0
-    SKD_METHOD Struct_140629280* Construct_140614490(const char* str /* src: GUESS (medium) */, int initArg /* src: GUESS (low) */); // sub_140614490
+    SKD_METHOD Struct_140629280* ctor(const char* str /* src: GUESS (medium) */, int initArg /* src: GUESS (low) */); // sub_140614490
     SKD_METHOD long long LoadGame();                    // sub_140614660
     SKD_METHOD long long DeleteGame();                  // sub_140614690
-    SKD_METHOD char EnsureResolved();                   // sub_140614900
+    SKD_METHOD char IsCorrupt();                   // sub_140614900
 };
 
 static_assert(sizeof(BGSSaveLoadFileEntry) == 0x78, "BGSSaveLoadFileEntry layout");

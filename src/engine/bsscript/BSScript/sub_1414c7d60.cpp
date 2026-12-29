@@ -1,4 +1,4 @@
-// name: BSScript::Internal::VirtualMachine::AssignVarValue  // src: GUESS (confidence: low) (tag-1 object pointer refcounted via Object::IncRef; prerelease VM file; caller is ClearRuntimeState)
+// name: BSTSmallSharedArray::operator=  // src: GUESS (confidence: medium) (size one keeps the tagged object inline and counts it, larger sizes share the data pointer; attachedScripts value)
 // sub_1414c7d60: assign tagged-pointer slot (tag at +0, low-bit-flagged pointer at +8); returns a1
 struct BSScript__Object;
 

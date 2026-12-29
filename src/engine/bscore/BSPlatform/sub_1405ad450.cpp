@@ -36,11 +36,11 @@ extern "C" void* DAT_1432049c0;
 
 extern "C" char* BSPlatform_BSUserContentCollection_ctor(BSPlatform__BSUserContentCollection* self, void* a);  // 1405acdb0
 extern "C" void BSPlatform_BSContentDetails_ClearRecords150(void* self);  // 1412762e0
-extern "C" void sub_1405ae7b0(void* a, void* b);
+extern "C" void CollectEnabledContent(void* a, void* b);  // 1405ae7b0
 extern "C" long long sub_1405f5e20(void* logger, unsigned int id, const void* arg);
 extern "C" void sub_141275e80(void* self, void* key, unsigned long long v, const char* s);
-extern "C" long long sub_140586e50(void* self);
-extern "C" void sub_141275170(BSPlatform__BSUserContentCollection* self);
+extern "C" long long UpdateMarketplaceCollection(void* self);  // 140586e50
+extern "C" void BSPlatform_BSUserContentCollection_dtor(BSPlatform__BSUserContentCollection* self);  // 141275170
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
@@ -94,7 +94,7 @@ extern "C" void sub_1405ad450(Opaque_1405ad450_a1* a1, int mode /* src: GUESS (m
     BSTArrayBase_ctor(&entryCount);
     BSTArrayHeapAllocator_ctor(recs);
     BSTArrayBase_ctor(&recCount);
-    sub_1405ae7b0(entries, recs);
+    CollectEnabledContent(entries, recs);
 
     if (entryCount) {
         for (unsigned i = 0; i < entryCount; ++i) {
@@ -121,8 +121,8 @@ extern "C" void sub_1405ad450(Opaque_1405ad450_a1* a1, int mode /* src: GUESS (m
         sub_1405f5e20(g_pRequester, 0xdb, table);
     } else {
         BSPlatform_BSUserContentCollection_ctor((BSPlatform__BSUserContentCollection*)fallback, ctx);
-        sub_140586e50(fallback);
-        sub_141275170((BSPlatform__BSUserContentCollection*)fallback);
+        UpdateMarketplaceCollection(fallback);
+        BSPlatform_BSUserContentCollection_dtor((BSPlatform__BSUserContentCollection*)fallback);
     }
 
     char* recCur = (char*)recs[0];  // src: GUESS (medium)
@@ -158,5 +158,5 @@ extern "C" void sub_1405ad450(Opaque_1405ad450_a1* a1, int mode /* src: GUESS (m
     BSTArrayBase_dtor_e0ca0(&entryCount);
     BSTArrayHeapAllocator_dtor();
 
-    sub_141275170((BSPlatform__BSUserContentCollection*)table);
+    BSPlatform_BSUserContentCollection_dtor((BSPlatform__BSUserContentCollection*)table);
 }

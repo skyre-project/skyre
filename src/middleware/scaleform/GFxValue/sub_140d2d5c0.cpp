@@ -8,7 +8,7 @@ static_assert(sizeof(Entry) == 0x28, "layout");
 }  // namespace
 
 extern "C" void GHashNode_GASString_GASFunctionRef_GASStringHashFunctor_dtor(void* nameAndFunction);  // 140d1c7f0: ~GHashNode
-extern "C" void sub_140d1c150(Entry* entry, const Entry* other);  // the copy constructor
+extern "C" void GHashsetNodeEntry_GHashNode_GASString_GASFunctionRef_ctor(Entry* entry, const Entry* other);  // 140d1c150: the copy constructor
 
 static void ClearEntry(Entry* entry) {
     GHashNode_GASString_GASFunctionRef_GASStringHashFunctor_dtor(&entry->name);
@@ -16,5 +16,5 @@ static void ClearEntry(Entry* entry) {
 }
 
 extern "C" void sub_140d2d5c0(gfx::HashTable** self, gfx::ActionStringNode* const* name, bool isCaseSensitive) {
-    gfx::RemoveName<Entry>(self, name, isCaseSensitive, ClearEntry, sub_140d1c150);
+    gfx::RemoveName<Entry>(self, name, isCaseSensitive, ClearEntry, GHashsetNodeEntry_GHashNode_GASString_GASFunctionRef_ctor);
 }

@@ -1,4 +1,4 @@
-// name: buildAngularJacobianWithBounds  // src: GUESS (confidence: low) (like sub_140c23a40's angular element, plus three numbers; element type 13)
+// name: hk1dAngularLimitBuildJacobian  // src: GUESS (confidence: high) (one angular row from axis, minimum, maximum, computed angle and tau; schema type 13)
 // sub_140c22910: adds a constraint on the rotation around one axis to the solver's list: the axis in the axes of both
 // bodies, the mass it meets scaled by the constraint's own factor, the speed to reach, and two bounds of the impulse.
 #include <float.h>

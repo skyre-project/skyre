@@ -1,4 +1,4 @@
-// name: ItemList::SortItems_140903340  // src: GUESS (confidence: low) (a quicksort of an array of pointers; the comparison is 1409400d0)
+// name: ItemList::SortItemsByName  // src: GUESS (confidence: medium) (quick sort whose comparison is the item name, then form id and address)
 // Sorts a part of the list, both ends included.
 #include "bst_array_sort.h"
 

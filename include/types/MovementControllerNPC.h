@@ -173,7 +173,7 @@ struct MovementControllerNPC {
     SKD_METHOD long long DoSetAnimationDrivenAllowDirectControlRotation(); // sub_1407987f0
     SKD_METHOD void DoAnimationSetLoadedCallback(void* unusedArg /* src: GUESS (low) */, void* swapTarget__p); // sub_140798bf0
     SKD_METHOD void Shutdown();                         // sub_140794e70
-    SKD_METHOD void SetMovementEnabled(bool enable /* src: GUESS (low) */); // sub_140798400
+    SKD_METHOD void SetTranslationControllerType(bool enable /* src: GUESS (low) */); // sub_140798400
     SKD_METHOD long long DoSetMotionDrivenLand();       // sub_140798450
     SKD_METHOD void* DoSetAnimationDriven();            // sub_140798500
     SKD_METHOD long long DoSetMotionDrivenControls();   // sub_140798570

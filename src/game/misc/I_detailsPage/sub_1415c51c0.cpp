@@ -63,7 +63,7 @@ struct Struct_1415c51c0_self {
 };
 static_assert(sizeof(Struct_1415c51c0_self) == 0xC0, "Struct_1415c51c0_self layout");
 }
-extern "C" void sub_1415c1cc0(unsigned int code, const void* a2, void* a3, void* a4);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const void* a2, void* a3, void* a4);  // 1415c1cc0
 
 extern "C" char sub_1415c51c0(DetailsPageSlot* self /* src: GUESS (medium) */, unsigned newSlot /* src: GUESS (high) */) {
     unsigned slotIndex = self->slotIndex;  // src: GUESS (medium) current slot; reused as return flag
@@ -91,7 +91,7 @@ extern "C" char sub_1415c51c0(DetailsPageSlot* self /* src: GUESS (medium) */, u
             (*(unsigned long long*)&newSlotObj->unk7C) = 0;
             newSlotObj->unk78 = 0x3E19999A;
         }
-        sub_1415c1cc0(3u, "UIMenuFocus", nullptr, 0);
+        SendMarketplaceEvent_c1cc0(3u, "UIMenuFocus", nullptr, 0);
         int flagHi = 0x3E800000;  // src: GUESS (low)
         float scrollPos = (float)self->slotIndex * self->itemSpacing;  // src: GUESS (medium)
         float scrollEnd = scrollPos + self->scrollTargetPosition;  // src: GUESS (medium)

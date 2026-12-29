@@ -79,7 +79,7 @@ struct VarTmp {
     ~VarTmp() { BSScript_Variable_Cleanup((Variant*)this); }
 };
 }
-extern "C" unsigned long long sub_1409fdfd0(unsigned long long* self, unsigned int idx, unsigned int tag, void* a3);
+extern "C" unsigned long long BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame(unsigned long long* self, unsigned int idx, unsigned int tag, void* a3);  // 1409fdfd0
 struct Variant_140a19150 {
     unsigned long long d[3];
 };
@@ -277,7 +277,7 @@ char NativeFunction2::MarshallAndDispatch_Actor_TESObjectREFRFloat_ToBool(void* 
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a121f0);
     unsigned tag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);  // src: GUESS (medium)
-    unsigned long long lookupValue = sub_1409fdfd0((unsigned long long*)frame, 0, tag, context);  // src: GUESS (medium)
+    unsigned long long lookupValue = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame((unsigned long long*)frame, 0, tag, context);  // src: GUESS (medium)
     float floatArg;  // src: GUESS (low)
     if ((int)frame->size <= 1u)
         goto LABEL_11;
@@ -449,7 +449,7 @@ unsigned int NativeFunction2::MarshallAndDispatch_TESEffectShader(int* vm /* src
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a34600);
     unsigned int offset = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);  // src: GUESS (medium)
-    unsigned long long arg0 = ((unsigned long long (*)(unsigned long long* self, unsigned int idx, unsigned int tag))sub_1409fdfd0)((unsigned long long*)frame, 0, offset);  // src: GUESS (medium)
+    unsigned long long arg0 = ((unsigned long long (*)(unsigned long long* self, unsigned int idx, unsigned int tag))BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame)((unsigned long long*)frame, 0, offset);  // src: GUESS (medium)
 
     float arg1;  // src: GUESS (medium)
     if (frame->size > 1) {

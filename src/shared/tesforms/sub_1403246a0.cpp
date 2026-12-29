@@ -1,4 +1,4 @@
-// name: BSSimpleList::ForEachAndClear  // src: GUESS (confidence: low) (walks a head-linked list, calls callback per node or recursively frees nodes when callback is null, )
+// name: BSSimpleList<MESSAGEBOX_BUTTON *>::RemoveAll  // src: GUESS (confidence: medium) (unlinks and frees every node, optional callback, clears head; used on message menuButtons)
 // sub_1403246a0: walk list at a1[1]; call a2(head,a3) per node or recurse+free (sub_1415a743c) when a2 is null; clears a1[0].
 #include "types/Struct_1403241f0.h"
 #include <windows.h>

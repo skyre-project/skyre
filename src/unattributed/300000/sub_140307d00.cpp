@@ -2,7 +2,7 @@
 // Walks two intrusive linked lists rooted at a1 and a1[1], releasing nodes via sub_1415a743c, then zeroes *a1.
 #include "types/Struct_140307d00.h"
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void sub_140309f90(void*, void*, void*);
+extern "C" void BSSimpleList_WeatherEntry_RemoveAll(void*, void*, void*);  // 140309f90
 
 extern "C" void sub_140307d00(Struct_140307d00* head /* src: GUESS (low) */) {
     Struct_140307d00* node;  // src: GUESS (medium)
@@ -20,7 +20,7 @@ extern "C" void sub_140307d00(Struct_140307d00* head /* src: GUESS (low) */) {
         long long owner = (long long)head->unk08;  // src: GUESS (medium)
         if (owner) {
             // ClearLinkedList (sub_140309f90) before releasing the owner block (size 16)
-            sub_140309f90((void*)owner, 0, 0);
+            BSSimpleList_WeatherEntry_RemoveAll((void*)owner, 0, 0);
             operator_delete_sized((void*)owner, 16);
         }
     }

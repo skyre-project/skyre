@@ -238,7 +238,7 @@ static_assert(sizeof(Struct_1408b9880_scriptCtx) == 0x160, "Struct_1408b9880_scr
 }
 extern "C" unsigned int _tls_index;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle /* src: GUESS (medium) */, char** out /* src: GUESS (medium) */);  // 1402676c0
-extern "C" bool sub_1406cbab0(Actor* self);
+extern "C" bool Actor_IsAttackReady(Actor* self);  // 1406cbab0
 extern "C" bool CombatAnimation_ConstructAndExecute_0e5d0(void* attacker /* src: GUESS (medium) */, void* target /* src: GUESS (medium) */, unsigned int mode /* src: GUESS (low) */);  // 14080e5d0
 extern "C" void CombatBehaviorThread_Ascend(char* thread /* src: GUESS (low) */);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* ctx /* src: GUESS (low) */, char* value /* src: GUESS (low) */);  // 1408732d0
@@ -301,9 +301,9 @@ struct Struct_14080e250_self {
 };
 static_assert(sizeof(Struct_14080e250_self) == 0x88, "Struct_14080e250_self layout");
 }
-extern "C" float TESObjectREFR_GetScale(TESObjectREFR* self);
-extern "C" bool sub_1405481b0(MovementWeightedPoseTrack* s, void* p2, void* out);
-extern "C" void AnimationSystemUtils_GetTranslationFromClipData_48d60(void* s, float scale, float* out);
+extern "C" float TESObjectREFR_GetScale(TESObjectREFR* self);  // 1402e6f30
+extern "C" bool AnimationSystemUtils_GetEventTimeFromClipData(MovementWeightedPoseTrack* s, void* p2, void* out);  // 1405481b0
+extern "C" void AnimationSystemUtils_GetTranslationFromClipData_48d60(void* s, float scale, float* out);  // 140548d60
 // sub_14080e320: cached state check via sub_1405477a0, then scales float3 at a2 by sub_1402e6f30(self->+8) if sub_1405485a0 passes.
 struct Actor_14080e320;
 namespace {
@@ -319,7 +319,7 @@ struct Struct_14080e320_self {
 };
 static_assert(sizeof(Struct_14080e320_self) == 0x88, "Struct_14080e320_self layout");
 }
-extern "C" bool AnimationSystemUtils_GetTranslationFromClipData_485a0(void* self, void* out);
+extern "C" bool AnimationSystemUtils_GetTranslationFromClipData_485a0(void* self, void* out);  // 1405485a0
 // sub_14080e3d0: lazy state-machine float getter over a1+0x80 (state 0 -> init via sub_1405477a0, !=2 -> sub_1405481b0 out-param).
 struct Actor_14080e3d0;
 namespace {
@@ -432,7 +432,7 @@ void CombatAnimation::ExecuteFromScript() {
         RefWrap ref1Wrap(ref1Src);  // src: GUESS (low) guard for first ref
         Actor* actor = (Actor*)ref1Wrap.ptr;  // src: GUESS (medium) first ref object
 
-        if (sub_1406cbab0(actor)) {
+        if (Actor_IsAttackReady(actor)) {
             Struct_1408b9880_refData2* refData2 = (Struct_1408b9880_refData2*)((Struct_1408b9880_x158*)(((Struct_1408b9880_ctxSlot*)(*ctxSlot))->unk158))->unk20;  // src: GUESS (low) owner ref data
             if (refData2->unk08->unk07) {
                 if (CombatBehaviorContextMelee_CheckAttackRange(argPtr)) {
@@ -474,7 +474,7 @@ char CombatAnimation::GetEventData(void* queryCtx /* src: GUESS (low) */, float*
         cachedState = 2 - (((unsigned char (*)(Actor_14080e250* param_1, void* param_2, void* param_3))AnimationSystemUtils_GetClipInfoFromEvent_477a0)((Actor_14080e250*)self->unk08, &self->unk28, &self->unk60) != 0);  // src: GUESS (low)
         self->unk80 = cachedState;
     }
-    if (cachedState == 2 || !sub_1405481b0((MovementWeightedPoseTrack*)&self->unk60, queryCtx, inVec))  // src: GUESS (low)
+    if (cachedState == 2 || !AnimationSystemUtils_GetEventTimeFromClipData((MovementWeightedPoseTrack*)&self->unk60, queryCtx, inVec))  // src: GUESS (low)
         return 0;
     AnimationSystemUtils_GetTranslationFromClipData_48d60(&self->unk60, inVec[0], outVec);  // retail: movss xmm1, [rbp] (a3)
     float scale = TESObjectREFR_GetScale((TESObjectREFR*)self->unk08);  // src: GUESS (medium) scale from ref->GetScale
@@ -525,7 +525,7 @@ float CombatAnimation::GetEventTime(void* ctx /* src: GUESS (low) */) {
         self->unk80 = lazyState;
     }
     if (lazyState != 2) {
-        sub_1405481b0((MovementWeightedPoseTrack*)&self->unk60, ctx, &outValue);  // src: GUESS (low) fills outValue on fallback
+        AnimationSystemUtils_GetEventTimeFromClipData((MovementWeightedPoseTrack*)&self->unk60, ctx, &outValue);  // src: GUESS (low) fills outValue on fallback
         return outValue;  // src: GUESS (low) fallback result
     }
     return cachedValue;  // src: GUESS (low)

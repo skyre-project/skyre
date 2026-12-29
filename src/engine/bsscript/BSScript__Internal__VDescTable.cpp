@@ -100,7 +100,7 @@ void BSScript__Internal__VDescTable::RemoveTable() {
     }
 }
 
-// sub_1414dd140  name: BSScript::Internal::VDescTable::Adopt  // src: LE_MAP (?Adopt@VDescTable@Internal@BSScript@@QAEXAAV123@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.6, 7.6 above the next one)
+// sub_1414dd140  name: BSScript::Internal::VDescTable::Adopt  // src: GUESS (confidence: high) (frees the held description array, takes the pointer and counts from the source and clears it)
 // Releases the array held by *dst (if any), moves the 16-byte handle from src into dst, and clears src.
 long long BSScript__Internal__VDescTable::Adopt(void* src__p) {
     SKD_FN(1414dd140);

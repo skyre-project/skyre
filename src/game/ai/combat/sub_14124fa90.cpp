@@ -1,4 +1,4 @@
-// name: NavMesh::RayCastQuadListFirstHit  // src: GUESS (confidence: low) (loops a word-index list calling the triangle ray-hit, returns true on first hit; owner class unclear)
+// name: BSNavmeshObstacleCutter::IsPointInOverlappedArea  // src: LE_MAP (matched by reading the code, confidence: high: tests one point against each original triangle of the undo data, with a height filter)
 // sub_14124fa90: scan a word-index array, calling sub_1411e38d0 per entry; true on first hit.
 #include "types/BSNavmesh.h"
 #include "types/Struct_14124cc60.h"

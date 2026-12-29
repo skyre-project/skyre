@@ -29,7 +29,7 @@ struct Struct_1405f4820_a3 {
 static_assert(sizeof(Struct_1405f4820_a3) == 0xC, "Struct_1405f4820_a3 layout");
 }
 extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
-extern "C" void sub_1405f7140(char* self, unsigned id, void* a, void* b);
+extern "C" void BNETRequestList_Add(char* self, unsigned id, void* a, void* b);  // 1405f7140
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" char DAT_1418fffc0[];
 extern "C" void sub_1405fa160(int a1, long long a2, char* a3, char* a4);
@@ -47,7 +47,7 @@ extern "C" unsigned long long sub_1405f4820(Struct_1405f4820_a1* self /* src: GU
         if (v10 == -1)
             BNETRequester_QueueRequestResponse((long long)self, a2, (unsigned char*)a4, 2);
         else
-            sub_1405f7140((char*)&self->unk08, a2, a4, (void*)v10);
+            BNETRequestList_Add((char*)&self->unk08, a2, a4, (void*)v10);
         return result;
     } else {
         BNETRequester_QueueRequestResponse((long long)self, a2, (unsigned char*)a4, 0x30);

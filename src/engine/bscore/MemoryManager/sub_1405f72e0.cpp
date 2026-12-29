@@ -1,4 +1,4 @@
-// name: MemoryManager::AllocateNamedBlock  // src: GUESS (confidence: low) (locks this+0x10 around a factory call, bumps a counter at +0x38, then assigns a string into the resu)
+// name: BNETRequestList::AddWithText  // src: GUESS (confidence: medium) (as Add, then stores the caller's text in the string at +20 of the new request)
 // Locks this+0x10 critical section, calls sub_1405fcf60, bumps this+0x38, unlocks, then assigns the result's string at +0x20.
 #include "types/Struct_1405f7250.h"
 #include <windows.h>
@@ -21,7 +21,7 @@ struct Opaque_1405f72e0_extra;
 
 struct BSStr;
 
-extern "C" void* sub_1405fcf60(int a2, const char* a3, void* a4, void* self);
+extern "C" void* BNETRequestList_AppendRequest(int a2, const char* a3, void* a4, void* self);  // 1405fcf60
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 
 namespace {
@@ -38,7 +38,7 @@ extern "C" void sub_1405f72e0(Struct_1405f72e0_self* self, unsigned flags /* src
     Struct_1405f7250* result;  // src: GUESS (medium) -- object returned by sub_1405fcf60, +0x20 holds a string
     {
         CSGuard g((CRITICAL_SECTION*)&self->unk10);
-        result = (Struct_1405f7250*)sub_1405fcf60(flags, (const char*)ctx, extra, self);
+        result = (Struct_1405f7250*)BNETRequestList_AppendRequest(flags, (const char*)ctx, extra, self);
         // +0x38 is a counter bumped while the lock is held
         ++self->unk38;
     }

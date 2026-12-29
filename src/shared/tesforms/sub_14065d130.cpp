@@ -4,12 +4,12 @@
 
 // Opaque_14065d130_obj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14065d130_obj;
-extern "C" void* sub_140662e10(void);
+extern "C" void* BSTSingletonImplicit_StageEventSource_QInstance(void);  // 140662e10
 extern "C" void BSTEventSource_RemoveEventSink_64690(void* a, void* b);  // 140664690
 
 extern "C" void sub_14065d130(Opaque_14065d130_obj* obj /* src: GUESS (low) (passed to sub_140664690 as second arg) */) {
     if (obj) {
-        Struct_1406635b0* manager = (Struct_1406635b0*)sub_140662e10();  // src: GUESS (low) (returned by sub_140662e10, first arg to sub_140664690)
+        Struct_1406635b0* manager = (Struct_1406635b0*)BSTSingletonImplicit_StageEventSource_QInstance();  // src: GUESS (low) (returned by sub_140662e10, first arg to sub_140664690)
         BSTEventSource_RemoveEventSink_64690(manager, obj);
     }
 }

@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140221d10_self) == 0x18, "Struct_140221d10_self layo
 }
 
 struct L;
-extern "C" void sub_140222900(L* self);
+extern "C" void BSSimpleList_dtor(L* self);  // 140222900
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" char* sub_140221d10(Struct_140221d10_self* self /* src: GUESS (medium) */) {
@@ -42,7 +42,7 @@ extern "C" char* sub_140221d10(Struct_140221d10_self* self /* src: GUESS (medium
             *nextLink = 0;
             Opaque_140221d10_head* head = (Opaque_140221d10_head*)self->unk08;  // src: GUESS (medium) current list head
             if (head) {
-                sub_140222900((L*)head);
+                BSSimpleList_dtor((L*)head);
                 operator_delete_sized(head, 0x10);
             }
             self->unk08 = node;

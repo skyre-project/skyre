@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_140fcb2f0_next) == 0x20, "Struct_140fcb2f0_next layo
 }
 
 extern "C" void DrainDoubleBufferedQueue(void* self);  // 14019ca40
-extern "C" void sub_14019de10(void* self, void* node, int depth);
+extern "C" void BSResource_EntryDB_BSModelDB_DBTraits_TryDestroyEntry(void* self, void* node, int depth);  // 14019de10
 
 extern "C" char sub_140fcb2f0(char* self /* src: GUESS (high) */, char flag /* src: GUESS (high) */) {
     Struct_140fcb2f0_lists* lists = (Struct_140fcb2f0_lists*)(self + 0xd0);  // src: GUESS (medium) bucket-list base
@@ -80,7 +80,7 @@ extern "C" char sub_140fcb2f0(char* self /* src: GUESS (high) */, char flag /* s
             _mm_mfence();
             if (!result)
                 break;
-            sub_14019de10(lists, node, index);
+            BSResource_EntryDB_BSModelDB_DBTraits_TryDestroyEntry(lists, node, index);
         }
         --passes;
     } while (passes);

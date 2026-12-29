@@ -1,4 +1,4 @@
-// name: BSScaleformManager::RemoveLoadTaskFromTable  // src: GUESS (confidence: low) (hashes a name from the node, probes a 24-byte-slot table, unlinks the matching node and decrements t)
+// name: GFxFontManager::RemoveFontHandle  // src: GUESS (confidence: medium) (takes a font handle out of the font manager's table when its last reference goes)
 // sub_140dfc3a0 -- remove `task` from a name-hashed table (24-byte slots: next@0, hash@8, payload@0x10; count in base[0], mask in base[1])
 #include "types/GFxFontManager.h"
 #include "placeholder_slots.h"

@@ -10,7 +10,7 @@
 struct UISaveLoadManager;
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
-extern "C" bool sub_140990c40(UISaveLoadManager* p);
+extern "C" bool UISaveLoadManager_PerformSaveValidityChecks(UISaveLoadManager* p);  // 140990c40
 extern "C" UISaveLoadManager* DAT_1431e0140;
 extern "C" BGSSaveLoadManager* DAT_143223e60;
 extern "C" void* DAT_1431dfb70;
@@ -25,7 +25,7 @@ extern "C" char sub_140375120(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     // parse script params; the four flags and the buffer are filled by the callee
     bool ok = Script_ParseParameters((char*)apParameters, (char*)apCompiledParams, auiOffset, apRefObject, (long long)apContainer, apScript, (long long)apScriptLocals, flagBuf, &flag3, &flag2, &flag1, &flag0);  // src: GUESS (low)
     if (ok) {
-        if (sub_140990c40(UISaveLoadManager_pInstance)) {
+        if (UISaveLoadManager_PerformSaveValidityChecks(UISaveLoadManager_pInstance)) {
             unsigned packed = (unsigned)flag0 * 2u;  // src: GUESS (low) combined flag word
             packed |= (unsigned)flag1;
             packed += packed;

@@ -1,4 +1,4 @@
-// name: BSTEventSource::SendEvent  // src: GUESS (confidence: low) (spin-locked listener array with deferred add/remove lists, first nonzero sink return stops dispatch)
+// name: BSTEventSource<TESEquipEvent>::Notify  // src: GUESS (confidence: high) (locked sink loop; both callers pass the holder's source at 478 TESEquipEvent, one is SendEquipEvent)
 // sub_1406c0230 - flush deferred add/remove lists of a listener container and notify listeners
 #include "types/BSTEventSink.h"
 #include "tag_ref8_spin_array_move.h"

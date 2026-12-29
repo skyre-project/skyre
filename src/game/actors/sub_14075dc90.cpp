@@ -20,7 +20,7 @@ extern "C" char DAT_1420b7160;
 extern "C" void* DAT_1420af548;
 extern "C" void* DAT_1420af530;
 extern "C" void Actor_StopHover(Actor*);  // 1406a4e30
-extern "C" void sub_140762950(int);
+extern "C" void PlayerCharacter_MoveDragonPatrolMarker(int);  // 140762950
 extern "C" void SendHUDMessage_ShowHUDMessage(void*, Struct_1401bb0c0*, bool);  // 140991a30
 extern "C" void Actor_Dismount_5db50(Actor*, int);  // 14075db50
 extern "C" void sub_14075dc90(PlayerCharacter* a, Opaque_14075dc90_b* b, Opaque_14075dc90_c* c, Opaque_14075dc90_d* d) {
@@ -38,7 +38,7 @@ extern "C" void sub_14075dc90(PlayerCharacter* a, Opaque_14075dc90_b* b, Opaque_
                 // Virtual call at vtable slot 0x728 / 8 on the mount.
                 ((Actor*)g.p)->StopCombat();
                 // Debug mount mode hook (SetDebugMountMode).
-                sub_140762950(2);
+                PlayerCharacter_MoveDragonPatrolMarker(2);
                 SendHUDMessage_ShowHUDMessage(sTESVDLC2FlyingMountLandingMessage, 0, true);
                 // Dismount the player (Actor::StopFlight), argument 0x14.
                 Actor_Dismount_5db50(g_pPlayer, 0x14);

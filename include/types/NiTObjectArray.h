@@ -34,7 +34,7 @@ struct NiTObjectArray {
     SKD_METHOD NiTObjectArray* DeletingDtor_NiControllerSequence(unsigned int flags /* src: GUESS (low) */); // sub_140f532f0
     SKD_METHOD unsigned int InsertRef(void* newRef__p); // sub_140f53620
     SKD_METHOD void ClearSequences();                   // sub_140f53c20
-    SKD_METHOD void Resize_140f53d80(unsigned int newCount /* src: GUESS (high) */); // sub_140f53d80
+    SKD_METHOD void SetSize(unsigned int newCount /* src: GUESS (high) */); // sub_140f53d80
     SKD_METHOD NiTObjectArray* DeletingDtor_NiTransformController(unsigned int freeFlag /* src: GUESS (medium) */); // sub_140f87c00
     SKD_METHOD NiTObjectArray* DeletingDtor_BSTriShape(unsigned int freeSelf /* src: GUESS (medium) */); // sub_140fb4b30
     SKD_METHOD NiTObjectArray* DeletingDtor_NiGeometry(unsigned int flags /* src: GUESS (high) */); // sub_140fb4bc0

@@ -391,7 +391,7 @@ extern "C" void TESActorBaseData_SetFlagBit(char* self, unsigned int p2, char p3
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" long long TESActorBase_Reset3DForLoadedActors(TESNPC* a1, unsigned char a2);  // 1403b06b0
 extern "C" void TESNPC_SwitchRace(void* a1, void* a2);  // 1403be3c0
-extern "C" void sub_1403c14a0(TESNPC* key);
+extern "C" void TESNPC_ClearHead(TESNPC* key);  // 1403c14a0
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" bool BSScrapArrayAllocator_Allocate(ScrapArr* a, int count, int elemSize);  // 140ce1010
 extern "C" bool BSScrapArrayAllocator_Reallocate(ScrapArr* a, unsigned minCap, unsigned n1, unsigned gap, unsigned n2, unsigned elemSize);  // 140ce10a0
@@ -988,7 +988,7 @@ static_assert(sizeof(Struct_1403c6bd0_part) == 0x70, "Struct_1403c6bd0_part layo
 }
 struct BSFile;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" Struct_1403be3c0* sub_14073f650(char* self);
+extern "C" Struct_1403be3c0* GetActiveTintingTextureArray(char* self);  // 14073f650
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" BSFile* BSFile_ctor_be730(BSFile* self, const char* name, int mode, unsigned long long a4, char a5);  // 140ebe730
 extern "C" NiFile* BSFile_Close_beb50(char* self);  // 140ebeb50
@@ -1790,7 +1790,7 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (high) */) {
     }
 
     if (dirty & 8)
-        sub_1403c14a0(this);
+        TESNPC_ClearHead(this);
     if (dirty)
         TESActorBase_Reset3DForLoadedActors(this, dirty);
 }
@@ -2407,7 +2407,7 @@ after_lookup:
         } while (count);
     }
 
-    Struct_1403be3c0* tintArr = sub_14073f650((char*)&g_pPlayer->tintMasks);
+    Struct_1403be3c0* tintArr = GetActiveTintingTextureArray((char*)&g_pPlayer->tintMasks);
     if (tintArr->unk10 > 0) {
         do {
             Struct_1403c6bd0_entry* entry = (Struct_1403c6bd0_entry*)((char**)tintArr->unk00)[idx];

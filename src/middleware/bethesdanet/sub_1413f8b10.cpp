@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1413f8b10_item) == 0xE0, "Struct_1413f8b10_item layo
 }  // namespace
 
 extern "C" void FixedString_FixedString_Move_0c6e0(Struct_1413f8b10_part* self, const Struct_1413f8b10_part* other);  // 14130c6e0: copy constructor
-extern "C" void sub_1413f4550(Struct_1413f8b10_item* first, Struct_1413f8b10_item* last, void* allocator);  // std::_Destroy_range
+extern "C" void std_Destroy_range(Struct_1413f8b10_item* first, Struct_1413f8b10_item* last, void* allocator);  // 1413f4550: std::_Destroy_range
 
 extern "C" Struct_1413f8b10_item* sub_1413f8b10(const Struct_1413f8b10_item* first /* src: GUESS (high) */, const Struct_1413f8b10_item* last /* src: GUESS (high) */,
                                                 Struct_1413f8b10_item* to /* src: GUESS (high) */, void* allocator /* src: GUESS (high) */) {
@@ -29,6 +29,6 @@ extern "C" Struct_1413f8b10_item* sub_1413f8b10(const Struct_1413f8b10_item* fir
         FixedString_FixedString_Move_0c6e0(&to->third, &first->third);
     }
     // the backout guard: nothing is left to destroy when all copies are made
-    sub_1413f4550(to, to, allocator);
+    std_Destroy_range(to, to, allocator);
     return to;
 }

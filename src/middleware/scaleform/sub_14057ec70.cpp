@@ -31,7 +31,7 @@ void MarketplaceDataProducer_SetDataRef(void* a1, unsigned long long* a2);
 void MarketplaceMenu_BindCodeObject(void* self);
 void sub_1405802c0(void* a1, void* a2);
 void FreeBlockAndNull(void** pp);
-bool sub_14095b0d0(char a1);
+bool SetMenuMusicEnabled(char a1);
 void MenuControls_RegisterHandler(char* a1, char* a2);
 void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);
 void MemoryManager_OneTimeInit(char* mm, volatile int* once);
@@ -296,7 +296,7 @@ struct MarketplaceMenu : BaseMenu {
         g_MarketplaceMenu_ctor_pBSStr = it;
 
         if (!bMusicOn_CreationsMenu) {
-            sub_14095b0d0(0);
+            SetMenuMusicEnabled(0);
         }
     }
 };

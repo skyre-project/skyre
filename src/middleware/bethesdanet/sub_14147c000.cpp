@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_14147c000_v8) == 0x1D8, "Struct_14147c000_v8 layout"
 struct Op;
 
 extern "C" void* bnet_AsyncOperationProxy_ctor_ed4b0(void** self, Op* op);  // 1412ed4b0
-extern "C" void** sub_141390450(void** self);
+extern "C" void** bnet_Subscription_ctor(void** self);  // 141390450
 extern "C" void* bnet_DeleteObject_79020(void* p);  // 141479020
 extern "C" char DAT_141afd3e0[];
 extern "C" char DAT_141b1f400[];
@@ -82,7 +82,7 @@ extern "C" void** sub_14147c000(void*** a1, void** object /* src: GUESS (low) */
         ptr->unk00 = DAT_141afd3e0;
         ptr->unk08 = 0;
         ptr->unk10 = 0;
-        sub_141390450(&ptr->unk18);
+        bnet_Subscription_ctor(&ptr->unk18);
         ptr->unk00 = DAT_141b1f400;
         ptr->unk18 = DAT_141b1f438;
         ptr->unk40 = unk1A0;

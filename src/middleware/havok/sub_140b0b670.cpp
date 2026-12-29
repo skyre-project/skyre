@@ -114,7 +114,7 @@ extern "C" long long hkaPose_dtor(Pose* pose);  // 140ad6f80: ~hkaPose()
 extern "C" hkaRaycastInterface* hkbCharacter_getRaycastInterface(hkbCharacter* character);  // 140ad7f70: its own or its world's
 extern "C" void hkbGeneratorOutput_setAllPoseBonesValid(GeneratorOutput* output);  // 140ad84b0
 extern "C" void hkbGeneratorOutputUtils_getPoseLocalSpace(const GeneratorOutput* output, const hkaSkeleton* skeleton, hkQsTransformf* pose);  // 140ad87b0: reads the pose
-extern "C" float sub_140af0820(float gain, float timeStep);  // the part of a gain that this step takes
+extern "C" float ScaleGainForTimestep(float gain, float timeStep);  // 140af0820: the part of a gain that this step takes
 extern "C" void hkbFootIkModifier_setup(hkbFootIkModifier* self, const hkbContext* context, const hkaSkeleton* skeleton);  // 140b0d360: sets it up
 extern "C" void hkbFootIkModifier_alignWithGround(const hkbFootIkModifier* self, const hkbContext* context, const GeneratorOutput* output, Pose* pose, const __m128* up, float gain);  // 140b0d600: turns the hips
 extern "C" void hkbFootIkModifier_alignWorldFromModelUpWithGroundNormal(hkbFootIkModifier* self, const hkbContext* context, const __m128* up, GeneratorOutput* output, float gain);  // 140b0db30: turns the body with the ground
@@ -241,7 +241,7 @@ static_assert(sizeof(Pose) == 0x50 && offsetof(Pose, floats) == 0x40, "hkaPose l
 // Comparisons that also hold if a number is not one, as in retail.
 __forceinline bool IsEqual(float a, float b) { return !(a < b) && !(a > b); }
 
-__forceinline float GainOfStep(float gain, float timeStep) { return IsEqual(gain, 1.0f) ? 1.0f : sub_140af0820(gain, timeStep); }
+__forceinline float GainOfStep(float gain, float timeStep) { return IsEqual(gain, 1.0f) ? 1.0f : ScaleGainForTimestep(gain, timeStep); }
 
 __forceinline bool AreBonesInPose(const hkbFootIkModifier* self, int bones) {
     for (int i = 0; i < self->legs.size; ++i) {

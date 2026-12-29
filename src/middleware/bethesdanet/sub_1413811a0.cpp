@@ -72,7 +72,7 @@ extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
 extern "C" unsigned int bnet_LibrarySettings_GetPlatform(char* a);  // 1412fc9a0
 extern "C" void* JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
-extern "C" long long sub_141300540(void* self, void* p);
+extern "C" long long JsonWriter_WriteRaw(void* self, void* p);  // 141300540
 extern "C" void JsonWriter_WriteKeyAndText(char* self, void* a2, void* a3);  // 1413005f0
 extern "C" char JsonWriter_BeginArray_Named(char* self, const char* a2);  // 141300c80
 extern "C" long long JsonWriter_EndArray(long long* a1);  // 141300d40
@@ -86,7 +86,7 @@ extern "C" void bnet_Request_AddAgentHeader_81ab0(void* a1);  // 141381ab0
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
-extern "C" void sub_1413d4330(long long param_1, void* param_2);
+extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* param_2);  // 1413d4330
 extern "C" void* bnet_Request_AddHeader_d4890(void* a1, void* a2);  // 1413d4890
 
 extern "C" void* sub_1413811a0(
@@ -120,8 +120,8 @@ extern "C" void* sub_1413811a0(
     bnet_Request_AddHeader_49740((char*)a1, wstr_Accept, &acceptVal);
 
     a1->unk00 = vtbl_141afd108;
-    sub_1413d4330((long long)a1, str_persistentUuid);
-    sub_1413d4330((long long)a1, str_buid);
+    bnet_Request_AddMaskedField_d4330((long long)a1, str_persistentUuid);
+    bnet_Request_AddMaskedField_d4330((long long)a1, str_buid);
     bnet_Request_AddStandardHeaders(a1);
     bnet_Request_AddHeader_d4050(a1, str_ApplicationJson);
 
@@ -167,7 +167,7 @@ extern "C" void* sub_1413811a0(
             JsonWriter_WriteTextMember(writer, str_sessionId, sessId);
 
             if (a4 && *a4) {
-                sub_141300540(writer, a4);
+                JsonWriter_WriteRaw(writer, a4);
             }
             JsonWriter_EndObject((Q*)writer);
         } else {

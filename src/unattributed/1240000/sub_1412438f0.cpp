@@ -67,7 +67,7 @@ static_assert(offsetof(Blk, f1) == 0x18 && offsetof(Blk, f3) == 0x20, "path loca
 
 extern "C" char DAT_14331c460[];
 
-extern "C" char* sub_1411b6760(void* buf, void* src);
+extern "C" char* BSPathingLocation_ctor_b6760(void* buf, void* src);  // 1411b6760
 extern "C" unsigned int BSTArray_Add_42160(void* a, void* b, void* c);  // 141242160
 extern "C" char WaterNodeAndTangentModifyFunctor_call(void* a, void* b);  // 141243a40
 extern "C" void BSPathingNode_dtor(void* self);  // 141203e30
@@ -89,7 +89,7 @@ extern "C" unsigned char sub_1412438f0(Struct_1412438f0_pathArray* pathArray /* 
     float scale = arPOV->unk10 * 3.0f;  // src: GUESS (medium)
     float zOffset = *(float*)g_HighProcessData_ctor_float_2 * scale;  // src: GUESS (low)
     char buf[104];  // src: GUESS (medium)
-    Struct_1411b6ab0* converted = (Struct_1411b6ab0*)sub_1411b6760(buf, &blk);  // src: GUESS (medium)
+    Struct_1411b6ab0* converted = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6760(buf, &blk);  // src: GUESS (medium)
     float vec[4];  // src: GUESS (medium)
     Struct_1412438f0_owner* owner = pathArray->unk00;  // src: GUESS (medium)
     vec[0] = dy * scale;

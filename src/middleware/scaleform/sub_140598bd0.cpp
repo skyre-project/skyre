@@ -9,7 +9,7 @@ extern "C" bethesda::Requester* DAT_1432049c0;
 extern "C" unsigned DAT_143210fbc;  // the percentage that was reported last
 extern "C" unsigned BNETRequester_HasRequest(bethesda::Requester* requester, long long operation);  // 1405f3e70: the state of an operation
 extern "C" float sub_141257f60(BethesdaPlatform* platform, long long operation);  // its progress
-extern "C" void sub_140598760(unsigned event, unsigned percent);  // tells the listeners
+extern "C" void ReportDownloadProgress(unsigned event, unsigned percent);  // 140598760: tells the listeners
 
 namespace {
 constexpr unsigned kWaiting = 0xFE;
@@ -35,9 +35,9 @@ extern "C" void sub_140598bd0() {
             percent = 100;
         if (percent >= g_MissingContent_CancelAndClear_int_2) {
             g_MissingContent_CancelAndClear_int_2 = percent;
-            sub_140598760(kProgressEvent, percent);
+            ReportDownloadProgress(kProgressEvent, percent);
         }
     } else if (state == kWaiting) {
-        sub_140598760(kProgressEvent, 0);
+        ReportDownloadProgress(kProgressEvent, 0);
     }
 }

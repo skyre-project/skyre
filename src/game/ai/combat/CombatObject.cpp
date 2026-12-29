@@ -14,11 +14,11 @@ struct Struct_140854fa0_tlsSlot {
 };
 static_assert(sizeof(Struct_140854fa0_tlsSlot) == 0x8, "Struct_140854fa0_tlsSlot layout");
 }
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);
-extern "C" CombatTargetSelectorStandard* BSTScatterTable_Lookup_55450(void*, unsigned int);
-extern "C" int sub_140855790(void*, unsigned int, void*);
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
+extern "C" CombatTargetSelectorStandard* BSTScatterTable_Lookup_55450(void*, unsigned int);  // 140855450
+extern "C" int CombatObjectSaveLoadManager_SetObject(void*, unsigned int, void*);  // 140855790
 extern "C" __declspec(thread) void* tls_slot_698;
-extern "C" long long BSTSmartPointer_release_55420(void* ref);
+extern "C" long long BSTSmartPointer_release_55420(void* ref);  // 140855420
 // 140855420: smart-pointer release (retail unwind action for this local)
 namespace {
 struct VObj {
@@ -64,7 +64,7 @@ void CombatObject::Save(BGSSaveGameBuffer* self /* src: GUESS (medium) */, void*
             BGSSaveGameBuffer_SaveDataEndian(self, &refKey, 4, 4, 0);
             unsigned typeId = ((unsigned (*)(void*))obj->vt[0x10 / 8])(obj);  // src: GUESS (low)
             BGSSaveGameBuffer_SaveDataEndian(self, &typeId, 4, 4, 0);
-            sub_140855790(tlsSlot->unk00, refKey & ~1u, obj);
+            CombatObjectSaveLoadManager_SetObject(tlsSlot->unk00, refKey & ~1u, obj);
             ((void (*)(void*, void*))obj->vt[0x18 / 8])(obj, self);
             return;
         }

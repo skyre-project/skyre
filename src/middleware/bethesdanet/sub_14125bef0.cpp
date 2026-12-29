@@ -1,4 +1,4 @@
-// name: BSPlatform::ContentQuery::AddId  // src: GUESS (confidence: low) (the login menu and the Creations menu add the ids of a table of 64-byte records to the object one by one)
+// name: QuickAccountReq::AddLegalDocument  // src: GUESS (confidence: medium) (adds an id once to the request's list; both CreateQuickAccount functions pass the first field of each legal document)
 // sub_14125bef0: adds a number to the object's list of numbers at 0x28 unless it is there already.
 #include "bst_array_push.h"
 

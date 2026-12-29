@@ -32,7 +32,7 @@ struct Rec;
 extern "C" char DAT_1417e16e8[];
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
-extern "C" unsigned int sub_1404f3910(void* arr, void* src);
+extern "C" unsigned int BSTArray_BSPathingLocation_BSTArrayHeapAllocator_Add(void* arr, void* src);  // 1404f3910
 extern "C" bool BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetSize(void* arr, unsigned int n);  // 1404f3df0
 
 extern "C" char sub_1404f3240(Struct_1404f3240_src* src /* src: GUESS (medium) */, clib::BSTArray<void>* dst /* src: GUESS (medium) */) {
@@ -73,7 +73,7 @@ extern "C" char sub_1404f3240(Struct_1404f3240_src* src /* src: GUESS (medium) *
         char* srcEnd = (char*)&((Struct_1404f3240_srcIt_el*)srcIt)[(size_t)srcCount2];  // src: GUESS (low)
         for (; srcIt != srcEnd; srcIt += 0x30) {
             if (dstIdx >= dstSize) {
-                sub_1404f3910(dst, srcIt);
+                BSTArray_BSPathingLocation_BSTArrayHeapAllocator_Add(dst, srcIt);
             } else {
                 char* dstRec = (char*)&((Struct_1404f3240_dst_el*)(*(char**)dst))[(size_t)dstIdx];  // src: GUESS (medium)
                 dstIdx = dstIdx + 1;

@@ -46,7 +46,7 @@ struct Struct_140805bb0_nodeB0 {
 static_assert(sizeof(Struct_140805bb0_nodeB0) == 0x28, "Struct_140805bb0_nodeB0 layout");
 }
 struct RefObj;
-extern "C" void sub_1402a33f0(ImageSpaceModifierInstanceDOF* obj /* src: GUESS (medium) */);
+extern "C" void ImageSpaceModifierInstance_Stop(ImageSpaceModifierInstanceDOF* obj /* src: GUESS (medium) */);  // 1402a33f0
 extern "C" void BGSCameraShot_FreeCamera(BGSCameraShot* self /* src: GUESS (medium) */);  // 140319370
 extern "C" void VATS_ClearCommandList(VATS* obj /* src: GUESS (medium) */);  // 140808760
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
@@ -186,7 +186,7 @@ extern "C" bool ActorState_DoGetMoveModeBits(ActorState*, void*);  // 1406e1530
 extern "C" unsigned short Actor_GetLevel(void*);  // 1406797a0
 extern "C" bool BaseExtraList_HasExtra(BaseExtraList*, unsigned int);  // 1401573e0
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void*);  // 14031b830
-extern "C" void sub_14173c080();
+extern "C" void DestroyDefaultObjectManagerAtExit();  // 14173c080
 extern "C" char DAT_14219d180[];
 extern "C" int DAT_14219deb8;
 extern "C" __declspec(thread) int boot_tls2a08;
@@ -430,12 +430,12 @@ void VATS::Destruct_140805bb0() {
     self->unk40 = 0;
     RefObj* obj60 = (RefObj*)self->unk60;  // src: GUESS (low)
     if (obj60) {
-        sub_1402a33f0((ImageSpaceModifierInstanceDOF*)obj60);
+        ImageSpaceModifierInstance_Stop((ImageSpaceModifierInstanceDOF*)obj60);
         self->unk60 = 0;
     }
     RefObj* obj68 = (RefObj*)self->unk68;  // src: GUESS (low)
     if (obj68) {
-        sub_1402a33f0((ImageSpaceModifierInstanceDOF*)obj68);
+        ImageSpaceModifierInstance_Stop((ImageSpaceModifierInstanceDOF*)obj68);
         self->unk68 = 0;
     }
     char* node98 = (char*)self->unk98;  // src: GUESS (low)
@@ -513,12 +513,12 @@ void VATS::SetMode(int mode /* src: GUESS (high) */) {
             pCameraPath = 0;
             long long stateA = self->unk60;  // src: GUESS (low) sub-state object
             if (stateA) {
-                ((void (*)(long long p))sub_1402a33f0)(stateA);
+                ((void (*)(long long p))ImageSpaceModifierInstance_Stop)(stateA);
                 self->unk60 = 0;
             }
             Struct_140805d50_newState* stateB = (Struct_140805d50_newState*)self->unk68;  // src: GUESS (low) sub-state object
             if (stateB) {
-                ((void (*)(long long p))sub_1402a33f0)((long long)stateB);
+                ((void (*)(long long p))ImageSpaceModifierInstance_Stop)((long long)stateB);
                 self->unk68 = 0;
             }
             self->wantsStranger = 1;
@@ -548,12 +548,12 @@ void VATS::SetMode(int mode /* src: GUESS (high) */) {
             g_VATS_float_3 = 0;
             long long stateC = self->unk60;  // src: GUESS (low) sub-state object
             if (stateC) {
-                ((void (*)(long long p))sub_1402a33f0)(stateC);
+                ((void (*)(long long p))ImageSpaceModifierInstance_Stop)(stateC);
                 self->unk60 = 0;
             }
             Struct_140805d50_newState* stateD = (Struct_140805d50_newState*)self->unk68;  // src: GUESS (low) sub-state object
             if (stateD) {
-                ((void (*)(long long p))sub_1402a33f0)((long long)stateD);
+                ((void (*)(long long p))ImageSpaceModifierInstance_Stop)((long long)stateD);
                 self->unk68 = 0;
             }
             float halfVec[2] = {0.5f, 0.5f};  // src: GUESS (medium) 0.5/0.5 camera constant
@@ -612,7 +612,7 @@ bool VATS::DoVATSRangedKillCamera(Actor* target /* src: GUESS (medium) */, Actor
         crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
         if (Papyrus_ObjectReference_Say_guard == -1) {
             BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-            crt_atexit(sub_14173c080);
+            crt_atexit(DestroyDefaultObjectManagerAtExit);
             crt_Init_thread_footer(&Papyrus_ObjectReference_Say_guard);
         }
     }

@@ -69,7 +69,7 @@ extern "C" void* bnet_AsyncOperationProxy_ctor_ed4b0(void** self, Op* op);  // 1
 extern "C" Proxy* bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(Proxy* self, void* p);  // 1412ed530
 extern "C" void* bnet_DeleteObject_7e2c0(void* a1);  // 14147e2c0
 extern "C" void* bnet_SecureSocket_SendTask_ctor(char* self, void* a2, void* a3, void* a4, void* a5, void* a6, __m128i* a7, void** a8, void* a9, void** a10);  // 1414810d0
-extern "C" bool sub_14147b3c0(void* a1);
+extern "C" bool bnet_SocketHolder_IsClosed(void* a1);  // 14147b3c0
 
 extern "C" void* (*DAT_143356368)(size_t);
 
@@ -88,7 +88,7 @@ extern "C" void** sub_141480100(char** a1, void** proxyOut /* src: GUESS (medium
     int state = 0;
     (void)state;
     Struct_141480100_v10* socket = (Struct_141480100_v10*)*a1;
-    if (!socket || socket->unk1250 || sub_14147b3c0(&socket->unk1A0)) {
+    if (!socket || socket->unk1250 || bnet_SocketHolder_IsClosed(&socket->unk1A0)) {
         Proxy proxy;
         bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(&proxy, (void*)0x2000000000013ULL);
 

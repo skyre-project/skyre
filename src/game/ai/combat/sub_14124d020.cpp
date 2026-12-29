@@ -10,7 +10,7 @@ extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char* sub_14124fc10(Struct_14124b080* a1, unsigned short a2, char a3, char a4, char a5);
-extern "C" char* sub_14124fd30(void* a1, void* a2, void* a3, int a4);
+extern "C" char* BSNavmeshObstacleCutter_CreateEdge(void* a1, void* a2, void* a3, int a4);  // 14124fd30
 extern "C" bool BSNavmesh_GetMatchingEdge_dfdd0(char* self, unsigned short a, unsigned b, long long* o1, unsigned short* o2, unsigned* o3);  // 1411dfdd0
 extern "C" bool sub_1411e6810(char* a1, unsigned short a2, void** a3);
 
@@ -139,7 +139,7 @@ void AddEdge(Hole* hole, unsigned short index, const Triangle* triangle, int sid
     const bool isAtOutside = kind == kToOutside;
     Vertex* const from = FindOrAddVertex(hole, triangle->vertices[side], isAtOutside, !isAtOutside);
     Vertex* const to = FindOrAddVertex(hole, triangle->vertices[(side + 1) % 3], isAtOutside, !isAtOutside);
-    Edge* const edge = (Edge*)sub_14124fd30(hole, from, to, kind);
+    Edge* const edge = (Edge*)BSNavmeshObstacleCutter_CreateEdge(hole, from, to, kind);
     if (kind == kToOutside) {
         ConnectToOutside(hole, index, side, edge);
     } else if (kind == kBorder) {

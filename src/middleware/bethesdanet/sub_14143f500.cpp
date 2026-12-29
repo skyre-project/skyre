@@ -2,14 +2,14 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-extern "C" void* sub_1412a1d30(void* a1);
+extern "C" void* bnet_Catalog_BundlePreview_dtor(void* a1);  // 1412a1d30
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
 extern "C" void* sub_14143f500(void* a1) {
     void* result = 0;
     if (a1) {
-        result = sub_1412a1d30(a1);
+        result = bnet_Catalog_BundlePreview_dtor(a1);
         if (g_bnet_ModDetails_dtor_pItem) {
             result = g_bnet_ModDetails_dtor_ptr;
             if (result)

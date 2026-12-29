@@ -24,10 +24,10 @@ struct RefObj {
 };
 }
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
-extern "C" bool ModelLoader_UpdateReferencesToQueue(long long param_1 /* src: GUESS (low) graph manager handle */);
-extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard /* src: GUESS (medium) */, void* lock /* src: GUESS (medium) */);
-extern "C" void* sub_14019cd20(SynchronizedQueue* self /* src: GUESS (medium) */);
-extern "C" bool LockFreeQueue_Pop(void* h /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */);
+extern "C" bool ModelLoader_UpdateReferencesToQueue(long long param_1 /* src: GUESS (low) graph manager handle */);  // 140196880
+extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard /* src: GUESS (medium) */, void* lock /* src: GUESS (medium) */);  // 140199fa0
+extern "C" void* SynchronizedQueue_GetThreadInterface(SynchronizedQueue* self /* src: GUESS (medium) */);  // 14019cd20
+extern "C" bool LockFreeQueue_Pop(void* h /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */);  // 14019cf80
 extern "C" long long DAT_14219e5e8;
 namespace {
 struct SmartPtr {
@@ -75,7 +75,7 @@ bool BSRenderGraph::ProcessPendingTasks() {
     {
         char* renderGraph = (char*)graphMgr->unkA8;  // src: GUESS (medium) graph object at +0xa8
         LockGuard lockGuard((volatile unsigned long*)&((SynchronizedQueue*)renderGraph)->queueLock);  // src: GUESS (medium) queue lock
-        LFHandle* queue = (LFHandle*)sub_14019cd20((SynchronizedQueue*)renderGraph);  // src: GUESS (medium) task queue handle
+        LFHandle* queue = (LFHandle*)SynchronizedQueue_GetThreadInterface((SynchronizedQueue*)renderGraph);  // src: GUESS (medium) task queue handle
         LockFreeQueue_Pop(queue, &pendingTask.p);
     }
 
@@ -84,7 +84,7 @@ bool BSRenderGraph::ProcessPendingTasks() {
         ((void(__fastcall*)(RefObj*))((const QueuedFile_vtbl*)pendingTask.p->vftable)->PostProcess)(pendingTask.p);  // class: GUESS (confidence: medium) (read, not recorded)
         char* renderGraph = (char*)graphMgr->unkA8;  // src: GUESS (medium) graph object at +0xa8
         LockGuard lockGuard((volatile unsigned long*)&((SynchronizedQueue*)renderGraph)->queueLock);  // src: GUESS (medium) queue lock
-        LFHandle* queue = (LFHandle*)sub_14019cd20((SynchronizedQueue*)renderGraph);  // src: GUESS (medium) task queue handle
+        LFHandle* queue = (LFHandle*)SynchronizedQueue_GetThreadInterface((SynchronizedQueue*)renderGraph);  // src: GUESS (medium) task queue handle
         LockFreeQueue_Pop(queue, &pendingTask.p);
     }
 

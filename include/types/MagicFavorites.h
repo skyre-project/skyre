@@ -45,7 +45,7 @@ struct MagicFavorites : public BSTSingletonSDM {
     SKD_METHOD void ValidateFavorites();                // sub_1409513d0
     static SKD_METHOD void ValidateFavoriteEntry();     // sub_1408b5770
     SKD_METHOD void RemoveFavorite(uint64_t val);       // sub_140951150
-    SKD_METHOD bool IsFavorite(SpellItem* value /* src: GUESS (low) */); // sub_140951230
+    SKD_METHOD bool IsFavorite_51230(SpellItem* value /* src: GUESS (low) */); // sub_140951230
 };
 
 static_assert(sizeof(MagicFavorites) == 0x40, "MagicFavorites layout");

@@ -1,4 +1,4 @@
-// name: FindAndRemoveGlobalEntryByKey  // src: GUESS (confidence: medium) (scans global array DAT_1431eca90 for entry with int key at +0x28, refcount-assigns it to *out, then )
+// name: BSTempEffect::RemovePermanentDecal  // src: GUESS (confidence: medium) (takes a permanent decal out of the global list)
 // sub_1404a9c90 -- find (first) global-list entry whose key at +0x28 equals `key`; assign it into *out (atomic refcount) and remove it from the list.
 #include "types/NiRefObject.h"
 #include <intrin.h>

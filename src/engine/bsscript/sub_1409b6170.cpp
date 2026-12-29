@@ -59,7 +59,7 @@ struct Struct_1409b6170_bucket {
 static_assert(sizeof(Struct_1409b6170_bucket) == 0x28, "Struct_1409b6170_bucket layout");
 }
 
-extern "C" void sub_140630200(void* self);
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 extern "C" void BSTScatterTable_Grow_b7b30(void* self);  // 1409b7b30
@@ -95,7 +95,7 @@ reload:
                     if (newPtr)
                         _InterlockedIncrement((volatile long*)newPtr);
                     *(volatile int**)&node->unk08 = newPtr;
-                    sub_140630200((int*)oldPtr);
+                    BSScript_BoundScript_DecRef((int*)oldPtr);
                 }
                 BSFixedString_assign_b11e0(&node->unk10, value + 1);
                 BSFixedString_assign_b11e0(&node->unk18, value + 2);

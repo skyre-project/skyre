@@ -1,4 +1,4 @@
-// name: FillSlotRange  // src: GUESS (confidence: low) (loops count times writing sub_14017eed0 results into 8-byte slots from start index via sub_140eb1040)
+// name: BSTArray<BSFixedString,BSTArrayHeapAllocator>::ConstructItems  // src: GUESS (confidence: high) (constructs count empty BSFixedStrings from an index on; used by the array resize)
 #include "skd_ints.h"
 // sub_140be44c0: for `count` consecutive 8-byte slots starting at index `start`
 // of the array held at *param_1, store the value returned by sub_14017eed0 into

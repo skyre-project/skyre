@@ -38,7 +38,7 @@ struct Proc;
 struct MenuControls;
 struct MenuEventHandler;
 extern "C" void LocalMapCullingProcess_dtor(void* self_);  // 140248530
-extern "C" void sub_140995b10(void* a1);
+extern "C" void BSTArray_MapMarker_BSTArrayHeapAllocator_dtor(void* a1);  // 140995b10
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" long long BSScaleformExternalTexture_ReleaseRefs(void* a1);  // 14116f430
 
@@ -85,7 +85,7 @@ struct Ref3F0 {
 struct Base {
     void* d[3];
     __forceinline ~Base() {
-        sub_140995b10(d);
+        BSTArray_MapMarker_BSTArrayHeapAllocator_dtor(d);
     }
 };
 
@@ -126,5 +126,5 @@ extern "C" void sub_140993140(Struct_140993140_self* self) {
     ((M303A0*)&self->unk303A0)->M303A0::~M303A0();
     ((Proc*)&self->unk40)->Proc::~Proc();
     ((Arr*)&self->unk18)->Arr::~Arr();
-    sub_140995b10(self);
+    BSTArray_MapMarker_BSTArrayHeapAllocator_dtor(self);
 }

@@ -125,7 +125,7 @@ extern "C" void bnet_Log_BDK_Network_f8170(int level, const char* text, ...);  /
 extern "C" void bnet_ReportLog_bdk_network_f81e0(int level, const char* text, ...);  // 1412f81e0
 extern "C" void FixedString_512_Append(Struct_14146ba70_text* self, const char* text, unsigned long long length);  // 1413049c0
 extern "C" void* bnet_DeleteObject_8be50(void* p);  // 14138be50
-extern "C" void* sub_141390450(void* operation);
+extern "C" void* bnet_Subscription_ctor(void* operation);  // 141390450
 extern "C" void* bnet_DeleteObject_5d080(void* p);  // 14145d080
 extern "C" long long FixedString_FixedString_Copy_627a0(void* a1, void* a2);  // 1414627a0
 
@@ -198,7 +198,7 @@ extern "C" Struct_14146ba70_proxy* sub_14146ba70(Struct_14146ba70_socket* self /
     op->vtbl = vtbl_141afd3e0;
     op->unk8 = 0;
     op->unk10 = 0;
-    sub_141390450(&op->baseVtbl);
+    bnet_Subscription_ctor(&op->baseVtbl);
     op->vtbl = vtbl_141b1cd40;
     op->baseVtbl = vtbl_141b1cd78;
     char* owner = (char*)self - kOwnerOffset;

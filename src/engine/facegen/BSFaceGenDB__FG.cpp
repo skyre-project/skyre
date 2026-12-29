@@ -38,18 +38,18 @@ struct Struct_1404286e0_entryData {
 static_assert(sizeof(Struct_1404286e0_entryData) == 0x10, "Struct_1404286e0_entryData layout");
 }
 extern "C" void sub_14020c310();
-extern "C" void FanFgFileDataS_dtor(void* self);
-extern "C" void* BSResource_EntryDB_GetOrCreateEntry_2b810(void* self, void* arg);
-extern "C" unsigned int BSResource_EntryDB_LoadEntry_2c980(char* self, char* path, void* unk, void** outEntry, char* flag);
+extern "C" void FanFgFileDataS_dtor(void* self);  // 14042b240
+extern "C" void* BSResource_EntryDB_GetOrCreateEntry_2b810(void* self, void* arg);  // 14042b810
+extern "C" unsigned int BSResource_EntryDB_LoadEntry_2c980(char* self, char* path, void* unk, void** outEntry, char* flag);  // 14042c980
 extern "C" void sub_14042d600(void* self, void* entry);
-extern "C" void BSResource_RetireQueue_Push(void* base, void* node, unsigned int idx);
+extern "C" void BSResource_RetireQueue_Push(void* base, void* node, unsigned int idx);  // 14042edf0
 extern "C" unsigned int sub_14042fb00(void* self, const char* path, void* unk, void* outEntry, unsigned int a5, void* flag);
-extern "C" void BSFixedString_Release(void* self);
-extern "C" int BSQueuedResourceCollection_ProcessDeferredJobs(long long* param_1, long long param_2);
-extern "C" bool ReturnFalse_cdbb0();
-extern "C" char* BSResource_PrepareName(void* dst, unsigned long long size, const char* a, const void* b);
-extern "C" void* BSResource_ID_ctor(void* self, const void* arg);
-extern "C" void operator_delete_sized(void* ptr, unsigned long long size);
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
+extern "C" int BSQueuedResourceCollection_ProcessDeferredJobs(long long* param_1, long long param_2);  // 140ecd910
+extern "C" bool ReturnFalse_cdbb0();  // 140ecdbb0
+extern "C" char* BSResource_PrepareName(void* dst, unsigned long long size, const char* a, const void* b);  // 140ecdeb0
+extern "C" void* BSResource_ID_ctor(void* self, const void* arg);  // 140ed3e80
+extern "C" void operator_delete_sized(void* ptr, unsigned long long size);  // 1415a743c
 extern "C" char* DAT_1431e1178;
 extern "C" unsigned char DAT_14331b50c;
 extern "C" void (*DAT_142079500)();
@@ -87,7 +87,7 @@ struct EntryHandle {
 };
 
 }
-extern "C" char BSResource_IEntryDB_ExistsIn(void* a, void* b);
+extern "C" char BSResource_IEntryDB_ExistsIn(void* a, void* b);  // 140ecd760
 extern "C" char str_1417f75e0[];
 namespace {
 // Struct_140428a80_cache: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -99,8 +99,8 @@ struct Struct_140428a80_cache {
 };
 static_assert(sizeof(Struct_140428a80_cache) == 0x20, "Struct_140428a80_cache layout");
 }
-extern "C" long long BSResource_FindEntrySlot(void* self, void* key, void* def);
-extern "C" void sub_14042f150(void* old);
+extern "C" long long BSResource_FindEntrySlot(void* self, void* key, void* def);  // 140430500
+extern "C" void BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_Release(void* old);  // 14042f150
 extern "C" char DAT_1420b06a0[];
 extern "C" int sub_14042f9c0(void* mgr, char* path, Struct_1404291e0* out, bool flag, int prio, char* extra);
 
@@ -280,7 +280,7 @@ bool BSFaceGenDB__FG::GetCached(char* Source /* src: GUESS (high) */, s64* outEn
     _InterlockedDecrement((volatile long*)&cache->unk1C);
     if (result != *outEntry) {
         *outEntry = result;
-        sub_14042f150((void*)(*outEntry));
+        BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_Release((void*)(*outEntry));
     }
     return result != 0;
 }
@@ -299,7 +299,7 @@ int BSFaceGenDB__FG::Request(char* Source, Struct_1404291e0* outHandle /* src: G
         Struct_14042fb00* old = outHandle->unk00;  // src: GUESS (high)
         if (old) {
             outHandle->unk00 = 0;
-            ((void (*)(Struct_14042fb00* p))sub_14042f150)(old);
+            ((void (*)(Struct_14042fb00* p))BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_Release)(old);
             return status;  // src: GUESS (low)
         }
     }

@@ -40,7 +40,7 @@ using ReportSent = int (*)(int handle, long long unk, int id);
 }  // namespace pad
 
 extern "C" pad::Pad* FindEntryById(int user, bool alsoUnused);  // 140ea47c0
-extern "C" int sub_140ea3a10(int handle, long long unk, int id);  // sends the report that waits
+extern "C" int scePad_FinishOutputReport(int handle, long long unk, int id);  // 140ea3a10: sends the report that waits
 extern "C" int scePad_QueueOutputReport(int handle, const pad::OutputReport* report, unsigned short size, pad::ReportSent whenSent);  // 140ea67c0
 
 namespace pad {
@@ -54,7 +54,7 @@ template <class Set> __forceinline int SendOutput(Pad* pad, OutputChanges change
         report->id = kOutputReportId;
         report->changes = changes;
         set(report);
-        return scePad_QueueOutputReport(pad->handle, report, sizeof(*report), sub_140ea3a10);
+        return scePad_QueueOutputReport(pad->handle, report, sizeof(*report), scePad_FinishOutputReport);
     }
     if (!pad->waitingReport)
         pad->waitingReport = pad->OtherReport(pad->sentReport);

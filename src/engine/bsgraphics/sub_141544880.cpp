@@ -12,7 +12,7 @@ struct Struct_141544880_self {
 static_assert(sizeof(Struct_141544880_self) == 0x10, "Struct_141544880_self layout");
 }
 
-extern "C" void sub_14158c470(void* self, void* vec);
+extern "C" void BSImagespaceShader_SetVectorConstant(void* self, void* vec);  // 14158c470
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
 extern "C" long long BSImagespaceShader_Render_65090(void* target /* src: GUESS (medium) */, void* arg /* src: GUESS (low) */);  // 141565090
 
@@ -29,7 +29,7 @@ extern "C" void sub_141544880(Struct_141544880_self* self /* src: GUESS (medium)
     vec[0] = x;
     vec[1] = y;
     vec[2] = 1.0f;
-    sub_14158c470(self->unk08, vec);
+    BSImagespaceShader_SetVectorConstant(self->unk08, vec);
 
     long long entry;  // src: GUESS (medium)
     if (tableIndex == -1)

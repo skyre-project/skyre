@@ -178,7 +178,7 @@ struct GFxDisplayInfo {
 
 }
 extern "C" long long* GFxValue_assign(long long* a, long long* b);  // 1405759c0
-extern "C" void sub_14093b930(void*);
+extern "C" void BSTArray_GFxValue_BSTArrayHeapAllocator_dtor(void*);  // 14093b930
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 // sub_140939480  name: FloatingQuestMarker::Update  // src: LE_MAP (?Update@FloatingQuestMarker@@UAEXXZ, matched by vtable slot 0x1 of FloatingQuestMarker)
@@ -286,7 +286,7 @@ long long* FloatingQuestMarker::RegisterHUDComponent(Struct_14093a090* ctx /* sr
 FloatingQuestMarker* FloatingQuestMarker::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(14093bda0);
     try {
-        sub_14093b930(&this->markerClips);
+        BSTArray_GFxValue_BSTArrayHeapAllocator_dtor(&this->markerClips);
         // flag 0x40 in unk90 marks the GFx value at +0x88 as owned
         if ((this->unk90 & 0x40) != 0) {
             GFxValue_ObjectInterface_ObjectRelease(this->unk88, (char*)&this->unk88, (int*)this->unk98);

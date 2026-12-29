@@ -1,4 +1,4 @@
-// name: RefHandleCache::TryInsertRef  // src: GUESS (confidence: low) (spin-locked hash probe on formID, creates ref handle, inserts if absent, returns bool)
+// name: LoadedReferenceMap::AddReference  // src: LE_MAP (matched by reading the code, confidence: high: locks, inserts form ID with reference handle if absent, counts it; LE map and FO4 PDB name)
 // sub_140295d80 -- under a spin lock (+0x30), insert obj's key (+0x14) -> value into a hash table at +8 unless already present.
 // Returns true if inserted, false if the key was already there.
 #include "types/Struct_140295d80.h"

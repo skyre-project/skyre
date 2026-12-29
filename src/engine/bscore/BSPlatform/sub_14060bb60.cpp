@@ -10,9 +10,9 @@ struct Struct_14060bb60_self {
 };
 static_assert(sizeof(Struct_14060bb60_self) == 0x40, "Struct_14060bb60_self layout");
 }
-extern "C" void sub_14060ca70(void*);
+extern "C" void ClearContentFileEntries(void*);  // 14060ca70
 
 extern "C" void sub_14060bb60(Struct_14060bb60_self* self /* src: GUESS (medium) */) {
-    sub_14060ca70(&self->unk08);
+    ClearContentFileEntries(&self->unk08);
     self->unk38 = -1;
 }

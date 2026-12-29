@@ -6,7 +6,7 @@
 
 extern "C" bool bnet_Library_IsRunning();  // 1412fce70
 extern "C" char* bnet_MakeOperation_AndQueueCallback_db1b0(char* a1, long long a2, long long* a3);  // 1412db1b0
-extern "C" void* sub_1412ef760(void* a1, unsigned long long* a2, void* a3);
+extern "C" void* bnet_StartStreamDownload(void* a1, unsigned long long* a2, void* a3);  // 1412ef760
 extern "C" long long bnet_FixedVector_dtor_93bc0(long long* a1);  // 141293bc0
 
 namespace {
@@ -48,7 +48,7 @@ extern "C" char* sub_1412e0d30(char* object /* src: GUESS (low) */, unsigned lon
         bnet_MakeOperation_AndQueueCallback_db1b0(object, 0x1000000000006LL, r);
     } else {
         Req req(a2, fileId, a4);
-        sub_1412ef760(object, &req.f0, onDone);
+        bnet_StartStreamDownload(object, &req.f0, onDone);
     }
     return object;
 }

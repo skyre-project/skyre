@@ -29,12 +29,12 @@ __forceinline void Init(BSString& string) {
 }
 }
 
-extern "C" unsigned sub_1412b4b00(unsigned kind);  // the game's number for a kind
+extern "C" unsigned BSPlatform_ToEntitlementStatus(unsigned kind);  // 1412b4b00: the game's number for a kind
 extern "C" bool BSString_Set_0d710(BSString* self, const char* text, unsigned reserve);  // 14010d710: BSString::Set
 
 extern "C" Record* sub_141326720(Record* self, const Entitlement* entitlement) {
     self->id = entitlement->id;
-    self->kind = sub_1412b4b00(entitlement->kind);
+    self->kind = BSPlatform_ToEntitlementStatus(entitlement->kind);
     const char* const name = entitlement->name.Get();
     Init(self->name);
     BSString_Set_0d710(&self->name, name, 0);

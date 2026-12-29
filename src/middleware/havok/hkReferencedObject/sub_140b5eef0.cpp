@@ -157,7 +157,7 @@ extern "C" void EmptyFunction_58af0(char* world, char* island);  // 140b58af0
 extern "C" void hkpWorld_executePendingOperations(char* world);  // 140b5c3e0
 extern "C" void hkpWorld_executePendingBodyOperations(char* world);  // 140b5c400
 extern "C" void sub_140b61f30(char* world, char* island);
-extern "C" void sub_140c05aa0(void* dst, void* src);
+extern "C" void hkAgentNnMachine_AppendTrack(void* dst, void* src);  // 140c05aa0
 extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int newCap, int elemSize);  // 140aa36f0
 extern "C" void hkArrayUtil_reserveMore(void* alloc, void* arr, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
@@ -194,8 +194,8 @@ merged:
     EmptyFunction_7c140(v7);
     EmptyFunction_7c140(v6);
     EmptyFunction_7c140(self->fixedIsland);
-    sub_140c05aa0(&v7->unk98, &v6->unk98);
-    sub_140c05aa0(&v7->unk78, &v6->unk78);
+    hkAgentNnMachine_AppendTrack(&v7->unk98, &v6->unk98);
+    hkAgentNnMachine_AppendTrack(&v7->unk78, &v6->unk78);
 
     // entities
     int cap = v7->unk6C & 0x3fffffff;

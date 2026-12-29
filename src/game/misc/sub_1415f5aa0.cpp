@@ -1,4 +1,4 @@
-// name: SetAnchorAndNotify  // src: GUESS (confidence: low) (stores arg at this+0xb0, copies arg's x/y default 50 into a record, dispatches via vtbl+0x40)
+// name: UI_image::SetTexture  // src: GUESS (confidence: high) (stores the texture slot and sets the rectangle to its width and height, 50 by 50 without one)
 // sub_1415f5aa0: stores arg at this+0xb0, builds {0,x,y} record (default 50.0f), calls vtbl+0x40(this,&rec)
 #include "types/UIImageTextureSlot.h"
 

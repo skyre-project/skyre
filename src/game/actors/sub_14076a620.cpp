@@ -1,4 +1,4 @@
-// name: RefArray::Clear  // src: GUESS (confidence: low) (loop releases refcounted entries, then frees storage)
+// name: BSTSmallArray<NiPointer<bhkMouseSpringAction>,4>::Clear  // src: GUESS (confidence: medium) (releases each entry, optionally frees the storage, sets size 0; used on the player's grabSpring array)
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include <windows.h>

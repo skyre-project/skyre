@@ -216,10 +216,10 @@ void BSPathingLocation::SetLocation(void* src__p) {
     }
 }
 
-// sub_1411b66b0  name: BSPathingLocation::BSPathingLocation  // src: LE_MAP (??0BSPathingLocation@@QAE@ABUBSFastNavmeshTriLocation@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.8, 4.0 above the next one)
+// sub_1411b66b0  name: BSPathingLocation::BSPathingLocation  // src: LE_MAP (matched by reading the code, confidence: high: constructor from navmesh, triangle and position; BSFastNavmeshTriLocation overload in LE map)
 // sub_1411b66b0 -- construct a handle record `out` from `src`: copy 3 dwords (src+0x10..0x18), out->+0x10 = src->ptr ? sub_1411deea0(src->ptr) : 0,
 // clear +0x18/+0x20, +0x28 = src->u16(+8), +0x2a = 1; then out->+0x20 = out->+0x10->+0x38 with refcount swap (acquire new, release old).
-char* BSPathingLocation::Construct_1411b66b0(void* arLoc__p) {
+char* BSPathingLocation::ctor_b66b0(void* arLoc__p) {
     SKD_FN(1411b66b0);
     Struct_1411b66b0_out* out = (Struct_1411b66b0_out*)this;
     Struct_1411b66b0_src* arLoc /* name src: FO4_PDB */ = (Struct_1411b66b0_src*)arLoc__p;
@@ -246,9 +246,9 @@ char* BSPathingLocation::Construct_1411b66b0(void* arLoc__p) {
     return (char*)out;
 }
 
-// sub_1411b6760  name: BSPathingLocation::BSPathingLocation  // src: LE_MAP (??0BSPathingLocation@@QAE@ABUBSFastNavmeshEdgeLocation@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.2, 5.7 above the next one)
+// sub_1411b6760  name: BSPathingLocation::BSPathingLocation  // src: LE_MAP (matched by reading the code, confidence: high: constructor with the position after an edge field; BSFastNavmeshEdgeLocation overload in LE map)
 // Copies header fields from a2 into a1, resolves a2's ptr via sub_1411deea0, and swaps refcounted ptr at +0x20 from obj+0x38.
-char* BSPathingLocation::Construct_1411b6760(Struct_1412418c0* arLoc /* name src: FO4_PDB */) {
+char* BSPathingLocation::ctor_b6760(Struct_1412418c0* arLoc /* name src: FO4_PDB */) {
     SKD_FN(1411b6760);
     Struct_1411b6760_dst* dst /* src: GUESS (medium) */ = (Struct_1411b6760_dst*)this;
     dst->unk00 = arLoc->unk18;

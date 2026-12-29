@@ -14,7 +14,7 @@ struct TESObjectREFR;
 struct TESWorldSpace;
 
 extern "C" TESWorldSpace* TES_GetWorldSpace(TES* a);  // 1401a2610
-extern "C" void sub_140296720(void* self, TESObjectREFR* obj);
+extern "C" void BGSLoadedReferenceCollection_RemoveReference(void* self, TESObjectREFR* obj);  // 140296720
 extern "C" TESWorldSpace* TESObjectREFR_GetWorldSpace(TESObjectREFR* self);  // 1402f3e00
 extern "C" BGSTerrainManager* TESWorldSpace_GetTerrainManager(TESWorldSpace* p);  // 14030db20
 extern "C" void BGSTerrainManager_RegisterReferenceCell(void* a, TESObjectREFR* b);  // 140516740
@@ -96,7 +96,7 @@ extern "C" int sub_1402dbbe0(clib::BSTScatterTableBody* owner /* src: GUESS (low
                 NiPointer localPtr(cur->val);  // src: GUESS (medium) (ref-counted copy of current entry value)
                 rawSlot = localPtr.p;
                 if (localPtr.p) {
-                    sub_140296720(pLoadedReferenceCollection, (TESObjectREFR*)localPtr.p);
+                    BGSLoadedReferenceCollection_RemoveReference(pLoadedReferenceCollection, (TESObjectREFR*)localPtr.p);
                     TES* mgr = g_tes;  // src: GUESS (medium) (global TES manager)
                     if (mgr->interiorCell == nullptr && TES_GetWorldSpace(mgr)) {
                         Form* f = localPtr.p->baseForm;

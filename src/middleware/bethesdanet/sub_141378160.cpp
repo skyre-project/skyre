@@ -30,7 +30,7 @@ extern "C" char DAT_141afb9a8[];
 
 extern "C" void bnet_PlainRequest_ctor_76e60(void* self, long long a2, long long a3);  // 141376e60
 extern "C" long long JsonWriter_ctor_07e40(void* out, void* a3);  // 141407e40
-extern "C" void sub_141378d60(void* self, long long v);
+extern "C" void JsonWriter_assign(void* self, long long v);  // 141378d60
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 
 extern "C" void* sub_141378160(Struct_141378160_a1* self, long long download /* src: GUESS (medium) */, Struct_141378160_a3* object /* src: GUESS (low) */, void* fileWriter /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
@@ -44,7 +44,7 @@ extern "C" void* sub_141378160(Struct_141378160_a1* self, long long download /* 
     self->unk00 = DAT_141afb920;
     if (object->unk08 == 0 && object->unk28) {
         long long jsonWriter = JsonWriter_ctor_07e40(writerStorage, object);
-        sub_141378d60(&self->unk21FB8, jsonWriter);
+        JsonWriter_assign(&self->unk21FB8, jsonWriter);
         bnet_TextBuffers_Clear(writerStorage);
     }
     if (out.fn)

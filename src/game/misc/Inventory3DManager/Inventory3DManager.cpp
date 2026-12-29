@@ -224,7 +224,7 @@ extern "C" void ExtraDataList_dtor_57470(void*);  // 140157470
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
 extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
-extern "C" void sub_14093f8d0(void* p, int z, unsigned int n);
+extern "C" void BSTSmallArray_LoadedInventoryModel_7_DestroyItems(void* p, int z, unsigned int n);  // 14093f8d0
 extern "C" char DAT_1419778d8[];
 extern "C" char DAT_1418f02e0[];
 extern "C" Inventory3DManager* DAT_1432309f8;
@@ -738,7 +738,7 @@ Inventory3DManager* Inventory3DManager::DeletingDtor(unsigned int deleteFlag /* 
     int* entryCount = (int*)&self->loadedModelCount;  // src: GUESS (low)
     if (entryBuffer) {
         // Release the entry range and its owned buffer, then reset the count.
-        sub_14093f8d0(&self->loadedModels, 0, *entryCount);  // src: GUESS (low)  ReleaseEntryRange
+        BSTSmallArray_LoadedInventoryModel_7_DestroyItems(&self->loadedModels, 0, *entryCount);  // src: GUESS (low)  ReleaseEntryRange
         BSTSmallArrayHeapAllocatorCore_Deallocate((int*)&self->loadedModels);  // src: GUESS (low)  ReleaseOwnedBuffer
         *entryCount = 0;
     }
@@ -951,12 +951,12 @@ void Inventory3DManager::SetupItemForDisplay(TESForm* item /* src: GUESS (low) *
         extra->SetCount(100);
 }
 
-// sub_14093e4f0  name: Inventory3DManager::SetModelScreenPosition  // src: LE_MAP (?SetModelScreenPosition@Inventory3DManager@@QAEXABVNiPoint3@@M@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.9, 2.2 above the next one)
+// sub_14093e4f0  name: Inventory3DManager::SetModelScreenPosition  // src: GUESS (confidence: high) (stores item position and scale, current and copy; MagicMenu passes the Magic3DItemPos settings)
 // sub_14093e4f0 (47 bytes, leaf): set the target triple (+0x20..+0x28, copied from a2) and the target scalar (+0x30,
 // xmm2) and snap the current values to them (+0x14..+0x1c = the triple, +0x2c = the scalar).
 // Retail: mov eax,[rdx]; mov [rcx+0x20],eax; .. ; movss [rcx+0x30],xmm2; then +0x20->+0x14, +0x24->+0x18, +0x28->+0x1c,
 // +0x30->+0x2c. Returns the scalar's bits in eax (Hex-Rays `result`).
-unsigned Inventory3DManager::SetModelScreenPosition(const unsigned* triple /* src: GUESS (medium) */, float scalar /* src: GUESS (medium) */) {
+unsigned Inventory3DManager::SetModelScreenPosition_3e4f0(const unsigned* triple /* src: GUESS (medium) */, float scalar /* src: GUESS (medium) */) {
     SKD_FN(14093e4f0);
     *(unsigned int*)&this->itemPos.x = triple[0];
     *(unsigned int*)&this->itemPos.y = triple[1];

@@ -29,7 +29,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder /* src: GUESS (med
 extern "C" void BSTArrayHeapAllocator_dtor(void* p /* src: GUESS (low) */);  // 140ce0f30
 extern "C" void* Rec_ctor_e7ac0(void* self /* src: GUESS (medium) */, const void* o /* src: GUESS (medium) */);  // 140ce7ac0
 extern "C" char sub_140611ac0(void* lhs /* src: GUESS (medium) */, void* rhs /* src: GUESS (medium) */);
-extern "C" void sub_140603ce0(void* elem /* src: GUESS (medium) */);
+extern "C" void DestroyContentIdWithVersion(void* elem /* src: GUESS (medium) */);  // 140603ce0
 
 namespace {
 struct Arr {
@@ -42,7 +42,7 @@ struct Arr {
             unsigned n = cnt;
             if (n) {
                 do {
-                    sub_140603ce0(base);
+                    DestroyContentIdWithVersion(base);
                     base += 0x40;
                     --n;
                 } while (n);
@@ -81,11 +81,11 @@ extern "C" unsigned char sub_140611540() {
             Rec_ctor_e7ac0(keyC, keyB);
             BSPlatform_ContentId_ContentId_Copy(keyD, keyA);
             if (sub_140611ac0(keyD, keyC)) {
-                sub_140603ce0(&el);
+                DestroyContentIdWithVersion(&el);
                 found = 1;
                 break;
             }
-            sub_140603ce0(&el);
+            DestroyContentIdWithVersion(&el);
             ++index;
         } while (index < arr.cnt);
     }

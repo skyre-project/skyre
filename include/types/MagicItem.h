@@ -236,7 +236,7 @@ struct MagicItem : public TESBoundObject, public TESFullName, public BGSKeywordF
     SKD_METHOD bool HasSummonedActorEffect();           // sub_1401516b0
     SKD_METHOD uint32_t GetEffectItemIndex(void* target); // sub_140151c60
     static SKD_METHOD long long CheckItemCost(Effect* apItem /* name src: FO4_PDB */, int aeDelivery /* name src: FO4_PDB */, char abAreaOnly /* name src: FO4_PDB */, long long* arpCostliestItem /* name src: FO4_PDB */, int* ariMaxCost /* name src: FO4_PDB */); // sub_140151d70
-    SKD_METHOD bool HasEntryWithFlagMask(uint32_t mask); // sub_140151480
+    SKD_METHOD bool HasEffect_51480(uint32_t mask); // sub_140151480
     SKD_METHOD unsigned int IsLoading();                // sub_140150dd0
 };
 

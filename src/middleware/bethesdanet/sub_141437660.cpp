@@ -22,7 +22,7 @@ extern "C" char DAT_141b16af8[];
 extern "C" char DAT_141b16b08[];
 
 extern "C" void SessionTokenRequest_ctor(char* self, const char* s, bool flag, void* p, int n);  // 14145a330
-extern "C" unsigned long long sub_141305380(unsigned long long v);
+extern "C" unsigned long long bnet_UserRegistry_FindKey(unsigned long long v);  // 141305380
 extern "C" const char* bnet_User_GetText_Locked_05590(unsigned long long v);  // 141305590
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
@@ -49,11 +49,11 @@ extern "C" char* sub_141437660(Struct_141437660_a1* self, unsigned long long* a2
                                unsigned long long* a4, unsigned long long a5) {
     SessionTokenRequest_ctor((char*)self, str_gameAccountExternalLinkResolve, true, (void*)a5, 0x10);
     self->unk00 = DAT_141b16b68;
-    unsigned long long r9 = sub_141305380(*a3);
+    unsigned long long r9 = bnet_UserRegistry_FindKey(*a3);
     sub_1413d70e0((char*)self, r9);
-    unsigned long long r10 = sub_141305380(*a4);
+    unsigned long long r10 = bnet_UserRegistry_FindKey(*a4);
     sub_1413d70d0((char*)self, r10);
-    unsigned long long r11 = sub_141305380(*a2);
+    unsigned long long r11 = bnet_UserRegistry_FindKey(*a2);
     sub_1413d70c0((char*)self, r11);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
     const char* s1 = bnet_User_GetText_Locked_05590(*a3);

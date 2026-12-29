@@ -4,7 +4,7 @@ struct Holder {
     void* p;
     void* f;
 };
-extern "C" void sub_141382d60(char* thisAdj, Holder* h);
+extern "C" void bnet_TaskList_AddTask(char* thisAdj, Holder* h);  // 141382d60
 extern "C" void* sub_1413e4b50(char* object /* src: GUESS (low) */, Holder* a2) {
     void* result;
     try {
@@ -18,7 +18,7 @@ extern "C" void* sub_1413e4b50(char* object /* src: GUESS (low) */, Holder* a2) 
             v4.f = a2->f;
             a2->p = 0;
             a2->f = 0;
-            sub_141382d60(object, &v4);
+            bnet_TaskList_AddTask(object, &v4);
             result = a2->f;
             if (result) result = ((void* (*)(void*))result)(a2->p);
             a2->p = 0;

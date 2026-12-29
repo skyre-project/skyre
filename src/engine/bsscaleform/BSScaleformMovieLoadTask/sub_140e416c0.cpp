@@ -101,7 +101,7 @@ struct Struct_140e416c0_run {
 static_assert(sizeof(Struct_140e416c0_run) == 0x20, "Struct_140e416c0_run layout");
 }
 
-extern "C" void sub_140d4fb80(int* self);
+extern "C" void GFxFontHandle_Release(int* self);  // 140d4fb80
 extern "C" void GString_assign_fd1f0(unsigned long long* self, unsigned long long* src);  // 140cfd1f0
 extern "C" Struct_140dfd750* GFxTextParagraphFormat_assign(char* dst, char* src);
 extern "C" char* GFxTextFormat_Intersection(char* a1, char* a2, char* a3);  // 140dff1d0
@@ -166,7 +166,7 @@ inline void assignTF(TF& L, const char* sArg) {
     if (p30)
         ++*p30;
     if (L.p30)
-        sub_140d4fb80(L.p30);
+        GFxFontHandle_Release(L.p30);
     L.p30 = (int* const)s->unk30;
     L.d38 = s->unk38;
     L.w3c = s->unk3C;
@@ -177,7 +177,7 @@ inline void assignTF(TF& L, const char* sArg) {
 
 inline void destroyTFRefs(TF& T) {
     if (T.p30)
-        sub_140d4fb80(T.p30);
+        GFxFontHandle_Release(T.p30);
     if (T.p28)
         GRefCountNTSImpl_Release((void*)T.p28);
     dropXadd(T.o2a);
@@ -320,7 +320,7 @@ extern "C" long long sub_140e416c0(Struct_140e416c0_text* text /* src: GUESS (me
         GFxTextParagraphFormat_assign((char*)outPara, (char*)&P);
     GFxTextParagraphFormat_FreeTabStops((char*)&P);
     if (L.p30)
-        sub_140d4fb80(L.p30);
+        GFxFontHandle_Release(L.p30);
     if (L.p28)
         GRefCountNTSImpl_Release((void*)L.p28);
     dropXadd(L.o2a);

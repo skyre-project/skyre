@@ -35,7 +35,7 @@ extern "C" unsigned long long ItemChange_AddExtraDataHead(Q a0, Q a1, Q a2);  //
 extern "C" short ExtraDataList_GetCount_648f0(Q a0);  // 1401648f0
 extern "C" unsigned long long InventoryEntryData_SetCountDelta(Q a0, Q a1);  // 14022a560
 extern "C" unsigned long long InventoryChanges_AddChangeItem(Q a0, Q a1, Q a2);  // 14022cd20
-extern "C" long long ExtraDataList_GetSeedIndex(Q a0);  // 140164c20
+extern "C" long long ExtraDataList_GetInventoryChanges(Q a0);  // 140164c20
 extern "C" unsigned long long InventoryChanges_CreateCopyofList(Q a0, Q a1, Q a2, Q a3);  // 14023d080
 extern "C" TESDataHandler* DAT_14219ded8;
 
@@ -109,7 +109,7 @@ char TESDataHandler::FillBarterContainer(TESObjectREFR* self, Actor* owner /* sr
                     result = (int*)InventoryChanges_AddChangeItem(tracker, wrapper, 1);
                     break;
                 case 0x1c:
-                    aiOwnerRef = ExtraDataList_GetSeedIndex(((longlong)&self->extraList));
+                    aiOwnerRef = ExtraDataList_GetInventoryChanges(((longlong)&self->extraList));
                     result = nullptr;
                     if (aiOwnerRef != 0) {
                         result = (int*)InventoryChanges_CreateCopyofList(aiOwnerRef, tracker, ((longlong)self), 0);

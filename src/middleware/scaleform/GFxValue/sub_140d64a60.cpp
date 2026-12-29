@@ -81,7 +81,7 @@ extern "C" void GFxLogBase_LogParse_634c0(char* stream, const char* fmt, ...);  
 extern "C" void GFxLogBase_GFxStream_LogError(char* stream, const char* fmt, ...);  // 140d63480
 extern "C" void GArrayData_Resize_65620(Struct_140d654e0* arr, unsigned long long n);  // 140d65620
 extern "C" void GArrayDataBase_Reserve_654e0(void* arr, void* arr2, unsigned long long cap);  // 140d654e0
-extern "C" void sub_140df8b30(char* loader);
+extern "C" void GFxLoadProcess_CommitFrameTags(char* loader);  // 140df8b30
 extern "C" void GString_ctor_fc860(unsigned long long* out, const char* s);  // 140cfc860
 extern "C" void GString_ctor_fc640(unsigned long long* out, unsigned long long* src);  // 140cfc640
 extern "C" char DAT_1420ce060[];
@@ -188,7 +188,7 @@ extern "C" void sub_140d64a60(unsigned* a1, Struct_140d64a60_a2* a2, unsigned sh
                     GFxLogBase_GFxStream_LogError((char*)s, "An extra frame is found for sprite id = %d, framecnt = %d, actual frames = %d\n",
                                                   (int)*a3, a1[0xC], a1[0xD] + 1);
                 }
-                sub_140df8b30((char*)a2);
+                GFxLoadProcess_CommitFrameTags((char*)a2);
                 GFxLogBase_LogParse_634c0((char*)s, "  ShowFrame (sprite, char id = %d)\n", (int)*a3);
                 ++a1[0xD];
             } else {
@@ -215,7 +215,7 @@ extern "C" void sub_140d64a60(unsigned* a1, Struct_140d64a60_a2* a2, unsigned sh
             GFxLogBase_GFxStream_LogError((char*)s, "An extra frame is found for sprite id = %d, framecnt = %d, actual frames = %d\n",
                                           (int)*a3, a1[0xC], a1[0xD] + 1);
         }
-        sub_140df8b30((char*)a2);
+        GFxLoadProcess_CommitFrameTags((char*)a2);
     }
     a2->unk390 = 0;
     a2->unk398 = 0;

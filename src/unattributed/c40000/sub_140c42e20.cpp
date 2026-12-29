@@ -1,4 +1,4 @@
-// name: ConstructElementRange  // src: GUESS (confidence: low) (placement-constructs count 0x20-byte Elem objects from base+8 at start index; loop skips when count )
+// name: BSTArray<BSSpeedSampleData::StateSampleData::DirectionSampleData,BSTArrayHeapAllocator>::ConstructItems  // src: GUESS (confidence: high) (constructs count rows of a speed sample table from an index on; the row array resize uses it)
 #include "skd_ints.h"
 
 namespace {

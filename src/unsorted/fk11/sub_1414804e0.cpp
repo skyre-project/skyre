@@ -102,7 +102,7 @@ struct Proxy {
 }
 
 extern "C" void* (*DAT_143356368)(size_t, int);
-extern "C" bool sub_14147b3c0(void* self);
+extern "C" bool bnet_SocketHolder_IsClosed(void* self);  // 14147b3c0
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void** bnet_AsyncOperationProxy_ctor_b3440(void** a1, void** a2);  // 1412b3440
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
@@ -172,7 +172,7 @@ extern "C" void** sub_1414804e0(Struct_1414804e0_a1* captures /* src: GUESS (low
     int state = 0;
     (void)state;
     Struct_1414804e0_v10_2* channel = (Struct_1414804e0_v10_2*)captures->unk00;
-    if (channel && !channel->unk1250 && !sub_14147b3c0(((Struct_1414804e0_v10_3*)channel)->unk1A0)) {
+    if (channel && !channel->unk1250 && !bnet_SocketHolder_IsClosed(((Struct_1414804e0_v10_3*)channel)->unk1A0)) {
         Struct_1414804e0_v11* channelState = (Struct_1414804e0_v11*)captures->unk00;
         int flag = channelState->unk1268;
         Opaque_1414804e0_v12* channelArg = (Opaque_1414804e0_v12*)channelState->unk1B0;

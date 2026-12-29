@@ -8,7 +8,7 @@ struct Item {
 };
 static_assert(offsetof(Item, unk48) == 0x48 && sizeof(Item) == 0xB0, "Item layout");
 using Items = bnet::SmallVector<Item, 1>;
-extern "C" Item* sub_1412fad10(Item* self, unsigned flags);  // scalar deleting destructor
+extern "C" Item* bnet_SystemModel_dtor(Item* self, unsigned flags);  // 1412fad10: scalar deleting destructor
 extern "C" void std_vector_dtor_f9c40(bnet::Vector<Item>* self);  // 1412f9c40: destructor of the heap part
 
 extern "C" void sub_1412f99b0(Items* self) {
@@ -18,7 +18,7 @@ extern "C" void sub_1412f99b0(Items* self) {
             ((bnet::Vector<char>*)&self->inlineItems[i].unk00)->FreeBlock();
         }
     } else {
-        bnet::DestroyItems(self->first, self->last, [](Item* item) { sub_1412fad10(item, 0); });
+        bnet::DestroyItems(self->first, self->last, [](Item* item) { bnet_SystemModel_dtor(item, 0); });
         self->last = self->first;
     }
     self->size = 0;

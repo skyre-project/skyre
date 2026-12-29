@@ -19,12 +19,12 @@ namespace {
 struct Opaque_1409af5e0_guard;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
-extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);
+extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" bool sub_1409b1600(void* self, void* key, void* slot);
-extern "C" bool BSTHashMap_FindAndAssignRef(void* self, void* key, void* slot);
-extern "C" unsigned int sub_1409b2430(SkyrimScript__Internal__CallbackList* a1, void* a2);
-extern "C" long long BSTHashMap_erase(void* a1, BSAnimationGraphEvent* a2);
-extern "C" unsigned long long BSTHashMap_Erase_b1ff0(void* a1, void* a2);
+extern "C" bool BSTHashMap_FindAndAssignRef(void* self, void* key, void* slot);  // 1409b16c0
+extern "C" unsigned int SkyrimScript_Internal_CallbackList_RemoveEvent(SkyrimScript__Internal__CallbackList* a1, void* a2);  // 1409b2430
+extern "C" long long BSTHashMap_erase(void* a1, BSAnimationGraphEvent* a2);  // 1409b2150
+extern "C" unsigned long long BSTHashMap_Erase_b1ff0(void* a1, void* a2);  // 1409b1ff0
 namespace {
 }
 namespace {
@@ -53,7 +53,7 @@ struct Struct_1409afce0_guardPtr {
 };
 static_assert(sizeof(Struct_1409afce0_guardPtr) == 0x8, "Struct_1409afce0_guardPtr layout");
 }
-extern "C" void SkyrimScript_Internal_AnimationCallbacks_ReceivedEvent(void* a, BSAnimationGraphEvent* b);
+extern "C" void SkyrimScript_Internal_AnimationCallbacks_ReceivedEvent(void* a, BSAnimationGraphEvent* b);  // 1409aeb20
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TagScope {
@@ -83,7 +83,7 @@ void SkyrimScript__AnimCallbackMgr::RemoveEvent(char* key /* src: GUESS (medium)
         if (subFound && subEntry) {
             unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium) previous alloc tag
             core1_tlsAllocTag = 0x14;
-            sub_1409b2430(subEntry, value);
+            SkyrimScript_Internal_CallbackList_RemoveEvent(subEntry, value);
             if ((int)subEntry->pendingLatentReturns.size == 0 && (int)subEntry->registeredHandles.capacity == (int)subEntry->registeredHandles.free)
                 BSTHashMap_erase(slot + 0x20, (BSAnimationGraphEvent*)(key + 8));
             core1_tlsAllocTag = savedTag;

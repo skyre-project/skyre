@@ -1,4 +1,4 @@
-// name: BSScript::Internal::VirtualMachine::ResolveObjectHandle  // src: GUESS (confidence: low) (resolves a handle via VM type table, binds the property, writes a Variant-style result into out)
+// name: BSScript::TypeTraits<TESForm *>::CreateVarFromValue  // src: GUESS (confidence: medium) (finds or creates the bound object for form type 0, binds it, stores it in the result variable)
 // sub_1409e9ba0: Papyrus VM: resolve a script-object handle a2 against VM a3 and build the result record in
 // *a1 (a {value, ref} pair). Looks up the object's type via the VM's type table (vtable +0x50/+0xe0/+0xa8),
 // resolves the bound property, binds the value into the VM registry when the property matches, and

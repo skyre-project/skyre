@@ -1,4 +1,4 @@
-// name: hkbUtils_CollectActiveOrAllNodes  // src: GUESS (confidence: low) (collects the active nodes when asked and possible, else all nodes of the graph)
+// name: hkbUtils::collectNodesByClass  // src: GUESS (confidence: high) (same parameters as the library function: class, node, graph, flags, output array of nodes)
 #include <windows.h>
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
@@ -11,7 +11,7 @@ struct Struct_140aefb90_a3 {
 };
 static_assert(sizeof(Struct_140aefb90_a3) == 0xA0, "Struct_140aefb90_a3 layout");
 }
-extern "C" long long sub_140af18b0(void* a1, void* a2, void* a3);
+extern "C" long long hkbUtils_getNodesByClass(void* a1, void* a2, void* a3);  // 140af18b0
 extern "C" long long hkbUtils_collectNodesLeafFirst(void* a1, void* a2, unsigned a3, void* a4, void* a5);  // 140aef720
 extern "C" char DAT_1420bce08[];
 namespace {
@@ -27,13 +27,13 @@ struct Opaque_140aefb90_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 struct Opaque_140aefb90_a5;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" long long sub_140aefb90(Opaque_140aefb90_a1* linker /* src: GUESS (medium) */, Opaque_140aefb90_a2* object /* src: GUESS (low) */, Struct_140aefb90_a3* a3, unsigned a4, Opaque_140aefb90_a5* a5) {
     if ((a4 & 1) && a3)
-        return sub_140af18b0(linker, a3->unk98, a5);
+        return hkbUtils_getNodesByClass(linker, a3->unk98, a5);
     Out o;
     o.v9 = 0x80000000u;
     o.p = nullptr;
     o.v8 = 0;
     hkbUtils_collectNodesLeafFirst(object, a3, a4, &o, nullptr);
-    sub_140af18b0(linker, &o, a5);
+    hkbUtils_getNodesByClass(linker, &o, a5);
     long long result = (unsigned)o.v9;
     o.v8 = 0;
     if (o.v9 >= 0)

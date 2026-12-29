@@ -19,24 +19,24 @@ struct Struct_1407a07d0_self {
 static_assert(sizeof(Struct_1407a07d0_self) == 0x628, "Struct_1407a07d0_self layout");
 }
 struct IAllocatorFunctor;
-extern "C" unsigned sub_1407a2010(unsigned* a1, char* a2);
-extern "C" unsigned sub_1407a20d0(unsigned* a1, void* const* a2);
-extern "C" void* MovementHandlerAgentStairsHelper_GetAgentType_a6680(void);
-extern "C" char* BSTArrayBase_ctor(char* a);
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* a);
-extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);
-extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);
-extern "C" float BSFixedString_Release(void* a);
-extern "C" void* MovementPathManagerArbiter_GetStaticName(void);
-extern "C" bool BSPathingStreamSimpleBufferWrite_DoWrite_ebaf0(char* a1, char** a2);
-extern "C" void* MovementPostUpdateArbiter_GetArbiterType_1b970(void);
-extern "C" void* MovementHandlerAgentTranslationController_GetControllerName(void);
-extern "C" MovementHandlerArbiter* MovementHandlerArbiter_GetSingleton();
-extern "C" void* MovementPlannerArbiter_GetSingleton(void);
-extern "C" long long* AngleController_GetSingleton(void);
-extern "C" void* StrafingController_GetSingleton(void);
-extern "C" void* MovementTweenerArbiter_GetSingleton();
+extern "C" unsigned BSTArray_Add_a2010(unsigned* a1, char* a2);  // 1407a2010
+extern "C" unsigned BSTArray_Add_a20d0(unsigned* a1, void* const* a2);  // 1407a20d0
+extern "C" void* MovementHandlerAgentStairsHelper_GetAgentType_a6680(void);  // 1407a6680
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
+extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
+extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
+extern "C" float BSFixedString_Release(void* a);  // 140eb1100
+extern "C" void* MovementPathManagerArbiter_GetStaticName(void);  // 1411d34e0
+extern "C" bool BSPathingStreamSimpleBufferWrite_DoWrite_ebaf0(char* a1, char** a2);  // 1411ebaf0
+extern "C" void* MovementPostUpdateArbiter_GetArbiterType_1b970(void);  // 14121b970
+extern "C" void* MovementHandlerAgentTranslationController_GetControllerName(void);  // 141221240
+extern "C" MovementHandlerArbiter* MovementHandlerArbiter_GetSingleton();  // 141223840
+extern "C" void* MovementPlannerArbiter_GetSingleton(void);  // 141224a00
+extern "C" long long* AngleController_GetSingleton(void);  // 14122af40
+extern "C" void* StrafingController_GetSingleton(void);  // 14122cac0
+extern "C" void* MovementTweenerArbiter_GetSingleton();  // 141230c40
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_14192fac8[];
 extern "C" void* vtbl_14192fbd0[];
@@ -109,7 +109,7 @@ __forceinline void RegisterEntry1(unsigned* self /* src: GUESS (medium) */, Stac
     BSFixedString_ctor_b1040(&slot.p1, &MovementManager_CurrentMovementStateInterfaceName);
     slot.p2 = buf;
     slot.i3 = sz;
-    sub_1407a2010(self, (char*)&slot);
+    BSTArray_Add_a2010(self, (char*)&slot);
     BSFixedString_Release(&slot.p1);
     BSFixedString_Release(&slot.p0);
 }
@@ -119,7 +119,7 @@ __forceinline void RegisterEntry2(unsigned* sub /* src: GUESS (medium) */, Stack
     BSFixedString_ctor_b1040(&slot.p1, &MovementManager_CurrentMovementStateInterfaceName);
     slot.p2 = buf;
     slot.i3 = sz;
-    sub_1407a20d0(sub, &slot.p0);
+    BSTArray_Add_a20d0(sub, &slot.p0);
     BSFixedString_Release(&slot.p1);
     BSFixedString_Release(&slot.p0);
 }

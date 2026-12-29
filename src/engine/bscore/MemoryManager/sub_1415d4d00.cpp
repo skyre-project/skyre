@@ -1,4 +1,4 @@
-// name: UnregisterGlobalObject  // src: GUESS (confidence: low) (erases slot's object from global vector, then releases it)
+// name: ReleaseMenuTexture  // src: GUESS (confidence: medium) (takes the slot's image out of the global list, destroys it and clears the slot; used by marketplace resources)
 // sub_1415d4d00 -- unregister an object from the global pointer registry vector
 // {begin = DAT_14369adc8, end = DAT_14369add0}: if *slot is non-null and present, erase it
 // (memmove down, end -= 8), release it (sub_1401212b0), and always clear *slot.

@@ -513,7 +513,7 @@ static_assert(sizeof(Struct_1407bfcf0_self) == 0x48, "Struct_1407bfcf0_self layo
 }
 struct IAllocatorFunctor;
 extern "C" void TESDataHandler_EnumReferencesCloseToPoint(void* mgr, TESObjectCELL* cell, float* pos, float radius, float* pos2, float radius2, void* cb, void* ctx);  // 1401ba6c0
-extern "C" void** sub_14068be20(TESObjectREFR* p1);
+extern "C" void** Actor_GetBestFood(TESObjectREFR* p1);  // 14068be20
 extern "C" void SandBoxActorPackageData_EvaluateReferenceforUse(void* a, void* b);  // 1407bed40
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
@@ -1483,7 +1483,7 @@ void SandBoxActorPackageData::ScanWorld(TESObjectREFR* ref /* src: GUESS (medium
     TESDataHandler_EnumReferencesCloseToPoint(g_pTESDataHandler, cell, &pos.x, radius, &pos.x, radius, (void*)&SandBoxActorPackageData_EvaluateReferenceforUse, &ctx);
 
     if (test_not_bit0(*(unsigned char*)&obj->packData.packageSpecificFlags)) {
-        Struct_140464650* holder = (Struct_140464650*)sub_14068be20(ref);  // src: GUESS (medium)
+        Struct_140464650* holder = (Struct_140464650*)Actor_GetBestFood(ref);  // src: GUESS (medium)
         if (holder && holder->unk00) {
             Entry16 entry1;  // src: GUESS (medium)
             entry1.a = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);

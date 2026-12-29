@@ -68,7 +68,7 @@ extern "C" char DAT_141b4ed08[];
 extern "C" __int64 ReleaseRefCountedSlot_54ed0(volatile long** refSlot);  // 141554ed0
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" void sub_141553df0(ImageSpaceEffect* self, unsigned n);
+extern "C" void ImageSpaceEffect_SetEffectCount(ImageSpaceEffect* self, unsigned n);  // 141553df0
 extern "C" void* crt_NiMalloc(long long);  // 140eac790
 extern "C" void crt_NiFree(void* p);  // 140eaca30
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
@@ -87,8 +87,8 @@ extern "C" float DAT_143699154;
 extern "C" float DAT_143699164;
 extern "C" float DAT_143699174;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" float crt_logf(float);
-extern "C" float crt_powf(float, float);
+extern "C" float crt_logf(float);  // 1415a993c
+extern "C" float crt_powf(float, float);  // 1415a98ca
 // Opaque_1415864c0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415864c0_ctx;
 
@@ -199,7 +199,7 @@ void ImageSpaceEffectNoise::Destruct() {
 void ImageSpaceEffectNoise::Setup(ImageSpaceManager* renderCtx__p /* src: GUESS (low) */, ImageSpaceEffectParam* param) {
     SKD_FN(141585440);
     ImageSpaceManager* renderCtx = renderCtx__p;
-    sub_141553df0(this, 2);
+    ImageSpaceEffect_SetEffectCount(this, 2);
 
     if (this->effectTextures.capacity != 4) {
         if (this->effectTextures.freeIdx > 4) {

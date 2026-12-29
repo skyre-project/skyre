@@ -359,7 +359,7 @@ extern "C" unsigned char DAT_143331f72;
 extern "C" unsigned int sub_14158e990(unsigned int);
 extern "C" unsigned int BSUtilityShader_NormalizeTechniqueFlags(unsigned int);  // 14158ea10
 extern "C" unsigned int BSGraphics_State_GetCurrentDepthStencilWord(void*);  // 1410154e0
-extern "C" unsigned int sub_141015520(void*);
+extern "C" unsigned int BSGraphics_RenderTargetManager_GetDepthStencilHeight(void*);  // 141015520
 extern "C" unsigned int DAT_141b49710;
 extern "C" float DAT_1420d68e4[4];
 extern "C" float DAT_1420cff5c[2];
@@ -644,7 +644,7 @@ bool BSUtilityShader::SetupTechnique(uint32_t globalTechnique /* src: GUESS (med
             float* pixelBuffer = (float*)(pixelConstants->unk08);
             unsigned int w = BSGraphics_State_GetCurrentDepthStencilWord(BSGraphics_gRenderTargetManager);
             pixelBuffer[unk4A] = 1.0f / (float)w;
-            unsigned int h = sub_141015520(BSGraphics_gRenderTargetManager);
+            unsigned int h = BSGraphics_RenderTargetManager_GetDepthStencilHeight(BSGraphics_gRenderTargetManager);
             *(uint64_t*)(&pixelBuffer[unk4A + 2]) = 0;
             pixelBuffer[unk4A + 1] = 1.0f / (float)h;
 

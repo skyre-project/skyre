@@ -95,7 +95,7 @@ extern "C" void* DAT_1431df280;
 extern "C" void ScriptCompiler_ScriptError(CompileState* buf, const char* fmt, ...);  // 14034a130
 extern "C" bool ScriptCompileData_GetReferencedObject_47400(CompileState* self, Token* tok, bool assign, bool allowMissing);  // 140347400
 extern "C" bool TESContainer_ContainerCanHoldType(u8 formType);  // 1401e0bf0
-extern "C" TESContainer* TESObjectREFR_GetCalcLevel_e8660(TESObjectREFR* ref);  // 1402e8660
+extern "C" TESContainer* TESObjectREFR_GetContainer(TESObjectREFR* ref);  // 1402e8660
 extern "C" bool TESScript_IsAnInteger(const char* s);  // 14032e0f0
 extern "C" bool TESScript_IsAFloat(const char* s);  // 14032e150
 extern "C" int ActorValueList_LookupActorValueByName(const char* s);  // 140443320
@@ -103,7 +103,7 @@ extern "C" int sub_140443160(const char* s);
 extern "C" void IFormFactory_VisitObjectFactories(FindFormTypeHelper* v);  // 1401e2f10
 extern "C" bool MiscStatManager_GetValue(FixedString* name, u32* out);  // 14024a600
 extern "C" void BSCRC32_GenerateCRC_e2240(u32* outCrc, const char* s, u32 seed);  // 140ce2240
-extern "C" void* sub_1403d3220(void* quest, FixedString* name);
+extern "C" void* TESQuest_GetAlias_d3220(void* quest, FixedString* name);  // 1403d3220
 extern "C" const char* MagicSystem_GetCastingSourceName(u32 i);  // 1401536b0
 extern "C" const char* MagicSystem_GetWardStateName(u32 i);  // 140153760
 extern "C" int sub_140ff0d70(FixedString* name);
@@ -132,7 +132,7 @@ struct LocalString {
     }
     const char* c_str() const { return data ? data : ""; }
 };
-extern "C" int TESDescription_GetDescription(TESDescription* description, void* out, void* parent, int chunk);
+extern "C" int TESDescription_GetDescription(TESDescription* description, void* out, void* parent, int chunk);  // 1401e1380
 
 // sub_140347ac0  name: ScriptCompiler::StandardCompile  // src: LE_MAP (?StandardCompile@ScriptCompiler@@SA_NGPBUSCRIPT_PARAMETER@@PAUSCRIPT_LINE@@PAVScriptCompileData@@@Z, matched by call graph: the one unmatched caller of a matched callee; was: ScriptCompiler_StandardCompile (src: FNV_DECOMP))
 // flags: /Ot /EHs
@@ -212,7 +212,7 @@ bool ScriptCompiler::StandardCompile(unsigned short numParams, void* params__p, 
                         } else if (t == 0x18) {
                             if (at<void*>(ref, 0x40) != pMapMarker)
                                 BAD("Invalid map marker '%s' for parameter %s.\r\nCompiled script not saved!");
-                        } else if (t == 0x1A && !TESObjectREFR_GetCalcLevel_e8660(ref)) {
+                        } else if (t == 0x1A && !TESObjectREFR_GetContainer(ref)) {
                             BAD("Invalid container reference '%s' for parameter %s.\r\nCompiled script not saved!");
                         }
                     }
@@ -570,7 +570,7 @@ bool ScriptCompiler::StandardCompile(unsigned short numParams, void* params__p, 
                         ScriptCompiler::ScriptError((ScriptCompileContext*)buf, "No owner quest on script for parameter %s.\r\nCompiled script not saved!", params[i].name);
                         return false;
                     }
-                    BGSRefAlias* alias = (BGSRefAlias*)sub_1403d3220(quest, &FixedString(tok.text, 0));
+                    BGSRefAlias* alias = (BGSRefAlias*)TESQuest_GetAlias_d3220(quest, &FixedString(tok.text, 0));
                     if (!alias) {
                         ScriptCompiler_ScriptError(buf,
                                                    "Invalid Alias '%s' for parameter %s in owner quest '%s'.\r\nCompiled script not "

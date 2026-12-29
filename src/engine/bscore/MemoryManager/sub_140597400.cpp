@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 struct InstalledContent;
 struct MarketplaceContent;
-extern "C" MarketplaceContent* sub_1405869a0(void* obj);
+extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
 struct Rec {
     char d[0x20];
 };
@@ -19,7 +19,7 @@ extern "C" MemoryManager DAT_14369a810;
 
 extern "C" int sub_140597400(Struct_1405869a0* owner /* src: GUESS (low) */, long long reqCtx /* src: GUESS (low) */) {
     unsigned int status = 0;  // src: GUESS (medium)
-    MarketplaceContent* target = sub_1405869a0(owner);  // src: GUESS (medium) [retyped target -> MarketplaceContent: GUESS (confidence: medium), read off the code]
+    MarketplaceContent* target = FindMarketplaceContent(owner);  // src: GUESS (medium) [retyped target -> MarketplaceContent: GUESS (confidence: medium), read off the code]
     if (!target)
         return 0xFFFFFFF9u;
     struct {

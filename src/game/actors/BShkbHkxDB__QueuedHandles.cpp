@@ -30,9 +30,9 @@ extern "C" char* DAT_1432045f0;
 extern "C" void (*DAT_142079500)();
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" bool BSResource_EntryCache_FindOrCreateEntry(void* self, void* id, void* out, bool create);  // 140bc80a0
-extern "C" void sub_140bc8620(void* base, void* p2, unsigned int p3);
-extern "C" unsigned int sub_140bc8d50(void* mgr, const char* name, void* req, void* last, int prio, const void* data);
-extern "C" void sub_140bc7470(BSQueuedResourceCollection* a1, void* a2, bool a3, void* a4);
+extern "C" void BSResource_EntryQueue_Push_c8620(void* base, void* p2, unsigned int p3);  // 140bc8620
+extern "C" unsigned int BSResource_EntryDB_BShkbHkxDB_DBTraits_RequestEntry(void* mgr, const char* name, void* req, void* last, int prio, const void* data);  // 140bc8d50
+extern "C" void BSQueuedResourceCollection_Add(BSQueuedResourceCollection* a1, void* a2, bool a3, void* a4);  // 140bc7470
 extern "C" void BSResource_DecRefAndRelease(void* a1);  // 140bc8780
 namespace {
 struct TagScope {
@@ -67,7 +67,7 @@ void BShkbHkxDB__QueuedHandles::LoadAnimEventResource(unsigned* resId /* src: GU
         unsigned status = 1;  // src: GUESS (low) -- load result code
         Opaque_140bc5630_req* req = 0;  // src: GUESS (low) -- request record
         if (BSResource_EntryCache_FindOrCreateEntry(&mgr->unkD0, resId, &req, create)) {
-            status = sub_140bc8d50(&mgr->unkD0, 0, req, &outHandle, 0, &opts);
+            status = BSResource_EntryDB_BShkbHkxDB_DBTraits_RequestEntry(&mgr->unkD0, 0, req, &outHandle, 0, &opts);
             if (status == 6)
                 BSResource_IEntryDB_QRequestQueuedCB_instance();
             held = outHandle;
@@ -83,11 +83,11 @@ void BShkbHkxDB__QueuedHandles::LoadAnimEventResource(unsigned* resId /* src: GU
                 goto label15;
             }
             char* tmpA = 0;  // src: GUESS (low) -- temporary released below
-            sub_140bc7470(this, &outHandle, true, &tmpA);
+            BSQueuedResourceCollection_Add(this, &outHandle, true, &tmpA);
             BSFixedString_Release(&tmpA);
         } else {
             char* tmpB = 0;  // src: GUESS (low) -- temporary released below
-            sub_140bc7470(this, &outHandle, false, &tmpB);
+            BSQueuedResourceCollection_Add(this, &outHandle, false, &tmpB);
             BSFixedString_Release(&tmpB);
         }
         held = outHandle;
@@ -108,6 +108,6 @@ label15:
             }
             stateWord = _InterlockedCompareExchange((volatile long*)&held->unk0C, 0x40000000, 0x30000001);
         } while (stateWord != 0x30000001);
-        sub_140bc8620(&resMgr->unk1F8, outHandle, resMgr->unk228 + 1);
+        BSResource_EntryQueue_Push_c8620(&resMgr->unk1F8, outHandle, resMgr->unk228 + 1);
     }
 }

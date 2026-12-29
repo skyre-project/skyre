@@ -15,17 +15,17 @@ struct JobQueue {
     Worker* workers;                    // 55d0
 };
 static_assert(offsetof(JobQueue, workerCount) == 0x55C8, "JobQueue layout");
-extern "C" void* sub_141347280(Worker* self, unsigned flags);  // destructor; flag 1: also frees the memory
-extern "C" void sub_1412f9f40(void* slot);  // destructor
+extern "C" void* bnet_HttpWorker_dtor(Worker* self, unsigned flags);  // 141347280: destructor; flag 1: also frees the memory
+extern "C" void bnet_ServerAddress_dtor(void* slot);  // 1412f9f40: destructor
 extern "C" void CRT_EHVectorDestructorIterator(void* items, size_t size, size_t count, void (*destroy)(void*));  // 1415a7e5c: `eh vector destructor iterator'
 
 extern "C" void sub_141346300(JobQueue* self) {
     Worker* workers = self->workers;
     if (workers) {
-        bnet::DestroyItems(workers, workers + self->workerCount, [](Worker* worker) { sub_141347280(worker, 0); });
+        bnet::DestroyItems(workers, workers + self->workerCount, [](Worker* worker) { bnet_HttpWorker_dtor(worker, 0); });
         bnet::Free(workers);
     }
     self->workers = nullptr;
     self->workerCount = 0;
-    CRT_EHVectorDestructorIterator(self->slots, sizeof(Slot), 20, sub_1412f9f40);
+    CRT_EHVectorDestructorIterator(self->slots, sizeof(Slot), 20, bnet_ServerAddress_dtor);
 }

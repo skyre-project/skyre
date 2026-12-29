@@ -25,7 +25,7 @@ struct Struct_14042b3b0_obj {
 static_assert(sizeof(Struct_14042b3b0_obj) == 0x10, "Struct_14042b3b0_obj layout");
 }
 
-extern "C" void sub_14042ee60(void* base, void* entry, unsigned int slotSelector);
+extern "C" void BSResource_EntryQueue_Push_2ee60(void* base, void* entry, unsigned int slotSelector);  // 14042ee60
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" char* DAT_1431e1180;
 
@@ -47,7 +47,7 @@ extern "C" __int64 sub_14042b3b0(__int64* self /* src: GUESS (medium) */) {
             cur = _InterlockedCompareExchange((volatile long*)&obj->unk0C, 0x40000000, 0x30000001);
         } while (cur != 0x30000001);
         // last reference released: hand off to the destroy path
-        return ((__int64 (*)(char*, char*, unsigned int))sub_14042ee60)(
+        return ((__int64 (*)(char*, char*, unsigned int))BSResource_EntryQueue_Push_2ee60)(
             (char*)&manager->unk1F8, (char*)obj, manager->unk228 + 1);
     }
     return lockRet;

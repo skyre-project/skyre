@@ -132,7 +132,7 @@ extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned) throw(...);  // 140cde250
 extern "C" void SpinLock_Acquire(void) throw(...);  // 141082bf0
 extern "C" void SpinLock_Release(void) throw(...);  // 141082ca0
-extern "C" bhkCharacterPointCollector* sub_1410dd3d0(char* a1, char* a2) throw(...);
+extern "C" bhkCharacterPointCollector* bhkCharacterPointCollector_ctor(char* a1, char* a2) throw(...);  // 1410dd3d0
 extern "C" void bhkSerializable_CopyMembers(bhkSerializable* a, void* b, void* c) throw(...);  // 141082860
 namespace {
 struct TagScope {
@@ -321,7 +321,7 @@ struct CloneNode_1410de660 {
         clone->Construct();
         clone->serializable = 0;
         (*(const bhkCharacterProxy_vtbl**)(clone)) = (const bhkCharacterProxy_vtbl*)bhkCharacterProxy_vftable;
-        sub_1410dd3d0((char*)clone->ignoredCollisionStartCollector, 0);
+        bhkCharacterPointCollector_ctor((char*)clone->ignoredCollisionStartCollector, 0);
         ++bhkCharacterProxy_iCount;
     }
 };

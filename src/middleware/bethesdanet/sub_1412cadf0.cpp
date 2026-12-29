@@ -30,7 +30,7 @@ extern "C" void* bnet_CallbackParams_ctor_c8320(void* buf, unsigned long long a)
 extern "C" int BSPlatform_GetBNetResultFromError(unsigned long long a);  // 1412b4840
 extern "C" void BSUserContentCollection_ctor_74f70(void* p);  // 141274f70
 extern "C" void BSPlatform_BSUserCollection_assign(void* p, void* q);  // 1412755e0
-extern "C" void sub_141275170(void* p);
+extern "C" void BSPlatform_BSUserContentCollection_dtor(void* p);  // 141275170
 extern "C" void std_Xbad_function_call();  // 1415a6bb3
 extern "C" void* RTDynamicCast_a97da(void* p, long, void* a, void* b, int);  // 1415a97da
 extern "C" char DAT_14217baf8[];
@@ -40,7 +40,7 @@ namespace {
 struct CtxBuf {
     char d[416];
     CtxBuf() { BSUserContentCollection_ctor_74f70(this); }
-    ~CtxBuf() { sub_141275170(this); }
+    ~CtxBuf() { BSPlatform_BSUserContentCollection_dtor(this); }
 };
 }
 

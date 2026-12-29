@@ -70,7 +70,7 @@ extern "C" char DAT_141ac83a0[];
 extern "C" char DAT_14331c458[];
 extern "C" void NiQuaternion_FromEulerAnglesXYZ(float* q, float a, float b, float c);  // 140ef9110
 extern "C" char* NiQuaternion_ctor_f8a30(char* q, float w, float x, float y, float z);  // 140ef8a30
-extern "C" float* sub_140ef8ad0(const float* a, float* out, const float* b);
+extern "C" float* NiQuaternion_plus(const float* a, float* out, const float* b);  // 140ef8ad0
 extern "C" void MovementUtils_ComputeRotationFromEulerAngles(float p1, float p2, float p3, void* m3);  // 14120e350
 extern "C" bool NiMatrix3_ToEulerAnglesZXY(float* m, float* a, float* b, float* c);  // 140edf800
 // matrix to euler
@@ -154,7 +154,7 @@ void MovementHandlerAgentAngleGain::UpdateSmallDelta(Struct_14122b6a0* io /* src
     float qs[4];  // src: GUESS (medium)
     NiQuaternion_ctor_f8a30((char*)qa, desiredQuat[0] * s, desiredQuat[1] * s, desiredQuat[2] * s, desiredQuat[3] * s);
     NiQuaternion_ctor_f8a30((char*)qb, currentQuat[0] * omt, currentQuat[1] * omt, currentQuat[2] * omt, currentQuat[3] * omt);
-    float* r = sub_140ef8ad0(qb, qs, qa);  // src: GUESS (medium)
+    float* r = NiQuaternion_plus(qb, qs, qa);  // src: GUESS (medium)
     float w = r[0];  // src: GUESS (medium)
     float x = r[1];  // src: GUESS (medium)
     float y = r[2];  // src: GUESS (medium)

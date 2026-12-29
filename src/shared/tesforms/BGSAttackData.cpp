@@ -40,7 +40,7 @@ struct Struct_140449ed0_rhs {
 };
 static_assert(sizeof(Struct_140449ed0_rhs) == 0x20, "Struct_140449ed0_rhs layout");
 }
-extern "C" int crt_memcmp(const void* a, const void* b, unsigned int n);
+extern "C" int crt_memcmp(const void* a, const void* b, unsigned int n);  // 1415a9804
 namespace {
 // Struct_140449f20_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140449f20_container {
@@ -52,15 +52,15 @@ static_assert(sizeof(Struct_140449f20_container) == 0xC, "Struct_140449f20_conta
 }
 // Opaque_140449f20_extra: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140449f20_extra;
-extern "C" char* FixedStrings_ctor(char* a1);
-extern "C" unsigned long long AnimationClipDataSingleton_GetClipInformation(char* self, void* name, long long* key, long long* out);
-extern "C" bool BoundAnimationData_GetBoundAnimationEvent(long long a1, void* a2, float* a3);
-extern "C" void sub_14053ff70(long long self, float val, void* a3);
-extern "C" void* GetNiPoint3_ZERO();
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(int* guard);
-extern "C" void crt_Init_thread_header(int* guard);
-extern "C" void AtExit_FixedStrings();
+extern "C" char* FixedStrings_ctor(char* a1);  // 140224be0
+extern "C" unsigned long long AnimationClipDataSingleton_GetClipInformation(char* self, void* name, long long* key, long long* out);  // 14053fa80
+extern "C" bool BoundAnimationData_GetBoundAnimationEvent(long long a1, void* a2, float* a3);  // 14053ff20
+extern "C" void BoundAnimationData_GetTranslationAtTime(long long self, float val, void* a3);  // 14053ff70
+extern "C" void* GetNiPoint3_ZERO();  // 14053fff0
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
+extern "C" void AtExit_FixedStrings();  // 14173cf60
 extern "C" char* DAT_1431e09f0;
 extern "C" int DAT_14219e520;
 extern "C" char DAT_14219df30[];
@@ -169,6 +169,6 @@ bool BGSAttackData::GetAttackClipData(void* name /* src: GUESS (low) */, long lo
     outVec[0] = entry[0];
     outVec[1] = entry[1];
     outVec[2] = entry[2];
-    sub_14053ff70((long long)container, *scale, extra);
+    BoundAnimationData_GetTranslationAtTime((long long)container, *scale, extra);
     return true;
 }

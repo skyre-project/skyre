@@ -1,4 +1,4 @@
-// name: ReleaseRefCountedObject  // src: GUESS (confidence: low) (decrements refcount at obj+0x48, waits on state at +0x28 when last, returns wasLast; lock at +0x40)
+// name: BSPathManager::Resume  // src: LE_MAP (matched by reading the code, confidence: high: lowers the pause count and at zero waits until running; called after saving; LE map)
 #include "types/Struct_1411f3000.h"
 #include "types/Struct_1411f2e50.h"
 #include "types/Struct_140ec3aa0.h"

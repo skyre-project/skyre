@@ -1,4 +1,4 @@
-// name: hkpSerializedTrackCollection_Free  // src: GUESS (confidence: low) (frees each sub-track's block and what hangs on it and both arrays)
+// name: hkpSerializedTrack1nInfo::~hkpSerializedTrack1nInfo  // src: GUESS (confidence: high) (frees sectors of 0x200 and sub-tracks of 0x28 recursively; member of the serialized agent entry)
 // Recursively releases both pointer arrays of a container and resets its fields.
 #include <windows.h>
 #include "types/hkMemoryAllocator.h"

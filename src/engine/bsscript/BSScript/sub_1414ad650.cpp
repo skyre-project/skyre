@@ -50,7 +50,7 @@ extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
 extern "C" unsigned int BSScript_Internal_WritableStringTable_WriteString(void* a1, BSStorage* a2, void* a3);  // 1414ab550
-extern "C" unsigned int sub_1414adb40(void* a1, void* a2, int a3);
+extern "C" unsigned int BSScript_ObjectTypeInfo_ForEachVariable_adb40(void* a1, void* a2, int a3);  // 1414adb40
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
 namespace {
@@ -182,7 +182,7 @@ extern "C" unsigned __int64 __fastcall sub_1414ad650(Struct_1414ad650_table_owne
             }
             writer->unk10 = w;
             if (w) {
-                sub_1414adb40((char*)entry[1], writer, 1);
+                BSScript_ObjectTypeInfo_ForEachVariable_adb40((char*)entry[1], writer, 1);
             }
             flagsOk = (writer->unk14 == ((*(unsigned int*)(entry[1] + 0x20) >> 8) & 0x3FF));
         } else {

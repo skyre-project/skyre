@@ -17,10 +17,10 @@ static_assert(sizeof(Struct_140f6dee0_block) == 0x10, "Struct_140f6dee0_block la
 extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 extern "C" int DAT_14369ac98;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
-extern "C" void __cdecl sub_140f60860(void* p);
-extern "C" void EmptyFunction_608c0(void* p);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
+extern "C" void __cdecl NiEulerRotKey_ctor(void* p);  // 140f60860
+extern "C" void EmptyFunction_608c0(void* p);  // 140f608c0
 
 // sub_140f6dee0  name: NiEulerRotKey::CreateArray  // src: FO4_PDB (order: between 140f6ddf0 and 140f6e150; position, no other candidate close, 2 direct neighbours paired; FO4 size 265, here 186)
 // Allocates a counted array of 0x58-byte elements (count stored at +0), constructs elements via eh_vector_constructor_iterator, returns body pointer or null.
@@ -42,7 +42,7 @@ void* NiEulerRotKey::CreateArray(unsigned int count /* src: GUESS (high) */) {
     block->unk00 = count64;  // store element count at +0
     char* body = (char*)&block->unk08;  // src: GUESS (medium) elements start after the count
     try {
-        EHVectorConstructorIterator(body, 0x58, count64, sub_140f60860, EmptyFunction_608c0);
+        EHVectorConstructorIterator(body, 0x58, count64, NiEulerRotKey_ctor, EmptyFunction_608c0);
     } catch (...) {
         throw;
     }

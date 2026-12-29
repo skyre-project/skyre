@@ -1,4 +1,4 @@
-// name: LookupIndexedU16Table  // src: GUESS (confidence: low) (reads pointer at this+8, returns uint16 at index-scaled offset 0x30A, else 0xFFFF sentinel)
+// name: AIProcess::GetVerletCapsuleIndex  // src: GUESS (confidence: medium) (reads one of three stored indices of cape collision capsules body, left calf, right calf)
 // sub_140728e70: indexed uint16 lookup at *(this+8) + 0x30A, or 0xFFFF if null
 #include "types/AIProcess.h"
 #include <stdint.h>

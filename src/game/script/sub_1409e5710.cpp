@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_1409e5710_stream) == 0x20, "Struct_1409e5710_stream 
 struct Stream;
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
-extern "C" bool sub_1409eae70(void* self, void* st);
+extern "C" bool SkyrimVM_SaveInventoryEventFilters(void* self, void* st);  // 1409eae70
 
 namespace {
 struct CbArg {
@@ -112,7 +112,7 @@ extern "C" unsigned char sub_1409e5710(Struct_1409e5710_self* self /* src: GUESS
         cb.f = 1;
         cb.s = stream;
         cb.a = cbCtx;
-        sub_1409eae70(callbackList, &cb);
+        SkyrimVM_SaveInventoryEventFilters(callbackList, &cb);
         ret = cb.f;
     }
     return ret;  // src: GUESS (low)

@@ -15,7 +15,7 @@ constexpr size_t kMaxSize = ~(size_t)0 / sizeof(Item);
 
 extern "C" void* MemoryManager_AllocAligned_0ec50(size_t bytes);  // 14010ec50: allocate
 extern "C" __declspec(noreturn) void std_vector_Xlen_8a6d0();  // _Xlength
-extern "C" void sub_1412f4160(Item* to, const Item* value);  // copies one item
+extern "C" void BSPlatform_CatalogFulfillment_ctor(Item* to, const Item* value);  // 1412f4160: copies one item
 extern "C" void std_Uninitialized_copy_f4b20(ItemVector* self, Item* first, Item* last, Item* to);  // 1412f4b20: moves a range
 extern "C" void std_Uninitialized_copy_0x58(ItemVector* self, Item* first, Item* last, Item* to);  // 1412f49b0: copies a range
 extern "C" void std_vector_Change_array_f43f0(ItemVector* self, Item* block, size_t size, size_t capacity);  // 1412f43f0: _Change_array
@@ -42,7 +42,7 @@ extern "C" Item* sub_1412f2a80(ItemVector* self, Item* where, const Item* value)
     Item* constructedLast = block + position + 1;
     Item* constructedFirst = constructedLast;
     try {
-        sub_1412f4160(block + position, value);
+        BSPlatform_CatalogFulfillment_ctor(block + position, value);
         constructedFirst = block + position;
         if (where == self->last) {
             std_Uninitialized_copy_f4b20(self, self->first, self->last, block);

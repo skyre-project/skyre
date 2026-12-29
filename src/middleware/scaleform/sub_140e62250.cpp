@@ -1,4 +1,4 @@
-// name: GHashSetBase<GHashNode<unsigned long long,GPtr<GFxAmpHeapInfo>>>::setRawCapacity  // src: GUESS (confidence: low) (frees the table for 0, else makes one of the next power of two and puts the entries in again)
+// name: GHashSetBase<GHashNode<unsigned long long,GPtr<GFxAmpHeapInfo>>>::setRawCapacity  // src: GUESS (confidence: high) (rounds capacity up to a power of two, rehashes 64-bit keys, releases the old table)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Rehash/grow a 0x20-entry open hash table (allocate new, reinsert live entries, free old); returns new table.
 #include "types/Struct_140e5b0c0.h"

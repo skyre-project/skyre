@@ -19,7 +19,7 @@ struct Rec;
 
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" char* sub_140611980(void* p);
-extern "C" void* sub_140ce7930(void* self, int id, void* a3, void* a4);
+extern "C" void* BSPlatform_ContentVersion_ctor(void* self, int id, void* a3, void* a4);  // 140ce7930
 extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 
@@ -37,7 +37,7 @@ extern "C" Rec* sub_140611680(Opaque_140611680_owner* owner /* src: GUESS (low) 
     if (entry)
         Rec_ctor_e7ac0(out, ((Struct_140611680_entry*)entry)->unk28);  // src: GUESS (low)
     else
-        sub_140ce7930(out, 0, nullptr, nullptr);  // src: GUESS (low)
+        BSPlatform_ContentVersion_ctor(out, 0, nullptr, nullptr);  // src: GUESS (low)
     BSPlatform_ContentId_dtor((char*)key);
     return out;  // src: GUESS (low)
 }

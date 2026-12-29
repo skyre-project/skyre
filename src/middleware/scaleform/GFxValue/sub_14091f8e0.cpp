@@ -11,14 +11,14 @@ struct Struct_14091f8e0_a1 {
 static_assert(sizeof(Struct_14091f8e0_a1) == 0x178, "Struct_14091f8e0_a1 layout");
 }
 extern "C" void EnchantConstructSelections_Clear(void* p);  // 14091f7a0
-extern "C" void sub_1409262d0(void* p, int v);
+extern "C" void CraftingSubMenus_EnchantConstructMenu_SetItemPreview(void* p, int v);  // 1409262d0
 extern "C" void CraftingSubMenus_EnchantConstructMenu_SetFilter(void* p, int a, int b);  // 140927750
 extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateIngredientList(void* p);  // 1409280e0
 extern "C" long long CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(void* p, void* q, int v);  // 140918960
 
 extern "C" long long sub_14091f8e0(Struct_14091f8e0_a1* a1) {
     EnchantConstructSelections_Clear(&a1->unk170);
-    sub_1409262d0(a1, 0);
+    CraftingSubMenus_EnchantConstructMenu_SetItemPreview(a1, 0);
     CraftingSubMenus_EnchantConstructMenu_SetFilter(a1, 0x7f, 0);
     CraftingSubMenus_EnchantConstructMenu_UpdateIngredientList(a1);
     return CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(a1, &a1->unk118, 0);

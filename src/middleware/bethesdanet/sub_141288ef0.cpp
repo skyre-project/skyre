@@ -1,4 +1,4 @@
-// name: BSPlatform::ModDetails::Record40::Record40  // src: GUESS (confidence: low) (init object (zero header, string from a2[0] or default, two sub-inits at +0x10/+0x28); returns self)
+// name: BSPlatform::Vccs::BundlePreviewInfo::Item::Item  // src: GUESS (confidence: medium) (copies a text and two vectors, 0x40 bytes; used when a BundlePreviewInfo's list is copied)
 // sub_141288ef0: init object (zero header, string from a2[0] or default, two sub-inits at +0x10/+0x28); returns self.
 #include "global_names.h"  // global names
 

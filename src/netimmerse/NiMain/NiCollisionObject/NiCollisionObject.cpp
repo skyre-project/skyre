@@ -50,7 +50,7 @@ struct Struct_14104d800_blend {
 };
 static_assert(sizeof(Struct_14104d800_blend) == 0x20, "Struct_14104d800_blend layout");
 }
-extern "C" void sub_141048300(void* self, int v);
+extern "C" void bhkWorldObject_SetCollisionGroup(void* self, int v);  // 141048300
 extern "C" char DAT_1420d1768;
 extern "C" bhkCollisionFilter* DAT_1421a3e00;
 extern "C" void NiObject_LoadBinary();  // 140edc790
@@ -176,7 +176,7 @@ void NiCollisionObject::ProcessUpdateRequest(char* request /* src: GUESS (medium
             if (!allocated)
                 goto label25;
         }
-        sub_141048300(body, tableId);
+        bhkWorldObject_SetCollisionGroup(body, tableId);
     }
 label25:
     rttiA = (Opaque_14104d800_rttiA*)((bhkSerializable*)(*(void**)request))->GetWorld1();  // class: RECORDED (receiver seen in the original game)

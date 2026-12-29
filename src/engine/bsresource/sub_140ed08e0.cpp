@@ -20,7 +20,7 @@ extern "C" void* vtbl_1417ff5b8[];
 extern "C" void* vtbl_141a44e48[];
 extern "C" void* vtbl_141a44bf8[];
 extern "C" void* DAT_14331b550;
-extern "C" char* sub_140ec7e70(void*);
+extern "C" char* BSResource_ScopedTableAccess_ctor(void*);  // 140ec7e70
 extern "C" void sub_140ec7ee0(void*);
 extern "C" void* BSResource_EntryDB_GetSingleton();  // 140ed2f00
 namespace {
@@ -50,7 +50,7 @@ struct Trav {
     void* f4;
     Trav(void* root /* src: GUESS (medium) */) {
         vt = vtbl_141a44e48;
-        sub_140ec7e70(sub);
+        BSResource_ScopedTableAccess_ctor(sub);
         f0 = root;
         f1 = 0;
         f2 = 0;

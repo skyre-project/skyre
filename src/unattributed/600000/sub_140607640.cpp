@@ -1,4 +1,4 @@
-// name: CopyOrMoveHolder  // src: GUESS (confidence: low) (moves pointer at +0x38 or clones self-referencing holder via vtable, then releases original)
+// name: std::_Func_class::_Reset_move  // src: GUESS (confidence: high) (Same std::function move for another signature; used by the inlined swap in the callback setters)
 // sub_140607640: transfer holder at a2+0x38 into a1+0x38 (self-ref clone/release via vtable)
 
 namespace {

@@ -1,4 +1,4 @@
-// name: NiAVObject_GetAndBindSingletonRef  // src: GUESS (confidence: low) (fetches object via sub_14158f9d0, swaps a singleton-derived ref into +0x128 under InterlockedIncreme)
+// name: BSNiLinesConstructor::Flush  // src: GUESS (confidence: medium) (writes out the collected lines and starts over)
 // sub_14158f940: fetch a refcounted object via sub_14158f9d0, optionally swap a ref from the singleton into this+0x128 under refcount protocol.
 #include "types/NiRefObject.h"
 #include "types/BSShaderResourceManager.h"
@@ -18,7 +18,7 @@ struct Struct_14158f940_fetched {
 static_assert(sizeof(Struct_14158f940_fetched) == 0x130, "Struct_14158f940_fetched layout");
 }
 
-extern "C" unsigned long long sub_14158f9d0(void*);
+extern "C" unsigned long long BSNiLinesConstructor_CreateGeometry(void*);  // 14158f9d0
 extern "C" void* DAT_14331d7c0;
 
 extern "C" __int64 sub_14158f940(Opaque_14158f940_self* self /* src: GUESS (high) */, bool swapRef /* src: GUESS (medium) */) {
@@ -26,7 +26,7 @@ extern "C" __int64 sub_14158f940(Opaque_14158f940_self* self /* src: GUESS (high
     Struct_14158f940_fetched* fetched;  // src: GUESS (medium)
     NiRefObject* newRef;  // src: GUESS (medium)
     NiRefObject* oldRef;  // src: GUESS (medium)
-    ret = sub_14158f9d0(self);  // src: GUESS (low)
+    ret = BSNiLinesConstructor_CreateGeometry(self);  // src: GUESS (low)
     fetched = (Struct_14158f940_fetched*)ret;
     if (ret && swapRef) {
         BSShaderResourceManager* singleton = (BSShaderResourceManager*)IRendererResourceManager_pInstance;  // src: GUESS (medium)

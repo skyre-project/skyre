@@ -1,4 +1,4 @@
-// name: UIMessageQueue_ApplyPendingFlags  // src: GUESS (confidence: low) (conditionally sets flags +0xBA/+0xB6 on singleton, then tail-calls sub_1405f0a10 with nullptr)
+// name: TESObjectREFR::AdvanceDialogueMenu  // src: GUESS (confidence: high) (if the menu waits, allows skipping and requests the advance, then clears the last speaker; topic result callback runs it)
 // sub_1402e0620: sets flags on singleton DAT_1431df408 if +0xB5 is active and tail-calls sub_1405f0a10
 #include "types/MenuTopicManager.h"
 #include "global_names.h"  // global names

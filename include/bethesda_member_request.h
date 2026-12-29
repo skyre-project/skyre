@@ -21,9 +21,9 @@ static_assert(offsetof(PlatformRequest, adjustment) == 0x08 && sizeof(PlatformRe
 
 }  // namespace bethesda
 
-extern "C" void sub_1405f7250(bethesda::PendingRequests* pending, unsigned requestId, const char* name, long long operation,
+extern "C" void BNETRequestList_AddWithValue(bethesda::PendingRequests* pending, unsigned requestId, const char* name, long long operation,
                               unsigned state);  // keeps the operation with a state
-extern "C" void sub_1405f72e0(bethesda::PendingRequests* pending, unsigned requestId, const char* name, long long operation,
+extern "C" void BNETRequestList_AddWithText(bethesda::PendingRequests* pending, unsigned requestId, const char* name, long long operation,
                               const void* context);  // keeps the operation with a text
 
 namespace bethesda {
@@ -32,7 +32,7 @@ __forceinline long long TrackWithState(Requester* self, unsigned requestId, cons
     if (operation == kNoOperation)
         BNETRequester_QueueRequestResponse(self, requestId, name, kRequestNotStarted);
     else
-        sub_1405f7250(self->Pending(), requestId, name, operation, state);
+        BNETRequestList_AddWithValue(self->Pending(), requestId, name, operation, state);
     return operation;
 }
 
@@ -40,7 +40,7 @@ __forceinline long long TrackWithContext(Requester* self, unsigned requestId, co
     if (operation == kNoOperation)
         BNETRequester_QueueRequestResponse(self, requestId, name, kRequestNotStarted);
     else
-        sub_1405f72e0(self->Pending(), requestId, name, operation, context);
+        BNETRequestList_AddWithText(self->Pending(), requestId, name, operation, context);
     return operation;
 }
 

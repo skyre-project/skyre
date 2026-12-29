@@ -1,4 +1,4 @@
-// name: ForwardVirtualSlotB0Call  // src: GUESS (confidence: low) (thin wrapper; loads target's vtable, calls slot +0xB0 with field8 and *arg)
+// name: hkDataArray::Value::operator=  // src: GUESS (confidence: high) (calls the array's setObject slot with the 32-bit index; copyArray assigns cloned objects with it)
 // sub_140c5af50: virtual call wrapper forwarding target (+0x0), 32-bit field (+0x8), and dereferenced arg to vfunc +0xB0
 #include <stdint.h>
 #include "skd_ints.h"

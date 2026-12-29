@@ -16,7 +16,7 @@ struct Struct_1405a3380_huffAc {
 static_assert(sizeof(Struct_1405a3380_huffAc) == 0x630, "Struct_1405a3380_huffAc layout");
 }
 
-extern "C" unsigned long long ModManager_WaitingOnAsyncTask(void* a1);  // 1405a31e0
+extern "C" unsigned long long stb_image_jpeg_grow_buffer_a31e0(void* a1);  // 1405a31e0
 
 extern "C" unsigned int DAT_1420b43d0[];
 extern "C" int DAT_1418f2940[];
@@ -34,9 +34,9 @@ extern "C" int sub_1405a3380(
     unsigned char* quantTable /* src: GUESS (medium) */) {
     // bitReader[0x11C8] holds the bit buffer, [0x11C9] the valid bit count
     if ((int)bitReader[0x11C9] < 16) {
-        ModManager_WaitingOnAsyncTask(bitReader);
+        stb_image_jpeg_grow_buffer_a31e0(bitReader);
         if ((int)bitReader[0x11C9] < 16)
-            ModManager_WaitingOnAsyncTask(bitReader);
+            stb_image_jpeg_grow_buffer_a31e0(bitReader);
     }
 
     unsigned int code_buffer = bitReader[0x11C8];  // src: GUESS (high)
@@ -78,7 +78,7 @@ extern "C" int sub_1405a3380(
         if (s) {
             int bits = bitReader[0x11C9];  // src: GUESS (medium)
             if (bits < s) {
-                ModManager_WaitingOnAsyncTask(bitReader);
+                stb_image_jpeg_grow_buffer_a31e0(bitReader);
                 bits = bitReader[0x11C9];
             }
             unsigned int cb = bitReader[0x11C8];  // src: GUESS (medium)
@@ -103,7 +103,7 @@ extern "C" int sub_1405a3380(
         do {
             int bits = bitReader[0x11C9];  // src: GUESS (medium)
             if (bits < 16) {
-                ModManager_WaitingOnAsyncTask(bitReader);
+                stb_image_jpeg_grow_buffer_a31e0(bitReader);
                 bits = bitReader[0x11C9];
             }
             unsigned int cb = bitReader[0x11C8];  // src: GUESS (medium)
@@ -119,7 +119,7 @@ extern "C" int sub_1405a3380(
             } else {
                 unsigned int bitBuffer = cb;  // src: GUESS (medium)
                 if (bits < 16) {
-                    ModManager_WaitingOnAsyncTask(bitReader);
+                    stb_image_jpeg_grow_buffer_a31e0(bitReader);
                     cb = bitReader[0x11C8];
                     bitBuffer = cb;
                 }
@@ -163,7 +163,7 @@ extern "C" int sub_1405a3380(
                     k_idx = run + 1;
                     unsigned char zig = g_ProcessJpegMarker_data[run];  // src: GUESS (medium)
                     if (new_bits < s_ac) {
-                        ModManager_WaitingOnAsyncTask(bitReader);
+                        stb_image_jpeg_grow_buffer_a31e0(bitReader);
                         new_bits = bitReader[0x11C9];
                         new_cb = bitReader[0x11C8];
                     }

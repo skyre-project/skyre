@@ -4,6 +4,7 @@
 
 extern "C" long long hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_queryAabbInternal(void* a, void* b, long long c, int d, long long e, int f);  // 14113c800
 
+// sub_14113bf30  name: hkAabbTreeQueryUtils::queryAabb  // src: GUESS (confidence: high) (null check, copies the box and calls queryAabbInternal with a collector)
 extern "C" long long sub_14113bf30(void* a1, void* a2, long long a3) {
     if (!a1)
         return 0;

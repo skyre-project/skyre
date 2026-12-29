@@ -13,7 +13,7 @@ struct Object {
     bnet::Vector<Pair> pairs;           // 5750
 };
 extern "C" void std_vector_dtor_6e6c0(void* vector);  // 14126e6c0: destructor
-extern "C" void sub_14126eab0(Object* self);  // destructor of the base part
+extern "C" void bnet_Mods_ContentBase_dtor(Object* self);  // 14126eab0: destructor of the base part
 
 extern "C" void sub_14135e150(Object* self) {
     if (!self)
@@ -22,5 +22,5 @@ extern "C" void sub_14135e150(Object* self) {
         std_vector_dtor_6e6c0(&pair->second);
         std_vector_dtor_6e6c0(&pair->first);
     });
-    sub_14126eab0(self);
+    bnet_Mods_ContentBase_dtor(self);
 }

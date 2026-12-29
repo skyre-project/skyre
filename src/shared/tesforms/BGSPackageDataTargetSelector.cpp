@@ -7,7 +7,7 @@
 #include <intrin.h>
 struct BGSPackageDataPointerTemplate;
 extern "C" void PackageTarget_dtor();  // 1404a5a20
-extern "C" void sub_1404a57e0(void* p);
+extern "C" void PACK_TARG_FILE_Endian(void* p);  // 1404a57e0
 extern "C" void ByteSwapWordPair(void* p);  // 1404a5800
 extern "C" void* PackageTarget_ctor_a5930(void* out, void* in);  // 1404a5930
 extern "C" void* TESPackage_CopyPackageTarget(void* out, void* in);  // 1404a5840
@@ -46,10 +46,10 @@ void BGSPackageDataTargetSelector::InternalLoad(TESFile* apFile /* name src: FO4
         buf.v7 = 0;
         buf.v8 = 0;
         if (apFile->isBigEndian && apFile->actualChunkSize < 0x10)
-            sub_1404a57e0(&buf);
+            PACK_TARG_FILE_Endian(&buf);
         apFile->ReadData(&buf, 0x10);
         if (apFile->isBigEndian)
-            sub_1404a57e0(&buf);
+            PACK_TARG_FILE_Endian(&buf);
         apFile->NextChunk();
         src = (Struct_1404a5840*)TESPackage_CopyPackageTarget(scratch, &buf);
     }

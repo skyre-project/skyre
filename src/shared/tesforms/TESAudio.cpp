@@ -273,10 +273,10 @@ extern "C" unsigned int DAT_143211ab0;
 extern "C" char DAT_143211ac8[];
 extern "C" char DAT_1418fe0b0[];
 extern "C" void BSTEventSource_BGSActorCellEvent_RegisterSink(void* a, void* b);  // 1405eb300
-extern "C" void sub_1405eb480(void* a, void* b);
+extern "C" void BSTEventSource_RegisterSink(void* a, void* b);  // 1405eb480
 extern "C" void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void* a, void* b);  // 1403ccde0
 extern "C" void* DefaultObjectsReadyEvent_RegisterSink(UIBlurManager* a);  // 14031b7d0
-extern "C" void sub_140cd0db0(BSAudioManager* a);
+extern "C" void BSAudioManager_RefreshAllSounds(BSAudioManager* a);  // 140cd0db0
 extern "C" void sub_140ccb0a0(void* a, void* b);
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 // 140ce0970
@@ -297,7 +297,7 @@ struct TagScope_1405e85e0 {
 struct BSTEventSource;
 extern "C" void BSTEventSource_UnregisterSink(void* source /* src: GUESS (medium) */, void* sink /* src: GUESS (medium) */);  // 1403cd9e0
 extern "C" void BSTEventSource_RemoveEventSink_eba40(BSTEventSource* a1, void* a2);  // 1405eba40
-extern "C" void sub_1405ebbd0(void* a1, void* a2);
+extern "C" void BSTEventSource_MenuModeChangeEvent_UnregisterSink(void* a1, void* a2);  // 1405ebbd0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" unsigned long long DAT_1420b4a20;
 extern "C" int DAT_1420b4a04;
@@ -657,7 +657,7 @@ void TESAudio::InitSDM(BSTEventSource* owner /* src: GUESS (low) */) {
     TagScope_1405e85e0 tag;
     g_TESAudio_pBSTEventSource = (char*)owner;
     BSTEventSource_BGSActorCellEvent_RegisterSink(owner, g_CellAcousticSpaceListener);
-    sub_1405eb480(UI_pInstance + 0x60, g_MenuModeChangeListener);
+    BSTEventSource_RegisterSink(UI_pInstance + 0x60, g_MenuModeChangeListener);
     BSTEventSource_MenuOpenCloseEvent_RegisterSink(UI_pInstance + 8, g_LoadMenuOpenCloseListener);
     DefaultObjectsReadyEvent_RegisterSink((UIBlurManager*)g_DefaultObjectInitListener);
     g_TESAudio_InitSDM_short = 0;
@@ -668,7 +668,7 @@ void TESAudio::InitSDM(BSTEventSource* owner /* src: GUESS (low) */) {
     float volume = fAudioMasterVolume_AudioMenu;  // src: GUESS (medium)
     BSAudioManager* audioMgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
     audioMgr->masterVolume = volume;
-    sub_140cd0db0(audioMgr);
+    BSAudioManager_RefreshAllSounds(audioMgr);
     if (!g_TESAudio_pTESAudio_ScriptedMusicState) {
         // one-time static init guard; slot is set before and after init
         char* guardSlot = g_TESAudio_ScriptedMusicState;  // src: GUESS (low)
@@ -714,7 +714,7 @@ void TESAudio::KillSDM() {
     g_TESAudio_count = remaining;
     g_TESAudio_int_2 = remaining;
     pNoActivationSound = 0;
-    sub_1405ebbd0(UI_pInstance + 0x60, g_MenuModeChangeListener);
+    BSTEventSource_MenuModeChangeEvent_UnregisterSink(UI_pInstance + 0x60, g_MenuModeChangeListener);
     BSTEventSource_UnregisterSink(UI_pInstance + 8, g_LoadMenuOpenCloseListener);
     if ((*(void**)&g_TESAudio_pTESAudio_ScriptedMusicState)) {
         TESAudio__ScriptedMusicState* owner = (TESAudio__ScriptedMusicState*)(*(void**)&g_TESAudio_pTESAudio_ScriptedMusicState);  // src: GUESS (medium)

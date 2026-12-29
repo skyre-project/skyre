@@ -19,12 +19,12 @@ struct Struct_1413435c0_self {
 };
 static_assert(sizeof(Struct_1413435c0_self) == 0x1E08, "Struct_1413435c0_self layout");
 }
-extern "C" void sub_141343410(void* p);
+extern "C" void bnet_JsonNode_ClearChildren(void* p);  // 141343410
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
 extern "C" void sub_1413435c0(Struct_1413435c0_self* self) {
-    sub_141343410(&self->unk1E00);
+    bnet_JsonNode_ClearChildren(&self->unk1E00);
     void* v2 = self->unk648;
     if (v2) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)

@@ -4,7 +4,7 @@
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
 
-extern "C" void sub_140df9f10(void* p);
+extern "C" void GFx_NamedEntry_Teardown(void* p);  // 140df9f10
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140dfc530(GFxFontManager* self /* src: GUESS (high) */, int* newRef /* src: GUESS (medium) */) {
@@ -15,7 +15,7 @@ extern "C" void sub_140dfc530(GFxFontManager* self /* src: GUESS (high) */, int*
     bool wasLast;  // src: GUESS (medium)
     if (oldRef && (wasLast = (*oldRef == 1), --*oldRef, wasLast)) {
         // last reference dropped: tear down the old object and hand it to the manager
-        sub_140df9f10(oldRef);
+        GFx_NamedEntry_Teardown(oldRef);
         GMemoryHeap* manager = GMemory_pGlobalHeap;  // src: GUESS (low)
         // manager vtable slot 0x60 (index 12) takes ownership of the released object
         manager->vtbl->Free(manager, oldRef);

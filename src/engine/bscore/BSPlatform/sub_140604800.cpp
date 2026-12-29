@@ -1,4 +1,4 @@
-// name: BSPlatform::RegisterOrDeferCallback  // src: GUESS (confidence: low) (Invokes the callback now if the init flag is set, else queues it or registers 0x4A table rows, with )
+// name: QueryCreationClubEntitlements  // src: GUESS (confidence: medium) (calls the function at once if all answers are known, else queues it or asks the platform about each Creation Club item)
 // sub_140604800: somebody wants to be called once it is known which of the 74 downloads that are on a list the player has. If that is known they are called at
 // once; if the questions are on their way they are put on a list. Otherwise the shop is asked about each download. False if it can't be asked.
 // locals: src: GUESS (confidence: high) (named from their use)

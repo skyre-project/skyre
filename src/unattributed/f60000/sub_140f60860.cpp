@@ -1,4 +1,4 @@
-// name: ResetObjectState  // src: GUESS (confidence: low) (zeroes many fields at fixed offsets, clears sub-object at +4, returns self)
+// name: NiEulerRotKey::NiEulerRotKey  // src: GUESS (confidence: high) (zeroes quaternion, key counts, types and key pointers of the 0x58 key that NiEulerRotKey::CreateArray makes)
 #include <stdint.h>
 
 namespace {

@@ -417,9 +417,9 @@ char BSPathingLOSMap::GetUnseenNavMeshAndTriangle(void* outRef__p, unsigned shor
   return 0;
 }
 
-// sub_141203070  name: BSPathingLOSMap::GetArrayForNavMesh  // src: FO4_PDB (?GetArrayForNavMesh@BSPathingLOSMap@@QEAAPEADI@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.4, 7.3 above the next one)
+// sub_141203070  name: BSPathingLOSMap::GetArrayForNavMesh  // src: LE_MAP (matched by reading the code, confidence: high: navmesh id gives offset in a hash map, added to the map's byte array; LE map)
 // sub_141203070: hash-map lookup of key a2 in table a1; returns a1[+0x30] + entry value, or 0 if absent.
-long long BSPathingLOSMap::GetArrayForNavMesh(unsigned int key /* src: GUESS (medium) */) {
+long long BSPathingLOSMap::GetArrayForNavMesh_03070(unsigned int key /* src: GUESS (medium) */) {
     SKD_FN(141203070);
     Struct_141203070* table /* src: GUESS (medium) */ = (Struct_141203070*)this;
   unsigned int hash;  // src: GUESS (medium)

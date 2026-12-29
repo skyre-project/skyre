@@ -5,9 +5,9 @@
 #include "types/BSScaleformMovieLoadRecord.h"
 
 extern "C" void* Scaleform_Render_Text_DocView_CreateHighlighterManager(void* p);  // 140e48c80
-extern "C" BSScaleformMovieLoadRecord* sub_140e76f30(void* p, int key);
+extern "C" BSScaleformMovieLoadRecord* Scaleform_Render_Text_Highlighter_GetHighlighterPtr(void* p, int key);  // 140e76f30
 extern "C" GFxTextHighlightDesc* GFxTextHighlighter_CreateHighlighter(void* p, void* tmp);  // 140e761c0
-extern "C" char sub_140e503d0(void* p);
+extern "C" char GFxTextDocView_InvalidateHighlighter(void* p);  // 140e503d0
 
 namespace {
 #pragma pack(push, 1)
@@ -27,7 +27,7 @@ extern "C" char sub_140e53310(GFxTextEditorKit* self /* src: GUESS (high) */) {
         void* node = Scaleform_Render_Text_DocView_CreateHighlighterManager(*(void**)&self->pDocView);  // src: GUESS (low) sub-object lookup
         BSScaleformMovieLoadRecord* record;  // src: GUESS (medium) record found or created
         char recordFlag;  // src: GUESS (medium) cached flag from existing record
-        BSScaleformMovieLoadRecord* entry = sub_140e76f30(node, 0x7ffffffe);  // src: GUESS (medium) existing record lookup result
+        BSScaleformMovieLoadRecord* entry = Scaleform_Render_Text_Highlighter_GetHighlighterPtr(node, 0x7ffffffe);  // src: GUESS (medium) existing record lookup result
         if (entry) {
             recordFlag = (entry->movieName != 0);
             record = entry;
@@ -49,7 +49,7 @@ extern "C" char sub_140e53310(GFxTextEditorKit* self /* src: GUESS (high) */) {
         if (record->movieHandle != value || (flagBits = (*(unsigned char*)(unsigned short*)&self->Flags & 8) != 0, recordFlag != flagBits)) {
             record->movieHandle = value;
             record->movieName = (*(unsigned short*)&self->Flags >> 3) & 1;
-            return sub_140e503d0(*(void**)&self->pDocView);
+            return GFxTextDocView_InvalidateHighlighter(*(void**)&self->pDocView);
         }
     }
     return flagBits;  // src: GUESS (low)

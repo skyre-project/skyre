@@ -31,7 +31,7 @@ extern "C" void** DAT_14369adb0;
 extern "C" unsigned int DAT_14369adc0;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" unsigned long long sub_1415e2cc0(void* a1);
+extern "C" unsigned long long FindMarketplaceItem_e2cc0(void* a1);  // 1415e2cc0
 extern "C" char* vector_Emplace_reallocate_1de30(void* v, MarketplaceContent* where, MarketplaceContent* val);  // 14011de30
 extern "C" void MarketplaceCategory_AddItems(void* a1, const void* a2, bool a3, bool a4);  // 1415d0a20
 extern "C" void DestroyElementVector(void* p);  // 14011d100
@@ -61,7 +61,7 @@ extern "C" void sub_1415ce9f0(void* unusedCtx /* src: GUESS (low) */, const char
         const char* argStr = *argPtrs;  // src: GUESS (medium) (first argument string)
         const char* src = argStr ? argStr : str_Empty_19;  // src: GUESS (medium) (empty-string fallback)
         BSString_Set_0d710(&argBuf, src, 0);
-        unsigned long long parseResult = sub_1415e2cc0(&argBuf);  // src: GUESS (medium) (parser output handle)
+        unsigned long long parseResult = FindMarketplaceItem_e2cc0(&argBuf);  // src: GUESS (medium) (parser output handle)
         if (parseResult) {
             VecGuard vg;
             vector_Emplace_reallocate_1de30(&vg.v, nullptr, (MarketplaceContent*)parseResult);

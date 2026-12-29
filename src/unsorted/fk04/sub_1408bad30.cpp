@@ -57,7 +57,7 @@ extern "C" __declspec(thread) char* tls_slot_tls6a0;
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
-extern "C" void sub_1408b8b40(void* a1);
+extern "C" void CombatBehaviorContextMelee_FinishedAttack(void* a1);  // 1408b8b40
 
 namespace {
 
@@ -121,7 +121,7 @@ extern "C" void sub_1408bad30() {
         if (d.base != nullptr) {
             arg = *d.base + d.offset;
         }
-        sub_1408b8b40(arg);
+        CombatBehaviorContextMelee_FinishedAttack(arg);
         CombatBehaviorThread_Ascend(rsi->unk00);
     }
 }

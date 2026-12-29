@@ -1,4 +1,4 @@
-// name: Script::ClearVariableList  // src: GUESS (confidence: low) (walks a singly linked list at +8, recursively clears child lists, frees 0x10-byte nodes, nulls head)
+// name: BSSimpleList<ScriptVariable*>::~BSSimpleList  // src: GUESS (confidence: high) (recursive node release without touching items; Script::Destruct runs it on the variables member)
 struct Opaque_140346880_last;
 
 namespace {

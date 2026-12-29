@@ -7,7 +7,7 @@ struct Actor;
 extern "C" float Actor_GetMoveDirectionRelativeToFacing(void* a);  // 1406af1b0
 extern "C" bool Actor_GetFreezeGraphLocomotionChannel(Actor* a);  // 1406adea0
 extern "C" float crt_fmodf(float a, float b);  // 1415a988e
-extern "C" void sub_1406f3110(AIProcess* obj, void* args);
+extern "C" void AIProcess_QueueAnimationAction(AIProcess* obj, void* args);  // 1406f3110
 
 extern "C" char sub_1407c6d60(float* moveRatio /* src: GUESS (medium) */, __int64 unusedArg /* src: GUESS (low) */, char notify /* src: GUESS (medium) */, Actor* self /* src: GUESS (high) */, float* outAngle /* src: GUESS (medium) */) {
     if (Actor_GetFreezeGraphLocomotionChannel(self)) {
@@ -36,14 +36,14 @@ extern "C" char sub_1407c6d60(float* moveRatio /* src: GUESS (medium) */, __int6
             AIProcess* process = self->currentProcess;  // src: GUESS (low)
             notifyArgs[0] = (angleInBackQuadrant ^ 1) + 0x66;
             if (process)
-                sub_1406f3110(process, notifyArgs);  // src: GUESS (low)
+                AIProcess_QueueAnimationAction(process, notifyArgs);  // src: GUESS (low)
         }
         if (ratioInFrontHalf != angleInFrontHalf) {
             unsigned int notifyArgs[4];  // src: GUESS (medium)
             AIProcess* process = self->currentProcess;  // src: GUESS (low)
             notifyArgs[0] = angleInFrontHalf + 0x68;
             if (process)
-                sub_1406f3110(process, notifyArgs);  // src: GUESS (low)
+                AIProcess_QueueAnimationAction(process, notifyArgs);  // src: GUESS (low)
         }
         unsigned int bits = *(unsigned int*)outAngle;  // src: GUESS (medium)
         *(unsigned int*)moveRatio = bits;

@@ -50,12 +50,12 @@ extern "C" char DAT_141b5a938[];
 #include "global_names.h"  // global names
 extern "C" char DAT_141b5a950[];
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
-extern "C" void sub_1415c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
 extern "C" void UI_Button3_SetText(char* button /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */);  // 1415f2210
 extern "C" char DAT_141b5a7d0[];
 extern "C" void EmptyFunction_06cb0();  // 141606cb0
 extern "C" void sub_1416047d0();
-extern "C" void sub_1415f2070(char* self, char flag);
+extern "C" void UI_Button3_SetHighlighted(char* self, char flag);  // 1415f2070
 namespace {
 struct Str {
     char buf[16];
@@ -68,7 +68,7 @@ struct Rect {
 };
 }
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
-extern "C" void sub_1415e6c50(void* self, void* arg);
+extern "C" void UI_bottomBar_Initialize(void* self, void* arg);  // 1415e6c50
 extern "C" UI_Text3* UI_Text3_ctor(UI_Text3* self, UI_element* a2, Str s, void* /*a4*/, const Rect* r);  // 1415e8bd0
 extern "C" char* UI_image_ctor(char* self, void* a2);  // 1415f5e30
 extern "C" char DAT_141b59880[];
@@ -181,7 +181,7 @@ void Options::UpdateCreationsMusicText() {
     // set only when needed, as the original does
     if (!g_MemoryManager_InitFunctorNodes_flag)
         value.flag = true;
-    ((void (*)(unsigned, void*))sub_1415c1cc0)(0x23, value.raw);  // the original passes two arguments
+    ((void (*)(unsigned, void*))SendMarketplaceEvent_c1cc0)(0x23, value.raw);  // the original passes two arguments
     // 0x98 is not a named field of Options, so it is read by raw byte offset
     UI_Button3_SetText(((char*)this->unk98), (const char*)StringInternMap_GetOrInsert(!g_MemoryManager_InitFunctorNodes_flag ? str_CreationsTurnMusicOn : str_CreationsTurnMusicOff));
 }
@@ -217,9 +217,9 @@ void Options::SelectPreviousEntry() {
     if ((int)selectedIndex - 1 >= 0)
         newIndex = (int)selectedIndex - 1;
     if (newIndex != (int)selectedIndex) {
-        sub_1415f2070(((char**)this->unkA8)[selectedIndex], 0);
+        UI_Button3_SetHighlighted(((char**)this->unkA8)[selectedIndex], 0);
         this->unkC0 = newIndex;
-        sub_1415f2070(((char**)this->unkA8)[(long long)newIndex], 1);
+        UI_Button3_SetHighlighted(((char**)this->unkA8)[(long long)newIndex], 1);
     }
 }
 
@@ -278,6 +278,6 @@ long long Options::InitWidgets(OptionsValueList* arg /* src: GUESS (medium) */) 
     if (panel)
         panelInit = panel->Construct(this);  // src: GUESS (low)
     this->unk58 = panelInit;
-    sub_1415e6c50(panelInit, arg);  // src: GUESS (low)
+    UI_bottomBar_Initialize(panelInit, arg);  // src: GUESS (low)
     return ((long long (*)(void*))(*(Options_vtbl**)(this))->vf11)(this);
 }

@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_1407ce470_b) == 0x58, "Struct_1407ce470_b layout");
 struct Opaque_1407ce470_dispatchObj;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" char* TESObjectCELL_GetbhkWorld(void* a);  // 1402be9b0
-extern "C" long long sub_140555fd0(char* flag, long long** pp);
+extern "C" long long RagdollSystemUtils_AddRagdollToWorldFunctor_operator(char* flag, long long** pp);  // 140555fd0
 extern "C" unsigned long long sub_140556050(unsigned char* flag, void** in);
 extern "C" void TaskQueueInterface_QueueHavokAdd(void* a, char* p1, char* p2, unsigned d);  // 1406683f0
 extern "C" void TaskQueueInterface_QueueAddRagdollToWorld(char* a1, char* a2);  // 1406692d0
@@ -166,7 +166,7 @@ char AddRagdollHandler::executeHandler(void** refr /* src: GUESS (medium) */) {
                         if (res != 1)
                             break;
                         char* base = b->unk40 < 0 ? (char*)&b->unk48 : b->unk48;
-                        res = sub_140555fd0(&visitFlag2, (long long**)(base + 8 * (size_t)j));
+                        res = RagdollSystemUtils_AddRagdollToWorldFunctor_operator(&visitFlag2, (long long**)(base + 8 * (size_t)j));
                     }
                 }
             }

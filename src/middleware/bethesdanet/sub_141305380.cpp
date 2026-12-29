@@ -1,4 +1,4 @@
-// name: bnet::UserRegistry::FindKey  // src: GUESS (confidence: low) (SRW-locked tree scan over a node list keyed by a1; returns node value at +0x20 or 0)
+// name: bnet::UserRegistry::FindKey  // src: GUESS (confidence: medium) (goes through the locked player map for the given user object and returns its key, 0 if absent)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141305380: SRW-locked tree scan over a node list keyed by a1; returns node value at +0x20 or 0.
 #include <windows.h>

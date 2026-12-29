@@ -139,7 +139,7 @@ extern "C" void BSFaceGenManager_GetFaceGenModel(BSFaceGenManager* self, void* k
 extern "C" long long BSFaceGenManager_SetHeadPartNormalMap(void* a1, void* a2, BSShaderProperty* a3);  // 1404337a0
 extern "C" long long* NiPointer_NiSourceTexture_assign(long long** dst, long long* nv);  // 140434810
 extern "C" void BSFaceGenUtils_GenerateFaceTintTexture(void* a1, void* a2);  // 14043c530
-extern "C" void* sub_14073f650(char* a1);
+extern "C" void* GetActiveTintingTextureArray(char* a1);  // 14073f650
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -373,10 +373,10 @@ struct ScrapArray {
 static_assert(sizeof(ScrapArray) == 0x20, "retail BSScrapArray size");
 }
 extern "C" void* TESModelDB_TESQueuedHandles_dtor_528e0(void* a1, char a2);  // 1401528e0
-extern "C" void sub_1401d1790(void* self, void* obj, void* x);
+extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void* self, void* obj, void* x);  // 1401d1790
 extern "C" unsigned long long TESModel_QueueTextures(char* a1, char* a2, int a3);  // 1401eb7e0
 extern "C" void BGSTextureSet_QueueTextureSet(BGSTextureSet* self, unsigned id, QueuedFile* extra, bool flag);  // 14032dad0
-extern "C" void sub_1403c39c0(TESNPC* param_1, void** param_2);
+extern "C" void TESNPC_GenerateFlattenedHeadPartArray(TESNPC* param_1, void** param_2);  // 1403c39c0
 extern "C" long long BSFaceGenDB_TRI_QueuedHandles_AddRequest(char* a1, char* a2, void* a3);  // 140428340
 extern "C" char* BSAutoQueuedResourceCollection_arrow_34850(char* a1);  // 140434850
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
@@ -509,7 +509,7 @@ struct HeadParts {  // BSScrapArray<BGSHeadPart*>
     unsigned int size;
     __forceinline explicit HeadParts(TESNPC* npc) : scrapHeap(nullptr), data(nullptr), capacity(0), size(0) {
         BSTArrayBase_ctor((char*)&size);
-        sub_1403c39c0(npc, (void**)this);
+        TESNPC_GenerateFlattenedHeadPartArray(npc, (void**)this);
     }
     __forceinline ~HeadParts() {
         if (data) {
@@ -719,9 +719,9 @@ __forceinline void PaintFace(BSShaderProperty* property, FaceMaterial* material,
     char* const player = g_pPlayer;
     const unsigned kPlayer = 7;
     if (person->formID == kPlayer && player) {
-        BSFaceGenUtils_GenerateFaceTintTexture(sub_14073f650(player + 0xB20), texture);
+        BSFaceGenUtils_GenerateFaceTintTexture(GetActiveTintingTextureArray(player + 0xB20), texture);
     } else if (person->bodyTintColorB && player) {
-        BSFaceGenUtils_GenerateFaceTintTexture(sub_14073f650(player + 0xB60), texture);
+        BSFaceGenUtils_GenerateFaceTintTexture(GetActiveTintingTextureArray(player + 0xB60), texture);
     } else if (!bUseFaceGenPreprocessedHeads_General) {
         sub_1403c8870((char*)person, (char*)&layers);
         BSFaceGenUtils_GenerateFaceTintTexture(&layers, texture);
@@ -1038,7 +1038,7 @@ void BSFaceGenManager::QueueHeadParts(TESNPC* npc, unsigned int priority, Queued
         HeadPart* const part = parts.data[i];
         if (!part || !HasText(part->modelPath)) continue;
         TESModel_QueueTextures(part->model, (char*)&textures, readLevel);  // QueueTextures
-        if (needsModels) sub_1401d1790(models.Get(), part->model, HeadModelArgs);  // AddRequest
+        if (needsModels) TESModelDB_TESQueuedHandles_AddRequest(models.Get(), part->model, HeadModelArgs);  // AddRequest
         TriArguments arguments = {};
         BSFaceGenDB_TRI_QueuedHandles_AddRequest(morphs.Get(), part->defaultMorph, &arguments);
         char tintPath[0x108];
@@ -1047,8 +1047,8 @@ void BSFaceGenManager::QueueHeadParts(TESNPC* npc, unsigned int priority, Queued
     }
 }
 
-// sub_1404329a0  name: BSFaceGenManager::ApplyCharGenMorphToHead  // src: LE_MAP (?ApplyCharGenMorphToHead@BSFaceGenManager@@QAEXPAVBSFaceGenNiNode@@PAVTESNPC@@ABVBSFixedString@@M@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.6, 6.5 above the next one)
-long long BSFaceGenManager::ApplyCharGenMorphToHead_1404329a0(BSFaceGenNiNode* ownerRef /* src: GUESS (low) */, TESNPC* target /* src: GUESS (medium) */, void* extra__p, float scale /* src: GUESS (low) */) {
+// sub_1404329a0  name: BSFaceGenManager::ApplyCharGenMorphToHead  // src: GUESS (confidence: high) (packs head node, morph name and amount and runs it over the head parts; RaceSexMenu sliders call it)
+long long BSFaceGenManager::ApplyCharGenMorphToHead_329a0(BSFaceGenNiNode* ownerRef /* src: GUESS (low) */, TESNPC* target /* src: GUESS (medium) */, void* extra__p, float scale /* src: GUESS (low) */) {
     SKD_FN(1404329a0);
     Struct_140376100* ctx /* src: GUESS (low) */ = (Struct_140376100*)this;
     Opaque_1404329a0_extra* extra /* src: GUESS (low) */ = (Opaque_1404329a0_extra*)extra__p;

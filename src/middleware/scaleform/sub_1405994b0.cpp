@@ -7,11 +7,11 @@ struct Answer;
 }
 
 extern "C" int InstallContent(SharedResult<Answer> answer);  // 140599040: installs the content
-extern "C" void sub_140598f10();  // the next download
+extern "C" void MissingContent_LoadNext();  // 140598f10: the next download
 
 extern "C" bool sub_1405994b0(SharedResult<Answer>* answer) {
     InstallContent(*answer);
-    sub_140598f10();
+    MissingContent_LoadNext();
     answer->~SharedResult();
     return true;
 }

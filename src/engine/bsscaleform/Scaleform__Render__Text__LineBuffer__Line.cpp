@@ -6,7 +6,7 @@
 struct Opaque_140e33640_slot;
 namespace {
 }
-extern "C" void sub_140e336e0(void* p, unsigned int v, void* q);
+extern "C" void GFxTextLineBuffer_ReleasePartOfLine(void* p, unsigned int v, void* q);  // 140e336e0
 
 // sub_140e33640  name: Scaleform::Render::Text::LineBuffer::Line::Release  // src: FO4_PDB (?Release@Line@LineBuffer@Text@Render@Scaleform@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.8, gap 6.5)
 // sub_140e33640: if bit30 of *this set, call sub_140e336e0 on computed slot and clear sign-selected field; returns sign bit or (v2>>30).
@@ -33,7 +33,7 @@ unsigned int Scaleform__Render__Text__LineBuffer__Line::Release() {
         unsigned long long base = (unsigned long long)((char*)self + (neg ? 0x25 : 0x31));  // src: GUESS (medium)
         void* table = (void*)((base + 8ULL * (unsigned long long)slotIndex) & ~7ULL);  // src: GUESS (low)
         // releases the descriptor slot (ReleaseDescriptorSlots)
-        sub_140e336e0(slot, slotKey, table);
+        GFxTextLineBuffer_ReleasePartOfLine(slot, slotKey, table);
         result = self->memSize >> 0x1F;
         if ((int)self->memSize >= 0) {
             self->unk04 = 0;

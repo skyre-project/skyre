@@ -71,8 +71,8 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
-extern "C" void sub_1409558d0(void* p);
-extern "C" void sub_140955990(void* p);
+extern "C" void BSTHashMap_dtor(void* p);  // 1409558d0
+extern "C" void BSTHashMap_dtor_55990(void* p);  // 140955990
 struct BSStringPool__Entry;
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
@@ -163,8 +163,8 @@ void** MagicTarget__ForEachActiveEffectVisitor::Destruct_1405d4120() {
 void** MagicTarget__ForEachActiveEffectVisitor::Destruct_140955ba0() {
     SKD_FN(140955ba0);
     Struct_140955ba0_self* self /* src: GUESS (high) */ = (Struct_140955ba0_self*)this;
-    sub_1409558d0(&self->unk58);
-    sub_140955990(&self->unk28);
+    BSTHashMap_dtor(&self->unk58);
+    BSTHashMap_dtor_55990(&self->unk28);
     FreeBlockAndNull((void**)self + 1);
     *(void**)self = MagicTarget_ForEachActiveEffectVisitor_vftable;
     return (void**)MagicTarget_ForEachActiveEffectVisitor_vftable;
@@ -202,11 +202,11 @@ struct VisitorText_9566e0 {
 };
 struct VisitorCards_9566e0 {
     unsigned char unk00[0x30];
-    ~VisitorCards_9566e0() { sub_140955990(this); }
+    ~VisitorCards_9566e0() { BSTHashMap_dtor_55990(this); }
 };
 struct VisitorEffects_9566e0 {
     unsigned char unk00[0x8];
-    ~VisitorEffects_9566e0() { sub_1409558d0(this); }
+    ~VisitorEffects_9566e0() { BSTHashMap_dtor(this); }
 };
 struct VisitorDtor_9566e0 : VisitorBase_9566e0 {
     VisitorText_9566e0 effectDescription;  // 08

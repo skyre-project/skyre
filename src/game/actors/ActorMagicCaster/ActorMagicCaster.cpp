@@ -136,7 +136,7 @@ extern "C" void ActorMagicCaster_FailCast(ActorMagicCaster* self, int failReason
 extern "C" long long Actor_SetWantCasting(Actor* p, unsigned int v, bool b);  // 1406aeca0
 extern "C" char SourceActionMap_DoAction(Actor* p, int a2);  // 1405c2bf0
 extern "C" char DAT_1420b4850[];
-extern "C" unsigned int sub_1406d9250(char* a);
+extern "C" unsigned int Actor_GetCurrentVoiceState(char* a);  // 1406d9250
 extern "C" char DAT_1420b4854[];
 extern "C" char DAT_1420b4858[];
 extern "C" int MagicUtilities_GetAssociatedResource(MagicItem* o, int flag);  // 1405d51c0
@@ -394,6 +394,7 @@ char ActorMagicCaster::StartChargeImpl() {
 
 // sub_1405bf500  name: ActorMagicCaster::StartReadyImpl  // src: COMMONLIB (vtable slot 0x5: void StartReadyImpl() override)
 // sub_1405bf500: dispatch on object state at +0x28 / +0xb8 / +0xf4 (cleanup-or-fallback path)
+// sub_1406d9250  name: Actor::GetCurrentVoiceState  // src: GUESS (confidence: medium) (forwards to the process's voice state getter, 0 without a process; shout code compares states)
 int ActorMagicCaster::StartReadyImpl_1405bf500() {
     SKD_FN(1405bf500);
     int castResult = 0;  // src: GUESS (low) (return value of the spell-type query)
@@ -402,7 +403,7 @@ int ActorMagicCaster::StartReadyImpl_1405bf500() {
         return castResult;  // src: GUESS (low)
     }
     Actor* actorPtr = this->actor;  // src: GUESS (medium) (actor held by the caster)
-    if (actorPtr && sub_1406d9250((char*)actorPtr)) {
+    if (actorPtr && Actor_GetCurrentVoiceState((char*)actorPtr)) {
         MagicItem* spell = this->currentSpell;  // src: GUESS (medium) (current spell)
         if (spell) {
             castResult = ((int (*)(void*))(*(const MagicItem_vtbl**)(spell))->GetSpellType)(spell);
@@ -521,7 +522,7 @@ int ActorMagicCaster::SetCastingTimerForCharge_1405c0700() {
     Actor* actor = this->actor;  // src: GUESS (high) field read
     if (!actor)
         return MagicCaster_SetCastingTimerForCharge(this);
-    if (!sub_1406d9250((char*)actor))
+    if (!Actor_GetCurrentVoiceState((char*)actor))
         return MagicCaster_SetCastingTimerForCharge(this);
     MagicItem* spell = this->currentSpell;  // src: GUESS (high) field read
     if (!spell || ((unsigned int (*)(void*))(*(const MagicItem_vtbl**)(spell))->GetSpellType)(spell) != 0xB)
@@ -953,9 +954,9 @@ ActorMagicCaster* ActorMagicCaster::DeletingDtor_1405c28e0(bool freeSelf /* src:
     return this;
 }
 
-// sub_140516b80  name: ActorMagicCaster::ShowWaterNodes  // src: GUESS (confidence: low) (clears appCulled bit flags & 1 on three global nodes, then tail-calls AttachWater1, ...; called from)
+// sub_140516b80  name: BGSTerrainManager::ShowLOD  // src: GUESS (confidence: medium) (clears the culled bit on the object, land and tree LOD roots and attaches the LOD water)
 // sub_140516b80: clear bit 0 of the flags (+0xf4) of three global objects, then tail-call sub_1405115e0(1, a2).
-long long ActorMagicCaster::ShowWaterNodes(ShadowSceneNode* target /* src: GUESS (low) */) {
+long long ActorMagicCaster::ShowLOD(ShadowSceneNode* target /* src: GUESS (low) */) {
     SKD_FN(140516b80);
     // clear the low flag bit (NiNode::flags) on each global node
     BGSTerrainManager_spLODObjectRoot->flags &= ~1u;

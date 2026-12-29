@@ -1,4 +1,4 @@
-// name: SpinClaimSlot  // src: GUESS (confidence: low) (interlocked slot claim with Sleep backoff)
+// name: BSResource::EntryDB<BGSBttDB::DBTraits>::FreeLoadRequest  // src: GUESS (confidence: medium) (puts a request block back into the ring of free ones; used by this database's destructor and entry release)
 #include <windows.h>
 #include <intrin.h>
 #include "types/_nested.h"

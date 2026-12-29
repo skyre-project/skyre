@@ -31,7 +31,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" bool UI_GetMenuOpen_69530(void* self, void* p2);  // 141169530
 extern "C" long long HUDMenu_ShowAutoLoadDoorText(bool ecx, const char* rdx);  // 1409350b0
 extern "C" long long BGSWaterAudio_SetUnderWater(long long a1, char a2);  // 140524080
-extern "C" void sub_14098ddd0(float a1, void* a2, float a3);
+extern "C" void StartLoadingScreenFadeIn(float a1, void* a2, float a3);  // 14098ddd0
 
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" char* DAT_14219e5c0;
@@ -83,7 +83,7 @@ extern "C" __int64 sub_14099f5b0(FastTravelConfirmCallback* callback /* src: GUE
             } else {
                 eventBuf = 0;
             }
-            sub_14098ddd0(fFastTravelFadeSecs_General, eventBuf, 0.0f);
+            StartLoadingScreenFadeIn(fFastTravelFadeSecs_General, eventBuf, 0.0f);
         } else {
             self->mapMenu->RegisterHandlers(1, 7);
             self->mapMenu->controlsReady = 1;

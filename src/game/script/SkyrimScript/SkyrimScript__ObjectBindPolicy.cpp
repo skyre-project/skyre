@@ -177,7 +177,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 struct ScrapArray;
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
-extern "C" void sub_140630200(int* self);
+extern "C" void BSScript_BoundScript_DecRef(int* self);  // 140630200
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void SkyrimScript_ObjectBindPolicy_InitScriptsImpl(SkyrimScript__ObjectBindPolicy* a1, unsigned long long a2, char* a3);  // 1409bd960
 namespace {
@@ -277,7 +277,7 @@ struct SubPtr1 {
 struct SubPtr2 {
     int* p;
     __forceinline ~SubPtr2() {
-        sub_140630200(p);
+        BSScript_BoundScript_DecRef(p);
     }
 };
 
@@ -615,8 +615,8 @@ struct WaitingObjects {
     int* more;
     __forceinline ~WaitingObjects() {
         if (count != 1) return;  // more than one are on the heap; src: GUESS (medium)
-        sub_140630200(more);
-        sub_140630200(script);
+        BSScript_BoundScript_DecRef(more);
+        BSScript_BoundScript_DecRef(script);
         BSScript_Object_ReleaseHeld(&object);
     }
 };
@@ -740,7 +740,7 @@ struct Opaque_1409bc3f0_guardLock;
 struct BSMemStorage;
 struct SkyrimScript__DataFileHandleReaderWriter;
 
-// sub_1409bbec0  name: SkyrimScript::ObjectBindPolicy::InitScripts  // src: LE_MAP (?InitScripts@ObjectBindPolicy@SkyrimScript@@QAEX_K@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.8, 3.7 above the next one)
+// sub_1409bbec0  name: SkyrimScript::ObjectBindPolicy::InitScripts  // src: GUESS (confidence: high) (rebinds the handle, then runs InitScriptsImpl on the collected objects; the InitQueuedObjects functor calls it)
 // sub_1409bbec0: under TLS alloc tag 0x18, builds a temporary BSScrapArray of {NiPointer, NiPointer} pairs (16-byte elements):
 // sub_14148ae90(a1, a2, 0, &arr) collects them, sub_1409bd960(a1, a2, &arr) consumes them, then both refs of every element are
 // released (sub_140630200) and the scrap array is freed. The array is ONE object {heap, data, cap, pad, size}.
@@ -760,8 +760,8 @@ void SkyrimScript__ObjectBindPolicy::sub_1409bbec0(char* target /* src: GUESS (l
         if (arr.size) {
             u64 remaining = arr.size;  // src: GUESS (medium) elements left to release
             do {
-                sub_140630200((int*)elem->unk08);
-                sub_140630200(*(int**)elem);
+                BSScript_BoundScript_DecRef((int*)elem->unk08);
+                BSScript_BoundScript_DecRef(*(int**)elem);
                 ++elem;
                 --remaining;
             } while (remaining);
@@ -858,8 +858,8 @@ void SkyrimScript__ObjectBindPolicy::RemoveHandle(void* handle /* src: GUESS (me
         if (BSScatterTable_Erase(&this->waitingScripts.pad08, (char*)this->waitingScripts.entries, crcKey, (void**)&keyVal, (void**)&slotRef))
             ClearRefCountedEntryArray((char*)&refCount);
         if ((int)refCount == 1) {
-            sub_140630200((int*)heldObjects[2]);
-            sub_140630200((int*)heldObjects[1]);
+            BSScript_BoundScript_DecRef((int*)heldObjects[2]);
+            BSScript_BoundScript_DecRef((int*)heldObjects[1]);
             BSScript_Object_ReleaseHeld(heldObjects);
         }
     }
@@ -1341,22 +1341,22 @@ void SkyrimScript__ObjectBindPolicy::LoadUnregisterRecord(unsigned int dispatchA
         if (e) {
             _InterlockedIncrement((volatile long*)e);
             found = e;
-            sub_140630200(0);
+            BSScript_BoundScript_DecRef(0);
         }
         if (((Struct_1409be250_entryList*)entryList)->unk18 == 1) {
             int** arr = (int**)((Struct_1409be250_entryList*)entryList)->unk08;
             if (arr) {
-                sub_140630200(*arr);
+                BSScript_BoundScript_DecRef(*arr);
                 ((Struct_1409be250_entryList*)entryList)->unk18 = 0;
             }
         } else {
-            sub_140630200(*(int**)(off + ((Struct_1409be250_entryList*)entryList)->unk08));
+            BSScript_BoundScript_DecRef(*(int**)(off + ((Struct_1409be250_entryList*)entryList)->unk08));
             BSTArrayBase_MoveItems((char*)&((Struct_1409be250_entryList*)entryList)->unk18, ((Struct_1409be250_entryList*)entryList)->unk08, idx, idx + 1, ((Struct_1409be250_entryList*)entryList)->unk18 - idx - 1, 8);
             --((Struct_1409be250_entryList*)entryList)->unk18;
         }
     }
     sub_1409b3140((char*)vmObj, dispatchArg, &found, &name2, &name4);  // src: GUESS (low)
-    sub_140630200((int*)found);
+    BSScript_BoundScript_DecRef((int*)found);
     BSFixedString_Release((clib::BSFixedString*)&name4);
     BSFixedString_Release((clib::BSFixedString*)&name3);
     BSFixedString_Release((clib::BSFixedString*)&name2);

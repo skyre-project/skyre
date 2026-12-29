@@ -9,7 +9,7 @@
 struct AIProcess;
 struct HighProcessData;
 extern "C" int DAT_14219e55c;
-extern "C" unsigned int* sub_1406f6de0(AIProcess* a, void* b);
+extern "C" unsigned int* AIProcess_GetLastExtDoorActivated(AIProcess* a, void* b);  // 1406f6de0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
 extern "C" void AIProcess_SetDoorActivated(AIProcess* a, void* b, void* c);  // 1406f6e10
 extern "C" HighProcessData* AIProcess_SetPickNewIdle(AIProcess* a, char b);  // 1406f1280
@@ -22,7 +22,7 @@ char ActionActivateDoneHandler::executeHandler(Actor* actor /* src: GUESS (high)
     AIProcess* process = actor->currentProcess;  // src: GUESS (low)
     if (process) {
         int lookupKey;  // src: GUESS (low)
-        unsigned* handle = sub_1406f6de0(process, &lookupKey);  // src: GUESS (medium)
+        unsigned* handle = AIProcess_GetLastExtDoorActivated(process, &lookupKey);  // src: GUESS (medium)
         TESObjectREFR* target = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &target);
         int dataValue = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (low)

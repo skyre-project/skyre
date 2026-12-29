@@ -1,4 +1,4 @@
-// name: GskTriangleRegion  // src: GUESS (confidence: low) (a step of the convex-overlap GJK solver sub_141162a80: which edges of the simplex triangle a point lies outside of; flips the triangle to face it)
+// name: hkGsk::checkTriangleBoundaries  // src: GUESS (confidence: high) (tests the point against the triangle's edges and flips the triangle; getClosestPoint branches on the result)
 // sub_1411645e0: For the triangle (v0, v1, v2) of the simplex and a point: the triangle's normal n = (v2 - v1) x (v0 - v2)
 // and, per edge, ((p - edge start) x edge) . n, the point's signed area against that edge. The three areas go to the
 // state (w lane left as retail sums it) and the normal out. Returns a bit per edge whose area is negative; when all

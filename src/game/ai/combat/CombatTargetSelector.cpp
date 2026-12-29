@@ -26,7 +26,7 @@ extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_141955910[];
 extern "C" volatile long DAT_14331c620;
 extern "C" void CombatController_AddTargetSelector(char* self, CombatTargetSelector* val);  // 140561900
-extern "C" void sub_140561970(void* obj, void* arg) throw(...);
+extern "C" void CombatController_RemoveTargetSelector(void* obj, void* arg) throw(...);  // 140561970
 extern "C" void** NiRefObject_dtor_54f30(NiRefObject* self) throw(...);  // 140854f30
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void CombatObject_SaveGame();  // 140854f80
@@ -139,7 +139,7 @@ void** CombatTargetSelector::Destruct() {
         (*(void**)(this)) = CombatTargetSelector_vftable;
         Opaque_140861d50_ownedObj* ownedObj = (Opaque_140861d50_ownedObj*)this->combatController;  // src: GUESS (medium)
         if (ownedObj)
-            sub_140561970(ownedObj, this);
+            CombatController_RemoveTargetSelector(ownedObj, this);
     } catch (...) {
         throw;
     }
@@ -383,7 +383,7 @@ struct TargetSelector_140862b70 : TargetSelectorBase_140862b70 {
     __forceinline ~TargetSelector_140862b70() {
         vtbl = CombatTargetSelector_vftable;
         if (owner)
-            sub_140561970(owner, this);
+            CombatController_RemoveTargetSelector(owner, this);
     }
     static __forceinline void operator delete(void* block) { operator_delete_sized(block, 0x28); }
 };

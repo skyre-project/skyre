@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1412a5cf0_p0) == 0x10, "Struct_1412a5cf0_p0 layout")
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
-extern "C" unsigned char sub_1412904a0(void* a);
+extern "C" unsigned char bnet_Account_IsLoggedIn(void* a);  // 1412904a0
 extern "C" void DestroyObject_b1120(void*** a);  // 1412b1120
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" void** BSAsyncRequestBase_ctor(void** self);  // 1412b1fc0
@@ -101,7 +101,7 @@ extern "C" unsigned long long sub_1412a5cf0(void* a1, StdFunc* a2) {
     unsigned long long result = ~0ull;
 
     Struct_1412a5cf0_p0* p0 = (Struct_1412a5cf0_p0*)*(void**)a1;
-    if (p0 && *(unsigned char*)&p0->unk0A != 0 && sub_1412904a0(DAT_1433516e0)) {
+    if (p0 && *(unsigned char*)&p0->unk0A != 0 && bnet_Account_IsLoggedIn(DAT_1433516e0)) {
         CallbackFrame cb;
         cb.callable_vft = vtbl_141ad8b80;
         cb.fn_ptr = &cb.callable_vft;

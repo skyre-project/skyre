@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140dd9ac0_a1) == 0x20, "Struct_140dd9ac0_a1 layout")
 
 extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 140d78540
 extern "C" void GFxLogBase_LogParse_634c0(char* self, void* desc);  // 140d634c0
-extern "C" void sub_140d2b8f0(char* self, void* desc);
+extern "C" void GFxLogBase_LogParseAction_2b8f0(char* self, void* desc);  // 140d2b8f0
 extern "C" GASActionBufferData* GASActionBufferData_CreateNew();  // 140d1ef30
 extern "C" void GASActionBufferData_Read_2d260(void* obj, char* self, unsigned count);  // 140d2d260
 extern "C" void GArrayDataBase_Reserve_daf10(char* dst, char* src, unsigned long long newCap);  // 140ddaf10
@@ -50,7 +50,7 @@ extern "C" void sub_140dd9ac0(Struct_140dd9ac0_a1* self, Struct_140d271d0* objec
         }
         self->unk00 = unk00;
         GFxLogBase_LogParse_634c0((char*)object, str_actionConditions);
-        sub_140d2b8f0((char*)object, str_actionsInButton);
+        GFxLogBase_LogParseAction_2b8f0((char*)object, str_actionsInButton);
         GASActionBufferData* actionBufferData = GASActionBufferData_CreateNew();
         GASActionBufferData_Read_2d260(actionBufferData, (char*)object, v4);
         unsigned long long unk10 = self->unk10;

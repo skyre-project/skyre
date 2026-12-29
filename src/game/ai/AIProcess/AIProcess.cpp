@@ -385,7 +385,7 @@ extern "C" {
 TESPackage* AIProcess_GetRunOncePackage(Struct_1406e8240* owner);
 void AIProcess_SetAnimationActiveFlag(void*, int);
 void AIProcess_AddToRunOnceProcedureIndex(void*, int);
-int  sub_140779d70(unsigned);
+int  TESPackage_GetProcedureCountForType(unsigned);
 char TESPackage_IsScriptPackage(ll);
 void TESObjectREFR_SetCurrentSceneActionComplete(void*, int);
 char TESPackage_IsInterruptPackage(ll);
@@ -401,8 +401,8 @@ extern "C" unsigned* ExtraDataList_GetContainerReferenceHandle(void* a, unsigned
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, long long * out);  // 14017ed00
 extern "C" void InventoryEntryData_dtor(void* self);  // 140228110
-extern "C" bool sub_1402e8440(TESObjectREFR* self, int x);
-extern "C" void* TESObjectREFR_GetCalcLevel_e8660(char* self);  // 1402e8660
+extern "C" bool TESObjectREFR_HasObjectId(TESObjectREFR* self, int x);  // 1402e8440
+extern "C" void* TESObjectREFR_GetContainer(char* self);  // 1402e8660
 extern "C" long long TESObjectREFR_GetInventoryItem(TESObjectREFR* self, void* a, unsigned b);  // 1402e88f0
 extern "C" float TESObjectREFR_GetDistanceSqFromReference(TESObjectREFR* a, TESObjectREFR* b, bool allowFlag11, bool skipCheck);  // 1402f41e0
 extern "C" long long TESPackage_GetLocationWorld(TESPackage* param_1, Actor* param_2);  // 140499cf0
@@ -442,7 +442,7 @@ extern "C" void MiddleHighProcessData_dtor(long long);  // 140733340
 extern "C" void ActorPackage_NullOut(long long*);  // 1406e0300
 extern "C" void AIProcess_ClearData(long long*);  // 14071a3b0
 extern "C" void CachedValues_dtor(long long);  // 140738750
-extern "C" void sub_14020c650(void*);
+extern "C" void BSModelDB_ReleaseEntry(void*);  // 14020c650
 extern "C" void Free_e3eb0(long long*, long long);  // 140ce3eb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(long long*);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(long long*);  // 140ce0ca0
@@ -504,14 +504,14 @@ extern "C" unsigned char AIProcess_GetUpdate3DModelFlag(AIProcess*);  // 1407246
 extern "C" char TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void ShadowSceneNode_RemoveObject(long long, long long, int, int);  // 14150e1f0
 extern "C" void ShadowSceneNode_ProcessQueuedRemovals(long long, int);  // 14150dbf0
-extern "C" void sub_14017fcd0(long long*, void*, int);
+extern "C" void TESObjectREFR_TrySet3D(long long*, void*, int);  // 14017fcd0
 extern "C" char ActorState_DoGetMoveModeBits(long long, int);  // 1406e1530
 extern "C" char ActorState_DoSetMoveMode(ActorState* self, unsigned short bits);  // 1406e1490
 extern "C" void TESObjectCELL_AttachReference3D(long long, long long*, int);  // 1402d77d0
 extern "C" void MagicUtilities_SendSwitchRaceComplete(long long*);  // 1405d56c0
 extern "C" void sub_140727b00(long long, char*);
 extern "C" void RecurseAndRemoveObjectsFromPalette(long long, long long*);  // 140eff5f0
-extern "C" void sub_1403c14a0(TESNPC*);
+extern "C" void TESNPC_ClearHead(TESNPC*);  // 1403c14a0
 extern "C" void sub_14071fe60(long long);
 extern "C" void TESNPC_InitHead(TESNPC*, long long**, long long);  // 1403c3b70
 extern "C" void* Actor_GetActorHandle(long long*, void*);  // 140687400
@@ -623,19 +623,19 @@ extern "C" void IAnimationGraphManagerHolder_SetGraphVariableNiPoint3();  // 140
 extern "C" void  Actor_StopInteractingQuick(Actor*, bool);  // 1406d2a40
 extern "C" void  Actor_InterruptCast(Actor*, int);  // 1406d6690
 extern "C" void  AIProcess_ClearMuzzleFlashes(AIProcess*);  // 1406ff380
-extern "C" void sub_1406b7e60(IAnimationGraphManagerHolder* self, Struct_140556020* visitor);
+extern "C" void IAnimationGraphManagerHolder_SetRagdollPhysicsWorld(IAnimationGraphManagerHolder* self, Struct_140556020* visitor);  // 1406b7e60
 extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* self);  // 1402ebce0
 extern "C" void  NiAVObject_UpdateRigidConstraints(void*, bool, bool, bool);  // 14105a360
 extern "C" void bhkUtilFunctions_SetLayerAndGroup(void* p1, unsigned int p2, unsigned int p3);  // 1410532a0
 extern "C" void sub_140734b90(IAnimationGraphManagerHolder* self, void* visitContext);
-extern "C" void  sub_1406b8190(void*, void*);
-extern "C" void sub_1406b7d50(void** self, void* arg);
+extern "C" void  IAnimationGraphManagerHolder_InitRagdoll(void*, void*);  // 1406b8190
+extern "C" void IAnimationGraphManagerHolder_UpdateRagdollConstraints(void** self, void* arg);  // 1406b7d50
 extern "C" void DoKnockAction(Actor* obj);  // 1407360d0
 extern "C" float DAT_1420aaef8;
 extern "C" float DAT_1420aae98;
 extern "C" float DAT_1420aaf10;
 extern "C" char sub_140687a40(long long*);
-extern "C" char sub_1406a03b0(long long*);
+extern "C" char Actor_IsImmobile(long long*);  // 1406a03b0
 extern "C" int  AIProcess_GetAnimAction(long long process);  // 1406f6470
 extern "C" void Actor_Stagger(long long*, float, char*);  // 14069fc00
 extern "C" long long* Actor_GetCharController(long long*);  // 140675310
@@ -643,7 +643,7 @@ extern "C" void bhkCharacterController_SetVelocityModifier(long long*, void*, fl
 extern "C" void AIProcess_ComputeLastTimeProcessed(long long);  // 1406e8370
 extern "C" bool bhkRagdollPenetrationUtil_Initialize(long long param_1, long long param_2, unsigned param_3);  // 14105e8f0
 extern "C" void Actor_SetHavokWeapon_c7cb0(long long*, unsigned);  // 1406c7cb0
-extern "C" void sub_1406b7c40(long long*, char*);
+extern "C" void IAnimationGraphManagerHolder_HasRagdoll(long long*, char*);  // 1406b7c40
 extern "C" void bhkWorld_SetMotion(long long, int, int, int, int);  // 14104cb90
 extern "C" void bhkUtilFunctions_SetLayer(NiAVObject*, int);  // 141053280
 extern "C" void NiAVObject_Update(long long, void*);  // 140ee0930
@@ -669,7 +669,7 @@ extern "C" unsigned int AIProcess_GetEndAlarmOnActor(char* a);  // 1406eb4e0
 extern "C" void AIProcess_SetEndAlarm(char* a, unsigned char b);  // 1406eb4f0
 extern "C" unsigned char AIProcess_QTalkingtoPC(char* a);  // 1406f5180
 extern "C" bool PlayerCharacter_IsSleepingorResting(char* a);  // 140741350
-extern "C" void sub_140741580(char* a);
+extern "C" void PlayerCharacter_InterruptSleep(char* a);  // 140741580
 extern "C" char* ProcessLists_GetCrimeinGlobalCrimeList_82700(char* self, int type, unsigned int id);  // 140782700
 extern "C" void CombatManager_StopCombatWithActor(char* self, TESObjectREFR* arg);  // 1408522a0
 extern "C" float DAT_1419216e4;
@@ -706,7 +706,7 @@ struct CSGuard {
 };
 
 }
-extern "C" void* sub_14068be20(TESObjectREFR* self);
+extern "C" void* Actor_GetBestFood(TESObjectREFR* self);  // 14068be20
 extern "C" void Actor_Eat(TESObjectREFR* self, char* ing, void* extra);  // 1406d5550
 namespace {
 // Struct_1406eb000_d: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -874,7 +874,7 @@ void AIProcess::AddToProcedureIndexRunning(Actor* arg /* src: GUESS (low) */, in
     int cur = this->GetCurrentPackage_140721f30() != nullptr ? this->GetRunOnceProcedureIndex() : this->currentPackage.currentProcedureIndex;  // src: GUESS (medium)
     if (cur < 0) this->SetProcedureIndexRunning(0);
     if (obj != 0) {
-        int lim = sub_140779d70(((Struct_1406e9b70_obj*)obj)->unkD8);  // src: GUESS (medium)
+        int lim = TESPackage_GetProcedureCountForType(((Struct_1406e9b70_obj*)obj)->unkD8);  // src: GUESS (medium)
         cur = this->GetCurrentPackage_140721f30() != nullptr ? this->GetRunOnceProcedureIndex() : this->currentPackage.currentProcedureIndex;
         if (cur >= lim) this->SetProcedureIndexRunning(lim - 1);
         int kind = ((Struct_1406e9b70_obj*)obj)->unkD8;  // src: GUESS (medium)
@@ -926,7 +926,7 @@ __forceinline Actor* AsActor(TESObjectREFR* reference) {
 
 // Is the target an actor, or an object that the actor carries?
 __forceinline bool IsActorOrCarried(Actor* actor, TESObjectREFR* target) {
-    return target && (AsActor(target) || sub_1402e8440(actor, target->formID));
+    return target && (AsActor(target) || TESObjectREFR_HasObjectId(actor, target->formID));
 }
 
 __forceinline bool IsAtLocation(TESPackage* package, Actor* actor) {
@@ -970,7 +970,7 @@ __forceinline void PutOrDrop(AIProcess* process, Actor* actor, TESPackage* packa
     auto* container = (TESObjectREFR*)package->packLoc->PackageLocation::GetLocReference();
     if (!container)
         container = other.object;
-    if (container && TESObjectREFR_GetCalcLevel_e8660((char*)container)) {
+    if (container && TESObjectREFR_GetContainer((char*)container)) {
         const int count = TESPackage_GetInitialTargetCount(package);
         Actor_PutItemInReference(actor, entry->object, extra, (char*)container, count, originalFormId);
         return;
@@ -1060,7 +1060,7 @@ void AIProcess::ProcessEscort_Low(Actor* actor) {
     TESPackage* current = currentPackage.package;
     const int count = current->packTarg ? current->GetInitialTargetCount() : 0;
 
-    if (!(wanted && AsActor(wanted)) && !sub_1402e8440(actor, wanted->formID) && !AIProcess_CheckIfHasObject_LowOrMiddleHigh(this, actor, count)) {
+    if (!(wanted && AsActor(wanted)) && !TESObjectREFR_HasObjectId(actor, wanted->formID) && !AIProcess_CheckIfHasObject_LowOrMiddleHigh(this, actor, count)) {
         this->AddToProcedureIndexRunning(actor, 1);
     } else if (IsAtLocation(currentPackage.package, actor)) {
         Actor* follower = AsActor(wanted);
@@ -1114,7 +1114,7 @@ void AIProcess::Destruct() {
     cur = (Struct_1406f00a0_cur*)*listHead;
   } else {
     do {
-      sub_14020c650(*(void**)*(long long*)&this->unk0B8.unk28);
+      BSModelDB_ReleaseEntry(*(void**)*(long long*)&this->unk0B8.unk28);
       *(long long*)&this->unk0B8.unk28 = *(long long*)&this->unk0B8.unk28 + 8;
       cur = (Struct_1406f00a0_cur*)*listHead;
       if ((unsigned long long)&cur->unk80 <= (unsigned long long)*(long long*)&this->unk0B8.unk28) {
@@ -1476,7 +1476,7 @@ void AIProcess::Update3DModel_Impl(long long* actor /* src: GUESS (medium) */) {
           ShadowSceneNode_RemoveObject(g_pMainShadowSceneNode, n, 1, 1);
           ShadowSceneNode_ProcessQueuedRemovals(g_pMainShadowSceneNode, 0);
         }
-        sub_14017fcd0(actor, 0, 0);
+        TESObjectREFR_TrySet3D(actor, 0, 0);
         ((Actor*)actor)->Load3D(0);
         if (ActorState_DoGetMoveModeBits((long long)(actor + 0x18), 0x400) != '\0')
           ActorState_DoSetMoveMode((ActorState*)(actor + 0x18), 0);
@@ -1496,7 +1496,7 @@ void AIProcess::Update3DModel_Impl(long long* actor /* src: GUESS (medium) */) {
             ((NiNode*)o)->DetachChild2((NiAVObject*)faceNode);
           }
           TESNPC* t = (TESNPC*)(((Struct_1406f6720_param_2_b*)actor)->unk40);  // src: GUESS (low) -- sub-object used by the shadow fix-up
-          if ((modeBits & 4) != 0) sub_1403c14a0(t);
+          if ((modeBits & 4) != 0) TESNPC_ClearHead(t);
           sub_14071fe60((long long)this);
           Struct_1406f6720_res* res = 0;  // src: GUESS (low) -- out-param filled by sub_1403c3b70
           TESNPC_InitHead(t, (long long**)&res, (unsigned long long)&this->high->faceGenGeomHandle.entry);
@@ -1986,7 +1986,7 @@ void AIProcess::KnockParalyze(Actor* obj) {
     else
       groupRec.a = ((TESObjectCELL*)*(void**)&obj->parentCell)->GetbhkWorld();
     groupRec.b = 0;
-    sub_1406b7e60((IAnimationGraphManagerHolder*)&(*(void**)((char*)(obj) + 0x38)), (Struct_140556020*)&groupRec);
+    IAnimationGraphManagerHolder_SetRagdollPhysicsWorld((IAnimationGraphManagerHolder*)&(*(void**)((char*)(obj) + 0x38)), (Struct_140556020*)&groupRec);
     TESObjectREFR_Get3D2(obj)->UpdateRigidConstraints(false, true, 1);
     obj->actorState1.lifeState = (obj->actorState1.lifeState & 0xf7ffffff) | 0x6000000;
     unsigned short collisionLayer = *(unsigned short*)((char*)obj->Actor::GetCollisionFilter((unsigned*)layerInfoBuf) + 2);  // src: GUESS (low) layer id from info record
@@ -1995,9 +1995,9 @@ void AIProcess::KnockParalyze(Actor* obj) {
     sub_140734b90((IAnimationGraphManagerHolder*)&(*(void**)((char*)(obj) + 0x38)), lockedItemArg);
     TESObjectREFR_Get3D2(obj)->UpdateRigidConstraints(true, true, 1);
     visitArg[0] = 0;
-    sub_1406b8190(&(*(void**)((char*)(obj) + 0x38)), visitArg);
+    IAnimationGraphManagerHolder_InitRagdoll(&(*(void**)((char*)(obj) + 0x38)), visitArg);
     ownedRefArg[0] = 0;
-    sub_1406b7d50(&(*(void**)((char*)(obj) + 0x38)), ownedRefArg);
+    IAnimationGraphManagerHolder_UpdateRagdollConstraints(&(*(void**)((char*)(obj) + 0x38)), ownedRefArg);
     ((IAnimationGraphManagerHolder*)&(*(void**)((char*)(obj) + 0x38)))->SetGraphVariableInt(((char*)FixedStrings_GetSingleton()) + 0x590, 1);
     DoKnockAction(obj);
   }
@@ -2022,7 +2022,7 @@ void AIProcess::KnockExplosion(long long* ref /* src: GUESS (medium) */, float* 
   if (sub_140687a40(ref) == 0) {
     if (ref[0x3f] != 0 && (*(unsigned*)(ref[0x3f] + 0x108) >> 0x16 & 1) != 0 &&
         ((char(*)(long long*, int))(*(void**)(*(char**)ref + 0x4c8)))(ref, 1) == 0 &&
-        sub_1406a03b0(ref) == 0) {
+        Actor_IsImmobile(ref) == 0) {
       if (ref[0x1f] != 0 && AIProcess_GetAnimAction(ref[0x1f]) == 9) return;  // retail passes it in rcx (Hex-Rays dropped the argument, 2026-11-11)
       Actor_Stagger(ref, magnitude, 0);
     }
@@ -2063,7 +2063,7 @@ void AIProcess::KnockExplosion(long long* ref /* src: GUESS (medium) */, float* 
   }
   Actor_SetHavokWeapon_c7cb0(ref, 0xffffffff);
   local_res8[0] = 0;
-  sub_1406b7c40(ref + 7, local_res8);
+  IAnimationGraphManagerHolder_HasRagdoll(ref + 7, local_res8);
   // ONE 0x10 object {lookupRef; flag dword lookupFlag @+8} (retail rsp0-0x58): sub_1406b7e60 -> sub_140556020 reads +8
   struct { long long a; unsigned b; } o58;
   long long& lookupRef = o58.a;
@@ -2076,9 +2076,9 @@ void AIProcess::KnockExplosion(long long* ref /* src: GUESS (medium) */, float* 
     bhkUtilFunctions::SetLayer(node, 0x20);
     lookupRef = (ref[0xc] == 0) ? 0 : (long long)((TESObjectCELL*)ref[0xc])->GetbhkWorld();
     lookupFlag = lookupFlag & 0xffffff00;
-    sub_1406b7e60((IAnimationGraphManagerHolder*)(ref + 7), (Struct_140556020*)&o58.a);
+    IAnimationGraphManagerHolder_SetRagdollPhysicsWorld((IAnimationGraphManagerHolder*)(ref + 7), (Struct_140556020*)&o58.a);
     unsigned char stateFlag = 0;
-    sub_1406b7d50((void**)(ref + 7), &stateFlag);
+    IAnimationGraphManagerHolder_UpdateRagdollConstraints((void**)(ref + 7), &stateFlag);
     unsigned char animFlag = 0;
     sub_140734b90((IAnimationGraphManagerHolder*)(ref + 7), &animFlag);
     FixedStrings* strings = FixedStrings_GetSingleton();  // src: GUESS (medium) -- FixedStrings singleton
@@ -2208,7 +2208,7 @@ void AIProcess::ProcessPursue_MiddleHigh(Actor* subject /* src: GUESS (medium) *
         if ((char*)targetActor == ((char*)g_pPlayer) &&
             PlayerCharacter_IsSleepingorResting((char*)g_pPlayer) &&
             (g_pPlayer->playerFlags.escaping & 2) == 0) {
-            sub_140741580((char*)g_pPlayer);
+            PlayerCharacter_InterruptSleep((char*)g_pPlayer);
             return;
         }
 
@@ -2261,7 +2261,7 @@ void AIProcess::ProcessPursue_MiddleHigh(Actor* subject /* src: GUESS (medium) *
 // sub_140731ec0: look up entry via sub_14068be20; if found, run sub_1406d5550 and sub_1406e9b70(self,arg,1); returns 0.
 char AIProcess::ProcessEatOneHour_MiddleHigh(Actor* key /* src: GUESS (medium) */) {
     SKD_FN(140731ec0);
-  Struct_140464650* entry = (Struct_140464650*)sub_14068be20(key);  // src: GUESS (medium)
+  Struct_140464650* entry = (Struct_140464650*)Actor_GetBestFood(key);  // src: GUESS (medium)
   if (entry) {
     Struct_14072c6b0* data = entry->unk08;  // src: GUESS (low)
     ExtraDataList* extra = 0;  // src: GUESS (low)

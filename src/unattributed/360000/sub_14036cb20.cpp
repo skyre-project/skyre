@@ -1,4 +1,4 @@
-// name: BSTArray_AddAndInitElement  // src: GUESS (confidence: low) (calls ReserveSlot with 0x28 stride, then initializes the slot at data+idx*0x28 via sub_1401482b0)
+// name: AddEffectToArray  // src: GUESS (confidence: medium) (adds an Effect built from setting, magnitude and duration to the array; the potion making command fills its list so)
 // Finds an element index via the BST array allocator and forwards the slot to sub_1401482b0.
 #include "types/EffectSetting.h"
 #include "types/_nested.h"

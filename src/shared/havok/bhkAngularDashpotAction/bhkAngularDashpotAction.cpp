@@ -113,7 +113,7 @@ typedef uint64_t u64;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" float DAT_1419ba810[4];
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void sub_1410ede20(bhkRefObject* ref /* src: GUESS (medium) */, void* extents /* src: GUESS (medium) */);
+extern "C" void bhkBinaryAction_CopyCinfo(bhkRefObject* ref /* src: GUESS (medium) */, void* extents /* src: GUESS (medium) */);  // 1410ede20
 namespace {
 struct TagScope {
     unsigned old;
@@ -234,7 +234,7 @@ bhkSerializable* bhkAngularDashpotAction::GetOrCreateParameters(bool* outCreated
         paramBlock->unk2C = kVec4_0_0_0_1_copy3[3];
         *(void**)&this->serializable = paramBlock;
         if (this->referencedObject != nullptr) {
-            sub_1410ede20(this, paramBlock);
+            bhkBinaryAction_CopyCinfo(this, paramBlock);
             Struct_1410bca60_obj* obj = (Struct_1410bca60_obj*)this->referencedObject;  // src: GUESS (low)
             paramBlock->unk34 = obj ? obj->unk54 : 0.0f;
             Struct_1410bca60_obj2* obj2 = (Struct_1410bca60_obj2*)this->referencedObject;  // src: GUESS (low)

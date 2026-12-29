@@ -24,6 +24,7 @@ struct ArrHdr {
 };
 }
 
+// sub_140e37760  name: GArrayDataBase::Reserve  // src: GUESS (confidence: medium) (rounds capacity up to four, then reallocates, allocates or frees the 8 byte element buffer)
 extern "C" void sub_140e37760(Opaque_140e37760_arr* arr /* src: GUESS (medium) */, Opaque_140e37760_reserved* reserved /* src: GUESS (low) */, u64 newCount /* src: GUESS (medium) */) {
     ArrHdr* hdr = (ArrHdr*)arr;  // src: GUESS (medium)
     Opaque_140e37760_oldData* oldData = (Opaque_140e37760_oldData*)hdr->data;  // src: GUESS (medium)

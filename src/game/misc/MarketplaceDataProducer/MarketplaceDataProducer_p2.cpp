@@ -10,10 +10,10 @@ extern "C" void RefCountImpl_AddRef(void* a);  // 140cf31e0
 extern "C" void SetGlobal_a7770(unsigned long long a);  // 1405a7770
 extern "C" void sub_140586960(void* a);
 extern "C" void TextureCreator_StartImageCreationThread(void* a, void* b);  // 14059b640
-extern "C" void sub_1405966f0(void* a);
+extern "C" void ModManager_InitDownload(void* a);  // 1405966f0
 extern "C" void sub_140582820();
 extern "C" char DAT_1432049c0[];
-extern "C" void sub_140596750(MarketplaceDataProducer* self /* src: GUESS (high) */);
+extern "C" void ModManager_ShutdownDownloads(MarketplaceDataProducer* self /* src: GUESS (high) */);  // 140596750
 extern "C" void sub_1405a7780();
 extern "C" void BSTreeClear_Thunk();  // 140586990
 extern "C" void MarketplaceDataProducer_Shutdown();  // 14059b760
@@ -39,7 +39,7 @@ void MarketplaceDataProducer::SetDataRef(unsigned long long* newRef /* src: GUES
     TextureCreator_StartImageCreationThread((void*)this->unk08, &refCopy);
     sub_140586960(this);
     SetGlobal_a7770(this->unk08);
-    sub_1405966f0((void*)this->unk08);
+    ModManager_InitDownload((void*)this->unk08);
     sub_140585ec0((void*)this->unk08);
     sub_140582820();
     // Drop the extra reference taken above.
@@ -51,7 +51,7 @@ void MarketplaceDataProducer::SetDataRef(unsigned long long* newRef /* src: GUES
 // sub_140590ff0: runs the teardown call chain, releases the pointer at +0x10 if non-null, then clears it.
 void MarketplaceDataProducer::Destruct_140590ff0() {
     SKD_FN(140590ff0);
-    sub_140596750(this);
+    ModManager_ShutdownDownloads(this);
     sub_1405a7780();
     BSTreeClear_Thunk();
     MarketplaceDataProducer_Shutdown();

@@ -6,7 +6,7 @@
 
 extern "C" char DAT_141a991c8[];
 extern "C" void ComputeAABBFromPoints(void*, int, void*);  // 140aa7bb0
-extern "C" void sub_14113bf30(void*, void*, void*);
+extern "C" void hkAabbTreeQueryUtils_queryAabb(void*, void*, void*);  // 14113bf30
 
 namespace {
 struct Visitor {
@@ -25,6 +25,6 @@ extern "C" unsigned sub_14114e080(hkgpMesh* a1, __m128* a /* name src: FO4_PDB *
     v.vt = hkgpMeshInternals_TriangleOverlap_vftable;
     v.n = 0;
     ComputeAABBFromPoints(tri, 3, aabb);
-    sub_14113bf30(&a1->unk50, aabb, &v);
+    hkAabbTreeQueryUtils_queryAabb(&a1->unk50, aabb, &v);
     return v.n;
 }

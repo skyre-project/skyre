@@ -34,10 +34,10 @@ struct Struct_1411773d0_table {
 static_assert(sizeof(Struct_1411773d0_table) == 0x130, "Struct_1411773d0_table layout");
 }
 extern "C" bool ReturnTrue_76d20(void*, void*);  // 141176d20
-extern "C" void* sub_141177190();
+extern "C" void* ScaleformFile_GetDefaultFile();  // 141177190
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" void sub_141177120(void*, void*, unsigned int);
+extern "C" void BSResource_EntryQueue_Push_77120(void*, void*, unsigned int);  // 141177120
 extern "C" char DAT_1420d3070[];
 
 extern "C" void sub_1411773d0(Struct_1411773d0_table* table /* src: GUESS (medium) */, Struct_1411760b0* entry /* src: GUESS (medium) */, int depth /* src: GUESS (low) */) {
@@ -67,11 +67,11 @@ extern "C" void sub_1411773d0(Struct_1411773d0_table* table /* src: GUESS (mediu
         table->unk5C = 0;  // release table lock
         if (state && (state != 3 || _InterlockedCompareExchange((volatile long*)&entry->unk0C, 0x70000000, 0x40000000) != 0x40000000)) {
         LABEL_23:
-            sub_141177120(&table->unk128, entry, depth + 1);
+            BSResource_EntryQueue_Push_77120(&table->unk128, entry, depth + 1);
         } else {
             Struct_1411773d0_owned* owned = (Struct_1411773d0_owned*)entry->unk28;  // src: GUESS (medium)
             entry->unk28 = 0;
-            if (owned != sub_141177190() && owned) {
+            if (owned != ScaleformFile_GetDefaultFile() && owned) {
                 BSFixedString_Release(&owned->unk08);
                 operator_delete_sized(owned, 0x10);
             }

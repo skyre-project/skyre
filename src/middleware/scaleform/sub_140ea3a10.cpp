@@ -1,4 +1,4 @@
-// name: scePad_FinishOutputReport  // src: GUESS (confidence: low) (writes the output report of a controller and gives it to the write queue)
+// name: scePad_FinishOutputReport  // src: GUESS (confidence: medium) (completion callback of queued output reports: clears the sent one and queues the waiting one)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ea3a10: resets a 0x20-byte slot pair on a looked-up record and dispatches the free list via sub_140ea67c0.
 #include "skd_ints.h"

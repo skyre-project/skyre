@@ -307,8 +307,8 @@ extern "C" void* BSScript_ObjectTypeInfo_GetProperty(void* a1, void* a2, void** 
 extern "C" char BSScript_ObjectTypeInfo_GetStaticFunction(char* a1, void** a2, void** a3, char a4);  // 141492470
 extern "C" __int64 BSScript_ObjectTypeInfo_GetStateFunction(char* a1, __int64* a2, __int64* a3, __int64* a4, char a5);  // 1414928d0
 extern "C" __int64 BSScript_ObjectTypeInfo_GetVariableHash(char* a1, char* a2, bool a3);  // 141492bd0
-extern "C" void** sub_141496410(void** dst, void** src);
-extern "C" void sub_1414a1360(char* a1);
+extern "C" void** BSTSmartPointer_assign_96410(void** dst, void** src);  // 141496410
+extern "C" void BSTScatterTableBase_dtor_a1360(char* a1);  // 1414a1360
 extern "C" bool BSScript_AreFunctionsIdenticalForStack(void* a1, void* a2);  // 1414a1660
 extern "C" unsigned int BSScript_ByteCode_PackedInstructionStream_GetOffsetForInstructionNumber(void* a1, unsigned int a2);  // 1414a3270
 extern "C" bool BSScript_Internal_ReadableStringTable_ReadString(CompiledScriptStringTable* strtab, void* store, void* out);  // 1414aaa10
@@ -377,7 +377,7 @@ struct ScrapMap {
         data = nullptr;
     }
     __forceinline ~ScrapMap() {
-        sub_1414a1360((char*)&pad4 + 4);
+        BSTScatterTableBase_dtor_a1360((char*)&pad4 + 4);
     }
 };
 #pragma pack(pop)
@@ -1129,7 +1129,7 @@ after_type:
                 ((void (*)(void*, char*, long long))(*(BSScript__IVirtualMachine_vtbl**)logger)->PostErrorToLogger_3)(logger, buf, 2);
                 frame->instructionsValid = 0;
                 Opaque_14149d500_zero* zero = nullptr;
-                sub_141496410((void**)slotFn, (void**)&zero);
+                BSTSmartPointer_assign_96410((void**)slotFn, (void**)&zero);
             } else {
                 char buf[1024];
                 crt_sprintf_s_18990(

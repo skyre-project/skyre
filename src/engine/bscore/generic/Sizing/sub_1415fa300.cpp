@@ -17,12 +17,12 @@ struct Struct_1415fa300_out {
 };
 static_assert(sizeof(Struct_1415fa300_out) == 0x10, "Struct_1415fa300_out layout");
 }
-extern "C" float sub_1415fa350(Struct_1415f9d60* a1, void* a2, void* a3, void* a4);
-extern "C" float sub_1415fa3e0(Struct_1415f9d60* a1);
+extern "C" float Sizing_GetItemHeight(Struct_1415f9d60* a1, void* a2, void* a3, void* a4);  // 1415fa350
+extern "C" float Sizing_GetItemWidth(Struct_1415f9d60* a1);  // 1415fa3e0
 
 extern "C" void* sub_1415fa300(Struct_1415f9d60* arg1 /* src: GUESS (low) */, Struct_1415fa300_out* out /* src: GUESS (medium) */, Opaque_1415fa300_arg3* arg3 /* src: GUESS (low) */, Opaque_1415fa300_arg4* arg4 /* src: GUESS (low) */) {
-    float firstValue = sub_1415fa350(arg1, out, arg3, arg4);  // src: GUESS (low)
-    float secondValue = sub_1415fa3e0(arg1);  // src: GUESS (low)
+    float firstValue = Sizing_GetItemHeight(arg1, out, arg3, arg4);  // src: GUESS (low)
+    float secondValue = Sizing_GetItemWidth(arg1);  // src: GUESS (low)
     // out is cleared first, then the two results land at +0xC and +0x8
     out->unk00 = 0;
     out->unk0C = firstValue;

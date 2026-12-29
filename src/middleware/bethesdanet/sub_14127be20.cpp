@@ -53,7 +53,7 @@ extern "C" char* BSPlatform_ContentId_GetText(char* a);  // 14125b070
 extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(int* rec);  // 14125b1d0
 extern "C" void FixedString_Assign_OrWarn_70690(char* a1, char* a2);  // 141270690
 extern "C" long long bnet_FixedVector_push_back_74a60(long long* a1, long long* a2);  // 141274a60
-extern "C" void sub_141281300(void* a1);
+extern "C" void bnet_Mods_SearchParams_ctor(void* a1);  // 141281300
 extern "C" void bnet_SearchParams_dtor(void* a1);  // 141282420
 extern "C" char* bnet_Optional_value_84170(char* a1);  // 141284170
 extern "C" void DestroyObject_84e20(void*** a);  // 141284e20
@@ -113,7 +113,7 @@ struct ReqData {
     long long f360[109];
 
     __forceinline ReqData() {
-        sub_141281300(this);
+        bnet_Mods_SearchParams_ctor(this);
     }
     __forceinline ~ReqData() {
         bnet_SearchParams_dtor(this);

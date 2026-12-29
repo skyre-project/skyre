@@ -55,7 +55,7 @@ struct BSAudioManager {
     SKD_METHOD long long StopAllSounds(long long unusedArg /* src: GUESS (low) */); // sub_140cd14b0
     SKD_METHOD bool GetSoundHandle(int* out /* src: GUESS (high) */, void* obj__p, unsigned flags /* src: GUESS (medium) */); // sub_140ccb320
     SKD_METHOD void ComposeMessage(int kind /* src: GUESS (medium) */, int valueA /* src: GUESS (low) */, int valueB /* src: GUESS (low) */, void* payload /* src: GUESS (low) */, NiAVObject** payloadRef /* src: COMMONLIB (NiPointer<NiAVObject> a_spData, passed by address) */, int* vec /* src: GUESS (medium) */); // sub_140ccd1a0
-    SKD_METHOD void SendRefreshMessage();               // sub_140cd0db0
+    SKD_METHOD void RefreshAllSounds();               // sub_140cd0db0
     SKD_METHOD void PrecacheDescriptor(void** src, unsigned mask); // sub_140ccd400
     SKD_METHOD void RemoveObjectOutputOverride(uint64_t key); // sub_140ccb690
     SKD_METHOD void PostSoundMessage(int id /* src: GUESS (high) */); // sub_140ccb7e0
@@ -74,7 +74,7 @@ struct BSAudioManager {
     SKD_METHOD void SetSoundPlaybackRange(int soundId /* src: GUESS (low) */, float startSec /* src: GUESS (low) */, float endSec /* src: GUESS (low) */); // sub_140ccc330
     SKD_METHOD unsigned long SetAttenuationCurve(int id /* src: GUESS (low) */, unsigned short p3 /* src: GUESS (low) */, unsigned short p4 /* src: GUESS (low) */, unsigned short p5 /* src: GUESS (low) */, unsigned short p6 /* src: GUESS (low) */, unsigned short p7 /* src: GUESS (low) */); // sub_140ccc3d0
     SKD_METHOD bool IsValid(unsigned key /* src: GUESS (medium) */);       // sub_140ccc5c0
-    SKD_METHOD void PostMessage_0x1A(unsigned payload /* src: GUESS (low) */); // sub_140ccc670
+    SKD_METHOD void ReleaseSound(unsigned payload /* src: GUESS (low) */); // sub_140ccc670
     SKD_METHOD void ComposeMessageThunk(int payloadA /* src: GUESS (low) */, void* payload /* src: GUESS (medium) */, int payloadB /* src: GUESS (low) */); // sub_140ccc710
     SKD_METHOD void SetObjectToFollow(int id /* src: GUESS (medium) */, void* obj__p);        // sub_140ccc760
     SKD_METHOD void FollowedObjectSwap(BSFadeNode* payload /* src: GUESS (medium) */, void* handle__p);     // sub_140ccc880
@@ -122,7 +122,7 @@ struct BSAudioManager {
     static SKD_METHOD void Shutdown_140cca730();        // sub_140cca730
     static SKD_METHOD void* GetSingleton();             // sub_140cd3540
     static SKD_METHOD void ShutdownGlobalEntries();     // sub_1405232d0
-    SKD_METHOD unsigned int ProcessWithRecursiveLock(BSFadeNode* inA /* src: GUESS (low) */, long long inB /* src: GUESS (low) */); // sub_140ccb5f0
+    SKD_METHOD unsigned int SetObjectOutputOverride(BSFadeNode* inA /* src: GUESS (low) */, long long inB /* src: GUESS (low) */); // sub_140ccb5f0
     SKD_METHOD void QueueKind6Message(int messageArg /* src: GUESS (low) */); // sub_140ccb900
     SKD_METHOD void SetStaticAttenuation_140ccc2e0(int value /* src: GUESS (low) */, unsigned short id /* src: GUESS (low) */); // sub_140ccc2e0
     SKD_METHOD void SendMessage_140ccca50(int messageArg /* src: GUESS (low) */); // sub_140ccca50

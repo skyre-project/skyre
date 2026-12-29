@@ -12,7 +12,7 @@ extern "C" void ContentMenu_ShowEULA(char* self, int v);  // 140572190
 extern "C" void BNetLogin_Start(void* f, char* self);  // 14060f560
 extern "C" void ContentMenu_OnLoginSuccess(char* self);  // 1405738d0
 extern "C" void ContentMenu_OnLoginError(char* self, unsigned int v);  // 1405727a0
-extern "C" char sub_140992430(unsigned int v);
+extern "C" char IsLoginError(unsigned int v);  // 140992430
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 
 extern "C" void sub_140574600(char* a1, unsigned int** eventData /* src: GUESS (medium) */, unsigned char* out /* src: GUESS (medium) */) {
@@ -34,7 +34,7 @@ extern "C" void sub_140574600(char* a1, unsigned int** eventData /* src: GUESS (
             if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)g_pBSPlatform_BSBethesdaPlatform)) {
                 *out = 0;
                 ContentMenu_OnLoginSuccess(a1);
-            } else if (sub_140992430(v)) {
+            } else if (IsLoginError(v)) {
                 (*(void (**)(char*, unsigned int, unsigned int))(*(char**)a1))(a1, v, **eventData);
             } else {
                 ContentMenu_OnLoginError(a1, v);

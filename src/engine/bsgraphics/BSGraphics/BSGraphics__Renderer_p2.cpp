@@ -15,10 +15,10 @@
 #include <intrin.h>
 #include "skd_ints.h"
 #include "types/Struct_14100f570.h"
-extern "C" long long BSGraphics_CreateSwapChainRenderTarget(unsigned int a1);
-extern "C" void BSGraphics_State_ResetCachedState(void* a1);
-extern "C" unsigned int BSGraphics_State_GetCurrentDepthStencilWord(char* a);
-extern "C" unsigned int sub_141015520(char* a);
+extern "C" long long BSGraphics_CreateSwapChainRenderTarget(unsigned int a1);  // 141012480
+extern "C" void BSGraphics_State_ResetCachedState(void* a1);  // 1410149f0
+extern "C" unsigned int BSGraphics_State_GetCurrentDepthStencilWord(char* a);  // 1410154e0
+extern "C" unsigned int BSGraphics_RenderTargetManager_GetDepthStencilHeight(char* a);  // 141015520
 extern "C" unsigned int sub_141015570(char* a);
 extern "C" unsigned int sub_141015590(char* a);
 extern "C" unsigned int DAT_1420cfc00;
@@ -145,7 +145,7 @@ __forceinline void SetViewport() {
     char* const state = BSGraphics_gRenderTargetManager;
     const bool hasOwnTarget = g_BSGraphics_Renderer_SetRenderTarget_index != -1;
     const float width = (float)(hasOwnTarget ? sub_141015570(state) : BSGraphics_State_GetCurrentDepthStencilWord(state));
-    const float height = (float)(hasOwnTarget ? sub_141015590(state) : sub_141015520(state));
+    const float height = (float)(hasOwnTarget ? sub_141015590(state) : BSGraphics_RenderTargetManager_GetDepthStencilHeight(state));
     g_BSGraphics_RenderLocalMap_pStateCache |= kViewportIsDirty;
     g_BSGraphics_Renderer_float = left * width;
     g_BSGraphics_Renderer_float_2 = (1.0f - top) * height;
@@ -197,7 +197,7 @@ extern "C" void* DAT_1433301c0;
 extern "C" void* DAT_1433301c8;
 extern "C" uint8_t DAT_1433301f8[];
 extern "C" float DAT_141b5be28;
-extern "C" unsigned short FloatToHalf(float f);
+extern "C" unsigned short FloatToHalf(float f);  // 141015320
 namespace {
 // Struct_14102b120_DAT_143330188: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14102b120_DAT_143330188 {
@@ -255,8 +255,8 @@ static_assert(sizeof(Struct_14100bac0_owner) == 0x50, "Struct_14100bac0_owner la
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
-extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140cde250
 namespace {
 struct TagScope {
@@ -322,7 +322,7 @@ static_assert(sizeof(Struct_14100e6d0_manager) == 0x8, "Struct_14100e6d0_manager
 }
 // Opaque_14100e6d0_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14100e6d0_result;
-extern "C" __int64 BSGraphics_SaveD3D11TextureToFile(void* obj, void* a3, unsigned a4);
+extern "C" __int64 BSGraphics_SaveD3D11TextureToFile(void* obj, void* a3, unsigned a4);  // 141012f80
 extern "C" void* DAT_143330198;
 extern "C" char desc_141a74388[];
 // Opaque_14100f660_self: an object the code only passes on; src: SHAPE (class not known)

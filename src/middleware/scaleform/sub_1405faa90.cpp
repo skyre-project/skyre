@@ -96,8 +96,8 @@ struct alignas(16) P16 {
 }
 
 extern "C" void BSStringRecord_InitEmpty(int* out);  // 1405fbe40
-extern "C" bool sub_1405f7950(char* a1, long long a2, unsigned int* a3);
-extern "C" void sub_1405f7ea0(char* self, void* sp);
+extern "C" bool BNETRequestList_Take(char* a1, long long a2, unsigned int* a3);  // 1405f7950
+extern "C" void BNETRequester_QueueResponse(char* self, void* sp);  // 1405f7ea0
 extern "C" void BNETRequester_CreateImageRequestResponse(void* out, int* id, const char** name, int* a1, void* p, void* q);  // 1405fb510
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
@@ -132,7 +132,7 @@ extern "C" long long sub_1405faa90(int a1, void* a2, Struct_1405faa90_a3* buffer
     const char* v22;
     recordText[2] = (void*)(intptr_t)-2;
     BSStringRecord_InitEmpty(&v25);
-    if (sub_1405f7950(g_pRequester + 8, (long long)a2, (unsigned int*)&v25)) {
+    if (BNETRequestList_Take(g_pRequester + 8, (long long)a2, (unsigned int*)&v25)) {
         v21.a = 0;
         v21.b = 0;
         Struct_1405faa90_v8* unk08 = (Struct_1405faa90_v8*)bufferPtr->unk08;
@@ -163,7 +163,7 @@ extern "C" long long sub_1405faa90(int a1, void* a2, Struct_1405faa90_a3* buffer
             controlBlock = (Struct_1405faa90_v14*)v20.b;
         }
         v23 = v20;
-        sub_1405f7ea0((char*)&requester->unk48, &v23);
+        BNETRequester_QueueResponse((char*)&requester->unk48, &v23);
         if (controlBlock) {
             if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
                 Struct_1405faa90_v15* releasedResponse = (Struct_1405faa90_v15*)v20.b;

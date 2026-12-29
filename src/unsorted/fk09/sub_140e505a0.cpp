@@ -169,7 +169,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GRefCountNTSImpl_Release(RefCountObj* self);  // 140cf3270
 extern "C" uint64_t* GFxValue_ctor_fcc30(uint64_t* a1, uint64_t a2);  // 140cfcc30
 extern "C" void GFxTextFormat_dtor(char* self);  // 140d403b0
-extern "C" void sub_140d4fb80(int* self);
+extern "C" void GFxFontHandle_Release(int* self);  // 140d4fb80
 extern "C" unsigned* GFxTextAllocator_AllocateTextFormat(char* param_1, int* param_2);  // 140dfe290
 extern "C" void* GParagraph_ctor(void* self, void* p2);  // 140e3b590
 extern "C" void GFxTextParagraph_AppendTermNull(u64* self, void* p2, long long p3);  // 140e3ca90
@@ -285,7 +285,7 @@ extern "C" void* sub_140e505a0(Struct_140e505a0_a1* self, BSTask* task) {
     self->unkCC = 0x1F;
 
     if (oldState) {
-        sub_140d4fb80(oldState);
+        GFxFontHandle_Release(oldState);
     }
     if (fmt.v23) {
         GRefCountNTSImpl_Release(fmt.v23);

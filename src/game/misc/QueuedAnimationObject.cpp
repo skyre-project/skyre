@@ -14,7 +14,7 @@ struct TESModelDB__TESQueuedHandles;
 extern "C" char DAT_1417ef3e0[];
 extern "C" char DAT_1417ef490[];
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" void sub_1401d1790(TESModelDB__TESQueuedHandles* self, TESModel* obj, void* x);
+extern "C" void TESModelDB_TESQueuedHandles_AddRequest(TESModelDB__TESQueuedHandles* self, TESModel* obj, void* x);  // 1401d1790
 extern "C" void TESModel_QueueChildData(TESModel* a, void* b, int c);  // 1401eb580
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1417e2dc8[];
@@ -55,7 +55,7 @@ void QueuedAnimationObject::UpdateTimestamp() {
     callArgs[0] = 0;
     callArgs[1] = 3;
     callArgs[2] = 0x1010001;
-    sub_1401d1790(this, queuedTarget, callArgs);  // src: GUESS (low) attach call
+    TESModelDB_TESQueuedHandles_AddRequest(this, queuedTarget, callArgs);  // src: GUESS (low) attach call
     if (prevTimestamp < this->unk80)  // only advance the stored timestamp when unk80 moved forward
         this->baseModelIndex = prevTimestamp;
 }

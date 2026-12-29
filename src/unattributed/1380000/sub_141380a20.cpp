@@ -12,7 +12,7 @@ extern "C" ModEvent* sub_141380a20(ModEvent* self, const ServerEvent* event) {
     self->unk18 = event->unk010;
     self->unk20 = event->unk018;
     Construct(&self->text, event->text.Get());
-    sub_1412869a0(&self->time, &event->time);
+    ModTime_ctor(&self->time, &event->time);
     SetEmpty(&self->names);
     self->unk68 = event->unk110;
     self->unk70 = event->unk118;

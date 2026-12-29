@@ -1,4 +1,4 @@
-// name: GASAsBroadcaster::RemoveListener  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.762, 2 matched callees agree; declared bool GASAsBroadcaster::RemoveListener(GASEnvironment *,GASObjectInterface *,GASObjectInterface *))
+// name: GASAsBroadcaster::RemoveListener  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.762, 2 matched callees agree; declared bool GASAsBroadcaster::RegisterSink(GASEnvironment *,GASObjectInterface *,GASObjectInterface *))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140db9bc0: vcall-guarded node lookup at a1+0xf0, refcount adjust, list unlink, release.
 #include "types/GASObjectInterface.h"

@@ -1,4 +1,4 @@
-// name: MessageBoxMenu::OpenSteamStoreAndSetCallback  // src: GUESS (confidence: low) (opens Steam overlay or steam:/ store URL, then swaps std::function into owner+8)
+// name: Upsell::OpenStorePage  // src: GUESS (confidence: medium) (opens the store page in the Steam overlay or by a steam: address and keeps the callback)
 // sub_140611c50: open Steam store overlay/URL and move std::function callback from a2 to a1+8
 #include "types/MemoryManager.h"
 #include <windows.h>

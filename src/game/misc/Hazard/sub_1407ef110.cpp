@@ -58,7 +58,7 @@ static_assert(sizeof(Struct_1407ef110_q) == 0x40, "Struct_1407ef110_q layout");
 }
 #define F_(T, p, o) (*(T*)((char*)(p) + (o)))
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
-extern "C" bool sub_1405c8c10(void*, void*);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_c8c10(void*, void*);  // 1405c8c10
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" float DAT_1420a87b0;
 extern "C" float DAT_1420ab9f0;
@@ -83,7 +83,7 @@ struct LockGuard {
 };
 struct Ref {
     char* p;
-    __forceinline Ref(void* src) : p(0) { sub_1405c8c10(src, &p); }
+    __forceinline Ref(void* src) : p(0) { BSPointerHandleManagerInterface_GetSmartPointer_c8c10(src, &p); }
     __forceinline ~Ref() {
         if (p) {
             char* o = p + 0x20;

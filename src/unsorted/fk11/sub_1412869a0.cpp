@@ -1,4 +1,4 @@
-// name: InitTimeRecord  // src: GUESS (confidence: low) (fills a 24-byte record from a source; rounds an int64 to whole 10^7 100ns FILETIME-style units; clas)
+// name: ModTime::ModTime  // src: GUESS (confidence: medium) (makes the record's time from the server's time, with optional parts and ticks rounded to seconds)
 // sub_1412869a0: initializes a 24-byte time/state record from a source struct
 #include <stdint.h>
 

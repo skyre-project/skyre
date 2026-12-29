@@ -1,4 +1,4 @@
-// name: SkyrimScript_ResolveHandleToValue  // src: GUESS (confidence: low) (resolves key via context vtable, binds object into rec, then assigns Variant/Value to result)
+// name: SkyrimScript::PackLocation  // src: GUESS (confidence: medium) (makes a script variable for form type 0x68, finding or creating the bound object; story events pass QLocation results)
 // sub_1409d1ed0: resolve a handle for key a2 through context a3, build result into a1, release temporaries.
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/MemoryManager.h"

@@ -1,4 +1,4 @@
-// name: ResolveGlobalNameListIntoVector  // src: GUESS (confidence: low) (walks global 16-byte entry array, resolves each string via sub_1415e2970, appends non-null results t)
+// name: GetSortedSearchResults  // src: GUESS (confidence: medium) (resolves the stored result ids to marketplace items, then sorts by criteria and order; SearchResultsPage::ShowSearch shows them)
 // sub_1415c2260: resolves entries in global array DAT_14369ad70 into vector a3 and tail-calls sub_1415e4c80
 #include "types/MemoryManager.h"
 #include <stdint.h>
@@ -28,8 +28,8 @@ extern "C" char* DAT_14369ad78;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void* VectorPtr_EmplaceReallocate(void* v, void* where, void* val);  // 140117b60
-extern "C" unsigned long long sub_1415e2970(const void* name);
-extern "C" __int64 sub_1415e4c80(unsigned int a1, unsigned int a2, Vec3* a3);
+extern "C" unsigned long long FindMarketplaceItem(const void* name);  // 1415e2970
+extern "C" __int64 SortContentList(unsigned int a1, unsigned int a2, Vec3* a3);  // 1415e4c80
 
 __forceinline BSStr::BSStr(const char* src) : data(nullptr), lenAndCap(0) {
     BSString_Set_0d710(this, src, 0);
@@ -60,7 +60,7 @@ extern "C" __int64 sub_1415c2260(unsigned int argA /* src: GUESS (low) */, unsig
             unsigned long long resolved;  // src: GUESS (medium)
             {
                 BSStr str(src);
-                resolved = sub_1415e2970(&str.data);
+                resolved = FindMarketplaceItem(&str.data);
             }
             void* value = (void*)resolved;  // src: GUESS (medium)
             if (value) {
@@ -77,5 +77,5 @@ extern "C" __int64 sub_1415c2260(unsigned int argA /* src: GUESS (low) */, unsig
             entries = g_MenuGlobals_FreeStaticBuffer_vector;
         } while (entryIndex < (uint64_t)((g_ClearStaticPointerRange_ptr - entries) >> 4));
     }
-    return sub_1415e4c80(argA, argB, out);
+    return SortContentList(argA, argB, out);
 }

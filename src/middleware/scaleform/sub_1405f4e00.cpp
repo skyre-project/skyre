@@ -4,11 +4,11 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_1419000d8[];  // vtable of the callback
-extern "C" void sub_1405fa6f0(int id, void* key, void* context);
+extern "C" void BNETRequester_OnRequestDone_fa6f0(int id, void* key, void* context);  // 1405fa6f0
 
 extern "C" long long sub_1405f4e00(bethesda::Requester* self, unsigned requestId, const void* context, const void* argument, const bethesda::PlatformRequest* request) {
     if (!bethesda::IsLoggedIn())
         return bethesda::RefuseRequest(self, requestId, nullptr);
-    bethesda::Callback callback(std_BSUserContent_BSTArrayHeapAllocator_Ref_vftable, sub_1405fa6f0);
+    bethesda::Callback callback(std_BSUserContent_BSTArrayHeapAllocator_Ref_vftable, BNETRequester_OnRequestDone_fa6f0);
     return bethesda::TrackWithContext(self, requestId, nullptr, request->Start(argument, &callback), context);
 }

@@ -13,7 +13,7 @@ struct Struct_1415df580_vec {
 static_assert(sizeof(Struct_1415df580_vec) == 0x10, "Struct_1415df580_vec layout");
 }
 
-extern "C" long long sub_1415e00f0(OfflineLoadOrder* p);
+extern "C" long long OfflineLoadOrder_ResetView(OfflineLoadOrder* p);  // 1415e00f0
 
 extern "C" __int64 sub_1415df580(OfflineLoadOrder* self /* src: GUESS (high) */, Struct_1415df580_vec* vec /* src: GUESS (medium) */) {
     __int64 resultValue /* src: GUESS (low) */ = (vec->unk08 - (long long)vec->unk00) >> 3;
@@ -21,7 +21,7 @@ extern "C" __int64 sub_1415df580(OfflineLoadOrder* self /* src: GUESS (high) */,
         // sub_1416030a0 is LoadOrderBox::FindAndRemoveByName; the match is on the front entry.
         bool ok /* src: GUESS (high) */ = self->loadOrderBox->FindAndRemoveByName(*(void**)vec->unk00);
         if (ok)
-            return sub_1415e00f0(self);
+            return OfflineLoadOrder_ResetView(self);
         resultValue = ok;
     }
     return resultValue;  // src: GUESS (low)

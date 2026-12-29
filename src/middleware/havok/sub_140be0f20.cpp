@@ -151,7 +151,7 @@ extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" hkbCharacter* hkbCharacter_ctor_d72f0(char* self);  // 140ad72f0
 extern "C" void hkbCharacter_dtor_d7500(char* self);  // 140ad7500
-extern "C" void sub_140bc8620(char* base, long long p2, unsigned int p3);
+extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long p2, unsigned int p3);  // 140bc8620
 extern "C" void BSResource_DecRefAndRelease(void* p);  // 140bc8780
 extern "C" void BSResourceAssetLoader_dtor(Loader* self);  // 140be14e0
 extern "C" void hkbHandlePointer_assign(Dst* dst, char** src);  // 140be24f0
@@ -349,7 +349,7 @@ extern "C" bool sub_140be0f20(long long a1, Struct_140be0f20_a2* a2, ArrayObj* a
                 v36 = _InterlockedCompareExchange(rc, 0x40000000, 0x30000001);
                 if (v36 == 0x30000001) {
                     Struct_140be0f20_base* base = (Struct_140be0f20_base*)&g->unk1F8;
-                    sub_140bc8620((char*)base, (long long)hdl_dst.p, base->unk30 + 1);
+                    BSResource_EntryQueue_Push_c8620((char*)base, (long long)hdl_dst.p, base->unk30 + 1);
                     break;
                 }
             } else {

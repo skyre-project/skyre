@@ -1,4 +1,4 @@
-// name: CopyEntryRange  // src: GUESS (confidence: low) (copies `count` records from two parallel arrays 12-byte and 8-byte strides, offset 0x4c via one copy)
+// name: BSResource::BPlusTree::CopyEntries  // src: GUESS (confidence: medium) (copies a run of 12-byte keys and 8-byte values between tree nodes; callers split and rebalance nodes)
 #include "skd_ints.h"
 #include "types/Struct_140ecc0b0_parentEntries_el.h"
 

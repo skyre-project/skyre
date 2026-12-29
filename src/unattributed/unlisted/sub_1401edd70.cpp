@@ -1,4 +1,4 @@
-// name: TESModelTextureSwap_DestroyEntry  // src: GUESS (confidence: low) (releases the BSFixedString at +0x10 of a 24-byte element; called from CopyComponent's vector handlin)
+// name: TESModelTextureSwap::AlternateTexture::~AlternateTexture  // src: GUESS (confidence: medium) (releases the 3D name of the 24-byte texture swap entry)
 // sub_1401edd70 -- (no function head in the corpus: eh-vector element destructor for the 24-byte
 // registry entry) release the name handle at +0x10 and tail-jump to the BSFixedString release.
 

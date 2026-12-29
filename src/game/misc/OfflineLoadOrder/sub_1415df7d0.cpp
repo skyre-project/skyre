@@ -3,7 +3,7 @@
 #include "types/LoadOrderBox.h"
 #include "types/OfflineLoadOrder.h"
 extern "C" __int64 LoadOrderBox_SwapLastTwoEntries(LoadOrderBox* a);  // 141602c20
-extern "C" void sub_1415df9a0(OfflineLoadOrder* a);
+extern "C" void OfflineLoadOrder_FocusLoadOrderBox(OfflineLoadOrder* a);  // 1415df9a0
 
 extern "C" __int64 sub_1415df7d0(OfflineLoadOrder* self) {
     // flag byte at +0x74 selects the branch; +0x70 is reset on both paths
@@ -13,7 +13,7 @@ extern "C" __int64 sub_1415df7d0(OfflineLoadOrder* self) {
         self->loadOrderBox->UpdateFocusIndex();
         return self->ToggleSelectedMod();
     } else {
-        sub_1415df9a0(self);
+        OfflineLoadOrder_FocusLoadOrderBox(self);
         return LoadOrderBox_SwapLastTwoEntries(self->loadOrderBox);
     }
 }

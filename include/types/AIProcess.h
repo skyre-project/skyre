@@ -261,7 +261,7 @@ struct AIProcess {
     SKD_METHOD bool RequestLoadAnimationsForWeaponChange(Actor* target /* src: GUESS (medium) */, unsigned char renderFlag /* src: GUESS (medium) */); // sub_1406f2c20
     SKD_METHOD void ClearUnusedWeaponAnimationSet(bool resetSlots /* src: GUESS (medium) */); // sub_1406f2ed0
     SKD_METHOD bool HasValidAnimatedHandIndex();        // sub_1406f30f0
-    SKD_METHOD void AddToSmallArray(unsigned* srcValue /* src: GUESS (high) */); // sub_1406f3110
+    SKD_METHOD void QueueAnimationAction(unsigned* srcValue /* src: GUESS (high) */); // sub_1406f3110
     SKD_METHOD bool ComputeCanInitiateDialogueWithNPC(Actor* observer /* src: GUESS (medium) */, Actor* target /* src: GUESS (medium) */, char requireDetection /* src: GUESS (low) */); // sub_1406f3610
     SKD_METHOD bool ComputeCanRespondToDialogueFromNPC(Actor* checkArg /* src: GUESS (low) */); // sub_1406f37c0
     SKD_METHOD bool IsActorInsideAmbushArea(Actor* apActor /* name src: FO4_PDB */, Actor* apTarget /* name src: FO4_PDB */); // sub_1406f3cc0
@@ -272,7 +272,7 @@ struct AIProcess {
     SKD_METHOD float GetComponentScalar();              // sub_1406f4560
     SKD_METHOD HighProcessData* CleanUpGreetingInfo();  // sub_1406f4720
     SKD_METHOD HighProcessData* QueueDeathDialogue(Actor* apActor /* name src: FO4_PDB */); // sub_1406f47b0
-    SKD_METHOD volatile long** GetCurrentDialogueRef(volatile long** outRef /* src: GUESS (medium) */); // sub_1406f4be0
+    SKD_METHOD volatile long** GetGreetingInfo(volatile long** outRef /* src: GUESS (medium) */); // sub_1406f4be0
     SKD_METHOD void ProcessObserveCombat(Actor* a2);    // sub_1406f4d10
     SKD_METHOD unsigned GetHighProcessUnk368();         // sub_1406f51c0
     __declspec(noinline) void ClearLastHitData();                 // sub_140727a40
@@ -310,7 +310,7 @@ struct AIProcess {
     SKD_METHOD void FinishCurrentShout(char flag /* src: GUESS (medium) */); // sub_1406fff70
     SKD_METHOD unsigned GetHighProcessFirstDword();     // sub_140700020
     SKD_METHOD float GetDataBlockFloat();               // sub_140700100
-    SKD_METHOD bool GetHighProcessInfo(Struct_14071cc20* outParam /* src: GUESS (low) */); // sub_140701250
+    SKD_METHOD bool GetCachedMovementType(Struct_14071cc20* outParam /* src: GUESS (low) */); // sub_140701250
     SKD_METHOD float GetInnerFloat438();                // sub_140701420
     SKD_METHOD void ProcessGuard(Actor* actor /* src: GUESS (high) */);         // sub_1407016d0
     SKD_METHOD float GetActorHeight();                  // sub_140702370
@@ -330,11 +330,11 @@ struct AIProcess {
     SKD_METHOD InventoryEntryData* GetChildPtr260();    // sub_140720720
     SKD_METHOD bool SetCurrentAmmo(InventoryEntryData* newRecord /* src: GUESS (medium) */); // sub_140720cd0
     SKD_METHOD void AddQueuedItem(Actor* ctx /* src: GUESS (low) */, bool flag /* src: GUESS (medium) */, TESBoundObject* key /* src: GUESS (medium) */, ActorEquipCache* id /* src: GUESS (medium) */);         // sub_140720f80
-    SKD_METHOD NiAVObject* GetArrowAttachValue(void** handle /* src: GUESS (low) */); // sub_140721520
-    SKD_METHOD NiNode* GetNodeByFixedName(void** pp /* src: GUESS (low) (double pointer whose target's +8 is passed on) */); // sub_140721640
+    SKD_METHOD NiAVObject* GetQuiverBone(void** handle /* src: GUESS (low) */); // sub_140721520
+    SKD_METHOD NiNode* GetRightHandMagicNode(void** pp /* src: GUESS (low) (double pointer whose target's +8 is passed on) */); // sub_140721640
     SKD_METHOD bool GetAnimationGraphManager(void* refSlot__p); // sub_1407217e0
     SKD_METHOD bool SetAnimationGraphManager(void* target__p);    // sub_140721850
-    SKD_METHOD long long GetGraphVariableOwner();       // sub_1407219f0
+    SKD_METHOD long long GetVariableCache();       // sub_1407219f0
     SKD_METHOD void ClearDefaultAndWeaponAnimationSets(); // sub_140721a30
     SKD_METHOD PackageProcedureNodeState* GetActorPackage();      // sub_1407220d0
     SKD_METHOD bhkCharacterController* GetCharController(); // sub_140722110
@@ -501,26 +501,26 @@ struct AIProcess {
     SKD_METHOD unsigned* GetOccupiedFurniture(unsigned* out /* src: GUESS (high) */); // sub_140725300
     SKD_METHOD void ResetMiddleHighHeadOffset();        // sub_140728710
     SKD_METHOD bool GetCurrentActionComplete();         // sub_1406e96e0
-    SKD_METHOD void Actor_SetHighProcessFlag(bool enable /* src: GUESS (medium) */); // sub_1406ea1c0
+    SKD_METHOD void SetFollower(bool enable /* src: GUESS (medium) */); // sub_1406ea1c0
     SKD_METHOD unsigned int SetGenericLocation(TESObjectREFR* ref /* src: GUESS (medium) */); // sub_1406ea970
     SKD_METHOD bool CheckforNewPackage_Priv(Actor* actor, bool isForced); // sub_1406ece20
     SKD_METHOD uint8_t IsSubObjectFlagSet();            // sub_1406f12b0
     SKD_METHOD void HandleDetectionActivation(Actor* obj /* src: GUESS (medium) */); // sub_1406f1f50
     SKD_METHOD long long GetSandboxLocation();          // sub_1406f2210
     SKD_METHOD HighProcessData* InitDialogueHighData(); // sub_1406f2750
-    SKD_METHOD void* GetHighProcessData();              // sub_1406f4030
+    SKD_METHOD void* GetSubtitleItem();              // sub_1406f4030
     SKD_METHOD void* GetHighProcessUnk358();            // sub_1406f5140
     SKD_METHOD uint8_t fk03_GetParentByte472();         // sub_1406f63a0
     SKD_METHOD bool CanForceGreet(Actor* candidate /* src: GUESS (medium) */); // sub_1406f6560
     SKD_METHOD void* FaceGenKeyframe_GetSubBlockOrDefault(bool useAltBlock /* src: GUESS (high) */); // sub_1406f66f0
-    SKD_METHOD unsigned* GetLastExtDoorActivated(unsigned* out /* src: GUESS (medium) */); // sub_1406f6de0
+    SKD_METHOD unsigned* GetLastExtDoorActivated_f6de0(unsigned* out /* src: GUESS (medium) */); // sub_1406f6de0
     SKD_METHOD TESTopicInfo* GetDialogueSpeakerRef();   // sub_1406f6fe0
     SKD_METHOD float GetDialogueDistanceOrZero();       // sub_1406f7020
     SKD_METHOD float ActorProcessData_GetFloat3AC();    // sub_1406fd960
     SKD_METHOD void FadeAndDisable(Actor* actor, void* p3__p, void* p4__p); // sub_1406fe110
     SKD_METHOD TESForm* GetCurrentProcessIdle();        // sub_1406ff3e0
     SKD_METHOD HighProcessData* SetHighSlotIfUnset(int slotIndex /* src: GUESS (high) */, int16_t newIndex /* src: GUESS (high) */); // sub_1406ffeb0
-    SKD_METHOD TESShout* GetHighProcessTarget();        // sub_140700060
+    SKD_METHOD TESShout* GetCurrentShout();        // sub_140700060
     SKD_METHOD void fk03_SetSubObjectFloatByIndex(int index, float value); // sub_140700180
     SKD_METHOD void SetRegenDelay(int regenKind /* src: GUESS (high) */, float delaySeconds /* src: GUESS (high) */);    // sub_1407001c0
     SKD_METHOD void* GetAttackData();                   // sub_140700c60

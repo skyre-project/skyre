@@ -117,7 +117,7 @@ extern "C" long long std_optional_dtor_c1fa0(long long* a1);  // 1412c1fa0
 extern "C" void DestroyObject_c2570(void*** a);  // 1412c2570
 extern "C" long long bnet_FixedVector_push_back_c3b90(long long* a1, long long a2);  // 1412c3b90
 extern "C" unsigned int sub_1412e28b0();
-extern "C" long long sub_1412e6950(long long a1, long long a2, long long a3, char** a4);
+extern "C" long long bnet_Mods_SearchPlayerContent(long long a1, long long a2, long long a3, char** a4);  // 1412e6950
 
 extern "C" void* vtbl_141ad1848[];
 extern "C" void* vtbl_141ad18c8[];
@@ -288,7 +288,7 @@ extern "C" int64_t sub_1412bf090(uint64_t** a1, const char* object /* src: GUESS
         *(void***)(cb + 0x00) = vtbl_141ad18c8;
 
         uint64_t* globalContext = ((uint64_t* (*)()) & sub_1412b71c0)();
-        sub_1412e6950((long long)out_res, *globalContext, (long long)req, (char**)cb);
+        bnet_Mods_SearchPlayerContent((long long)out_res, *globalContext, (long long)req, (char**)cb);
 
         void (*fn1)(uint64_t) = *(void (**)(uint64_t))(cb + 0x88);
         if (fn1)

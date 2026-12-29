@@ -1,4 +1,4 @@
-// name: GetThreadLocalInitSlot  // src: GUESS (confidence: low) (reads gs:[0x58] TLS array, checks per-thread init counter, locks, runs one-time init, registers atex)
+// name: BSSystemUtilitiesStrings::QInstance  // src: GUESS (confidence: high) (returns the function static BSSystemUtilitiesStrings; callers set message texts on it)
 // sub_14159db80: thread-local lazy-init guard; returns &off_1420d9780 after ensuring per-thread init.
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>

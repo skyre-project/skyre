@@ -1,4 +1,4 @@
-// name: Menu::MoveItemFromPendingToActive  // src: GUESS (confidence: low) (locks self+0x48, adds item to primary/secondary array if absent, removes it from third array)
+// name: BSTEventSource<BGSSaveLoadManagerEvent>::RegisterSink  // src: LE_MAP (matched by reading the code, confidence: high: adds a sink once under the lock; every caller passes its BGSSaveLoadManagerEvent sink; LE map method name)
 // Under a re-entrant spin lock, ensure a pointer is registered in the primary/secondary array and remove it from the third.
 #include "types/_nested.h"
 #include "types/Struct_1405b9680.h"

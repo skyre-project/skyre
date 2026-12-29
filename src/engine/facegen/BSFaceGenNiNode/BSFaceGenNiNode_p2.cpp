@@ -102,7 +102,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 struct BSFaceGenMorphDataHead;
 struct NiObjectNET;
 struct BSDynamicTriShape;
-extern "C" BSFaceGenMorphDataHead* sub_14043b2e0(void* self);
+extern "C" BSFaceGenMorphDataHead* BSFaceGenUtils_GetFaceGenMorphDataHead(void* self);  // 14043b2e0
 extern "C" void* BSFaceGenBaseMorphExtraData_ResetAllBaseVertices(void* a, NiObjectNET* b);  // 140438ce0
 extern "C" char DAT_1431e76a8[];
 
@@ -275,7 +275,7 @@ void BSFaceGenNiNode::ResetFaceBaseMorphData() {
             if (obj) {
                 NiObjectNET* target = (NiObjectNET*)((*(char* (**)(char*))(*(char**)obj + 0x48))(obj));  // src: GUESS (low) vfunc+0x48 result
                 if (target) {
-                    if (sub_14043b2e0(target)) {
+                    if (BSFaceGenUtils_GetFaceGenMorphDataHead(target)) {
                         NiExtraData* lookup = target->GetExtraData((long long*)BSFaceGenBaseMorphExtraData_sTag);  // src: GUESS (low) lookup result
                         if (lookup)
                             BSFaceGenBaseMorphExtraData_ResetAllBaseVertices(lookup, target);

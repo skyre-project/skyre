@@ -1,4 +1,4 @@
-// name: bhkCollisionObject::GetHavokWorldObject  // src: GUESS (confidence: low) (three-level null-checked pointer chain +0x10, +0x20, +0x10 returning an inner Havok object; only the)
+// name: bhkWorldObject::GetShape  // src: LE_MAP (matched by reading the code, confidence: high: collidable's hkpShape userData gives the bhkShape; LE map)
 // sub_1402fa1f0: reads *(*(this->+0x10 + 0x20) + 0x10) with null checks; 0 when any link is null.
 #include "types/bhkRefObject.h"
 

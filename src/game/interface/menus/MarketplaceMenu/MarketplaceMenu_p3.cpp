@@ -53,7 +53,7 @@ extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void PostUIMessage(void* a1, int a2, int a3);  // 14116ec00
 extern "C" void UIMessageQueue_AddScaleformEvent(void* a1, void* a2);  // 14116eca0
 extern "C" void IMenu_dtor_6ed80(void** self);  // 14116ed80
-extern "C" void* sub_141172c40(void* a1, int a2, int a3, float a4, float a5, float a6, int a7);
+extern "C" void* BSInputEventPool_AddMouseEvent(void* a1, int a2, int a3, float a4, float a5, float a6, int a7);  // 141172c40
 extern "C" long long BSPlatform_BSBethesdaPlatform_SendMenuEvent(char* a1, long long a2, char* a3);  // 1412573d0
 extern "C" void MemoryManager_Shutdown_bb9b0(void);  // 1415bb9b0
 namespace {
@@ -189,7 +189,7 @@ struct MarketplaceMenu_14057f050 : Base1, Base2 {
         }
 
         float* dims = g_UIManager_ctor_pMenuCursorState;  // src: GUESS (low) float pair used as width/height
-        void* result = sub_141172c40(g_BSInputDeviceManager_ctor_ptr, 3, 0, dims[1], dims[2], 0.0f, 0);  // src: GUESS (low) returned handle
+        void* result = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 3, 0, dims[1], dims[2], 0.0f, 0);  // src: GUESS (low) returned handle
         UIMessageQueue_AddScaleformEvent(&g_pInterfaceStrings->topMenu, result);
     }
 };

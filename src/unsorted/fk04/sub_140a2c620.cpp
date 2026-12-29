@@ -8,12 +8,12 @@ struct ScriptVirtualMachine;
 typedef void (*GlobalFunction)(ScriptVirtualMachine* vm, unsigned int stackID, void* self, unsigned long long argument);
 
 extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* stack, const BSScript__StackFrame* frame);  // 14149e7f0: BSScript::Stack::GetPageForFrame
-extern "C" unsigned long long sub_1409fdfd0(BSScript__StackFrame* frame, unsigned int argumentIndex, unsigned int page);  // unpacks an object argument
+extern "C" unsigned long long BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame(BSScript__StackFrame* frame, unsigned int argumentIndex, unsigned int page);  // 1409fdfd0: unpacks an object argument
 
 extern "C" bool sub_140a2c620(NativeFunction1* self, void* /*unused*/, ScriptVirtualMachine* vm, unsigned int stackID, ScriptVariable* result,
                               BSScript__StackFrame* frame) {
     const unsigned int page = BSScript_Stack_GetPageForFrame(frame->parent, frame);
-    const unsigned long long argument = sub_1409fdfd0(frame, 0, page);
+    const unsigned long long argument = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame(frame, 0, page);
     ((GlobalFunction)self->stub)(vm, stackID, nullptr, argument);
 
     const ScriptVariable& none = NoneVariable();

@@ -4,8 +4,8 @@ extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 extern "C" void crt_memmove_s_0c1d0(void*, unsigned, void*, unsigned long long);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void*, unsigned long long, void*, unsigned long long);  // 14010c240
-extern "C" void sub_140ecc140(void*, unsigned, void*, unsigned, unsigned);
-extern "C" void sub_140ecca80(void*, unsigned long long, unsigned);
+extern "C" void BSResource_BPlusTree_CopyEntries(void*, unsigned, void*, unsigned, unsigned);  // 140ecc140
+extern "C" void BTree_ShiftEntriesUp(void*, unsigned long long, unsigned);  // 140ecca80
 extern "C" void sub_140ecc0b0(void*, unsigned, unsigned, unsigned);
 namespace {
 struct Key12 { unsigned long long low; unsigned high; };   // 00, 08; src: SHAPE

@@ -357,8 +357,8 @@ void AIProcess_SetCrimeReaction(char* ai, char* b);
 void AIProcess_ClearMuzzleFlashes(char* ai);
 void AIProcess_RemoveAllQueuedItems(char* ai);
 void NiAVObject_UpdateRigidConstraints(char* obj, char flag, unsigned char b, unsigned char c);
-void sub_1406b8190(char* holder, void* arg);
-unsigned char sub_1406bdf20(char* self);
+void IAnimationGraphManagerHolder_InitRagdoll(char* holder, void* arg);
+unsigned char Actor_HasInteraction(char* self);
 bool TESObjectREFR_GetInteraction(char* self, char** out);
 bool RefrInteraction_GetActor(char* pkg, char** out);
 void AIProcess_KnockExplosion(char* ai, char* ref, float* pos, float f);
@@ -388,7 +388,7 @@ unsigned* AIProcess_GetOccupiedFurniture(char* ai, unsigned* out);
 bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);
 unsigned AIProcess_GetFurnitureIndex(char* ai);
 bool TESObjectREFR_SetMarkerUsed(char* a1, unsigned a2, char* a3, char a4, char a5);
-void sub_1406b7c40(char* holder, void* arg);
+void IAnimationGraphManagerHolder_HasRagdoll(char* holder, void* arg);
 void Actor_RagdollInstant(char* self, void* arg);
 float AnimationSystemUtils_GetAnimationMaxDuration(char* a1);
 void BSFixedString_Release(char* str);
@@ -427,11 +427,11 @@ char* BGSStoryEventManager_func();
 unsigned BGSStoryEventManager_AddEvent_Impl(char* self, unsigned a, void* b);
 void sub_140727f00(char* ai, char* b);
 void AIProcess_SetHigh_DyingTimer(char* ai, float f);
-void sub_1406b7e60(char* holder, void* arg);
+void IAnimationGraphManagerHolder_SetRagdollPhysicsWorld(char* holder, void* arg);
 void SitSleepIdleHandlerHelper_SetActorSitSleepState(char* ai, char* self, int a3, unsigned* a4, unsigned a5);
 void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);
-long long sub_140555fd0(char* flag, char* elem);
-long long sub_1406b7b30(char* holder, void* a2);
+long long RagdollSystemUtils_AddRagdollToWorldFunctor_operator(char* flag, char* elem);
+long long IAnimationGraphManagerHolder_ChangeRagdollMotion(char* holder, void* a2);
 void sub_1406b8080(char* holder, void* arg);
 void NiAVObject_Update(char* obj, void* out);
 bool bhkWorld_SetMotion(char* obj, int value, unsigned char b, char force, unsigned char extra);
@@ -639,14 +639,14 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
         char* root = ((PtrFn)((const Actor_vtbl*)(vt((char*)self)))->Get3D2)((char*)self);
         NiAVObject_UpdateRigidConstraints(root, 0, 1, 1);
         unsigned char arg = 0;
-        sub_1406b8190((char*)&static_cast<IAnimationGraphManagerHolder&>(*self), &arg);
+        IAnimationGraphManagerHolder_InitRagdoll((char*)&static_cast<IAnimationGraphManagerHolder&>(*self), &arg);
     }
 
     // Target of the death action: the package target / killer.
     unsigned targetHandle = self->cartHandle;
     if (!targetHandle) {
         char* pkg = nullptr;
-        if (sub_1406bdf20((char*)self) && TESObjectREFR_GetInteraction((char*)self, &pkg)) {
+        if (Actor_HasInteraction((char*)self) && TESObjectREFR_GetInteraction((char*)self, &pkg)) {
             Struct_1406a9e50_ref* ref = nullptr;
             if (RefrInteraction_GetActor(pkg, (char**)&ref)) {
                 float pos[3];
@@ -845,14 +845,14 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
         self->myKiller = h;
     }
     inDeathAnim = 0;
-    sub_1406b7c40((char*)holder, &inDeathAnim);
+    IAnimationGraphManagerHolder_HasRagdoll((char*)holder, &inDeathAnim);
     deathActionRan = 0;
     deathTime = 0.0f;
     if (!inDeathAnim) {
         unsigned th = self->cartHandle;
         if (!th) {
             char* pkg = nullptr;
-            if (sub_1406bdf20((char*)self) && TESObjectREFR_GetInteraction((char*)self, &pkg)) {
+            if (Actor_HasInteraction((char*)self) && TESObjectREFR_GetInteraction((char*)self, &pkg)) {
                 unsigned a = ((RefrInteraction*)pkg)->actor;
                 th = a;
                 unsigned mine;
@@ -1046,7 +1046,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
             TESObjectCELL* cell = (TESObjectCELL*)*(char**)&self->parentCell;
             fa.furn = cell ? (char*)cell->GetbhkWorld() : nullptr;
             fa.flag = 0;
-            sub_1406b7e60((char*)holder, &fa);
+            IAnimationGraphManagerHolder_SetRagdollPhysicsWorld((char*)holder, &fa);
             if (AI((char*)self)) {
                 unsigned inv = *(unsigned*)BSUntypedPointerHandle_16_10_hNull;
                 SitSleepIdleHandlerHelper_SetActorSitSleepState(AI((char*)self), (char*)self, 0, &inv, 0xffffffffu);
@@ -1075,7 +1075,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
                 long long r = 1;
                 for (unsigned i = 0; i < gm->unk50 && (int)r == 1; ++i) {
                     char* arr = gm->unk40 < 0 ? (char*)&gm->unk48 : (char*)gm->unk48;
-                    r = sub_140555fd0((char*)&flag, (char*)&((void**)arr)[i]);
+                    r = RagdollSystemUtils_AddRagdollToWorldFunctor_operator((char*)&flag, (char*)&((void**)arr)[i]);
                 }
                 spinRelease(lock);
                 core1_tlsAllocTag = saved;
@@ -1085,7 +1085,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
                 unsigned v;
                 unsigned char b;
             } ev = {1, 0};
-            sub_1406b7b30((char*)holder, &ev);
+            IAnimationGraphManagerHolder_ChangeRagdollMotion((char*)holder, &ev);
             unsigned short w = 0;
             sub_1406b8080((char*)holder, &w);
             if (!ragdollInstant) {

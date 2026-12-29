@@ -27,7 +27,7 @@ struct Struct_140d65b60_v7 {
 static_assert(sizeof(Struct_140d65b60_v7) == 0x50, "Struct_140d65b60_v7 layout");
 }
 
-extern "C" void sub_140d4fb80(int* self);
+extern "C" void GFxFontHandle_Release(int* self);  // 140d4fb80
 extern "C" void* GFxFontHandle_ctor(unsigned* t, void* p2, char* p3, void* p4, unsigned p5, char* p6);  // 140d5a280
 extern "C" long long GFxFontManager_CreateFontHandle(void* a1, const char* s, unsigned a3, char split, void* a5);  // 140dfb120
 extern "C" void GFxFontManager_SetIMECandidateFont(void* a1, void* a2);  // 140dfc530
@@ -51,7 +51,7 @@ extern "C" void sub_140d65b60(GFxSprite* self, GFxFontResource* pfont) {
         void* fontHandleCopy = ((GMemoryHeap*)obj)->vtbl->Alloc_A((GMemoryHeap*)obj, 0x40, 0);
         if (fontHandleCopy)
             fontHandle = GFxFontHandle_ctor((unsigned*)fontHandleCopy, 0, (char*)object->unk30, str_IMECandidateListFont, 0, (char*)object->unk38);
-        sub_140d4fb80((int*)object);
+        GFxFontHandle_Release((int*)object);
     } else {
         Struct_140d65b60_v7* unk28 = (Struct_140d65b60_v7*)pfont->pBinding;
         void* pdefImpl = 0;
@@ -64,6 +64,6 @@ extern "C" void sub_140d65b60(GFxSprite* self, GFxFontResource* pfont) {
 
     if (fontHandle) {
         GFxFontManager_SetIMECandidateFont(self->pRootNode->pFontManager, fontHandle);
-        sub_140d4fb80((int*)fontHandle);
+        GFxFontHandle_Release((int*)fontHandle);
     }
 }

@@ -13,14 +13,14 @@ struct Struct_1410d0170_self {
 };
 static_assert(sizeof(Struct_1410d0170_self) == 0x30, "Struct_1410d0170_self layout");
 }
-extern "C" void LoadLimitedForceMotor(void* a, void* b);  // 141104050
+extern "C" void bhkLimitedForceConstraintMotor_LoadBinary(void* a, void* b);  // 141104050
 
 extern "C" int sub_1410d0170(void* a1, NiStream* a2) {
     Struct_1410d0170_self* self = (Struct_1410d0170_self*)a1;
     NiStream* ctx = a2;
     int out;
     int r;
-    LoadLimitedForceMotor(a2, a1);
+    bhkLimitedForceConstraintMotor_LoadBinary(a2, a1);
     NiBinaryStream* s = ctx->iStr;
     out = 4;
     r = (((int (*)(void*, void*, unsigned int, int*, int))s->_readFn))(s, &self->unk20, 4, &out, 1);

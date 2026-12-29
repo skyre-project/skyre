@@ -1,4 +1,4 @@
-// name: ZeroInitUInt32  // src: GUESS (confidence: low) (writes 0 to the single 4-byte argument and returns it; no class context)
+// name: Date::Date  // src: GUESS (confidence: high) (zeroes the 4-byte date that Calendar::GetDateFromDaysPassed fills next)
 // sub_140222cc0: default-initializes a 4-byte object to 0 and returns it.
 #include <stdint.h>
 

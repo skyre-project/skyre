@@ -108,8 +108,8 @@ extern "C" __declspec(dllimport) void SteamAPI_UnregisterCallback(void*);
 extern "C" void sub_1415990f0(char* a);
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void BNETRequester_QueueRequestResponse(void* p1, unsigned int p2, void* p3, unsigned int p4);  // 1405f6f50
-extern "C" void sub_1405fa6f0(int a1, void* a2, void* a3);
-extern "C" void sub_1405f7250(void* p1, unsigned int p2, void* p3, void* p4, int p5);
+extern "C" void BNETRequester_OnRequestDone_fa6f0(int a1, void* a2, void* a3);  // 1405fa6f0
+extern "C" void BNETRequestList_AddWithValue(void* p1, unsigned int p2, void* p3, void* p4, int p5);  // 1405f7250
 extern "C" long long sub_141255d90(void* p1, long long p2, long long p3, long long p4, void* p5);
 extern "C" char DAT_1419000d8[];
 extern "C" void* DAT_1431e0138;
@@ -473,11 +473,11 @@ long long BSWin32SystemUtility::DispatchGatedRequest(unsigned requestId /* src: 
         return -1;
     }
     functor[0] = std_BSUserContent_BSTArrayHeapAllocator_Ref_vftable;
-    functor[1] = (void*)sub_1405fa6f0;
+    functor[1] = (void*)BNETRequester_OnRequestDone_fa6f0;
     functor[7] = functor;
     long long dispatchResult = sub_141255d90(g_pBSPlatform_BSBethesdaPlatform, dispatchArg3, dispatchArg4, dispatchArg5, functor);  // src: GUESS (medium) return of dispatch call
     if (dispatchResult != -1) {
-        sub_1405f7250(&requestBlock->unk08, requestId, (void*)dispatchArg3, (void*)dispatchResult, requestFlags);  // src: GUESS (low)
+        BNETRequestList_AddWithValue(&requestBlock->unk08, requestId, (void*)dispatchArg3, (void*)dispatchResult, requestFlags);  // src: GUESS (low)
     } else {
         BNETRequester_QueueRequestResponse(requestBlock, requestId, 0, 0xBE);
     }

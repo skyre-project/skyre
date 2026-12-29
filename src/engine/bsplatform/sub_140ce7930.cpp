@@ -1,4 +1,4 @@
-// name: BSPlatform::BSPlatformRecord::BSPlatformRecord  // src: GUESS (confidence: low) (placement-new wrapper constructing a record with id and formatted string; owning class unclear)
+// name: BSPlatform::ContentVersion::ContentVersion  // src: GUESS (confidence: medium) (number plus its decimal text; embedded as BSUserContent::version, compared with the installed version for updates)
 // sub_140ce7930 -- record ctor: id at +0, a BSString-like member at +8 (ptr + len, 16 bytes)
 // filled by the printf-style formatter 0x140127190 with fmt "%d"-ish and id==-1 ? 0 : id.
 #include <new>

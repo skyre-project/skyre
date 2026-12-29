@@ -333,7 +333,7 @@ static_assert(sizeof(Struct_1405232d0_obj) == 0x18, "Struct_1405232d0_obj layout
 }
 extern "C" bool BSSoundHandle_NonForwardingRelease(void* self);  // 140cc9dd0
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
-extern "C" void sub_140ccc670(BSAudioManager* a, unsigned int b);
+extern "C" void BSAudioManager_ReleaseSound(BSAudioManager* a, unsigned int b);  // 140ccc670
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
@@ -368,7 +368,7 @@ struct Struct_140ccb5f0_self {
 };
 static_assert(sizeof(Struct_140ccb5f0_self) == 0xC8, "Struct_140ccb5f0_self layout");
 }
-extern "C" bool BSTScatterTable_Insert_d2040(void* self, const void* a, const void* b, void* c);
+extern "C" bool BSTScatterTable_Insert_d2040(void* self, const void* a, const void* b, void* c);  // 140cd2040
 extern "C" long DAT_143273968;
 extern "C" long DAT_14327396c;
 namespace {
@@ -407,17 +407,17 @@ static_assert(sizeof(Struct_140ccd950_cursor) == 0x28, "Struct_140ccd950_cursor 
 }
 struct Node;
 extern "C" void* DAT_143273928;
-extern "C" void BSTHashMap_Clear_d2420(void* self);
-extern "C" void BSTHashMap_Clear_d24e0(void* self);
-extern "C" void HashMapTable_Clear(void* self);
+extern "C" void BSTHashMap_Clear_d2420(void* self);  // 140cd2420
+extern "C" void BSTHashMap_Clear_d24e0(void* self);  // 140cd24e0
+extern "C" void HashMapTable_Clear(void* self);  // 140cd25a0
 // 140cd25a0
 struct BSStringPool__Entry;
-extern "C" void BSGameSound_ReleaseNodeList(void* list);
-extern "C" void BSFixedString_Release(void* str);
-extern "C" void ClearCircularList_d2320(void* self);
-extern "C" void sub_140cd1a50(char* self, void* fn, bool b);
-extern "C" void* sub_140cd4fa0(void* self);
-extern "C" void EmptyFunction_d34f0(void*, void*);
+extern "C" void BSGameSound_ReleaseNodeList(void* list);  // 140cd4c50
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" void ClearCircularList_d2320(void* self);  // 140cd2320
+extern "C" void BSTHashMap_Clear(char* self, void* fn, bool b);  // 140cd1a50
+extern "C" void* SoundMessageStack_Clear(void* self);  // 140cd4fa0
+extern "C" void EmptyFunction_d34f0(void*, void*);  // 140cd34f0
 // 140cd34f0
 namespace {
 __forceinline void relsz(void* p, unsigned n) {
@@ -1174,7 +1174,7 @@ void BSAudioManager::ShutdownGlobalEntries() {
                                 BSAudioManager* audioManager = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
                                 audioManager->StopSound(value);
                                 BSAudioManager* audioManager2 = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
-                                sub_140ccc670(audioManager2, value);
+                                BSAudioManager_ReleaseSound(audioManager2, value);
                             }
                             if (obj->unk00) {
                                 BSTArrayHeapAllocator_Deallocate(obj);
@@ -1200,9 +1200,9 @@ void BSAudioManager::ShutdownGlobalEntries() {
     BGSWaterAudio_pInstance = nullptr;
 }
 
-// sub_140ccb5f0  name: BSAudioManager::ProcessWithRecursiveLock  // src: GUESS (confidence: low) (takes a recursive owner-thread lock DAT_143273968/DAT_14327396c, calls a worker at self+0xC0, then r)
+// sub_140ccb5f0  name: BSAudioManager::SetObjectOutputOverride  // src: GUESS (confidence: high) (inserts object and output model into objectOutputOverrides at C0; counterpart of RemoveObjectOutputOverride)
 // Recursive lock wrapper: acquire lock, run sub_140cd2040 under EH scope, release if owner.
-unsigned int BSAudioManager::ProcessWithRecursiveLock(BSFadeNode* inA /* src: GUESS (low) */, s64 inB /* src: GUESS (low) */) {
+unsigned int BSAudioManager::SetObjectOutputOverride(BSFadeNode* inA /* src: GUESS (low) */, s64 inB /* src: GUESS (low) */) {
     SKD_FN(140ccb5f0);
     Struct_140ccb5f0_self* self /* src: GUESS (medium) */ = (Struct_140ccb5f0_self*)this;
     BSFadeNode* argA = inA;  // src: GUESS (low) copy passed by address to sub_140cd2040

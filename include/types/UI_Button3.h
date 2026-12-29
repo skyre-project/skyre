@@ -67,7 +67,7 @@ struct UI_Button3 : public UI_element {
     unsigned char _pad_A4[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void SetAttachedObject(UI_Text3* newObj /* src: GUESS (medium) */); // sub_1415f1c60
+    SKD_METHOD void SetTextElement(UI_Text3* newObj /* src: GUESS (medium) */); // sub_1415f1c60
     SKD_METHOD void SetState(int mode /* src: GUESS (high) */); // sub_1415f1f60
     SKD_METHOD UI_Button3* Construct(void* menu /* src: GUESS (low) */, void* extra /* src: GUESS (low) */, void* rect__p);           // sub_1415f2370
     SKD_METHOD char TestPoint(float* point /* src: GUESS (high) */, Struct_1415f13a0* hit /* src: GUESS (medium) */); // sub_1415f13a0
@@ -75,7 +75,7 @@ struct UI_Button3 : public UI_element {
     SKD_METHOD float sub_1415f16a0();                   // sub_1415f16a0
     SKD_METHOD void sub_1415f16e0(char enable /* src: GUESS (medium) */); // sub_1415f16e0
     SKD_METHOD void SetRectCenter(float centerX /* src: GUESS (medium) */, float centerY /* src: GUESS (medium) */); // sub_1415f1880
-    SKD_METHOD void SetComponentMode(char flag /* src: GUESS (medium) */); // sub_1415f2070
+    SKD_METHOD void SetHighlighted(char flag /* src: GUESS (medium) */); // sub_1415f2070
     SKD_METHOD void SetText(const char* text /* src: GUESS (high) */); // sub_1415f2210
     SKD_METHOD void Destruct_1415f1a00();               // sub_1415f1a00
     SKD_METHOD void SetFromRgba(unsigned int color /* src: GUESS (high) */); // sub_1415f1470

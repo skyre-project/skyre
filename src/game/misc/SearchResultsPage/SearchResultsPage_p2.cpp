@@ -41,10 +41,10 @@ extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
 extern "C" void UIComponent_SetLabelText(UI_Text* self, const char* s);  // 1415f54c0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" bool sub_1415d0ee0(char* a1, unsigned int a2);
-extern "C" void sub_1415e4c80(unsigned int a1, unsigned int a2, void* a3);
-extern "C" void sub_1415c2260(unsigned int a1, unsigned int a2, void* a3);
-extern "C" void sub_141615970(SearchResultsPage* a1, const char* a2, void* a3);
-extern "C" void sub_141612f70(InfiniteList* a1, int a2);
+extern "C" void SortContentList(unsigned int a1, unsigned int a2, void* a3);  // 1415e4c80
+extern "C" void GetSortedSearchResults(unsigned int a1, unsigned int a2, void* a3);  // 1415c2260
+extern "C" void SearchResultsPage_SetItems(SearchResultsPage* a1, const char* a2, void* a3);  // 141615970
+extern "C" void InfiniteList_SetFocusedIndex(InfiniteList* a1, int a2);  // 141612f70
 extern "C" void _invalid_parameter_noinfo_noreturn(void);
 extern "C" char DAT_141b58020[];
 namespace {
@@ -136,7 +136,7 @@ long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned lo
 void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 void GRefCountNTSImpl_Release(void* p);
 uint64_t* StringInternMap_GetOrInsert(const char* s);
-void sub_1415e6c50(void* self, void* arg);
+void UI_bottomBar_Initialize(void* self, void* arg);
 void* UI_bottomBar_ctor(char* self, void* parent);
 void* UI_element_ctor_e7a50(void* self, void* parent, unsigned arg3, const float* rect);
 void* UI_Text3_ctor(void* self, void* a2, void* s, void* a4, const void* r);
@@ -306,20 +306,20 @@ void SearchResultsPage::RefreshListItems() {
     Opaque_1416157d0_altData* altData = (Opaque_1416157d0_altData*)(*(char**)&this->unk78);  // src: GUESS (low)
     if (altData && !this->unk70 && this->unk71) {
         sub_1415d0ee0((char*)altData, 0xFFFFFFFFu);
-        sub_1415e4c80(this->unkC8, this->unkCC, ((char*)this->unk78) + 0x20);
+        SortContentList(this->unkC8, this->unkCC, ((char*)this->unk78) + 0x20);
         Struct_1416157d0_str* str = (Struct_1416157d0_str*)&this->unkA8->unk58;  // src: GUESS (medium)
         if (str->unk18 >= 0x10)
             str = (Struct_1416157d0_str*)*(char**)str;
-        sub_141615970(this, (char*)str, ((char*)this->unk78) + 0x20);
-        sub_141612f70(this->unk68, idx);
+        SearchResultsPage_SetItems(this, (char*)str, ((char*)this->unk78) + 0x20);
+        InfiniteList_SetFocusedIndex(this->unk68, idx);
     } else if (*(uint16_t*)&this->unkC0 != 0) {
         ScopedVec vec;  // src: GUESS (medium)
-        sub_1415c2260(this->unkC8, this->unkCC, &vec);
+        GetSortedSearchResults(this->unkC8, this->unkCC, &vec);
         const char* str = (const char*)this->unkB8;  // src: GUESS (medium)
         if (!str)
             str = str_Empty_19;
-        sub_141615970(this, str, &vec);
-        sub_141612f70(this->unk68, idx);
+        SearchResultsPage_SetItems(this, str, &vec);
+        InfiniteList_SetFocusedIndex(this->unk68, idx);
     }
 }
 
@@ -332,7 +332,7 @@ void SearchResultsPage::InitLayout(MenuPageHost* parent /* src: GUESS (medium) *
 
     Obj90A* headerPanel = new Obj90A(this);  // src: GUESS (low)
     this->unk58 = headerPanel;
-    sub_1415e6c50(headerPanel, parent);
+    UI_bottomBar_Initialize(headerPanel, parent);
 
     this->vf11();
 

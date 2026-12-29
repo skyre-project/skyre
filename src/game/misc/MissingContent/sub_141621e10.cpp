@@ -4,13 +4,13 @@
 #include "types/MissingContent.h"
 #include "global_names.h"  // global names
 
-extern "C" float sub_1416217b0(MissingContent* p);  // MissingContent::CalcBoundsOverlapScore
+extern "C" float MissingContent_GetMaxScrollOffset(MissingContent* p);  // 1416217b0: MissingContent::CalcBoundsOverlapScore
 extern "C" float DAT_141b5be0c;
 
 extern "C" void sub_141621e10(MissingContent* self) {
     int counter = self->unkF4 + 1;  // src: GUESS (medium) (advances frame counter at +0xf4)
     float scaled = (float)counter * (*(float*)&self->unkF8);  // src: GUESS (medium) (counter times step at +0xf8)
-    if (scaled < sub_1416217b0((MissingContent*)(((char*)self) /* src: GUESS (low) */))) {
+    if (scaled < MissingContent_GetMaxScrollOffset((MissingContent*)(((char*)self) /* src: GUESS (low) */))) {
         if (counter == self->unkF4) return;
         float newValue = (float)counter * (*(float*)&self->unkF8);  // src: GUESS (medium) (same product, re-read after store)
         self->unkF4 = counter;
@@ -28,7 +28,7 @@ extern "C" void sub_141621e10(MissingContent* self) {
         self->unkD0 = newValue;
         self->unkD8 = tail;
     } else {
-        float target = sub_1416217b0(self);  // src: GUESS (medium) (threshold returned by callee)
+        float target = MissingContent_GetMaxScrollOffset(self);  // src: GUESS (medium) (threshold returned by callee)
         float curC8 = self->unkC8;  // src: GUESS (medium) (current value of the +0xc8 float)
         float curTail = kFloat_0p35;  // src: GUESS (low) (default written to +0xd8)
         float newC8b;  // src: GUESS (low) (value stored to +0xc8)

@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1413a14d0_p) == 0x5630, "Struct_1413a14d0_p layout")
 }
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
-extern "C" void sub_1412a1d30(void* self);
+extern "C" void bnet_Catalog_BundlePreview_dtor(void* self);  // 1412a1d30
 
 extern "C" void sub_1413a14d0(Struct_1413a14d0_p* p) {
     if (!p) return;
@@ -26,7 +26,7 @@ extern "C" void sub_1413a14d0(Struct_1413a14d0_p* p) {
         p->unk5620 = 0;
         p->unk5628 = 0;
     }
-    sub_1412a1d30(p);
+    bnet_Catalog_BundlePreview_dtor(p);
     if (g_bnet_ModDetails_dtor_pItem) {
         if (g_bnet_ModDetails_dtor_ptr)
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(p);

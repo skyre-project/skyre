@@ -20,7 +20,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
-extern "C" void sub_140630200(void* self);
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" char BSTHashMap_uint32_t_RefPair_InsertOrUpdate(void* a1, void* a2, void* a3, void* a4);  // 1409b6170
 extern "C" bool BSTScrapHashMap_Erase(void* a1, void* a2);  // 1409b91a0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
@@ -79,7 +79,7 @@ struct Entry {
     Str s2;
     __forceinline Entry() : ptr(nullptr), s1(), s2() {}
     __forceinline ~Entry() {
-        sub_140630200((int*)ptr);
+        BSScript_BoundScript_DecRef((int*)ptr);
     }
 };
 
@@ -105,7 +105,7 @@ extern "C" void sub_1409b3140(Struct_1409b3140_self* self /* src: GUESS (medium)
             }
             volatile signed __int32* oldPtr = entry.ptr;  // src: GUESS (medium)
             entry.ptr = newPtr;
-            sub_140630200((int*)oldPtr);
+            BSScript_BoundScript_DecRef((int*)oldPtr);
         }
         BSFixedString_assign_b11e0(&entry.s1.p, nameA);
         BSFixedString_assign_b11e0(&entry.s2.p, nameB);

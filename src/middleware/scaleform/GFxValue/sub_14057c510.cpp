@@ -30,7 +30,7 @@ extern "C" long long BNetAccountMenu_SetDefaultEmail(void* self);  // 14057d510
 extern "C" void BNetLogin_LogOutIfLoggedIn();  // 14060f890
 extern "C" long long BNetAccountMenu_ShowLoginPage(unsigned int a);  // 14057d2a0
 extern "C" long long BSPlatform_BSBethesdaPlatform_ListUnacceptedLegalDocuments(void* self, void* fn);  // 141253d20
-extern "C" char sub_140992430(unsigned int a);
+extern "C" char IsLoginError(unsigned int a);  // 140992430
 extern "C" long long BNetAccountMenu_OnLoginError(unsigned int a);  // 14057bcb0
 extern "C" long long BNetAccountMenu_OnLoginFailedByType(unsigned int a);  // 14057c1b0
 extern "C" long long BNetAccountMenu_OnLegalDocuments(long long a1, long long a2, long long* a3);  // 14057d050
@@ -68,7 +68,7 @@ extern "C" long long sub_14057c510(long long a1, unsigned int a2) {
         return BNetAccountMenu_SetDefaultEmail(DAT_1420bb348);
     }
     if (a2 - 0x71 > 1) {
-        if (sub_140992430(a2))
+        if (IsLoginError(a2))
             return BNetAccountMenu_OnLoginFailedByType(v2);
         return BNetAccountMenu_OnLoginError(v2);
     }

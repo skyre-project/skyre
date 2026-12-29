@@ -110,16 +110,16 @@ extern "C" float DAT_1420ced98[9];
 extern "C" char DAT_14332e2b0[];
 extern "C" char DAT_143327878[];
 extern "C" int BSModelDB_Demand_c8fe0(const char*, void*, void*);  // 140fc8fe0
-extern "C" void sub_14020c650(void*);
+extern "C" void BSModelDB_ReleaseEntry(void*);  // 14020c650
 extern "C" void sub_14021f110(void*, void*);
-extern "C" bool sub_140fde7a0(void*);
+extern "C" bool BSUtilities_HasMorpherController(void*);  // 140fde7a0
 extern "C" char* NiObject_Clone_dc920(void*, void*);  // 140edc920
 extern "C" void TESModelTextureSwap_SwapTextures(TESModelTextureSwap*, void*);  // 1401ed800
 extern "C" void BipedAnim_AddAddonNodes(void*, void*, int, void*, void*);  // 14021ca40
 extern "C" void TESObjectREFR_AddMasterParticleAddonNodes(void*);  // 1402e5e10
 extern "C" void NiObjectNET_AddExtraData_eac90(void*, void*, void*);  // 140eeac90
 extern "C" void BSFadeNode_SetLODMultType(void*, int);  // 1414e6a10
-extern "C" void sub_14021f3b0(void*, void*, void*, void*, int);
+extern "C" void BipedAnim_AttachEquipmentNode(void*, void*, void*, void*, int);  // 14021f3b0
 extern "C" void BSTArrayBase_ClearAndDeallocate(void*);  // 14020aea0
 extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(void*);  // 14020ade0
 namespace {
@@ -157,7 +157,7 @@ namespace {
 struct ModelHandle {
   Struct_14021c5f0_h* h;
   __forceinline ModelHandle() : h(0) {}
-  __forceinline ~ModelHandle() { sub_14020c650(h); }
+  __forceinline ~ModelHandle() { BSModelDB_ReleaseEntry(h); }
 };
 }
 namespace {
@@ -357,7 +357,7 @@ NiAVObject* BipedAnim::LoadAndAttachAddOn(TESModel* self, int slot /* src: GUESS
       obj.p = (Ref*)o;
     }
     if (slot != -1) sub_14021f110((char*)&((Struct_14021c5f0_biped_el*)(*biped))[(long long)slot].unk38[0], &h);
-    if (!sub_140fde7a0(obj.p)) clone = (NiAVObject*)NiObject_Clone_dc920(obj.p, &cp);
+    if (!BSUtilities_HasMorpherController(obj.p)) clone = (NiAVObject*)NiObject_Clone_dc920(obj.p, &cp);
     TESModelTextureSwap* adj = (TESModelTextureSwap*)(CallSlot<void*>(&TESModel_vtbl::GetAsModelTextureSwap, self));  // src: GUESS (medium)
     if (adj) TESModelTextureSwap_SwapTextures(adj, clone);
     BipedAnim_AddAddonNodes(obj.p, clone, slot, actor, biped);
@@ -380,7 +380,7 @@ NiAVObject* BipedAnim::LoadAndAttachAddOn(TESModel* self, int slot /* src: GUESS
       clone->local.translate.z = NiPoint3_ZERO[2];
       *(Mat3*)&clone->local.rotate.entry[0][0] = *(Mat3*)NiMatrix3_IDENTITY;
       clone->local.scale = 1.0f;
-      sub_14021f3b0(root, clone, obj.p, biped, slot);
+      BipedAnim_AttachEquipmentNode(root, clone, obj.p, biped, slot);
       if (CallSlot<void*>(&NiObject_vtbl::AsNode, clone) && !clone->parent)
         ((NiNode*)root)->AttachChild(clone, true);
     }

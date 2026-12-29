@@ -5,7 +5,7 @@
 #include "types/hkaSkeleton.h"
 
 extern "C" clib::hkQsTransformf* hkbCharacter_accessPoseLocal(struct hkbCharacter* character);  // 140ad7d00: the character's pose in the space of the parents
-extern "C" void hkbGeneratorOutput_CopyPoseFillMissing(const clib::hkQsTransformf* pose, int numBones, const hkaSkeleton* skeleton, const void* mask,
+extern "C" void hkbLodUtils_initPoseFromPartialPoseLocal(const clib::hkQsTransformf* pose, int numBones, const hkaSkeleton* skeleton, const void* mask,
                               clib::hkQsTransformf* result);  // copies a pose, with the reference pose for what is missing
 
 namespace havok {

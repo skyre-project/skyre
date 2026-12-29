@@ -14,8 +14,8 @@ struct Struct_1412c33a0_a1 {
 static_assert(sizeof(Struct_1412c33a0_a1) == 0x10, "Struct_1412c33a0_a1 layout");
 }
 
-extern "C" long long sub_1412c1200(char* a1, int a2, unsigned long long a3, char* a4);
+extern "C" long long BSPlatform_BNet_ContentQuery_OnRequestDone(char* a1, int a2, unsigned long long a3, char* a4);  // 1412c1200
 
 extern "C" long long sub_1412c33a0(Struct_1412c33a0_a1* object /* src: GUESS (low) */, int* index /* src: GUESS (low) */, u64* page /* src: GUESS (medium) */, Opaque_1412c33a0_a4* output /* src: GUESS (low) */) {
-    return sub_1412c1200((char*)object->unk08, *index, *page, (char*)output);
+    return BSPlatform_BNet_ContentQuery_OnRequestDone((char*)object->unk08, *index, *page, (char*)output);
 }

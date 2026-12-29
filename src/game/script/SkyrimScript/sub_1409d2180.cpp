@@ -1,4 +1,4 @@
-// name: BSScript::Internal::VirtualMachine::ResolveVariableBinding  // src: GUESS (confidence: low) (resolves binding through VM vtable lookups, returns a Variant value and object, releases temporary r)
+// name: SkyrimScript::PackForm  // src: GUESS (confidence: medium) (makes a script variable for a plain form, finding or creating the bound object; story events pass QForm results)
 // Papyrus VM helper: resolve script object/variable binding for a2 through the VM interface a3 (vtable
 // slots +0x50/+0x68/+0xa8/+0xe0/+0x168/+0x178). Writes the resolved {value, object} into the return record a1
 // (zeroed first), releasing the temporary intrusive refs it took along the way.

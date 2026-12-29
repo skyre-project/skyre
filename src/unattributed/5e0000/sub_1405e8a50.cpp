@@ -24,7 +24,7 @@ extern "C" float DAT_1417ed69c;
 extern "C" float VATS_GetTargetUpdateMult(VATS* self);  // 1408083d0
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int defaultObjectIndex);  // 140154440: src: GUESS (medium) index into the default-object table
 extern "C" char* InitPointerHolder(void* dst, void* src);  // 140cd48e0: src: GUESS (low) copies a qword from src into dst
-extern "C" void sub_140cd4b00(void* self, float v);
+extern "C" void BSSoundCategoryHandle_SetFrequency(void* self, float v);  // 140cd4b00
 extern "C" void sub_1405e8b80();
 extern "C" long long TESAudio_UpdateRegionSounds();  // 1405e8e30
 
@@ -39,7 +39,7 @@ extern "C" long long sub_1405e8a50() {
         TESForm* refData = BGSDefaultObjectManager_GetDefaultObject(0x92);  // src: GUESS (low) form record for id 0x92
         if (refData) {
             InitPointerHolder(&outBuf, ((Struct_1405e8a50_refData*)refData)->unk30);
-            sub_140cd4b00(&outBuf, scaledValue);
+            BSSoundCategoryHandle_SetFrequency(&outBuf, scaledValue);
         }
         g_Main_UpdateScaledSettingValue_float = scaledValue;
     }

@@ -31,7 +31,7 @@ static_assert(sizeof(WaitingPlaces) == 0x20 && sizeof(DataArrayElement) == 0x10,
 
 extern "C" void hkIArchive_readArrayGeneric(hkIArchive* self, void* to, int elementBytes, int count);  // 140cc05c0: hkIArchive::readArrayGeneric
 extern "C" int ReadPackedInt(havok::BinaryReader* self);  // 140c68470: reads a packed number
-extern "C" void sub_140c69c20(havok::BinaryReader* self, havok::DataObjectRef* object, int unk, int unk2);  // readObjectTopLevel
+extern "C" void hkBinaryTagfileReader_Reader_readObjectTopLevel(havok::BinaryReader* self, havok::DataObjectRef* object, int unk, int unk2);  // 140c69c20: readObjectTopLevel
 extern "C" int hkMapBase_findOrInsertKey_a6770(void* map, void* allocator, long long key, long long value);  // 140aa6770: findOrInsertKey: the key's slot
 
 namespace havok {

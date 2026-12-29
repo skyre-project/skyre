@@ -26,7 +26,7 @@ struct Struct_140eab240_value_el_2 {
 extern "C" void sub_140eaaea0(void*);
 extern "C" void sub_140eaaf30(void*);
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void* sub_140eab440(char* arr /* src: GUESS (medium) */, unsigned long long chunkIdx /* src: GUESS (medium) */);
+extern "C" void* GArrayPagedBase_GFxGlyphFitter_VertexType_allocatePage(char* arr /* src: GUESS (medium) */, unsigned long long chunkIdx /* src: GUESS (medium) */);  // 140eab440
 namespace {
 // Struct_140eab2f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eab2f0_self {
@@ -87,7 +87,7 @@ unsigned long long GFxGlyphFitter::LineTo(short packedLo /* src: GUESS (medium) 
     if (packedLo != ((Struct_140eab240_value_el*)value)[slot].unk00 || packedHi != ((Struct_140eab240_value_el*)value)[slot].unk02) {
         unsigned long long chunkIdx = count >> 6;  // src: GUESS (medium)
         if (chunkIdx >= this->Vertices_NumPages) {
-            sub_140eab440((char*)&this->Vertices, chunkIdx);
+            GArrayPagedBase_GFxGlyphFitter_VertexType_allocatePage((char*)&this->Vertices, chunkIdx);
             chunks = this->Vertices_Pages;
             count = this->Vertices;
         }
@@ -132,7 +132,7 @@ unsigned int GFxGlyphFitter::MoveTo(short lo /* src: GUESS (low) */, short hi /*
     ++spans->unk00;
     unsigned long long pointPage = points->unk00 >> 6;  // src: GUESS (medium)
     if (pointPage >= points->unk08)
-        sub_140eab440((char*)&this->Vertices, pointPage);
+        GArrayPagedBase_GFxGlyphFitter_VertexType_allocatePage((char*)&this->Vertices, pointPage);
     ((Point_140eab2f0**)points->unk18)[pointPage][points->unk00 & 0x3F] = point;
     ++points->unk00;
     return *(unsigned int*)&point;  // src: GUESS (low)

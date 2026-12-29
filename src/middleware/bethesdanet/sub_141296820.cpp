@@ -67,8 +67,8 @@ extern "C" void FormatString_27190(BSString* self, const char* format, ...);  //
 extern "C" clib::BSFixedString* BSFixedString_ctor_b0f90(clib::BSFixedString* self, const char* text);  // 140eb0f90: constructor
 extern "C" void BSFixedString_Release(clib::BSFixedString* self);  // 140eb1100: BSFixedString::Release
 extern "C" void MemoryManager_Deallocate_de6a0(void* manager, void* block, bool aligned);  // 140cde6a0: MemoryManager::Deallocate
-extern "C" bool sub_1412b4de0(unsigned long long platform);  // IsSameKind: a file for the running platform
-extern "C" bool sub_140ce7e10(VersionRecord* self, int number, const char* text);  // sets both
+extern "C" bool BSPlatform_IsForCurrentPlatform(unsigned long long platform);  // 1412b4de0: IsSameKind: a file for the running platform
+extern "C" bool SetContentVersion(VersionRecord* self, int number, const char* text);  // 140ce7e10: sets both
 extern "C" char* crt_strstr_a97e6(const char* text, const char* part);  // 1415a97e6: strstr
 extern "C" ContentText* sub_141294270(ContentText* self, const ContentText* other);  // copy constructor
 extern "C" bnet::FixedString<64>* bnet_FixedString_64_ctor(bnet::FixedString<64>* self, const bnet::FixedString<64>* other);  // 1412940b0: copy constructor
@@ -125,7 +125,7 @@ extern "C" bool sub_141296820(void* self, const FileSpan* files, const char* con
         BSFixedString_ctor_b0f90(&suffixName, TextOf(suffix.text));
 
         for (const ModFile* file = files->first; file != files->first + files->count; ++file) {
-            if (!sub_1412b4de0(file->platform))
+            if (!BSPlatform_IsForCurrentPlatform(file->platform))
                 continue;
             VersionList versions = file->versions;
             size_t count = versions.Count();
@@ -137,7 +137,7 @@ extern "C" bool sub_141296820(void* self, const FileSpan* files, const char* con
                 if (newestTime >= version->time)
                     continue;
                 newestTime = version->time;
-                sub_140ce7e10(newest, (int)(version->time / kTicksPerSecond), version->name.Get());
+                SetContentVersion(newest, (int)(version->time / kTicksPerSecond), version->name.Get());
                 BSString_Set_0d710(versionText, version->unk070.Get(), 0);
                 const ContentText* texts = version->textsFirst;
                 const ContentText* textsEnd = texts + (version->textsLast - version->textsFirst);

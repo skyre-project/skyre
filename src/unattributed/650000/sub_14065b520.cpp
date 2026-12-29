@@ -45,12 +45,12 @@ extern "C" float DAT_1434364e4;
 
 extern "C" IUIMessageData* BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(void* key);  // 14062e6a0
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
-extern "C" void sub_140754640(PlayerCharacter* a, int b);
+extern "C" void PlayerCharacter_SetDifficultyLevel(PlayerCharacter* a, int b);  // 140754640
 extern "C" long long BGSSoundCategory_LoadVolumeFromSettings(void* p);  // 1403297b0
 extern "C" unsigned char BSAudioManager_QInitialized();  // 140cca630
 extern "C" void* TESAudio_QMasterAudioVolumeSetting();  // 1405e9f60
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
-extern "C" void sub_140cd0db0(BSAudioManager* p);
+extern "C" void BSAudioManager_RefreshAllSounds(BSAudioManager* p);  // 140cd0db0
 extern "C" void SetGlobal_ee6e0(unsigned char a);  // 140cee6e0
 extern "C" unsigned char sub_140ceee40(void* a, void* b, unsigned int c, int);
 extern "C" void EmptyFunction_66aa0();  // 140a66aa0
@@ -61,7 +61,7 @@ extern "C" long long sub_14065b520() {
     record->unk20 = 1;
     BSFixedString_assign_b11e0(&((Struct_14065b520_record_2*)record)->unk18, &g_pInterfaceStrings->userSettingsLoaded);
     g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->mainMenu, 0, (IUIMessageData*)record);  // UIMessageQueue::AddMessage
-    sub_140754640(g_pPlayer, iDifficulty_GamePlay);
+    PlayerCharacter_SetDifficultyLevel(g_pPlayer, iDifficulty_GamePlay);
     TESDataHandler* flushOwner = g_pTESDataHandler;  // src: GUESS (low) container whose list is flushed
     if (flushOwner) {
         void** entry = 0;  // src: GUESS (medium) list iterator
@@ -79,7 +79,7 @@ extern "C" long long sub_14065b520() {
         float value = *(float*)((char*)TESAudio_QMasterAudioVolumeSetting() + 8);  // src: GUESS (low) float from singleton
         BSAudioManager* audioMgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium) BSAudioManager::GetSingleton
         audioMgr->masterVolume = value;
-        sub_140cd0db0(audioMgr);
+        BSAudioManager_RefreshAllSounds(audioMgr);
     }
     unsigned char enabled = (bGamePadRumble_Controls && bGamepadEnable) ? 1 : 0;  // src: GUESS (medium) feature flag
     SetGlobal_ee6e0(enabled);

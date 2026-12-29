@@ -1,4 +1,4 @@
-// name: bnet::StartStreamDownload  // src: GUESS (confidence: low) (builds a result object via allocator/ctor path or vtable-produced out-struct path; returns a1)
+// name: bnet::StartStreamDownload  // src: GUESS (confidence: medium) (makes a StreamRequest from address and headers and queues it; file and image downloads start with it)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412ef760: builds a result object via allocator/ctor path or vtable-produced out-struct path; returns a1.
 #include <new>
@@ -17,7 +17,7 @@ struct Out {
 extern "C" unsigned char bnet_Library_IsRunning(void* a);  // 1412fce70
 extern "C" void bnet_HttpRequest_HttpRequest_FromUrl(void* out, unsigned long long a, void* b, void* c);  // 1413748a0
 extern "C" void bnet_MakeOperation_AndQueueCallback_db1b0(void* a, unsigned long long b, void* c);  // 1412db1b0
-extern "C" void* sub_141374ea0(void* a, void* b, unsigned long long c, unsigned long long d, unsigned long long e, void* f);
+extern "C" void* bnet_StreamRequest_ctor_74ea0(void* a, void* b, unsigned long long c, unsigned long long d, unsigned long long e, void* f);  // 141374ea0
 extern "C" void bnet_DeleteObject_eded0(unsigned long long);  // 1412eded0
 extern "C" void bnet_Client_QueueTask_ee6b0(void* a, void* b, void* c);  // 1412ee6b0
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
@@ -34,7 +34,7 @@ extern "C" void* sub_1412ef760(void* object /* src: GUESS (low) */, unsigned lon
         if (a2[1]) queryPtr = a2 + 1;
         unsigned long long v19 = *(unsigned long long*)((char*)bnet_GetGlobalContext() + 0x1a70) + 0x6b0;
         void* m = (*g_bnet_ModDetails_dtor_pItem)(0x11F0);
-        void* streamRequest = sub_141374ea0(m, &g2, a2[2], a2[3], *queryPtr, &v19);
+        void* streamRequest = bnet_StreamRequest_ctor_74ea0(m, &g2, a2[2], a2[3], *queryPtr, &v19);
         Out g1;
         g1.d = (unsigned long long)streamRequest;
         g1.f = bnet_DeleteObject_eded0;

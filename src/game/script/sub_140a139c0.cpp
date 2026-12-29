@@ -11,7 +11,7 @@ struct BSScript__IVirtualMachine;
 struct TESObjectREFR;
 struct SkyrimVM;
 extern "C" char SkyrimScript_CheckRegisterLOSValid(Actor* a, TESObjectREFR* b, BSScript__IVirtualMachine* c, unsigned int d);  // 1409d1a40
-extern "C" void sub_1409d9a80(void* g, long long x, int y, int z);
+extern "C" void SkyrimVM_RegisterForLOS(void* g, long long x, int y, int z);  // 1409d9a80
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 // body: MUDCRAB (unmapped/support/Function_a139c0.cpp)
@@ -20,6 +20,6 @@ extern "C" void sub_140a139c0(BSScript__Internal__VirtualMachine* self /* src: G
         // self->vt[0x168] returns a sub-object used for the 0x8b dispatch (slot is past Script_vtbl, so raw call kept)
         void* handler = self->GetObjectHandlePolicy1();  // src: GUESS (medium) (vtable call result)
         long long dispatchResult = (*(long long (**)(void*, int, void*))(*(char**)handler + 0x20))(handler, 0x8b, alias);  // retail mov rdx, rax: the 64-bit handle (cellfix5)  // src: GUESS (medium) (vtable call result)
-        sub_1409d9a80(GameVM_pInstance, dispatchResult, formA->formID, formB->formID);
+        SkyrimVM_RegisterForLOS(GameVM_pInstance, dispatchResult, formA->formID, formB->formID);
     }
 }

@@ -1,4 +1,4 @@
-// name: ClearAndFreeEntryArray  // src: GUESS (confidence: low) (frees 0x20-byte entries' payloads, deallocates the array via MemoryManager, zeroes count and capacit)
+// name: BSTHashMap<MagicItem *,BSTTuple<InventoryItem<MagicItemData> *,ActiveEffect *>>::~BSTHashMap  // src: GUESS (confidence: medium) (frees a table with two-pointer values; first map of the magic menu's active effect visitor)
 // sub_140955990: release per-entry resources of array at this+0x20 (count at +4), free array via MM, zero fields.
 #include "types/MemoryManager.h"
 #include <intrin.h>

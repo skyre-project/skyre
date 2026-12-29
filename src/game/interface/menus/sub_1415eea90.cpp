@@ -1,4 +1,4 @@
-// name: MenuManager::ProcessTopState  // src: GUESS (confidence: low) (dispatches on top of a global state stack; states 1, 4, 5 call different owner objects and message h)
+// name: UIPageManager::OnContentListUpdated  // src: GUESS (confidence: medium) (called after a content list changed the side bar: refreshes search results or opens them, by top page)
 // Reconstruct sub_1415eea90: dispatches action based on top state of global stack (0x14369acb8).
 #include <intrin.h>
 #include <stdint.h>
@@ -27,9 +27,9 @@ struct Opaque_1415eea90_flag;
 struct Opaque_1415c1cc0_extraArg;
 
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" void sub_1415c1cc0(unsigned int code, const void* ctx1, void* ctx2, void* ctx3);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const void* ctx1, void* ctx2, void* ctx3);  // 1415c1cc0
 extern "C" bool sub_1415c23c0(void* out1 /* src: GUESS (low) */, void* out2 /* src: GUESS (low) */);
-extern "C" void sub_1415f12d0(void* owner /* src: GUESS (medium) */, unsigned int mode /* src: GUESS (low) */, void* text /* src: GUESS (medium) */, void* flagVal /* src: GUESS (low) */);
+extern "C" void UIPageManager_OpenSearchResults(void* owner /* src: GUESS (medium) */, unsigned int mode /* src: GUESS (low) */, void* text /* src: GUESS (medium) */, void* flagVal /* src: GUESS (low) */);  // 1415f12d0
 extern "C" void SearchResultsPage_RefreshListItems(void* target /* src: GUESS (medium) */);  // 1416157d0
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 
@@ -129,13 +129,13 @@ extern "C" void sub_1415eea90(Opaque_1415eea90_flag* flag /* src: GUESS (low) */
         StdStr str;  // src: GUESS (medium) output message string
         obj->unkB0 = 0;
         if (sub_1415c23c0(&str, &vec)) {
-            sub_1415c1cc0(0x17, str_Empty_19, 0, 0);
+            SendMarketplaceEvent_c1cc0(0x17, str_Empty_19, 0, 0);
             char* s = str.c_str();  // src: GUESS (medium) message text
             *(char*)&flag = 1;
-            sub_1415f12d0(obj->unk60, 0, s, flag);
+            UIPageManager_OpenSearchResults(obj->unk60, 0, s, flag);
         } else {
             obj->unkA1 = 1;
-            sub_1415c1cc0(0x16, str_Empty_19, 0, 0);
+            SendMarketplaceEvent_c1cc0(0x16, str_Empty_19, 0, 0);
         }
     } else if (state == 1) {
         Struct_1415eea90_obj* obj = (Struct_1415eea90_obj*)mgr->obj30;  // src: GUESS (medium) state-1 owner object
@@ -143,10 +143,10 @@ extern "C" void sub_1415eea90(Opaque_1415eea90_flag* flag /* src: GUESS (low) */
         StdStr str;  // src: GUESS (medium) output message string
         if (sub_1415c23c0(&str, &vec) && obj->unk91 != 0) {
             obj->unk91 = 0;
-            sub_1415c1cc0(0x17, str_Empty_19, 0, 0);
+            SendMarketplaceEvent_c1cc0(0x17, str_Empty_19, 0, 0);
             char* s = str.c_str();  // src: GUESS (medium) message text
             *(char*)&flag = 0;
-            sub_1415f12d0(obj->unk60, 0, s, flag);
+            UIPageManager_OpenSearchResults(obj->unk60, 0, s, flag);
         }
     }
 }

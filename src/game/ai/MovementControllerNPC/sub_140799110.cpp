@@ -36,7 +36,7 @@ extern "C" float DAT_1420d4748;
 extern "C" char AnimationSystemUtils_GetAnimationEndpoint(Actor*, MovementWeightedPoseTrack*, void*, void*, void*, void*, void*, void*, void*);  // 140548ec0
 extern "C" void* BSFixedString_assign_b11e0(void*, void*);  // 140eb11e0
 extern "C" FixedStrings* FixedStrings_GetSingleton();  // 1401544f0
-extern "C" bool sub_1405481b0(MovementWeightedPoseTrack*, void*, void*);
+extern "C" bool AnimationSystemUtils_GetEventTimeFromClipData(MovementWeightedPoseTrack*, void*, void*);  // 1405481b0
 
 extern "C" char sub_140799110(Actor* self /* src: GUESS (low) */, Opaque_140799110_src* src /* src: GUESS (medium) */,
                               MovementWeightedPoseTrack* obj /* src: GUESS (low) */, Struct_140799110_record* record /* src: GUESS (medium) */) {
@@ -48,11 +48,11 @@ extern "C" char sub_140799110(Actor* self /* src: GUESS (low) */, Opaque_1407991
         float baseValue = *(float*)&record->unk48;  // src: GUESS (medium)
         float* pLow = &record->unk4C;  // src: GUESS (medium)
         FixedStrings* fixedStrings = FixedStrings_GetSingleton();  // src: GUESS (medium)
-        if (sub_1405481b0(obj, &fixedStrings->pathTweenerStart, pLow) == 0)
+        if (AnimationSystemUtils_GetEventTimeFromClipData(obj, &fixedStrings->pathTweenerStart, pLow) == 0)
             *pLow = 0.0f;
         fixedStrings = FixedStrings_GetSingleton();
         float value;  // src: GUESS (low)
-        if (sub_1405481b0(obj, &fixedStrings->pathTweenerEnd, pHigh) == 0) {
+        if (AnimationSystemUtils_GetEventTimeFromClipData(obj, &fixedStrings->pathTweenerEnd, pHigh) == 0) {
             value = baseValue - fTweenerAnimDurationOffset_Pathfinding;
             *pHigh = value;
         } else {

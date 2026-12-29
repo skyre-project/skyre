@@ -1,4 +1,4 @@
-// name: GMsgFormat::FormatScriptError  // src: GUESS (confidence: low) (formats a message with one text argument in a 0x200-byte arena; the script error functions of GASEnvironment call it)
+// name: G_Format  // src: GUESS (confidence: high) (runs a GMsgFormat over a sink, a format like '{0} : {1}' and two arguments)
 // sub_140d1ad40: two-pass iterate-and-collect over a list using a 0x200-byte bump arena; returns it.ret
 #include "types/GMemoryHeap.h"
 #include <windows.h>

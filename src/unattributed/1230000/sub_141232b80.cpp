@@ -1,4 +1,4 @@
-// name: ApplyCoefficientsToObject  // src: GUESS (confidence: low) (reads 13 floats from a block at scrambled offsets, forwards each to a virtual setter slot)
+// name: NiTransform::SaveBinary  // src: GUESS (confidence: high) (writes translation, transposed rotation and scale to the stream; mirror of the LoadBinary beside it)
 // Calls vtable slot +8 on self with 13 floats read from d (offsets 0x24,0x28,0x2c,0x0,0xc,0x18,0x4,0x10,0x1c,0x8,0x14,0x20,0x30); returns 1.
 #include "types/PathingStreamSaveGame.h"
 #include <windows.h>

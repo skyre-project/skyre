@@ -2,13 +2,13 @@
 // sub_1415dfa10: dispatch on a1+0x74 flag / a1+0x70 mode; tail-calls helpers.
 #include "types/LoadOrderBox.h"
 #include "types/OfflineLoadOrder.h"
-extern "C" __int64 sub_1415df9a0(OfflineLoadOrder* p);
+extern "C" __int64 OfflineLoadOrder_FocusLoadOrderBox(OfflineLoadOrder* p);  // 1415df9a0
 extern "C" __int64 ScrollBar_StepForward(void* p);  // 1415ea7d0
 
 extern "C" __int64 sub_1415dfa10(OfflineLoadOrder* self) {
     // unk74 is a byte flag; nonzero takes the first branch
     if ((char)self->unk74) {
-        sub_1415df9a0(self);
+        OfflineLoadOrder_FocusLoadOrderBox(self);
         return self->loadOrderBox->MoveSelectedEntryDown();
     }
     unsigned mode = (unsigned)self->unk70;  // src: GUESS (medium)

@@ -153,7 +153,7 @@ extern "C" unsigned long long hkMemorySystem_getInstance();  // 140abfb50
 extern "C" void sub_140b58bc0(char* a);
 extern "C" void sub_140b58c00(char* a);
 extern "C" void hkpEntityAabbUtil_entityBatchRecalcAabb(hkpProcessCollisionInput* a1, void* a2, int a3);  // 140b67210
-extern "C" void sub_140c03d90(PairArr* added, PairArr* removed);
+extern "C" void hkpTypedBroadPhaseDispatcher_removeDuplicates(PairArr* added, PairArr* removed);  // 140c03d90
 extern "C" void hkpTypedBroadPhaseDispatcher_addPairs(char* self, char** e, int n, char** cmp);  // 140c04200
 extern "C" void hkpTypedBroadPhaseDispatcher_removePairs(char* tbl, char** pair, int n);  // 140c042b0
 extern "C" void sub_140c1efb0(char* a);
@@ -302,7 +302,7 @@ extern "C" void sub_1410d4790(void* a1, char** a2, unsigned int a3, hkpWorld* a4
 
     if (added.size + removed.size > 0) {
         mon_push1("StRemoveDup", hkMonitorStream_m_instance);
-        sub_140c03d90(&added, &removed);
+        hkpTypedBroadPhaseDispatcher_removeDuplicates(&added, &removed);
     }
 
     if (a5) {

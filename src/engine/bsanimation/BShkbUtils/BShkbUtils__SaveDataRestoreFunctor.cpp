@@ -418,18 +418,18 @@ struct GlobalTransitionData {
 static_assert(offsetof(GlobalTransitionData, machinesById) == 0x50, "global transition data layout");
 
 }
-extern "C" unsigned long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(const void* map, unsigned long long key, unsigned long long defaultValue);
-extern "C" void* hkbBehaviorGraph_getNodeClone_ce3b0(hkbBehaviorGraph* graph, void* node);
-extern "C" void hkbBehaviorGraph_doGlobalTransition(hkbBehaviorGraph* graph, hkbContext* context, GlobalTransition* transition, int index);
-extern "C" int hkbBindable_copyVariablesToMembers(void* node, hkbContext* context, bool unk);
-extern "C" void* GetGlobal_dfb20();
-extern "C" int hkbStateMachine_getStateIndex(hkbStateMachine* machine, int stateId);
-extern "C" void hkbStateMachine_doGlobalTransition(hkbStateMachine* machine, hkbContext* context, const hkbStateMachineProspectiveTransitionInfo* transition);
-extern "C" void hkbStateMachine_beginTransition(hkbStateMachine* machine, hkbContext* context, const hkbStateMachineProspectiveTransitionInfo* transition, bool unk);
-extern "C" void hkbStateMachine_endTransition(hkbStateMachine* machine, int index, hkbContext* context);
-extern "C" void hkbBehaviorGraph_updateActiveNodes(hkbBehaviorGraph* graph, hkbContext* context, void* unk);
-extern "C" int hkbStateMachine_GetStateIndexByName(hkbStateMachine* machine, int stateId, const FixedString* stateName);
-extern "C" void sub_140c40d00(Functor* self, hkbContext* context, hkbStateMachine* machine, int stateId);
+extern "C" unsigned long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(const void* map, unsigned long long key, unsigned long long defaultValue);  // 140aa6960
+extern "C" void* hkbBehaviorGraph_getNodeClone_ce3b0(hkbBehaviorGraph* graph, void* node);  // 140ace3b0
+extern "C" void hkbBehaviorGraph_doGlobalTransition(hkbBehaviorGraph* graph, hkbContext* context, GlobalTransition* transition, int index);  // 140ad01b0
+extern "C" int hkbBindable_copyVariablesToMembers(void* node, hkbContext* context, bool unk);  // 140adba30
+extern "C" void* GetGlobal_dfb20();  // 140adfb20
+extern "C" int hkbStateMachine_getStateIndex(hkbStateMachine* machine, int stateId);  // 140af4a30
+extern "C" void hkbStateMachine_doGlobalTransition(hkbStateMachine* machine, hkbContext* context, const hkbStateMachineProspectiveTransitionInfo* transition);  // 140af4a70
+extern "C" void hkbStateMachine_beginTransition(hkbStateMachine* machine, hkbContext* context, const hkbStateMachineProspectiveTransitionInfo* transition, bool unk);  // 140af71c0
+extern "C" void hkbStateMachine_endTransition(hkbStateMachine* machine, int index, hkbContext* context);  // 140af7730
+extern "C" void hkbBehaviorGraph_updateActiveNodes(hkbBehaviorGraph* graph, hkbContext* context, void* unk);  // 140b29f40
+extern "C" int hkbStateMachine_GetStateIndexByName(hkbStateMachine* machine, int stateId, const FixedString* stateName);  // 140c40c10
+extern "C" void BShkbUtils_SaveDataRestoreFunctor_SetMachineState(Functor* self, hkbContext* context, hkbStateMachine* machine, int stateId);  // 140c40d00
 // 140ce25f0
 static __forceinline const SavedState* FindSavedState(const SavedStateTable* table, const char* path) {
     unsigned hash;
@@ -526,7 +526,7 @@ static __forceinline void RestoreTransition(Functor* self, hkbContext* context, 
     if (machine->currentStateID != fromStateId && fromStateId != kNone) {
         if (!isFirst)
             hkbBehaviorGraph_updateActiveNodes(root, context, nullptr);
-        sub_140c40d00(self, context, machine, fromStateId);
+        BShkbUtils_SaveDataRestoreFunctor_SetMachineState(self, context, machine, fromStateId);
     }
     hkbBehaviorGraph* owner = nullptr;
     const auto* transitions = FindTransitions(root, machine, saved, fromStateId, reference.fromStateIndex == kNone);
@@ -550,7 +550,7 @@ static __forceinline void Restore(Functor* self, hkbContext* context, hkbBehavio
         for (unsigned i = saved.firstTransition; i < last; ++i)
             RestoreTransition(self, context, root, machine, ((const SavedData*)self->saveData)->transitions->items[i], i == saved.firstTransition);
         if (machine->currentStateID != stateId) {
-            sub_140c40d00(self, context, machine, stateId);
+            BShkbUtils_SaveDataRestoreFunctor_SetMachineState(self, context, machine, stateId);
             return;
         }
         if (context->eventTriggeredTransition)
@@ -580,8 +580,8 @@ struct Struct_140c40d00_target {
 };
 static_assert(sizeof(Struct_140c40d00_target) == 0xB8, "Struct_140c40d00_target layout");
 }
-extern "C" hkbNode* hkbBehaviorGraph_getNodeClone_ce660(hkbBehaviorGraph* a, hkbNode* b);
-extern "C" long long hkbBehaviorGraph_setStateOfStateMachine(char* a, hkbBehaviorGraph* b, char* c, int d, Struct_140c40020* e, bool f, bool g, bool h);
+extern "C" hkbNode* hkbBehaviorGraph_getNodeClone_ce660(hkbBehaviorGraph* a, hkbNode* b);  // 140ace660
+extern "C" long long hkbBehaviorGraph_setStateOfStateMachine(char* a, hkbBehaviorGraph* b, char* c, int d, Struct_140c40020* e, bool f, bool g, bool h);  // 140ace690
 
 // sub_140c3f7c0  name: BShkbUtils::SaveDataRestoreFunctor::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of BShkbUtils::GraphInspectionFunctor; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // sub_140c3f7c0: populates modifier fields from scatter tables by RTTI type and fixed-string key
@@ -918,15 +918,15 @@ bool BShkbUtils__SaveDataRestoreFunctor::sub_140c40020(hkbContext* context, hkbS
     }
     hkbBindable_copyVariablesToMembers(machine, context, false);
     if (behavior && root && machine->currentStateID != machine->startStateID)
-        sub_140c40d00(self, context, machine, machine->startStateID);
+        BShkbUtils_SaveDataRestoreFunctor_SetMachineState(self, context, machine, machine->startStateID);
     else if (numTransitions > 0 && root)
         hkbBehaviorGraph_updateActiveNodes(root, context, nullptr);
     context->behavior = behavior;
     return false;
 }
 
-// sub_140c40d00  name: BShkbUtils::SaveDataRestoreFunctor::ExecuteWithSavedStateCall  // src: GUESS (confidence: low) (saves state+0x8, clears it around a resolve-and-dispatch call, then restores it and clears state+0x3)
-long long BShkbUtils__SaveDataRestoreFunctor::ExecuteWithSavedStateCall(Struct_140c40020* state /* src: GUESS (medium) */, char* key /* src: GUESS (low) */, int flags /* src: GUESS (low) */) {
+// sub_140c40d00  name: BShkbUtils::SaveDataRestoreFunctor::SetMachineState  // src: GUESS (confidence: medium) (gets the state machine's clone and calls hkbBehaviorGraph::setStateOfStateMachine; RestoreTransition passes the machine and fromStateId)
+long long BShkbUtils__SaveDataRestoreFunctor::SetMachineState(Struct_140c40020* state /* src: GUESS (medium) */, char* key /* src: GUESS (low) */, int flags /* src: GUESS (low) */) {
     SKD_FN(140c40d00);
     (void)((char*)this);
     // Save the pointer at state+0x8 and clear it around the call.

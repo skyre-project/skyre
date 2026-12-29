@@ -269,7 +269,7 @@ extern "C" bool sub_140ac6b20(void* a1);
 extern "C" void* sub_140ac6cc0(void* a1);
 extern "C" void hkbRagdollDriver_scaleTransf(void* a1, void* a2, void* a3);  // 140ac9090
 extern "C" void hkbGeneratorOutput_setAllPoseBonesValid(char** a1);  // 140ad84b0
-extern "C" void sub_140ad8670(char** a1, void* a2, void* a3);
+extern "C" void hkbLodUtils_computeFullPoseModelFromPartialPoseLocal_d8670(char** a1, void* a2, void* a3);  // 140ad8670
 extern "C" void hkbGeneratorOutputUtils_setPoseLocalSpaceMapped(void* a1, char** a2, void* a3, void* a4);  // 140ad8860
 extern "C" void hkaSkeletonMapper_mapPose_ecaa0(void* a1, void* a2, void* a3, void* a4, int a5);  // 140becaa0
 extern "C" __int64 hkaSkeletonUtils_transformLocalPoseToModelPose(int a1, void* a2, __int64 a3, __int64 a4);  // 140bf1250
@@ -322,7 +322,7 @@ extern "C" void sub_140aca440(
         int32_t v20 = (0x30 * unk30 + 0x7F) & ~0x7F;
         void* v19 = lifoAlloc(hkMemoryRouter_s_memoryRouter, v20, hkLifoAllocator_allocateFromNewSlab);
 
-        sub_140ad8670((char**)object, animationSkeletonData, v19);
+        hkbLodUtils_computeFullPoseModelFromPartialPoseLocal_d8670((char**)object, animationSkeletonData, v19);
 
         Struct_140aca440_v84* unk40 = (Struct_140aca440_v84*)((Struct_140aca440_unk88*)self->unk88)->unk40;
         int v22 = unk40->unk30;
@@ -403,7 +403,7 @@ extern "C" void sub_140aca440(
     int32_t worldPoseBytes = (0x30 * size + 0x7F) & ~0x7F;
     void* v58 = lifoAlloc(hkMemoryRouter_s_memoryRouter, worldPoseBytes, hkLifoAllocator_allocateFromNewSlab);
 
-    sub_140ad8670((char**)object, skeleton, v58);
+    hkbLodUtils_computeFullPoseModelFromPartialPoseLocal_d8670((char**)object, skeleton, v58);
     hkbGeneratorOutputUtils_setPoseLocalSpaceMapped(v52, (char**)object, ((Struct_140aca440_x50_b*)(((Struct_140aca440_inOut_b*)(*inOut))->unk50))->unk28, v58);
 
     float unkB4, unkB8;

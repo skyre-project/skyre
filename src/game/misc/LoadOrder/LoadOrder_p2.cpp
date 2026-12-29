@@ -137,10 +137,10 @@ extern "C" char DAT_141b58640[];
 extern "C" char DAT_141b58f90[];
 extern "C" void* DAT_14369acd8;
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
-extern "C" void sub_1415c1cc0(unsigned code, void* a2);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2);  // 1415c1cc0
 extern "C" char* sub_141600750(char* a, char* b);
 extern "C" void UIMessageManager_CreateDialogMessage(void* a, void* b);  // 1415f90c0
-extern "C" void sub_1415e5c60(void* a, unsigned b, void* c);
+extern "C" void UI_bottomBar_SetButtonText(void* a, unsigned b, void* c);  // 1415e5c60
 extern "C" void LoadOrder_RenameMod(Struct_1415eeeb0* a, void* b);
 namespace {
 // Struct_1415f6e90_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -158,8 +158,8 @@ struct Str;
 struct Vec32;
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" Vec32* std_vector_T32_ctor(Vec32* self, Vec32* src, void*, void*);  // 140119be0
-extern "C" bool sub_1415e5b00(char* self, int target);
-extern "C" bool sub_1415e5bb0(char* self, void* arg);
+extern "C" bool UI_bottomBar_ShowButton(char* self, int target);  // 1415e5b00
+extern "C" bool UI_bottomBar_HideButton(char* self, void* arg);  // 1415e5bb0
 namespace {
 struct TagStr {
     unsigned long long w[4];
@@ -170,7 +170,7 @@ struct Vec32_1415f7c00 {
     __m128i a;
     long long b;
 };
-extern "C" void sub_141603c60(LoadOrderBox* s);
+extern "C" void LoadOrderBox_ResetSelection(LoadOrderBox* s);  // 141603c60
 struct V4 {
     float v[4];
 };
@@ -180,7 +180,7 @@ extern "C" char DAT_1420db8b0[];
 extern "C" char DAT_141b5c6f0[];
 extern "C" char DAT_141b5c6a0[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void sub_1415e6c50(void* self, MenuPageHost* arg);
+extern "C" void UI_bottomBar_Initialize(void* self, MenuPageHost* arg);  // 1415e6c50
 extern "C" void LoadOrder_RefreshList(LoadOrder* self);  // 1415f8a10
 
 // sub_1415f6d60  name: LoadOrder::ToggleModEnabled  // src: GUESS (confidence: medium) (toggles mod enabled flag, refreshes UI, notifies menu)
@@ -212,13 +212,13 @@ void LoadOrder::ToggleModEnabled() {
         Struct_1415f6d60_modData* refreshedData = entry->unkA0;  // src: GUESS (low)
         const char* stateKey = (refreshedData->unkE1 == 0) ? str_EnableMod : str_DisableMod;  // src: GUESS (medium)
         u64* internedState = StringInternMap_GetOrInsert(stateKey);  // src: GUESS (medium)
-        sub_1415e5c60(this->unk58, 5u, internedState);
+        UI_bottomBar_SetButtonText(this->unk58, 5u, internedState);
         char* uiObj = ((Struct_1415f6d60_unk58*)this->unk58)->unk70;  // src: GUESS (low)
         (*(void (**)(void*))(*(char**)uiObj + 0xb0))(uiObj);
         Struct_1415eeeb0* notifyTarget = (Struct_1415eeeb0*)(this->unk60);  // src: GUESS (low)
         if (notifyTarget)
             LoadOrder_RenameMod(notifyTarget, entry->unkA0);
-        ((void (*)(unsigned, void*))sub_1415c1cc0)(3u, str_UIMenuOK);
+        ((void (*)(unsigned, void*))SendMarketplaceEvent_c1cc0)(3u, str_UIMenuOK);
     }
 }
 
@@ -250,7 +250,7 @@ void LoadOrder::HandleMenuOK() {
         ReportContentAction(8, target, (void*)argument.data);
     else
         ReportContentAction(7, target, (void*)argument.data);
-    sub_1415c1cc0(3u, str_UIMenuOK);
+    SendMarketplaceEvent_c1cc0(3u, str_UIMenuOK);
 }
 
 // sub_1415f6f10  name: LoadOrder::RefreshModStateTags  // src: GUESS (confidence: medium) (builds EnableMod/DisableMod and Like/Unlike tag strings for the selected target, then dispatches UI )
@@ -288,26 +288,26 @@ long long LoadOrder::RefreshModStateTags() {
             if (!((Struct_1415f6f10_unkA0*)target->unkA0)->unkE1)
                 modStateStr = "EnableMod";
             u64* hashEnable = StringInternMap_GetOrInsert(modStateStr);  // src: GUESS (medium)
-            sub_1415e5c60((char*)((long long*)this)[0xB], 5, hashEnable);
+            UI_bottomBar_SetButtonText((char*)((long long*)this)[0xB], 5, hashEnable);
             const char* likeStr = "Unlike";  // src: GUESS (medium)
             if (!((Struct_1415f6f10_unkA0*)target->unkA0)->unkD8)
                 likeStr = "Like";
             u64* hashLike = StringInternMap_GetOrInsert(likeStr);  // src: GUESS (medium)
-            sub_1415e5c60((char*)((long long*)this)[0xB], 1, hashLike);
+            UI_bottomBar_SetButtonText((char*)((long long*)this)[0xB], 1, hashLike);
             bool isActive = (*(bool (**)(void*))(*(char**)target + 0x78))(target);  // src: GUESS (medium)
             Struct_1415e56b0* dispatchSelf = (Struct_1415e56b0*)((long long*)this)[0xB];  // src: GUESS (medium)
             if (isActive)
-                sub_1415e5b00((char*)dispatchSelf, 1);
+                UI_bottomBar_ShowButton((char*)dispatchSelf, 1);
             else
-                sub_1415e5bb0((char*)dispatchSelf, (void*)1);
-            sub_1415e5b00((char*)((long long*)this)[0xB], 4);
-            sub_1415e5b00((char*)((long long*)this)[0xB], 0);
-            sub_1415e5b00((char*)((long long*)this)[0xB], 5);
+                UI_bottomBar_HideButton((char*)dispatchSelf, (void*)1);
+            UI_bottomBar_ShowButton((char*)((long long*)this)[0xB], 4);
+            UI_bottomBar_ShowButton((char*)((long long*)this)[0xB], 0);
+            UI_bottomBar_ShowButton((char*)((long long*)this)[0xB], 5);
         } else {
-            sub_1415e5bb0((char*)((long long*)this)[0xB], (void*)4);
-            sub_1415e5bb0((char*)((long long*)this)[0xB], nullptr);
-            sub_1415e5bb0((char*)((long long*)this)[0xB], (void*)1);
-            sub_1415e5bb0((char*)((long long*)this)[0xB], (void*)5);
+            UI_bottomBar_HideButton((char*)((long long*)this)[0xB], (void*)4);
+            UI_bottomBar_HideButton((char*)((long long*)this)[0xB], nullptr);
+            UI_bottomBar_HideButton((char*)((long long*)this)[0xB], (void*)1);
+            UI_bottomBar_HideButton((char*)((long long*)this)[0xB], (void*)5);
         }
         char* uiObj = *(char**)((char*)((long long*)this)[0xB] + 0x70);  // src: GUESS (medium)
         return (*(long long (**)(void*))(*(char**)uiObj + 0xB0))(uiObj);
@@ -320,7 +320,7 @@ long long LoadOrder::RefreshModStateTags() {
 long long LoadOrder::UpdateSelectedEntryInfo() {
     SKD_FN(1415f7c00);
     this->unk70 = 0;
-    sub_141603c60(this->loadOrderBox);
+    LoadOrderBox_ResetSelection(this->loadOrderBox);
     LoadOrderBox* list = this->loadOrderBox;  // src: GUESS (low)
     char** items = (char**)list->entries.data;  // src: GUESS (low)
     unsigned index = list->selectedIndex;  // src: GUESS (medium)
@@ -347,10 +347,10 @@ long long LoadOrder::UpdateSelectedEntryInfo() {
         this->unk98->SetContent(textBuf, (char**)&label, true, entry->unkA0->unkD5);
     }
     this->vf11();
-    sub_1415e5bb0((char*)this->unk58, (void*)4);
-    sub_1415e5bb0((char*)this->unk58, nullptr);
-    sub_1415e5bb0((char*)this->unk58, (void*)1);
-    sub_1415e5bb0((char*)this->unk58, (void*)5);
+    UI_bottomBar_HideButton((char*)this->unk58, (void*)4);
+    UI_bottomBar_HideButton((char*)this->unk58, nullptr);
+    UI_bottomBar_HideButton((char*)this->unk58, (void*)1);
+    UI_bottomBar_HideButton((char*)this->unk58, (void*)5);
     char* obj = ((Struct_1415f6d60_unk58*)this->unk58)->unk70;  // src: GUESS (low)
     return (*(long long (**)(void*))(*(char**)obj + 0xb0))(obj);
 }
@@ -372,8 +372,8 @@ void* LoadOrder::Initialize(MenuPageHost* parent /* src: GUESS (low) */) {
     loadOrderBox = 0;
     this->unk70 = 0;
     *(unsigned short*)&this->unk88 = 0;
-    sub_1415e6c50(this->unk58, parent);
-    sub_1415e6c50(this->unkA8, parent);
+    UI_bottomBar_Initialize(this->unk58, parent);
+    UI_bottomBar_Initialize(this->unkA8, parent);
     this->vf11();
     layoutHeight = (((Struct_1415f7d60_DAT_1420db8b0*)g_MenuManager_UpdateViewportLayout_vector_6)->unk08 + 1.0f) * 2160.0f;
     *(unsigned long long*)&this->left = 0;

@@ -12,7 +12,7 @@ extern "C" Params* bnet_CallbackParams_ctor_c8320(Params* self, Params* other); 
 extern "C" void BSPlatform_LogOperationResult_Stripped(unsigned long long operation, long long error, const bnet::HttpResponseInfo* response);  // 1412b1ec0: does nothing
 extern "C" ContentList* BSUserContentCollection_ctor_74f70(ContentList* self);  // 141274f70: constructor
 extern "C" void BSPlatform_BSUserCollection_assign(ContentList* self, const Collection* collection);  // 1412755e0: takes over the library's values
-extern "C" void sub_141275170(ContentList* self);  // destructor
+extern "C" void BSPlatform_BSUserContentCollection_dtor(ContentList* self);  // 141275170: destructor
 extern "C" __declspec(noreturn) void std_Xbad_function_call();  // std::_Xbad_function_call
 
 extern "C" void sub_1412caf20(void* self, Params* params) {
@@ -34,7 +34,7 @@ extern "C" void sub_1412caf20(void* self, Params* params) {
         if (!callable)
             std_Xbad_function_call();
         CallOnResult(callable, result, operation, &contents);
-        sub_141275170(&contents);
+        BSPlatform_BSUserContentCollection_dtor(&contents);
     });
     moved->answer.Reset();
 }

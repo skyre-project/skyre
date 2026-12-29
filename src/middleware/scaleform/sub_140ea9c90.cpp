@@ -1,4 +1,4 @@
-// name: scePad_StoreCalibration  // src: GUESS (confidence: low) (copies two calibration blocks and works six numbers out of them)
+// name: scePad_StoreFirmwareInfo  // src: GUESS (confidence: medium) (parses two 16-byte texts and version numbers of the feature report; callers check firmwareVersion right after)
 // sub_140ea9c90: copies two 16-byte blocks from a2 into a1, then stores six helper results at a1+0x1d4..0x1e0.
 #include <intrin.h>
 #include <windows.h>

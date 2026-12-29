@@ -1,5 +1,5 @@
 #include "types/_nested.h"
-// name: ReleasePointerArrayPair  // src: GUESS (confidence: low) (two inline/heap pointer arrays each release elements via sub_140eb1100, then free storage and reset )
+// name: DestroyMovementNameSet  // src: GUESS (confidence: medium) (Destroys two eight-place string arrays; Main::Shutdown runs it on sets holding arbiter and agent names)
 // Tears down two pointer-array sub-containers of a(n) object (arrays of 8-byte elements, released per element, then reset).
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 struct BSStringPool__Entry;

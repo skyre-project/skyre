@@ -16,8 +16,8 @@ struct IAllocatorFunctor {
 };
 }  // namespace
 
-extern "C" unsigned sub_1407a2010(unsigned* a1, char* a2);
-extern "C" unsigned sub_1407a20d0(unsigned* a1, void* const* a2);
+extern "C" unsigned BSTArray_Add_a2010(unsigned* a1, char* a2);  // 1407a2010
+extern "C" unsigned BSTArray_Add_a20d0(unsigned* a1, void* const* a2);  // 1407a20d0
 extern "C" void* MovementHandlerAgentSprintActionTrigger_GetAgentType_a5b20(void);  // 1407a5b20
 extern "C" void* MovementHandlerAgentStairsHelper_GetAgentType_a6680(void);  // 1407a6680
 extern "C" void* MovementPlannerAgentWarp_GetAgentType_a9340(void);  // 1407a9340
@@ -147,12 +147,12 @@ struct SmallArray56 {
 
 __forceinline void AddProp1(unsigned* table, const void* nameSrc, void* ptr, int sz) {
     PropEntry e(nameSrc, &MovementManager_CurrentMovementStateInterfaceName, ptr, sz);
-    sub_1407a2010(table, (char*)&e);
+    BSTArray_Add_a2010(table, (char*)&e);
 }
 
 __forceinline void AddProp2(unsigned* table, const void* nameSrc, void* ptr, int sz) {
     PropEntry e(nameSrc, &MovementManager_CurrentMovementStateInterfaceName, ptr, sz);
-    sub_1407a20d0(table, (void* const*)&e);
+    BSTArray_Add_a20d0(table, (void* const*)&e);
 }
 
 }  // namespace

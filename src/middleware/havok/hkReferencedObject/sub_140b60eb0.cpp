@@ -81,7 +81,7 @@ extern "C" void hkpSimulation_collideEntitiesBroadPhaseDiscrete(char** a1, int a
 extern "C" void hkSweptTransformUtil_freezeMotionState_02dc0(float time, Swept* s);  // 140c02dc0
 extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* a2);  // 140c03870
 extern "C" void hkpLinkedCollidable_sortEntries(char* self);  // 140c03990
-extern "C" void sub_140c05aa0(char* a1, void* a2);
+extern "C" void hkAgentNnMachine_AppendTrack(char* a1, void* a2);  // 140c05aa0
 
 extern "C" void sub_140b60eb0(hkpRigidBody* entity, unsigned int newMotionType, unsigned int a3, unsigned int a4) {
     unsigned int oldMotionType = entity->motion.type;
@@ -178,8 +178,8 @@ extern "C" void sub_140b60eb0(hkpRigidBody* entity, unsigned int newMotionType, 
             }
         }
 
-        sub_140c05aa0((char*)&entity->simulationIsland->narrowphaseAgentTrack.unk00, &small2);
-        sub_140c05aa0((char*)&entity->simulationIsland->midphaseAgentTrack.unk00, &small1);
+        hkAgentNnMachine_AppendTrack((char*)&entity->simulationIsland->narrowphaseAgentTrack.unk00, &small2);
+        hkAgentNnMachine_AppendTrack((char*)&entity->simulationIsland->midphaseAgentTrack.unk00, &small1);
 
         if (newMotionType == 5) {
             hkSweptTransformUtil_freezeMotionState_02dc0(world->dynamicsStepInfo.stepInfo.startTime, (Swept*)&entity->motion.motionState.transform.rotation.col0.x);

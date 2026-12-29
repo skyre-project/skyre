@@ -1,4 +1,4 @@
-// name: GetStaticSingleton  // src: GUESS (confidence: low) (thread-safe local static guard; lazily constructs DAT_14369a020 and returns it; owning class unknown)
+// name: BSDiscBootSystemUtility::QInstance  // src: GUESS (confidence: high) (returns the function static BSDiscBootSystemUtility, built on first use)
 // sub_14159efb0 -- function-local-static getter (thread-safe static): lazily constructs the object at
 // DAT_14369a020 under guard DAT_14369a0c8 (ctor sub_14159f6c0, atexit dtor_1417c74b0) and returns it.
 #include "types/BSDiscBootSystemUtility.h"

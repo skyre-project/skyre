@@ -5,10 +5,10 @@
 struct SkyrimVM;
 
 extern "C" SkyrimVM* DAT_1421a36e0;
-extern "C" void sub_1409d8e40(void* g, float f, unsigned int v, volatile signed __int32* p);
+extern "C" void SkyrimVM_WaitRealTime(void* g, float f, unsigned int v, volatile signed __int32* p);  // 1409d8e40
 
-// Forwards to SkyrimVM::SendEventAndWait (sub_1409d8e40) with the global singleton; always returns 1.
+// Forwards to SkyrimVM::WaitRealTime (sub_1409d8e40) with the global singleton; always returns 1.
 extern "C" char sub_140a656e0(volatile signed __int32* counter /* src: GUESS (low) */, unsigned int value /* src: GUESS (low) */, s64 reserved /* src: GUESS (low) */, float scale /* src: GUESS (low) */) {
-    sub_1409d8e40(GameVM_pInstance, scale, value, counter);
+    SkyrimVM_WaitRealTime(GameVM_pInstance, scale, value, counter);
     return 1;
 }

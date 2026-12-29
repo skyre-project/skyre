@@ -540,7 +540,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" unsigned char sub_1403df9f0(char* a);
-extern "C" void* sub_1403e1560(char* a1);
+extern "C" void* TESQuestStage_dtor(char* a1);  // 1403e1560
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void ClearLinkedList_e0760(void* a1, Opaque_1403e0760_callback* a2, Opaque_1403e0760_context* a3);
 extern "C" unsigned char sub_1403df9d0(char* a);
@@ -710,17 +710,17 @@ __forceinline bool test_bit(unsigned int v, unsigned int shift) {
     return ((unsigned char)(v >> shift) & 1) != 0;
 }
 }
-extern "C" void* sub_1402057e0(void* p1);
-extern "C" unsigned long GlobalRecursiveLock_Release();  // 140205810
+extern "C" void* BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(void* p1);  // 1402057e0
+extern "C" unsigned long BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor();  // 140205810
 extern "C" BGSDynamicPersistenceManager* DAT_14219e5b8;
 namespace {
 struct Guard0 {
     char pad;
     __forceinline Guard0() {
-        sub_1402057e0(this);
+        BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(this);
     }
     __forceinline ~Guard0() {
-        GlobalRecursiveLock_Release();
+        BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor();
     }
 };
 
@@ -755,7 +755,7 @@ struct LockGuard_1403d8590 {
 }
 extern "C" void BGSQuestInstanceText_GetJournalText(void* found, TESQuest* self, void* a2);  // 140399b70
 struct BSStr_1403d8d30;
-extern "C" void* sub_1403e1610(void* item, unsigned char b);
+extern "C" void* TESQuestStage_GetStageItem(void* item, unsigned char b);  // 1403e1610
 namespace {
 struct Iter {
     unsigned* p;
@@ -985,7 +985,7 @@ typedef unsigned int u32;
 typedef unsigned long long u64;
 extern "C" bool sub_1405f1250(void* tbl, TESQuest* obj);
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_8ff80(int* id, long long* out);  // 14018ff80
-extern "C" void** sub_1406f4be0(AIProcess* a, volatile long** out);
+extern "C" void** AIProcess_GetGreetingInfo(AIProcess* a, volatile long** out);  // 1406f4be0
 extern "C" void DialogueItem_dtor(volatile long* p);  // 1405ec640
 extern "C" MenuTopicManager* DAT_1431df408;
 extern "C" ProcessLists* DAT_14219e570;  // class: ProcessLists (te: singleton (methods retail calls on it))
@@ -1223,7 +1223,7 @@ __forceinline void RemoveFirst(ItemNode* list, ClearList clear) {
 __forceinline void DeleteStages(ItemNode* stages) {
     while (!sub_1403df9f0((char*)stages)) {
         if (stages->item) {
-            sub_1403e1560((char*)stages->item);
+            TESQuestStage_dtor((char*)stages->item);
             operator_delete_sized(stages->item, 0x18);
         }
         RemoveFirst(stages, ClearLinkedList_e0760);
@@ -2281,7 +2281,7 @@ char TESQuest::GetJournalTextForStageItem(Opaque_1403d8d30_out__p* out__p, unsig
             if (!node)
                 return (char)(__int64)node;
         }
-        node = (TESQuestStageItem*)sub_1403e1610(entry, flag);
+        node = (TESQuestStageItem*)TESQuestStage_GetStageItem(entry, flag);
         // Byte at +0x16 gates whether this stage item has log text to emit.
         if (node && node->hasLogEntry) {
             // Resolve the matched entry's log text (TESQuestStageItem::GetLogEntry) and forward it.
@@ -2313,7 +2313,7 @@ unsigned TESQuest::FinishedLoadingQuestReferences() {
 
     alignas(8) char guard[8];  // src: GUESS (medium) (scoped guard object)
     char dummy133;
-    sub_1402057e0(guard);
+    BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(guard);
     char* lockp = (char*)&holder->aliasAccessLock;  // src: GUESS (high) (read/write lock at +0xd0)
     BSReadWriteLock_LockForWrite((volatile unsigned long*)lockp);
 
@@ -2488,7 +2488,7 @@ unsigned TESQuest::FinishedLoadingQuestReferences() {
                         unsigned exitTok = spawnId;
                         targetSlot->ClearAliasedRef(&exitTok);
                         if (targetSlot->fillType == 4 && (((Struct_1403d9200_v42*)targetSlot)->unk30) != -1 && (((Struct_1403d9200_v42*)targetSlot)->unk30) < 0 &&
-                            sourceObj && sourceObj->GetCalcLevel()) {
+                            sourceObj && sourceObj->GetContainer()) {
                             TESObjectREFR_AddReferenceItem(sourceObj, (unsigned*)spawnedObj, 1, 1, 0);
                             TESObjectREFR_MarkAsPickedUp((char*)spawnedObj);
                         }
@@ -2630,7 +2630,7 @@ unsigned TESQuest::FinishedLoadingQuestReferences() {
     }
     ScrapHeapAllocator_Dtor(q.pool);
     BSReadWriteLock_UnlockForWrite(lockp);
-    ((void (*)(void* p1))GlobalRecursiveLock_Release)(guard);
+    ((void (*)(void* p1))BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor)(guard);
     core1_tlsAllocTag = oldTag;
     return oldTag;
 }
@@ -2820,7 +2820,7 @@ bool TESQuest::IsNotTargetedByTrackedActors() {
                 volatile Struct_1403da770_h* h = nullptr;  // src: GUESS (medium) target handle
                 AIProcess* target = (AIProcess*)ref->unkF8;  // src: GUESS (low) target object of the reference
                 if (target) {
-                    h = (Struct_1403da770_h*)*(volatile long**)sub_1406f4be0(target, &tmp);
+                    h = (Struct_1403da770_h*)*(volatile long**)AIProcess_GetGreetingInfo(target, &tmp);
                     volatile long* keep = &h->unk00;  // src: GUESS (low) keeps handle alive across releases
                     if (h) _InterlockedIncrement(&h->unk00);
                     if (h) _InterlockedIncrement(&h->unk00);

@@ -16,7 +16,7 @@ struct Opaque_1415bb9b0_lastPtrA;
 
 // Opaque_1415bb9b0_lastPtrB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415bb9b0_lastPtrB;
-extern "C" void sub_1415c1c10(unsigned int);
+extern "C" void SendMarketplaceEvent(unsigned int);  // 1415c1c10
 extern "C" void sub_1415e1db0();
 extern "C" void sub_1415e1d90();
 extern "C" unsigned char DAT_1420da571;
@@ -54,6 +54,6 @@ extern "C" void sub_1415e1dd0() {
     old = g_MemoryManager_Shutdown_bb9b0_ptr_4;
     g_MemoryManager_Shutdown_bb9b0_ptr_4 = secondNode;
     if (old) SharedPtrControlBlock_Decref(old);
-    sub_1415c1c10(0x22);
-    sub_1415c1c10(0x24);
+    SendMarketplaceEvent(0x22);
+    SendMarketplaceEvent(0x24);
 }

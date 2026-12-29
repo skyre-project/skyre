@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_14143a690_a2) == 0x18, "Struct_14143a690_a2 layout")
 extern "C" long long ReadJsonEnum_38460(void* a, const char* b, void* c, void* d, char e);  // 141438460
 extern "C" char bnet_Json_ReadNumberMember(void* a, const char* b, void* c, void* d, char e);  // 141448370
 extern "C" char ReadJsonString_38b80(void* a, const char* b, void* c, void* d, char e);  // 141438b80
-extern "C" void* sub_141326480(void* a1, const char* a2);
+extern "C" void* bnet_Entitlements_ParseStatus(void* a1, const char* a2);  // 141326480
 
 extern "C" char sub_14143a690(const char* a1, Struct_14143a690_a2* object /* src: GUESS (low) */, long long a3, char* out /* src: GUESS (medium) */, char* a5) {
     const char* v10[4];
@@ -28,7 +28,7 @@ extern "C" char sub_14143a690(const char* a1, Struct_14143a690_a2* object /* src
     v10[1] = a1;
     v10[2] = out;
     v10[3] = a5;
-    char result = ReadJsonEnum_38460(v10, "status", (void*)&sub_141326480, object, 0);
+    char result = ReadJsonEnum_38460(v10, "status", (void*)&bnet_Entitlements_ParseStatus, object, 0);
     if (result) {
         v10[0] = "ConvertData";
         v10[1] = a1;

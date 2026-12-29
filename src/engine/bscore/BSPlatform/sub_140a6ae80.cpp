@@ -42,10 +42,10 @@ struct Rec {
 }  // namespace
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" void* sub_1406041b0(void* out /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */);
+extern "C" void* GetCreationClubContentId(void* out /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */);  // 1406041b0
 extern "C" bool sub_140a6d1e0(void* ctx /* src: GUESS (low) */, const void* key /* src: GUESS (low) */, void* outId /* src: GUESS (medium) */);
-extern "C" void sub_140a762e0(const char* p0 /* src: GUESS (low) */, const char* p1 /* src: GUESS (low) */, void* item /* src: GUESS (medium) */, void* rec /* src: GUESS (medium) */, void* ctx /* src: GUESS (low) */, bool flagA /* src: GUESS (low) */, bool flagB /* src: GUESS (low) */);
-extern "C" void* sub_140ce7930(void* self, int id, void* extra0 /* src: GUESS (low) */, void* extra1 /* src: GUESS (low) */);
+extern "C" void AddOrUpdateInstalledContent(const char* p0 /* src: GUESS (low) */, const char* p1 /* src: GUESS (low) */, void* item /* src: GUESS (medium) */, void* rec /* src: GUESS (medium) */, void* ctx /* src: GUESS (low) */, bool flagA /* src: GUESS (low) */, bool flagB /* src: GUESS (low) */);  // 140a762e0
+extern "C" void* BSPlatform_ContentVersion_ctor(void* self, int id, void* extra0 /* src: GUESS (low) */, void* extra1 /* src: GUESS (low) */);  // 140ce7930
 extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(void* rec /* src: GUESS (medium) */);  // 140ce7b10
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
@@ -93,7 +93,7 @@ struct Item {
         : a(0), b(0),
           s1(*(const StrWrap*)tag),
           s2(*(const StrWrap*)tag) {
-        sub_1406041b0(this, name);
+        GetCreationClubContentId(this, name);
     }
 
     __forceinline Item& operator=(const Item& o) {
@@ -113,7 +113,7 @@ struct RecObj {
     Rec r;
 
     __forceinline RecObj(int id) {
-        sub_140ce7930(&r, id, nullptr, nullptr);
+        BSPlatform_ContentVersion_ctor(&r, id, nullptr, nullptr);
     }
 
     __forceinline RecObj& operator=(const RecObj& o) {
@@ -143,7 +143,7 @@ extern "C" void sub_140a6ae80(Struct_140a6aac0* ctx /* src: GUESS (low) */, Inpu
         Item probe(item);  // src: GUESS (low)
         if (!BSPlatform_ContentId_IsSet_AndRelease(&probe.a)) {
             char tmpBuf[0x28];  // src: GUESS (medium) scratch item for lookup
-            Item* found = (Item*)sub_1406041b0(tmpBuf, (const char*)args->p0);  // src: GUESS (medium)
+            Item* found = (Item*)GetCreationClubContentId(tmpBuf, (const char*)args->p0);  // src: GUESS (medium)
             item = *found;
             BSPlatform_ContentId_dtor(tmpBuf);
         }
@@ -175,5 +175,5 @@ extern "C" void sub_140a6ae80(Struct_140a6aac0* ctx /* src: GUESS (low) */, Inpu
     char recBuf[0x28];  // src: GUESS (medium) storage for record copy
     Rec* recArg = (Rec*)Rec_ctor_e7ac0(recBuf, &recObj.r);  // src: GUESS (medium)
     Item itemArg(item);  // src: GUESS (medium) by-value argument copy
-    sub_140a762e0((const char*)args->p0, (const char*)args->p1, &itemArg, recArg, ((Struct_140a6ae80_ctx*)ctx)->unk28, false, false);
+    AddOrUpdateInstalledContent((const char*)args->p0, (const char*)args->p1, &itemArg, recArg, ((Struct_140a6ae80_ctx*)ctx)->unk28, false, false);
 }

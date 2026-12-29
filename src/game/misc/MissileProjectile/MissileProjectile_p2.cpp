@@ -224,7 +224,7 @@ extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" void sub_14173c080(void);
+extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
 extern "C" void AtExit_SharedRandomGenerator(void);  // 14173f640
 extern "C" char DAT_1417ed6c0[];
 extern "C" char DAT_1420a4aa8[];
@@ -563,7 +563,7 @@ extern "C" void hkRotation_renormalize(void* xf);  // 140aa4160
 extern "C" void hkpHingeConstraintData_setInWorldSpace(void* data, void* xfA, void* xfB, void* pivot, void* axis);  // 140b630b0
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void bhkRigidBody_AddLinkedObject(char* body, bhkConstraint* constraint);  // 141059220
-extern "C" void sub_141059330(char* body, void* world);
+extern "C" void bhkRigidBody_AddActConToWorld(char* body, void* world);  // 141059330
 extern "C" unsigned BGSProjectile_GetCollisionLayer(void* p);  // 1402660b0
 extern "C" char* TESObjectREFR_FindReferenceFor3D(void* node);  // 1402eece0
 extern "C" void hkConstraintCinfo_SetData(void* cinfo, void* data);  // 141091250
@@ -682,7 +682,7 @@ void MissileProjectile::ProcessStick() {
                     crt_Init_thread_header((int*)Papyrus_ObjectReference_Say_guard);
                     if (*(int*)Papyrus_ObjectReference_Say_guard == -1) {
                         BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
-                        crt_atexit(sub_14173c080);
+                        crt_atexit(DestroyDefaultObjectManagerAtExit);
                         crt_Init_thread_footer((int*)Papyrus_ObjectReference_Say_guard);
                     }
                 }
@@ -1190,7 +1190,7 @@ void MissileProjectile::ProcessImpale() {
                             hc = 0;
                         }
                         bhkRigidBody_AddLinkedObject((char*)body, hc);
-                        sub_141059330((char*)body, TESObjectCELL_GetbhkWorld(this->parentCell));
+                        bhkRigidBody_AddActConToWorld((char*)body, TESObjectCELL_GetbhkWorld(this->parentCell));
 
                         Pick pick2;
                         Struct_1407f3080_p2k* p2k = (Struct_1407f3080_p2k*)pick2.b;

@@ -43,7 +43,7 @@ struct CallbackVtbl {
 extern "C" char DAT_141afd3e0[];  // vtable of the base class
 extern "C" char DAT_141b004c0[];  // the two vtables of the request
 extern "C" char DAT_141b004f8[];
-extern "C" void* sub_141390450(void* operation);  // constructor of an operation
+extern "C" void* bnet_Subscription_ctor(void* operation);  // 141390450: constructor of an operation
 extern "C" ShortText* FixedString_ctor_60a70(ShortText* self, const char* text);  // 141360a70: constructor
 extern "C" void* FixedString_FixedString_Clear(void* self, const char* first, const char* last);  // 14138a690: constructor from a range
 
@@ -60,7 +60,7 @@ extern "C" ConnectRequest* sub_14138d550(Client* client, const char* const* host
     self->unk008 = nullptr;
     self->unk010 = false;
     self->unk011 = false;
-    sub_141390450(&self->operationVtbl);
+    bnet_Subscription_ctor(&self->operationVtbl);
     self->vtbl = DAT_141b004c0;
     self->operationVtbl = DAT_141b004f8;
     self->client = client;

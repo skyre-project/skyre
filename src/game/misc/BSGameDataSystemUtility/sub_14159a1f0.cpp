@@ -1,4 +1,4 @@
-// name: BSGameDataSystemUtility::IsKnownDataName  // src: GUESS (confidence: low) (case-insensitive scan of a fixed 4-entry string table, returns found bool)
+// name: BSGameDataSystemUtility::IsDLCMasterFile  // src: FO4_PDB (matched by reading the code, confidence: high: searches the table of master files that starts with Dawnguard.esm)
 #include <string.h>
 #include "global_names.h"  // global names
 // sub_14159a1f0: case-insensitive match of arg against 4-entry name table at 0x1420d9760; returns bool found.

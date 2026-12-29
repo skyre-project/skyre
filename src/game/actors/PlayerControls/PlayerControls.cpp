@@ -112,9 +112,9 @@ extern "C" void* DAT_143204b30;
 extern "C" char* DAT_14219e5c0;
 extern "C" char DAT_1420b83e8;
 extern "C" void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void* self, void* a2);  // 1403ccde0
-extern "C" void sub_1405eb480(char* a1, long long a2);
+extern "C" void BSTEventSource_RegisterSink(char* a1, long long a2);  // 1405eb480
 extern "C" void BSTEventSource_RegisterSink_44f40(void* a1, void* a2);  // 140644f40
-extern "C" void sub_1407b49d0(void* a1, unsigned long long a2);
+extern "C" void BSTEventSource_TESFurnitureEvent_RegisterSink(void* a1, unsigned long long a2);  // 1407b49d0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void dtor_1407ad450(void* p);
@@ -195,7 +195,7 @@ extern "C" bool BSInputManager_IsGamepadConnected(char* a1);  // 140cf9840
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" bool UI_GetMenuOpen_69530(char* self, Struct_141169d20* lookupKey);  // 141169530
-extern "C" int sub_14117a210(char* a1, float a2, float a3, float a4, float a5);
+extern "C" int MenuCursor_SetCursorBounds(char* a1, float a2, float a3, float a4, float a5);  // 14117a210
 extern "C" float DAT_1417ed6a8;
 extern "C" __m128 DAT_1417ed6c0;
 extern "C" float DAT_1418121c8;
@@ -244,7 +244,7 @@ struct ButtonEv {
 };
 }
 extern "C" void PlayerControls_SetupHeldStatesForForceRelease(void* p);  // 1407ae8b0
-extern "C" void sub_1407b4d10(void* p);
+extern "C" void LookHandler_ResetSixaxis(void* p);  // 1407b4d10
 struct IAllocatorFunctor;
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -573,8 +573,8 @@ PlayerControls* PlayerControls::Ctor() {
 
     BSTEventSource_RegisterSink_44f40(g_Main_ctor_ptr, this);
     BSTEventSource_MenuOpenCloseEvent_RegisterSink(UI_pInstance + 8, &static_cast<BSTEventSinkT<MenuOpenCloseEvent>&>(*this));
-    sub_1405eb480(UI_pInstance + 0x60, (long long)&static_cast<BSTEventSinkT<MenuModeChangeEvent>&>(*this));
-    sub_1407b49d0((char*)ScriptEventSourceHolder::GetSingleton() + 0x528, (unsigned long long)&static_cast<BSTEventSinkT<TESFurnitureEvent>&>(*this));
+    BSTEventSource_RegisterSink(UI_pInstance + 0x60, (long long)&static_cast<BSTEventSinkT<MenuModeChangeEvent>&>(*this));
+    BSTEventSource_TESFurnitureEvent_RegisterSink((char*)ScriptEventSourceHolder::GetSingleton() + 0x528, (unsigned long long)&static_cast<BSTEventSinkT<TESFurnitureEvent>&>(*this));
     this->RegisterHandlers();
     this->InitLerpGraph(1);
     this->InitLerpGraph(0);
@@ -679,7 +679,7 @@ __forceinline void ReleaseHeldButtons(PlayerControls* self) {
 // In a conversation with the mouse: the player looks around when the cursor is at the edge of the screen.
 __forceinline void LookWithCursor(clib::NiPoint2* look) {
     const auto cursor = [] { return (const Cursor*)g_UIManager_ctor_pMenuCursorState; };
-    if (cursor()->screenWidthX == 0.0f) sub_14117a210(g_UIManager_ctor_pMenuCursorState, 0.0f, 0.0f, (float)(unsigned)g_BSGraphics_Renderer_Init_07b70_int_33, (float)(unsigned)g_BSGraphics_Renderer_Init_07b70_int_34);
+    if (cursor()->screenWidthX == 0.0f) MenuCursor_SetCursorBounds(g_UIManager_ctor_pMenuCursorState, 0.0f, 0.0f, (float)(unsigned)g_BSGraphics_Renderer_Init_07b70_int_33, (float)(unsigned)g_BSGraphics_Renderer_Init_07b70_int_34);
     const Cursor& place = *cursor();
     const float edge = fPCDialogueLookStart_Controls;
     if (place.cursorPosX > place.screenWidthX - edge || place.cursorPosX < edge + place.safeZoneX || place.cursorPosY > place.screenWidthY - edge ||
@@ -787,7 +787,7 @@ BSEventNotifyControl PlayerControls::ProcessEvent(char* ctx /* src: GUESS (low) 
         PlayerControls_SetupHeldStatesForForceRelease((char*)self - 0x10);
         Struct_1407adfc0_child* child = (Struct_1407adfc0_child*)self->unk168;  // src: GUESS (medium)
         if (child && child->unkB0 != -1) {
-            sub_1407b4d10(child);
+            LookHandler_ResetSixaxis(child);
             return BSEventNotifyControl::kContinue;
         }
     } else {
@@ -1382,9 +1382,9 @@ void PlayerControls::ResetLerpGraph(int graphID /* src: FO4_PDB */) {
     graph.points[graph.count] = {1.0f, 1.0f};
 }
 
-// sub_1407ae110  name: PlayerControls::GetLookHandlerSpeed  // src: GUESS (confidence: low) (reads lookHandler at +0x178, returns float at +0xA8 or 0; callers are look-input handlers)
+// sub_1407ae110  name: PlayerControls::GetSixaxisPitchDelta  // src: GUESS (confidence: medium) (returns lookHandler's smoothedPitchDelta from sixaxis samples; cameras subtract it from freeRotation.y)
 // sub_1407ae110 — returns float at *(this+0x178)+0xA8, or 0.0f if null
-float PlayerControls::GetLookHandlerSpeed() {
+float PlayerControls::GetSixaxisPitchDelta() {
     SKD_FN(1407ae110);
     LookHandler* p = this->lookHandler;
     if (p)
@@ -1392,9 +1392,9 @@ float PlayerControls::GetLookHandlerSpeed() {
     return 0.0f;
 }
 
-// sub_1407ae130  name: PlayerControls::GetLookSensitivity  // src: GUESS (confidence: low) (null-checked pointer at +0x178 read as float at +0xAC; both callers are HandleLookInput)
+// sub_1407ae130  name: PlayerControls::GetSmoothedHeadingDelta  // src: GUESS (confidence: medium) (returns the smoothed heading delta of the motion controls)
 // sub_1407ae130: returns float at *(this + 0x178) + 0xAC, or 0.0f if null
-float PlayerControls::GetLookSensitivity() {
+float PlayerControls::GetSmoothedHeadingDelta() {
     SKD_FN(1407ae130);
     LookHandler* p = this->lookHandler;
     if (p)

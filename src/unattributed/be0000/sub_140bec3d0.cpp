@@ -18,7 +18,7 @@ extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199
 extern "C" char DAT_1420c5d30;
 extern "C" char BShkbAnimationGraph_GetGraphVariableFloat(BShkbAnimationGraph*, void*, void*, long long);  // 140bd3420
 extern "C" void* BShkbAnimationGraph_TryFindLazyVariableValue(void*, long long, unsigned long long);  // 140bec7e0
-extern "C" unsigned int sub_140bec1d0(void*, void*, void*);
+extern "C" unsigned int BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_Add(void*, void*, void*);  // 140bec1d0
 
 namespace {
 struct Ent {
@@ -90,7 +90,7 @@ extern "C" char sub_140bec3d0(GraphVariableKey* key /* src: GUESS (medium) */,
         // invisible NPCs (bisected 11-08: lifting this function alone makes Dorthe's NPC Root finite)
         if (!entry && n < table->cnt) {
             void* slot = BShkbAnimationGraph_TryFindLazyVariableValue(key, *keyRef, i);  // src: GUESS (low)
-            entry = (unsigned long long)&((Struct_140bec3d0_data_el*)table->data)[(unsigned int)sub_140bec1d0(table, key, slot)];
+            entry = (unsigned long long)&((Struct_140bec3d0_data_el*)table->data)[(unsigned int)BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_Add(table, key, slot)];
         }
         Ent* found = (Ent*)entry;  // src: GUESS (medium)
         useFallback = found == 0;

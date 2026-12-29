@@ -1,4 +1,4 @@
-// name: BSResource::MappedWindow::Lookup  // src: GUESS (confidence: low) (refills a cached window via backing vtable seek/read, then translates the address to a pointer)
+// name: BSResource::MappedWindow::Lookup  // src: GUESS (confidence: medium) (makes the buffer cover the asked position by page-aligned seek and read, returns pointer and bytes left)
 // sub_140ecbf70 -- map-window lookup: flag the window object busy (+0x30 |= 1), and if address `a4` is outside the cached
 // [lo=+8, hi=+0x10) window, page-align it and ask the backing object (vtable +0x40 seek, then +0x30 read of up to the
 // requested size rounded to 4 KB) to refill the window. On success writes the translated pointer to *a2 and the bytes left

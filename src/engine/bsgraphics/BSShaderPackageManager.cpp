@@ -7,8 +7,8 @@
 #include "types/BSIStream.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
-extern "C" __int64 BSShaderPackageManager_LoadPackage(__int64 a1, char* path, __int64 a4, __int64 a5);
+extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
+extern "C" __int64 BSShaderPackageManager_LoadPackage(__int64 a1, char* path, __int64 a4, __int64 a5);  // 141562920
 extern "C" char DAT_141b58020[];
 struct BSIStream;
 namespace {
@@ -19,12 +19,12 @@ struct Struct_141562920_stream {
 };
 static_assert(sizeof(Struct_141562920_stream) == 0xC, "Struct_141562920_stream layout");
 }
-extern "C" BSIStream* BSIStream_ctor_e46b0(void* a1, const char* a2, void* a3);
-extern "C" unsigned int* sub_14100fc10(void* obj, BSIStream* key, void* flags);
-extern "C" bool BSTScatterTable_Insert_634d0(void* a, const void* b, void* c, void* d);
-extern "C" void sub_141562db0(void* a, BSIStream* b, void* c, void* d);
-extern "C" unsigned int BSIOStreamTraits_Read(void* s, void* a, unsigned int b);
-extern "C" void BSIStream_dtor(void* self);
+extern "C" BSIStream* BSIStream_ctor_e46b0(void* a1, const char* a2, void* a3);  // 140fe46b0
+extern "C" unsigned int* BSGraphics_Renderer_CreateVertexShaderFromStream(void* obj, BSIStream* key, void* flags);  // 14100fc10
+extern "C" bool BSTScatterTable_Insert_634d0(void* a, const void* b, void* c, void* d);  // 1415634d0
+extern "C" void BSShaderPackageManager_LoadPixelShader(void* a, BSIStream* b, void* c, void* d);  // 141562db0
+extern "C" unsigned int BSIOStreamTraits_Read(void* s, void* a, unsigned int b);  // 140fe45a0
+extern "C" void BSIStream_dtor(void* self);  // 140fe48a0
 extern "C" char DAT_143331f40[];
 extern "C" unsigned int DAT_14369a278;
 namespace {
@@ -90,7 +90,7 @@ unsigned int BSShaderPackageManager::LoadPackage(const char* path /* src: GUESS 
                 do {
                     savedTls = savedTls;
                     *slot = 0x1c;
-                    int* rec = (int*)sub_14100fc10(BSGraphics_gRenderer, (BSIStream*)&pk, 0);  // src: GUESS (low)
+                    int* rec = (int*)BSGraphics_Renderer_CreateVertexShaderFromStream(BSGraphics_gRenderer, (BSIStream*)&pk, 0);  // src: GUESS (low)
                     callbackArg[0] = (unsigned long long)rec;
                     if (rec) {
                         recVal = *rec;
@@ -102,7 +102,7 @@ unsigned int BSShaderPackageManager::LoadPackage(const char* path /* src: GUESS 
             }
             if (extraCount) {
                 do {
-                    sub_141562db0(((Struct_141562af0*)this), (BSIStream*)&pk, &((Struct_141562af0*)this)->unk08, ctx2);
+                    BSShaderPackageManager_LoadPixelShader(((Struct_141562af0*)this), (BSIStream*)&pk, &((Struct_141562af0*)this)->unk08, ctx2);
                     ++recIdx;
                 } while (recIdx < extraCount);
             }

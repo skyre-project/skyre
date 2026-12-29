@@ -1,4 +1,4 @@
-// name: Operation::Fail  // src: GUESS (confidence: low) (puts the error and its message into the waiting callback)
+// name: bnet::WebSocketJob::Fail  // src: GUESS (confidence: medium) (stores error and message in the callback and sets hasFailed; callers are the WebSocket jobs)
 // Ends the operation with an error: the waiting callback gets the error and its message.
 #include "bnet_b_message_callback.h"
 #include "bnet_fixed_string.h"

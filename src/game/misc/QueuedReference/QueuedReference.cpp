@@ -301,9 +301,9 @@ extern "C" unsigned* TESObjectREFR_GetOrientation(long long, void*);  // 1402eed
 extern "C" float TESObjectREFR_GetScale(long long);  // 1402e6f30
 extern "C" void TESObjectREFR_Set3DSimple(long long, BSFadeNode*);  // 1402eb8f0
 extern "C" void TES_AttachModel(long long, long long, void*, void*, char, void*);  // 1401a5d30
-extern "C" void sub_1402e4a30(long long, int);
+extern "C" void TESObjectREFR_SetHasTemp3D(long long, int);  // 1402e4a30
 extern "C" void BSAutoLock_BSSpinLock_ctor(void*, long long);  // 140199fa0
-extern "C" long long sub_14019cd20(long long);
+extern "C" long long SynchronizedQueue_GetThreadInterface(long long);  // 14019cd20
 extern "C" void sub_14019d350(long long, void*);
 extern "C" long long DAT_143230530, DAT_1432303b8, DAT_14219e5e8;
 extern "C" int DAT_14331f568;
@@ -356,7 +356,7 @@ extern "C" __declspec(thread) unsigned boot_tls5d4;
 extern "C" void TESModel_QueueChildData(long long*, QueuedReference*, unsigned);  // 1401eb580
 extern "C" long long GetModelForBoundObject(TESBoundObject*, long long);  // 14019ce40
 extern "C" unsigned TES_GetLODMult(void*);  // 1401aa120
-extern "C" void sub_1401d1790(TESModelDB__TESQueuedHandles*, long long, void*);
+extern "C" void TESModelDB_TESQueuedHandles_AddRequest(TESModelDB__TESQueuedHandles*, long long, void*);  // 1401d1790
 extern "C" void BGSDestructibleObjectForm_QueueFiles(long long, TESBoundObject*, long long, long long);  // 1401d5820
 extern "C" void TESObjectREFR_Set3DVerySimple(long long*, long long);  // 1402ebb20
 extern "C" void TESObjectCELL_DecQueuedRefCount(void* cell);  // 1402c9760
@@ -497,7 +497,7 @@ void QueuedReference::AttachDistant3D(BSFadeNode* target /* src: GUESS (high) */
             // main thread: attach inline
             TESObjectREFR_Set3DSimple((long long)resolvedRef, target);
             TES_AttachModel(g_tes, (long long)resolvedRef, resolvedRef->unk60, 0, 0, 0);
-            sub_1402e4a30((long long)resolvedRef, 1);
+            TESObjectREFR_SetHasTemp3D((long long)resolvedRef, 1);
         } else {
             // off-thread: build AttachDistant3DTask and enqueue it
             TagScope allocTag(0x59);  // src: GUESS (low)
@@ -538,7 +538,7 @@ void QueuedReference::AttachDistant3D(BSFadeNode* target /* src: GUESS (high) */
             AttachDistant3DTask* taskArg = pendingTask;  // src: GUESS (low)
             unsigned* lockState = 0;  // src: GUESS (low) -- lock record for the queue
             BSAutoLock_BSSpinLock_ctor(&lockState, taskGraph + 0x34);
-            long long queue = sub_14019cd20(taskGraph);  // src: GUESS (low)
+            long long queue = SynchronizedQueue_GetThreadInterface(taskGraph);  // src: GUESS (low)
             sub_14019d350(queue, &taskArg);
 
             // release the queue lock if this thread holds it
@@ -711,7 +711,7 @@ void QueuedReference::QueueModels(Opaque_1401939e0_unusedArg2* unusedArg2 /* src
                 loadSpec[1] = tlsFlags;
                 loadSpec[2] = 0x1010001;
                 unsigned prevLoadState = this->unk80;  // src: GUESS (medium)
-                sub_1401d1790(this, (long long)loadRequest, loadSpec);
+                TESModelDB_TESQueuedHandles_AddRequest(this, (long long)loadRequest, loadSpec);
                 if (prevLoadState < this->unk80)
                     this->baseModelIndex = prevLoadState;
 

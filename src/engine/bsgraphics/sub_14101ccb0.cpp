@@ -1,4 +1,4 @@
-// name: BSGraphics::FindEntryByKeyAndFlag  // src: GUESS (confidence: low) (linear scan of stride-0x290 array matching qword key and byte flag at +0x284; returns entry+0x10 or )
+// name: BSGraphics::State::FindCameraDataCache  // src: GUESS (confidence: high) (searches the camera data array at 0xB8 by NiCamera and jitter flag, returns its view data)
 // sub_14101ccb0 -- find entry (stride 0x290) in array at +0xb8 (count +0xc8) with key qword == a2 and byte +0x284 == a3.
 // Returns entry+0x10, or 0x10 when not found.
 #include "types/NiCamera.h"

@@ -75,7 +75,7 @@ extern "C" void std_string_assign_0d1b0(void* string, const char* text, size_t s
 extern "C" std::istream* std_getline(std::istream* stream, std::string* line, char end);  // 14013d680: std::getline
 extern "C" void std_string_Tidy_deallocate_0d0f0(void* str);  // 14010d0f0
 extern "C" void std_vector_Rec58_Emplace_reallocate(msvc::Vector<Struct_14160f530_line>* lines, Struct_14160f530_line* place, Struct_14160f530_line* line);  // 14013be50: std::vector::_Emplace_reallocate
-extern "C" void sub_14160b6e0(Struct_14160f530_line* line, int size);  // sets the size and the look of the line's elements
+extern "C" void UI_MarkdownText_SetLineFontSize(Struct_14160f530_line* line, int size);  // 14160b6e0: sets the size and the look of the line's elements
 extern "C" void MarkupParser_FeedText(Struct_14160f530_line* line, const char* text);  // 14160e190: reads a line of Markdown
 extern "C" void sub_14160ee30(Struct_14160f530_text* text);  // joins the lines of a paragraph
 extern "C" void UI_MarkdownText_ClearRecordEntries(Struct_14160f530_text* text);  // 14160f280: removes all lines
@@ -208,7 +208,7 @@ __forceinline void UnderlineHeadings(Lines* lines) {
         if (above->unk00 == kLine_Text) {
             above->unk00 = kLine_Heading;
             above->unk24 = level;
-            sub_14160b6e0(above, above->unk50);
+            UI_MarkdownText_SetLineFontSize(above, above->unk50);
         } else {
             lines->first[i].unk00 = kLine_Rule;
         }

@@ -40,7 +40,7 @@ extern "C" char DAT_141867ef0[];
 extern "C" char DAT_141867f48[];
 extern "C" char DAT_141867d88[];
 extern "C" char DAT_141823fe8[];
-extern "C" long long sub_1403f67b0(void*);
+extern "C" long long BSTList_NiPointer_bhkEntity_BSTListHeapAllocator_dtor(void*);  // 1403f67b0
 namespace {
 // Struct_140407bc0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140407bc0_entry {
@@ -73,7 +73,7 @@ void** TESTrapListener::Destruct_140407920() {
     }
     this->unk30 = 0;
     this->__vftable_hkpPhantomListener_ = hkpPhantomListener_vftable;
-    sub_1403f67b0(&this->trackedObjects);
+    BSTList_NiPointer_bhkEntity_BSTListHeapAllocator_dtor(&this->trackedObjects);
     (*(void**)((char*)(this) + 0x10)) = hkpEntityListener_vftable;
     return this->Destruct();
 }

@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140e004d0_self) == 0x48, "Struct_140e004d0_self layo
 extern "C" unsigned long long crt_wcslen(const void* s);  // 140cfc570
 extern "C" void GString_Clear(void* s);  // 140cfe280
 extern "C" unsigned long long GString_GetLength(void* p);  // 140cfeb40
-extern "C" void sub_140d4fb80(void* self);
+extern "C" void GFxFontHandle_Release(void* self);  // 140d4fb80
 extern "C" unsigned int G_towlower(unsigned short c);  // 140cfc3e0
 extern "C" void GString_AppendString_fde30(void* s, void* p, unsigned long long n);  // 140cfde30
 extern "C" char* crt_strchr_a97e0(char* s, int c);  // 1415a97e0
@@ -63,7 +63,7 @@ extern "C" char* sub_140e004d0(GFxTextFormatRecord* self /* src: GUESS (low) */,
         // drop the old handle and clear the 0x800 flag
         oldHandle = (Struct_140d4fb80*)self->unk30;
         if (oldHandle)
-            sub_140d4fb80(oldHandle);
+            GFxFontHandle_Release(oldHandle);
         self->unk30 = 0;
         self->unk42 &= 0xF7FF;
     }

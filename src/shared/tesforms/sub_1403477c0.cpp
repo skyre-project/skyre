@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_1403477c0_slots) == 0x10, "Struct_1403477c0_slots la
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" unsigned char sub_140346b80(void* a);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void sub_140346d20(void* a, void* b, Opaque_140346d20_arg*);
+extern "C" void BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(void* a, void* b, Opaque_140346d20_arg*);
 
 extern "C" void sub_1403477c0(Struct_1403477c0_self* self /* src: GUESS (medium) */) {
     Struct_1403477c0_slots* slots = (Struct_1403477c0_slots*)&self->unk60;  // src: GUESS (medium)
@@ -42,7 +42,7 @@ extern "C" void sub_1403477c0(Struct_1403477c0_self* self /* src: GUESS (medium)
                 slots->unk08 = tail->unk08;
                 slots->unk00 = tail->unk00;
                 tail->unk08 = nullptr;
-                sub_140346d20(tail, nullptr, 0);
+                BSSimpleList_SCRIPT_REFERENCED_OBJECT_RemoveAll(tail, nullptr, 0);
                 operator_delete_sized(tail, 0x10);
             } else {
                 slots->unk00 = nullptr;

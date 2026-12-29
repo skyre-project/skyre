@@ -1,4 +1,4 @@
-// name: hkp3AxisSweep::reportNewPair  // src: GUESS (confidence: low) (notes a new overlap: in the marker's list when one is a marker, else as a pair of handles)
+// name: hkp3AxisSweep::beginOverlapCheckMarker  // src: GUESS (confidence: high) (tests both nodes for the marker bit, adds to the marker's overlap list, else reports the pair)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c10cd0: append a word (tagged-array path) or a 16-byte pair record (plain-array path), growing the array when full.
 #include "global_names.h"  // global names

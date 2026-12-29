@@ -5,7 +5,7 @@ struct ScrapHeap;
 
 typedef unsigned long long u64;
 
-extern "C" void sub_140630200(void* self);
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p);  // 140cdfc60
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void EmptyFunction_8d560(void*, void*);  // 14148d560
@@ -15,8 +15,8 @@ struct Val {
     int* p0;
     int* p1;
     __forceinline ~Val() {
-        sub_140630200(p1);
-        sub_140630200(p0);
+        BSScript_BoundScript_DecRef(p1);
+        BSScript_BoundScript_DecRef(p0);
     }
 };
 

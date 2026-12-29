@@ -53,7 +53,7 @@ static_assert(offsetof(Struct_140591e90_producer, installsLeft) == 0x50 && offse
 }  // namespace
 
 extern "C" long long ReleaseSharedControlBlock_75800(void* event);  // 140575800: ~shared_ptr
-extern "C" long long sub_140586cf0(MarketplaceContentRecord* contents);
+extern "C" long long MarketplaceContent_AddOrUpdate(MarketplaceContentRecord* contents);  // 140586cf0
 extern "C" void sub_140586f30(void* contents);
 extern "C" void BSPlatform_NotifyUserContentEvent(unsigned int what, void* contents, unsigned int id, bool unk4);  // 140587640: the content the game has
 extern "C" void sub_140587e10(unsigned int what, void* contents, int id);
@@ -152,7 +152,7 @@ extern "C" unsigned char sub_140591e90(Struct_140591e90_producer* self /* src: G
     unsigned char result;  // src: GUESS (high)
     switch (event->object->kind) {
     case 1:
-        result = WhenDone(event, [](Struct_140591e90_event* done) { sub_140586cf0((MarketplaceContentRecord*)&done->contents); });
+        result = WhenDone(event, [](Struct_140591e90_event* done) { MarketplaceContent_AddOrUpdate((MarketplaceContentRecord*)&done->contents); });
         break;
     case 2: {
         Struct_140591e90_shared copy;  // src: GUESS (high)

@@ -113,7 +113,7 @@ extern "C" void bnet_DeleteObject_a6b10(void* callback);  // 1413a6b10
 extern "C" void bnet_DeleteRequest_a6e50(void* request);  // 1413a6e50
 extern "C" void bnet_TokenUpgradeTask_OnCompletion(void* self);  // 1413ab230
 extern "C" void bnet_std_detail_FunctionImpl_DestroyInBuffer_abeb0(void* callable);  // 1413abeb0
-extern "C" OwnedPointer* sub_1413e55a0(OwnedPointer* result, OwnedPointer* operation, void* unk);
+extern "C" OwnedPointer* bnet_MakeHttpTask(OwnedPointer* result, OwnedPointer* operation, void* unk);  // 1413e55a0
 extern "C" void* bnet_SessionUpgradeRequest_ctor(void* memory, const char* token, OwnedPointer* callback);  // 141414f30
 
 extern "C" void* (*DAT_143356368)(unsigned long long size);  // allocator
@@ -204,7 +204,7 @@ extern "C" void sub_1413aa050(Struct_1413aa050_self* self /* src: GUESS (high) *
             request.destroy = bnet_DeleteRequest_a6e50;
 
             OwnedPointer task;
-            OwnedPointer* made = sub_1413e55a0(&task, &request, nullptr);
+            OwnedPointer* made = bnet_MakeHttpTask(&task, &request, nullptr);
             OwnedPointer queued;
             queued.object = made->object;
             queued.destroy = made->destroy;

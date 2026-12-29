@@ -1,4 +1,4 @@
-// name: hkpMoppSphereMachine_QueryWithBoxes  // src: GUESS (confidence: low) (sub_140b8e250 calls it with a sphere and the box of the whole code)
+// name: hkpMoppUsingFloatAabbVirtualMachine::queryMoppTree  // src: GUESS (confidence: high) (walks the MOPP with a float box and a sphere query object; wholly inside parts go to another list)
 // Lists the primitives of a MOPP that a sphere may touch, and in another list those that are inside it for certain. Keeps the box of each part:
 // what is outside is left out, and of a part that is wholly inside it takes everything without a closer look.
 #include <stddef.h>

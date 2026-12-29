@@ -344,7 +344,7 @@ extern "C" unsigned int* AIProcess_GetOccupiedFurniture(AIProcess* a, void* out)
 extern "C" bool TESObjectREFR_IsFurniture_ffa40(char* a);  // 1402ffa40
 extern "C" unsigned int TESObjectREFR_SetFirstFreeMarkerReserved_ff890(TESObjectREFR* a, Actor* b, bool c);  // 1402ff890
 extern "C" void BGSProcedureTreeExecStateFactory_DestroySafe(void* a1);  // 14045ab50
-extern "C" void* sub_14045adc0(void);
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" void PackageTarget_SetTargType(unsigned char* dataRef, unsigned int typeTag);  // 1404a5bd0
 extern "C" void PackageTarget_SetTargReference(char* self, TESObjectREFR* obj);  // 1404a5c40
@@ -781,7 +781,7 @@ __forceinline bool HasArrived(const Actor* actor, BGSProcedurePatrolExecState* s
 
 __forceinline void StartIdleMarker(BGSProcedurePatrolExecState* state, unsigned int markerHandle) {
     BGSProcedureUseIdleMarkerExecState* created = nullptr;
-    const u64 creator = BSTScatterTable_Lookup_5d070((char*)sub_14045adc0(), &BGSProcedureTyped_kProcedureUseIdleMarkerParamTypes_ProcedureTypeName);
+    const u64 creator = BSTScatterTable_Lookup_5d070((char*)BGSProcedureTreeExecStateFactory_QInstance(), &BGSProcedureTyped_kProcedureUseIdleMarkerParamTypes_ProcedureTypeName);
     if (creator)
         created = (BGSProcedureUseIdleMarkerExecState*)((IBSTCreator*)creator)->CreateImpl();
     state->useIdleMarkerExecState = created;
@@ -1084,7 +1084,7 @@ unsigned char BGSProcedurePatrol::InitActorAnimPose(Struct_140479550* context /*
                     if (markerIndex != 0xFFFFFFFFu) {
                         BGSProcedureTreeExecStateFactory_DestroySafe(patrolState->unk20);  // retail [rsi+0x20]: a qword, not the byte patrolState[4]
                         TESFurniture* furniture = (TESFurniture*)(*(long long*)&patrolTarget->data.objectReference);
-                        Opaque_140479550_v19* procTable = (Opaque_140479550_v19*)sub_14045adc0();
+                        Opaque_140479550_v19* procTable = (Opaque_140479550_v19*)BGSProcedureTreeExecStateFactory_QInstance();
                         BSTDerivedCreator* stateCreator = (BSTDerivedCreator*)BSTScatterTable_Lookup_5d070((char*)procTable, (unsigned long long*)BGSTypedItem_BGSProcedureSitSleepExecState_IProcedureTreeExecState_TypeName);
                         long long newState = 0;
                         if (stateCreator)
@@ -1180,7 +1180,7 @@ void BGSProcedurePatrol::TravelingToNextRef(__int64** pkgData /* src: GUESS (low
         if (objGuard.p) {
             TESForm* furniture = (TESForm*)((Struct_14047a550_p*)objGuard.p)->unk40;
             if (furniture->formType == FormType::kFurniture && state->unk20 == nullptr) {
-                Opaque_14047a550_mgr* mgr = (Opaque_14047a550_mgr*)sub_14045adc0();
+                Opaque_14047a550_mgr* mgr = (Opaque_14047a550_mgr*)BGSProcedureTreeExecStateFactory_QInstance();
                 u64 fac = BSTScatterTable_Lookup_5d070((char*)mgr, &(*(u64*)&BGSTypedItem_BGSProcedureSitSleepExecState_IProcedureTreeExecState_TypeName));
                 __int64 created = 0;
                 if (fac) {
@@ -1658,7 +1658,7 @@ __forceinline void EndIdleMarker(Struct_140479f20* package, BGSProcedurePatrolEx
     ((ExecState*)state->useIdleMarkerExecState)->Finish(actorAndUnk18);
     if (ExecState* const ended = (ExecState*)state->useIdleMarkerExecState) {
         u64* const type = ended->GetType();
-        if (IBSTCreator* const creator = (IBSTCreator*)BSTScatterTable_Lookup_5d070((char*)sub_14045adc0(), type))
+        if (IBSTCreator* const creator = (IBSTCreator*)BSTScatterTable_Lookup_5d070((char*)BGSProcedureTreeExecStateFactory_QInstance(), type))
             creator->Destroy(ended);
     }
     state->useIdleMarkerExecState = nullptr;

@@ -1,4 +1,4 @@
-// name: DestroyItemArrayOfArrays  // src: GUESS (confidence: low) (destructor loops over 0x20-byte items destroying nested arrays, then frees buffer; owning class unkn)
+// name: BSTArray<BSSpeedSampleData::StateSampleData::DirectionSampleData,BSTArrayHeapAllocator>::~BSTArray  // src: GUESS (confidence: high) (frees the rows of one table of nested speed samples, each row with its own sample array)
 // dtor of a container-of-containers: for each 0x20-byte item run the sub-array dtor, free the buffer, reset
 extern "C" void BSTArrayHeapAllocator_Deallocate(void*);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0

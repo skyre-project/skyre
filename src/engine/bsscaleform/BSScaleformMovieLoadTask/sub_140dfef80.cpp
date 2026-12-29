@@ -1,4 +1,4 @@
-// name: GetOwnerRef  // src: GUESS (confidence: low) (gated on flag bit 9 at +0x42, addrefs owner at +0x28, returns it)
+// name: GFxTextFormat::GetImageDesc  // src: GUESS (confidence: medium) (returns field 0x28 if its present bit 9 is set; the format comparison treats it as the image description)
 // sub_140dfef80: PARTIAL. Reads owner pointer at +0x28 when flag bit 9 of the
 // u16 at +0x42 is set; bumps its refcount (+8) and hands it to sub_140cf3270
 // (the release helper), returning the pointer. Flag-clear path returns 0.

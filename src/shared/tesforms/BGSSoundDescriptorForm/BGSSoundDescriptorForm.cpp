@@ -43,7 +43,7 @@ extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" unsigned int DAT_1431df9e8;
 extern "C" int* DAT_1431df9d8;
-extern "C" Struct_14032a3e0* sub_14032ac90();
+extern "C" Struct_14032a3e0* BSTSingletonImplicit_QInstance_2ac90();  // 14032ac90
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char vtbl_1417e1408[];
@@ -203,7 +203,7 @@ void BGSSoundDescriptorForm::ClearData() {
     if (soundDesc) {
         uint32_t typeKey = soundDesc->GetType();  // src: GUESS (medium) (key from GetType slot 5)
         BGSSoundDescriptor* soundDescPtr = this->soundDescriptor;  // src: GUESS (medium) (passed as release context)
-        Struct_14032a3e0* table = sub_14032ac90();  // src: GUESS (low) (hash table owner singleton)
+        Struct_14032a3e0* table = BSTSingletonImplicit_QInstance_2ac90();  // src: GUESS (low) (hash table owner singleton)
         unsigned hash;  // src: GUESS (low)
         BSCRC32_CRC_4Bytes(&hash, typeKey);  // src: GUESS (low)
         char* buckets = (char*)table->unkE0;  // src: GUESS (low) (bucket array)
@@ -259,7 +259,7 @@ unsigned int BGSSoundDescriptorForm::Load_14032a4a0(TESFile* mod) {
                     uitempint = _byteswap_ulong(uitempint);
                 }
                 Opaque_14032a4a0_created* created = nullptr;  // src: GUESS (medium)
-                Struct_14032a3e0* mgr = sub_14032ac90();  // src: GUESS (low)
+                Struct_14032a3e0* mgr = BSTSingletonImplicit_QInstance_2ac90();  // src: GUESS (low)
                 unsigned hash;  // src: GUESS (low)
                 BSCRC32_CRC_4Bytes(&hash, uitempint);
                 ScatterEntry* table = (ScatterEntry*)mgr->unkE0;  // src: GUESS (low)
@@ -387,7 +387,7 @@ BGSSoundDescriptorForm* BGSSoundDescriptorForm::DeletingDtor(unsigned int flags 
     if (this->soundDescriptor) {
         descKey = (*(BGSSoundDescriptor_vtbl**)(this->soundDescriptor))->GetType(this->soundDescriptor);
         descriptor = this->soundDescriptor;
-        table = sub_14032ac90();
+        table = BSTSingletonImplicit_QInstance_2ac90();
         BSCRC32_CRC_4Bytes(&hash, descKey);
         buckets = (char*)table->unkE0;
         if (buckets) {
@@ -411,7 +411,7 @@ BGSSoundDescriptorForm* BGSSoundDescriptorForm::DeletingDtor(unsigned int flags 
     return this;  // src: GUESS (low)
 }
 
-// sub_14032ac90  name: BGSSoundDescriptorForm::GetStaticTable  // src: GUESS (confidence: low) (TLS-guarded lazy init of global at DAT_1431df9f0, atexit teardown, returns table pointer)
+// sub_14032ac90  name: BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BGSSoundDescriptor>,8,BSTSingletonImplicit> >::QInstance  // src: LE_MAP (matched by reading the code, confidence: high: lazy static map from descriptor type to creator, used to create and destroy sound descriptors; LE map)
 // One-time lazy init of a global table (TLS-slot guarded), returns &DAT_1431df9f0.
 // static
 Struct_14032a3e0* BGSSoundDescriptorForm::GetStaticTable() {

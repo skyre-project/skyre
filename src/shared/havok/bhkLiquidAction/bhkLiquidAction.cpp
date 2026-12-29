@@ -356,7 +356,7 @@ extern "C" unsigned char DAT_143338a88;
 extern "C" float DAT_1420d2540, DAT_1420d2544, DAT_1420d2548, DAT_1420d254c;
 extern "C" char DAT_1420d2510[];
 extern "C" float DAT_1420ced68[3];
-extern "C" char* sub_1403fca90(char* a1);
+extern "C" char* bhkNiCollisionObject_Getbhk(char* a1);  // 1403fca90
 extern "C" void* bhkLiquidAction_SetTargetObject(bhkLiquidAction* self, void* entity);  // 1410bddf0
 extern "C" int hkpEntity_getNumConstraints(char* entity);  // 140b4b270
 extern "C" char* GetIndexedEntryValue(char* entity, int i);  // 140b4b290
@@ -370,7 +370,7 @@ static __forceinline bool AtZero(const float* point /* src: GUESS (medium) */) {
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" void sub_141090d30(bhkSerializable* a, bhkSerializable* b, void* c);
+extern "C" void bhkUnaryAction_CopyMembers(bhkSerializable* a, bhkSerializable* b, void* c);  // 141090d30
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TagScope {
@@ -382,7 +382,7 @@ struct TagScope {
 }
 typedef uint64_t u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" long long sub_141090fa0(bhkRefObject* obj /* src: GUESS (medium) */, void* block /* src: GUESS (medium) */);
+extern "C" long long bhkUnaryAction_CopyCinfo(bhkRefObject* obj /* src: GUESS (medium) */, void* block /* src: GUESS (medium) */);  // 141090fa0
 namespace {
 struct TagScope_1410be9e0 {
     unsigned old;
@@ -435,7 +435,7 @@ static_assert(sizeof(Struct_1410bddf0_node) == 0x18, "Struct_1410bddf0_node layo
 }
 struct MemoryManager;
 typedef unsigned long long QW;
-extern "C" bool BSTScatterTable_Insert_beea0(void* table, void* key, void* slot, void* out);
+extern "C" bool BSTScatterTable_Insert_beea0(void* table, void* key, void* slot, void* out);  // 1410beea0
 extern "C" char DAT_1420d2518[];
 namespace {
 struct TagScope_1410bddf0 {
@@ -500,7 +500,7 @@ void bhkLiquidAction::Update(float dt /* src: GUESS (medium) */) {
         return;
     }
     if (!this->targetObject) {
-        Struct_1410bdfe0_co* co = (Struct_1410bdfe0_co*)sub_1403fca90((char*)body->referencedObject);  // src: GUESS (low)
+        Struct_1410bdfe0_co* co = (Struct_1410bdfe0_co*)bhkNiCollisionObject_Getbhk((char*)body->referencedObject);  // src: GUESS (low)
         if (co && (co = (Struct_1410bdfe0_co*)co->unk10) && co->unk30)
             bhkLiquidAction_SetTargetObject(this, co->unk30);
     }
@@ -674,7 +674,7 @@ void* bhkLiquidAction::Clone(void* data /* src: GUESS (low) */) {
     else
         result = 0;
     SpinLock_Acquire();
-    sub_141090d30(this, result, data);
+    bhkUnaryAction_CopyMembers(this, result, data);
     SpinLock_Release();
     return result;
 }
@@ -690,7 +690,7 @@ bhkSerializable* bhkLiquidAction::GetOrCreateSerializable(bool* outWasEmpty /* s
         Block20* newBlock = new Block20();  // src: GUESS (medium)
         *(Block20**)&this->serializable = newBlock;
         if (this->referencedObject != nullptr) {
-            sub_141090fa0(this, newBlock);
+            bhkUnaryAction_CopyCinfo(this, newBlock);
             newBlock->f10 = this->initialStickForce;
             newBlock->f14 = this->stickStrength;
             newBlock->f18 = this->neighborDistance;

@@ -24,7 +24,7 @@ static_assert(sizeof(EqualRange) == 0x10, "EqualRange layout");
 extern "C" int CompareStrings_8ec10(const char* first, const char* second);  // 14128ec10: strcmp
 extern "C" void std_Med3_c0d20(AccountRecord* first, AccountRecord* second, AccountRecord* third);  // 1413c0d20: std::_Med3
 extern "C" void* bnet_Account_ExternalAccount_ExternalAccount_Move(AccountRecord* self, AccountRecord* other);  // 1413c1f20: move constructor
-extern "C" void* sub_1413c24f0(AccountRecord* self, AccountRecord* other);  // move assignment
+extern "C" void* bnet_Account_ExternalAccount_assign(AccountRecord* self, AccountRecord* other);  // 1413c24f0: move assignment
 extern "C" void std_vector_dtor_c23e0(AccountRecord* self);  // 1413c23e0: destructor
 
 namespace {
@@ -45,8 +45,8 @@ template <class Destroy>
 __forceinline void Swap(AccountRecord* first, AccountRecord* second, Destroy destroy) {
     AccountRecord held;
     bnet_Account_ExternalAccount_ExternalAccount_Move(&held, first);
-    sub_1413c24f0(first, second);
-    sub_1413c24f0(second, &held);
+    bnet_Account_ExternalAccount_assign(first, second);
+    bnet_Account_ExternalAccount_assign(second, &held);
     destroy(&held);
 }
 

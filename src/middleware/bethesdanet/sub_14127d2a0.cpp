@@ -33,8 +33,8 @@ struct Struct_14127d2a0_a1 {
 };
 static_assert(sizeof(Struct_14127d2a0_a1) == 0x10, "Struct_14127d2a0_a1 layout");
 }
-extern "C" bool sub_1412b4de0(void* p);
-extern "C" void sub_140ce7e10(void* a, long long q, void* p);
+extern "C" bool BSPlatform_IsForCurrentPlatform(void* p);  // 1412b4de0
+extern "C" void SetContentVersion(void* a, long long q, void* p);  // 140ce7e10
 
 extern "C" void sub_14127d2a0(Struct_14127d2a0_a1* a1, void* a2) {
     Struct_14127d2a0_e* e = (Struct_14127d2a0_e*)a1->unk00;
@@ -42,7 +42,7 @@ extern "C" void sub_14127d2a0(Struct_14127d2a0_a1* a1, void* a2) {
     long long mx = 0;
     if ((char*)e != end) {
         do {
-            if (sub_1412b4de0(e->unk30)) {
+            if (BSPlatform_IsForCurrentPlatform(e->unk30)) {
                 char* begin = *(char**)e;
                 long long n = (e->unk08 - begin) / 0x108;
                 if (n == 0) {
@@ -59,7 +59,7 @@ extern "C" void sub_14127d2a0(Struct_14127d2a0_a1* a1, void* a2) {
                             char* ptr = (char*)rec;
                             if (*(long long*)((char*)rec - 0x10) != *(long long*)((char*)rec - 0x20))
                                 ptr = *(char**)((char*)rec - 0x20);
-                            sub_140ce7e10(a2, v / 10000000, ptr);
+                            SetContentVersion(a2, v / 10000000, ptr);
                         }
                         ++rec;
                     } while ((char*)rec - 0x50 != stop);

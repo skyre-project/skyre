@@ -79,7 +79,7 @@ extern "C" char DAT_143336401[];
 extern "C" char DAT_1420d6868[];
 extern "C" bool BSGraphics_MapBuffer(void* a1, void* a2, unsigned int a3, void* a4);  // 14100e410
 extern "C" void sub_14100e460(void* a, void* b);
-extern "C" void sub_14101cd00(void* a, const void* b);
+extern "C" void BSGraphics_State_SetCameraViewport(void* a, const void* b);  // 14101cd00
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
 extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 141015670
@@ -247,7 +247,7 @@ bool Movie::Update(long long a2 /* src: GUESS (low) */, char forceContinue /* sr
     }
     if (!skipBlit && g_Main_DrawWorldStandard_flag[0]) {
         Blob16 blob = *(Blob16*)g_Main_vector;  // src: GUESS (medium) clear colour / blob copied for call
-        sub_14101cd00(g_BSGraphics_ShadowSampleSet, &blob);
+        BSGraphics_State_SetCameraViewport(g_BSGraphics_ShadowSampleSet, &blob);
     }
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, 0, 0, 1);
     int slot = GetDepthStencilTarget_MAIN();  // src: GUESS (medium) depth-stencil slot from getter

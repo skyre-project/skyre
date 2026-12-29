@@ -239,7 +239,7 @@ struct TempPtrArray {
 };
 }  // namespace
 
-extern "C" unsigned long long sub_1403fca90(char* a1);
+extern "C" unsigned long long bhkNiCollisionObject_Getbhk(char* a1);  // 1403fca90
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
@@ -369,7 +369,7 @@ extern "C" bool sub_140bdb9d0(hkbCharacter* self /* src: GUESS (medium) */, BSFa
                 if (unk18 <= 0) {
                     result = true;
                     for (int i = 0; i < size; ++i) {
-                        Struct_140bdb9d0_v58* objectBody = (Struct_140bdb9d0_v58*)sub_1403fca90(arr1.data[i]);
+                        Struct_140bdb9d0_v58* objectBody = (Struct_140bdb9d0_v58*)bhkNiCollisionObject_Getbhk(arr1.data[i]);
                         if (objectBody)
                             *(uint16_t*)&objectBody->unk18 |= 0x400u;
                     }
@@ -483,7 +483,7 @@ extern "C" bool sub_140bdb9d0(hkbCharacter* self /* src: GUESS (medium) */, BSFa
                 if (anyReplaced) {
                     result = true;
                     for (int i = 0; i < size; ++i) {
-                        Struct_140bdb9d0_v58* objectBody = (Struct_140bdb9d0_v58*)sub_1403fca90(arr1.data[i]);
+                        Struct_140bdb9d0_v58* objectBody = (Struct_140bdb9d0_v58*)bhkNiCollisionObject_Getbhk(arr1.data[i]);
                         if (objectBody)
                             *(uint16_t*)&objectBody->unk18 |= 0x400u;
                     }

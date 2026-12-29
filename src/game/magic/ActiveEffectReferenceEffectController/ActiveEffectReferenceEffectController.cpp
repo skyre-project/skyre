@@ -37,7 +37,7 @@ extern "C" long long EffectSetting_GetHitEffectArt(EffectSetting* target, bool u
 extern "C" long long EffectSetting_GetEffectShader(EffectSetting* a, bool b);  // 14014b700
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" long long BGSSaveGameBuffer_WriteRefHandle(BGSSaveGameBuffer* a, void* b, int c);  // 14017ad80
-extern "C" void* sub_1405bea30(void* self, unsigned int flags);
+extern "C" void* BSSimpleList_DeletingDtor(void* self, unsigned int flags);  // 1405bea30
 namespace {
 struct ListNode {
     void* item;
@@ -261,7 +261,7 @@ void ActiveEffectReferenceEffectController::RemoveHitEffect_1405dc850(ShaderRefe
             head->next = headNext->next;
             head->item = headNext->item;
             headNext->next = nullptr;
-            sub_1405bea30(headNext, 1);  // HitEffectNode deleting dtor
+            BSSimpleList_DeletingDtor(headNext, 1);  // HitEffectNode deleting dtor
         } else {
             head->item = nullptr;
         }
@@ -269,5 +269,5 @@ void ActiveEffectReferenceEffectController::RemoveHitEffect_1405dc850(ShaderRefe
     }
     prev->next = cur->next;
     cur->next = nullptr;
-    sub_1405bea30(cur, 1);  // HitEffectNode deleting dtor
+    BSSimpleList_DeletingDtor(cur, 1);  // HitEffectNode deleting dtor
 }

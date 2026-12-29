@@ -195,7 +195,7 @@ static_assert(sizeof(Struct_14122d770_scrap) == 0x20, "Struct_14122d770_scrap la
 }
 extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" void BSPathingLocation_dtor_b6ab0(Struct_1411b6ab0* self);
-extern "C" void sub_141212bf0(int* self);
+extern "C" void BSTArray_dtor_12bf0(int* self);  // 141212bf0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned int* BSReadWriteLock_ctor(unsigned int* p);  // 140ce3230
@@ -355,7 +355,7 @@ MovementPlannerAgentNavmeshBounds* MovementPlannerAgentNavmeshBounds::Construct(
     *(char**)&this->pendingObstacles = newChild;
     if (oldChild && _InterlockedExchangeAdd((volatile long*)oldChild, -1) == 1) {
       BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)&(*(unsigned char(*)[8])((Struct_14122d340_oldChild_2*)oldChild)->unk2C0));
-      sub_141212bf0(&oldChild->unk08);
+      BSTArray_dtor_12bf0(&oldChild->unk08);
       CALL(operator_delete_sized(oldChild, 0x2F8));
     }
   }
@@ -377,12 +377,12 @@ void MovementPlannerAgentNavmeshBounds::Destruct() {
         BSPathingSolution_dtor((char*)sharedA);
         operator_delete_sized((void*)sharedA, 0xb0);
     }
-    sub_141212bf0(&this->unk58);
+    BSTArray_dtor_12bf0(&this->unk58);
     // refcount release at 0x50: last reference destroys the shared object (size 0x2F8)
     Struct_14122d340* sharedB = this->pendingObstacles;  // src: GUESS (low)
     if (sharedB && _InterlockedExchangeAdd((volatile long*)sharedB, -1) == 1) {
         BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)&(*(unsigned char(*)[8])((Struct_14122d340_oldChild_2*)sharedB)->unk2C0));
-        sub_141212bf0(&sharedB->unk08);
+        BSTArray_dtor_12bf0(&sharedB->unk08);
         operator_delete_sized(sharedB, 0x2f8);
     }
     IPipelineStageInterface_dtor(&this->__vftable_IMovementPathManagerAgent_);
@@ -655,12 +655,12 @@ MovementPlannerAgentNavmeshBounds* MovementPlannerAgentNavmeshBounds::Destruct_1
         BSPathingSolution_dtor((char*)refObjA);
         operator_delete_sized((void*)refObjA, 0xb0);
     }
-    sub_141212bf0(&this->unk58);
+    BSTArray_dtor_12bf0(&this->unk58);
     // refcounted object at 0x50; last release tears down its subobjects and frees it
     Struct_14122d340* refObjB /* src: GUESS (low) */ = this->pendingObstacles;
     if (refObjB && _InterlockedExchangeAdd((volatile long*)refObjB, -1) == 1) {
         BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)&(*(unsigned char(*)[8])((Struct_14122d340_oldChild_2*)refObjB)->unk2C0));
-        sub_141212bf0(&refObjB->unk08);
+        BSTArray_dtor_12bf0(&refObjB->unk08);
         operator_delete_sized(refObjB, 0x2f8);
     }
     IPipelineStageInterface_dtor((void**)&this->__vftable_IMovementPathManagerAgent_);

@@ -1,4 +1,4 @@
-// name: bnet::NotificationUser::OnConnectFailed  // src: GUESS (confidence: low) (if a1[1] unset, notify via a1[0x65]+0x90 and DAT_143356370, then virtual slot 0x28. Struct_141397730_self::unk328; class not known))
+// name: bnet::NotificationUser::OnConnectFailed  // src: GUESS (confidence: medium) (called when the system list or a connection answer has an error; stores its text and reports the error)
 // sub_141397730: if a1[1] unset, notify via a1[0x65]+0x90 and DAT_143356370, then virtual slot 0x28.
 #include "global_names.h"  // global names
 

@@ -33,7 +33,7 @@ extern "C" char DAT_141b58e68[];
 extern "C" char DAT_141b59d50[];
 extern "C" char DAT_141b544a0[];
 extern "C" char DAT_1420daa87;
-extern "C" void sub_1415fb8b0(SideBar* self);
+extern "C" void SideBar_OpenSelectedCategory(SideBar* self);  // 1415fb8b0
 extern "C" void ui_GoBack();  // 1415e59a0
 
 extern "C" long long sub_1415fc130(SideBar* self /* src: GUESS (high) */) {
@@ -89,7 +89,7 @@ extern "C" long long sub_1415fc130(SideBar* self /* src: GUESS (high) */) {
         textId1 = 0x24;
 
     f.vt = (void**)std_SideBar_Ptr_void_vftable;
-    f.fn = (void*)sub_1415fb8b0;
+    f.fn = (void*)SideBar_OpenSelectedCategory;
     f.data = (long long)self;
     text1 = StringInternMap_GetOrInsert(str_Select);
     UIMenu_AddButtonRow((char*)self->unk58, text1, textId1, &f, nullptr, nullptr, 1);

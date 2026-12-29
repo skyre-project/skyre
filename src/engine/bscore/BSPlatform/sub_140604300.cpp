@@ -1,4 +1,4 @@
-// name: BSPlatform_MapNamePrefix  // src: GUESS (confidence: low) (case-insensitive prefix scan over a 0x4A-entry table, returns parallel mapped string or default)
+// name: GetCreationClubTitle  // src: GUESS (confidence: high) (matches a file name with the Creation Club table ccBGSSSE..esl and returns the entry's second name, its title)
 #include <string.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names

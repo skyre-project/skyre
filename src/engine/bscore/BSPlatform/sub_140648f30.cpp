@@ -1,4 +1,4 @@
-// name: BSPlatform_LazyResolveHandle  // src: GUESS (confidence: low) (resolves handle at self+0xC8 once when it equals -1, releases holders at self+0x40 and other+0x38)
+// name: StartContentDownload  // src: GUESS (confidence: medium) (refuses when a request handle is live, else hands content ids and callback to the platform; callers show download waiting)
 // sub_140648f30: lazy-init a1+0xC8 via a stack std::function-style functor, then release a1+0x40 and a3+0x38 holders.
 #include "types/Struct_140648d70.h"
 #include <stdint.h>
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140648f30_other) == 0x40, "Struct_140648f30_other la
 
 extern "C" char DAT_14190de40[];
 extern "C" void* DAT_1431e0138;
-extern "C" long long sub_14064a4f0(void* p);
+extern "C" long long CancelContentUpdates(void* p);  // 14064a4f0
 extern "C" void* CallableFunction_assign_const_CallableFunction(void* p, const void* q);  // 14064ab40
 extern "C" long long BSPlatform_BSBethesdaPlatform_SearchContentList(void* mgr, long long a2, void* functor);  // 141255f00
 
@@ -31,7 +31,7 @@ extern "C" unsigned int sub_140648f30(Struct_140648d70* self /* src: GUESS (medi
     unsigned int initStatus = 1;  // src: GUESS (low) 1 = already initialised
     if (self->unkC8 == -1) {
         // first call: set up the lazy handle and resolve it through the manager
-        sub_14064a4f0(self);
+        CancelContentUpdates(self);
         CallableFunction_assign_const_CallableFunction(&self->unk08[0], other);
         Functor f;  // src: GUESS (low)
         f.vt = std_BSUserContent_BSTArrayHeapAllocator_Ref_vftable_2;

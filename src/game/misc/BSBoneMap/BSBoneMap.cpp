@@ -83,7 +83,7 @@ extern "C" int BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(BSBoneMap*
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void NiExtraData_dtor_f9b00(NiExtraData* self);  // 140ef9b00
 extern "C" void EmptyFunction_00b30();  // 140f00b30
-extern "C" void sub_140f00830(void* p);
+extern "C" void BSTScatterTableBase_dtor_00830(void* p);  // 140f00830
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
 struct Entry_140ff3c70 {
@@ -331,7 +331,7 @@ void** BSBoneMap::Destruct() {
     this->boneNames.free = remaining;
     this->boneNames.good = remaining;
     // ReleaseSlotArray on the sub-object at +0x20
-    sub_140f00830(((Struct_140ff3a80_this*)this)->unk20);
+    BSTScatterTableBase_dtor_00830(((Struct_140ff3a80_this*)this)->unk20);
     // tail-call NiExtraData::~NiExtraData (base dtor)
     return ((void** (*)(void*))NiExtraData_dtor_f9b00)(this);
 }
@@ -364,7 +364,7 @@ BSBoneMap* BSBoneMap::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
     }
     this->boneNames.free = count;
     this->boneNames.good = count;
-    sub_140f00830(((Struct_140ff3a80_this*)this)->unk20);
+    BSTScatterTableBase_dtor_00830(((Struct_140ff3a80_this*)this)->unk20);
     this->Destruct_140ef9b00();
     // flag bit 0 set: this is the deleting variant, so free the object (size 0x48)
     if ((flags & 1) != 0)

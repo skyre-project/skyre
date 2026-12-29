@@ -5,7 +5,7 @@
 #include "types/ClonedObjectCacheNode.h"
 struct BSFadeNode;
 extern "C" void sub_140222340(void* a1, BSFadeNode* a2, unsigned int a3);
-extern "C" void* sub_140222b20(char create);
+extern "C" void* ClonedObjectCache_GetInstance(char create);  // 140222b20
 
 extern "C" void sub_1402226b0(clib::BSTArray<void>* buffer /* src: GUESS (low) */) {
     try {
@@ -15,7 +15,7 @@ extern "C" void sub_1402226b0(clib::BSTArray<void>* buffer /* src: GUESS (low) *
             unsigned count = buffer->capacity;  // src: GUESS (low)
             if (count) {
                 // create=1: fetch the global list (GetOrCreateGlobalList) before releasing the refs
-                ClonedObjectCacheNode* target = (ClonedObjectCacheNode*)sub_140222b20(1);  // src: GUESS (low)
+                ClonedObjectCacheNode* target = (ClonedObjectCacheNode*)ClonedObjectCache_GetInstance(1);  // src: GUESS (low)
                 sub_140222340(target, data, count);
             }
         }

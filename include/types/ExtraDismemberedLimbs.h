@@ -48,7 +48,7 @@ struct ExtraDismemberedLimbs : public BSExtraData {
     SKD_METHOD void RemoveLimb(unsigned aeLimb /* name src: FO4_PDB */, unsigned char abRemoved /* name src: FO4_PDB */); // sub_140180880
     SKD_METHOD char CheckDismemberedLimbsIdentical(ExtraDismemberedLimbs* rhs /* src: GUESS (medium) */); // sub_1401808d0
     SKD_METHOD void Dismember(void* graph__p, unsigned long long sinkId /* src: GUESS (medium) */, unsigned long long flagByte /* src: GUESS (medium) */); // sub_1401806a0
-    SKD_METHOD bool TestFlagBit16(int32_t bit);         // sub_140180680
+    SKD_METHOD bool Dismembered(int32_t bit);         // sub_140180680
 };
 
 static_assert(sizeof(ExtraDismemberedLimbs) == 0x40, "ExtraDismemberedLimbs layout");

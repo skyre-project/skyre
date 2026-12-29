@@ -205,12 +205,12 @@ static_assert(sizeof(Struct_140692100_listRef) == 0x8, "Struct_140692100_listRef
 extern "C" long long AIProcess_GetWeaponBone_21330(AIProcess* p);  // 140721330
 extern "C" void AIProcess_SetMiddleHigh_WeaponBone(char* a, char* b);  // 140721350
 extern "C" NiNode* AIProcess_GetWeaponBone_21400(AIProcess* self, long long* p);  // 140721400
-extern "C" long long AIProcess_GetQuiverBone(AIProcess* self, char** pp);  // 140721640
+extern "C" long long AIProcess_GetRightHandMagicNode(AIProcess* self, char** pp);  // 140721640
 extern "C" float Actor_GetEquippedWeight(Actor* self);  // 1406bdda0
 extern "C" float sub_140420a80(char* p, float f, int z);
 extern "C" __m128 sub_140420ab0(char* a, float b, int c, bool d);
 extern "C" bool ActorState_DoGetMoveModeBits(char* a, char* b);  // 1406e1530
-extern "C" char* sub_1403e64a0(char* a, char* b);
+extern "C" char* TESRace_GetBaseMovementType(char* a, char* b);  // 1403e64a0
 extern "C" char sub_1403e6390(TESRace* a, BGSMovementType* b, char* c);
 extern "C" float sub_1404208a0(float x, unsigned char y);
 namespace {
@@ -459,7 +459,7 @@ extern "C" bool NodeInFrustum(char* a, char* b);  // 140224640
 extern "C" float Actor_CalculateViewDelta(char* self, float* p);  // 1406a32c0
 extern "C" NiAVObject* Projectile_PickSceneGraph_fc980(BSFadeNode* world, float* origin, float* dir, float* dist, char flag);  // 1407fc980
 extern "C" bhkRefObject* AnimationUtils_GetClosestBody(BSFadeNode* world, void* pos4, int flag);  // 1402f72f0
-extern "C" NiCollisionObject* sub_1403fca90(void* obj);
+extern "C" NiCollisionObject* bhkNiCollisionObject_Getbhk(void* obj);  // 1403fca90
 extern "C" float DAT_1418121cc;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5bf70;
@@ -630,8 +630,8 @@ struct Struct_140697b20_owner {
 static_assert(sizeof(Struct_140697b20_owner) == 0x128, "Struct_140697b20_owner layout");
 }
 extern "C" char NiAVObject_HasSkinInstanceRecursive(long long* o);  // 14021cd70
-extern "C" char sub_140697330(Actor* a, char* o, NiNode* c);
-extern "C" void sub_14038a660(unsigned int a, char* b);
+extern "C" char Actor_IsSkinnedToLimb(Actor* a, char* o, NiNode* c);  // 140697330
+extern "C" void BGSBodyPart_UnhideLimb(unsigned int a, char* b);  // 14038a660
 // Opaque_140697d10_v48: an object the code only passes on; src: SHAPE (class not known)
 namespace {
 struct Node {
@@ -647,7 +647,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* 
 extern "C" void NiPoint3_Unitize(float* v);  // 1402b6540
 extern "C" Node1402fa190* bhkCollisionObject_func(bhkCollisionObject* self);
 extern "C" long long TESHavokUtilities_AddVelocity(NiObject* a, float* p, bool flag);  // 140404e40
-extern "C" void sub_140404f90(void* a, float* p, bool flag);
+extern "C" void TESHavokUtilities_AddAngularVelocity(void* a, float* p, bool flag);  // 140404f90
 extern "C" void Actor_SpawnExplosionSpecialDebris3D(Actor* a1, unsigned a2, char* a3, char** a4, char a5);  // 140697870
 extern "C" unsigned long long ClearNodeFlagRecursive_b8be0(NiAVObject* p1, void* p2);  // 1406b8be0
 extern "C" void AIProcess_Update3DModel_Impl(long long param_1, long long* param_2);  // 1406f6720
@@ -1390,7 +1390,7 @@ long long Actor::GetFireNode(TESObjectWEAP* weapon /* src: GUESS (low) */) {
             }
             if (formType == 9) {
                 char* biped = (char*)this->GetBiped2();  // src: GUESS (medium) (biped from actor vtbl)
-                dispatchResult = AIProcess_GetQuiverBone(this->currentProcess, (char**)biped);  // src: GUESS (low)
+                dispatchResult = AIProcess_GetRightHandMagicNode(this->currentProcess, (char**)biped);  // src: GUESS (low)
                 goto L9;
             }
         }
@@ -1483,7 +1483,7 @@ float Actor::GetMovementSpeed_140692800(char* lookupKey /* src: GUESS (low) */, 
     TESRace* raceData = this->race;  // src: GUESS (medium)
     if (!raceData)
         return 0.0f;
-    BGSMovementType* lookupEntry = (BGSMovementType*)sub_1403e64a0((char*)raceData, lookupKey);  // src: GUESS (low)
+    BGSMovementType* lookupEntry = (BGSMovementType*)TESRace_GetBaseMovementType((char*)raceData, lookupKey);  // src: GUESS (low)
     unsigned int statValues[12];  // src: GUESS (medium)
     // zero the 48-byte buffer as five qwords plus one trailing dword
     u64* zeroCursor = (u64*)statValues;  // src: GUESS (low)
@@ -1928,7 +1928,7 @@ NiNode* Actor::GetClosestBone(float* startPos /* src: GUESS (medium) */, float* 
     pos[3] = kFloat_200;
     bhkRefObject* found = AnimationUtils_GetClosestBody(world, pos, 0);  // src: GUESS (medium) (Actor::QueryBhkRefObject)
     if (found) {
-        NiCollisionObject* o = sub_1403fca90(found->referencedObject);  // src: GUESS (medium) (Actor_GetHavokRigidBody)
+        NiCollisionObject* o = bhkNiCollisionObject_Getbhk(found->referencedObject);  // src: GUESS (medium) (Actor_GetHavokRigidBody)
         if (o) {
             NiAVObject* p = o->sceneObject;  // src: GUESS (medium)
             if (p) {
@@ -2127,10 +2127,10 @@ body:
         do {
             childArray = (Opaque_140697b20_childArray*)owner->unk118;
             childRef = (Struct_140697b20_childRef*)((char**)childArray)[childIndex];
-            if (childRef && NiAVObject_HasSkinInstanceRecursive((long long*)childRef) && sub_140697330(this, (char*)childRef, outList)) {
+            if (childRef && NiAVObject_HasSkinInstanceRecursive((long long*)childRef) && Actor_IsSkinnedToLimb(this, (char*)childRef, outList)) {
                 if (!mode)
                     childRef->unkF4 &= ~1u;
-                sub_14038a660(mode, (char*)childRef);
+                BGSBodyPart_UnhideLimb(mode, (char*)childRef);
                 cachedRef->UpdateDismemberPartitionValues_On(outList, (NiAVObject*)owner, mode, (NiAVObject*)childRef);
             }
             childIndex = childIndex + 1;
@@ -2244,7 +2244,7 @@ __forceinline void Throw(Actor* self, NiNode* head, NiAVObject* copy) {
     const float speed = fDecapInitialSpeed_Combat;
     direction = {direction.x * speed, direction.y * speed, direction.z * speed};
     TESHavokUtilities_AddVelocity((NiObject*)copy, &direction.x, true);  // the speed, and how fast it turns
-    sub_140404f90(copy, &direction.x, true);
+    TESHavokUtilities_AddAngularVelocity(copy, &direction.x, true);
 }
 
 }  // namespace

@@ -68,7 +68,7 @@ extern "C" const Struct_140b18940_qsTransform* hkbCharacter_accessPoseLocal(Stru
 extern "C" void hkaSkeletonUtils_transformLocalBoneToModelBone(int bone, const short* parents, const Struct_140b18940_qsTransform* pose,
                                                                Struct_140b18940_qsTransform* modelFromBone);  // hkaSkeletonUtils::transformLocalBoneToModelBone
 extern "C" void hkQuaternion_RotatePointAboutAxis(__m128* out, const Struct_140b18940_qsTransform* transform, const __m128* point);  // 140aa7430: hkVector4::setTransformedPos (scaled)
-extern "C" void sub_140b27b70(void* collector, Struct_140b18940_character* character, unsigned short bone);  // sets the collector up for the character's bone
+extern "C" void hkbClosestLocalFrameCollector_setCharacterAndBone(void* collector, Struct_140b18940_character* character, unsigned short bone);  // 140b27b70: sets the collector up for the character's bone
 
 extern "C" void sub_140b18940(void* self /* src: GUESS (medium) unused */, const __m128* target /* src: GUESS (high) */, float maxDistance /* src: GUESS (high) */,
                               Struct_140b18940_character* character /* src: GUESS (high) */, void* collector /* src: GUESS (high) */) {
@@ -83,7 +83,7 @@ extern "C" void sub_140b18940(void* self /* src: GUESS (medium) unused */, const
         const Struct_140b18940_qsTransform worldFromBone = MultiplyQs(*character->worldFromModel, modelFromBone);
         __m128 point;
         hkQuaternion_RotatePointAboutAxis(&point, &worldFromBone, target);
-        sub_140b27b70(collector, character, (unsigned short)skeleton->localFrames[i].boneIndex);
+        hkbClosestLocalFrameCollector_setCharacterAndBone(collector, character, (unsigned short)skeleton->localFrames[i].boneIndex);
         skeleton->localFrames[i].localFrame->getNearbyFrames(&point, maxDistance, collector);
     }
 }

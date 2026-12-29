@@ -83,7 +83,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" void BSTScatterTable_Initialize(void* a1, unsigned int a2);  // 1409bfc70
-extern "C" void sub_1409bff00(void* a1);
+extern "C" void BSTScatterTableBase_dtor_bff00(void* a1);  // 1409bff00
 extern "C" void SkyrimScript_ObjectBindPolicy_ClearAttachedTable(char* a1);  // 1409bffc0
 extern "C" unsigned int SkyrimScript_ConvertPropertyFunctor_call(void* a1, void* a2, void* a3);  // 1409c02d0
 extern "C" void EmptyFunction_c1390(void* a1, void* a2);  // 1409c1390
@@ -172,7 +172,7 @@ struct TableB {
         entries = nullptr;
     }
     __forceinline ~TableB() {
-        sub_1409bff00(&pad08);
+        BSTScatterTableBase_dtor_bff00(&pad08);
     }
 };
 

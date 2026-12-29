@@ -12,7 +12,7 @@ struct ConditionEvalContext;
 struct TESForm;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned int sub_1403deaf0(ConditionEvalContext* a, TESForm* b);
+extern "C" unsigned int CheckRefAgainstConditionsFunc_operator(ConditionEvalContext* a, TESForm* b);  // 1403deaf0
 
 namespace {
 struct RecGuard {
@@ -64,7 +64,7 @@ extern "C" unsigned int sub_1403db3d0(s64* ctxPtr /* src: GUESS (low) */, TESObj
     while (cur != tableEnd) {
         if (result != 1)
             break;
-        result = sub_1403deaf0(ctx, (TESForm*)*cur);
+        result = CheckRefAgainstConditionsFunc_operator(ctx, (TESForm*)*cur);
         do
             cur += 2;
         while ((unsigned long long)cur < end && !*(__int64*)&((Struct_1401ace20*)cur)->unk08);

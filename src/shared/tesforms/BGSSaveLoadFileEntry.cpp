@@ -224,9 +224,9 @@ void BGSSaveLoadFileEntry::CalculateFileTime() {
     }
 }
 
-// sub_140614490  name: BGSSaveLoadFileEntry::BGSSaveLoadFileEntry  // src: FO4_PDB (??0BGSSaveLoadFileEntry@@QEAA@PEBDH@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.3, 5.7 above the next one)
+// sub_140614490  name: BGSSaveLoadFileEntry::BGSSaveLoadFileEntry  // src: GUESS (confidence: high) (constructor from file name and number, called for every new 0x78 entry)
 // Constructs object at self from (str, initArg): zero/init fields, string temp via sub_140eb0f90/sub_140eb1250, returns self.
-Struct_140629280* BGSSaveLoadFileEntry::Construct_140614490(const char* str /* src: GUESS (medium) */, int initArg /* src: GUESS (low) */) {
+Struct_140629280* BGSSaveLoadFileEntry::ctor(const char* str /* src: GUESS (medium) */, int initArg /* src: GUESS (low) */) {
     SKD_FN(140614490);
     Struct_140614490_self* self /* src: GUESS (medium) */ = (Struct_140614490_self*)this;
     self->unk00 = 0;
@@ -272,9 +272,9 @@ long long BGSSaveLoadFileEntry::DeleteGame() {
     return BGSSaveLoadManager_RemoveSaveGameEntry(pSaveLoadManager, self);
 }
 
-// sub_140614900  name: BGSSaveLoadFileEntry::EnsureResolved  // src: GUESS (confidence: low) (caches a flag at +0x68, looks up a temp via sub_140622390, copies a fixed string, releases temp)
+// sub_140614900  name: BGSSaveLoadFileEntry::IsCorrupt  // src: LE_MAP (matched by reading the code, confidence: high: loads the header once and returns hasLoadFailed; the save menu shows it as corrupt; LE map)
 // Lazy-init of this+0x68 via sub_140622390 lookup, bind, and explicit vtable release of the temp.
-char BGSSaveLoadFileEntry::EnsureResolved() {
+char BGSSaveLoadFileEntry::IsCorrupt() {
     SKD_FN(140614900);
     // +0x68 caches the resolved state; once set, nothing more to do
     if (this->hasLoadFailed)

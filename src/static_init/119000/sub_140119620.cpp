@@ -1,4 +1,4 @@
-// name: UI_Button3::InitWithCallback  // src: GUESS (confidence: low) (calls UI_Button3::SetText on a slot, toggles it via vtable +0x30, invokes a3+0x38 callback, then rel)
+// name: UI_detailsPage::AddActionButton  // src: GUESS (confidence: medium) (sets text, shows and hooks the next free button, raises buttonCount; UpdateActionButtons passes Purchase, Update, Delete)
 // sub_140119620: dispatch via slot table, call helpers with local Fn buffer, release a3->+0x38 callback.
 #include <windows.h>
 

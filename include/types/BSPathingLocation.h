@@ -37,8 +37,8 @@ struct BSPathingLocation {
     SKD_METHOD void Write(PathingStreamSaveGame* aStream /* name src: FO4_PDB */); // sub_1411b8320
     SKD_METHOD void SetLocation(void* src__p);          // sub_1411b6bf0
     SKD_METHOD void SetupData(unsigned* arLocation /* name src: FO4_PDB */, void* aspCell__p); // sub_1411b83e0
-    SKD_METHOD char* Construct_1411b66b0(void* arLoc__p); // sub_1411b66b0
-    SKD_METHOD char* Construct_1411b6760(Struct_1412418c0* arLoc /* name src: FO4_PDB */); // sub_1411b6760
+    SKD_METHOD char* ctor_b66b0(void* arLoc__p); // sub_1411b66b0
+    SKD_METHOD char* ctor_b6760(Struct_1412418c0* arLoc /* name src: FO4_PDB */); // sub_1411b6760
     SKD_METHOD bool GetNavMeshInfos(void* req__p);      // sub_1411b6df0
     SKD_METHOD bool GetNavMesh(void* pp__p);            // sub_1411b6e50
     SKD_METHOD bool GetNavMeshAndTriangle(void* other__p, unsigned short* outValue /* src: GUESS (medium) */); // sub_1411b6ec0

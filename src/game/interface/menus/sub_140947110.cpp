@@ -1,4 +1,4 @@
-// name: MenuItemDisplay::RefreshText  // src: GUESS (confidence: low) (resets record, rebinds source via vcall +0x68, fills 0x801-byte text buffer, called from menu Proces)
+// name: ItemCard::ItemCard  // src: GUESS (confidence: high) (initialises the 0x40-byte item card, keeps the movie and creates its object; stored in the menus' itemCard)
 // Reset out-record at outRec, rebind source object *srcRef (vcall +0x68), allocate/copy a bounded string buffer into outRec.
 #include "types/GFxMovieView.h"
 #include "types/MemoryManager.h"

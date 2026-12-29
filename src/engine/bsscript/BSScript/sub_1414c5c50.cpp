@@ -76,7 +76,7 @@ struct Opaque_1414c5c50_value;
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSTScatterTable_Resize_cc250(void* a1);  // 1414cc250
 extern "C" long long BSScript_Variable_CopyFrom(void* dst, void* next, void* key, void* val);  // 1414c9a20
-extern "C" int* sub_1414c7d60(void* a1, void* a2);
+extern "C" int* BSTSmallSharedArray_assign(void* a1, void* a2);  // 1414c7d60
 
 extern "C" char sub_1414c5c50(Opaque_1414c5c50_table* table /* src: GUESS (low) */, u64* key /* src: GUESS (medium) */, Opaque_1414c5c50_value* value /* src: GUESS (medium) */) {
     clib::BSTScatterTableBody* self = (clib::BSTScatterTableBody*)table;
@@ -98,7 +98,7 @@ extern "C" char sub_1414c5c50(Opaque_1414c5c50_table* table /* src: GUESS (low) 
         // walk the chain: if the key already exists, update its value and return
         do {
             if (node->unk00 == *key) {
-                sub_1414c7d60(&node->unk08, value);
+                BSTSmallSharedArray_assign(&node->unk08, value);
                 return 1;
             }
             node = (Struct_1414c5c50_node*)node->unk18;

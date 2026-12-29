@@ -32,7 +32,7 @@ extern "C" char DAT_1418f0928[];
 extern "C" char DAT_141b58020[];
 extern "C" void BSString_Set_0d710(void* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void FreeBlockAndNull(void*);  // 14010d6a0
-extern "C" void* sub_140ce7930(void* self, int id);
+extern "C" void* BSPlatform_ContentVersion_ctor(void* self, int id);  // 140ce7930
 extern "C" void FreeBlockAndNull_Member08(void*);  // 140ce7b10
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
 extern "C" void BSPlatform_ContentId_dtor(void*);  // 14125ad10
@@ -69,7 +69,7 @@ struct Z16 {
 };
 struct M98 {
     char d[0x18];
-    __forceinline M98() { sub_140ce7930(this, 0); }
+    __forceinline M98() { BSPlatform_ContentVersion_ctor(this, 0); }
     __forceinline ~M98() { FreeBlockAndNull_Member08(this); }
 };
 struct MD0 {
@@ -148,7 +148,7 @@ struct Obj : Base {
 };
 }
 extern "C" void BSPlatform_BSUserContent_ctor_5cd20(void* self) throw(...);  // 14125cd20
-extern "C" void sub_14125e910(void* self, long long a2) throw(...);
+extern "C" void BSPlatform_BSUserContent_CopyFromContentDetails(void* self, long long a2) throw(...);  // 14125e910
 namespace {
 struct UCBase {
     __forceinline UCBase(void* p) { BSPlatform_BSUserContent_ctor_5cd20(p); }
@@ -157,7 +157,7 @@ struct UCBase {
 struct UCObj : UCBase {
     UCObj(void* p, long long a2) : UCBase(p) {
         *(void**)p = BSPlatform_BSUserContent_vftable;
-        sub_14125e910(p, a2);
+        BSPlatform_BSUserContent_CopyFromContentDetails(p, a2);
     }
 };
 }
@@ -218,10 +218,10 @@ struct RefObj {
     volatile long ref2;
 };
 }
-extern "C" void BSTArray_ReleaseRefEntries(void* a1, bool a2);
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
+extern "C" void BSTArray_ReleaseRefEntries(void* a1, bool a2);  // 140575d80
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void sub_140ce80e0(char* a, __int64 aw2, __int64 aw3, __int64 aw4);
-extern "C" void* BSPlatform_ContentId_Clear(void* self);
+extern "C" void* BSPlatform_ContentId_Clear(void* self);  // 14125b000
 // 14125b000
 namespace {
 __forceinline void ReleaseRef(RefObj* p) {
@@ -289,18 +289,18 @@ struct Struct_140599c40_array {
 static_assert(sizeof(Struct_140599c40_array) == 0x18, "Struct_140599c40_array layout");
 static_assert(offsetof(Struct_140599c40_array, size) == 0x10, "Struct_140599c40_array size");
 }
-extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);
+extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" void sub_140586b90(void* ctx);
-extern "C" void ForEachFlaggedTreeNode(void* visitor);
+extern "C" void ForEachFlaggedTreeNode(void* visitor);  // 140586c40
 extern "C" unsigned char sub_1405895f0(void* self);
-extern "C" long long sub_140598e00(void);
-extern "C" void BSPlatform_NotifyCreationsAllDownloaded(void);
-extern "C" int* sub_140a68d70(void* a1, void* a2, void* a3);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* mm, unsigned long long size, unsigned int align, bool aligned);
-extern "C" void MemoryManager_OneTimeInit(MemoryManager* mm, void* once);
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);
-extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);
-extern "C" bool sub_140ce8230(void* a, void* b);
+extern "C" long long MissingContent_DownloadNext(void);  // 140598e00
+extern "C" void BSPlatform_NotifyCreationsAllDownloaded(void);  // 14059b480
+extern "C" int* GetInstalledContentVersion(void* a1, void* a2, void* a3);  // 140a68d70
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* mm, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void MemoryManager_OneTimeInit(MemoryManager* mm, void* once);  // 140cde810
+extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
+extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
+extern "C" bool IsVersionOlder(void* a, void* b);  // 140ce8230
 extern "C" Struct_140599c40_node* DAT_143210eb8;
 extern "C" char* DAT_1421a36f8;
 extern "C" char DAT_14369a810[];
@@ -370,7 +370,7 @@ struct UCCollection_14125cf40 : UCBase_14125cf40 {
     __declspec(noinline) UCCollection_14125cf40(long long a2) {
         SKD_FN(14125cf40);
         *(void**)this = BSPlatform_BSUserContent_vftable;
-        sub_14125e910(this, a2);
+        BSPlatform_BSUserContent_CopyFromContentDetails(this, a2);
     }
 };
 
@@ -575,11 +575,11 @@ long long BSPlatform__BSUserContent::Destruct_140599c40() {
         Struct_140599c40_rec lookupKey;
         unsigned char foundId[0x18];
         BSPlatform_ContentId_ContentId_Copy(&lookupKey, rec);
-        sub_140a68d70(g_Main_Init_ptr, foundId, &lookupKey);
+        GetInstalledContentVersion(g_Main_Init_ptr, foundId, &lookupKey);
 
         unsigned char ownId[0x18];
         Rec_ctor_e7ac0(ownId, entry->unk50);
-        const bool same = sub_140ce8230(foundId, ownId);
+        const bool same = IsVersionOlder(foundId, ownId);
         FreeBlockAndNull_Member08(ownId);
 
         if (same) {
@@ -595,7 +595,7 @@ long long BSPlatform__BSUserContent::Destruct_140599c40() {
     }
 
     if (g_MissingContent_CancelAndClear_pNode)
-        result = sub_140598e00();
+        result = MissingContent_DownloadNext();
     else
         BSPlatform_NotifyCreationsAllDownloaded();
 

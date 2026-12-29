@@ -1,4 +1,4 @@
-// name: BSSimpleList<TESRegionPoint *>::RemoveAll  // src: FO4_PDB (?RemoveAll@?$BSSimpleList@PEAVTESRegionPoint@@@@QEAAXP6AXPEAV1@PEAX@Z1@Z, best candidate within its source file (tools: small pool), confidence: low: score 10.7, 8.7 above the next one)
+// name: BSSimpleList<TESRegionPoint *>::RemoveAll  // src: GUESS (confidence: medium) (unlinks and frees every node, optional callback, clears head; region point list callers)
 // Walks and detaches list nodes at a1+8: calls a2(node,a3) or recursively frees the node (size 0x10).
 #include "types/Struct_140259d60.h"
 #include "skd_ints.h"

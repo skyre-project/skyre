@@ -29,13 +29,13 @@ static_assert(sizeof(Struct_1409b4a70_oldPair) == 0x18, "Struct_1409b4a70_oldPai
 }
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" long long sub_1409b5ed0(void* a1, int a2, void* a3);
+extern "C" long long SkyrimScript_FragmentSystem_GetOrCreatePackageFragments(void* a1, int a2, void* a3);  // 1409b5ed0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 struct BSStringPool__Entry;
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void sub_1409b9000(void* p);
+extern "C" void BSTSmartPointerIntrusiveRefCount_Release_b9000(void* p);  // 1409b9000
 extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -57,7 +57,7 @@ extern "C" unsigned int sub_1409b4a70(char* self /* src: GUESS (medium) */, unsi
     BSRecursiveLock_Lock(lock, 0);
     void* outPair[3] /* src: GUESS (medium) */;
     outPair[0] = 0;
-    sub_1409b5ed0(self, mode, outPair);
+    SkyrimScript_FragmentSystem_GetOrCreatePackageFragments(self, mode, outPair);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     volatile Struct_1409b4a70_newPair* newPair /* src: GUESS (medium) */ = (Struct_1409b4a70_newPair*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
@@ -86,7 +86,7 @@ extern "C" unsigned int sub_1409b4a70(char* self /* src: GUESS (medium) */, unsi
             }
         }
     }
-    sub_1409b9000(outPair[0]);
+    BSTSmartPointerIntrusiveRefCount_Release_b9000(outPair[0]);
     if (lock) {
         _mm_lfence();
         if (*lock == GetCurrentThreadId()) {

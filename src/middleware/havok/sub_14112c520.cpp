@@ -114,8 +114,8 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, void* array, int elemSize
 extern "C" long long hkpMoppDefaultAssembler_initTopDown(Struct_14112c520_assembler* self, Struct_14112c520_node* node, Struct_14112c520_nodeInfo* parent, Struct_14112c520_nodeInfo* info, Struct_14112c520_rescale* rescale);  // 14112c260
 extern "C" unsigned long long hkpMoppDefaultAssembler_assembleCutAndTerminalCommand(Struct_14112c520_assembler* self, Struct_14112c520_node* node, Struct_14112c520_nodeInfo* parent, Struct_14112c520_nodeInfo* info);  // 14112c2d0
 extern "C" int hkpMoppDefaultAssembler_assembleNonTerminalCommand(Struct_14112c520_assembler* self, Struct_14112c520_node* node, Struct_14112c520_nodeInfo* parent, Struct_14112c520_nodeInfo* info, Struct_14112c520_rescale* rescale);  // 14112c360
-extern "C" long long sub_14112e7b0(Struct_14112c520_nodeInfo* out, Struct_14112c520_nodeInfo* parent, Struct_14112c520_node* child, void* context);
-extern "C" long long sub_14112e990(Struct_14112c520_intArray* array, void*** alloc, int index, const int* data, int count);
+extern "C" long long hkpMoppAssemblerNodeInfo_ctor(Struct_14112c520_nodeInfo* out, Struct_14112c520_nodeInfo* parent, Struct_14112c520_node* child, void* context);  // 14112e7b0
+extern "C" long long hkArrayBase_insertAt_2e990(Struct_14112c520_intArray* array, void*** alloc, int index, const int* data, int count);  // 14112e990
 
 namespace {
 
@@ -172,7 +172,7 @@ extern "C" int sub_14112c520(Struct_14112c520_assembler* self /* src: GUESS (hig
     idsB.size = 0;
     void* context = self->unk50;
     Struct_14112c520_nodeInfo info;
-    sub_14112e7b0(&info, state, childB, context);
+    hkpMoppAssemblerNodeInfo_ctor(&info, state, childB, context);
     int before = self->code->size;
     sub_14112c520(self, childB, state, &info, &idsB);
     int sizeB = self->code->size - before;
@@ -186,7 +186,7 @@ extern "C" int sub_14112c520(Struct_14112c520_assembler* self /* src: GUESS (hig
     idsA.data = nullptr;
     idsA.size = 0;
     idsA.capacityAndFlags = (int)0x80000000;
-    sub_14112e7b0(&info, state, childA, context);
+    hkpMoppAssemblerNodeInfo_ctor(&info, state, childA, context);
     before = self->code->size;
     sub_14112c520(self, childA, state, &info, &idsA);
     int sizeA = self->code->size - before;
@@ -203,8 +203,8 @@ extern "C" int sub_14112c520(Struct_14112c520_assembler* self /* src: GUESS (hig
     allIds.capacityAndFlags = (int)0x80000000;
     allIds.data = nullptr;
     allIds.size = 0;
-    sub_14112e990(&allIds, &hkContainerHeapAllocator_s_alloc, 0, idsB.data, idsB.size);
-    sub_14112e990(&allIds, &hkContainerHeapAllocator_s_alloc, allIds.size, idsA.data, idsA.size);
+    hkArrayBase_insertAt_2e990(&allIds, &hkContainerHeapAllocator_s_alloc, 0, idsB.data, idsB.size);
+    hkArrayBase_insertAt_2e990(&allIds, &hkContainerHeapAllocator_s_alloc, allIds.size, idsA.data, idsA.size);
 
     int total = sizeSelf + sizeA + sizeB;
     callback = self->params->callback;
@@ -251,9 +251,9 @@ extern "C" int sub_14112c520(Struct_14112c520_assembler* self /* src: GUESS (hig
 
     terminals->size = 0;
     if (!splitB)
-        sub_14112e990(terminals, &hkContainerHeapAllocator_s_alloc, 0, idsB.data, idsB.size);
+        hkArrayBase_insertAt_2e990(terminals, &hkContainerHeapAllocator_s_alloc, 0, idsB.data, idsB.size);
     if (!splitA)
-        sub_14112e990(terminals, &hkContainerHeapAllocator_s_alloc, terminals->size, idsA.data, idsA.size);
+        hkArrayBase_insertAt_2e990(terminals, &hkContainerHeapAllocator_s_alloc, terminals->size, idsA.data, idsA.size);
 
     ClearAndFree(allIds);
     ClearAndFree(idsA);

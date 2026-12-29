@@ -104,7 +104,7 @@ extern "C" void BSGraphics_Renderer_ApplyState(void* self, char flag);  // 14100
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
 extern "C" int GetDepthStencilTarget_MAIN(void* self);  // 141015790
 extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
-extern "C" char* sub_14101ccb0(void* a1, NiCamera* a2, char a3);
+extern "C" char* BSGraphics_State_FindCameraDataCache(void* a1, NiCamera* a2, char a3);  // 14101ccb0
 extern "C" void BSImagespaceShader_SetShaderConstants(void* a1, void* a2);  // 14158b7a0
 extern "C" __m128 DAT_141865ba0;
 extern "C" float DAT_141b5be28;
@@ -155,7 +155,7 @@ __forceinline void SetConstants(void* shader) {
     constants.marchingRadius = fReflectionMarchingRadius_Display;
     constants.inverseMarchingRadius = kFloat_1_copy10 / constants.marchingRadius;
     constants.alphaWeight = fAlphaWeight_Display;
-    const __m128* const camera = (const __m128* const)sub_14101ccb0(g_BSGraphics_ShadowSampleSet, (NiCamera*)g_pNiCamera_3, 0);
+    const __m128* const camera = (const __m128* const)BSGraphics_State_FindCameraDataCache(g_BSGraphics_ShadowSampleSet, (NiCamera*)g_pNiCamera_3, 0);
     const __m128 up = Transform(kVec4_0_0_1_0, &camera[3]);
     constants.up[0] = _mm_cvtss_f32(up);
     constants.up[1] = _mm_cvtss_f32(_mm_shuffle_ps(up, up, 0x55));

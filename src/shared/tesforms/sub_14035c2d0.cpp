@@ -31,7 +31,7 @@ struct Owner;
 
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" void ExtraCannotWear_ctor(void* list, bool set);  // 1401604f0
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" void InventoryEntryData_dtor(void* self);  // 140228110
 extern "C" unsigned int InventoryEntryData_GetCountDelta(void* a);  // 140228e80
 extern "C" char ExtraDataList_HasExtra(void* self, unsigned int a);  // 1402410c0
@@ -109,7 +109,7 @@ extern "C" bool sub_14035c2d0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
         unsigned int count = 1;  // src: GUESS (low)
 
         if (form && actor) {
-            InventoryChanges* inv = (InventoryChanges*)ExtraDataList_GetSeedIndex(&actor->unk70);  // src: GUESS (medium)
+            InventoryChanges* inv = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&actor->unk70);  // src: GUESS (medium)
             bool doEquip = true;  // src: GUESS (medium)
             if (inv) {
                 Owner* entry = (Owner*)inv->GetInventoryItem(form, 0);  // src: GUESS (medium)

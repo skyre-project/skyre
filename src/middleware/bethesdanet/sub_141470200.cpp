@@ -89,7 +89,7 @@ extern "C" long long crt_Query_perf_counter();  // 1415a6ee4: _Query_perf_counte
 extern "C" void* ListenOperation_ctor(void* mem, void* a, void* b, void* c, void* params);  // 141425410
 extern "C" void DestroyObject_71050();  // 141471050
 extern "C" void bnet_DeleteObject_8be50();  // 14138be50
-extern "C" void sub_141382d60(void* self, void* pair);
+extern "C" void bnet_TaskList_AddTask(void* self, void* pair);  // 141382d60
 
 namespace {
 // Task parameter block built on the stack: a std::function-like holder (vtable, callable ptr, invoker) followed by a
@@ -210,6 +210,6 @@ extern "C" char* sub_141470200(Struct_141470200_a1* a1, long long* a2, int a3, l
     } pair;
     pair.t = task;
     pair.f = bnet_DeleteObject_8be50;
-    sub_141382d60(&a1->unk18, &pair);
+    bnet_TaskList_AddTask(&a1->unk18, &pair);
     return (char*)a1;
 }

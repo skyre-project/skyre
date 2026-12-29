@@ -16,7 +16,7 @@ extern "C" void std_vector_Xlen_56440();  // 141456440
 
 extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
 extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
-extern "C" void* sub_141443200(void* a1);
+extern "C" void* bnet_Catalog_ItemDetails_ctor(void* a1);  // 141443200
 extern "C" void Vector1938_EmplaceReallocate(void* a1, void* a2);  // 141450530
 
 extern "C" unsigned int DAT_1420d5040;
@@ -82,7 +82,7 @@ extern "C" bool sub_14144dc80(
                 Vector1938_EmplaceReallocate(a4, cur);
             } else {
                 memset(cur, 0, sizeof(Elem1938));
-                sub_141443200(cur);
+                bnet_Catalog_ItemDetails_ctor(cur);
                 cur->f1598 = 0;
                 cur->f15a0 = 0;
                 cur->f15a8 = 0;

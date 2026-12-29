@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_141292df0_self) == 0x78, "Struct_141292df0_self layo
 }
 
 extern "C" char DAT_141ad3d28[];
-extern "C" void sub_141292e50(char* self);
+extern "C" void BSPlatform_BSBNETFile_download_Clear(char* self);  // 141292e50
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
@@ -25,7 +25,7 @@ extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" void sub_141292df0(Struct_141292df0_self* self) {
     try {
         self->unk00 = BSPlatform_BSBNETFile_download_vftable;
-        sub_141292e50((char*)self);
+        BSPlatform_BSBNETFile_download_Clear((char*)self);
         FreeBlockAndNull((void**)&self->unk70);
         FreeBlockAndNull((void**)&self->unk58);
         FreeBlockAndNull_Member08((char*)&self->unk40);

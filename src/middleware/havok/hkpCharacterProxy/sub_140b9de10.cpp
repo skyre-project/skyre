@@ -122,7 +122,7 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
 extern "C" __int64 hkpCharacterProxy_fireConstraintsProcessed(char* a1, __int64 a2, __int64 a3);  // 140ba0990
 extern "C" char addMaxSlopePlane(float a1, __m128* a2, int a3, __int64* a4);  // 140ba1790
-extern "C" void sub_140c2cf30(__m128* a1, __m128* a2);
+extern "C" void hkSimplexSolverSolve(__m128* a1, __m128* a2);  // 140c2cf30
 
 extern "C" float DAT_1417ff7d0;
 extern "C" char DAT_1419c09c0[];
@@ -260,7 +260,7 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* a1, __m128* a2, __m128* a3) {
     simIn.v3 = row90;
 
     hkpCharacterProxy_fireConstraintsProcessed((char*)a1, (__int64)&a1->unk20, (__int64)&simIn);
-    sub_140c2cf30(&simIn.v0, &simOut.v0);
+    hkSimplexSolverSolve(&simIn.v0, &simOut.v0);
 
     int hitCount = 0;
     __m128 diff = _mm_sub_ps(simOut.v1, *(__m128*)&a1->unk60);

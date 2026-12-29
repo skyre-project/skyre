@@ -424,7 +424,7 @@ struct Struct_141067e90_queryBytes {
 static_assert(sizeof(Struct_141067e90_queryBytes) == 0x40, "Struct_141067e90_queryBytes layout");
 }
 extern "C" float DAT_1417fde5c;
-extern "C" long long sub_141048300(bhkRefObject*, int);
+extern "C" long long bhkWorldObject_SetCollisionGroup(bhkRefObject*, int);  // 141048300
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern "C" char DAT_14325a8e0[];
@@ -561,7 +561,7 @@ struct SubObj {
 };
 }
 extern "C" void* sub_141051b10(void*);
-extern "C" void sub_1410542b0();
+extern "C" void bhkUtilFunctions_GetMaterialIsStairs();  // 1410542b0
 namespace {
 
 struct Lifo {
@@ -597,7 +597,7 @@ extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2
 extern "C" void hkVector4_setTransformedInversePos(__m128* out, const __m128* M, const __m128* v);  // 140aa7200
 extern "C" void hkpCollideTriangleUtil_setupPointTriangleDistanceCache(__m128* a1, long long a2);  // 140c93f60
 extern "C" void hkCollideCapsuleUtilCapsVsTri(const __m128* a1, float a2, const __m128* a3, float a4, const __m128* a5, float a6, int a7, void* a8, void* a9);  // 140c94b90
-extern "C" void* sub_141051d10(void* a1);
+extern "C" void* bhkUtilFunctions_GetTriCollectionFromShape(void* a1);  // 141051d10
 extern "C" bool bhkCharacterController_IsShapeConsideredPenetrating(void* a1, bool a2, bool a3, unsigned int a4);  // 141068740
 extern "C" unsigned int bhkShape_func(void*** self, int idx);  // 141082f40
 namespace {
@@ -721,13 +721,13 @@ struct Struct_141063880_self {
 };
 static_assert(sizeof(Struct_141063880_self) == 0x1C4, "Struct_141063880_self layout");
 }
-extern "C" char* hkpCharacterContext_ctor(char* self, char* a2, int a3);
-extern "C" char* BSTArrayBase_ctor(char* a);
-extern "C" char* BSTArrayHeapAllocator_ctor(char* a);
+extern "C" char* hkpCharacterContext_ctor(char* self, char* a2, int a3);  // 140b977e0
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* sub_141068be0(char* a);
-extern "C" BSBound* BSBound_ctor(char* self);
-extern "C" float crt_cosf(float a0);
-extern "C" float crt_sinf(float a0);
+extern "C" BSBound* BSBound_ctor(char* self);  // 141068bf0
+extern "C" float crt_cosf(float a0);  // 1415a98e8
+extern "C" float crt_sinf(float a0);  // 1415a98ee
 extern "C" char vtbl_1417fffb8[];
 extern "C" char vtbl_141a7f7a0[];
 extern "C" volatile long DAT_14331c620;
@@ -743,7 +743,7 @@ __forceinline void vput(char* off, const char* src) { _mm_storeu_ps((float*)(off
 }
 // Opaque_1410647b0_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410647b0_entry;
-extern "C" long long* bhkCharacterController_GetCurrentShape(char* self);
+extern "C" long long* bhkCharacterController_GetCurrentShape(char* self);  // 14106a2c0
 extern "C" void sub_141067bd0(char* self, long long* v, void* out);
 namespace {
 // Struct_1410663f0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -798,10 +798,10 @@ struct ScrapArray {
     uint32_t size;
     uint32_t pad2;
 };
-extern "C" void hkVector4_setRotatedDir(__m128* out, const __m128* M, const __m128* v);
-extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);
-extern "C" void BSTArrayBase_dtor_e0ca0();
-extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);
+extern "C" void hkVector4_setRotatedDir(__m128* out, const __m128* M, const __m128* v);  // 140aa7180
+extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417efb40;
 extern "C" float DAT_141b5be00;
@@ -924,7 +924,7 @@ long long bhkCharacterController::SetCollisionGroup(int highBits /* src: GUESS (
     long long vfuncResult = ((long long (*)(void*, unsigned int))(*(const bhkCharacterController_vtbl**)this)->SetCollisionFilterImpl)(this, filterInfo);  // retail passes the merged value in edx; Unk_09 slot has no typed signature yet
     bhkRefObject* fwdTarget = (bhkRefObject*)(this->unk270);  // src: GUESS (low)
     if (fwdTarget)
-        return sub_141048300(fwdTarget, highBits);
+        return bhkWorldObject_SetCollisionGroup(fwdTarget, highBits);
     return vfuncResult;  // src: GUESS (low)
 }
 
@@ -942,9 +942,9 @@ float bhkCharacterController::GetFallDistance() {
     return 0.0f;
 }
 
-// sub_141064b30  name: bhkCharacterController::ApplyBodyProperty  // src: GUESS (confidence: low) (fetches body via vtable slot 0x80, checks a flag helper, then forwards id and payload to a setter)
+// sub_141064b30  name: bhkCharacterController::SetBSReference  // src: LE_MAP (matched by reading the code, confidence: high: adds property id with pointer to the controller's world object when absent; LE map unsigned, void*)
 // sub_141064b30: vtable slot 0x80 lookup on a1; if non-null and sub_141047ea0 is false, forward a3 via sub_141047e00.
-char bhkCharacterController::ApplyBodyProperty(unsigned id /* src: GUESS (low) */, long long propValue /* src: GUESS (low) */) {
+char bhkCharacterController::SetBSReference(unsigned id /* src: GUESS (low) */, long long propValue /* src: GUESS (low) */) {
     SKD_FN(141064b30);
     hkpWorldObject* body = this->GetBodyImpl();  // src: GUESS (medium) (body from GetBodyImpl slot 0x10)
     if (!body) return 0;
@@ -1629,7 +1629,7 @@ void bhkCharacterController::SetSupportMaterial(char* node /* src: GUESS (low) *
         }
     }
     this->surfaceMaterial = value;
-    unsigned char ok = ((unsigned char (*)(int))sub_1410542b0)(value);  // src: GUESS (low)
+    unsigned char ok = ((unsigned char (*)(int))bhkUtilFunctions_GetMaterialIsStairs)(value);  // src: GUESS (low)
     int bits = this->flags;  // src: GUESS (medium)
     if (ok)
         bits |= 0x1000000;
@@ -1659,7 +1659,7 @@ bool bhkCharacterController::IsStep(void* query /* src: GUESS (medium) */) {
     unsigned int shapeKeyHit = 0xFFFFFFFF;
 
     if (collidableData) {
-        Struct_141067e90* shapeWrap = (Struct_141067e90*)sub_141051d10(queryCollidable->shape);
+        Struct_141067e90* shapeWrap = (Struct_141067e90*)bhkUtilFunctions_GetTriCollectionFromShape(queryCollidable->shape);
         unsigned int keyIndex = queryBytes->unk38;
         if (shapeWrap) {
             shapeWrap = shapeWrap->unk10;
@@ -1672,7 +1672,7 @@ bool bhkCharacterController::IsStep(void* query /* src: GUESS (medium) */) {
             } else {
                 code = shapeWrap->unk20;
             }
-            contactFlag = ((bool (*)(unsigned int a1))sub_1410542b0)(code);
+            contactFlag = ((bool (*)(unsigned int a1))bhkUtilFunctions_GetMaterialIsStairs)(code);
         }
         if (contactFlag) {
             bhkICharOrientationController* mgr = this->orientationCtrl;
@@ -1773,7 +1773,7 @@ bool bhkCharacterController::IsStep(void* query /* src: GUESS (medium) */) {
     char rayBuffer[584];
 
     if (queryBytes->unk38 != 0xFFFFFFFF) {
-        Struct_141067e90* subShape = (Struct_141067e90*)sub_141051d10(shapeObj);
+        Struct_141067e90* subShape = (Struct_141067e90*)bhkUtilFunctions_GetTriCollectionFromShape(shapeObj);
         if (subShape) {
             hkpShapeContainer* subObj = (hkpShapeContainer*)&subShape->unk20;
             __m128* childShape = (__m128*)((void* (*)(void*, unsigned int, char*))(*(const hkpShapeContainer_vtbl**)subObj)->getChildShape)(subObj, queryBytes->unk38, rayBuffer);
@@ -2255,7 +2255,7 @@ bool bhkCharacterController::IsShapeConsideredPenetrating(hkpShape* obj /* src: 
         shapeIndex = ((unsigned int (*)(bhkShape* self, int idx))bhkShape_func)(shape, index);
     else
         shapeIndex = shape->materialID;  // src: GUESS (confidence: medium) (read off the code: shape -> bhkShape)
-    unsigned char ok = ((unsigned char (*)(unsigned int))sub_1410542b0)(shapeIndex);  // src: GUESS (low) result of helper call
+    unsigned char ok = ((unsigned char (*)(unsigned int))bhkUtilFunctions_GetMaterialIsStairs)(shapeIndex);  // src: GUESS (low) result of helper call
     return ok == 0;  // src: GUESS (low)
 }
 

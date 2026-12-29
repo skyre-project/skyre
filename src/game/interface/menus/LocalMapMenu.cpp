@@ -115,10 +115,10 @@ extern "C" void LocalMapMenu_CollectCellMarkers(void* a1, void* a2);  // 1409957
 extern "C" TESFullName* TESFullName_ctor_95970(void* a1, void* a2);  // 140995970
 extern "C" void sub_140995be0(char** a1);
 extern "C" char* sub_140999120(char* a1, int* a2, TESFullName* a3, int a4);
-extern "C" char* sub_140999200(char* a1, unsigned* a2, int a3, int a4, char* a5);
+extern "C" char* MapMarker_ctor(char* a1, unsigned* a2, int a3, int a4, char* a5);  // 140999200
 extern "C" void MapMenu_AddMarkersWithoutDuplicates(TargetList* a1, InputArray* a2, int a3);  // 140999330
-extern "C" int* sub_140999c60(int* a1, long long* a2);
-extern "C" unsigned sub_14099a3b0(char* a1);
+extern "C" int* MapMarker_UpdatePlayerSetMarker(int* a1, long long* a2);  // 140999c60
+extern "C" unsigned MapMenuMarker_GetFrame(char* a1);  // 14099a3b0
 extern "C" char* sub_14099a4d0(char* a);
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -492,11 +492,11 @@ after_markers:
     if (idx1 != 0xFFFFFFFF) {
         char* elem = *(char**)menu + 0x38ULL * idx1;
         unsigned int tmpId = markerHandle;
-        sub_140999200(elem, &tmpId, 2, 1, str1);
+        MapMarker_ctor(elem, &tmpId, 2, 1, str1);
     }
 
     int dummyOut[2];
-    sub_140999c60(dummyOut, (long long*)menu);
+    MapMarker_UpdatePlayerSetMarker(dummyOut, (long long*)menu);
     MapMenu_AddMarkersWithoutDuplicates((TargetList*)menu, (InputArray*)(g_pPlayer + 0x590), 1);
 
     FullNameObj fnSrc;
@@ -551,7 +551,7 @@ after_markers:
                     GFxValue_ObjectInterface_ObjectRelease(vName.unk0, (char*)&vName, (int*)vName.raw);
                 }
 
-                int mType = sub_14099a3b0((char*)elem);
+                int mType = MapMenuMarker_GetFrame((char*)elem);
                 GFxVal vType;
                 vType.unk0 = nullptr;
                 vType.type = 3;

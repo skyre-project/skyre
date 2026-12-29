@@ -9,7 +9,7 @@ struct Record {
 static_assert(sizeof(Record) == 0x130, "Record layout");
 using Records = bnet::SmallVector<Record, 1>;  // how many fit into it does not matter here
 
-extern "C" Record* sub_14138ee20(Record* first, Record* last, Record* to);  // std::_Move
+extern "C" Record* std_Move_unchecked_8ee20(Record* first, Record* last, Record* to);  // 14138ee20: std::_Move
 extern "C" void bnet_SmallVector_bnet_OwnedPointer_dtor(void* part);  // 141390c40: destructor of a record's part
 extern "C" void bnet_FixedVector_clear_9b980(Records* self);  // 14139b980: clear, for the records in the buffer
 
@@ -25,7 +25,7 @@ static __forceinline Record* EraseOnHeap(Records* self, const Record* first, con
     Record* from = self->first + (first - begin);
     Record* to = self->first + (last - begin);
     if (from != to) {
-        Record* newLast = sub_14138ee20(to, self->last, from);
+        Record* newLast = std_Move_unchecked_8ee20(to, self->last, from);
         bnet::DestroyItems(newLast, self->last, Destroy);
         self->last = newLast;
     }
@@ -43,7 +43,7 @@ extern "C" Record* sub_14139be60(Records* self, const Record* first, const Recor
         bnet_FixedVector_clear_9b980(self);
     } else if (first != last) {
         const size_t removed = last - first;
-        Record* newLast = sub_14138ee20(place + removed, &self->inlineItems[self->size], place);
+        Record* newLast = std_Move_unchecked_8ee20(place + removed, &self->inlineItems[self->size], place);
         for (Record* record = newLast; record != &self->inlineItems[self->size]; ++record)
             Destroy(record);
         self->size -= removed;

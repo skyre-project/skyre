@@ -1,4 +1,4 @@
-// name: ImageSpaceShaderParam::ImageSpaceShaderParam  // src: GUESS (confidence: low) (zeroes fields at 0x00/0x0c/0x14/0x18, sets sentinel -1 at 0x08; element ctor for array; owning class)
+// name: ImageSpaceTexture::ImageSpaceTexture  // src: GUESS (confidence: high) (element constructor of the ImageSpaceTexture arrays in the image space effects)
 // sub_14043df10 -- 0x20-byte element ctor run by eh_vector_constructor_iterator (sub_1415a7fc4) for the
 // image-space DOF / shader-param arrays (element dtor sub_141554ed0). Not a CRT piece: a game element type with
 // no .pdata (leaf), hence absent from functions_all.csv.

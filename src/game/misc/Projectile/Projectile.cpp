@@ -790,7 +790,7 @@ struct BGSImpactDataSet;
 struct hkReferencedObject;
 extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR* self, const float* pos);  // 1402f0ef0
 extern "C" void** TESObjectREFR_dtor_dd6e0(TESObjectREFR* self);  // 1402dd6e0
-extern "C" void sub_1406d0360(void*);
+extern "C" void BSSimpleList_dtor_d0360(void*);  // 1406d0360
 extern "C" void NiPointer_dtor_ffbb0(void*);  // 1403ffbb0
 extern "C" void ReleaseRefCountedTarget(void*);  // 1402f8070
 extern "C" void ReleaseRefCountedSlot_8e380(void*);  // 14028e380
@@ -816,7 +816,7 @@ struct H_a0 {
     void* a;
     void* b;
     __forceinline H_a0() : a(0), b(0) {}
-    __forceinline ~H_a0() { sub_1406d0360(this); }
+    __forceinline ~H_a0() { BSSimpleList_dtor_d0360(this); }
 };
 struct H_e8 {
     void* a;
@@ -1035,7 +1035,7 @@ extern "C" unsigned int BGSProjectile_GetCollisionLayer(void* a1);  // 1402660b0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
 extern "C" void bhkWorldObject_SetAVObject(bhkRefObject* self, NiAVObject* target, int id);  // 141047f70
-extern "C" unsigned long long sub_141048090(char* self, int key);
+extern "C" unsigned long long bhkWorldObject_GetAVObject_48090(char* self, int key);  // 141048090
 extern "C" bool bhkWorld_EnableCollision(void* target, unsigned char val, unsigned char flag, char force);  // 14104d120
 extern "C" void bhkSimpleShapePhantom_Init(long long* param_1, unsigned int* param_2);  // 141087dc0
 extern "C" float DAT_1417fde5c;
@@ -1664,10 +1664,10 @@ extern "C" char* FixedStrings_ctor(char* a1);  // 140224be0
 extern "C" int crt_atexit(void (*func)());  // 1415a7930
 extern "C" void AtExit_FixedStrings();  // 14173cf60
 extern "C" unsigned long long BSUtilities_GetObjectByName(void* obj, void* key, bool fallback);  // 140fddac0
-extern "C" void sub_1402e7640(void* a1, void* a2, bool a3);
+extern "C" void TESObjectREFR_SetLightNodesOn(void* a1, void* a2, bool a3);  // 1402e7640
 extern "C" unsigned char EffectSetting_IsExplosionScaleOverridden(char* a);  // 14014b840
 extern "C" char* Explosion_SpawnExplosion(void* d);  // 1407e42b0
-extern "C" long long* sub_1408053c0();
+extern "C" long long* InventoryKill_GetEventSource();  // 1408053c0
 extern "C" void BSTEventSource_Event_SendEvent_05180(void* src, void* evt);  // 140805180
 extern "C" void Actor_Kill(char* s, void* obj, float x, char a, char b);  // 1406779c0
 extern "C" unsigned sub_140261310(char* a);
@@ -1921,7 +1921,7 @@ void Projectile::Destruct_1407f8e30() {
     ReleaseRef((char*)this->unk118);
     ReleaseRef((char*)this->light);
     ReleaseRef((char*)this->collisionObject);
-    sub_1406d0360(&this->impacts);
+    BSSimpleList_dtor_d0360(&this->impacts);
     this->Destruct();
 }
 
@@ -1973,7 +1973,7 @@ void* Projectile::InitHavok_1407f9fc0() {
                 }
 
                 // rebind the phantom to the node if it points elsewhere
-                if ((unsigned long long)node3D != sub_141048090((char*)phantom, 0)) {
+                if ((unsigned long long)node3D != bhkWorldObject_GetAVObject_48090((char*)phantom, 0)) {
                     bhkWorldObject_SetAVObject(this->collisionObject, node3D, 0);
                     bhkWorld_EnableCollision(node3D, 0, 1, 0);
                     bhkWorld::SetMotion(node3D, 4, 1, 0, 1);
@@ -3069,7 +3069,7 @@ void Projectile::ApplyDecals(float* hitPoint /* src: GUESS (medium) */, float* h
                         if (modPtr) {
                             bhkRefObject* prop = (bhkRefObject*)modPtr->unk18;
                             if (prop) {
-                                Struct_1407fe850_resNode* resNode = (Struct_1407fe850_resNode*)sub_141048090((char*)prop, 0);
+                                Struct_1407fe850_resNode* resNode = (Struct_1407fe850_resNode*)bhkWorldObject_GetAVObject_48090((char*)prop, 0);
                                 node = (char*)resNode;
                                 if (resNode) {
                                     char* childNode = resNode->unk30;
@@ -3511,7 +3511,7 @@ __forceinline void Blink(Projectile* mine, float deltaTime) {
     const NiAVObject* const light = (NiAVObject*)BSUtilities_GetObjectByName(model, &((FixedStrings*)g_FixedStrings)->lightOn, true);
     if (light) {
         const bool isOff = light->flags & 1;
-        sub_1402e7640(mine, mine->Get3D2(), isOff);
+        TESObjectREFR_SetLightNodesOn(mine, mine->Get3D2(), isOff);
     }
     const float timeLeft = mine->explosionTimer;
     mine->minesBlinkSlow =
@@ -3554,7 +3554,7 @@ __forceinline void KillCarrier(Projectile* projectile) {
         Actor* killer;
         Projectile* projectile;
     } killed = {victim, killer, projectile};
-    BSTEventSource_Event_SendEvent_05180(sub_1408053c0(), &killed);
+    BSTEventSource_Event_SendEvent_05180(InventoryKill_GetEventSource(), &killed);
     Actor_Kill((char*)victim, killer, 0.0f, 1, 0);
     AIProcess* const process = killer->currentProcess;
     process->SetActorsDetectionEvent(killer, (const unsigned*)&victim->data.location, sub_140261310((char*)projectile->explosion), victim);

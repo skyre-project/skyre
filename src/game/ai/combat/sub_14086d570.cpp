@@ -1,4 +1,4 @@
-// name: Actor::UpdateCombatFlags  // src: GUESS (confidence: low) (scans self+0xA0 entry array, switches on item type byte, sets or clears flag bit 30)
+// name: AIProcess::ForEachEquippedItem  // src: GUESS (confidence: high) (walks the equipped forms and applies the magic check functor; called by CombatUtilities::IsActorUsingMagic)
 // sub_14086d570: scan form entry array and update bit 30 flag on match
 #include "types/AIProcess.h"
 #include <stdint.h>

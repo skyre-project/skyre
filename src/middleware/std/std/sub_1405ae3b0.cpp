@@ -26,7 +26,7 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" long long vector_void_ptr_Emplace_reallocate(PtrVec* v, void* where, unsigned long long* val);  // 14011a950
 extern "C" void operator_delete_sized();  // 1415a743c
-extern "C" void sub_1415bb460(unsigned code, void* arg2, unsigned arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned code, void* arg2, unsigned arg3);  // 1415bb460
 extern "C" void _invalid_parameter_noinfo_noreturn();
 
 namespace {
@@ -59,7 +59,7 @@ extern "C" long long sub_1405ae3b0(Struct_1405ae3b0_a1* self /* src: GUESS (medi
             *ptrVec.end = (void*)&g.s;
             ptrVec.end = ptrVec.end + 1;
         }
-        sub_1415bb460(0x3C, &ptrVec, mask);
+        BSPlatform_DispatchListenerEvent(0x3C, &ptrVec, mask);
     }
     void* begin = (void*)ptrVec.begin;
     if (ptrVec.begin) {

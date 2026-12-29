@@ -145,7 +145,7 @@ struct BGSScene : public TESForm {
     SKD_METHOD void ForEachAction(unsigned char flag /* src: GUESS (medium) */); // sub_1403a93c0
     SKD_METHOD long long DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);         // sub_1403aa560
     SKD_METHOD int RestartActiveActionForAlias(unsigned key); // sub_1403a8830
-    SKD_METHOD void PostEvent(Actor* eventActor /* src: GUESS (medium) */, unsigned int eventKind /* src: GUESS (medium) */); // sub_1403a8980
+    SKD_METHOD void SetCurrentActionComplete(Actor* eventActor /* src: GUESS (medium) */, unsigned int eventKind /* src: GUESS (medium) */); // sub_1403a8980
     SKD_METHOD long long RefreshAliasRefCache(unsigned* request /* src: GUESS (low) */); // sub_1403a9c70
     SKD_METHOD int UpdateActionCompletion(clib::BSTArray<void>* ref /* src: GUESS (low) */); // sub_1403a9d90
     SKD_METHOD bool LoadFromFile(void* file__p);        // sub_1403a9e40

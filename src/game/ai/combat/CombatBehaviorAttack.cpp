@@ -91,7 +91,7 @@ extern "C" unsigned int _tls_index;
 extern "C" void* DAT_1432543f0;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" char* Actor_GetCurrentAttackData(char* a);  // 1406ca270
-extern "C" bool sub_1406cbab0(void* self);
+extern "C" bool Actor_IsAttackReady(void* self);  // 1406cbab0
 extern "C" unsigned char CombatDialogueManager_StartDialogue_16f90(void* param_1, CombatController* param_2, unsigned param_3, unsigned param_4, unsigned char param_5);  // 140816f90
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
@@ -187,7 +187,7 @@ void CombatBehaviorAttack::Enter() {
         victimGuard.ptr = victim;
     }
 
-    if (sub_1406cbab0(attacker)) {
+    if (Actor_IsAttackReady(attacker)) {
         Struct_1408b9550_cur* cur = (Struct_1408b9550_cur*)*slot;
         Actor* f = (Actor*)(cur->unk158)->unk20;
         Struct_1408b9550_info* info = (Struct_1408b9550_info*)f->sourceFiles.array;

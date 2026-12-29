@@ -133,7 +133,7 @@ extern "C" void bnet_SharedMutex_lock(void* lock);  // 1413821f0: AcquireSRWLock
 extern "C" void bnet_SharedMutex_lock_shared(void* lock);  // 141382200: AcquireSRWLockShared
 extern "C" void bnet_SharedMutex_unlock(void* lock);  // 141382250: ReleaseSRWLockExclusive
 extern "C" void bnet_SharedMutex_unlock_shared(void* lock);  // 141382260: ReleaseSRWLockShared
-extern "C" void sub_141390450(bnet::AsyncOperation* self);  // constructor
+extern "C" void bnet_Subscription_ctor(bnet::AsyncOperation* self);  // 141390450: constructor
 extern "C" bnet::AsyncOperationProxy* bnet_AsyncOperationProxy_ctor_ed4b0(bnet::AsyncOperationProxy* self, bnet::AsyncOperation* operation);  // 1412ed4b0: constructor
 extern "C" bnet::AsyncOperationProxy* bnet_AsyncOperationProxy_ctor_b3440(bnet::AsyncOperationProxy* self, bnet::AsyncOperationProxy* other);  // 1412b3440: move constructor
 extern "C" void std_shared_ptr_dtor_84e80(bnet::LinkNode* self);  // 141284e80: destructor
@@ -141,7 +141,7 @@ extern "C" void bnet_DeleteObject_8bdd0(void* operation);  // 14138bdd0: deletes
 extern "C" void bnet_DeleteObject_8be50(void* operation);  // 14138be50: deletes a FailedOperation (the posted task)
 extern "C" void bnet_DeleteConnection_8bf50(void* socket);  // 14138bf50: deletes a socket
 extern "C" msvc::SharedPointer* bnet_unknown_GetShared(const Address* self, msvc::SharedPointer* result);  // 141305a60: a copy of the shared pointer at +18
-extern "C" msvc::SharedPointer* sub_141305700(const Address* self, msvc::SharedPointer* result);  // a copy of the shared pointer at +08
+extern "C" msvc::SharedPointer* bnet_SharedOperation_GetUser(const Address* self, msvc::SharedPointer* result);  // 141305700: a copy of the shared pointer at +08
 extern "C" void* bnet_BethesdaNetClientHandle_Make_Forward(void* self, SocketOptions* options, Executor* executor, long long* unk, bnet::MessageCallback* callback);  // 14141d320: socket constructor
 extern "C" void DestroyObject_98770(void* functor);  // 141398770: destroys the socket lambda in its buffer
 extern "C" void bnet_std_detail_FunctionImpl_DestroyInBuffer_98730(void* functor);  // 141398730: destroys the connect lambda in its buffer
@@ -196,7 +196,7 @@ __forceinline bnet::AsyncOperationProxy* FailAtOnce(bnet::AsyncOperationProxy* r
     callback->vtbl->CopyTo(callback, &operation->callback);
     bnet_SharedMutex_ctor(&operation->lock);
     operation->vtbl = DAT_141b00700;
-    sub_141390450(&operation->async);
+    bnet_Subscription_ctor(&operation->async);
     operation->vtbl = DAT_141b00740;
     operation->async.vtbl = DAT_141b00780;
 
@@ -286,7 +286,7 @@ extern "C" bnet::AsyncOperationProxy* sub_141394380(Connection* self, bnet::Asyn
     msvc::SharedPointer connection;
     LockSelf(&connection, self);
     msvc::SharedPointer sessionTemp;
-    msvc::SharedPointer* session = sub_141305700(address, &sessionTemp);
+    msvc::SharedPointer* session = bnet_SharedOperation_GetUser(address, &sessionTemp);
     ConnectLambda lambda;
     bnet::CopyShared(&lambda.session, session);
     lambda.connection.object = nullptr;

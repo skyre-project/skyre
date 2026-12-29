@@ -74,7 +74,7 @@ struct Struct_140dfcb30_e {
 static_assert(sizeof(Struct_140dfcb30_e) == 0x18, "Struct_140dfcb30_e layout");
 }
 extern "C" void BSTScatterTable_Insert_fcf90(void* pt, void* alloc2, void* pval, unsigned long long hash);  // 140dfcf90
-extern "C" unsigned long long sub_140dfda60(void* unused, void* p2);
+extern "C" unsigned long long GFxTextFormatPtrWrapper_HashFunctor_operator(void* unused, void* p2);  // 140dfda60
 extern "C" bool GFxTextParagraphFormat_TabStopsEqual(GFxTextParagraphFormat* t, void* o);  // 140e00ab0
 extern "C" void* DAT_143275ae0;
 
@@ -113,7 +113,7 @@ extern "C" char sub_140dfcb30(Struct_140dfcb30_table* table /* src: GUESS (mediu
     // obj is pinned across the hash call so it cannot be freed mid-hash
     if (obj) ++obj->rc;
     keyPtr = (char*)obj;
-    hashResult = sub_140dfda60(&hashResult, &keyPtr);
+    hashResult = GFxTextFormatPtrWrapper_HashFunctor_operator(&hashResult, &keyPtr);
     if (obj) relRC(obj);
     hash = hashResult;
     tb = (Struct_140dfcb30_tb_2*)table->unk00;

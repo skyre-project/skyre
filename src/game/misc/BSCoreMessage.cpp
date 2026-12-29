@@ -24,7 +24,7 @@ BSCoreMessage* BSCoreMessage::DeletingDtor(unsigned int flags) {
     return this;
 }
 
-// sub_140ce1760  name: BSCoreMessage::QInstance  // src: LE_MAP (?QInstance@BSCoreMessage@@SAAAV1@XZ, best candidate within its source file (tools: small pool), confidence: low: score 7.1, 5.6 above the next one)
+// sub_140ce1760  name: BSCoreMessage::QInstance  // src: LE_MAP (matched by reading the code, confidence: high: returns the set message handler or the lazily built static one; asserts and warnings go through it; LE map)
 // sub_140ce1760: thread-safe lazy init of static table; returns &off_1420CCAC0 (cached in qword_143275140)
 // static
 void*** BSCoreMessage::QInstance() {

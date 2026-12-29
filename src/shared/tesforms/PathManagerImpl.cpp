@@ -50,20 +50,20 @@ struct BSTaskletManager;
 struct MemoryManager;
 // Opaque_1411f56a0_out_slot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411f56a0_out_slot;
-extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
-extern "C" void BSReadWriteLock_LockForRead(void* lock);
-extern "C" void BSReadWriteLock_LockForWrite(void* lock);
-extern "C" void BSReadWriteLock_UnlockForRead(void* p);
-extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);
-extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);
-extern "C" unsigned char BSTaskletManager_AttachTask(BSTaskletManager* a, void* b, BSTasklet* c, int d);
-extern "C" void BSTasklet_dtor(void* a);
-extern "C" void* PathingTaskData_ctor_f4070(void* mem, void* a2, void* a3);
-extern "C" void sub_1411f6910(void* self);
-extern "C" void PathManagerImpl_ProcessTaskletMessages(char* table, long long* key, void* val, void* slot);
-extern "C" bool BSTHashMap_Erase_f82d0(char* m, long long* key);
+extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
+extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
+extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
+extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
+extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
+extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
+extern "C" unsigned char BSTaskletManager_AttachTask(BSTaskletManager* a, void* b, BSTasklet* c, int d);  // 140ec3a50
+extern "C" void BSTasklet_dtor(void* a);  // 140ec3ce0
+extern "C" void* PathingTaskData_ctor_f4070(void* mem, void* a2, void* a3);  // 1411f4070
+extern "C" void PathManagerImpl_ProcessTaskletMessages_f6910(void* self);  // 1411f6910
+extern "C" void PathManagerImpl_ProcessTaskletMessages(char* table, long long* key, void* val, void* slot);  // 1411f7210
+extern "C" bool BSTHashMap_Erase_f82d0(char* m, long long* key);  // 1411f82d0
 extern "C" unsigned int DAT_1420d4050;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -172,13 +172,13 @@ static_assert(sizeof(Struct_1411f59b0_DAT_143350a08) == 0x10, "Struct_1411f59b0_
 // Opaque_140659a50_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140659a50_arg;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-extern "C" char* BSTArrayBase_ctor(void* arrayBase);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* arrayBase);
-extern "C" void BSScrapArrayAllocator_Deallocate(void* scrapAlloc);
+extern "C" char* BSTArrayBase_ctor(void* arrayBase);  // 140ce0970
+extern "C" void BSTArrayBase_dtor_e0ca0(void* arrayBase);  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(void* scrapAlloc);  // 140ce11f0
 extern "C" int sub_1411f6ed0(void* container, void* functor);
 extern "C" void sub_1411f4940(void* task);
-extern "C" void BSJobs_JobList_AddJob(void* pool, void* fn, void* arg, int a4);
-extern "C" void NiAVObject_Update(NiAVObject* obj, NiUpdateData* arg);
+extern "C" void BSJobs_JobList_AddJob(void* pool, void* fn, void* arg, int a4);  // 140ebb070
+extern "C" void NiAVObject_Update(NiAVObject* obj, NiUpdateData* arg);  // 140ee0930
 extern "C" char* DAT_143350a08;
 namespace {
 struct SpinLock {
@@ -292,7 +292,7 @@ struct Struct_1411f5e60_self {
 };
 static_assert(sizeof(Struct_1411f5e60_self) == 0x10C8, "Struct_1411f5e60_self layout");
 }
-extern "C" unsigned int PathingTaskData_GetRayCastPath(void* self, void* a2, void* a3, void* a4);
+extern "C" unsigned int PathingTaskData_GetRayCastPath(void* self, void* a2, void* a3, void* a4);  // 1411f4b40
 // 1411f4b40
 namespace {
 
@@ -343,7 +343,7 @@ static_assert(sizeof(Struct_1411f5f80_entry) == 0x18, "Struct_1411f5f80_entry la
 }
 namespace {
 }
-extern "C" unsigned int PathingTaskData_GetRayCastPathToNavmesh(PathingTaskData* a, void* b, void* c, void* d, unsigned char e);
+extern "C" unsigned int PathingTaskData_GetRayCastPathToNavmesh(PathingTaskData* a, void* b, void* c, void* d, unsigned char e);  // 1411f4e90
 // 1411f4e90
 namespace {
 struct LockGuard_1411f5f80 {
@@ -364,8 +364,8 @@ struct Struct_1411f60b0_base {
 };
 static_assert(sizeof(Struct_1411f60b0_base) == 0x4C, "Struct_1411f60b0_base layout");
 }
-extern "C" unsigned int PathManagerImpl_RequestPause(void* p);
-extern "C" void PathManagerImpl_Update(void* p, void* q);
+extern "C" unsigned int PathManagerImpl_RequestPause(void* p);  // 1411f60b0
+extern "C" void PathManagerImpl_Update(void* p, void* q);  // 1411f59b0
 // 1411f59b0
 namespace {
 struct LockGuard_1411f6150 {
@@ -406,10 +406,10 @@ static_assert(sizeof(Struct_1411f6330_recLock) == 0x8, "Struct_1411f6330_recLock
 }
 namespace {
 }
-extern "C" unsigned char BSTaskletManager_OpenTaskGroup(BSTaskletManager* a, void* b);
-extern "C" unsigned char BSTaskletManager_CloseTaskGroup(BSTaskletManager* a, void* b);
-extern "C" void ClearDataMapFunctor_call(void* self, void* out, bool flag);
-extern "C" void BSTHashMap_Resize_f7f50(char* m);
+extern "C" unsigned char BSTaskletManager_OpenTaskGroup(BSTaskletManager* a, void* b);  // 140ec3a30
+extern "C" unsigned char BSTaskletManager_CloseTaskGroup(BSTaskletManager* a, void* b);  // 140ec3a80
+extern "C" void ClearDataMapFunctor_call(void* self, void* out, bool flag);  // 1411f7070
+extern "C" void BSTHashMap_Resize_f7f50(char* m);  // 1411f7f50
 // 1411f7f50
 namespace {
 struct RefObj_1411f7210 {
@@ -546,7 +546,7 @@ char PathManagerImpl::BuildPath(void** taskData /* src: GUESS (low) */, void** t
     if (found) {
         {
             SpinLockGuard slg((unsigned*)&self->unk40);
-            sub_1411f6910(self);
+            PathManagerImpl_ProcessTaskletMessages_f6910(self);
         }
         key = key_local;
         {
@@ -637,7 +637,7 @@ void PathManagerImpl::Update(void* pool__p) {
         *(unsigned long long*)&self->unk28 = 0;
         break;
     }
-    sub_1411f6910(self);
+    PathManagerImpl_ProcessTaskletMessages_f6910(self);
     bool anyPopped = false;  // src: GUESS (medium) (set when either queue yields an item)
     ItemPtr item = {0};
     while (Pop((char*)&self->unk870, &item)) {
@@ -858,7 +858,7 @@ char PathManagerImpl::CancelCurrentPathsAndPause() {
         char* owner = self->taskGroupData;  // src: GUESS (medium)
         if (owner && !owner[8])
             ((BSTaskletGroupData*)owner)->WaitForCompletion(false);
-        sub_1411f6910(self);
+        PathManagerImpl_ProcessTaskletMessages_f6910(self);
         char* lock1090 = (char*)&self->requestDataMapLock;  // src: GUESS (medium)
         BSReadWriteLock_LockForWrite(lock1090);
         ClearDataMapFunctor_call(&self->requestToTaskletDataMap.pad08, &outBuf, 0);
@@ -1117,7 +1117,7 @@ int PathManagerImpl::DetachFromOwner() {
             // owner vtable slot +8 called with flag 1 when owner is not flagged
             (*(void (**)(char*, char))(*(char**)owner + 8))(owner, 1);
         }
-        sub_1411f6910(self);
+        PathManagerImpl_ProcessTaskletMessages_f6910(self);
         BSWin32TaskletManager* ctx2 = BSTaskletManager_QInstance();  // src: GUESS (low) second context object
         result = BSTaskletManager_OpenTaskGroup(ctx2, self);
     }

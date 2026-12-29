@@ -24,9 +24,9 @@ struct SpeedData {
 static_assert(sizeof(SpeedRow) == 0x20 && sizeof(SpeedTable) == 0x20, "speed record layout");
 
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* array, unsigned int capacity, int elementSize);  // 140ce0cd0: BSTArrayHeapAllocator::Allocate
-extern "C" bool BSTArrayHeapAllocator_Reallocate(void* array, unsigned int capacity, unsigned int frontCount, unsigned int gap, unsigned int tailCount, unsigned int elementSize);  // BSTArrayHeapAllocator::Reallocate
-extern "C" void sub_140c42d70(BSTArrayRaw* rows);  // destroys an array of SpeedRow
-extern "C" void sub_140c42e20(BSTArrayRaw* rows, unsigned int first, unsigned int count);  // constructs SpeedRows
+extern "C" bool BSTArrayHeapAllocator_Reallocate(void* array, unsigned int capacity, unsigned int frontCount, unsigned int gap, unsigned int tailCount, unsigned int elementSize);  // 140ce0d50: BSTArrayHeapAllocator::Reallocate
+extern "C" void BSTArray_dtor_42d70(BSTArrayRaw* rows);  // 140c42d70: destroys an array of SpeedRow
+extern "C" void BSTArray_ConstructItems_42e20(BSTArrayRaw* rows, unsigned int first, unsigned int count);  // 140c42e20: constructs SpeedRows
 extern "C" void DestroyElementRange_42ee0(BSTArrayRaw* rows, unsigned int first, unsigned int count);  // 140c42ee0: destroys them
 extern "C" void sub_140c42e80(BSTArrayRaw* tables, unsigned int first, unsigned int count);  // constructs SpeedTables
 extern "C" void sub_140c42f50(BSTArrayRaw* tables, unsigned int first, unsigned int count);  // destroys them
@@ -77,12 +77,12 @@ extern "C" void sub_140c42590(SpeedData* self, NiBinaryStream* stream) {
 
     Read(stream, &unused);
     Read(stream, &tableCount);
-    Resize<SpeedTable>(&self->tables, tableCount, sub_140c42e80, sub_140c42f50, [](SpeedTable* table) { sub_140c42d70(&table->rows); });
+    Resize<SpeedTable>(&self->tables, tableCount, sub_140c42e80, sub_140c42f50, [](SpeedTable* table) { BSTArray_dtor_42d70(&table->rows); });
     for (unsigned int t = 0; t < tableCount; ++t) {
         SpeedTable* table = (SpeedTable*)self->tables.data + t;
         Read(stream, &table->key);
         Read(stream, &rowCount);
-        Resize<SpeedRow>(&table->rows, rowCount, sub_140c42e20, DestroyElementRange_42ee0, [](SpeedRow* row) { row->samples.Destroy(); });
+        Resize<SpeedRow>(&table->rows, rowCount, BSTArray_ConstructItems_42e20, DestroyElementRange_42ee0, [](SpeedRow* row) { row->samples.Destroy(); });
         for (unsigned int r = 0; r < rowCount; ++r) {
             SpeedRow* row = (SpeedRow*)table->rows.data + r;
             Read(stream, &row->key);

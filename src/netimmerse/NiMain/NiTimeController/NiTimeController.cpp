@@ -483,8 +483,8 @@ NiTimeController* NiTimeController::DeletingDtor(unsigned int deleteFlags /* src
     return this;
 }
 
-// sub_1410054a0  name: BSProceduralGeometry::Geometry::Clear  // src: FO4_PDB (?Clear@Geometry@BSProceduralGeometry@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 6.5, 5.0 above the next one)
-void NiTimeController::ResetBuffers() {
+// sub_1410054a0  name: BSProceduralGeometry::Geometry::Clear  // src: GUESS (confidence: medium) (frees the vertex block and resets all fields; destructors of the lightning instance run it)
+void NiTimeController::Clear() {
     SKD_FN(1410054a0);
     void* buffer = *(void**)this;  // src: GUESS (low)
     if (*(void**)this) {

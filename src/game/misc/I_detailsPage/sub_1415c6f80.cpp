@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1415c6f80_self) == 0x198, "Struct_1415c6f80_self lay
 
 extern "C" long long I_detailsPage_SetFocused(DetailsPageEntry* detailsPage /* src: GUESS (medium) (SetFocused target) */, bool focused /* src: GUESS (medium) (SetFocused flag) */);  // 1415c5000
 extern "C" void I_detailsPage_StepToPrevIndex(DescriptionBox* obj /* src: GUESS (low) (state 1 handler argument) */);  // 1415ea900
-extern "C" void sub_1415f2070(UI_Button3* self /* src: GUESS (medium) (SetComponentMode target) */, char flag /* src: GUESS (medium) (component mode flag) */);
+extern "C" void UI_Button3_SetHighlighted(UI_Button3* self /* src: GUESS (medium) (SetComponentMode target) */, char flag /* src: GUESS (medium) (component mode flag) */);  // 1415f2070
 
 extern "C" void sub_1415c6f80(Struct_1415c6f80_self* self /* src: GUESS (high) */) {
     uint32_t state = self->unk88;  // src: GUESS (medium) (state machine selector)
@@ -37,22 +37,22 @@ extern "C" void sub_1415c6f80(Struct_1415c6f80_self* self /* src: GUESS (high) *
         if (prev < 0) {
             // Focus is at the top: leave the list and enter header focus state (3).
             char** items = (char**)self->unk70;  // src: GUESS (medium) (item array)
-            sub_1415f2070((UI_Button3*)items[(uint32_t)cur], 0);
-            sub_1415f2070((UI_Button3*)self->unkE0, 1);
+            UI_Button3_SetHighlighted((UI_Button3*)items[(uint32_t)cur], 0);
+            UI_Button3_SetHighlighted((UI_Button3*)self->unkE0, 1);
             self->unk88 = 3;
         } else if (prev != cur) {
             int count = self->unkD4;  // src: GUESS (medium) (item count)
             char** items = (char**)self->unk70;  // src: GUESS (medium) (item array)
             if (cur < count) {
-                sub_1415f2070((UI_Button3*)items[(uint32_t)cur], 0);
+                UI_Button3_SetHighlighted((UI_Button3*)items[(uint32_t)cur], 0);
                 char** items2 = (char**)self->unk70;  // src: GUESS (low) (reloaded item array)
                 self->unkD0 = prev;
-                sub_1415f2070((UI_Button3*)items2[(uint32_t)prev], 1);
+                UI_Button3_SetHighlighted((UI_Button3*)items2[(uint32_t)prev], 1);
             } else {
                 // Index is out of range: clamp to the last item and notify the owner.
                 int lastIndex = count - 1;  // src: GUESS (medium) (clamped index)
                 self->unkD0 = lastIndex;
-                sub_1415f2070((UI_Button3*)items[(uint32_t)lastIndex], 1);
+                UI_Button3_SetHighlighted((UI_Button3*)items[(uint32_t)lastIndex], 1);
                 I_detailsPage_SetFocused((DetailsPageEntry*)self->unk190, false);
             }
         }

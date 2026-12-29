@@ -8,7 +8,7 @@ struct Opaque_14079b500_self;
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
-extern "C" void sub_14079aad0(void* arr, unsigned int from, unsigned int n);
+extern "C" void BSTArray_ConstructDefaultItems_9aad0(void* arr, unsigned int from, unsigned int n);  // 14079aad0
 extern "C" void DestroyRecordRange_9aba0(void* arr, unsigned int from, unsigned int n);  // 14079aba0
 
 namespace {
@@ -48,7 +48,7 @@ extern "C" bool sub_14079b500(Opaque_14079b500_self* self, unsigned n) {
                 DestroyRecordRange_9aba0(self, n, cnt - n);
                 goto store;
             }
-            sub_14079aad0(self, cnt, n - cnt);
+            BSTArray_ConstructDefaultItems_9aad0(self, cnt, n - cnt);
             goto store;
         }
         if (cap)
@@ -58,7 +58,7 @@ extern "C" bool sub_14079b500(Opaque_14079b500_self* self, unsigned n) {
         if (!ok)
             return false;
         cnt = a->count;
-        sub_14079aad0(self, cnt, n - cnt);
+        BSTArray_ConstructDefaultItems_9aad0(self, cnt, n - cnt);
     }
 store:
     a->count = n;

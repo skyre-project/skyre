@@ -1,4 +1,4 @@
-// name: BSResource_ReleaseRefObject  // src: GUESS (confidence: low) (atomic decrement, frees 0x60-byte object on last ref after releasing sub-objects at +0x58, +0x10, +8)
+// name: BSFaceGenDB::TRI::TriData::Release  // src: GUESS (confidence: high) (drops a reference; the last frees morph data, morph lists and file name of the 0x60-byte object)
 // sub_14042f0b0 -- release a 0x60-byte refcounted object: on last ref drop the held interface at +0x58,
 // destroy the sub-objects at +0x10 and +8, and free it.
 #include "types/BSResourceEntryRecord.h"

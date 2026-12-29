@@ -13,7 +13,7 @@
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
-extern "C" char sub_14023e820(void** a1, char* a2, void** a3, char a4);  // the next entry of an inventory
+extern "C" char InventoryChanges_GetNextItem(void** a1, char* a2, void** a3, char a4);  // 14023e820: the next entry of an inventory
 extern "C" bool TESObjectCONT_CanActivate(void*, TESObjectREFR* a2, char* a3, char a4);  // 140281b00
 extern "C" void TESObjectREFR_GetQuestObject(char* a);  // 1402e5a50
 
@@ -93,7 +93,7 @@ struct Entry {
 
 __forceinline Entry* NextInInventory(Search* search) {
     Entry* entry = nullptr;
-    while (sub_14023e820((void**)search->inventory, (char*)search->inventoryPlace, (void**)&entry, 1))
+    while (InventoryChanges_GetNextItem((void**)search->inventory, (char*)search->inventoryPlace, (void**)&entry, 1))
         if (search->IsKind(entry->form) && InventoryEntryData_GetCountDelta((char*)entry)) return entry;
     return nullptr;
 }

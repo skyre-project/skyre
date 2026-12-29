@@ -1,4 +1,4 @@
-// name: BSTHashMap_FindEntryByIntKey  // src: GUESS (confidence: low) (hashes int key, walks bucket chain, refcount-swaps *dst, copies two BSFixedStrings on hit)
+// name: BSTHashMapBase<unsigned int,SkyrimScript::FragmentSystem::TopicInfoFragments>::GetAt  // src: GUESS (confidence: high) (looks up an id and copies the script pointer plus begin and end function names; topic info getters call it)
 // Hash-map lookup by dword key; on hit, refcount-swaps *dst, copies two sub-objects, returns 1.
 #include "types/_nested.h"
 #include <intrin.h>
@@ -20,7 +20,7 @@ struct Struct_1409b7520_node {
 static_assert(sizeof(Struct_1409b7520_node) == 0x28, "Struct_1409b7520_node layout");
 }
 
-extern "C" void sub_140630200(void* self);
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 
@@ -45,7 +45,7 @@ extern "C" char sub_1409b7520(clib::BSTScatterTable* self /* src: GUESS (medium)
             if (newRef)
                 _InterlockedIncrement(newRef);
             *dst = newRef;
-            sub_140630200((int*)oldRef);
+            BSScript_BoundScript_DecRef((int*)oldRef);
         }
         BSFixedString_assign_b11e0(dst + 1, &node->unk10);
         BSFixedString_assign_b11e0(dst + 2, &node->unk18);

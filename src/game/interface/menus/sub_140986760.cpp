@@ -1,4 +1,4 @@
-// name: GetStaticMenuTable  // src: GUESS (confidence: low) (thread-safe guarded init of static table, registers atexit cleanup, returns table base)
+// name: TimesTrained::QEventSource  // src: LE_MAP (matched by reading the code, confidence: high: static event source fired when TrainingMenu trains a skill; LE map has it in TrainingMenu)
 // Thread-safe lazy init of the static record table at DAT_143258a30 (three pointer/value pairs); returns its address.
 #include <intrin.h>
 #include "global_names.h"  // global names

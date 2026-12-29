@@ -51,7 +51,7 @@ extern "C" void UnescapeJsonText_06b80(const bnet::JsonText* text, bnet::FixedSt
 extern "C" void FixedString_FixedString_Copy_4afa0(bnet::FixedString<16>* self, bnet::FixedString<16>* other);  // 14144afa0: move assignment
 extern "C" void FixedString_Append_71060(bnet::FixedString<80>* self, const char* text, size_t length);  // 141271060: FixedString::Append
 extern "C" void CurrencyInfo_ctor(CurrencyInfo* self, CurrencyInfo* other);  // 1413f29c0: move constructor
-extern "C" void bnet_Catalog_Price_dtor(CurrencyInfo* self);  // 14144aef0: destructor
+extern "C" void bnet_Catalog_CurrencyInfo_dtor(CurrencyInfo* self);  // 14144aef0: destructor
 
 namespace {
 
@@ -132,5 +132,5 @@ extern "C" void sub_14144b5e0(const void* json, Price* price, long long* error, 
         ConvertCurrencyInfo(member, &currency, error, request);
     if (*error == 0)
         AssignCurrency(&price->currency, &currency);
-    bnet_Catalog_Price_dtor(&currency);
+    bnet_Catalog_CurrencyInfo_dtor(&currency);
 }

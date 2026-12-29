@@ -29,7 +29,7 @@ extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long n);  // 14010c240
 extern "C" void sub_140210b70(char* node, unsigned a, unsigned b, unsigned c);
-extern "C" long long sub_140210be0(char* dst, unsigned dstStart, char* src, unsigned srcStart, unsigned count);
+extern "C" long long BTreeNode_CopyKeysAndChildren(char* dst, unsigned dstStart, char* src, unsigned srcStart, unsigned count);  // 140210be0
 
 namespace {
 // Struct_140212160_left_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
@@ -85,7 +85,7 @@ extern "C" char sub_140212160(Struct_140212160_left* left /* src: GUESS (medium)
             if ((int)lastIdx == (int)pos) {
                 *parentSlot = *key;
                 node->unk1F0 = child;
-                sub_140210be0((char*)left, newLeftCount, (char*)node, 0, keepCount - 1);
+                BTreeNode_CopyKeysAndChildren((char*)left, newLeftCount, (char*)node, 0, keepCount - 1);
                 ++splitCount;
                 startPos = 0;
                 moveLen = 0x3e - (unsigned)lastIdx;
@@ -94,12 +94,12 @@ extern "C" char sub_140212160(Struct_140212160_left* left /* src: GUESS (medium)
             } else {
                 crt_memcpy_s_0c240(parentSlot, 8, &((long long*)node)[lastIdx], 8);
                 node->unk1F0 = ((Struct_140212160_node_a*)node)->unk1F0[keepCount];
-                sub_140210be0((char*)left, leftCountPlus1, (char*)node, 0, pos);
+                BTreeNode_CopyKeysAndChildren((char*)left, leftCountPlus1, (char*)node, 0, pos);
                 insertPos = leftCountPlus1 + pos;
                 ((long long*)left)[insertPos] = *keyPtr;
                 insertPos = (unsigned)(insertPos + 1);
                 ((Struct_140212160_left_a*)left)->unk1F0[(unsigned)insertPos] = childVal;
-                sub_140210be0((char*)left, insertPos, (char*)node, pos, lastIdx - pos);
+                BTreeNode_CopyKeysAndChildren((char*)left, insertPos, (char*)node, pos, lastIdx - pos);
                 endPos = 0x3e - splitCount;
                 moveLen = (unsigned)(leftCount + 0x3e) >> 1;
                 startPos = 0;
@@ -107,7 +107,7 @@ extern "C" char sub_140212160(Struct_140212160_left* left /* src: GUESS (medium)
             }
             goto l17;
         }
-        sub_140210be0((char*)left, newLeftCount, (char*)node, 0, keepCount - 1);
+        BTreeNode_CopyKeysAndChildren((char*)left, newLeftCount, (char*)node, 0, keepCount - 1);
         s64* nodeSlot = &((long long*)node)[lastIdx];  // src: GUESS (low)
         if (parentSlot) {
             if (nodeSlot) {

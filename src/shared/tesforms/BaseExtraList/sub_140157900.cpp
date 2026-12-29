@@ -216,7 +216,7 @@ void* RTDynamicCast_a97da(void* p, long delta, void* src, void* dst, int isRef);
 void ExtraDataList_SetWaterType(void* list, void* v);
 void ExtraDataList_SetMusicType(void* list, void* v);
 void ExtraDataList_SetSkyRegion(void* list, void* v);
-extern "C" void sub_140170980(char* list, int v);
+extern "C" void ExtraDataList_SetActionFlag(char* list, int v);  // 140170980
 void ExtraDataList_SetDistantData(void* list, void* p);
 void* RagDollData_ctor(void* mem);
 void RagDollData_Copy(void* obj, void* v);
@@ -224,7 +224,7 @@ void ExtraDataList_SetWorn(void* list, long long v, ...);
 void ExtraDataList_SetPackageStartLocation(void* list, void* world, void* cell, void* pos, unsigned rot);
 void ExtraDataList_SetPackageExtra(void* list, void* o, int a, unsigned* p, int f0, int f1, int f2);
 void* ExtraRunOncePacks_ctor(void* mem);
-extern "C" void ExtraRunOncePacks_AddRunOncePack(void* x, void* key, unsigned long long);
+extern "C" void ExtraRunOncePacks_AddRunOncePack(void* x, void* key, unsigned long long);  // 1401827d0
 void ExtraDataList_AddFollowersUnchecked(void* list, void* n);
 void ExtraDataList_SetLevCreaModifier(void* list, int v);
 void ExtraDataList_SetOwnership(void* list, void* v);
@@ -287,7 +287,7 @@ void ExtraDataList_SetAcousticSpace(void* list, void* v);
 void BGSListForm_CopyFrom(void* x, void* n);
 void sub_140184510(void* x, void* n);
 void* ExtraFollowerSwimBreadcrumbs_ctor(void* mem);
-extern "C" void ListHeadNode_Clear(void* node, void*, long long);
+extern "C" void ListHeadNode_Clear(void* node, void*, long long);  // 14017f340
 void* ExtraAliasInstanceArray_ctor(void* mem);
 void ExtraAliasInstanceArray_AddAlias(void* x, void* v, long long a3, long long a4);
 void ExtraDataList_SetLocation(void* list, void* v);
@@ -413,7 +413,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
     case 3: ExtraDataList_SetWaterType(list, N(0x10, void*)); break;
     case 7: ExtraDataList_SetMusicType(list, N(0x10, void*)); break;
     case 8: ExtraDataList_SetSkyRegion(list, N(0x10, void*)); break;
-    case 0xd: sub_140170980((char*)list, (unsigned char)N(0x10, long long)); break;
+    case 0xd: ExtraDataList_SetActionFlag((char*)list, (unsigned char)N(0x10, long long)); break;
     case 0x13: ExtraDataList_SetDistantData(list, ((Struct_140157900_n*)n)->unk10); break;
     case 0x14: {  // ExtraRagDollData
         void* v = N(0x10, void*);

@@ -56,7 +56,7 @@ extern "C" __int64 ImageSpaceManager_RenderEffect_ee060(ImageSpaceManager* self,
 extern "C" void* sub_141537ec0();
 extern "C" void* DrainRenderPassDeferredFreeQueue();  // 141555ca0
 extern "C" void sub_1415606d0();
-extern "C" unsigned int sub_141562bf0(char* a1);
+extern "C" unsigned int BSShaderPackageManager_FlushPendingShaders(char* a1);  // 141562bf0
 extern "C" char DAT_1419144c8[];
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5bffc;
@@ -281,7 +281,7 @@ int Main::Swap() {
     BeginFullSize();
     sub_14116b080(UI_pInstance);
     BSGraphics_Renderer_SetPerFrameBuffers(BSGraphics_gRenderer);
-    sub_141562bf0(g_BSShaderManager_Free_ptr);
+    BSShaderPackageManager_FlushPendingShaders(g_BSShaderManager_Free_ptr);
     sub_1415606d0();
     AllowSmallPicture(true);
 

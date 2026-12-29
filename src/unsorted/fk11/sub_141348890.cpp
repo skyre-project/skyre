@@ -1,4 +1,4 @@
-// name: fk11_SetAllEntryFlags  // src: GUESS (confidence: low) (atomically sets a self flag and each 0x8698-byte entry's flag to 1)
+// name: bnet::Network::SignalStop  // src: GUESS (confidence: medium) (atomically sets the stop flag of the service and of every worker when the library terminates)
 // Atomically sets the flag at +0xB571 and at +0x8478 of each 0x8698-byte entry in the array at +0xB480.
 #include <intrin.h>
 #include <stdint.h>

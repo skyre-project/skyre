@@ -35,8 +35,8 @@ struct Struct_1415f6460_entry {
 static_assert(sizeof(Struct_1415f6460_entry) == 0xB0, "Struct_1415f6460_entry layout");
 }
 
-extern "C" unsigned long long sub_1415c1930(unsigned int id /* src: GUESS (high) */, char* ev /* src: GUESS (high) */);
-extern "C" unsigned long long sub_1415c1cc0(unsigned int code /* src: GUESS (high) */, char* payload /* src: GUESS (high) */, void* extraR8 /* src: GUESS (low) */, void* extraR9 /* src: GUESS (low) */);
+extern "C" unsigned long long SendMarketplaceItemEvent(unsigned int id /* src: GUESS (high) */, char* ev /* src: GUESS (high) */);  // 1415c1930
+extern "C" unsigned long long SendMarketplaceEvent_c1cc0(unsigned int code /* src: GUESS (high) */, char* payload /* src: GUESS (high) */, void* extraR8 /* src: GUESS (low) */, void* extraR9 /* src: GUESS (low) */);  // 1415c1cc0
 
 extern "C" unsigned long long sub_1415f6460(Struct_1415f6460_owner* self /* src: GUESS (high) */, void* unusedRdx /* src: GUESS (low) */,
                                             void* extraR8 /* src: GUESS (low) */, void* extraR9 /* src: GUESS (low) */) {
@@ -48,10 +48,10 @@ extern "C" unsigned long long sub_1415f6460(Struct_1415f6460_owner* self /* src:
         Struct_1415f6460_entry* entry = list->unk80[index];
         char* ev = entry->unkA0;
         if (entry->unkA8)
-            return sub_1415c1cc0(0x10, ev, extraR8, extraR9);
+            return SendMarketplaceEvent_c1cc0(0x10, ev, extraR8, extraR9);
         result = (unsigned long long)ev;
         if (ev)
-            return sub_1415c1930(0xF, ev);
+            return SendMarketplaceItemEvent(0xF, ev);
     }
     return result;
 }

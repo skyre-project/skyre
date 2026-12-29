@@ -22,13 +22,13 @@ extern "C" void GFxTextFormat_SetEnabled(void* descA, unsigned char v);  // 140e
 extern "C" void GFxTextFormat_SetItalic(void* descA, unsigned char v);  // 140e00740
 extern "C" void SetMoviePath_Thunk(void* descA, const void* p);  // 140e005e0
 extern "C" void GFxTextFormat_SetUnderline(void* descA, unsigned char v);  // 140e00970
-extern "C" void sub_140e50300(GFxTextDocView* field);
+extern "C" void GFxTextDocView_SetWordWrap(GFxTextDocView* field);  // 140e50300
 extern "C" void GFxTextDocView_SetTextFormat(GFxTextDocView* field, void* descA, long long a, long long b);  // 140e50030
 extern "C" void GFxTextDocView_SetParagraphFormat(GFxTextDocView* field, void* descB, long long a, long long b);  // 140e4fe00
 extern "C" void GFxStyledText_SetDefaultTextFormat_45180(char* r, void* descA);  // 140e45180
 extern "C" void GFxStyledText_SetDefaultParagraphFormat_450a0(void* r, void* descB);  // 140e450a0
 extern "C" void GFxTextParagraphFormat_FreeTabStops(void* descB);  // 140dfeaf0
-extern "C" void sub_140d4fb80(void* p);
+extern "C" void GFxFontHandle_Release(void* p);  // 140d4fb80
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void** DAT_143275ae0;
 
@@ -135,7 +135,7 @@ extern "C" void sub_141184870(Struct_141181100* self, GFxTextDocView* field, Str
         descA.h28 = ((void*)base->unk28);
         int* strRef = (int*)base->unk30;  // src: GUESS (medium) (ref count of pooled string)
         if (strRef) ++*strRef;
-        if (descA.h30) sub_140d4fb80(descA.h30);
+        if (descA.h30) GFxFontHandle_Release(descA.h30);
         descA.h30 = base->unk30;
         unsigned short savedF42 = base->unk42;  // src: GUESS (low)
         descA.f38 = base->unk38;
@@ -197,7 +197,7 @@ extern "C" void sub_141184870(Struct_141181100* self, GFxTextDocView* field, Str
     field->RTFlags |= 1;
     if (style->unk21 != 0) {
         field->Flags |= 4;
-        if (style->unk22 != 0) sub_140e50300(field);
+        if (style->unk22 != 0) GFxTextDocView_SetWordWrap(field);
     }
     GFxTextDocView_SetTextFormat(field, &descA, 0, -1LL);
     GFxTextDocView_SetParagraphFormat(field, &descB, 0, -1LL);
@@ -205,7 +205,7 @@ extern "C" void sub_141184870(Struct_141181100* self, GFxTextDocView* field, Str
     GFxStyledText_SetDefaultTextFormat_45180((char*)renderer, &descA);
     GFxStyledText_SetDefaultParagraphFormat_450a0(field->pDocument, &descB);
     GFxTextParagraphFormat_FreeTabStops(&descB);
-    if (descA.h30) sub_140d4fb80(descA.h30);
+    if (descA.h30) GFxFontHandle_Release(descA.h30);
     if (descA.h28) GRefCountNTSImpl_Release(descA.h28);
     ReleaseStr(descA.s2[0]);
     ReleaseStr(descA.s1[0]);

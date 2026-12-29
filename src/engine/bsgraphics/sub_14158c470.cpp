@@ -1,4 +1,4 @@
-// name: BSGraphics_SetFloat4Constant  // src: GUESS (confidence: low) (16-byte copy from src into a mapped slot, errno/invalid-parameter guard on null, then vtable dispatc)
+// name: BSImagespaceShader::SetVectorConstant  // src: GUESS (confidence: medium) (uploads one four-float vector as constant buffer slot 2 before the callers render the shader)
 // Guarded 16-byte store into an out-slot from sub_1410104f0, then vtable dispatch on the global object.
 #include "d3d11_slots.h"
 #include <intrin.h>

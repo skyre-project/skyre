@@ -13,7 +13,7 @@ struct Struct_140bc1a00_self {
 };
 static_assert(sizeof(Struct_140bc1a00_self) == 0x30, "Struct_140bc1a00_self layout");
 }
-extern "C" int sub_140bc21e0(void*, void*, int, void*);
+extern "C" int FindAnimationGraphChannel(void*, void*, int, void*);  // 140bc21e0
 
 extern "C" long long sub_140bc1a00(Struct_140bc1a00_self* self /* src: GUESS (medium) */) {
     unsigned count = self->unk20;  // src: GUESS (medium) entry count at +0x20
@@ -25,7 +25,7 @@ extern "C" long long sub_140bc1a00(Struct_140bc1a00_self* self /* src: GUESS (me
             char* ctx = (char*)&self->unk28;  // src: GUESS (low) sub-object passed to sub_140bc21e0
             do {
                 char outByte;  // src: GUESS (low) out-parameter for sub_140bc21e0
-                bool notFound = sub_140bc21e0(ctx, *entry + 0x10, 0, &outByte) == -1;  // src: GUESS (medium) true when lookup returns -1
+                bool notFound = FindAnimationGraphChannel(ctx, *entry + 0x10, 0, &outByte) == -1;  // src: GUESS (medium) true when lookup returns -1
                 lastResult = (*(long long (**)(void*, bool))(*(char**)*entry + 8))(*entry, notFound);
                 ++entry;
             } while (entry != end);

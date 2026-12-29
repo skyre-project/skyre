@@ -1,5 +1,5 @@
 // Thread-safe static init: lazily constructs the object at 0x143350E90 and registers its dtor via atexit.
-// name: GetLazySingleton  // src: GUESS (confidence: low) (lazy init and atexit registration only)
+// name: QRegisteredArbiterTypesMap  // src: LE_MAP (matched by reading the code, confidence: high: the lazy static table that MovementArbiter::GetTypeFromSaveType searches)
 #include <windows.h>
 #include <intrin.h>
 #include <string.h>

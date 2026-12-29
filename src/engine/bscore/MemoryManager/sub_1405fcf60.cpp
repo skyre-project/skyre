@@ -1,4 +1,4 @@
-// name: AppendNamedListNode  // src: GUESS (confidence: low) (allocates 0x50-byte node via global MemoryManager, sets id/name/payload, appends to *head list at +0)
+// name: BNETRequestList::AppendRequest  // src: GUESS (confidence: medium) (allocates the 0x50 byte request node with id, name and operation and links it at the tail)
 // Allocates and initialises a 0x50-byte list node (int id, BSString name, list link) and appends it to *head.
 #include "types/Struct_1405f7250.h"
 #include <windows.h>

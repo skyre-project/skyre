@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140139610_self) == 0x78, "Struct_140139610_self layo
 }
 
 extern "C" char DAT_141b5adc8[];
-extern "C" void sub_14013c6e0(char* first, char* last);
+extern "C" void UI_MarkdownText_DestroyRecordRange(char* first, char* last);  // 14013c6e0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void UI_element_dtor(long long* self);  // 1415e7980
 extern "C" void UI_MarkdownText_ClearRecordEntries(char* s);  // 14160f280
@@ -53,7 +53,7 @@ extern "C" char* sub_140139610(UI_MarkdownText* a1, char a2) {
         char* first = *(char**)&a1->unk58;
         if (!first)
             goto skip;
-        sub_14013c6e0(first, *(char**)&a1->unk60);
+        UI_MarkdownText_DestroyRecordRange(first, *(char**)&a1->unk60);
         char* v7 = *(char**)&a1->unk58;
         long long n = (*(long long*)&a1->unk68 - (long long)v7) / 0x58;
         if ((unsigned long long)(0x58 * n) >= 0x1000) {

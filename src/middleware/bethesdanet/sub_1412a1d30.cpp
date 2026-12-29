@@ -1,4 +1,4 @@
-// name: bnet::Mods::ListContentResponse::~ListContentResponse  // src: GUESS (confidence: low) (BethesdaNet object destructor body: tear down the member at +0xdf0, free ten {begin,end,cap} byte vectors (allocator free hook DAT_143356370))
+// name: bnet::Catalog::BundlePreview::~BundlePreview  // src: GUESS (confidence: high) (destroys the record ConvertBundlePreview fills: name, description and the 0x900 bundle items at DF0)
 // BethesdaNet object destructor body: tear down the member at +0xdf0, free ten {begin,end,cap} byte vectors
 // (allocator free hook DAT_143356370, gated on the allocator hook DAT_143356368), then chain to the base
 // destructor (tail call sub_1412a1a60).

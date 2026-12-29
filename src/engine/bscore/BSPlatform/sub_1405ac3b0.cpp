@@ -46,7 +46,7 @@ extern "C" char DAT_141b58020[];
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" int* BSPlatform_ContentId_assign(void* dst, void* src);  // 14058ef50
-extern "C" unsigned int sub_1405ad990(void* a1, void* a2);
+extern "C" unsigned int BSScrapArray_BSPlatform_ContentId_Add(void* a1, void* a2);  // 1405ad990
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
 extern "C" bool BSScrapArrayAllocator_Allocate(void* a, int count, int elemSize);  // 140ce1010
 extern "C" bool BSScrapArrayAllocator_Reallocate(void* a, unsigned int minCap, unsigned int n1, unsigned int gap, unsigned int n2, unsigned int elemSize);  // 140ce10a0
@@ -161,7 +161,7 @@ extern "C" bool sub_1405ac3b0(SrcArr* src /* src: GUESS (medium) */, ScrapArr* d
                 Elem* d = &dst->data[idx++];  // src: GUESS (medium)
                 BSPlatform_ContentId_assign(d, cur);
             } else {
-                sub_1405ad990(dst, cur);
+                BSScrapArray_BSPlatform_ContentId_Add(dst, cur);
             }
         }
     }

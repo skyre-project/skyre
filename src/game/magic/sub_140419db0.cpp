@@ -1,4 +1,4 @@
-// name: ClearSimpleList  // src: GUESS (confidence: low) (unlinks and frees singly linked nodes at self+8, optional callback, zeroes count at +0; generic cont)
+// name: BSSimpleList<void*>::RemoveAll  // src: LE_MAP (matched by reading the code, confidence: high: unlinks every node, deletes it or passes it to a callback with argument; LE map name and signature)
 // sub_140419db0 -- tear down a singly linked list owned by `self` (head at +8): unlink each node, then either hand it to the
 // caller's callback or recursively tear down + delete it (node size 0x10); finally zero the count word at +0.
 #include "types/_nested.h"

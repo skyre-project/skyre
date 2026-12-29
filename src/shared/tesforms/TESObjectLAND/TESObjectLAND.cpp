@@ -1230,9 +1230,9 @@ void TESObjectLAND::SetTexturePercent(unsigned char quadrant /* src: GUESS (medi
     }
 }
 
-// sub_1402ad340  name: TESObjectLAND::GetLandScale  // src: GUESS (confidence: low) (scans four quadrants for a populated entry table, returns float at +0x108 of its first object, else )
+// sub_1402ad340  name: TESObjectLAND::GetFadeAmount  // src: GUESS (confidence: medium) (material float of first loaded quadrant, 1.0 by default; TES raises it per frame until fully visible)
 // sub_1402ad340 -- TESObjectLAND: first quadrant child with a populated +0x118 table -> its +0x128 object's float +0x108; else 1.0.
-float TESObjectLAND::GetLandScale() {
+float TESObjectLAND::GetFadeAmount() {
     SKD_FN(1402ad340);
     char** quadrants = (char**)this->loadedData;  // src: GUESS (medium) (loadedData is LoadedLandData*, indexed as an array of quad pointers)
     if (!quadrants) return 1.0f;

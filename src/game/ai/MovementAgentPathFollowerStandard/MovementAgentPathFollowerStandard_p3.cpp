@@ -190,14 +190,14 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard_ctor_d25d0(void** a1);  // 1411d25d0
 extern "C" char* PathIdleData_ctor(char* a1);  // 1411d26a0
-extern "C" volatile long** sub_1411d28e0(volatile long** a1, volatile long* a2);
-extern "C" char* sub_1411d2950(char* a1, char* a2);
+extern "C" volatile long** BSTSmartPointer_PathIdleData_assign(volatile long** a1, volatile long* a2);  // 1411d28e0
+extern "C" char* IdleResultMovementData_assign(char* a1, char* a2);  // 1411d2950
 extern "C" float IMovementState_DenormalizeSpeed(void** obj, float scale);  // 1411d6ac0
 extern "C" float IMovementState_DenormalizeAcceleration(IMovementState* a1, float a2);  // 1411d6c80
 extern "C" float BSPathingSolution_FindMinimumTurnRadius(void* a1, float a, float b);  // 1411da1b0
 extern "C" char* ZeroInit_0x78(char* a);  // 141218830
 extern "C" void EmptyDtor(void* self);  // 141218890
-extern "C" int* sub_141218990(int* a1, int* a2);
+extern "C" int* MovementCorrection_assign(int* a1, int* a2);  // 141218990
 extern "C" bool MovementSelectIdleUtils_SelectClosestIdleToPath(void* a1, IMovementSelectIdle* a2, void* a3, float a4, float a5, float a6, float a7, void* a8, void* a9);  // 141234c40
 extern "C" float DAT_1420d3f20;
 extern "C" char DAT_143350a10[];
@@ -558,9 +558,9 @@ bool MovementAgentPathFollowerStandard::PickPathStartIdle() {
 
     if (found) {
         AllocF8* result = new AllocF8();  // src: GUESS (medium) 0xF8-byte result object
-        sub_1411d28e0(reinterpret_cast<volatile long**>((volatile long**)&this->storedIdle), reinterpret_cast<volatile long*>(result));
-        sub_1411d2950(*(char**)&this->storedIdle + 0x90, reinterpret_cast<char*>(&pathPoint));
-        sub_141218990(reinterpret_cast<int*>(*(char**)&this->storedIdle + 0x04), reinterpret_cast<int*>(&idleResult));
+        BSTSmartPointer_PathIdleData_assign(reinterpret_cast<volatile long**>((volatile long**)&this->storedIdle), reinterpret_cast<volatile long*>(result));
+        IdleResultMovementData_assign(*(char**)&this->storedIdle + 0x90, reinterpret_cast<char*>(&pathPoint));
+        MovementCorrection_assign(reinterpret_cast<int*>(*(char**)&this->storedIdle + 0x04), reinterpret_cast<int*>(&idleResult));
     }
 
     return found;  // src: GUESS (low)

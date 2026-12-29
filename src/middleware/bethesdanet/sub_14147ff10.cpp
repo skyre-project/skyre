@@ -74,7 +74,7 @@ static_assert(sizeof(Struct_14147ff10_request) == 0x1B0, "Struct_14147ff10_reque
 constexpr long long kClosed = 0x2000000000013;
 }  // namespace
 
-extern "C" bool sub_14147b3c0(Opaque_14147ff10_part** self);  // the object is being shut down  // src: GUESS (low)
+extern "C" bool bnet_SocketHolder_IsClosed(Opaque_14147ff10_part** self);  // 14147b3c0: the object is being shut down  // src: GUESS (low)
 extern "C" Struct_14147ff10_request* bnet_SecureSocket_ReceiveTask_ctor(void* memory, Opaque_14147ff10_part** unk1A0, unsigned long long unk1B0, Opaque_14147ff10_part** unk1C0,
                                                                         Opaque_14147ff10_part** unk1D8, Opaque_14147ff10_part** unk208, Struct_14147ff10_key key,
                                                                         Opaque_14147ff10_runner** runner, const Struct_14147ff10_source* source);  // constructor
@@ -88,7 +88,7 @@ extern "C" void std_shared_ptr_dtor_84e80(bnet::LinkNode* link);  // 141284e80: 
 extern "C" bnet::AsyncOperationProxy* sub_14147ff10(Struct_14147ff10_self* self /* src: GUESS (high) */, bnet::AsyncOperationProxy* result /* src: GUESS (high) */,
                                                     const Struct_14147ff10_key* key /* src: GUESS (medium) */, Opaque_14147ff10_runner** runner /* src: GUESS (medium) */,
                                                     const Struct_14147ff10_source* source /* src: GUESS (high) */) {
-    if (self->object && !self->object->closed && !sub_14147b3c0(&self->object->unk01A0)) {
+    if (self->object && !self->object->closed && !bnet_SocketHolder_IsClosed(&self->object->unk01A0)) {
         Struct_14147ff10_object* object = self->object;  // src: GUESS (high)
         (void)object->succeeded;
         const unsigned long long unk1B0 = object->unk01B0;  // src: GUESS (high)

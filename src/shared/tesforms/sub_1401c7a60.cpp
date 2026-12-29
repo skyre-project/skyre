@@ -1,4 +1,4 @@
-// name: NiTArray<TESObjectCELL *,NiTMallocInterface<TESObjectCELL *> >::Compact  // src: FO4_PDB (?Compact@?$NiTArray@PEAVTESObjectCELL@@V?$NiTMallocInterface@PEAVTESObjectCELL@@@@@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 17.7, 15.3 above the next one)
+// name: NiTArray<TESObjectCELL *,NiTMallocInterface<TESObjectCELL *> >::Compact  // src: GUESS (confidence: medium) (moves non-null items together, then reallocates the buffer to the exact size)
 // sub_1401c7a60 -- compact the pointer list at this+8 (drop nulls, count u16 at +0x12), then if the target count (+0x14) differs, reallocate a new list of that size (sub_140eac790), copy the compacted entries, and free the old buffer (sub_140eaca30).
 #include "types/_nested.h"
 #include "skd_ints.h"

@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_14060bd20_node) == 0x18, "Struct_14060bd20_node layo
 // Opaque_14060bd20_d: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14060bd20_d;
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
-extern "C" void* sub_140ce7930(void* self, int id, void* a3, void* a4);
+extern "C" void* BSPlatform_ContentVersion_ctor(void* self, int id, void* a3, void* a4);  // 140ce7930
 extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
 extern "C" char sub_14060c340(void* a1, const char* a2, void* a3, void* a4);
@@ -86,7 +86,7 @@ struct K : KPod {
 };
 struct Rec {
     char d[0x18];
-    Rec() { sub_140ce7930(this, 0, 0, 0); }
+    Rec() { BSPlatform_ContentVersion_ctor(this, 0, 0, 0); }
     ~Rec() { FreeBlockAndNull_Member08(d); }
 };
 struct HeapFunctor {

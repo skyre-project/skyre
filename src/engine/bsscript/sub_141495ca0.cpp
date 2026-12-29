@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_141495ca0_pivotSlot) == 0x8, "Struct_141495ca0_pivot
 
 // Recursive partition/quicksort over 16-byte {key, value} entries keyed by case-insensitive string compare.
 extern "C" __declspec(dllimport) int _stricmp(const char* a, const char* b);
-extern "C" void sub_1414953e0(void* a, void* b);
+extern "C" void BSScript_SwapVariableInfo(void* a, void* b);  // 1414953e0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
@@ -33,7 +33,7 @@ extern "C" int sub_141495ca0(Struct_141492010* context /* src: GUESS (low) */, c
         for (;;) {
             Struct_141495ca0_pivotSlot* pivotSlot = (Struct_141495ca0_pivotSlot*)(entries + 2 * (remaining >> 1));  // src: GUESS (medium)
             const char* pivotKey = (char*)pivotSlot->unk00;  // src: GUESS (medium)
-            sub_1414953e0(entries, pivotSlot);
+            BSScript_SwapVariableInfo(entries, pivotSlot);
             char** left = entries + 2;  // src: GUESS (medium)
             Struct_141495ca0_right* right = (Struct_141495ca0_right*)(entries + 2 * remaining - 2);  // src: GUESS (medium)
         L3:
@@ -53,7 +53,7 @@ extern "C" int sub_141495ca0(Struct_141492010* context /* src: GUESS (low) */, c
                 }
                 left += 2;
             }
-            sub_1414953e0(entries, right);
+            BSScript_SwapVariableInfo(entries, right);
             // Left partition size in entries; recurse on it when it has 2 or more.
             unsigned int leftCount = ((unsigned long long)right - (unsigned long long)entries) >> 4;  // src: GUESS (medium)
             if (leftCount >= 2)
@@ -69,7 +69,7 @@ extern "C" int sub_141495ca0(Struct_141492010* context /* src: GUESS (low) */, c
     }
     order = _stricmp(entries[0], entries[2]);
     if (order > 0) {
-        sub_1414953e0(entries, entries + 2);
+        BSScript_SwapVariableInfo(entries, entries + 2);
         return order;  // src: GUESS (low)
     }
     return order;  // src: GUESS (low)

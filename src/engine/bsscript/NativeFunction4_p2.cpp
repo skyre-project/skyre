@@ -64,7 +64,7 @@ inline void Epilogue(unsigned long long* out) {  // src: GUESS (medium)
 }
 }
 struct Variant;
-extern "C" unsigned long long sub_1409fdfd0(unsigned long long* self, unsigned idx, unsigned tag, void* extra);
+extern "C" unsigned long long BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame(unsigned long long* self, unsigned idx, unsigned tag, void* extra);  // 1409fdfd0
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void* BSScript_Variable_AsStringReference(Variant* v);  // 141490600
 namespace {
@@ -105,14 +105,14 @@ char NativeFunction4::CallBoolFunctionWithArgs(void* ctx /* src: GUESS (low) */,
     SKD_FN(140a2da50);
     VarGuard guard;  // src: GUESS (medium)
     unsigned tableKind = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)container->parent, (unsigned long long)(container));  // src: GUESS (medium)
-    unsigned long long firstKey = sub_1409fdfd0((unsigned long long*)container, 0, tableKind, target);  // src: GUESS (medium)
+    unsigned long long firstKey = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame((unsigned long long*)container, 0, tableKind, target);  // src: GUESS (medium)
     void* firstValue;  // src: GUESS (medium)
     if (container->size <= 1u) {
         firstValue = InputEvent_QUserEvent_7eed0();
     } else {
         firstValue = BSScript_Variable_AsStringReference((Variant*)((long long (*)(char* self, void* a, void* b, unsigned idx))BSScript_Stack_GetStackFrameVariable)((char*)container->parent, container, (void*)1, tableKind));
     }
-    unsigned long long secondKey = sub_1409fdfd0((unsigned long long*)container, 2, tableKind, target);  // src: GUESS (medium)
+    unsigned long long secondKey = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame((unsigned long long*)container, 2, tableKind, target);  // src: GUESS (medium)
     void* secondValue;  // src: GUESS (medium)
     if (container->size <= 3u) {
         secondValue = InputEvent_QUserEvent_7eed0();

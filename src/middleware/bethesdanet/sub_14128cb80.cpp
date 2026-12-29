@@ -45,7 +45,7 @@ extern "C" void JsonWriter_BeginObject_Named(JsonWriter* self, const char* name)
 extern "C" void JsonWriter_EndObject(JsonWriter* self);  // 1413010b0: ends it
 extern "C" void JsonWriter_BeginMember(JsonWriter* self);  // 1413006c0: the comma before the next value, where one is needed
 extern "C" void JsonWriter_WriteKey(JsonWriter* self, const char* name);  // 1413005b0: "name":
-extern "C" void sub_141300540(JsonWriter* self, const char* text);  // a piece of JSON as it is, with its comma
+extern "C" void JsonWriter_WriteRaw(JsonWriter* self, const char* text);  // 141300540: a piece of JSON as it is, with its comma
 extern "C" bnet::FixedString<0x1000>* FixedString_Append_8b8d0(bnet::FixedString<0x1000>* self, const char* text);  // 14128b8d0: FixedString::Append
 extern "C" NumberText* FixedString_FixedString_Format_fff60(NumberText* result, int value);  // 1412fff60: the number as text
 extern "C" QuotedText* JsonText_FromString(QuotedText* result, const char* text);  // 141300150: the text quoted for JSON
@@ -136,7 +136,7 @@ extern "C" void sub_14128cb80(int level, const char* eventName, const char* meta
         FixedString_Append_8b8d0(&json.text, JsonText_FromString(&quoted, version)->Get());
     }
     JsonWriter_EndObject(&json);
-    sub_141300540(&json, metadata);
+    JsonWriter_WriteRaw(&json, metadata);
     JsonWriter_EndObject(&json);
 
     // The library adds the outer braces itself.

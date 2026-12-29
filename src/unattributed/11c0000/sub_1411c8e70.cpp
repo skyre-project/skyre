@@ -29,7 +29,7 @@ struct Arr;
 
 extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
 extern "C" void sub_1411c8c10(BSPrecomputedNavmeshInfoSearch* a1, void* a2, void* a3, void* a4);
-extern "C" bool sub_1411c9c90(BSNavmeshInfoSearch* self);
+extern "C" bool AStarSearch_BuildPathStep(BSNavmeshInfoSearch* self);  // 1411c9c90
 
 extern "C" char sub_1411c8e70(BSNavmeshInfoSearch* self /* src: GUESS (high) */, Arr* out1 /* src: GUESS (low) */, Arr* out2 /* src: GUESS (low) */, bool allowFallback /* src: GUESS (medium) */) {
     BSWin32TaskletManager* threadCtx = BSTaskletManager_QInstance();  // src: GUESS (low)
@@ -65,7 +65,7 @@ LABEL_9:
     *(char**)&self->bestNodeSoFar = (char*)popped;
     char done;  // src: GUESS (medium)
     do {
-        done = sub_1411c9c90(self);
+        done = AStarSearch_BuildPathStep(self);
         if (self->isOnTaskletThread) {
             if (++spins == 0x32) {
                 spins = 0;

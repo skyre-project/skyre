@@ -20,7 +20,7 @@ struct Struct_140c42f90_elem {
 };
 static_assert(sizeof(Struct_140c42f90_elem) == 0x20, "Struct_140c42f90_elem layout");
 }
-extern "C" void sub_140c42e20(char** arr, unsigned start, unsigned count);
+extern "C" void BSTArray_ConstructItems_42e20(char** arr, unsigned start, unsigned count);  // 140c42e20
 extern "C" void DestroyElementRange_42ee0(char** arr, unsigned start, unsigned count);  // 140c42ee0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
@@ -65,7 +65,7 @@ extern "C" bool sub_140c42f90(clib::BSTArray<void>* arr /* src: GUESS (medium) *
             if (newCount < oldCount)
                 DestroyElementRange_42ee0((char**)arr, newCount, oldCount - newCount);
             else
-                sub_140c42e20((char**)arr, oldCount, newCount - oldCount);
+                BSTArray_ConstructItems_42e20((char**)arr, oldCount, newCount - oldCount);
             goto store;
         }
         // need more storage: reallocate (grow existing block or allocate fresh)
@@ -76,7 +76,7 @@ extern "C" bool sub_140c42f90(clib::BSTArray<void>* arr /* src: GUESS (medium) *
         if (!ok)
             return false;
         oldCount = arr->size;
-        sub_140c42e20((char**)arr, oldCount, newCount - oldCount);
+        BSTArray_ConstructItems_42e20((char**)arr, oldCount, newCount - oldCount);
     }
 store:
     arr->size = newCount;

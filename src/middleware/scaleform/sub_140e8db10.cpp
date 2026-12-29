@@ -58,7 +58,7 @@ extern "C" unsigned char* sub_140e8e180(Struct_140e8db10* self, unsigned int idx
 extern "C" void GArrayUnsafeBase_Reserve_8e020(void** a1, unsigned long long a2, unsigned long long a3);  // 140e8e020
 extern "C" void GArrayUnsafeBase_Reserve_8df70(unsigned long long* a1, unsigned long long a2, unsigned long long a3);  // 140e8df70
 extern "C" void GPodBVector_ReserveAndClear(long long* a1, unsigned long long a2, long long a3);  // 140e8e0d0
-extern "C" unsigned long long sub_140e92260(Struct_140e8db10* a1, unsigned long long* a2);
+extern "C" unsigned long long GTessellator_perceiveStyles(Struct_140e8db10* a1, unsigned long long* a2);  // 140e92260
 extern "C" void GTessellator_optimizeDirection(Struct_140e8db10* a1);  // 140e91e80
 extern "C" void GTessellator_prepareChainsAndScanbeams(Struct_140e8db10* a1);  // 140e92360
 extern "C" int sub_140e91620(char* a1, float y0, float y1, unsigned start, unsigned count);
@@ -126,7 +126,7 @@ extern "C" void sub_140e8db10(Struct_140e8db10* self) {
             if (self->unk170) {
                 GTessellator_processInterior(self, curYTop, yTop, perceiveFlag);
             } else {
-                if (perceiveFlag) sub_140e92260(self, (unsigned long long*)&self->unk110);
+                if (perceiveFlag) GTessellator_perceiveStyles(self, (unsigned long long*)&self->unk110);
                 GTessellator_sweepScanbeam((char*)self, &self->unk110, curYTop);
             }
             if (perceiveFlag & 2) {

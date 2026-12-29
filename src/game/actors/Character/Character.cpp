@@ -116,7 +116,7 @@ struct ScrapArray {
     unsigned int size;
     unsigned int pad1C;
 };
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" float CombatFormulas_CalcArmorSkillFactor(void* o, float x);  // 14041f450
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
@@ -363,7 +363,7 @@ float Character::CalcArmorRating() {
     Actor* const self_ = this;
     if (self_->armorRating < 0.0f) {
         self_->armorRating = 0.0f;
-        InventoryChanges* inv = (InventoryChanges*)ExtraDataList_GetSeedIndex(&this->extraList);
+        InventoryChanges* inv = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&this->extraList);
         if (inv) {
             Visitor vis((char*)this);
             inv->VisitWornItems(&vis);

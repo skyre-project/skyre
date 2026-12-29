@@ -26,7 +26,7 @@ extern "C" BGSSaveLoadManager* DAT_143223e60;
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bgs__saveload__Request* BGSSaveLoadRequest_ctor(bgs__saveload__Request* p, int tag, int flag);  // 140632b30
-extern "C" long long sub_1406259e0(BGSSaveLoadManager* g, void** slot);
+extern "C" long long BGSSaveLoadManager_QueueRequest(BGSSaveLoadManager* g, void** slot);  // 1406259e0
 
 extern "C" long long sub_14098f550() {
     try {
@@ -48,7 +48,7 @@ extern "C" long long sub_14098f550() {
         ref_holder = alloc_obj;
         if (alloc_obj)
             _InterlockedIncrement((volatile long*)&alloc_obj->_refCount);
-        long long reg_result = sub_1406259e0(pSaveLoadManager, &ref_holder);  // src: GUESS (low) registration return code
+        long long reg_result = BGSSaveLoadManager_QueueRequest(pSaveLoadManager, &ref_holder);  // src: GUESS (low) registration return code
         Struct_14098f550_held_obj* held_obj = (Struct_14098f550_held_obj*)ref_holder;  // src: GUESS (medium) object handed to the registry slot
         if (held_obj) {
             reg_result = _InterlockedExchangeAdd((volatile long*)&held_obj->unk08, -1);

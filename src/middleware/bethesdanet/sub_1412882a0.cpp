@@ -1,4 +1,4 @@
-// name: BSPlatform::ModDetails::Record178_Move  // src: GUESS (confidence: low) (Moves the 3-qword block at +0x160 from a3 to a2, resets a2's +0x150 string from a3's; returns last qword)
+// name: BSPlatform::CatalogBundle::CatalogBundle  // src: GUESS (confidence: medium) (moves a 0x178 record: the catalog item part, then a name and the vector of the bundle's items)
 // Moves the 3-qword block at +0x160 from a3 to a2, resets a2's +0x150 string from a3's; returns last qword.
 #include <windows.h>
 #include "global_names.h"  // global names
@@ -30,14 +30,14 @@ struct Struct_1412882a0_a3 {
 static_assert(sizeof(Struct_1412882a0_a3) == 0x178, "Struct_1412882a0_a3 layout");
 }
 
-extern "C" void sub_141288a20(void* a, void* b);
+extern "C" void BSPlatform_CatalogItem_ctor(void* a, void* b);  // 141288a20
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" char DAT_141b58020[];
 
 extern "C" long long sub_1412882a0(void* unusedArg /* src: GUESS (low) */, Struct_1412882a0_a2* object /* src: GUESS (low) */, Struct_1412882a0_a3* a3) {
     (void)unusedArg;
     try {
-        sub_141288a20(object, a3);
+        BSPlatform_CatalogItem_ctor(object, a3);
     } catch (...) { throw; }
     object->unk150 = 0;
     object->unk158 = 0;

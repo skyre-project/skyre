@@ -40,7 +40,7 @@ struct Struct_140606ec0_slot {
 static_assert(sizeof(Struct_140606ec0_slot) == 0x18, "Struct_140606ec0_slot layout");
 }
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" void sub_14057ebe0(void* a1);
+extern "C" void MarketplaceMenu_StartForMissingContent(void* a1);  // 14057ebe0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
@@ -110,7 +110,7 @@ void noCreationsDownloadedCallback::Run(char mode /* src: GUESS (low) */) {
     SKD_FN(140606ec0);
     (void)((void*)this);
     if (mode == 1) {
-        sub_14057ebe0(g_ShutdownGlobalPointerArray_BSTArrayHeapAllocator);
+        MarketplaceMenu_StartForMissingContent(g_ShutdownGlobalPointerArray_BSTArrayHeapAllocator);
         return;
     }
 

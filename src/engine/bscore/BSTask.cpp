@@ -17,7 +17,7 @@ extern "C" void BSTask_dtor_c26b0(BSTask* p);  // 140fc26b0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" long long DAT_14331f570;
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" void* sub_14019cdb0(SynchronizedQueue* param_1);
+extern "C" void* SynchronizedQueue_GetThreadInterface_9cdb0(SynchronizedQueue* param_1);  // 14019cdb0
 extern "C" void sub_14019d530(void* a, void* b);
 namespace {
 struct Unl {
@@ -72,7 +72,7 @@ __int64 BSTask::DecRefHandle() {
     long long owner = ((long long*)manager->queues)[(unsigned char)(this->unk10 >> 16)];  // src: GUESS (medium)
     long long ownerLock;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor(&ownerLock, (void*)&((SynchronizedQueue*)owner)->queueLock);
-    void* handler = sub_14019cdb0((SynchronizedQueue*)owner);  // src: GUESS (low)
+    void* handler = SynchronizedQueue_GetThreadInterface_9cdb0((SynchronizedQueue*)owner);  // src: GUESS (low)
     sub_14019d530(handler, &objectCopy);
     {
         Unl guard{&ownerLock};  // src: GUESS (medium)

@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_1412ae690_rdi) == 0x1E20, "Struct_1412ae690_rdi layo
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" char vtbl_141ad8218[];
 extern "C" char vtbl_141ad8238[];
-extern "C" void* sub_1412ab870(void* a1, void* a2, void* a3, void* a4);
+extern "C" void* bnet_CallbackParams_ctor(void* a1, void* a2, void* a3, void* a4);  // 1412ab870
 extern "C" void* bnet_DeleteObject_a8ee0(void* a1);  // 1412a8ee0
 
 namespace {
@@ -95,7 +95,7 @@ extern "C" void** sub_1412ae690(Struct_1412ae690_a1* a1, void** a2) {
     }
     tmp1.del = nullptr;
     tmp2.del = nullptr;
-    sub_1412ab870(&rdi->unk78, nullptr, nullptr, nullptr);
+    bnet_CallbackParams_ctor(&rdi->unk78, nullptr, nullptr, nullptr);
     rdi->unk1E18 = 0;
     rdi->unk78 = a1->unk78;
     rdi->unk1E10 = a1->unk1E10;

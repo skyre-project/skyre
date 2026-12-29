@@ -1,4 +1,4 @@
-// name: QuantizedRange_FitToReference  // src: GUESS (confidence: low) (fits per-axis min/max ranges to a reference grid at a reduced precision; only caller sub_14112c260 in havok middleware)
+// name: hkpMoppDefaultAssembler::recalcRescale  // src: GUESS (confidence: high) (fits the child's ranges to the parent grid and fills the rescale command; the library has these parameters)
 // sub_14112d3f0: picks a precision (at most 4 steps below the reference one) at which each axis's lower bound can be stored
 // as a whole-step offset from the reference origin with the range still under 255 steps; else copies the reference grid.
 #include <cstdint>
@@ -46,13 +46,13 @@ static_assert(offsetof(Struct_14112d3f0_result, precisionDrop) == 0x4, "precisio
 static_assert(offsetof(Struct_14112d3f0_result, originSteps) == 0x8, "originSteps");
 }
 
-extern "C" uint32_t sub_14112d3c0(void* a1, const void* a2, const void* a3);
+extern "C" uint32_t hkpMoppDefaultAssembler_calcRescaleBits(void* a1, const void* a2, const void* a3);  // 14112d3c0
 
 extern "C" int64_t sub_14112d3f0(void* owner /* src: GUESS (low) */,
                                  Struct_14112d3f0_reference* reference /* src: GUESS (medium) */,
                                  Struct_14112d3f0_target* target /* src: GUESS (medium) */,
                                  Struct_14112d3f0_result* result /* src: GUESS (medium) */) {
-    const int available = (int)sub_14112d3c0(owner, reference, target);
+    const int available = (int)hkpMoppDefaultAssembler_calcRescaleBits(owner, reference, target);
     result->fitted = 0;
 
     if (available <= 0) {

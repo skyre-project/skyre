@@ -26,7 +26,7 @@ extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" void GFxMovieRoot_AddLoadQueueEntry(char* a1, char* a2, const char* a3, int a4, char* a5);  // 140d41da0
 extern "C" unsigned int GFxCharacter_GetVersion(void* self);  // 140d35710
 extern "C" int GFxMovieRoot_ParseLevelName(char* a1, char** a2, char a3);  // 140d4c9c0
-extern "C" void sub_140d42010(char* a1, char* a2, const char* a3, char* a4, int a5, char* a6);
+extern "C" void GFxMovieRoot_AddMovieLoadQueueEntry_42010(char* a1, char* a2, const char* a3, char* a4, int a5, char* a6);  // 140d42010
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" char DAT_141b58020[];
 
@@ -118,7 +118,7 @@ extern "C" void sub_140d848d0(GASFnCall* a1) {
             char* v28 = (char*)a1->Env;
             char* str = v39.pNode->pData;
             char* root = GASEnvironment_GetMovieRoot(v28);
-            sub_140d42010(root, str, name, v28, 0, v4);
+            GFxMovieRoot_AddMovieLoadQueueEntry_42010(root, str, name, v28, 0, v4);
         }
     }
 

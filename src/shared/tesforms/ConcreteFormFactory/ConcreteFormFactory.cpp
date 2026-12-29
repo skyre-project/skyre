@@ -623,7 +623,7 @@ struct ScopeGuard {
 }
 extern "C" char DAT_141810b78[];
 extern "C" TESTexture* TESTexture_ctor(char* self);  // 1401f2950
-extern "C" void sub_14026ab40(char* self);
+extern "C" void EffectShaderData_SetDefaults(char* self);  // 14026ab40
 extern "C" char DAT_1418107f0[];
 extern "C" char* TESProduceForm_ctor(char* field /* src: GUESS (low) */);  // 1401ee440
 extern "C" char DAT_141811128[];
@@ -2225,7 +2225,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESEffectShader() {
     *(long long*)&effect->data.particleShaderInitialVelocity1 = 0;
     *(long long*)&effect->data.particleShaderInitialVelocity3 = 0;
     *(long long*)&effect->data.particleShaderAcceleration2 = 0;
-    sub_14026ab40((char*)&effect->data);  // src: GUESS (low)
+    EffectShaderData_SetDefaults((char*)&effect->data);  // src: GUESS (low)
     TESTexture_ctor((char*)&effect->fillTexture);  // src: GUESS (low)
     TESTexture_ctor((char*)&effect->particleShaderTexture);  // src: GUESS (low)
     TESTexture_ctor((char*)&effect->holesTexture);  // src: GUESS (low)
@@ -2234,7 +2234,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESEffectShader() {
     effect->cachedParticleShaderProperty = 0;
     effect->cachedParticleShaderGeometry = 0;
     effect->formType = 0x55;
-    sub_14026ab40((char*)&effect->data);  // src: GUESS (low)
+    EffectShaderData_SetDefaults((char*)&effect->data);  // src: GUESS (low)
     return effect;  // src: GUESS (low)
 }
 

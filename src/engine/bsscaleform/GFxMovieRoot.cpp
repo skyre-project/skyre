@@ -664,9 +664,9 @@ unsigned long long GFxMovieRoot::GetControllerFocusGroup(unsigned slot /* src: G
     return 0;
 }
 
-// sub_140d48630  name: GFxMovieRoot::LookupValueByIntKey  // src: GUESS (confidence: low) (linear scan over 16-byte {int key, ptr value} entries at self+0x40, count at self+0x48, returns matc)
+// sub_140d48630  name: GFxMovieRoot::GetLevelMovie  // src: GUESS (confidence: high) (searches MovieLevels by level number; callers pass parsed _levelN names and loadMovie levels)
 // sub_140d48630: linear search of 16-byte {int key, void* value} entries; returns the value or null
-int64_t GFxMovieRoot::LookupValueByIntKey(int key /* src: GUESS (high) */) {
+int64_t GFxMovieRoot::GetLevelMovie(int key /* src: GUESS (high) */) {
     SKD_FN(140d48630);
     uint64_t entryCount = this->MovieLevels_Size;  // src: GUESS (medium)
     unsigned i = 0;  // src: GUESS (medium)

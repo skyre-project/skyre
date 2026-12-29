@@ -16,7 +16,7 @@ struct Variant {
 };
 }
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" unsigned long long sub_1409fdfd0(unsigned long long* self, unsigned int idx, unsigned int tag);
+extern "C" unsigned long long BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame(unsigned long long* self, unsigned int idx, unsigned int tag);  // 1409fdfd0
 extern "C" void* BSScript_Variable_AsStringReference(void* v);  // 141490600
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
@@ -64,7 +64,7 @@ bool NativeFunction10::MarshallAndDispatch(unsigned int, void* vm /* src: GUESS 
     BSScript__StackFrame* frame = (BSScript__StackFrame*)frame__p;
     SKD_FN(140a2b420);
     unsigned int frameOffset = BSScript_Stack_GetPageForFrame(frame->parent, frame);  // src: GUESS (medium)
-    unsigned long long refOne = sub_1409fdfd0((unsigned long long*)frame, 0, frameOffset);  // src: GUESS (medium)
+    unsigned long long refOne = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame((unsigned long long*)frame, 0, frameOffset);  // src: GUESS (medium)
 
     // Optional arguments: each is read only if the frame's argument count covers its index.
     void* nameOne;  // src: GUESS (medium)
@@ -75,7 +75,7 @@ bool NativeFunction10::MarshallAndDispatch(unsigned int, void* vm /* src: GUESS 
         nameOne = InputEvent_QUserEvent_7eed0();
     }
 
-    unsigned long long refTwo = sub_1409fdfd0((unsigned long long*)frame, 2u, frameOffset);  // src: GUESS (medium)
+    unsigned long long refTwo = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame((unsigned long long*)frame, 2u, frameOffset);  // src: GUESS (medium)
 
     void* nameTwo;  // src: GUESS (medium)
     if (frame->size > 3u) {

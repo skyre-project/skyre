@@ -52,7 +52,7 @@ extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
-extern "C" void sub_1409b9000(void* p);
+extern "C" void BSTSmartPointerIntrusiveRefCount_Release_b9000(void* p);  // 1409b9000
 
 namespace {
 struct LockRelease {
@@ -94,7 +94,7 @@ extern "C" __int64 sub_1409b5090(Struct_1409b4dd0* self /* src: GUESS (medium) *
                 if (rc) {
                     holder = (Struct_1409b5090_holder*)rc;
                     _InterlockedIncrement(rc);
-                    sub_1409b9000(nullptr);
+                    BSTSmartPointerIntrusiveRefCount_Release_b9000(nullptr);
                     Struct_1409b5090_obj* obj = (Struct_1409b5090_obj*)holder->unk18;  // src: GUESS (medium)
                     if (obj) {
                         found = 1;
@@ -117,6 +117,6 @@ L10:
     else
         second = (char**)GetEmptyUserEvent();
     BSFixedString_assign_b11e0(outB, second);
-    sub_1409b9000(holder);
+    BSTSmartPointerIntrusiveRefCount_Release_b9000(holder);
     return found;  // src: GUESS (low)
 }

@@ -1,4 +1,4 @@
-// name: ReleaseEntryRange  // src: GUESS (confidence: low) (loops count entries of stride 0x70, releasing three guarded sub-objects and one refcounted pointer e)
+// name: BSTArray::DestroyItems  // src: GUESS (confidence: medium) (Runs the destructor of count 0x70-byte items from index: three arrays and one counted pointer each)
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include "skd_ints.h"

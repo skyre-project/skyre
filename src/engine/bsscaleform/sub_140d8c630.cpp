@@ -1,4 +1,4 @@
-// name: BSScaleform::RecordCopyCtor  // src: GUESS (confidence: low) (copies two qwords, deep-copies sub-object via sub_140cfe4b0, bumps refcount at +8 of pointer at +0x1)
+// name: GHashsetCachedNodeEntry::GHashsetCachedNodeEntry  // src: GUESS (confidence: medium) (copies next index, hash, string key and counted pointer when the hash code moves an entry)
 // copy-constructs a record: two qwords, a sub-object via sub_140cfe4b0, then a refcounted pointer at +0x18
 extern "C" unsigned long long GStringLH_CopyConstructHelper(void* out, void* src);  // 140cfe4b0
 

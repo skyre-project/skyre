@@ -1,4 +1,4 @@
-// name: Actor::VisitWithScratchNameList  // src: GUESS (confidence: low) (builds closure over self+8 with a scratch BSFixedString array, runs visitor sub_140544260, returns o)
+// name: AnimationSetDataSingleton::GetAnimationSet  // src: GUESS (confidence: high) (called on the AnimationSetDataSingleton with graph manager and event; fills the scrap array passed to RequestAnimationSet)
 // sub_140543cd0 -- run a visitor over `p2` with a stack-built closure {owner+8, &scratch string array, p4, p3, ok=1};
 // the scratch BSTArray<BSFixedString> (16-byte elements) is destroyed afterwards; returns the closure's ok flag.
 #include "types/BSAnimationGraphManager.h"
@@ -19,7 +19,7 @@ extern "C" char* BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" void BSScrapArrayAllocator_Deallocate(void*);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
-extern "C" unsigned int sub_140544260(BSAnimationGraphManager*, void*);
+extern "C" unsigned int BSAnimationGraphManager_ForEachAnimationGraph(BSAnimationGraphManager*, void*);  // 140544260
 namespace {
 struct StrArr19 {
     long long a;
@@ -66,6 +66,6 @@ extern "C" unsigned char sub_140543cd0(Struct_140543cd0_self* self, BSAnimationG
     cl.p4 = p4;
     cl.p3 = payload;
     cl.ok = 1;
-    sub_140544260(targetGraph, &cl);
+    BSAnimationGraphManager_ForEachAnimationGraph(targetGraph, &cl);
     return cl.ok;
 }

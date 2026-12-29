@@ -1,4 +1,4 @@
-// name: BSGraphics_ReleaseEntryPairs  // src: GUESS (confidence: low) (loops over sub-object, node pairs calling cleanup, then resets count at +0x28 to 0)
+// name: BSQueuedResourceCollection::DestroyEntryArray  // src: GUESS (confidence: medium) (releases name and resource of every entry at +0x58, frees storage; only the collection destructors call it)
 // sub_140fd6f30: conditional array teardown (per-entry cleanup loop, reset count, tail-call)
 #include "types/_nested.h"
 struct NiRefObject;

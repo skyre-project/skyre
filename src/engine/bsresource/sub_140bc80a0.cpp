@@ -65,7 +65,7 @@ static_assert(sizeof(Struct_140bc80a0_map) == 0x20, "Struct_140bc80a0_map layout
 
 extern "C" void* BSResource_EntryDB_GetOrCreateEntry_c70d0(void*, void*);  // 140bc70d0
 extern "C" char** HashTable_FindSlot(void*, u32*, void*);  // 140bc93d0
-extern "C" char* sub_140ec7ef0(void*);
+extern "C" char* BSResource_ScopedGlobalRef_ctor(void*);  // 140ec7ef0
 extern "C" void sub_140ec7f60(void*);
 extern "C" bool BSResource_BPlusTree_Cursor_RefreshEntry(BPlusTreeCursorState*, void*, void*);  // 140ec8700
 extern "C" void BSResource_CreateEntryStream(BPlusTreeCursorState*, void*, void*, void*);  // 140ec87d0
@@ -75,7 +75,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 namespace {
 struct Locator {
     char raw[0xc0];
-    __forceinline Locator() { sub_140ec7ef0(this); }
+    __forceinline Locator() { BSResource_ScopedGlobalRef_ctor(this); }
     __forceinline ~Locator() { sub_140ec7f60(this); }
 };
 }

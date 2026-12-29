@@ -75,7 +75,7 @@ extern "C" void** std_vector_void_Reallocate_insert_2cb60(long long* vec, void* 
 extern "C" char* std_vector_function_Emplace_reallocate(Vec* v, char* where, const void* val);  // 140131960
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
-extern "C" void sub_141608c20(void* a1, const char* a2);
+extern "C" void UI_Text2_SetText_08c20(void* a1, const char* a2);  // 141608c20
 extern "C" char* UI_Text2_Init(char* a1);  // 141608cd0
 extern "C" void SetColorFromPackedARGB(Struct_141609050* a1, int a2);  // 1416091b0
 
@@ -159,7 +159,7 @@ extern "C" void sub_141609850(Struct_141609050* owner /* src: GUESS (medium) */,
     r.w = w;
     r.h = h;
     (*(void (**)(void*, Rect*))(widget->unk00)->unk40)(widget, &r);
-    sub_141608c20(widget, label);
+    UI_Text2_SetText_08c20(widget, label);
 
     // Each block resets the cached widget pointer at +0xD8 when a field changes.
     if (widget->unkA8 != 75.0f) {

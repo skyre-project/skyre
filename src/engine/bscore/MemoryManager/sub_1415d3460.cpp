@@ -1,4 +1,4 @@
-// name: BSRenderer::BeginDrawRecord  // src: GUESS (confidence: low) (resets cached dispatch state, copies a 52-byte record, calls a vtable draw slot; caller is SubmitDra)
+// name: BeginMenuDisplay  // src: GUESS (confidence: medium) (unless already open, calls GRenderer's BeginDisplay slot with the top viewport and remembers state 1)
 // Resets the cached state at DAT_14369acb0, copies a 52-byte record from DAT_1420db6f0 into a local block, and calls vtable +0x60 on DAT_14369ae18.
 #include <windows.h>
 #include "global_names.h"  // global names

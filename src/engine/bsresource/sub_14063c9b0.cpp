@@ -43,7 +43,7 @@ extern "C" void* DAT_143230100;
 
 extern "C" void BSResource_UnregisterNameFoundEventSink(void* a);  // 140ecf260
 extern "C" void sub_140ecf7b0(void* a);
-extern "C" void sub_14063e1e0(void* a, void* b);
+extern "C" void BSTEventSource_RemoveEventSink(void* a, void* b);  // 14063e1e0
 extern "C" void* sub_14063c660(void* a);
 extern "C" void BSResourceEntryArray_Clear_3c8a0(void* a);  // 14063c8a0
 extern "C" void BSResource_EntryDB_Clear_3c7e0(void* a);  // 14063c7e0
@@ -56,7 +56,7 @@ extern "C" void** sub_14063c9b0(Struct_14063c9b0_self* self /* src: GUESS (high)
     if (self->unk12D != 0) {
         sub_140ecf7b0(self);
         BSResource_UnregisterNameFoundEventSink(&self->unk08);
-        sub_14063e1e0(TESDataHandlerPostBuildFileListS_pInstance, &self->unk10);
+        BSTEventSource_RemoveEventSink(TESDataHandlerPostBuildFileListS_pInstance, &self->unk10);
     }
     // Ref-counted member: release it and destroy when the count drops to zero.
     Struct_14063c9b0_refObj* refObj = (Struct_14063c9b0_refObj*)self->unk110;  // src: GUESS (medium)

@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_140e50e80_lineBuf) == 0x50, "Struct_140e50e80_lineBu
 }
 
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
-extern "C" void sub_140d4fb80(void* self);
+extern "C" void GFxFontHandle_Release(void* self);  // 140d4fb80
 extern "C" long long* GFxTextLineBuffer_Line_Begin(void* src, void* dst);  // 140e087c0
 extern "C" void GFxTextLineBuffer_GlyphIterator_UpdateDesc(void* s);  // 140e33f40
 extern "C" char GFxTextDocView_ForceReformat(void* a1);  // 140e4a390
@@ -181,7 +181,7 @@ extern "C" bool sub_140e50e80(BSTask* textCtx /* src: GUESS (medium) */, uint64_
     if (it.ref88)
         GRefCountNTSImpl_Release(it.ref88);
     if (it.ref80)
-        sub_140d4fb80(it.ref80);
+        GFxFontHandle_Release(it.ref80);
 
     return true;
 }

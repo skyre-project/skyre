@@ -61,9 +61,9 @@ extern "C" unsigned long DAT_143436418;
 extern "C" long DAT_14343641c;
 extern "C" char DAT_1432309e0[];
 
-// sub_14154ad10  name: BSLightingShader::ReleaseCachedEntry  // src: GUESS (confidence: low) (recursive thread-id spin lock, hash-chain lookup by key, refcount decrement, unlink and free at zero)
+// sub_14154ad10  name: BSLightingShader::ReleasePixelShader  // src: GUESS (confidence: medium) (decrements techniqueRefCounts by key; at zero queues removal from the pixelShaders table)
 // Thread-id spin-lock guarded hash-bucket lookup/erase (sub_14154ad10).
-unsigned long BSLightingShader::ReleaseCachedEntry(int key /* src: GUESS (medium) */) {
+unsigned long BSLightingShader::ReleasePixelShader(int key /* src: GUESS (medium) */) {
     SKD_FN(14154ad10);
     DWORD ownerTid = GetCurrentThreadId();  // src: GUESS (medium)
     _mm_lfence();

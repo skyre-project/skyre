@@ -12,7 +12,7 @@ extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
 extern "C" unsigned int ReadJsonArray_f1f30(void* a1, char* a2, long long* a3);  // 1413f1f30
-extern "C" void* sub_141443200(void* a1);
+extern "C" void* bnet_Catalog_ItemDetails_ctor(void* a1);  // 141443200
 extern "C" long long std_vector_Emplace_reallocate_50fd0(long long* a1, long long a2);  // 141450fd0
 extern "C" __int64 std_vector_Reallocate_56070(__int64* a1, __int64 a2);  // 141456070
 extern "C" __declspec(noreturn) void std_vector_Xlen_56520();
@@ -62,7 +62,7 @@ extern "C" bool sub_14144e260(
                 std_vector_Emplace_reallocate_50fd0(a4, cur);
             } else {
                 memset((void*)cur, 0, 0x1598);
-                sub_141443200((void*)cur);
+                bnet_Catalog_ItemDetails_ctor((void*)cur);
                 a4[1] += 0x1598LL;
             }
             a3(*i, a4[1] - 0x1598LL, a1[2], a1[3], a7);

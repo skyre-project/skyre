@@ -1,4 +1,4 @@
-// name: ListenerDispatcher::Dispatch  // src: GUESS (confidence: low) (listener-array dispatch under lock)
+// name: BSTEventSource<bhkCharacterMoveFinishEvent>::SendEvent  // src: GUESS (confidence: high) (Event dispatch loop; callers pass the character controller's sinks and the position after the move)
 // sub_1406c0470 (same listener-dispatch template as sub_14076b6d0, other instantiation): dispatch event evt to every listener in the array at +0x00 (count +0x10) under the lock at +0x48.
 // While dispatching (flag +0x50), listener additions (+0x18/+0x28) and removals (+0x30/+0x40) are deferred and
 // applied before/after the pass. Stops at the first listener returning non-zero and returns that value.

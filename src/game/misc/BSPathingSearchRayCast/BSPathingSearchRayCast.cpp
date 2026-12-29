@@ -96,7 +96,7 @@ extern "C" void BSPathingSearchRayCast_ReleaseBuffers(void* a1);  // 141240710
 extern "C" void BSTArrayBase_MoveItems(void* arr, void* base, int dst, int src, int count, int elemSize);  // 140ce0980
 extern "C" char BSNavmeshInfo_GetNavMesh(void* p, void** out);  // 1411eaa10
 extern "C" void BSPathingLocation_ctor_b6900(void* self, float* pos, void* mesh, unsigned id);  // 1411b6900
-extern "C" void sub_1404f3910(void* arr, void* elem);
+extern "C" void BSTArray_BSPathingLocation_BSTArrayHeapAllocator_Add(void* arr, void* elem);  // 1404f3910
 extern "C" void BSPathingLocation_ResolveNavMeshInfo_b70b0(void* elem);  // 1411b70b0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* arr);  // 140ce0ed0
 #define EH(x) try { x; } catch (...) { throw; }
@@ -231,7 +231,7 @@ struct CastResult {
     unsigned capacity;
     unsigned _pad_14;
     unsigned placeCount;  // 18
-    __forceinline void Add(void* place) { sub_1404f3910(&places, place); }
+    __forceinline void Add(void* place) { BSTArray_BSPathingLocation_BSTArrayHeapAllocator_Add(&places, place); }
 };
 
 __forceinline void Release(char* object) {

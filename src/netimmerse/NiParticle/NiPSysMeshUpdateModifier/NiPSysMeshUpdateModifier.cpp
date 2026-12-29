@@ -82,7 +82,7 @@ extern "C" unsigned char DAT_1420cedf4;
 extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" NiAVObject* NiObject_Clone_dc920(void* self, void* x);  // 140edc920
-extern "C" __int64 sub_140ef8400(void* self, float f);
+extern "C" __int64 NiTimeController_StartAnimations_f8400(void* self, float f);  // 140ef8400
 extern "C" volatile long** NiTArray_NiPointer_NiTNewInterface_RemoveEnd(char* a1, volatile long** a2);  // 140fa24e0
 namespace {
 
@@ -448,7 +448,7 @@ __int64 NiPSysMeshUpdateModifier::Initialize(char* owner /* src: GUESS (low) */,
 done_init:
     obj->unkF4 |= 1u;  // NiAVObject flags
     // UpdateControllersRecursive on the freshly looked-up/cloned mesh
-    sub_140ef8400(obj, 0.0f);
+    NiTimeController_StartAnimations_f8400(obj, 0.0f);
     void* container = ((Struct_140fa1eb0_owner*)owner)->unkA8;  // src: GUESS (low)
     return (*(__int64 (**)(void*, uint32_t, RefObj*))(*(char**)container + 0x1E0))(container, index, obj);
 }

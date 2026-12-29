@@ -174,7 +174,7 @@ struct TextAllocator {
 
 extern "C" void GFxTextFormat_dtor(gfx::TextFormat* format);  // 140d403b0: ~GFxTextFormat
 extern "C" void GRefCountNTSImpl_Release(gfx::ImageDesc* image);  // 140cf3270: releases it
-extern "C" void sub_140d4fb80(gfx::FontHandle* font);    // releases it
+extern "C" void GFxFontHandle_Release(gfx::FontHandle* font);  // 140d4fb80: releases it
 
 namespace gfx {
 

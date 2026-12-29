@@ -10,7 +10,7 @@ struct Struct_14160f1c0_self {
 };
 static_assert(sizeof(Struct_14160f1c0_self) == 0x68, "Struct_14160f1c0_self layout");
 }
-extern "C" void sub_14160b6e0(void* record /* src: GUESS (medium) */, int value /* src: GUESS (low) */);  // MenuEntry::SetValue
+extern "C" void UI_MarkdownText_SetLineFontSize(void* record /* src: GUESS (medium) */, int value /* src: GUESS (low) */);  // 14160b6e0: MenuEntry::SetValue
 
 // Scans 0x58-byte records in a1's array; state 3 -> 2 (+ callback) or 6 depending on predecessor.
 extern "C" unsigned long long sub_14160f1c0(Struct_14160f1c0_self* self /* src: GUESS (medium) */) {
@@ -31,7 +31,7 @@ extern "C" unsigned long long sub_14160f1c0(Struct_14160f1c0_self* self /* src: 
                     int callbackArg = prevRecord[0x14];  // src: GUESS (low)
                     *prevRecord = 2;
                     prevRecord[9] = savedField;
-                    sub_14160b6e0(prevRecord, callbackArg);
+                    UI_MarkdownText_SetLineFontSize(prevRecord, callbackArg);
                 }
             }
             recordBegin = self->unk58;

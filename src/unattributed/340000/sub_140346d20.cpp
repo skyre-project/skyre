@@ -1,4 +1,4 @@
-// name: LinkedList_ClearWithCallback  // src: GUESS (confidence: low) (unlinks head nodes at +8, calls optional callback or recursively frees nodes, called from Script::Re)
+// name: BSSimpleList<SCRIPT_REFERENCED_OBJECT *>::RemoveAll  // src: GUESS (confidence: medium) (unlinks every node, giving it to the callback or deleting it; used on a script's list of references)
 // Clears/unlinks a singly linked list at *a1 (node->next at +8); applies a2(node,a3) or recursively frees nodes.
 #include <windows.h>
 

@@ -74,7 +74,7 @@ struct CombatState {
     SKD_METHOD long long UpdateLow();                   // sub_140856070
     SKD_METHOD void RegisterTrackedReference(TESObjectREFR* ref /* src: GUESS (medium) */); // sub_140856190
     SKD_METHOD long long InitializeCachedFloatSlots();  // sub_1408562e0
-    SKD_METHOD bool IsCastBlocked();                    // sub_140856750
+    SKD_METHOD bool CheckTargetEngaged();                    // sub_140856750
     SKD_METHOD long long AppendRecord(void* srcRecord__p); // sub_1408568a0
     SKD_METHOD void UpdateCombatStrength();             // sub_140856ac0
     SKD_METHOD unsigned int CheckShouldHide();          // sub_140856df0

@@ -36,7 +36,7 @@ typedef Tmp7900* (*VCall7900)(void*, void*, void*, unsigned int, int);
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" char DAT_141ad8218[];
 extern "C" char DAT_141ad8238[];
-extern "C" void sub_1412ab870(void*);
+extern "C" void bnet_CallbackParams_ctor(void*);  // 1412ab870
 extern "C" void* bnet_DeleteObject_a8ee0(void* a1);  // 1412a8ee0
 
 extern "C" void* sub_1412a7900(void** a1, Struct_1412a7900_a2* a2) {
@@ -69,7 +69,7 @@ extern "C" void* sub_1412a7900(void** a1, Struct_1412a7900_a2* a2) {
     }
     if ((cleanupFlags & 2) && t12.fn)
         t12.fn(t12.obj);
-    sub_1412ab870(&newCallback->unk78);
+    bnet_CallbackParams_ctor(&newCallback->unk78);
     newCallback->unk1E18 = 0;
     newCallback->unk78 = ((void**)a2)[0xF];
     newCallback->unk1E10 = ((void**)a2)[0x3C2];

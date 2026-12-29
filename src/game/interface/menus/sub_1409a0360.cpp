@@ -4,7 +4,7 @@
 #include "types/NiNode.h"
 #include "global_names.h"  // global names
 
-extern "C" void sub_1409a0ba0(char releaseMode);  // ReleaseDeferredEntries
+extern "C" void WorldCameraMode_ReturnWorldToNormal(char releaseMode);  // 1409a0ba0: ReleaseDeferredEntries
 extern "C" void WorldCameraMode_UndoCameraMoveTransition();  // 1409a0600: TES::ResetSkyAndWeatherState
 extern "C" char* sub_14065c8f0(void* main);  // 14065c8f0
 
@@ -21,7 +21,7 @@ extern "C" void sub_1409a0360(char releaseMode) {
     if (!g_WorldCameraMode_ReturnAllToNormal_flag_2)
         return;
     if (g_MapMenu_ctor_flag)
-        sub_1409a0ba0(releaseMode);
+        WorldCameraMode_ReturnWorldToNormal(releaseMode);
     if (!WorldCameraMode_bUndidCameraMoveTransition)
         WorldCameraMode_UndoCameraMoveTransition();
     if (g_pBSFadeNode)

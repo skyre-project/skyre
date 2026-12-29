@@ -243,10 +243,10 @@ void Scaleform__Render__Text__Highlighter::UpdateGlyphIndices(void* other__p) {
     }
 }
 
-// sub_140e76f30  name: Scaleform::Render::Text::Highlighter::GetHighlighterPtr  // src: FO4_PDB (?GetHighlighterPtr@Highlighter@Text@Render@Scaleform@@QEAAPEAUHighlightDesc@234@I@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.5, 2.2 above the next one)
+// sub_140e76f30  name: Scaleform::Render::Text::Highlighter::GetHighlighterPtr  // src: GUESS (confidence: high) (binary search of the sorted highlight descriptors by id, returns the exact match or null)
 // sub_140e76f30: lower_bound over the sorted array {data,count} of 0x40-byte records keyed by the int at +0x28;
 // returns the exact match or null.
-BSScaleformMovieLoadRecord* Scaleform__Render__Text__Highlighter::GetHighlighterPtr(int target /* src: GUESS (medium) */) {
+BSScaleformMovieLoadRecord* Scaleform__Render__Text__Highlighter::GetHighlighterPtr_76f30(int target /* src: GUESS (medium) */) {
     SKD_FN(140e76f30);
     Arr* arr /* src: GUESS (medium) */ = (Arr*)this;
     s64 cnt = arr->count;  // src: GUESS (medium)

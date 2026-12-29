@@ -1,4 +1,4 @@
-// name: FormEntryTable::Clear  // src: GUESS (confidence: low) (frees each entry's inner block and slot pointers, then optionally frees the outer array via MemoryMa)
+// name: BSContainer::ClearHashMap  // src: GUESS (confidence: medium) (deletes every mapped forms map, optionally frees the table; same signature and object file in LE map)
 // Tears down the entry table at self+0x28: frees each inner block, then optionally clears the outer array when freeArray is set.
 #include "types/MemoryManager.h"
 #include "skd_ints.h"

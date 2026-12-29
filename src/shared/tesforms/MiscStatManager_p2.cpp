@@ -22,9 +22,9 @@ extern "C" unsigned char DAT_1431a4f90;
 extern "C" unsigned int DAT_1431a4fa8;
 extern "C" char* DAT_1431a4f98;
 
-// sub_14024a230  name: MiscStatManager::ModVal  // src: FO4_PDB (?ModVal@MiscStatManager@@YAHAEBVBSFixedString@@H_N@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.5, 4.2 above the next one)
+// sub_14024a230  name: MiscStatManager::ModVal  // src: LE_MAP (matched by reading the code, confidence: high: adds an amount to the statistic with that name; LE map and FO4 have BSFixedString const&, int)
 // static
-int MiscStatManager::ModVal(s64* key /* src: GUESS (medium) */, int delta /* src: GUESS (high) */) {
+int MiscStatManager::ModVal_4a230(s64* key /* src: GUESS (medium) */, int delta /* src: GUESS (high) */) {
     SKD_FN(14024a230);  // src: GUESS (confidence: low) (read off the code: key -> s64*)
     unsigned int result = 0xFFFFFFFF;  // src: GUESS (medium)
     if (bMiscStatsInitialized) {

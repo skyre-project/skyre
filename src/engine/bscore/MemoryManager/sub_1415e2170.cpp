@@ -6,14 +6,14 @@
 struct Opaque_1415e2170_resultBuf;
 struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" unsigned long long sub_1415e2970(const void* name);
+extern "C" unsigned long long FindMarketplaceItem(const void* name);  // 1415e2970
 extern "C" unsigned long long MarketplaceItems_GetOrCreate(void* s);  // 1415e25d0
 extern "C" unsigned long long MarketplaceContent_assign(unsigned long long v, unsigned long long* obj);  // 1415bd0a0
 extern "C" char DAT_141b58020[];
 
 extern "C" unsigned long long sub_1415e2170(Opaque_1415e2170_resultBuf* resultBuf /* src: GUESS (low) */, unsigned long long*** objRef /* src: GUESS (medium) */) {
     unsigned long long* obj = **objRef;  // object whose slot 0x80 holds the name  // src: GUESS (medium)
-    unsigned long long name = sub_1415e2970(obj + 0x10);  // src: GUESS (medium)
+    unsigned long long name = FindMarketplaceItem(obj + 0x10);  // src: GUESS (medium)
     if (!name) {
         struct S {
             unsigned long long d;

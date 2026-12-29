@@ -30,8 +30,8 @@ static_assert(sizeof(Struct_141235850_ctrl) == 0x28, "Struct_141235850_ctrl layo
 
 extern "C" void IMovementState_GetRotation(void* a1, void* a2);  // 1411d66a0
 extern "C" long long MovementUtils_ComputeDirectionFromEulerAngles(long long a1, float* a2);  // 14120e310
-extern "C" long long* sub_141236cd0(void);
-extern "C" void sub_141218a40(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6);
+extern "C" long long* BSTSingletonImplicit_QInstance_36cd0(void);  // 141236cd0
+extern "C" void MovementCorrection_SetupCorrectionTargetPosVelAndIdle(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6);  // 141218a40
 
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
@@ -130,7 +130,7 @@ extern "C" bool sub_141235850(Struct_141235850_ctrl* ctrl /* src: GUESS (medium)
 
     bool(__fastcall * *vfn)(void*, int*, long long*, float*) =  // src: GUESS (medium) (handler vtable slot 1)
         (bool(__fastcall**)(void*, int*, long long*, float*)) & (*(IMovementSelectIdle_vtbl**)handler)->SelectIdle;  // class: GUESS (confidence: medium) (read, not recorded)
-    Opaque_141234f40_cdata* ctx = (Opaque_141234f40_cdata*)sub_141236cd0();  // src: GUESS (low) (thread-local AI context)
+    Opaque_141234f40_cdata* ctx = (Opaque_141234f40_cdata*)BSTSingletonImplicit_QInstance_36cd0();  // src: GUESS (low) (thread-local AI context)
     if (!(*vfn)(handler, &pb.type, (long long*)ctx, dir))
         return false;
 
@@ -173,7 +173,7 @@ extern "C" bool sub_141235850(Struct_141235850_ctrl* ctrl /* src: GUESS (medium)
             tmp1.y = ty;
             tmp1.z = tz;
         }
-        sub_141218a40(outXform, dir, &tmp1, &rot2, &NiPoint3_ZERO, &NiPoint3_ZERO);
+        MovementCorrection_SetupCorrectionTargetPosVelAndIdle(outXform, dir, &tmp1, &rot2, &NiPoint3_ZERO, &NiPoint3_ZERO);
     } else {
         res = false;
     }

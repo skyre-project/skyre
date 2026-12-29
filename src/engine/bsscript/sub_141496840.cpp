@@ -1,4 +1,4 @@
-// name: BSScript_FindNameBucket  // src: GUESS (confidence: low) (scans bucket table at +0x30, case-insensitive _stricmp on tagged names, returns first hit)
+// name: BSScript::ObjectTypeInfo::FindLinkedUserFlag  // src: LE_MAP (matched by reading the code, confidence: high: linear search of 8-byte flag records; callers turn the index into a user flag bit; LE map has this method)
 #include "types/Struct_141492010.h"
 #include <string.h>
 // Scans the bucket table at this+0x30 (count from this+0x20) for a case-insensitive name match; returns the first hit.

@@ -35,9 +35,9 @@ struct Opaque_1416047d0_p;
 struct Opaque_1415c1cc0_extraArg;
 
 extern "C" void* std_vector_ctor_1cc90(void* a1, const void* a2);  // 14011cc90
-extern "C" void sub_1415c1cc0(unsigned int code, const void* a2, void* a3, void* a4);
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const void* a2, void* a3, void* a4);  // 1415c1cc0
 extern "C" void DispatchUIEventForItems(void* a1, void* a2, const void* a3);  // 1415c15f0
-extern "C" unsigned long long sub_1415ee420(const void* a1, int a2, long long a3, char a4);
+extern "C" unsigned long long UIPageManager_NavigateToPage_ee420(const void* a1, int a2, long long a3, char a4);  // 1415ee420
 
 namespace {
 struct Flag8 {
@@ -51,7 +51,7 @@ extern "C" unsigned long long sub_1416047d0(Struct_1416047d0_a1_2* menu /* src: 
     unsigned long long buf[3];
     Flag8 f;
     f.b = 1;
-    sub_1415c1cc0(0x1Bu, *(void**)&f, 0, 0);
+    SendMarketplaceEvent_c1cc0(0x1Bu, *(void**)&f, 0, 0);
     Opaque_1416047d0_p* p = (Opaque_1416047d0_p*)std_vector_ctor_1cc90(buf, &menu->unk68);
     DispatchUIEventForItems(0, p, *(void**)&f);
 
@@ -60,6 +60,6 @@ extern "C" unsigned long long sub_1416047d0(Struct_1416047d0_a1_2* menu /* src: 
     const char* end = (const char*)items[1];
     unsigned long long count = (end - begin) >> 2;
     if (count > 1)
-        return sub_1415ee420(items, *(const int*)(begin + count * 4 - 8), 0, 1);
-    return sub_1415ee420(items, 0, 0, 1);
+        return UIPageManager_NavigateToPage_ee420(items, *(const int*)(begin + count * 4 - 8), 0, 1);
+    return UIPageManager_NavigateToPage_ee420(items, 0, 0, 1);
 }

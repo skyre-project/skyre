@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140362410_item) == 0x1B, "Struct_140362410_item layo
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, char* ctx, ...);  // 140344ca0
 extern "C" void EffectItem_dtor(void* a1);  // 140148380
 extern "C" void TESForm_IsCreated(TESForm* a);  // 1401e6010
-extern "C" unsigned int sub_14036cb20(void* self, EffectSetting* a2, float a3, int a4);
+extern "C" unsigned int AddEffectToArray(void* self, EffectSetting* a2, float a3, int a4);  // 14036cb20
 extern "C" void BGSCreatedObjectManager_AddPotion(void* a1, void* a2, void* a3);  // 14063f270
 extern "C" void BGSCreatedObjectManager_IncrementRef(void* self, AlchemyItem* obj);  // 14063f540
 extern "C" void BGSCreatedObjectManager_DecrementRef(void* param_1, AlchemyItem* param_2);  // 14063f650
@@ -114,11 +114,11 @@ extern "C" bool sub_140362410(SCRIPT_PARAMETER* params /* src: GUESS (medium) */
     int roundedF2 = (int)(long long)skillLevelB + 1;  // src: GUESS (low)
 
     if (item0)
-        sub_14036cb20(&arr, (EffectSetting*)item0, skillLevelA, roundedF2);
+        AddEffectToArray(&arr, (EffectSetting*)item0, skillLevelA, roundedF2);
     if (item1)
-        sub_14036cb20(&arr, (EffectSetting*)item1, skillLevelA, roundedF2);
+        AddEffectToArray(&arr, (EffectSetting*)item1, skillLevelA, roundedF2);
     if (item2)
-        sub_14036cb20(&arr, (EffectSetting*)item2, skillLevelA, roundedF2);
+        AddEffectToArray(&arr, (EffectSetting*)item2, skillLevelA, roundedF2);
 
     if (arr.size) {
         outItem = nullptr;

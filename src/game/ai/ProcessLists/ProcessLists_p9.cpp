@@ -697,13 +697,13 @@ extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" char* sub_1411f2d90(char* a);
 extern "C" void BSTMessageQueue_AtExit();  // 14178dcb0
-extern "C" bool sub_1411f3b10(char* a);
+extern "C" bool BSPathManager_QPaused(char* a);  // 1411f3b10
 extern "C" void Actor_SetLifeState(long long* param_1, unsigned long long param_2_in);  // 140693200
 extern "C" bool PlayerCharacter_IsSleepingorResting(char* a);  // 140741350
 extern "C" void Actor_InitPackageLocations_867e0(char* a1, bool a2, char** a3);  // 1406867e0
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void ReleaseRefCountedArrayElements(int* self);  // 14071c030
-extern "C" Struct_140650a90* sub_1404d45c0(void);
+extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" bool sub_1411f3c40(char* a);
 extern "C" bool BSPathManager_BuildPath(void* self, char** src, char** dst, bool immediate);  // 1411f30e0
 extern "C" void BSPathingSolution_dtor(MovementControllerAI* self);  // 1411d7300
@@ -1251,7 +1251,7 @@ struct Struct_1407833d0_refList {
 };
 static_assert(sizeof(Struct_1407833d0_refList) == 0x28, "Struct_1407833d0_refList layout");
 }
-extern "C" void sub_140162d10(ExtraDataList* a1);
+extern "C" void ExtraDataList_RemoveFollowerExtra(ExtraDataList* a1);  // 140162d10
 extern "C" void ExtraFollower_RemoveNonFollowers(ExtraFollower* param_1, Actor* param_2);  // 140180a90
 extern "C" int Actor_GetCurrentProcessType(Actor* a1);  // 140675520
 extern "C" bool Actor_CanSkipActorUpdate(TESObjectREFR* a1);  // 140675840
@@ -1324,7 +1324,7 @@ __forceinline unsigned FindInArr(Arr_1407833d0* a, unsigned* pv) {
 
 }
 extern "C" unsigned DAT_14369a278;
-extern "C" unsigned char sub_140675330(void*, void*);
+extern "C" unsigned char Actor_GetRagdollPenetrationUtil(void*, void*);  // 140675330
 namespace {
 struct TagScope_140783ae0 {
     unsigned* p;
@@ -1415,7 +1415,7 @@ extern "C" void* DAT_143242650;
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue(void*);  // 1406e49e0
 extern "C" void sub_140669370(void*, BSTempEffectWeaponBlood*);
 extern "C" void ProcessLists_RemoveTempEffect_88a30(ProcessLists*, void*);  // 140788a30
-extern "C" unsigned long long sub_14078a070(void* self /* src: GUESS (medium) */, void* value /* src: GUESS (low) */);
+extern "C" unsigned long long UpdateTempEffectArray(void* self /* src: GUESS (medium) */, void* value /* src: GUESS (low) */);  // 14078a070
 namespace {
 struct LockGuard_140784fb0 {
   unsigned* l;
@@ -2262,6 +2262,7 @@ void ProcessLists::InitPackageLocations() {
 // Process-list maintenance pass under the process-list lock (a1+0x198): refresh the cached pathing globals, drop the
 // 0x18-byte queued entries that are done or expired (DAT_143245568/570/578), then walk the handle list at a1+0x180
 // (count at a1+0x190), queueing path requests for live movers and dropping the finished ones.
+// sub_1411f3b10  name: BSPathManager::QPaused  // src: GUESS (confidence: high) (Tests the paused state 2 of the path manager after RequestPause; callers resume it when done)
 unsigned long ProcessLists::ProcessInitPackageLocationsQueue_14077d7b0() {
     SKD_FN(14077d7b0);
     Actor* const self_ = (Actor*)this;  // src: GUESS (high) (cast of the same object)
@@ -2313,7 +2314,7 @@ unsigned long ProcessLists::ProcessInitPackageLocationsQueue_14077d7b0() {
                 crt_Init_thread_footer(&CombatPathManager_QueueRequest_guard);
             }
         }
-        if (sub_1411f3b10(CombatPathManager_QueueRequest_static_data)) {
+        if (BSPathManager_QPaused(CombatPathManager_QueueRequest_static_data)) {
             queueIt = (Struct_14077d7b0_queueIt*)removeQueued((char*)queueIt);
             continue;
         }
@@ -2372,11 +2373,11 @@ unsigned long ProcessLists::ProcessInitPackageLocationsQueue_14077d7b0() {
                         }
                         unsigned char immediate = 1;  // src: GUESS (low)
                         if (((*(unsigned char*)&g_pPlayer->playerFlags.goToJailQueued) & 1) || ((*(unsigned char*)&g_pPlayer->playerFlags.escaping) & 2))
-                            immediate = sub_1411f3c40((char*)sub_1404d45c0());
+                            immediate = sub_1411f3c40((char*)BSPathManager_GetSingleton());
                         PathingRequestClosePoint* reqArg = (PathingRequestClosePoint*)reqObj;  // src: GUESS (low)
                         if (reqArg)
                             _InterlockedIncrement((volatile long*)&reqArg->_refCount);
-                        bool queued = BSPathManager_BuildPath(sub_1404d45c0(), (char**)&reqArg, &reqPair.hi, immediate);  // src: GUESS (low)
+                        bool queued = BSPathManager_BuildPath(BSPathManager_GetSingleton(), (char**)&reqArg, &reqPair.hi, immediate);  // src: GUESS (low)
                         if (reqArg)
                             releaseObj((char*)reqArg);
                         unsigned slotIdx = 0xffffffffu;  // src: GUESS (low)
@@ -3141,10 +3142,10 @@ void ProcessLists::RunActorUpdate(float deltaTime /* src: GUESS (medium) */, boo
                                     actor = (Actor*)actorRef.p;
                                     _ReadWriteBarrier();
                                     if (!refList->actorFollowers.size) {
-                                        sub_140162d10(extraListPtr);
+                                        ExtraDataList_RemoveFollowerExtra(extraListPtr);
                                     }
                                 } else {
-                                    sub_140162d10(extraListPtr);
+                                    ExtraDataList_RemoveFollowerExtra(extraListPtr);
                                 }
                             }
                         }
@@ -3176,7 +3177,7 @@ unsigned ProcessLists::RunActorRagdollAnimationUpdates() {
             bhkRagdollPenetrationUtil* roomRef = 0; // src: GUESS (medium)
             Actor* actor = handleRef; // src: GUESS (medium)
             if (handleRef && (handleRef->formFlags & 0x200000) == 0 &&
-                ((unsigned char (*)(char*, char**))&sub_140675330)((char*)handleRef, (char**)&roomRef)) {
+                ((unsigned char (*)(char*, char**))&Actor_GetRagdollPenetrationUtil)((char*)handleRef, (char**)&roomRef)) {
                 if (roomRef->attemptToInitializeNextUpdate) {
                     unsigned filterInfo; // src: GUESS (low)
                     unsigned filter = ((Struct_140783ae0_filterInfo*)(actor->GetCollisionFilter(&filterInfo)))->unk02; // src: GUESS (low)
@@ -3406,7 +3407,7 @@ void ProcessLists::UpdateInterfaceTempEffects(float value /* src: GUESS (low) */
     SKD_FN(140784fb0);
   float copy = value;  // src: GUESS (low) -- local copy whose address is passed on
   LockGuard_140784fb0 g((unsigned*)&this->interfaceEffectsLock);  // src: GUESS (medium) -- RAII release of the lock at +0x140
-  sub_14078a070(&this->interfaceEffects, &copy);
+  UpdateTempEffectArray(&this->interfaceEffects, &copy);
 }
 
 // sub_140785240  name: ProcessLists::KillInterfaceTempEffects  // src: FO4_PDB (order: between 140782900 and 140785b30; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 175, here 196)

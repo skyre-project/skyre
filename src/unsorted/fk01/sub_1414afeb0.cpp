@@ -31,8 +31,8 @@ extern "C" void BSScript_Internal_ReadableTypeTable_dtor(char** a1);  // 1414ab9
 extern "C" void BSScript_Internal_WritableTypeTable_dtor(unsigned long long* a1);  // 1414ac6d0
 extern "C" void sub_1414c4c30(char* a1, void (*a2)(char*, char*), bool a3);
 extern "C" void BSTHashMap_ClearEntries_c4e10(char* a1, void (*a2)(void*, void*), bool a3);  // 1414c4e10
-extern "C" void sub_1414c4f10(char* self, void (*a2)(char*, char*), bool a3);
-extern "C" void sub_1414c4ff0(char* a1, void (*a2)(char*, void**), bool a3);
+extern "C" void BSTScatterTableBase_KillTable_c4f10(char* self, void (*a2)(char*, char*), bool a3);  // 1414c4f10
+extern "C" void BSTScatterTableBase_KillTable_c4ff0(char* a1, void (*a2)(char*, void**), bool a3);  // 1414c4ff0
 extern "C" void ClearElementArray_c6910(void** a1);  // 1414c6910
 extern "C" void sub_1414c6990(void** a1);
 extern "C" void sub_1414c6a90(void** a1);
@@ -195,11 +195,11 @@ struct M9408 {
 };
 struct M9450 {
     char d[0x30];
-    __forceinline ~M9450() { sub_1414c4ff0(d, EmptyFunction_ca960, true); }
+    __forceinline ~M9450() { BSTScatterTableBase_KillTable_c4ff0(d, EmptyFunction_ca960, true); }
 };
 struct M9480 {
     char d[0x30];
-    __forceinline ~M9480() { sub_1414c4f10(d, EmptyFunction_ca950, true); }
+    __forceinline ~M9480() { BSTScatterTableBase_KillTable_c4f10(d, EmptyFunction_ca950, true); }
 };
 struct M94B0 {
     void* d[5];

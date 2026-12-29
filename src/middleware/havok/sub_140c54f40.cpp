@@ -1,4 +1,4 @@
-// name: hkpChainSolver_stepLink  // src: GUESS (confidence: low) (sub_140c54d80 runs it once per link of a chain, 0x3C0 bytes of 6x6 matrices each, handing the last result to the next link)
+// name: hkPoweredChain::ComputeLuDecompositionForOneRow  // src: GUESS (confidence: high) (6x6 blocks: subtracts coupling times previous result, inverts the pivot; library function has a longer name)
 // sub_140c54f40: one link of a chain's 6x6 sweep: the link's two last matrices are copied and their locked axes
 // cleared (sub_140c552d0), the carried matrix likewise; the link's own matrix times the previous link's result, plus the
 // cleared copy, becomes its pivot (diagonal kept above FLT_EPSILON) and is inverted in place; the inverse times the

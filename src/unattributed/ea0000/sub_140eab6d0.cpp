@@ -76,12 +76,12 @@ struct MemoryHeap {
 };
 
 extern "C" MemoryHeap* DAT_143275ae0;  // the global heap
-extern "C" void* sub_140eab440(PagedVertices* vertices, size_t page);  // allocates a page
+extern "C" void* GArrayPagedBase_GFxGlyphFitter_VertexType_allocatePage(PagedVertices* vertices, size_t page);  // 140eab440: allocates a page
 
 __forceinline void PagedVertices::Add(int x, int y) {
     const size_t page = size >> kPageShift;
     if (page >= pageCount)
-        sub_140eab440(this, page);
+        GArrayPagedBase_GFxGlyphFitter_VertexType_allocatePage(this, page);
     At(size) = {(short)x, (short)y};
     ++size;
 }

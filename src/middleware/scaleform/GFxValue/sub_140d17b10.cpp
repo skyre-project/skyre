@@ -297,7 +297,7 @@ struct Struct_140d17b10_v70 {
 static_assert(sizeof(Struct_140d17b10_v70) == 0x18, "Struct_140d17b10_v70 layout");
 }
 
-extern "C" unsigned long long GASPagedStack_GPtr_GASFunctionObject_32_PushPage(GASPagedStack_GPtr_GASFunctionObject_32* a1);
+extern "C" unsigned long long GASPagedStack_GPtr_GASFunctionObject_32_PushPage(GASPagedStack_GPtr_GASFunctionObject_32* a1);  // 140d17300
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(void* self);  // 140cf6c80
 extern "C" void* GASEnvironment_CreateNewLocalFrame(GASEnvironment* a1);  // 140d1ef90
 extern "C" void GArrayData_GPtr_Resize_177d0(Struct_140d17480* a1, long long a2, unsigned long long a3);  // 140d177d0
@@ -312,7 +312,7 @@ extern "C" void* GASObjectInterface_FindOwner(char* a1, void* a2, void* a3);  //
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" GASObject* GASObject_ctor_10ed0(char* a1, void* a2);  // 140d10ed0
 extern "C" void GASFunctionRefBase_SetLocalFrame(char* v, char* ref, char weak);  // 140d17890
-extern "C" char sub_140d0d810(char* a1, char* a2);
+extern "C" char GASValue_SetAsObjectInterface(char* a1, char* a2);  // 140d0d810
 extern "C" void GASValue_DropRefs(void* self);  // 140d0cd70
 extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* a1, char* a2);  // 140d6aaf0
 extern "C" void GASArrayObject_Resize(char* a1, int a2);  // 140d6d6a0
@@ -540,7 +540,7 @@ extern "C" void sub_140d17b10(long long* a1) {
         if ((((Struct_140d17b10_argumentsFunction*)argumentsFunction)->unkC8 & 1) != 0) {
             char* v88 = GASEnvironment_LocalRegisterPtr((char*)a1[1], 1);
             if (environment) {
-                sub_140d0d810(v88, environment);
+                GASValue_SetAsObjectInterface(v88, environment);
             } else {
                 GASValue_DropRefs(v88);
                 *v88 = 0;
@@ -551,7 +551,7 @@ extern "C" void sub_140d17b10(long long* a1) {
         if ((((Struct_140d17b10_argumentsFunction*)argumentsFunction)->unkC8 & 2) == 0) {
             Val v117;
             v117.type = 0;
-            if (environment) sub_140d0d810((char*)&v117, environment);
+            if (environment) GASValue_SetAsObjectInterface((char*)&v117, environment);
             GASLocalFrame_SetLocal((char*)a1[1], ((Struct_140d17b10_a1_c*)a1[1])->unkF0 + 0x1F8, &v117);
             GASValue_dtor(&v117);
         }
@@ -650,7 +650,7 @@ extern "C" void sub_140d17b10(long long* a1) {
         if (environment) {
             Val v115;
             v115.type = 0;
-            sub_140d0d810((char*)&v115, environment);
+            GASValue_SetAsObjectInterface((char*)&v115, environment);
             GASLocalFrame_SetLocal((char*)a1[1], ((Struct_140d17b10_a1_c*)a1[1])->unkF0 + 0x1F8, &v115);
             GASValue_dtor(&v115);
         }

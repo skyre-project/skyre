@@ -108,7 +108,7 @@ struct BSQueuedResourceCollection {
     SKD_METHOD BSQueuedResourceCollection* DeletingDtor_140fd7600(unsigned int flags /* src: GUESS (low) */); // sub_140fd7600
     SKD_METHOD void ClearEntries();                     // sub_140fd7e20
     SKD_METHOD long long FlushResources();              // sub_140fd8980
-    SKD_METHOD void AppendRefNameEntry(Struct_140bc6940** refHandle /* src: GUESS (medium) */, bool bumpCounter /* src: GUESS (medium) */, void* const* strSrc /* src: GUESS (medium) */); // sub_140bc7470
+    SKD_METHOD void Add(Struct_140bc6940** refHandle /* src: GUESS (medium) */, bool bumpCounter /* src: GUESS (medium) */, void* const* strSrc /* src: GUESS (medium) */); // sub_140bc7470
     SKD_METHOD void Run_14019e7f0();                    // sub_14019e7f0
     SKD_METHOD unsigned int DoGetBusyHandleCount_14019c9a0(); // sub_14019c9a0
 };

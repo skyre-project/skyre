@@ -9,7 +9,7 @@ extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, 
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" const char* GetLogLevelName(int level);  // 14128d700
 extern "C" void BSPlatform_LogStub(const char* fmt, ...);  // 1412b1cf0
-extern "C" void sub_1412b1d10(const char* fmt, ...);
+extern "C" void BSPlatform_LogWarning_Stripped(const char* fmt, ...);  // 1412b1d10
 extern "C" void bnet_DebugPrint_Stripped(const char* fmt, ...);  // 1412b1d30
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 
@@ -83,7 +83,7 @@ extern "C" void sub_1412582f0(const BdkLogRecord* rec) {
         if (rec->sublevel == 3)
             BSPlatform_LogStub("[BDK] Warning: %s", msg.data());
         else
-            sub_1412b1d10("[BDK] Warning: %s", msg.data());
+            BSPlatform_LogWarning_Stripped("[BDK] Warning: %s", msg.data());
         break;
     case 4:
     case 5:

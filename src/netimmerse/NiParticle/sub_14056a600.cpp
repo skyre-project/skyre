@@ -1,14 +1,14 @@
 // name: NiPlanarCollider::ComputeCollisionOffset  // src: GUESS (confidence: low) (folder is NiParticle; takes a plane normal, projects points onto it, and returns a difference vector)
 // sub_14056a600: cloned from sub_14056acc0 (same instruction shape; address references re-pointed by shapeclone.py)
-extern "C" void CombatUtilities_CalculateMovementAngle(float* out, float* a, float* b);  // 1405691d0
-extern "C" void CombatUtilities_CalculateMovementAngle(float* out, float* a, float* b);  // 1405691d0
+extern "C" void CombatUtilities_GetCapsuleSupportPoint(float* out, float* a, float* b);  // 1405691d0
+extern "C" void CombatUtilities_GetCapsuleSupportPoint(float* out, float* a, float* b);  // 1405691d0
 
 // Computes out = (a2-derived vector) - selected point from a3 (sign-tested against a4 normal).
 extern "C" float* sub_14056a600(float* out /* src: GUESS (medium) */, float* ptA /* src: GUESS (low) */, float* colliderData /* src: GUESS (low) */, float* planeNormal /* src: GUESS (medium) */) {
     float diffBase[4];  // src: GUESS (low)
     float negNormal[4];  // src: GUESS (medium)
     float selected[3];  // src: GUESS (low)
-    CombatUtilities_CalculateMovementAngle(diffBase, ptA, planeNormal);
+    CombatUtilities_GetCapsuleSupportPoint(diffBase, ptA, planeNormal);
     float normalZ = planeNormal[2];  // src: GUESS (low)
     float normalY = -planeNormal[1];  // src: GUESS (low)
     negNormal[0] = -planeNormal[0];
@@ -16,7 +16,7 @@ extern "C" float* sub_14056a600(float* out /* src: GUESS (medium) */, float* ptA
     float negNormalZ = -normalZ;  // src: GUESS (low)
     negNormal[1] = normalY;
     negNormal[2] = negNormalZ;
-    CombatUtilities_CalculateMovementAngle(selected, colliderData + 1, negNormal);
+    CombatUtilities_GetCapsuleSupportPoint(selected, colliderData + 1, negNormal);
     float selX = selected[0];  // src: GUESS (low)
     float selY = selected[1];  // src: GUESS (low)
     float selZ = selected[2];  // src: GUESS (low)

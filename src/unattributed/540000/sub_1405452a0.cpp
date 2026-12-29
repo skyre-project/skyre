@@ -1,4 +1,4 @@
-// name: LookupRecordEntry  // src: GUESS (confidence: low) (hashes key, walks bucket chain to a group, calls find_record_match, returns base+index*0x88)
+// name: AnimationSetDataSingleton::FindAnimationSet  // src: GUESS (confidence: medium) (Looks up the project name in the table, returns the 0x88-byte set that find_record_match picks, or null)
 // Hash-table lookup of key *a1 in table a3; calls sub_140544050 and returns entry base + idx*0x88 (or 0).
 #include "types/_nested.h"
 #include <windows.h>

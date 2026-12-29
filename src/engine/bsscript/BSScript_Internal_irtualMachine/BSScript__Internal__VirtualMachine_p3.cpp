@@ -86,7 +86,7 @@ extern "C" char BSScatterTable_Insert_c5c50(void* a1, unsigned long long* a2, vo
 extern "C" unsigned BSScript_PushBackObjectRef(char* a1, long long* a2);  // 1414c8d30
 extern "C" int BSTHashMap_GetAt_ca280(char* a1, unsigned long long* a2, int* a3);  // 1414ca280
 extern "C" bool BSTHashMap_Erase_ccd70(void* a1, unsigned long long* a2);  // 1414ccd70
-extern "C" void sub_1414cd380(unsigned int* a1, unsigned int a2);
+extern "C" void BSTSmallSharedArray_RemoveFast(unsigned int* a1, unsigned int a2);  // 1414cd380
 extern "C" void operator_delete_sized(void* p, size_t size) noexcept;  // 1415a743c
 namespace {
 
@@ -177,8 +177,8 @@ bool BSScript_Internal_WriteArraysFunctor_call(char* a1, void* a2);
 bool BSScript_Internal_WriteStacksFunctor_call(void* table, void* ctx);
 unsigned sub_1414c39f0(void* a1, void* a2);
 int sub_1414c37e0(char* a1, void* a2);
-unsigned sub_1414c3d80(void* a1, void* a2);
-int sub_1414c3be0(void* a1, void* a2);
+unsigned BSScript_Internal_WriteSuspendedStackQueue(void* a1, void* a2);
+int BSTArray_ForEach(void* a1, void* a2);
 int BSStorage_Write_unsigned_int64(void* self, unsigned long long a2);
 unsigned char BSScript_Internal_VirtualMachine_SaveQueuedUnbindArray(char* a1, char* a2);
 void BSScript_Internal_VirtualMachine_PreSave(char* a1);
@@ -243,9 +243,9 @@ void BSTArrayHeapAllocator_Deallocate(void** allocator);  // BSTArrayHeapAllocat
 char BSScript_Stack_PopFrame(void* stack);  // BSScript::Stack::PopFrame
 unsigned long long* BSScript_Variable_AsObjectReference(void* self);  // the object in a variable, or an empty one
 void BSScript_Object_UnlockForRunning(void* object, volatile long* stack);  // gives up the object's lock if this stack holds it
-int* sub_1414c7d60(int* target, int* source);  // BSTSmallSharedArray<AttachedScript>::operator=
+int* BSTSmallSharedArray_assign(int* target, int* source);  // BSTSmallSharedArray<AttachedScript>::operator=
 void BSScript_Object_ClearObjectVariables(unsigned long long object);  // BSScript::Object::ReleaseVariables
-void sub_14149c330(void* array);  // BSScript::Array: clears its elements
+void BSScript_Array_ClearElements(void* array);  // BSScript::Array: clears its elements
 void BSScript_Array_dtor(void* array);  // BSScript::Array::Dtor
 long long BSScript_RefCountedRelease(void* arrayPointer);  // ~BSTSmartPointer<Array>
 void BSTScatterTableKernel_NoOpFunctor_ca8e0(void* key, void* value);  // does nothing; called for each entry a table drops
@@ -404,7 +404,7 @@ __forceinline void DestroySingle(AttachedScripts& scripts) {
 __forceinline void DropScripts(AttachedScripts& scripts) {
     {
         AttachedScripts copy;
-        sub_1414c7d60((int*)&copy, (int*)&scripts);
+        BSTSmallSharedArray_assign((int*)&copy, (int*)&scripts);
         for (unsigned int i = 0; i < copy.count; ++i)
             if (unsigned long long object = copy.Data()[i] & ~1ull)
                 BSScript_Object_ClearObjectVariables(object);
@@ -419,7 +419,7 @@ __forceinline void DropScripts(AttachedScripts& scripts) {
         }
     }
     AttachedScripts none;
-    sub_1414c7d60((int*)&scripts, (int*)&none);
+    BSTSmallSharedArray_assign((int*)&scripts, (int*)&none);
     if (none.count == 1)
         DestroySingle(none);
 }
@@ -546,7 +546,7 @@ void BSScript__Internal__VirtualMachine::ReleaseObjectReference(char** objRef /*
                             elems = (uint64_t*)smallArr.data;
                         if ((uintptr_t)(*objRef) == (elems[i] & ~1ULL)) {
                             removed = true;
-                            sub_1414cd380(&smallArr.size, i);
+                            BSTSmallSharedArray_RemoveFast(&smallArr.size, i);
                             n = smallArr.size;
                         } else {
                             ++i;
@@ -723,15 +723,15 @@ unsigned int BSScript__Internal__VirtualMachine::Save(BSMemStorage* stream /* sr
         int e = wr((char*)stream, &suspendCount);
         bool isCountWritten = (e == 0);
         if (e == 0) {
-            sub_1414c3d80(scriptInternalVirtualMachine->stacksToSuspend, &suspendWriter);
-            sub_1414c3be0(scriptInternalVirtualMachine->stacksToSuspendOverflow, &suspendWriter);
+            BSScript_Internal_WriteSuspendedStackQueue(scriptInternalVirtualMachine->stacksToSuspend, &suspendWriter);
+            BSTArray_ForEach(scriptInternalVirtualMachine->stacksToSuspendOverflow, &suspendWriter);
             isCountWritten = suspendWriter.ok != 0;
         }
         bool done = false;
         if (isCountWritten && !BSStream_WriteUInt32((char*)stream, ((Struct_1414b6850_stacksToSuspendOverflow*)scriptInternalVirtualMachine->stacksToResumeOverflow)->unk10 +
                                                             ((Struct_1414b6850_stacksToSuspend*)scriptInternalVirtualMachine->stacksToResume)->unk810)) {
-            sub_1414c3d80(scriptInternalVirtualMachine->stacksToResume, &suspendWriter);
-            sub_1414c3be0(scriptInternalVirtualMachine->stacksToResumeOverflow, &suspendWriter);
+            BSScript_Internal_WriteSuspendedStackQueue(scriptInternalVirtualMachine->stacksToResume, &suspendWriter);
+            BSTArray_ForEach(scriptInternalVirtualMachine->stacksToResumeOverflow, &suspendWriter);
             if (suspendWriter.ok) {
                 isSuspendWritten = 1;
                 done = true;
@@ -864,7 +864,7 @@ unsigned BSScript__Internal__VirtualMachine::ClearRuntimeState() {
             if (!array)
                 continue;
             _InterlockedIncrement(array);
-            sub_14149c330((void*)array);
+            BSScript_Array_ClearElements((void*)array);
             if (_InterlockedExchangeAdd(array, -1) == 1) {
                 BSScript_Array_dtor((void*)array);
                 game::Free((void*)array);

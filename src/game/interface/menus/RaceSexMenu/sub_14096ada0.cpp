@@ -1,4 +1,4 @@
-// name: RaceSexMenu::ReleaseGlobalTables  // src: GUESS (confidence: low) (walks two global pointer tables calling per-slot release callbacks, zeroes counts, called from destr)
+// name: RaceSexMenu::ReleasePreloadedAssets  // src: GUESS (confidence: medium) (releases the menu's preloaded slot meshes, texture streams and head part data; called when it closes)
 // Clears two global pointer tables via per-slot callbacks, then tail-calls sub_140973680(&DAT_1432584d0, 0).
 #include <windows.h>
 #include "global_names.h"  // global names

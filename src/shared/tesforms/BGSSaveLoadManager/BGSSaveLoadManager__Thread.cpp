@@ -156,9 +156,9 @@ uint32_t BGSSaveLoadManager__Thread::ThreadProc() {
     return 0;
 }
 
-// sub_14062a160  name: BSSpinWaitEvent::WaitAndSignal  // src: GUESS (confidence: low) (polls a vtable try-acquire, spins with Sleep backoff on owner thread id at +0x40, then signals event)
+// sub_14062a160  name: BGSSaveLoadManager::Thread::RequestTask  // src: GUESS (confidence: medium) (pushes a request to the thread's async queue and signals haveTask; FO4 BGSSaveLoadThread::RequestTask)
 // Spin/wait on an owner-thread check via vtable poll, then sleep-backoff, signal event at self+0x58.
-void BGSSaveLoadManager__Thread::WaitAndSignal(Opaque_14062a160_context* context /* src: GUESS (low) */) {
+void BGSSaveLoadManager__Thread::RequestTask(Opaque_14062a160_context* context /* src: GUESS (low) */) {
     SKD_FN(14062a160);
     if (this->pad54 != 1) {
         DWORD threadId = GetCurrentThreadId();  // src: GUESS (high)

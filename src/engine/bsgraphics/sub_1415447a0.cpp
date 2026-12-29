@@ -10,7 +10,7 @@ struct Struct_1415447a0_self {
 };
 static_assert(sizeof(Struct_1415447a0_self) == 0x10, "Struct_1415447a0_self layout");
 }
-extern "C" void sub_14158c470(void* a, void* b);
+extern "C" void BSImagespaceShader_SetVectorConstant(void* a, void* b);  // 14158c470
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
 extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
 extern "C" char DAT_143333fe0[];
@@ -30,7 +30,7 @@ extern "C" void sub_1415447a0(Struct_1415447a0_self* self /* src: GUESS (medium)
     vec[1] = y;
     vec[2] = 0.0f;
     // sub_141565090 is BSImagespaceShader::Render; sub_1410155b0 is BSGraphics::Renderer::SetRenderTarget.
-    sub_14158c470(self->unk08, vec);
+    BSImagespaceShader_SetVectorConstant(self->unk08, vec);
     long long stateRecord;  // src: GUESS (medium)
     if (index == -1)
         stateRecord = 0;

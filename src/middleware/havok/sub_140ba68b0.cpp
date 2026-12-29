@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" void sub_140ba6760(void* self);
+extern "C" void hkpSerializedTrack1nInfo_dtor(void* self);  // 140ba6760
 extern "C" char DAT_1419fa800[];
 extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
@@ -19,7 +19,7 @@ extern "C" void** sub_140ba68b0(hkpSerializedAgentNnEntry* self) {
     hkpEntity* bodyB = self->bodyB;
     if (bodyB)
         hkReferencedObject_RemoveReference((RefObj*)bodyB);
-    sub_140ba6760(&self->trackInfo);
+    hkpSerializedTrack1nInfo_dtor(&self->trackInfo);
     int capacityAndFlags = self->cpIdMgr.capacityAndFlags;
     self->cpIdMgr.size = 0;
     if (capacityAndFlags >= 0)

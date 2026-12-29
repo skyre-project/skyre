@@ -1,4 +1,4 @@
-// name: Actor::ClearRefCountedEntries  // src: GUESS (confidence: low) (releases refcounted entries at self+8, zeroes count at self+0x18, and is called from SaveGame/LoadGa)
+// name: BSScrapArray::~BSScrapArray  // src: GUESS (confidence: medium) (releases the BSPathingSolution of each 16 byte entry, frees the scrap block, destroys the array base)
 #include "types/MovementControllerAI.h"
 #include <intrin.h>
 

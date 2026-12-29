@@ -16,7 +16,7 @@ struct BSStr {
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" bool ContentMenu_GetMovieMember(void* a1, void* a2, void* a3);  // 1405702b0
 extern "C" long long ModManager_SaveLoadOrder(char a1);  // 1405b4af0
-extern "C" unsigned char sub_1405f6bc0(void* a1, unsigned int a2, void* a3);
+extern "C" unsigned char BNETRequester_CompleteRequest(void* a1, unsigned int a2, void* a3);  // 1405f6bc0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
@@ -157,7 +157,7 @@ void ModManager__DeleteAllModsConfirmCallback::Invoke(char confirmed /* src: GUE
         return;
 
     ScrapArray arr;
-    sub_1405f6bc0(g_pRequester, 7, &arr);
+    BNETRequester_CompleteRequest(g_pRequester, 7, &arr);
 
     Elem* base = arr.data;
     Elem* cur = base;

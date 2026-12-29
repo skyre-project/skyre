@@ -1,4 +1,4 @@
-// name: LoadLimitedForceMotor  // src: GUESS (confidence: high) (the members of hkpLimitedForceConstraintMotor; the three motor loaders call it first)
+// name: bhkLimitedForceConstraintMotor::LoadBinary  // src: GUESS (confidence: medium) (loads the force limits of the motor)
 // Reads what all motors with a limited force have in common.
 #include "havok_ni_stream.h"
 #include "types/hkpLimitedForceConstraintMotor.h"

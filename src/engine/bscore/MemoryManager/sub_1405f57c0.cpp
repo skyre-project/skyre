@@ -8,8 +8,8 @@
 struct Opaque_1405f57c0_queryArg;
 
 extern "C" void BNETRequester_QueueRequestResponse(void* p1, unsigned int p2, void* p3, unsigned int p4);  // 1405f6f50
-extern "C" void sub_1405f7250(void* a1, unsigned int a2, void* a3, void* a4, int a5);
-extern "C" void sub_1405fa6f0(int a1, void* a2, void* a3);
+extern "C" void BNETRequestList_AddWithValue(void* a1, unsigned int a2, void* a3, void* a4, int a5);  // 1405f7250
+extern "C" void BNETRequester_OnRequestDone_fa6f0(int a1, void* a2, void* a3);  // 1405fa6f0
 extern "C" long long BSPlatform_BSBethesdaPlatform_QueryAllProviders(void* a1, void* a2, unsigned int a3, void* a4);  // 141255bd0
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 
@@ -26,14 +26,14 @@ extern "C" unsigned long long sub_1405f57c0(Struct_1405f3c30* handle /* src: GUE
     // callback object: vtable pointer, handler slot, self-reference at slot 7
     void* callbackObj[8];  // src: GUESS (medium)
     callbackObj[0] = vtbl_1419000d8;
-    callbackObj[1] = reinterpret_cast<void*>(&sub_1405fa6f0);
+    callbackObj[1] = reinterpret_cast<void*>(&BNETRequester_OnRequestDone_fa6f0);
     callbackObj[7] = callbackObj;
 
     long long queryResult = BSPlatform_BSBethesdaPlatform_QueryAllProviders(g_pBSPlatform_BSBethesdaPlatform, queryArg, queryArgSize, callbackObj);  // src: GUESS (medium)
     if (queryResult == -1) {
         BNETRequester_QueueRequestResponse(handle, opId, nullptr, 2);
     } else {
-        sub_1405f7250(&handle->unk08, opId, nullptr, reinterpret_cast<void*>(queryResult), extra);
+        BNETRequestList_AddWithValue(&handle->unk08, opId, nullptr, reinterpret_cast<void*>(queryResult), extra);
     }
     return queryResult;
 }

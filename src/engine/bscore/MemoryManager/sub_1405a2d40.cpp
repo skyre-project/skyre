@@ -27,7 +27,7 @@ extern "C" void JPEGDecoder_DequantizeBlock(void* a1, void* a2);  // 1405a40d0
 extern "C" int DecodeJpegScan(void* a1);  // 1405a46b0
 extern "C" int ProcessJpegMarker(JPEGDecoder* a1, int a2);  // 1405a69a0
 extern "C" int ParseJpegSOSMarker(JPEGDecoder* a1);  // 1405a6ed0
-extern "C" long long sub_1405a7260(void* a1);
+extern "C" long long stbi_refill_buffer_a7260(void* a1);  // 1405a7260
 
 extern "C" const char* DAT_143211020;
 
@@ -103,7 +103,7 @@ extern "C" int sub_1405a2d40(JPEGDecoder* self /* src: GUESS (low) */) {
                             stream3->buffer = p + 1;
                             self->pendingMarker = v;
                         } else if (stream3->bufferPos != 0) {
-                            sub_1405a7260(stream3);
+                            stbi_refill_buffer_a7260(stream3);
                             unsigned char* cursor = (unsigned char*)stream3->buffer;  // src: GUESS (medium)
                             unsigned char v = *cursor;  // src: GUESS (medium)
                             stream3->buffer = cursor + 1;

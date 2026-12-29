@@ -4,10 +4,10 @@
 
 // Opaque_14073e510_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14073e510_self;
-extern "C" Struct_140772620* sub_14076f060(void* a1);
+extern "C" Struct_140772620* PoisonedWeapon_GetEventSource(void* a1);  // 14076f060
 extern "C" void* BSTEventSource_RemoveListener_73ed0(void* a1, Opaque_14073e510_self* a2);  // 140773ed0
 
 extern "C" void* sub_14073e510(Opaque_14073e510_self* self /* src: GUESS (low) */) {
-    Struct_140772620* intermediate = sub_14076f060(self);  // src: GUESS (low)
+    Struct_140772620* intermediate = PoisonedWeapon_GetEventSource(self);  // src: GUESS (low)
     return BSTEventSource_RemoveListener_73ed0(intermediate, self);
 }

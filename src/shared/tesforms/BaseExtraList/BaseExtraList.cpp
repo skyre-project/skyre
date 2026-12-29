@@ -341,9 +341,9 @@ bool BaseExtraList::GetExtraFlag(bool* outFlag /* src: GUESS (medium) */) {
     return extraData != 0;
 }
 
-// sub_140164c20  name: ExtraDataList::GetSeedIndex  // src: FO4_PDB (order: between 140164a90 and 140164c50; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 32, here 33)
+// sub_140164c20  name: ExtraDataList::GetInventoryChanges  // src: GUESS (confidence: medium) (returns the data of extra type 0x15; every caller uses it as InventoryChanges)
 // sub_140164c20 (SkyrimSE.exe 1.7.104.0): form-id field getter: lookup(id=0x15) -> ptr @+0x10, else 0
-void* BaseExtraList::GetInventoryOwnerRef() {
+void* BaseExtraList::GetInventoryChanges() {
     SKD_FN(140164c20);
     // Lookup of record id 0x15; the result's +0x10 field is returned.
     ExtraContainerChanges* entry = (ExtraContainerChanges*)this->GetExtraByType(0x15);  // src: GUESS (medium)
@@ -459,7 +459,7 @@ void* BaseExtraList::GetPoison() {
     return r;
 }
 
-// sub_14016e0c0  name: TESObjectREFR_GetSoundDialogueData  // src: GUESS (confidence: low) (looks up typed sub-entry 0x71 on form, post-processes it, both callers are sound/dialogue updaters)
+// sub_14016e0c0  name: ExtraDataList::GetExtraSayToTopicDialogueItem  // src: LE_MAP (matched by reading the code, confidence: high: returns the DialogueItem of extra 0x71 or null; the LE map function has the same body)
 // sub_14016e0c0: l = sub_14017e840(p1, 0x71); if non-null, sub_140186f90(l) (tail).
 void* BaseExtraList::sub_14016e0c0() {
     SKD_FN(14016e0c0);

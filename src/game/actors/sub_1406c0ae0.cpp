@@ -1,4 +1,4 @@
-// name: Actor_GetStaticArrayTable  // src: GUESS (confidence: low) (thread-safe local-static init of three array/allocator pairs, atexit dtor registered, returns &DAT_1)
+// name: ActorItemEquipped::GetEventSource  // src: GUESS (confidence: high) (static event source used by ActorItemEquipped::NotifyOfEquip; ActorItemEquippedToMiscStatHandler registers on it)
 // sub_1406c0ae0 -- thread-safe local-static getter for a 3-array record at 143242fd0 (three {array, allocator} pairs: sub_140ce0cb0 + sub_140ce0970,
 #include <intrin.h>
 #include "global_names.h"  // global names

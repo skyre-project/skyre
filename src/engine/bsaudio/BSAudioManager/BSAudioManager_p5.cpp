@@ -823,13 +823,13 @@ struct Opaque_140cca730_child;
 extern "C" void BSTHashMap_Clear_d2420(void* self);  // 140cd2420
 extern "C" void BSTHashMap_Clear_d24e0(void* self);  // 140cd24e0
 extern "C" void HashMapTable_Clear(void* self);  // 140cd25a0
-extern "C" void* sub_140cd4fa0(void* poolNode /* src: GUESS (low) */);
+extern "C" void* SoundMessageStack_Clear(void* poolNode /* src: GUESS (low) */);  // 140cd4fa0
 struct BSStringPool__Entry;
 extern "C" void ShutdownBSAudioCreator_Thunk();  // 140cd6840
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void ClearCircularList_d2320(void* self);  // 140cd2320
-extern "C" void sub_140cd1a50(char* self, void* fn, bool flag);
+extern "C" void BSTHashMap_Clear(char* self, void* fn, bool flag);  // 140cd1a50
 extern "C" void EmptyFunction_d34f0(void*, void*);  // 140cd34f0
 namespace {
 struct TagScope_140cca730 {
@@ -1275,9 +1275,9 @@ done:
     return found;  // src: GUESS (low)
 }
 
-// sub_140ccc670  name: BSAudioManager::PostMessage_0x1A  // src: GUESS (confidence: low) (thin wrapper forwarding fixed message id 0x1a to ComposeMessage with a null out-pointer)
+// sub_140ccc670  name: BSAudioManager::ReleaseSound  // src: GUESS (confidence: medium) (queues message 0x1A, which marks the sound finished; sent when a BSSoundHandle gives up its id)
 // sub_140ccc670 -- thin wrapper: sub_140ccd1a0(a, 0x1a, b, 0, 0, &local=0, DAT_14331c458).
-void BSAudioManager::PostMessage_0x1A(unsigned payload /* src: GUESS (low) */) {
+void BSAudioManager::ReleaseSound(unsigned payload /* src: GUESS (low) */) {
     SKD_FN(140ccc670);
     Opaque_140ccc670_outPtr* outPtr /* src: GUESS (low) */ = 0;
     try {
@@ -2349,19 +2349,19 @@ void BSAudioManager::Shutdown_140cca730() {
         } while (count);
         Struct_140cd50a0* poolA = (Struct_140cd50a0*)table->freeMessages;  // src: GUESS (low)
         if (poolA) {
-            sub_140cd4fa0(poolA);
+            SoundMessageStack_Clear(poolA);
             rel(poolA, 0x18);
         }
         Struct_140cd50a0* poolB = (Struct_140cd50a0*)table->processedMessages;  // src: GUESS (low)
         if (poolB) {
-            sub_140cd4fa0(poolB);
+            SoundMessageStack_Clear(poolB);
             rel(poolB, 0x18);
         }
         BSFixedString_Release(&table->initSettings.missingAssetSoundFile.data);
         BSFixedString_Release(&table->initSettings);
         ClearCircularList_d2320(&table->audioCache);
         HashMapTable_Clear((char*)SCATTER_BODY(&table->objectOutputOverrides));
-        sub_140cd1a50((char*)SCATTER_BODY(&table->movingSounds), (void*)EmptyFunction_d34f0, true);
+        BSTHashMap_Clear((char*)SCATTER_BODY(&table->movingSounds), (void*)EmptyFunction_d34f0, true);
         BSTHashMap_Clear_d24e0((char*)SCATTER_BODY(&table->stateMap));
         BSTHashMap_Clear_d2420((char*)SCATTER_BODY(&table->activeSounds));
         rel(table, 0x190);

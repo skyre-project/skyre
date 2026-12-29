@@ -1,4 +1,4 @@
-// name: NiPoint3Array::Allocate  // src: GUESS (confidence: low) (allocates count*12 bytes NiPoint3 size, stores pointer in *self, returns self; called from Moon/Sun )
+// name: NiGeometryData::AllocateVertices  // src: GUESS (confidence: medium) (aligned block of count * 12 bytes; stands before AllocateColors, callers allocate vertices, colours, textures)
 // sub_140efb480 -- allocate n*12 bytes from the memory manager (align arg=a3, aligned=1); store ptr at *self; return self.
 #include "types/MemoryManager.h"
 

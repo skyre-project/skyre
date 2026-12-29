@@ -1,4 +1,4 @@
-// name: BSLightingShader::DrainPendingList  // src: GUESS (confidence: low) (pops list at owner+0x10 under spinlock, inserts nodes into scatter table, restores TLS tag)
+// name: BSShaderPackageManager::FlushPendingShaders  // src: GUESS (confidence: medium) (global is the BSShaderPackageManager; under its lock handles queued pixel shader removals, then inserts loaded ones)
 // Drains the list at owner+0x10 under spinlock owner+4, with a TLS tag scope (0x1C) saved and restored.
 #include "types/Struct_141562af0.h"
 #include <windows.h>
@@ -20,7 +20,7 @@ extern "C" int ReturnZero_104c0(void*, void*);  // 1410104c0
 extern "C" void EmptyFunction_104e0(void*, void*, int);  // 1410104e0
 extern "C" void sub_141563070(void*, void*, void*);
 extern "C" bool BSTScatterTable_InsertUnique_KeyAtValue(void*, void*, void*, void*);  // 141563360
-extern "C" long long sub_141010250(void*, void*);
+extern "C" long long BSGraphics_Renderer_DestroyPixelShader(void*, void*);  // 141010250
 
 namespace {
 struct TagScope {
@@ -57,7 +57,7 @@ extern "C" unsigned int sub_141562bf0(Struct_141562af0* owner /* src: GUESS (low
         int key = *node;  // src: GUESS (low)
         // insert into the scatter table; free the node if insertion was rejected
         if (!BSTScatterTable_InsertUnique_KeyAtValue(((Struct_141562bf0_unk28*)owner->unk28)->unk08, &key, outPair, &outFlag))
-            sub_141010250(BSGraphics_gRenderer, node);
+            BSGraphics_Renderer_DestroyPixelShader(BSGraphics_gRenderer, node);
     }
     owner->unk08 = listHead;
     // release the owner lock

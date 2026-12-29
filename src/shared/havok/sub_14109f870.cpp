@@ -31,10 +31,10 @@ struct Struct_14109f870_outBlock {
 };
 static_assert(sizeof(Struct_14109f870_outBlock) == 0x18, "Struct_14109f870_outBlock layout");
 }
-extern "C" long long sub_141090fa0(bhkRefObject* self, void* out);
+extern "C" long long bhkUnaryAction_CopyCinfo(bhkRefObject* self, void* out);  // 141090fa0
 
 extern "C" void* sub_14109f870(bhkRefObject* self /* src: GUESS (high) */, Struct_141093370* out /* src: GUESS (medium) */) {
-    sub_141090fa0(self, out);
+    bhkUnaryAction_CopyCinfo(self, out);
     Struct_141093370* outBlock = out;  // src: GUESS (medium) byte view of the output block
     Struct_14109f870_refObj* refObj = (Struct_14109f870_refObj*)self->referencedObject;  // src: GUESS (medium) referenced havok object
     float value = 0.0f;  // src: GUESS (low)

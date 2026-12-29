@@ -1,4 +1,4 @@
-// name: DispatchSlotByType  // src: GUESS (confidence: low) (switches on byte at a1+8, forwards to one of two handlers with float a3)
+// name: BSFaceGenMorph::Apply  // src: GUESS (confidence: high) (chooses by morph type between difference and statistical morph and applies it to the shape with a scale)
 // sub_140436ff0: dispatches on byte at a1 + 8 to sub_140437050 (0) or sub_140437990 (1)
 #include "types/NiObject.h"
 #include "types/Struct_140437020.h"

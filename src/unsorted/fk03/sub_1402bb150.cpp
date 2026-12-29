@@ -1,4 +1,4 @@
-// name: TESObjectCELL::SetPersistentFlag  // src: GUESS (confidence: low) (toggles bit 0x400 at +0x10; its caller is GetOrCreatePersistentCell, so self is probably a cell)
+// name: TESObjectCELL::SetPersistentCell  // src: GUESS (confidence: high) (sets form flag 0x400 on the new cell that TESWorldSpace::CreatePersistentCell makes)
 // Sets or clears bit 10 (0x400) of the 32-bit flags at +0x10.
 #include "types/TESObjectCELL.h"
 #include <stdint.h>

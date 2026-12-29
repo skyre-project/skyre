@@ -571,11 +571,11 @@ extern "C" void SceneGraph_RestoreDefaultNearDistance(char* a);  // 1406656e0
 extern "C" void SceneGraph_RestoreDefaultFarDistance(char* a);  // 140665710
 struct MenuControls;
 struct MenuEventHandler;
-extern "C" void sub_14093b930(void** a1);
+extern "C" void BSTArray_GFxValue_BSTArrayHeapAllocator_dtor(void** a1);  // 14093b930
 extern "C" void sub_140993140(void* a1);
-extern "C" void sub_140995b10(void** a1);
+extern "C" void BSTArray_MapMarker_BSTArrayHeapAllocator_dtor(void** a1);  // 140995b10
 extern "C" void MapCamera_dtor_966a0(void* p);  // 1409966a0
-extern "C" void sub_14099a280();
+extern "C" void MapMarker_DeletePlayerMarker();  // 14099a280
 extern "C" void sub_1409a0360(Opaque_1409a0360_menu* a1);
 extern "C" bool BSSoundHandle_FadeOutAndRelease(int* p, unsigned short v);  // 140cc9ee0
 extern "C" void BSSoundCategoryHandle_UnPause(void** a1, unsigned short a2);  // 140cd4940
@@ -602,12 +602,12 @@ struct Sub60 {
 
 struct Sub30470 {
     void* p;
-    __forceinline ~Sub30470() { sub_140995b10(&p); }
+    __forceinline ~Sub30470() { BSTArray_MapMarker_BSTArrayHeapAllocator_dtor(&p); }
 };
 
 struct Sub30488 {
     void* p;
-    __forceinline ~Sub30488() { sub_14093b930(&p); }
+    __forceinline ~Sub30488() { BSTArray_GFxValue_BSTArrayHeapAllocator_dtor(&p); }
 };
 
 struct Sub304A0 {
@@ -714,7 +714,7 @@ struct MapMenuLayout : BaseIMenu, BaseEventSink, BaseCameraCallbacks {
             g_tes->worldSpace = nullptr;
         }
         if (*(char*)(self + 0x30590) != 0) {
-            sub_14099a280();
+            MapMarker_DeletePlayerMarker();
         }
 
         BSTEventSource_UnregisterSink(UI_pInstance + 8, self + 0x30);
@@ -827,14 +827,14 @@ extern "C" __int64 MapCamera_TransitionToTarget(char* a1, __int64 a2, float a3);
 extern "C" MapLookHandler* MapMenu_SetRenderLocalMap(MapMenu* self, char enabled);  // 14099e640
 extern "C" char MapMenu_ShowCurrentLocation(char* a1);  // 14099ec70
 extern "C" char MapMenu_ToggleMap(MapMenu* a1);  // 14099ed20
-extern "C" void* sub_1409a0020(unsigned char a1);
+extern "C" void* WorldCameraMode_ReturnAllToNormal(unsigned char a1);  // 1409a0020
 extern "C" long long JournalMenu_ToggleOpenJournal(unsigned char a1);  // 1409acff0
 extern "C" bool GFxValue_ObjectInterface_HasMember(char** a1, char* a2, const char* a3, bool a4);  // 140cf5ef0
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" float GetAspectRatioAdjustedValue_703b0(void* a1);  // 1411703b0
 extern "C" float GetAspectRatioAdjustedValue_70400(void* a1);  // 141170400
 extern "C" int Menu_CenterCursorAndHide(char* a1);  // 14117a120
-extern "C" int sub_14117a210(char* a1, float a2, float a3, float a4, float a5);
+extern "C" int MenuCursor_SetCursorBounds(char* a1, float a2, float a3, float a4, float a5);  // 14117a210
 extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider* prov, void* unused);  // 14117a9d0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
@@ -991,11 +991,11 @@ struct IAllocatorFunctor;
 extern "C" bool MapMarkerData_GetTravelLoc(char* a);  // 140190b40
 extern "C" char* SkipIDTagPrefix(char** p);  // 14020d100
 extern "C" void BSTArray_GFxValue_Resize(void* a1, unsigned a2);  // 14093ce70
-extern "C" char* sub_140999200(char* a1, unsigned* a2, int a3, int a4, char* a5);
+extern "C" char* MapMarker_ctor(char* a1, unsigned* a2, int a3, int a4, char* a5);  // 140999200
 extern "C" void MapMenu_AddMarkersWithoutDuplicates(void* a1, char* a2, int a3);  // 140999330
 extern "C" void sub_140999990(void* a1, void* a2);
-extern "C" int* sub_140999c60(int* a1, long long* a2);
-extern "C" unsigned sub_14099a3b0(char* a1);
+extern "C" int* MapMarker_UpdatePlayerSetMarker(int* a1, long long* a2);  // 140999c60
+extern "C" unsigned MapMenuMarker_GetFrame(char* a1);  // 14099a3b0
 extern "C" char* sub_14099a4d0(char* a);
 extern "C" unsigned sub_14099f280(void* a1, void* a2);
 struct IAllocatorFunctor_14099d2d0;
@@ -1237,7 +1237,7 @@ void MapMenu::AdvanceMovie(float interval /* src: GUESS (high) */, unsigned curr
         bool ok = MapCamera_GetPlayerMapPosition((char*)&this->camera, (float*)&this->playerMarkerPosition, firstChild);  // src: GUESS (medium)
         this->hasPlayerMapPosition = ok;
         if (!ok) {
-            sub_14099a280();
+            MapMarker_DeletePlayerMarker();
         }
 
         PointCopy pos = this->playerMarkerPosition;  // src: GUESS (medium)
@@ -1376,7 +1376,7 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
             float v13b = GetAspectRatioAdjustedValue_703b0(scaleform);
             float heightLeft = (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_34 - adjustedTop;
             float widthLeft = (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_33 - v13b;
-            sub_14117a210(g_UIManager_ctor_pMenuCursorState, v13b, adjustedTop, widthLeft, heightLeft);
+            MenuCursor_SetCursorBounds(g_UIManager_ctor_pMenuCursorState, v13b, adjustedTop, widthLeft, heightLeft);
             g_tes->ShowCellNode(0, 0, 0);
             ((Struct_14099c180_unk08*)(((Struct_14099c180_entry*)g_ScreenSplatter_Init_pScreenSplatter)->unk08))->unkF4 |= 1u;
             NiNode* grassRoot = (NiNode*)((Struct_14099c180_DAT_1421a05f8*)BGSGrassManager_pInstance)->unk68;
@@ -1439,7 +1439,7 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
             BSFadeNode_bFadeEnabled = 1;
             BSFadeNode_bDrawFadingEnabled = 1;
             BSFadeNode_iFadeEnableCounter = 0;
-            sub_14117a210(g_UIManager_ctor_pMenuCursorState, 0.0f, 0.0f, (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_33, (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_34);
+            MenuCursor_SetCursorBounds(g_UIManager_ctor_pMenuCursorState, 0.0f, 0.0f, (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_33, (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_34);
             BSShaderAccumulator_bSimpleWaterMode = 0;
             (g_tes)->forceUpdateMultiBoundExterior = 0;
             BSShaderManager_SetInterior((g_tes)->interiorCell != nullptr);
@@ -1474,7 +1474,7 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                     cms.f42 = 1;
                     cms.f3c = this->mapMarker;
                     PlayerCharacter_RequestPositionPlayer((char*)g_pPlayer, (char*)&cms);
-                    sub_1409a0020(1);
+                    WorldCameraMode_ReturnAllToNormal(1);
                     MapMenu_bPrevLocalMap = this->localMapMenu.unk303FC;
                 }
             }
@@ -1786,11 +1786,11 @@ void MapMenu::RefreshMapMarkers() {
     if (idx != 0xFFFFFFFF) {
         Opaque_14099d2d0_elem* elem = (Opaque_14099d2d0_elem*)(arr1->unk00)[(uint64_t)idx].unk00;
         unsigned tmp = intArg;
-        sub_140999200((char*)elem, &tmp, 2, 0, strArg);
+        MapMarker_ctor((char*)elem, &tmp, 2, 0, strArg);
     }
 
     int handleTmp;
-    int* hPtr = sub_140999c60(&handleTmp, (long long*)arr1);
+    int* hPtr = MapMarker_UpdatePlayerSetMarker(&handleTmp, (long long*)arr1);
     RefGuard ref;
     Struct_14099d2d0_outObj* outObj = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)hPtr, (char**)&outObj);
@@ -1836,7 +1836,7 @@ void MapMenu::RefreshMapMarkers() {
                 (*(void**)&gfxValue->Value) = trimmedName;
 
                 char* base2 = (char*)arr2->unk00;
-                double dval = (double)(int)sub_14099a3b0((char*)item);
+                double dval = (double)(int)MapMenuMarker_GetFrame((char*)item);
                 GFxValue* levelSlot = (GFxValue*)(base2 + (uint64_t)(baseIdx + 1) * 0x18);
                 if ((levelSlot->Type >> 6) & 1) {
                     GFxValue_ObjectInterface_ObjectRelease(levelSlot->pObjectInterface, (char*)levelSlot, (int*)(*(void**)&levelSlot->Value));

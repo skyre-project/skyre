@@ -1,4 +1,4 @@
-// name: ReleaseGlobalObjects  // src: GUESS (confidence: low) (clears two globals and releases each non-null pointer via sub_14105e6a0; looks like shutdown cleanup)
+// name: DecalCaster::DestroyInstances  // src: GUESS (confidence: high) (deletes the large and the small DecalCaster instance and clears both pointers)
 #include "types/bhkCharacterPointCollector.h"
 #include "global_names.h"  // global names
 extern "C" void sub_14105e6a0(bhkCharacterPointCollector* p, int flag);

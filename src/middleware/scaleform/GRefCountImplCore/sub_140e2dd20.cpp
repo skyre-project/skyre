@@ -1,4 +1,4 @@
-// name: GFxFontPackParams_GlyphPacker::PackGlyphRects  // src: GUESS (confidence: low) (packs the glyph rectangles into texture pages and writes each one's page and place)
+// name: GFxFontGlyphPacker::packGlyphRects  // src: GUESS (confidence: high) (adds glyph rectangles of an index range to the rect packer, packs, stores texture and position)
 // sub_140e2dd20: bins 0x30-byte rectangle items into pages via sub_140e848d0 and updates item bounds.
 #include "types/Struct_140e2ce70.h"
 #include <math.h>

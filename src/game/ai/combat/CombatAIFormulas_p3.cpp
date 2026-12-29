@@ -90,16 +90,16 @@ struct Struct_1408f1ef0_tlsBase {
 };
 }
 extern "C" char DAT_14369a278[];
-extern "C" void BSFixedString_Release(void* self);
-extern "C" char* BSTArrayBase_ctor(char* self);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
-extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
-extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, int);
-extern "C" char BSTArrayBase_InitialReserve(void*, void*** obj, unsigned int n, unsigned int a);
-extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);
-extern "C" void AnimationSystemUtils_UtilsClipData_dtor(void*);
-extern "C" char sub_140547910(void*, void*, unsigned, void*);
-extern "C" float AnimationSystemUtils_GetAnimationEndTime(void*);
+extern "C" void BSFixedString_Release(void* self);  // 140eb1100
+extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
+extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
+extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, int);  // 140ce0a20
+extern "C" char BSTArrayBase_InitialReserve(void*, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
+extern "C" void AnimationSystemUtils_UtilsClipData_dtor(void*);  // 140547760
+extern "C" char AnimationSystemUtils_GetClipInfoFromEvent_47910(void*, void*, unsigned, void*);  // 140547910
+extern "C" float AnimationSystemUtils_GetAnimationEndTime(void*);  // 140548290
 extern "C" extern "C" long long AnimationSystemUtils_GetAnimationDataAtTime(void*, float, float*, void*);  // 140547cf0
 extern "C" extern char vtbl_1417efb40[];
 extern "C" extern char vtbl_1417e1408[];
@@ -137,13 +137,13 @@ struct ScrapArr {
 };
 }
 extern "C" char* DAT_1431df300;
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(int* guard);
-extern "C" void crt_Init_thread_header(int* guard);
-extern "C" float CombatAIFormulas_Interpolate_ByFactor(float a, float b, float c);
-extern "C" char* MersenneTwister_ctor(char* a);
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);
-extern "C" void AtExit_SharedRandomGenerator(void);
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
+extern "C" float CombatAIFormulas_Interpolate_ByFactor(float a, float b, float c);  // 1408f1b70
+extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
+extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
+extern "C" void AtExit_SharedRandomGenerator(void);  // 14173f640
 extern "C" char DAT_14219e810[];
 extern "C" int DAT_14219f1dc;
 extern "C" float DAT_1420a1df8;

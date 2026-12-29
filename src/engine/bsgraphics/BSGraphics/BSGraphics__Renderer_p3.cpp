@@ -70,11 +70,11 @@ struct Struct_141009d30_self {
 };
 static_assert(sizeof(Struct_141009d30_self) == 0xA78, "Struct_141009d30_self layout");
 }
-extern "C" void BSGraphics_Renderer_ResetWindow(RendererContext* self, unsigned int flag);
-extern "C" void BSGraphics_Renderer_WindowSizeChanged(void* self, unsigned int flag);
-extern "C" void BSGraphics_State_ResetCachedState(void* lock);
-extern "C" long long sub_141015400(void* cfg, void* args);
-extern "C" void BSShaderManager_SetFlatAmbientColor(void* lock);
+extern "C" void BSGraphics_Renderer_ResetWindow(RendererContext* self, unsigned int flag);  // 1410097f0
+extern "C" void BSGraphics_Renderer_WindowSizeChanged(void* self, unsigned int flag);  // 141009360
+extern "C" void BSGraphics_State_ResetCachedState(void* lock);  // 1410149f0
+extern "C" long long BSGraphics_RenderTargetManager_SetFrameBufferProperties(void* cfg, void* args);  // 141015400
+extern "C" void BSShaderManager_SetFlatAmbientColor(void* lock);  // 14101e360
 extern "C" char DAT_1420cfbf0;
 extern "C" char DAT_143336400;
 extern "C" char DAT_1433363a0[];
@@ -172,7 +172,7 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140cde250
 namespace {
 #pragma pack(push, 1)
@@ -220,7 +220,7 @@ struct TagScope_14100dcc0 {
     ~TagScope_14100dcc0() { *slot = old; }
 };
 }
-extern "C" unsigned int LoadDDSFromStream(void* obj, NiBinaryStream* a2, void* out, void* buf, unsigned int x, int y);
+extern "C" unsigned int LoadDDSFromStream(void* obj, NiBinaryStream* a2, void* out, void* buf, unsigned int x, int y);  // 14101ee90
 namespace {
 // Struct_14100f7e0_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14100f7e0_self_h {
@@ -308,7 +308,7 @@ long long BSGraphics__Renderer::Begin(unsigned int slot /* src: GUESS (medium) *
     if (!hostRect.right)
         right = g_BSGraphics_Renderer_Init_07b70_int_33;
     properties.width = right;
-    return sub_141015400(BSGraphics_gRenderTargetManager, &properties);
+    return BSGraphics_RenderTargetManager_SetFrameBufferProperties(BSGraphics_gRenderTargetManager, &properties);
 }
 
 // sub_14100ad40  name: BSGraphics::Renderer::CreateCubeMapRenderTargetSlot  // src: GUESS (confidence: medium) (called by CreateCubeMapRenderTarget; builds a texture descriptor, then six per-face views and a cube)

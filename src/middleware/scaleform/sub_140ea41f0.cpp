@@ -39,7 +39,7 @@ extern "C" char DAT_143276910[];
 extern "C" unsigned char DAT_14327f7f0;
 
 extern "C" void sub_140ea45e0(char* p);
-extern "C" void sub_140ea4520(char* p);
+extern "C" void scePad_SendStartReports(char* p);  // 140ea4520
 
 extern "C" int sub_140ea41f0(int a1, int* out /* src: GUESS (medium) */) {
     int unk0C = 4;
@@ -90,20 +90,20 @@ extern "C" int sub_140ea41f0(int a1, int* out /* src: GUESS (medium) */) {
         } else if (unk0C == 2) {
             b->unk23B0 = 0x40;
             b->unk23B2 = 0;
-            sub_140ea4520((char*)b);
+            scePad_SendStartReports((char*)b);
             return 0;
         } else if (unk0C == 3) {
             b->unk23B0 = 0x4000;
             b->unk23B2 = 0;
-            sub_140ea4520((char*)b);
+            scePad_SendStartReports((char*)b);
             return 0;
         } else if (unk0C == 4) {
             b->unk23B0 = 0x20;
             b->unk23B2 = 0x20;
-            sub_140ea4520((char*)b);
+            scePad_SendStartReports((char*)b);
             return 0;
         }
     }
-    sub_140ea4520((char*)b);
+    scePad_SendStartReports((char*)b);
     return 0;
 }

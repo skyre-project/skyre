@@ -127,7 +127,7 @@ struct Struct_1408354c0_ptr2 {
 static_assert(sizeof(Struct_1408354c0_ptr2) == 0xCC, "Struct_1408354c0_ptr2 layout");
 }
 extern "C" void* BSTPointerHashMap_FindOrInsert(void* a1, CombatBlackboardKey* a2, void* a3);  // 14084a5b0
-extern "C" float sub_1408f2700(int a1);
+extern "C" float CombatAIFormulas_CalcRestoreRestrictTime(int a1);  // 1408f2700
 namespace {
 
 struct HandleEntry {
@@ -286,7 +286,7 @@ void CombatMagicCasterRestore::NotifyStopCast(CombatController* combatController
 }
 
 // sub_140639f00 is also given the element size and a flag; its body does not read them
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* stream, const void* src, unsigned int size, unsigned int elementSize, int flag);
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* stream, const void* src, unsigned int size, unsigned int elementSize, int flag);  // 140639f00
 
 // body: MUDCRAB (unmapped/support/Obj8353d0.cpp)
 // sub_1408353d0  name: CombatMagicCasterRestore::SaveGame  // src: COMMONLIB (vtable slot 0x3: void SaveGame(BGSSaveGameBuffer* a_buf) override)
@@ -435,7 +435,7 @@ void CombatMagicCasterRestore::CheckTotalMagnitude(CombatController* controller 
             char* avOwner = (char*)((Struct_1408354c0_ptr2_2*)ptr2)->unkB8;
             float cur = (*(float (**)(char*, unsigned int))(*(char**)avOwner + 0x18))(avOwner, self->unk28);
             if (magnitude + self->unk24 > cur * mult) {
-                float val = sub_1408f2700(self->unk28);
+                float val = CombatAIFormulas_CalcRestoreRestrictTime(self->unk28);
                 EventPair pair;
                 pair.a = AITimer_fTimer;
                 pair.b = val;

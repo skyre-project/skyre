@@ -200,7 +200,7 @@ struct Pk {
 extern "C" void CombatState_DoInitialUpdate(void* p);  // 140855b90
 extern "C" void CombatInventory_Init(void* p);  // 140823ef0
 extern "C" int CombatGroup_GetTargetDetectionLevel(void* p, char* q);  // 14081a600
-extern "C" void sub_1405651c0(HighProcessData* p, char** q, char** r, unsigned n);
+extern "C" void ScriptEventSourceHolder_SendCombatEvent(HighProcessData* p, char** q, char** r, unsigned n);  // 1405651c0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" unsigned char CombatDialogueManager_StartDialogue_16f90(void* param_1, CombatController* param_2, unsigned param_3, unsigned param_4, unsigned char param_5);  // 140816f90
 extern "C" void* DAT_1432543f0;
@@ -1565,7 +1565,7 @@ void CombatController::UpdateTrackedReferencePair() {
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(keyB, (char**)&smartB);
             countB = refB->GetCombatState();
             sourceHolder = (HighProcessData*)ScriptEventSourceHolder::GetSingleton();
-            sub_1405651c0(sourceHolder, (char**)&smartB, (char**)&smartA, countB);
+            ScriptEventSourceHolder_SendCombatEvent(sourceHolder, (char**)&smartB, (char**)&smartA, countB);
             if (smartB) {
                 char* obj = (char*)&smartB->unk20;  // src: GUESS (medium)
                 if ((_InterlockedDecrement((volatile long*)&smartB->unk28) & 0x3ff) == 0)

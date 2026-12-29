@@ -72,11 +72,11 @@ extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140
 extern "C" void BSScript_ObjectTypeInfo_dtor(char* self);  // 141491e00
 extern "C" void* sub_141491fc0(void* a1, unsigned long long* a2, unsigned long long* a3, bool a4);
 extern "C" __int64 BSScript_ObjectTypeInfo_GetVariableHash(char* a1, char* a2, bool a3);  // 141492bd0
-extern "C" void sub_1414a1360(char* a1);
+extern "C" void BSTScatterTableBase_dtor_a1360(char* a1);  // 1414a1360
 extern "C" bool BSScript_Internal_ReadableStringTable_ReadString(CompiledScriptStringTable* strtab, void* store, void* out);  // 1414aaa10
 extern "C" unsigned char BSScript_StringAsType(long long* a1, void* a2, long long* a3);  // 1414ad1e0
 extern "C" char BSTScrapHashMap_InsertOrAssign(char* a1, unsigned long long* a2, volatile long** a3, void* a4);  // 1414ae080
-extern "C" void sub_1414af1d0(char* a1);
+extern "C" void BSScript_Internal_ReadableTypeTable_ReleaseType(char* a1);  // 1414af1d0
 extern "C" void operator_delete_sized(__int64 aw1, unsigned int size);  // 1415a743c
 
 extern "C" MemoryManager DAT_14369a810;
@@ -142,7 +142,7 @@ struct VarIdxMap {
         entries = nullptr;
     }
     __forceinline ~VarIdxMap() {
-        sub_1414a1360((char*)this);
+        BSTScatterTableBase_dtor_a1360((char*)this);
     }
 };
 
@@ -206,7 +206,7 @@ struct EntryPtr {
             _InterlockedIncrement(&p->refCount);
     }
     __forceinline ~EntryPtr() {
-        sub_1414af1d0((char*)p);
+        BSScript_Internal_ReadableTypeTable_ReleaseType((char*)p);
     }
 };
 

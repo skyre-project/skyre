@@ -72,7 +72,7 @@ __forceinline void relRef(void* obj /* src: GUESS (high) */) {
 }
 struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void sub_1415bfca0(void* dst, void* src);
+extern "C" void MarketplaceContentCollection_ctor(void* dst, void* src);  // 1415bfca0
 extern "C" bool MarketplaceContentCollection_TryActivateContent(void* self);  // 1415be1d0
 extern "C" void MarketplaceContentCollection_dtor_bfad0(char* self) noexcept;  // 1415bfad0
 extern "C" int crt_memmove_s_0c1d0(void* dest, size_t destSize, const void* src, size_t count);  // 14010c1d0
@@ -104,7 +104,7 @@ struct PtrVec {
 };
 extern "C" long long vector_void_ptr_Emplace_reallocate(PtrVec* v, void* where, unsigned long long* val);  // 14011a950
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned code, void* arg2, unsigned arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned code, void* arg2, unsigned arg3);  // 1415bb460
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn(void);
 namespace {
 struct Buf {
@@ -129,15 +129,15 @@ struct PtrVec_1405947e0 {
 };
 }
 extern "C" void* DAT_1431e0138;
-extern "C" long long* BSString_Assign_0d190(void* s, const char* str);
-extern "C" void* std_vector_std_string_Emplace_reallocate_0e5e0(void* a1, void* a2, void* a3);
-extern "C" void DestroyStringRange(void* first, void* last);
-extern "C" char* BSTArrayBase_ctor(void* a);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* a);
-extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
-extern "C" void BSTArrayHeapAllocator_dtor(void* a);
-extern "C" void BSFixedString_Release(void* a);
-extern "C" bool BSFixedString_EqualsNoCase(const void* a, const char* b);
+extern "C" long long* BSString_Assign_0d190(void* s, const char* str);  // 14010d190
+extern "C" void* std_vector_std_string_Emplace_reallocate_0e5e0(void* a1, void* a2, void* a3);  // 14010e5e0
+extern "C" void DestroyStringRange(void* first, void* last);  // 14010ea70
+extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
+extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
+extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
+extern "C" void BSFixedString_Release(void* a);  // 140eb1100
+extern "C" bool BSFixedString_EqualsNoCase(const void* a, const char* b);  // 140eb1280
 extern "C" unsigned int sub_141256500(void* a, void* b);
 extern "C" unsigned char sub_1412566d0(void* a, void* b);
 extern "C" unsigned char sub_1412566f0(void* a, void* b);
@@ -363,7 +363,7 @@ long long MarketplaceContentCollection::GetString(char* dst__p /* src: GUESS (me
             srcPtr = (char*)this->unk20;
         BSString_Set_0d710(&strData, srcPtr, 0);
     }
-    sub_1415bfca0(tmp.d, &strData);
+    MarketplaceContentCollection_ctor(tmp.d, &strData);
     if (MarketplaceContentCollection_TryActivateContent(tmp.d)) {
         srcStr = tmp.d;
         if (((Struct_1405902a0_d*)tmp.d)->unk18 >= 0x10u)
@@ -438,7 +438,7 @@ unsigned int MarketplaceContentCollection::CheckContentEntitlement() {
     tmp.n = 0;
     BSString_Set_0d710(&tmp, src, 0);
     ObjGuard guard;  // src: GUESS (medium)
-    sub_1415bfca0(guard.d, &tmp);
+    MarketplaceContentCollection_ctor(guard.d, &tmp);
     if (MarketplaceContentCollection_TryActivateContent(guard.d))  // predicate on the temp object (TryActivateContent)
         ret = guard.d[0x8B];
     return (unsigned int)(unsigned char)(ret);
@@ -456,7 +456,7 @@ void MarketplaceContentCollection::DispatchContentEvent(char flag /* src: GUESS 
     nameVec.data = 0;
     *(unsigned*)&nameVec.pad = 0;
     BSString_Set_0d710(&nameVec, name, 0);
-    sub_1415bfca0(guard.d, &nameVec);
+    MarketplaceContentCollection_ctor(guard.d, &nameVec);
     // sub_1415be1d0 is MarketplaceContentCollection::TryActivateContent
     if (MarketplaceContentCollection_TryActivateContent(guard.d)) {
         // flag is stored into the guard buffer before it is emitted
@@ -467,7 +467,7 @@ void MarketplaceContentCollection::DispatchContentEvent(char flag /* src: GUESS 
         Opaque_140590930_guardData* guardData = (Opaque_140590930_guardData*)guard.d;  // src: GUESS (low)
         vector_void_ptr_Emplace_reallocate(&nameVec, 0, (unsigned long long*)&guardData);
         // sub_1415bb460 is BSPlatform::DispatchListenerEvent
-        sub_1415bb460(0x3b, &nameVec, 0);
+        BSPlatform_DispatchListenerEvent(0x3b, &nameVec, 0);
         void* buf = nameVec.data;  // src: GUESS (low)
         if (nameVec.data) {
             u64 count = ((char*)nameVec.end - (char*)nameVec.data) >> 3;  // src: GUESS (low)
@@ -560,10 +560,10 @@ void MarketplaceContentCollection::EnumerateContentNames() {
         }
         outerVec.push_back(&strVec);
         // BSPlatform::DispatchListenerEvent(0x24, list, 0)
-        ((void (*)(unsigned int code, void* arg2, unsigned int arg3))sub_1415bb460)(0x24, &outerVec, 0);
+        ((void (*)(unsigned int code, void* arg2, unsigned int arg3))BSPlatform_DispatchListenerEvent)(0x24, &outerVec, 0);
     } else {
         // BSPlatform::DispatchListenerEvent(0x24, list, -8): error path
-        ((void (*)(unsigned int code, void* arg2, unsigned int arg3))sub_1415bb460)(0x24, &outerVec, 0xFFFFFFF8u);
+        ((void (*)(unsigned int code, void* arg2, unsigned int arg3))BSPlatform_DispatchListenerEvent)(0x24, &outerVec, 0xFFFFFFF8u);
     }
 }
 
@@ -588,5 +588,5 @@ void MarketplaceContentCollection::CheckFreeDiskSpace() {
         *(unsigned long long*)g.v.e = freeBytes;
         g.v.e += 8;
     }
-    ((void (*)(unsigned int code, void* arg2, unsigned int arg3))sub_1415bb460)(0x41, &g.v, 0);
+    ((void (*)(unsigned int code, void* arg2, unsigned int arg3))BSPlatform_DispatchListenerEvent)(0x41, &g.v, 0);
 }

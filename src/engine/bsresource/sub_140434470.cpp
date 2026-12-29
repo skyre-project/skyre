@@ -77,7 +77,7 @@ static_assert(sizeof(Struct_140434470_obj) == 0x60, "Struct_140434470_obj layout
 struct X;
 extern "C" void sub_140427c60(void* a);
 extern "C" void BSFaceGenDB_TRI_TriData_dtor(void* self);  // 1404282c0
-extern "C" void sub_14042ee60(void* base, void* val, unsigned int param3);
+extern "C" void BSResource_EntryQueue_Push_2ee60(void* base, void* val, unsigned int param3);  // 14042ee60
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" bool BSFaceGenDB_TRI_DBTraits_IsReleasable(void* a, void* b);  // 140427c80
 extern "C" char DAT_1420b06a4[];
@@ -184,7 +184,7 @@ extern "C" char sub_140434470(Struct_140434470_self* self /* src: GUESS (medium)
             }
         } else {
         LABEL_34:
-            sub_14042ee60((char*)((long long)obj + 0x128), entry, (unsigned int)slotIndex + 1);
+            BSResource_EntryQueue_Push_2ee60((char*)((long long)obj + 0x128), entry, (unsigned int)slotIndex + 1);
         }
     }
 }

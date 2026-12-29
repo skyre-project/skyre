@@ -206,7 +206,7 @@ extern "C" int BSModelDB_Demand_c92c0(char* modelDb, char** outOwner, long long 
 extern "C" int BSFixedString_length(void* p);  // 140eb1380
 extern "C" unsigned int TES_GetLODMult(void* p);  // 1401aa120
 extern "C" void* BSAutoQueuedResourceCollection_arrow_b3120(void* p);  // 1401b3120
-extern "C" void sub_1401d1790(void* obj, void* data, unsigned int* rec);
+extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void* obj, void* data, unsigned int* rec);  // 1401d1790
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
 // Struct_140261450_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -528,7 +528,7 @@ void BGSExplosion::QueueModelsImpl(void* queuedCollection /* src: GUESS (low) */
         if (ownerObject == nullptr) {
             subObjectRef = nullptr;
         }
-        sub_1401d1790(*collectionHandle, subObjectRef, local);
+        TESModelDB_TESQueuedHandles_AddRequest(*collectionHandle, subObjectRef, local);
     }
     Struct_140261490_lVar4* subObjectRef = (Struct_140261490_lVar4*)explosionView->unk30;
     if (subObjectRef != nullptr) {
@@ -541,7 +541,7 @@ void BGSExplosion::QueueModelsImpl(void* queuedCollection /* src: GUESS (low) */
         local[1] = 3;
         local[2] = 0x1010001;
         void** collectionHandle = (void**)BSAutoQueuedResourceCollection_arrow_b3120(queuedCollection);
-        sub_1401d1790(*collectionHandle, &lVar4b->unk40, local);
+        TESModelDB_TESQueuedHandles_AddRequest(*collectionHandle, &lVar4b->unk40, local);
     }
 }
 
@@ -592,9 +592,9 @@ long long BGSExplosion::TestHavokLayer() {
     return result;
 }
 
-// sub_140261290  name: BGSExplosion::GetOuterRadius  // src: FO4_PDB (matched by hand, confidence: low: body, callers; BGSExplosion::GetOuterRadius: gives the radius of an explosion form, scaled to units unless a flag says that it is; the threat code compares distances with it)
+// sub_140261290  name: BGSExplosion::GetOuterRadius  // src: GUESS (confidence: high) (data.radius in units, feet converted unless flag bit 0 is set)
 // Returns *(float*)(this + 0xD0), multiplied by DAT_1420a87b0 when (*(this + 0xDC) & 1) == 0.
-float BGSExplosion::GetOuterRadius() {
+float BGSExplosion::GetOuterRadius_61290() {
     SKD_FN(140261290);
     float result = ((this->data.radius));
     if (((const char)(*(char*)&this->data.flags) & 1) == 0)

@@ -1,4 +1,4 @@
-// name: DispatchUIEvent  // src: GUESS (confidence: low) (builds a list from the payload, forwards code and list to a global hook; callers are UI input and na)
+// name: SendMarketplaceEvent  // src: GUESS (confidence: medium) (same event hook with one argument, such as code 3 and the sound UIMenuOK)
 // sub_1415c1cc0 -- dispatcher: builds a std::vector-like list from the (address-taken) 2nd arg via
 // sub_140116fe0(&vec, 0, &a2, a4), forwards (code, &vec) to the optional global hook DAT_14369ae98,
 // then destroys the vector (MSVC big-block aware deallocate: blocks >= 0x1000 bytes carry the

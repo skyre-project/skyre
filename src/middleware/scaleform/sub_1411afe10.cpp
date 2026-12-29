@@ -6,7 +6,7 @@
 extern "C" __int64 png_check_keyword(char* self, char* kw, void** out);  // 1411aba10
 extern "C" void png_free(char* self, void* p);  // 1411a6ee0
 extern "C" int CompressDataToChunks(char* self, char* text, unsigned long long len, int n, long long* out);  // 1411abf00
-extern "C" void sub_1411ad380(char* self, const char* name, unsigned int len);
+extern "C" void png_write_chunk_start(char* self, const char* name, unsigned int len);  // 1411ad380
 extern "C" void png_write_chunk_data_ad2e0(char* self, char* kw, __int64 len);  // 1411ad2e0
 extern "C" void sub_1411ad400(char* self, long long* p);
 extern "C" void png_write_chunk_end_ad330(char* self);  // 1411ad330
@@ -50,7 +50,7 @@ extern "C" void sub_1411afe10(char* self, char* kw, char* text, __int64 unusedAr
             do { ++index; } while (text[index]);
             png_free(self, v11);
             int clen = CompressDataToChunks(self, text, index, v9, &v12);
-            sub_1411ad380(self, "zTXt", keyLength + 2 + clen);
+            png_write_chunk_start(self, "zTXt", keyLength + 2 + clen);
             png_write_chunk_data_ad2e0(self, kw, keyLength + 1);
             v16 = v9;
             if (self) {

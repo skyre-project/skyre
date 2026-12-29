@@ -39,7 +39,7 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" void bnet_Log_BDK_User(long long a1, char* a2, ...);  // 14131a540
 extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
 extern "C" void bnet_ReportLog_bdk_user(void* a1, const char* a2, ...);  // 14131a580
-extern "C" void sub_1412fd760(unsigned int a1, unsigned long long a2, const char* a3);
+extern "C" void bnet_Library_AddEvent(unsigned int a1, unsigned long long a2, const char* a3);  // 1412fd760
 extern "C" void bnet_User_SessionRefresh_Start(char* a1, void* a2, long long a3);  // 141388810
 extern "C" void std_shared_ptr_dtor_8f770(void* a1);  // 14128f770
 
@@ -109,7 +109,7 @@ extern "C" void sub_141388310(Struct_141388310_a1* a1, SharedPair* a2, long long
                     bnet_ReportLog_bdk_user((void*)4, "User - SessionRefresh: Session refresh failed since session token has expired. Auto-refresh has been canceled");
                 }
             }
-            sub_1412fd760(4, 0x2000000030000ULL, "Session was expired before it could refresh");
+            bnet_Library_AddEvent(4, 0x2000000030000ULL, "Session was expired before it could refresh");
             return;
         }
         if (!a1->unk00 && a3 >= a1->unk68) {

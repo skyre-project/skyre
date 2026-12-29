@@ -21,7 +21,7 @@ struct Struct_1405f5c40_a1 {
 static_assert(sizeof(Struct_1405f5c40_a1) == 0x10, "Struct_1405f5c40_a1 layout");
 }
 extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
-extern "C" void sub_1405f72e0(char* a1, unsigned a2, void* a3, void* a4, const char* a5);
+extern "C" void BNETRequestList_AddWithText(char* a1, unsigned a2, void* a3, void* a4, const char* a5);  // 1405f72e0
 extern "C" long long BNETRequester_OnRequestDone_fa8a0(int a1, long long a2, long long a3);  // 1405fa8a0
 extern "C" long long BSPlatform_BSBethesdaPlatform_CallProvider_ReleaseId(char* a1, char* a2, char* a3);  // 1412568c0
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, void* b);  // 14125ac30
@@ -52,6 +52,6 @@ extern "C" unsigned long long sub_1405f5c40(Struct_1405f5c40_a1* self /* src: GU
     if (callProviderReleaseId == -1)
         BNETRequester_QueueRequestResponse((long long)self, a2, 0, 2);
     else
-        sub_1405f72e0((char*)&self->unk08, a2, 0, (void*)callProviderReleaseId, (const char*)a3);
+        BNETRequestList_AddWithText((char*)&self->unk08, a2, 0, (void*)callProviderReleaseId, (const char*)a3);
     return result;
 }

@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140bda050_table) == 0x22C, "Struct_140bda050_table l
 }
 
 extern "C" long long DAT_1432045f0;
-extern "C" void sub_140bc8620(void* table /* src: GUESS (medium) */, void* obj /* src: GUESS (medium) */, unsigned int gen /* src: GUESS (medium) */);
+extern "C" void BSResource_EntryQueue_Push_c8620(void* table /* src: GUESS (medium) */, void* obj /* src: GUESS (medium) */, unsigned int gen /* src: GUESS (medium) */);  // 140bc8620
 
 extern "C" void sub_140bda050(s64* slots /* src: GUESS (medium) */,
                               unsigned int firstIndex /* src: GUESS (medium) */,
@@ -51,7 +51,7 @@ extern "C" void sub_140bda050(s64* slots /* src: GUESS (medium) */,
                 }
             }
             if (!done) {
-                sub_140bc8620(&table->unk1F8, (void*)obj, table->unk228 + 1);
+                BSResource_EntryQueue_Push_c8620(&table->unk1F8, (void*)obj, table->unk228 + 1);
             }
         }
         slot += 4;

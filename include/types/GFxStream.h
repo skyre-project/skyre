@@ -43,7 +43,7 @@ struct GFxStream {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* BSScaleform_ReadNullTerminatedString(void* allocObj /* src: GUESS (medium) */); // sub_140d79430
-    SKD_METHOD bool BSScaleform_ReadStringFromBuffer(Struct_140cfe3d0* out /* src: GUESS (medium) */); // sub_140d795c0
+    SKD_METHOD bool ReadString(Struct_140cfe3d0* out /* src: GUESS (medium) */); // sub_140d795c0
 };
 
 static_assert(sizeof(GFxStream) == 0x70, "GFxStream layout");

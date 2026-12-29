@@ -397,7 +397,7 @@ extern "C" void NavMeshObstacleManager_OnDoorOpen(char* self, char* form);  // 1
 extern "C" void NavMeshObstacleManager_OnDoorClose(char* self, char* ref);  // 1404c9af0
 extern "C" void Actor_DoReset3D(char* actor, bool update);  // 140739a40
 extern "C" bool PlayerCharacter_IsSleepingorResting(char* a);  // 140741350
-extern "C" void sub_140741580(char* a);
+extern "C" void PlayerCharacter_InterruptSleep(char* a);  // 140741580
 extern "C" void AIProcess_SetIsAggressor(char* a1, char flag);  // 1406e9860
 extern "C" unsigned char Actor_IsInCombatantFaction(char* self);  // 1406c8d10
 extern "C" void* Actor_GetCrimeTrackingFaction(char* self);  // 14067ea40
@@ -405,7 +405,7 @@ extern "C" void Actor_SetPlayerResistingArrest(char* actor, char on, void* obj);
 extern "C" unsigned char CombatController_IsTarget(char* a, char* b);  // 1405610d0
 extern "C" unsigned long long AIProcess_EnterCombat(char* p1, char* p2, char* p3, long long p4);  // 1406f5520
 extern "C" void CombatController_SetInactive(Actor* self, char v);  // 140562740
-extern "C" char* sub_14071fe20(char* proc);
+extern "C" char* AIProcess_GetCurrentPackageSpell(char* proc);  // 14071fe20
 extern "C" void TESObjectREFR_Disable_Thunk(char* a);  // 140675510
 extern "C" void TESObjectREFR_MoveRefToNewSpace(char* p1, char* p2, char* p3);  // 1402f1e50
 extern "C" bool BGSOpenCloseForm_SetOpenState(char* self, char a, char b);  // 1401d9eb0
@@ -446,7 +446,7 @@ extern "C" void** BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(char* str);  // 140eb1100
 extern "C" void** BSAutoLock_BSSpinLock_ctor(char** guard, char* lock);  // 140199fa0
 extern "C" unsigned long long RagdollSystemUtils_SetPhysicsWorldFunctor_call(char* ctx, char* pobj);  // 140556020
-extern "C" long long sub_140555fd0(char* flag, char* pp);
+extern "C" long long RagdollSystemUtils_AddRagdollToWorldFunctor_operator(char* flag, char* pp);  // 140555fd0
 extern "C" void PlayerCharacter_Show1stPerson(char* self, unsigned char b);  // 140748d10
 extern "C" void Actor_ConfigureFlightActionCollision(char* a1, bool a2);  // 1406a4a10
 extern "C" char* TESObjectREFR_Get3D2(TESObjectREFR* ref);  // 1402ebce0
@@ -1116,7 +1116,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&otherHandle, &target);
         if (actor && target) {
             if (target == *(char**)TESObjectREFR_pPlayerRefr && PlayerCharacter_IsSleepingorResting((char*)g_pPlayer)) {
-                sub_140741580((char*)g_pPlayer);
+                PlayerCharacter_InterruptSleep((char*)g_pPlayer);
                 ProcessLists_pInstance->RemoveActorFromTempChangeList((Actor*)actor);
             }
             char flag = 0;
@@ -1139,10 +1139,10 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
                         CombatController_SetInactive(combatTarget, 0);
                 }
             }
-            if (actor->unk160 && sub_14071fe20(actor->unkF8)) {
+            if (actor->unk160 && AIProcess_GetCurrentPackageSpell(actor->unkF8)) {
                 MagicCaster* caster = (MagicCaster*)(((char* (*)(char*, int))VF((char*)actor, SlotOf(Actor, GetMagicCaster)))((char*)actor, 4));  // class: GUESS (confidence: medium) (read, not recorded)
                 if (caster)
-                    caster->CastSpell((MagicItem*)sub_14071fe20(actor->unkF8), (Actor*)actor, 0);
+                    caster->CastSpell((MagicItem*)AIProcess_GetCurrentPackageSpell(actor->unkF8), (Actor*)actor, 0);
             }
         }
         if (target)
@@ -1616,7 +1616,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
                 if (rc != 1)
                     break;
                 char* arr = g->unk40 < 0 ? (char*)&g->unk48 : g->unk48;
-                rc = sub_140555fd0((char*)&flag, (char*)&((Struct_140669920_a1_el*)arr)[(unsigned long long)i]);
+                rc = RagdollSystemUtils_AddRagdollToWorldFunctor_operator((char*)&flag, (char*)&((Struct_140669920_a1_el*)arr)[(unsigned long long)i]);
             }
             if (guard)
                 SpinUnlock(guard);

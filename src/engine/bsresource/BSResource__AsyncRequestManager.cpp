@@ -25,12 +25,12 @@ struct Struct_14051e3a0_self {
 };
 static_assert(sizeof(Struct_14051e3a0_self) == 0x2C0, "Struct_14051e3a0_self layout");
 }
-extern "C" void BSResource_ClearEntryArray_1e180(void* a1);
-extern "C" long long sub_14051eea0(void* a1, unsigned long long a2);
-extern "C" void BSResource_DAP_Deallocate(void* p);
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
-extern "C" void EmptyFunction_1e650(void* p);
-extern "C" void EmptyFunction_1e680(void* p);
+extern "C" void BSResource_ClearEntryArray_1e180(void* a1);  // 14051e180
+extern "C" long long BSResource_EntryDB_FreeLoadRequest_1eea0(void* a1, unsigned long long a2);  // 14051eea0
+extern "C" void BSResource_DAP_Deallocate(void* p);  // 140ecf9a0
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void EmptyFunction_1e650(void* p);  // 14051e650
+extern "C" void EmptyFunction_1e680(void* p);  // 14051e680
 // 14051e680
 namespace {
 struct QueueBucket {
@@ -113,7 +113,7 @@ void BSResource__AsyncRequestManager::Destruct_14051e3a0() {
 
             uint64_t jobPayload = ((Struct_14051e3a0_job*)job)->unk10;  // src: GUESS (medium)
             ((Struct_14051e3a0_job*)job)->unk10 = 0;
-            sub_14051eea0(&self->unk2B8, jobPayload);
+            BSResource_EntryDB_FreeLoadRequest_1eea0(&self->unk2B8, jobPayload);
 
             // Mark the job's state word as completed (high bits 0x5 set, low 27 bits kept).
             volatile long* jobStatePtr = (volatile long*)((Struct_14051e3a0_job*)job)->unk0C;  // src: GUESS (medium)
@@ -168,7 +168,7 @@ void BSResource__AsyncRequestManager::Destruct_14051e3a0() {
 
             uint64_t jobPayload = ((Struct_14051e3a0_job*)job)->unk10;  // src: GUESS (medium)
             ((Struct_14051e3a0_job*)job)->unk10 = 0;
-            sub_14051eea0(&self->unk2B8, jobPayload);
+            BSResource_EntryDB_FreeLoadRequest_1eea0(&self->unk2B8, jobPayload);
 
             // Mark the job's state word as completed (high bits 0x5 set, low 27 bits kept).
             volatile long* jobStatePtr = (volatile long*)((Struct_14051e3a0_job*)job)->unk0C;  // src: GUESS (medium)

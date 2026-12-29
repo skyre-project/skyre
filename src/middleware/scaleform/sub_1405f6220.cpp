@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 
 extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
-extern "C" void sub_1405f7140(char* self, unsigned id, void* a, void* b);
+extern "C" void BNETRequestList_Add(char* self, unsigned id, void* a, void* b);  // 1405f7140
 extern "C" void BNETRequestList_SetCallback(char* self, long long id, void* sp);  // 1405f74e0
 extern "C" long long BNETRequester_OnFileData(int a1, void* a2, void** a3, void* a4);  // 1405faa90
 extern "C" long long BSPlatform_BSBethesdaPlatform_StartFileRequest(char* a1, char* a2, char* a3);  // 141257b00
@@ -65,7 +65,7 @@ extern "C" unsigned long long sub_1405f6220(long long a1, unsigned int a2, unsig
     if (res == -1) {
         BNETRequester_QueueRequestResponse(a1, a2, a3, 2);
     } else {
-        sub_1405f7140(reinterpret_cast<char*>(a1 + 8), a2, a3, reinterpret_cast<void*>(res));
+        BNETRequestList_Add(reinterpret_cast<char*>(a1 + 8), a2, a3, reinterpret_cast<void*>(res));
         RefBlock* r2 = a4->rep;
         if (r2) {
             _InterlockedIncrement(&r2->uses);

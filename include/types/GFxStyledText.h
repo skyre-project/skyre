@@ -56,7 +56,7 @@ struct GFxStyledText {
     SKD_METHOD uint64_t* Remove(size_t start, size_t length); // sub_140e44000
     SKD_METHOD void** GetHtml(void** outStr /* src: GUESS (medium) */); // sub_140e3ea10
     SKD_METHOD void SetText(void* ctxA__p, void* ctxB__p); // sub_140e45dd0
-    SKD_METHOD long long* InsertCopyOfParagraph(long long* iter /* src: GUESS (medium) */, long long target /* src: GUESS (medium) */); // sub_140e405e0
+    SKD_METHOD long long* GetIteratorAt(long long* iter /* src: GUESS (medium) */, long long target /* src: GUESS (medium) */); // sub_140e405e0
     SKD_METHOD long long InsertStyledTextEntry(void* indexPair__p, Struct_140e426f0* name /* src: GUESS (medium) */); // sub_140e426f0
 };
 

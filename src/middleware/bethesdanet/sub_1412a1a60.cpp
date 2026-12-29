@@ -4,10 +4,10 @@
 
 using Item = bnet::Item<0x380>;
 using List = bnet::SmallVector<Item, 1>;
-extern "C" void sub_14126ef60(Item* self);  // destructor
+extern "C" void bnet_Catalog_Price_dtor_6ef60(Item* self);  // 14126ef60: destructor
 extern "C" void std_vector_dtor_6e780(bnet::Vector<Item>* self);  // 14126e780: std::vector::~vector
 
 extern "C" void sub_1412a1a60(List* self) {
-    bnet::Clear(self, sub_14126ef60);
+    bnet::Clear(self, bnet_Catalog_Price_dtor_6ef60);
     std_vector_dtor_6e780(self);
 }

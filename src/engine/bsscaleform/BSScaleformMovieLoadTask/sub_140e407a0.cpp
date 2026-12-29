@@ -1,4 +1,4 @@
-// name: GetLastEntry  // src: GUESS (confidence: low) (returns last pointer of array at +0x18, bounded by count at +0x20)
+// name: GFxStyledText::GetLastParagraph  // src: GUESS (confidence: high) (returns last element of the paragraph array; ParseHtml asks for its length before appending text)
 // Returns the last pointer element from the array at +0x18 (size at +0x20), or 0 if empty/out of range.
 #include "types/Struct_140e38050.h"
 #include <stdint.h>

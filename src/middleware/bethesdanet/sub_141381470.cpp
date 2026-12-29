@@ -12,11 +12,11 @@ extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14
 extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
 extern "C" void bnet_Telemetry_WriteMetadata(Q* a1, void* a2);  // 1412f56d0
-extern "C" long long sub_1412f6200(void);
+extern "C" long long bnet_Telemetry_GetPlatformId(void);  // 1412f6200
 extern "C" void* bnet_Telemetry_GetSeverityName(long long a1);  // 1412f7770
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
-extern "C" long long sub_141300540(void* self, void* p);
+extern "C" long long JsonWriter_WriteRaw(void* self, void* p);  // 141300540
 extern "C" char JsonWriter_BeginArray_Named(char* self, const char* a2);  // 141300c80
 extern "C" long long JsonWriter_EndArray(long long* a1);  // 141300d40
 extern "C" char JsonWriter_BeginObject_Named(char* self, const char* a2);  // 141300ff0
@@ -29,7 +29,7 @@ extern "C" void bnet_Request_AddAgentHeader_81ab0(void* a1);  // 141381ab0
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 extern "C" void* AddApiKeyHeader(void* a1);  // 1413d3de0
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
-extern "C" void sub_1413d4330(long long param_1, void* param_2);
+extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* param_2);  // 1413d4330
 
 extern "C" void dtor_1413d4e30(void*);
 extern "C" void dtor_1412fff50(void*);
@@ -91,8 +91,8 @@ struct TelemetryReq : BaseObj {
         a5 = (uint64_t*)L"application/json";
         bnet_Request_AddHeader_49740((char*)this, L"Accept", (void**)&a5);
         vptr = vtbl_141afd108;
-        sub_1413d4330((long long)this, "persistent_uuid");
-        sub_1413d4330((long long)this, "buid");
+        bnet_Request_AddMaskedField_d4330((long long)this, "persistent_uuid");
+        bnet_Request_AddMaskedField_d4330((long long)this, "buid");
         AddApiKeyHeader(this);
         bnet_Request_AddHeader_d4050(this, "application/json");
         if (!a2) {
@@ -111,7 +111,7 @@ struct TelemetryReq : BaseObj {
             JsonWriter_BeginObject_AsMember(s);
             bnet_Telemetry_WriteMetadata((Q*)s, a2);
             JsonWriter_BeginObject_Named(s, "data");
-            int pid = sub_1412f6200();
+            int pid = bnet_Telemetry_GetPlatformId();
             bnet_Telemetry_WideToJsonText(s, "platform_id", pid);
             char* ctx = *(char**)(bnet_GetGlobalContext() + 0x1a70);
             void* sid = *(void**)(ctx + 0xd9d0);
@@ -123,7 +123,7 @@ struct TelemetryReq : BaseObj {
             JsonWriter_WriteTextMember(s, "event_reason", reason);
             if (a3 && *a3) {
                 JsonWriter_BeginObject_Named(s, "event_data");
-                sub_141300540(s, a3);
+                JsonWriter_WriteRaw(s, a3);
                 JsonWriter_EndObject((Q*)s);
             }
             JsonWriter_EndObject((Q*)s);

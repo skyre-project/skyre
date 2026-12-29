@@ -336,9 +336,9 @@ struct Struct_14055dfa0_actorState {
 };
 static_assert(sizeof(Struct_14055dfa0_actorState) == 0xE0, "Struct_14055dfa0_actorState layout");
 }
-extern "C" bool sub_1406cbab0(void* self);
-extern "C" bool sub_140856750(void* a1);
-extern "C" bool sub_14080ba70(char* a);
+extern "C" bool Actor_IsAttackReady(void* self);  // 1406cbab0
+extern "C" bool CombatState_CheckTargetEngaged(void* a1);  // 140856750
+extern "C" bool CombatProjectileAimController_CheckRange(char* a);  // 14080ba70
 extern "C" unsigned char CombatAnimation_ConstructAndExecute_0e4c0(char* a1, int a2);  // 14080e4c0
 extern "C" __declspec(thread) char* tls_6a0;
 namespace {
@@ -658,8 +658,8 @@ void CombatBehaviorThread::TryExecuteCombatAnimation() {
         guard2.copy = ptr2;
     }
 
-    if (sub_1406cbab0(targetRef) &&
-        sub_140856750(((Struct_14055dfa0_x20*)(((Struct_CombatBehaviorThread_p2_158*)((Struct_14055dfa0_unk00*)tlsActorSlot->unk00)->unk158)->unk20))->unk08)) {
+    if (Actor_IsAttackReady(targetRef) &&
+        CombatState_CheckTargetEngaged(((Struct_14055dfa0_x20*)(((Struct_CombatBehaviorThread_p2_158*)((Struct_14055dfa0_unk00*)tlsActorSlot->unk00)->unk158)->unk20))->unk08)) {
         __m128i packedHandle = _mm_loadu_si128((const __m128i*)((Struct_14055dfa0_unk00*)tlsActorSlot->unk00)->unk128);  // src: GUESS (low)
         union {
             __m128i vec;
@@ -672,7 +672,7 @@ void CombatBehaviorThread::TryExecuteCombatAnimation() {
         } u;  // src: GUESS (low)
         u.vec = packedHandle;
         Struct_14055dfa0_slotPtr* slotPtr = (Struct_14055dfa0_slotPtr*)(u.f.base ? (char**)(*(char**)u.f.base + u.f.off) : nullptr);  // src: GUESS (low)
-        if (!slotPtr->unk00 || sub_14080ba70((char*)slotPtr->unk00)) {
+        if (!slotPtr->unk00 || CombatProjectileAimController_CheckRange((char*)slotPtr->unk00)) {
             Struct_14055dfa0_actorState* state3 = (Struct_14055dfa0_actorState*)((Struct_14055dfa0_unk158_b*)(((Struct_14055dfa0_unk00*)tlsActorSlot->unk00)->unk158))->unk20;  // src: GUESS (low)
             char* ptr3;  // src: GUESS (low)
             unsigned int handle3;  // src: GUESS (low)

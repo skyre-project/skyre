@@ -13,7 +13,7 @@ struct Opaque_1405a63b0_rcoeff;
 struct MemoryManager;
 
 extern "C" unsigned int ReadBigEndianUInt16(MemoryManager* a1);  // 1405a3060
-extern "C" long long sub_1405a7260(void* a1);
+extern "C" long long stbi_refill_buffer_a7260(void* a1);  // 1405a7260
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" const char* DAT_143211020;
@@ -73,7 +73,7 @@ __forceinline uint8_t get8(stbi_context* s) {
     if (s->img_buffer < s->img_buffer_end)
         return *s->img_buffer++;
     if (s->buflen) {
-        sub_1405a7260(s);
+        stbi_refill_buffer_a7260(s);
         return *s->img_buffer++;
     }
     return 0;

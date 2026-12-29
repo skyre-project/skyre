@@ -78,7 +78,7 @@ struct CraftingSubMenus__EnchantConstructMenu : public CraftingSubMenus__Craftin
     SKD_METHOD void EndItemRename();                    // sub_1409221c0
     SKD_METHOD void SetSelectedItem();                  // sub_140926950
     SKD_METHOD long long SliderClose();                 // sub_140926d40
-    SKD_METHOD long long SetItemPreview(char* newBuf /* src: GUESS (medium) */, void* unused3__p); // sub_1409262d0
+    SKD_METHOD long long SetItemPreview_262d0(char* newBuf /* src: GUESS (medium) */, void* unused3__p); // sub_1409262d0
     SKD_METHOD __int64 SetSelectedCategory();           // sub_140926720
 };
 

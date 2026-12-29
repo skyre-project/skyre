@@ -5,14 +5,14 @@
 #include "types/Struct_14021eab0.h"
 #include "types/Struct_140218000.h"
 
-extern "C" void sub_14020c650(void* p);
+extern "C" void BSModelDB_ReleaseEntry(void* p);  // 14020c650
 extern "C" void Free_e3eb0(void* self, void* blk) throw(...);  // 140ce3eb0
 
 // body: MUDCRAB (unmapped/support/Owner21eab0_21eab0.cpp)
 extern "C" void sub_14021eab0(Struct_14021eab0* self) noexcept {
     if (self->unk30 != 0) {
         do {
-            sub_14020c650(*(void**)self->unk28);
+            BSModelDB_ReleaseEntry(*(void**)self->unk28);
             // the cursor moves on to the next element pointer
             self->unk28 = (Struct_140218000*)((char*)self->unk28 + 8);
             Struct_140218000* page = self->unk00;  // src: GUESS (medium) (front block) [retyped block -> Struct_140218000: GUESS (confidence: low), read off the code]

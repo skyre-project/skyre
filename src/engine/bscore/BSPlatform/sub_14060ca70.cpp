@@ -1,4 +1,4 @@
-// name: DestroyEntryArray  // src: GUESS (confidence: low) (loops over pointer array, destroys each non-null entry via three helpers, frees array, zeroes count)
+// name: ClearContentFileEntries  // src: GUESS (confidence: medium) (destroys every 0x28-byte entry of file name, content number and version that 14060c930 made, then frees the array)
 // Iterates a1's pointer array (count at +0x10): per non-null element run three helpers, then release array and zero count.
 #include "types/_nested.h"
 

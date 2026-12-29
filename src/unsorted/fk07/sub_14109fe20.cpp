@@ -1,4 +1,4 @@
-// name: ApplyUniformScaleToVectors  // src: GUESS (confidence: low) (multiplies two 16-byte vectors at vecBlock+0x60 and vecBlock+0xA0 by one scalar, skipping when scale is 1.0; own)
+// name: hkHingeConstraintCinfo::ApplyScale  // src: GUESS (confidence: high) (multiplies both pivots by a scale; called for constraint type 1, the hinge)
 // Scales vectors at +0x60 and +0xA0 of vecBlock by scale (xmm0) if vecBlock != nullptr and scale != 1.0f.
 #include <intrin.h>
 

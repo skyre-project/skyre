@@ -13,7 +13,7 @@ struct BSStr {
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void MarketplaceContentCollection_dtor_bfad0(void* self) noexcept;  // 1415bfad0
-extern "C" char* sub_1415bfca0(void* self, void* src);
+extern "C" char* MarketplaceContentCollection_ctor(void* self, void* src);  // 1415bfca0
 extern "C" bool MarketplaceContentCollection_TryActivateContent(MarketplaceContentCollection* self);  // 1415be1d0
 extern "C" char DAT_141b58020[];
 
@@ -35,7 +35,7 @@ extern "C" unsigned char sub_140590210(MarketplaceContentCollection* self /* src
     str.len = 0;
     Holder helper;  // src: GUESS (medium)
     BSString_Set_0d710(&str, lookupName, 0);
-    sub_1415bfca0(helper.d, &str);
+    MarketplaceContentCollection_ctor(helper.d, &str);
     // Flag byte at +0x8A of the helper is only valid once the lookup reports success.
     if (MarketplaceContentCollection_TryActivateContent((MarketplaceContentCollection*)helper.d))
         result = helper.d[0x8A];

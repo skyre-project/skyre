@@ -165,8 +165,8 @@ extern "C" void** MemoryManager_GetThreadScrapHeap_e3f00(void** out);  // 140ce3
 extern "C" void* AllocateFromScrapHeap(void*, unsigned long long);  // 140ce3f70
 extern "C" int BSScript_Internal_VirtualMachine_RegisterReloadEntries(char* a1, char** a2);  // 1414c3f20
 extern "C" void BSScript_Internal_VirtualMachine_CollectReloadDependencies(void** a1, unsigned long long* a2);  // 1414cac60
-extern "C" void sub_1414c7680(char* a1);
-extern "C" void sub_141499650(char* a1);
+extern "C" void BSTScatterTableBase_KillTable_void_cdecl_c7680(char* a1);  // 1414c7680
+extern "C" void BSTBTree_dtor_99650(char* a1);  // 141499650
 namespace {
 
 __forceinline void UnlockSpinLock(unsigned* lock) noexcept {
@@ -251,8 +251,8 @@ struct Locals {
         entries = 0;
     }
     __forceinline ~Locals() {
-        sub_1414c7680((char*)&pad8);
-        sub_141499650((char*)&heap);
+        BSTScatterTableBase_KillTable_void_cdecl_c7680((char*)&pad8);
+        BSTBTree_dtor_99650((char*)&heap);
     }
 };
 
@@ -587,7 +587,7 @@ extern "C" void* memset(void*, int, unsigned long long);
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 extern "C" unsigned long long BSScript_Object_GetHandle(unsigned long long self);  // 14148e250
-extern "C" void sub_1414cd380(void* a, unsigned int idx);
+extern "C" void BSTSmallSharedArray_RemoveFast(void* a, unsigned int idx);  // 1414cd380
 extern "C" bool BSTHashMap_Erase_ccd70(void* m, unsigned long long* k);  // 1414ccd70
 extern "C" char BSScatterTable_Insert_c5c50(void* m, unsigned long long* k, void* o, char* flag);  // 1414c5c50
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
@@ -996,7 +996,7 @@ void BSScript__Internal__VirtualMachine::MoveObjectBinding(unsigned long long* t
             if (n > 1) elem = (unsigned long long*)listA.d;
             if (*tagged == (elem[i] & 0xFFFFFFFFFFFFFFFEull)) {
                 found = true;
-                sub_1414cd380(&listA, i);
+                BSTSmallSharedArray_RemoveFast(&listA, i);
                 if (listA.n == 0) {
                     unsigned long long keyRemove = BSScript_Object_GetHandle(*tagged);  // src: GUESS (medium)
                     BSTHashMap_Erase_ccd70((char*)&this->frozenStacksCount, &keyRemove);
@@ -1119,7 +1119,7 @@ void BSScript__Internal__VirtualMachine::ReleaseTaggedBindingsForKey(unsigned lo
                     unsigned long long* q = &sv.d;  // src: GUESS (medium)
                     if (n > 1) q = data;
                     BSScript_Object_ClearObjectVariables(q[i] & 0xFFFFFFFFFFFFFFFEull);
-                    sub_1414cd380(&sv, i);
+                    BSTSmallSharedArray_RemoveFast(&sv, i);
                     data = (unsigned long long*)sv.d;
                     n = sv.n;
                 } else {

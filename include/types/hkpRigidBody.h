@@ -61,7 +61,7 @@ struct hkpRigidBody : public hkpEntity {
     SKD_METHOD void* applyLinearImpulseAsCriticalOperation(float* a2);          // sub_140b4d110
     SKD_METHOD long long applyPointImpulseAsCriticalOperation(void* a2, void* a3); // sub_140b4d1a0
     SKD_METHOD __int64 applyAngularImpulseAsCriticalOperation(float* v);         // sub_140b4d260
-    SKD_METHOD NiCollisionObject* Actor_GetHavokRigidBody(); // sub_1403fca90
+    SKD_METHOD NiCollisionObject* Getbhk(); // sub_1403fca90
     SKD_METHOD hkpMotion* getStoredDynamicMotion();     // sub_140b4d460
 };
 

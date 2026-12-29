@@ -1,4 +1,4 @@
-// name: BSResourceContext::RemoveEntry  // src: GUESS (confidence: low) (Under a spin-lock at self+0x48, it scans three owned arrays for the entry and removes it; the folder)
+// name: BSTEventSource::RemoveEventSink  // src: GUESS (confidence: high) (under the source's lock removes the sink from both lists, or notes it for later removal while notifying)
 #include "types/Struct_1401c81a0.h"
 #include <windows.h>
 #include <intrin.h>

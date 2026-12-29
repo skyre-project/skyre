@@ -14,7 +14,7 @@ struct Struct_14059e680_vtbl {
 static_assert(sizeof(Struct_14059e680_vtbl) == 0x20, "Struct_14059e680_vtbl layout");
 }
 
-extern "C" unsigned int sub_14059ee10(void* self);
+extern "C" unsigned int SynchronizedQueue_ReclaimRetiredNodes(void* self);  // 14059ee10
 
 namespace {
 struct Node {
@@ -91,6 +91,6 @@ extern "C" bool sub_14059e680(ThreadRecord* rec /* src: GUESS (high) */, u64* ou
     rec->retiredList = h;
     // retired list reached threshold: prune via sub_14059ee10 (PruneNodeListAgainstOwnerArray)
     if (rec->retiredCount == q->threshold)
-        sub_14059ee10(rec);
+        SynchronizedQueue_ReclaimRetiredNodes(rec);
     return true;
 }

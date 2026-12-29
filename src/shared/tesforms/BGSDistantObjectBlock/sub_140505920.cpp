@@ -1,4 +1,4 @@
-// name: BGSDistantObjectBlock::FlushLoadQueue  // src: GUESS (confidence: low) (drains a global object with flag 1, then forwards a char-bearing pointer to global+0x110; purpose in)
+// name: BGSDistantObjectBlock::SetMapMode  // src: LE_MAP (matched by reading the code, confidence: high: sets one shader flag on every loaded block when the map opens or closes; LE map bool)
 // Stores its char arg to a stack slot, drains the global object via sub_1405083f0, then forwards &slot-pointer to sub_140506530 on global+0x110.
 #include "global_names.h"  // global names
 

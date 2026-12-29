@@ -1,4 +1,4 @@
-// name: PopFrontElement  // src: GUESS (confidence: low) (copies element 0 out, swaps last into front, decrements count, then re-sorts; looks like a heap or q)
+// name: BSTPriorityQueue<BSTTuple<unsigned int,BSTSmartPointer<BSAnimationSetRequest>>>::Pop  // src: GUESS (confidence: high) (Takes the first priority and request pair off the heap of requestQueue, sifts down, false when empty)
 // sub_140beba00: copy back element's shared ref into out, then pop-back the element (returns true if popped)
 #include "array_element.h"
 #include "types/Struct_140beb790.h"
@@ -41,7 +41,7 @@ struct Struct_140beba00_outElem {
 static_assert(sizeof(Struct_140beba00_outElem) == 0x10, "Struct_140beba00_outElem layout");
 }
 
-extern "C" void sub_140bebc80(void* p);
+extern "C" void BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(void* p);  // 140bebc80
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void MemSwapViaTemp(void* a, void* b, void* c, unsigned int n);  // 140ce0f40
 extern "C" unsigned int SiftDownHeapElement(void* self, unsigned int flag);  // 140beb790
@@ -58,7 +58,7 @@ extern "C" char sub_140beba00(Struct_140beb790* container /* src: GUESS (low) */
         if (newShared)
             _InterlockedIncrement(newShared);
         *(volatile long**)&outElem->unk08 = newShared;
-        sub_140bebc80((char*)oldShared);
+        BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release((char*)oldShared);
     }
     int count = container->unk10;  // src: GUESS (medium)
     if (!count)
@@ -66,14 +66,14 @@ extern "C" char sub_140beba00(Struct_140beb790* container /* src: GUESS (low) */
     Struct_140beba00_elems* elems = (Struct_140beba00_elems*)container->unk00;  // src: GUESS (medium)
     if (count == 1) {
         // Last element: release its ref and drop it from the array.
-        sub_140bebc80(elems->unk08);
+        BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(elems->unk08);
         BSTArrayBase_MoveItems(&container->unk10, container->unk00, 0, container->unk10, 0, 0x10);
         --container->unk10;
     } else {
         // Swap the front and last 16-byte entries, then release and shrink.
         char elemCopy[32];  // src: GUESS (low)
         MemSwapViaTemp(elems, ARRAY_ELEMENT(Struct_140beba00_elems_el, elems, (unsigned)(count - 1)), elemCopy, 0x10u);
-        sub_140bebc80(ARRAY_ELEMENT(Struct_140beba00_unk00_el, container->unk00, (unsigned)(container->unk10 - 1))->unk08);
+        BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(ARRAY_ELEMENT(Struct_140beba00_unk00_el, container->unk00, (unsigned)(container->unk10 - 1))->unk08);
         --container->unk10;
         SiftDownHeapElement(container, 0);
     }

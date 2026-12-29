@@ -1,4 +1,4 @@
-// name: Sizing::EvaluateSize  // src: GUESS (confidence: low) (Folder is Sizing; with no source object returns max-min range, else a virtual base value adjusted by)
+// name: Sizing::GetItemWidth  // src: GUESS (confidence: high) (right minus left, or the control's width plus leading and trailing border; twin of the height getter)
 // sub_1415fa3e0: float evaluator on struct {obj@0, flags@8, int@0x10, float@0x14, float@0x1c}; calls obj->vt[0x58]()
 #include "types/Struct_1415f9d60.h"
 

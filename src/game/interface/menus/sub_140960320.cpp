@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140960320_DAT_143210e38) == 0xC, "Struct_140960320_D
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_143210e30;
 extern "C" void* DAT_143210e38;
-extern "C" __int64 sub_141172c40(void* a, int b, int c, float d, float e, float f, int g);  // 4th is a float (xmm3)
+extern "C" __int64 BSInputEventPool_AddMouseEvent(void* a, int b, int c, float d, float e, float f, int g);  // 141172c40: 4th is a float (xmm3)
 
 namespace {
 // Saves the tag word at +0x768 and restores it when the scope ends.
@@ -39,5 +39,5 @@ extern "C" __int64 sub_140960320(__int64 ctxA /* src: GUESS (low) */, __int64 ct
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
     TagScope scope((char*)tlsBlock);  // src: GUESS (medium) RAII tag set/restore
     float timeScale = ((Struct_140960320_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->unk08;  // src: GUESS (low)
-    return sub_141172c40(g_BSInputDeviceManager_ctor_ptr, 1, 0, ((Struct_140960320_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->unk04, timeScale, 0.0f, 0);  // retail xmm3 = [+4]
+    return BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 1, 0, ((Struct_140960320_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->unk04, timeScale, 0.0f, 0);  // retail xmm3 = [+4]
 }

@@ -82,14 +82,14 @@ extern "C" {
 long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);
 u64* std_string_append_14530(u64* self, const char* ptr, u64 count);
 struct MemoryManager;
-char* sub_14011e4b0(char* self, const char* src);
+char* MarketplaceContent_ctor(char* self, const char* src);
 void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 Rec* Rec_ctor_e7ac0(Rec* self, const Rec* o);
 void FreeBlockAndNull_Member08(char* a);
 void operator_delete_sized(void* ptr, u64 size);
 u64* StringInternMap_GetOrInsert(const char* s);
 void* UI_element_ctor_e7a50(void* self, void* parent, unsigned arg3, const float* rect);
-void sub_1415e7b50(void* self);
+void UI_element_SetRect(void* self);
 void MemoryStats_FormatSize(void* out, float kb, float mb, float gb, float tb, unsigned bytes);
 void UI_Text_SetText(char* self, Str* s);
 void UIComponent_SetLabelText(char* self, const char* s);
@@ -127,7 +127,7 @@ struct BaseGuard {
         UI_element_ctor_e7a50(s, parent, 0, r);
     }
     __forceinline ~BaseGuard() {
-        if (p) sub_1415e7b50(p);
+        if (p) UI_element_SetRect(p);
     }
 };
 
@@ -179,7 +179,7 @@ LoadOrderEntry* LoadOrderEntry::Construct_141600de0(void* parent /* src: GUESS (
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     }
     Opaque_141600de0_rawMem* rawMem = (Opaque_141600de0_rawMem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x170, 0, false);  // src: GUESS (medium) 0x170 allocation
-    Struct_141600de0_entry* entry = (Struct_141600de0_entry*)(rawMem ? sub_14011e4b0((char*)rawMem, name) : nullptr);  // src: GUESS (low)
+    Struct_141600de0_entry* entry = (Struct_141600de0_entry*)(rawMem ? MarketplaceContent_ctor((char*)rawMem, name) : nullptr);  // src: GUESS (low)
 
     *(char**)&this->unkA0 = (char*)entry;
     this->unkA8 = 1;

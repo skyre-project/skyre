@@ -91,7 +91,7 @@ extern "C" unsigned int sub_14023e550(
     unsigned int count = 0;
 
     TESObjectREFR* owner = (TESObjectREFR*)(self->owner);
-    TESContainer* cont = (TESContainer*)(owner ? (BaseContainer*)owner->GetCalcLevel() : 0);
+    TESContainer* cont = (TESContainer*)(owner ? (BaseContainer*)owner->GetContainer() : 0);
 
     // Pass 1: base container entries that are not already present in the entry list.
     unsigned int num = cont->numContainerObjects;
@@ -174,7 +174,7 @@ extern "C" unsigned int sub_14023e550(
             TESObjectREFR* own2 = (TESObjectREFR*)(self->owner);
             TESContainer* calcContainer;
             int total;
-            if (own2 && (calcContainer = own2->GetCalcLevel()) != 0) {
+            if (own2 && (calcContainer = own2->GetContainer()) != 0) {
                 total = abs(TESContainer_GetObjectCount(calcContainer, item));
             } else {
                 total = 0;

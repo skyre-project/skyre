@@ -27,7 +27,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
-extern "C" void sub_140f5d440(void*);
+extern "C" void NiBlendInterpolator_InterpArrayItem_ctor(void*);  // 140f5d440
 extern "C" void NiPointer_DecRefAndRelease(void*);  // 140f5d460
 namespace {
 struct Ent {
@@ -62,7 +62,7 @@ char NiBlendInterpolator::ReallocateArrays() {
     if (block) {
         block->unk00 = newCount;  // count header sits just before the entries
         entries = (char*)&block->unk08;
-        EHVectorConstructorIterator(entries, 0x20, newCount, sub_140f5d440, NiPointer_DecRefAndRelease);
+        EHVectorConstructorIterator(entries, 0x20, newCount, NiBlendInterpolator_InterpArrayItem_ctor, NiPointer_DecRefAndRelease);
     } else {
         entries = nullptr;
     }

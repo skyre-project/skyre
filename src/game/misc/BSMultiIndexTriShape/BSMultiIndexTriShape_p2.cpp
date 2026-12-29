@@ -35,8 +35,8 @@ static_assert(sizeof(Struct_141575320_srcRef) == 0xC, "Struct_141575320_srcRef l
 struct Opaque_141574f90_dstOldBuffer;
 struct Opaque_141574f90_srcBuffer;
 extern "C" void BSTriShape_CopyMembers(BSTriShape*, BSTriShape*, NiCloningProcess*);  // 140ef1ba0
-extern "C" void NiRefObject_IncRefCount_0d880(void*, void*);  // 14100d880
-extern "C" __int64 sub_14100d890(__int64 context, volatile signed __int32* refObj);
+extern "C" void BSGraphics_Renderer_IncRef(void*, void*);  // 14100d880
+extern "C" __int64 BSGraphics_Renderer_DecRef(__int64 context, volatile signed __int32* refObj);  // 14100d890
 extern "C" char DAT_143331f40[];
 extern "C" void BSShaderProperty_SetFlags(BSShaderProperty* self, int a, bool b);  // 1414e7ef0
 extern "C" char DAT_1433d49d8[];
@@ -168,10 +168,10 @@ __int64 BSMultiIndexTriShape::CopyMembers(BSMultiIndexTriShape* pkDest /* name s
     BSTriShape_CopyMembers(this, pkDest, kCloning);
     Opaque_141574f90_dstOldBuffer* dstOldBuffer = (Opaque_141574f90_dstOldBuffer*)(pkDest->altIndexBuffer);  // this: GUESS (medium)
     if (dstOldBuffer)
-        sub_14100d890((__int64)BSGraphics_gRenderer, (volatile signed __int32*)dstOldBuffer);
+        BSGraphics_Renderer_DecRef((__int64)BSGraphics_gRenderer, (volatile signed __int32*)dstOldBuffer);
     Opaque_141574f90_srcBuffer* srcBuffer = (Opaque_141574f90_srcBuffer*)(this->altIndexBuffer);  // this: GUESS (low)
     if (srcBuffer) {
-        NiRefObject_IncRefCount_0d880(BSGraphics_gRenderer, srcBuffer);  // this: GUESS (low)
+        BSGraphics_Renderer_IncRef(BSGraphics_gRenderer, srcBuffer);  // this: GUESS (low)
         srcBuffer = (Opaque_141574f90_srcBuffer*)(this->altIndexBuffer);  // reload after the ref call
     }
     pkDest->altIndexBuffer = srcBuffer;
@@ -188,8 +188,8 @@ void BSMultiIndexTriShape::AddAdditionalTriList(int aiPrimitiveCount /* name src
     SKD_FN(141575270);
     void* oldBuffer = this->altIndexBuffer;  // src: GUESS (high)
     if (oldBuffer)
-        sub_14100d890((__int64)BSGraphics_gRenderer, (volatile signed __int32*)oldBuffer);
-    NiRefObject_IncRefCount_0d880(BSGraphics_gRenderer, apIndexBuffer);
+        BSGraphics_Renderer_DecRef((__int64)BSGraphics_gRenderer, (volatile signed __int32*)oldBuffer);
+    BSGraphics_Renderer_IncRef(BSGraphics_gRenderer, apIndexBuffer);
     this->altPrimCount = aiPrimitiveCount;
     this->altIndexBuffer = apIndexBuffer;
 }
@@ -200,7 +200,7 @@ void BSMultiIndexTriShape::RemoveAdditionalTriList() {
     SKD_FN(1415752e0);
     volatile signed int* indexBuffer = (volatile signed int*)this->altIndexBuffer;  // src: GUESS (medium)
     if (indexBuffer) {
-        sub_14100d890((__int64)BSGraphics_gRenderer, indexBuffer);
+        BSGraphics_Renderer_DecRef((__int64)BSGraphics_gRenderer, indexBuffer);
         this->altIndexBuffer = 0;
     }
 }

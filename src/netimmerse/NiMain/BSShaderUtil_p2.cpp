@@ -23,7 +23,7 @@
 #include "types/BSSceneGraph.h"
 #pragma intrinsic(_InterlockedDecrement)
 extern "C" bool sub_141517550(char* self);
-extern "C" unsigned long long BSVisit_TraverseScenegraphAVObjects_DoSetAlphaTestRef(NiObject* self, void** ctx);
+extern "C" unsigned long long BSVisit_TraverseScenegraphAVObjects_DoSetAlphaTestRef(NiObject* self, void** ctx);  // 141517920
 namespace {
 struct Tmp {
     void* vt;
@@ -37,7 +37,7 @@ extern "C" unsigned char sub_141517520(char* a);
 struct Opaque_141514b00_bgResult;
 struct MemoryManager;
 struct Opaque_141514b00_convertedAlloc;
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141b3df70[];
 extern "C" char DAT_141b3df88[];
@@ -70,16 +70,16 @@ struct Pt {
     float x, y, z;
 };
 extern "C" ShadowSceneNode* DAT_1420d68b0;
-extern "C" bool BSOcclusionBox_UpdateFrustumPlanes(void* self, NiCamera* obj);
-extern "C" bool BSOcclusionBox_WithinFrustum(void* self, NiCamera* obj, void* fr);
-extern "C" void BSOcclusionPlane_UpdateFrustumPlanes(BSOcclusionPlane* self, void* eye);
-extern "C" bool BSOcclusionPlane_WithinAdjustedFrustum(char* self, const Pt& p);
-extern "C" bool BSOcclusionPlane_ViewerOnCorrectSide(BSOcclusionPlane* self, const NiPoint3* eye);
+extern "C" bool BSOcclusionBox_UpdateFrustumPlanes(void* self, NiCamera* obj);  // 140fe66d0
+extern "C" bool BSOcclusionBox_WithinFrustum(void* self, NiCamera* obj, void* fr);  // 140fe6d90
+extern "C" void BSOcclusionPlane_UpdateFrustumPlanes(BSOcclusionPlane* self, void* eye);  // 140fe8a60
+extern "C" bool BSOcclusionPlane_WithinAdjustedFrustum(char* self, const Pt& p);  // 140fe8fe0
+extern "C" bool BSOcclusionPlane_ViewerOnCorrectSide(BSOcclusionPlane* self, const NiPoint3* eye);  // 140fe99a0
 // sub_1415153b0: zero a 64-bit out-slot, call sub_1415179f0(a1, &slot), return slot. (src: GUESS (low))
 struct Opaque_1415153b0_obj;
 // Opaque_1415153b0_slot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415153b0_slot;
-extern "C" int sub_1415179f0(void* a1, void* out);
+extern "C" int BSShaderUtil_FindBloodDecalGeometryInTree(void* a1, void* out);  // 1415179f0
 extern "C" float DAT_141b5bdb0;
 extern "C" float DAT_141b5be28;
 // Opaque_141515570_ret: an object the code only passes on; src: SHAPE (class not known)
@@ -88,8 +88,8 @@ extern "C" __m128 DAT_1417eab80;
 extern "C" float DAT_1420cff5c;
 extern "C" float DAT_1420cff60;
 extern "C" float DAT_1420cff64;
-extern "C" void BSUtilities_GetRotationZToVector(const void* dir, void* out);
-extern "C" void* D3DXMatrixMultiply(void* out, const void* m1, const void* m2);
+extern "C" void BSUtilities_GetRotationZToVector(const void* dir, void* out);  // 140fddc20
+extern "C" void* D3DXMatrixMultiply(void* out, const void* m1, const void* m2);  // 1415a9c7e
 // 1415a9c7e
 namespace {
 struct TransformTemp {
@@ -98,7 +98,7 @@ struct TransformTemp {
     float scale;
 };
 }
-extern "C" void NiCamera_SetPerspectiveFrustum(NiCamera* obj, float f, float c, float a, unsigned u3, unsigned u4, char v, char b, float k);
+extern "C" void NiCamera_SetPerspectiveFrustum(NiCamera* obj, float f, float c, float a, unsigned u3, unsigned u4, char v, char b, float k);  // 140ef17a0
 extern "C" unsigned DAT_143335600;
 extern "C" unsigned DAT_143335604;
 extern "C" float DAT_1420d6b88;
@@ -120,7 +120,7 @@ struct Struct_141514c80_self {
 };
 static_assert(sizeof(Struct_141514c80_self) == 0xF8, "Struct_141514c80_self layout");
 }
-extern "C" int BSShaderUtil_FindShadowGeometry(NiAVObject* self, void* out);
+extern "C" int BSShaderUtil_FindShadowGeometry(NiAVObject* self, void* out);  // 141518110
 // sub_141515460: init u16 to 0xFFFF, call sub_141517ce0(a1, &v), return v
 struct Opaque_141515460_self;
 extern "C" unsigned int sub_141517ce0(void*, void*);
@@ -226,7 +226,7 @@ void* BSShaderUtil::FindBloodDecalGeometry(void* obj__p) {
     SKD_FN(1415153b0);
     Opaque_1415153b0_obj* obj /* src: GUESS (low) */ = (Opaque_1415153b0_obj*)obj__p;
     Opaque_1415153b0_slot* slot = 0;  // src: GUESS (medium) out-param filled by sub_1415179f0
-    sub_1415179f0(obj, &slot);  // src: GUESS (low)
+    BSShaderUtil_FindBloodDecalGeometryInTree(obj, &slot);  // src: GUESS (low)
     return slot;  // src: GUESS (low)
 }
 

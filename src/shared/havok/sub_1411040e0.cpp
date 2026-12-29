@@ -1,4 +1,4 @@
-// name: ReadTwoInt32Fields  // src: GUESS (confidence: low) (reads two 4-byte values via the stream vtable at +0x18 into src+0x18 and src+0x1c, advancing the str)
+// name: bhkLimitedForceConstraintMotor::SaveBinary  // src: LE_MAP (matched by reading the code, confidence: high: writes minimum and maximum force; the three motor savers call it first; LE map)
 #include "types/Struct_1410cfe30.h"
 #include "types/HavokSerializeContext.h"
 

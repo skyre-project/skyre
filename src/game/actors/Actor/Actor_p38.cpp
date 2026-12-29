@@ -57,7 +57,7 @@ struct Struct_140671c80_handle {
 };
 static_assert(sizeof(Struct_140671c80_handle) == 0x8, "Struct_140671c80_handle layout");
 }
-extern "C" void sub_1406b77a0(void* a1p, void* a2p);
+extern "C" void TransferQueueItems(void* a1p, void* a2p);  // 1406b77a0
 extern "C" void Free_e3eb0(Struct_14021eab0* unused, Struct_140218000* p);  // 140ce3eb0
 extern "C" void NiPointer_Release_9adc0(void* p);  // 14019adc0
 namespace {
@@ -100,7 +100,7 @@ struct Actor;
 struct Obj;
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void VerletSimulation_AddGeometry(void* a1, NiNode* a2, unsigned int a3);  // 140601320
-extern "C" unsigned int sub_140602010(void* a1, NiNode* a2, float a3, const void* a4, const void* a5);
+extern "C" unsigned int VerletSimulation_AddCapsule(void* a1, NiNode* a2, float a3, const void* a4, const void* a5);  // 140602010
 extern "C" float Actor_GetHeight(Actor* self);  // 140685a30
 extern "C" bool Actor_GetCollisionBoxBounds(void* a1, void* a2, void* a3, void* a4, void* a5);  // 1406bd990
 extern "C" void AIProcess_SetMiddleHigh_FaceTargetSourceNode(void* a, void* b);  // 140728e50
@@ -687,7 +687,7 @@ extern "C" extern MemoryManager DAT_14369a810;
 extern "C" extern char DAT_1418100a8[];  // "Arrow%d"
 extern "C" extern char DAT_141b58020[];  // ""
 extern "C" void** AIProcess_GetBothHands(void*);  // 1407206a0
-extern "C" int sub_14068ab20(void*, void*);
+extern "C" int Actor_GetAmmoCount(void*, void*);  // 14068ab20
 extern "C" void FormatString_27190(void*, const char*, ...);  // 140127190
 namespace {
 struct FixedStr_1406c8690 {
@@ -851,8 +851,8 @@ static_assert(sizeof(Struct_1407dc760_owner) == 0xA8, "Struct_1407dc760_owner la
 }
 extern "C" NiNode* TESObjectREFR_Get3D2(void* ref);  // 1402ebce0
 extern "C" unsigned long long RagdollSystemUtils_RemoveRagdollFromWorldFunctor_call(void* flag, void* pobj);  // 140555f80
-extern "C" void sub_1406b7c40(IAnimationGraphManagerHolder* self, void* arg);
-extern "C" void sub_1406b8190(IAnimationGraphManagerHolder* self, void* arg);
+extern "C" void IAnimationGraphManagerHolder_HasRagdoll(IAnimationGraphManagerHolder* self, void* arg);  // 1406b7c40
+extern "C" void IAnimationGraphManagerHolder_InitRagdoll(IAnimationGraphManagerHolder* self, void* arg);  // 1406b8190
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct LockHold {
@@ -958,19 +958,19 @@ void Actor::InitRagdollShapes_140671fe0() {
     float r = get_radius(this);
     pB.z += Actor_GetHeight(this) - r;
 
-    unsigned short capeShape = sub_140602010(g_ActorProcessManager_ctor_ptr, node, get_radius(this), &pA.x, &pB.x);
+    unsigned short capeShape = VerletSimulation_AddCapsule(g_ActorProcessManager_ctor_ptr, node, get_radius(this), &pA.x, &pB.x);
     sub_140728ea0(this->currentProcess, 0, (char*)(uintptr_t)capeShape);
 
     float outVal;
     Struct_14069e080* leftCalfKey = (Struct_14069e080*)(&FixedStrings_GetSingleton()->npcLCalf);
     if (Actor_GetCollisionBoxBounds(call_vfunc_378(this), leftCalfKey, &pA.x, &pB.x, &outVal)) {
-        unsigned short calfLeftShape = sub_140602010(g_ActorProcessManager_ctor_ptr, node, outVal * 2.0f, &pA.x, &pB.x);
+        unsigned short calfLeftShape = VerletSimulation_AddCapsule(g_ActorProcessManager_ctor_ptr, node, outVal * 2.0f, &pA.x, &pB.x);
         sub_140728ea0(this->currentProcess, (char*)1, (char*)(uintptr_t)calfLeftShape);
     }
 
     Struct_14069e080* rightCalfKey = (Struct_14069e080*)(&FixedStrings_GetSingleton()->npcRCalf);
     if (Actor_GetCollisionBoxBounds(call_vfunc_378(this), rightCalfKey, &pA.x, &pB.x, &outVal)) {
-        unsigned short calfRightShape = sub_140602010(g_ActorProcessManager_ctor_ptr, node, outVal * 2.0f, &pA.x, &pB.x);
+        unsigned short calfRightShape = VerletSimulation_AddCapsule(g_ActorProcessManager_ctor_ptr, node, outVal * 2.0f, &pA.x, &pB.x);
         sub_140728ea0(this->currentProcess, (char*)2, (char*)(uintptr_t)calfRightShape);
     }
 }
@@ -1389,7 +1389,7 @@ void Actor::AdjustArrowsInQuiver(char** root3D /* src: GUESS (medium) */, NiNode
     if (!this->currentProcess) return;
     InventoryEntryData* ammo = (InventoryEntryData*)AIProcess_GetBothHands(this->currentProcess);  // src: GUESS (medium) equipped ammo list
     if (!ammo) return;
-    int count = sub_14068ab20(this, ammo->object);  // src: GUESS (medium) number of arrows to show
+    int count = Actor_GetAmmoCount(this, ammo->object);  // src: GUESS (medium) number of arrows to show
     if (!quiver) {
         quiver = (NiNode*)((char* (*)(void*, void*, bool))BSUtilities_GetObjectByName)(((Struct_1406c8690_root3D*)(*root3D))->unk08, &FixedStrings_GetSingleton()->arrowQuiver, true);
         if (!quiver) return;
@@ -1556,9 +1556,9 @@ void Actor::DecrementCounterAndNotify() {
     EmptyFunction_66fd0(g_MainInitializeAfterDataLoad_ptr);
 }
 
-// sub_14075e0d0  name: Actor::ResetMountGraphVariable  // src: GUESS (confidence: low) (gets mount from global actor via GetMount, sets graph bool to false; called from Load3D/Set3D)
+// sub_14075e0d0  name: PlayerCharacter::SetMountInjured  // src: GUESS (confidence: medium) (calls SetInjuredfalse on the player's mount when the flag is false; true does nothing)
 // sub_14075e0d0: queries active ref from global manager and invokes sub_140673cc0 when flag is false
-void Actor::ResetMountGraphVariable(bool suppressCall /* src: GUESS (low) */) {
+void Actor::SetMountInjured(bool suppressCall /* src: GUESS (low) */) {
     SKD_FN(14075e0d0);
     RefPtr activeRef;  // src: GUESS (medium) (filled by GetMount out-param)
     if (!suppressCall) {
@@ -1576,12 +1576,12 @@ unsigned long long Actor::UpdateRagdollConstraints() {
     // Only proceed when not in ragdoll state and the flag bits at +0xC8 are clear.
     if (!(unsigned char)returnValue && (this->actorState1.lifeState & 0x3C000) == 0) {
         char gotFlag = 0;  // src: GUESS (medium) out flag from sub_1406b7c40
-        sub_1406b7c40(&static_cast<IAnimationGraphManagerHolder&>(*this), &gotFlag);
+        IAnimationGraphManagerHolder_HasRagdoll(&static_cast<IAnimationGraphManagerHolder&>(*this), &gotFlag);
         if (gotFlag) {
             NiAVObject* target = TESObjectREFR_Get3D2(this);  // src: GUESS (medium) node returned by helper
             target->UpdateRigidConstraints(0, 1, 1);
             char releaseFlag = 0;  // src: GUESS (low) passed to release helper
-            sub_1406b8190(&static_cast<IAnimationGraphManagerHolder&>(*this), &releaseFlag);
+            IAnimationGraphManagerHolder_InitRagdoll(&static_cast<IAnimationGraphManagerHolder&>(*this), &releaseFlag);
             char walkFlag = 0;  // src: GUESS (medium) flag reused by list walk
             Struct_1407dc760_refObj* refObj = 0;  // src: GUESS (medium) refcounted object out param
             returnValue = (unsigned char)static_cast<IAnimationGraphManagerHolder&>(*this).GetAnimationGraphManagerImpl(&refObj);

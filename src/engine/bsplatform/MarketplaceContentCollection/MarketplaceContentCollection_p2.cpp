@@ -22,10 +22,10 @@ struct BSStr;
 struct PtrVec;
 extern "C" char DAT_141b58020[];
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" char* sub_1415bfca0(void* self, void* src);
+extern "C" char* MarketplaceContentCollection_ctor(void* self, void* src);  // 1415bfca0
 extern "C" bool MarketplaceContentCollection_TryActivateContent(MarketplaceContentCollection* self);  // 1415be1d0
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void MarketplaceContentCollection_dtor_bfad0(void* self) noexcept;  // 1415bfad0
 extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
@@ -35,7 +35,7 @@ struct Buf {
     ~Buf() { MarketplaceContentCollection_dtor_bfad0(d); }
 };
 }
-extern "C" long long sub_1415becb0(void* self);
+extern "C" long long FindMarketplaceCollection(void* self);  // 1415becb0
 extern "C" NamedObjectRecord* NamedObjectRecord_assign(void* self, NamedObjectRecord* p);  // 1415beec0
 
 // sub_140590a60  name: MarketplaceContentCollection::AddContentRecord  // src: GUESS (confidence: medium) (builds a 264-byte record from the collection name, sets a flag, pushes it into a vector, then dispat)
@@ -51,7 +51,7 @@ void MarketplaceContentCollection::AddContentRecord(char flag /* src: GUESS (med
     range[0] = 0;
     ((Struct_140590a60_range*)range)->unk08 = 0;
     BSString_Set_0d710(range, name, 0);
-    sub_1415bfca0(record.d, range);
+    MarketplaceContentCollection_ctor(record.d, range);
     if (MarketplaceContentCollection_TryActivateContent((MarketplaceContentCollection*)record.d)) {
         record.d[0x8b] = flag;
         range[0] = 0;
@@ -59,7 +59,7 @@ void MarketplaceContentCollection::AddContentRecord(char flag /* src: GUESS (med
         range[2] = 0;
         dataPtr = (Opaque_140590a60_dataPtr*)record.d;
         vector_void_ptr_Emplace_reallocate(range, nullptr, &dataPtr);
-        sub_1415bb460(0x3b, range, 0);  // BSPlatform::DispatchListenerEvent
+        BSPlatform_DispatchListenerEvent(0x3b, range, 0);  // BSPlatform::DispatchListenerEvent
         unsigned long long freePtr = range[0];  // src: GUESS (low) block start used for the release
         if (range[0]) {
             if ((8 * ((range[1] - range[0]) >> 3)) >= 0x1000) {
@@ -86,7 +86,7 @@ bool MarketplaceContentCollection::TryActivateContent() {
     if (*(char**)&this->unk58.size)
         key = *(char**)&this->unk58.size;
     BSString_Set_0d710(&data, key, 0);
-    NamedObjectRecord* hit = (NamedObjectRecord*)sub_1415becb0(&data);  // src: GUESS (medium) lookup result
+    NamedObjectRecord* hit = (NamedObjectRecord*)FindMarketplaceCollection(&data);  // src: GUESS (medium) lookup result
     NamedObjectRecord* found = hit;  // src: GUESS (medium) kept for the return flag
     if (hit)
         NamedObjectRecord_assign(this, hit);

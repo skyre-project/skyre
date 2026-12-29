@@ -9,7 +9,7 @@
 typedef unsigned long long u64;
 
 extern "C" unsigned long long* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
-extern "C" u64* sub_1415c1930(unsigned int code, void* p);
+extern "C" u64* SendMarketplaceItemEvent(unsigned int code, void* p);  // 1415c1930
 extern "C" UI_DialogMessage* UIMessageManager_CreateDialogMessage(void* a1, void* a2);  // 1415f90c0
 extern "C" char DAT_141b5c670[];
 extern "C" void* DAT_14369acd8;
@@ -17,7 +17,7 @@ extern "C" void* DAT_14369acd8;
 extern "C" u64* sub_1415c5d40(Struct_1415c5d40* self) {
     Struct_1415ca830* dataHolder = (Struct_1415ca830*)self->unk68;  // src: GUESS (low)
     if (!dataHolder->unkE2)
-        return sub_1415c1930(0xc, dataHolder);
+        return SendMarketplaceItemEvent(0xc, dataHolder);
     // Interned key for the CreationsEnableFailDependency setting
     u64* internedName = StringInternMap_GetOrInsert("CreationsEnableFailDependency");  // src: GUESS (medium)
     __m128i sig = *(__m128i*)kVec4_1220_680_2620_1480;  // src: GUESS (low)

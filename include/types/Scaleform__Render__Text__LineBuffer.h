@@ -12,7 +12,7 @@ struct Scaleform__Render__Text__LineBuffer {
     SKD_METHOD bool IsLineVisible(unsigned int index /* src: GUESS (high) */, float threshold /* src: GUESS (medium) */); // sub_140e33470
     SKD_METHOD void RemoveLines(unsigned int start /* src: GUESS (high) */, unsigned int count /* src: GUESS (high) */); // sub_140e33810
     SKD_METHOD bool Scale(float scaleFactor /* name src: FO4_PDB */); // sub_140e33b60
-    SKD_METHOD unsigned* InsertNewLine(unsigned idx /* src: GUESS (medium) */, unsigned countA /* src: GUESS (low) */, unsigned countB /* src: GUESS (low) */, int kind /* src: GUESS (medium) */); // sub_140e33360
+    SKD_METHOD unsigned* InsertNewLine_33360(unsigned idx /* src: GUESS (medium) */, unsigned countA /* src: GUESS (low) */, unsigned countB /* src: GUESS (low) */, int kind /* src: GUESS (medium) */); // sub_140e33360
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     void* linesData;                         // 00  // src: FO4_PDB (confidence: high) LineBuffer::Lines.Data.Data (line pointer array indexed in Scale and FindLineAtYOffset)

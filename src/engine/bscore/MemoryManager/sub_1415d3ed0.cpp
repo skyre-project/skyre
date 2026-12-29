@@ -24,13 +24,13 @@ void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, si
 void* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(void*, int*, void*, int*);
 void SharedPtrControlBlock_Decref(void*);  // release
 void BSTArray_EmplaceMove(void*, void*);  // array push_back(pair*)
-void* sub_1415e49d0(void*, int, void*, int);
+void* MarketplaceEvent_make_EventHandler(void*, int, void*, int);
 void operator_delete_sized(void*, u64);  // sized operator delete
 extern "C" void sub_1415d24b0(char* a, char* b, char* c);
 extern "C" void Marketplace_UpdatePriceDisplay(Opaque_1415d24e0_self* a1, long long** a2, int a3);
 void sub_1415d2690(void);
 extern "C" void sub_1415d26a0(int a1, char**** a2, unsigned a3);
-void sub_1415d27e0(void);
+void Marketplace_UpdateSideBarCategory(void);
 }
 
 namespace {
@@ -82,7 +82,7 @@ extern "C" s64 sub_1415d3ed0(Opaque_1415d3ed0_unused* unused) {
     int cnt, id;
     void* volatile sp;
     {
-        Set(f, (void*)&sub_1415d27e0);
+        Set(f, (void*)&Marketplace_UpdateSideBarCategory);
         *(void**)((char*)&f + 0x38) = &f;
         cnt = 0;
         id = 0x25;
@@ -96,7 +96,7 @@ extern "C" s64 sub_1415d3ed0(Opaque_1415d3ed0_unused* unused) {
         BSTArray_EmplaceMove(&g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator, &r);
     }
     {
-        Set(f, (void*)&sub_1415d27e0);
+        Set(f, (void*)&Marketplace_UpdateSideBarCategory);
         *(void**)((char*)&f + 0x38) = &f;
         cnt = 0;
         id = 0x26;
@@ -110,7 +110,7 @@ extern "C" s64 sub_1415d3ed0(Opaque_1415d3ed0_unused* unused) {
         BSTArray_EmplaceMove(&g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator, &r);
     }
     {
-        Set(f, (void*)&sub_1415d27e0);
+        Set(f, (void*)&Marketplace_UpdateSideBarCategory);
         *(void**)((char*)&f + 0x38) = &f;
         cnt = 0;
         id = 0x27;
@@ -124,7 +124,7 @@ extern "C" s64 sub_1415d3ed0(Opaque_1415d3ed0_unused* unused) {
         BSTArray_EmplaceMove(&g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator, &r);
     }
     {
-        Set(f, (void*)&sub_1415d27e0);
+        Set(f, (void*)&Marketplace_UpdateSideBarCategory);
         *(void**)((char*)&f + 0x38) = &f;
         cnt = 0;
         id = 0x28;
@@ -138,7 +138,7 @@ extern "C" s64 sub_1415d3ed0(Opaque_1415d3ed0_unused* unused) {
         BSTArray_EmplaceMove(&g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator, &r);
     }
     {
-        Set(f, (void*)&sub_1415d27e0);
+        Set(f, (void*)&Marketplace_UpdateSideBarCategory);
         *(void**)((char*)&f + 0x38) = &f;
         cnt = 0;
         id = 0x29;
@@ -152,7 +152,7 @@ extern "C" s64 sub_1415d3ed0(Opaque_1415d3ed0_unused* unused) {
         BSTArray_EmplaceMove(&g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator, &r);
     }
     {
-        Set(f, (void*)&sub_1415d27e0);
+        Set(f, (void*)&Marketplace_UpdateSideBarCategory);
         *(void**)((char*)&f + 0x38) = &f;
         cnt = 0;
         id = 0x2a;
@@ -166,7 +166,7 @@ extern "C" s64 sub_1415d3ed0(Opaque_1415d3ed0_unused* unused) {
         BSTArray_EmplaceMove(&g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator, &r);
     }
     {
-        Set(f, (void*)&sub_1415d27e0);
+        Set(f, (void*)&Marketplace_UpdateSideBarCategory);
         *(void**)((char*)&f + 0x38) = &f;
         cnt = 0;
         id = 0x2b;
@@ -180,7 +180,7 @@ extern "C" s64 sub_1415d3ed0(Opaque_1415d3ed0_unused* unused) {
         BSTArray_EmplaceMove(&g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator, &r);
     }
     {
-        Set(f, (void*)&sub_1415d27e0);
+        Set(f, (void*)&Marketplace_UpdateSideBarCategory);
         *(void**)((char*)&f + 0x38) = &f;
         cnt = 0;
         id = 0x2c;
@@ -194,7 +194,7 @@ extern "C" s64 sub_1415d3ed0(Opaque_1415d3ed0_unused* unused) {
         BSTArray_EmplaceMove(&g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator, &r);
     }
     {
-        Set(f, (void*)&sub_1415d27e0);
+        Set(f, (void*)&Marketplace_UpdateSideBarCategory);
         *(void**)((char*)&f + 0x38) = &f;
         cnt = 0;
         id = 0x2d;
@@ -208,7 +208,7 @@ extern "C" s64 sub_1415d3ed0(Opaque_1415d3ed0_unused* unused) {
         BSTArray_EmplaceMove(&g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator, &r);
     }
     {
-        Set(f, (void*)&sub_1415d27e0);
+        Set(f, (void*)&Marketplace_UpdateSideBarCategory);
         *(void**)((char*)&f + 0x38) = &f;
         cnt = 0;
         id = 0x2f;
@@ -222,7 +222,7 @@ extern "C" s64 sub_1415d3ed0(Opaque_1415d3ed0_unused* unused) {
         BSTArray_EmplaceMove(&g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator, &r);
     }
     {
-        Set(f, (void*)&sub_1415d27e0);
+        Set(f, (void*)&Marketplace_UpdateSideBarCategory);
         *(void**)((char*)&f + 0x38) = &f;
         cnt = 0;
         id = 0x30;
@@ -236,7 +236,7 @@ extern "C" s64 sub_1415d3ed0(Opaque_1415d3ed0_unused* unused) {
         BSTArray_EmplaceMove(&g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator, &r);
     }
     {
-        Set(f, (void*)&sub_1415d27e0);
+        Set(f, (void*)&Marketplace_UpdateSideBarCategory);
         *(void**)((char*)&f + 0x38) = &f;
         cnt = 0;
         id = 0x31;
@@ -250,7 +250,7 @@ extern "C" s64 sub_1415d3ed0(Opaque_1415d3ed0_unused* unused) {
         BSTArray_EmplaceMove(&g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator, &r);
     }
     {
-        Set(f, (void*)&sub_1415d27e0);
+        Set(f, (void*)&Marketplace_UpdateSideBarCategory);
         *(void**)((char*)&f + 0x38) = &f;
         cnt = 0;
         id = 0x32;
@@ -264,7 +264,7 @@ extern "C" s64 sub_1415d3ed0(Opaque_1415d3ed0_unused* unused) {
         BSTArray_EmplaceMove(&g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator, &r);
     }
     {
-        Set(f, (void*)&sub_1415d27e0);
+        Set(f, (void*)&Marketplace_UpdateSideBarCategory);
         *(void**)((char*)&f + 0x38) = &f;
         cnt = 0;
         id = 0x33;
@@ -280,25 +280,25 @@ extern "C" s64 sub_1415d3ed0(Opaque_1415d3ed0_unused* unused) {
     {
         Set(f, (void*)&sub_1415d26a0);
         Rel g(r.b);
-        BSTArray_EmplaceMove(&g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&r, 0x3, &f, 0));
+        BSTArray_EmplaceMove(&g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&r, 0x3, &f, 0));
     }
     {
         Set(f, (void*)&sub_1415d26a0);
         Rel g(r.b);
-        BSTArray_EmplaceMove(&g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&r, 0x5, &f, 0));
+        BSTArray_EmplaceMove(&g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&r, 0x5, &f, 0));
     }
     {
         Set(f, (void*)&Marketplace_UpdatePriceDisplay);
         Rel g(r.b);
-        BSTArray_EmplaceMove(&g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&r, 0x3f, &f, 0));
+        BSTArray_EmplaceMove(&g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&r, 0x3f, &f, 0));
     }
     {
         Set(f, (void*)&sub_1415d24b0);
         Rel g(r.b);
-        BSTArray_EmplaceMove(&g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&r, 0x40, &f, 0));
+        BSTArray_EmplaceMove(&g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&r, 0x40, &f, 0));
     }
     Set(f, (void*)&sub_1415d2690);
-    BSTArray_EmplaceMove(&g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator, sub_1415e49d0(&r, 0xb, &f, 0));
+    BSTArray_EmplaceMove(&g_Marketplace_RegisterEventHandlers_BSTArrayHeapAllocator, MarketplaceEvent_make_EventHandler(&r, 0xb, &f, 0));
     if (r.b) SharedPtrControlBlock_Decref((void*)r.b);
     return 0;
 }

@@ -230,10 +230,10 @@ static __forceinline void Assign140532790(QuestAliasLoadContext* dst, const int*
     memcpy_s((char*)dst + 8, 0x30, src + 2, 0x30);  // the 48-byte payload
 }
 
-// sub_140532790  name: BGSStoryEvent::BGSStoryEvent  // src: LE_MAP (??0BGSStoryEvent@@QAE@ABV0@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.6, 4.5 above the next one)
+// sub_140532790  name: BGSStoryEvent::BGSStoryEvent  // src: LE_MAP (matched by reading the code, confidence: high: copies id, index and members of another story event; copy constructor in the LE map)
 // sub_140532790: copy 8-byte header + 48-byte payload from a2 into a1; on null/invalid, set errno=EINVAL and call invalid_parameter_noinfo.
 // body: MUDCRAB (skyrim_shared/quest/BGSStoryEvent_532790.cpp)
-QuestAliasLoadContext* BGSStoryEvent::Construct_140532790(int* src /* src: GUESS (medium) */) {
+QuestAliasLoadContext* BGSStoryEvent::ctor(int* src /* src: GUESS (medium) */) {
     SKD_FN(140532790);
     QuestAliasLoadContext* dst /* src: GUESS (medium) */ = (QuestAliasLoadContext*)this;
     dst->aliasId = src[0];

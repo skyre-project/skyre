@@ -202,7 +202,7 @@ extern "C" void AIProcess_AlignToFurnitureAndAddPostAnimSitSleep(AIProcess* self
 extern "C" void SitSleepIdleHandlerHelper_SetActorSitSleepState(AIProcess* a, Actor* b, unsigned int c, unsigned int* d, unsigned int e);  // 1407246a0
 extern "C" void AIProcess_SetFurniture(char* a, char* b, char* c);  // 140726fe0
 extern "C" bool PlayerCharacter_IsSleepingorResting(char* a);  // 140741350
-extern "C" int sub_140779d70(unsigned int a);
+extern "C" int TESPackage_GetProcedureCountForType(unsigned int a);  // 140779d70
 extern "C" void* RTDynamicCast_a97da(void* p, long offset, void* from, void* to, int isRef);  // 1415a97da
 extern "C" float DAT_14209fe48;
 extern "C" char desc_1420de278[];
@@ -567,7 +567,7 @@ __forceinline void GoToFurniture(AIProcess* process, Actor* actor, TESPackage* p
         return;
     }
     process->ClearFurniture(actor);
-    AIProcess_SetProcedureIndexRunning(process, sub_140779d70(package->procedureType) - 1);
+    AIProcess_SetProcedureIndexRunning(process, TESPackage_GetProcedureCountForType(package->procedureType) - 1);
 }
 
 // Follows the actor that is the package's location, when it has moved far enough (fAIRandomizeInitialLocationMinRadius) or the

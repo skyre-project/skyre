@@ -1,4 +1,4 @@
-// name: FormatExceptionWithChar  // src: GUESS (confidence: low) (appends exception what text, a delimiter, then the char or its decimal value; consumes the exception)
+// name: MakeContentImageName  // src: GUESS (confidence: medium) (id text, a dot, then a letter or number; callers pass image index, P or B for the marketplace entry's pictures)
 // sub_14058a840 -- format "<what()> <delim><c>" into the std::string-layout out buffer a3: assign the exception
 // object's message (const char* at a1+0x18, or the shared default text), append a one-char delimiter, then append
 // the character itself when it is alphabetic, otherwise its decimal value. Finishes by destroying the exception

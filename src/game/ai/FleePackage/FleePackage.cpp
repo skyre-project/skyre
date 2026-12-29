@@ -229,7 +229,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
-extern "C" void sub_1407bb900(char** a1, int index, unsigned int count);
+extern "C" void BSTArray_ConstructDefaultItems_bb900(char** a1, int index, unsigned int count);  // 1407bb900
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);  // 140639cd0
 extern "C" void BGSSaveGameBuffer_WriteRefHandle(BGSSaveGameBuffer* buf, int* v, unsigned z);  // 14017ad80
 extern "C" void TESPackage_LoadGame(void* self, void* s);  // 14049d600
@@ -494,7 +494,7 @@ char* FleePackage::CreateAvoidNodeArray() {
                     if (!ok)
                         store = false;
                     else
-                        sub_1407bb900((char**)recArr, recArr->unk10, newCount - recArr->unk10);  // src: GUESS (low)
+                        BSTArray_ConstructDefaultItems_bb900((char**)recArr, recArr->unk10, newCount - recArr->unk10);  // src: GUESS (low)
                 }
             }
             if (store) recArr->unk10 = newCount;

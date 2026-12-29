@@ -68,9 +68,9 @@ extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420791f0[];
 extern "C" char DAT_1420791f4[];
 
-// sub_1401fa670  name: BGSConstructFormsInFileMap::GetOrCreateFormEntry  // src: GUESS (confidence: low) (lazy-creates hash node at self+0x38, keys lookup on form->formID, allocates and inserts on miss, the)
+// sub_1401fa670  name: BGSConstructFormsInFileMap::AddCellForm  // src: LE_MAP (matched by reading the code, confidence: high: worldspace, cell x and y, form; AddForm calls it for exterior references; LE map)
 // Lazy-init node at this+0x38, hash lookup by form->formID, allocate-on-miss, then dispatch to sub_1401f9880.
-long long BGSConstructFormsInFileMap::GetOrCreateFormEntry(TESForm* form /* src: GUESS (medium) */, unsigned arg3 /* src: GUESS (low) */, unsigned arg4 /* src: GUESS (low) */, long long arg5 /* src: GUESS (low) */, int arg6 /* src: GUESS (low) */, int arg7 /* src: GUESS (low) */) {
+long long BGSConstructFormsInFileMap::AddCellForm_fa670(TESForm* form /* src: GUESS (medium) */, unsigned arg3 /* src: GUESS (low) */, unsigned arg4 /* src: GUESS (low) */, long long arg5 /* src: GUESS (low) */, int arg6 /* src: GUESS (low) */, int arg7 /* src: GUESS (low) */) {
     SKD_FN(1401fa670);
     Struct_1401fa3f0* self /* src: GUESS (medium) */ = (Struct_1401fa3f0*)this;
     Struct_1401fa670_node* node = (Struct_1401fa670_node*)*(long long*)&self->unk38;  // src: GUESS (medium) lazy-init hash table

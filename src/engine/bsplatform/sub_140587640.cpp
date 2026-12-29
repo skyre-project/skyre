@@ -99,28 +99,28 @@ extern "C" void* DAT_1431e0138;  // the Bethesda.net platform
 
 extern "C" void BSPlatform_BSUserContent_ctor_84ba0(UserContent* self, const UserContent* other);  // 140584ba0: BSUserContent copy constructor
 extern "C" void BSPlatform_BSUserContent_dtor_5d0f0(UserContent* self);  // 14125d0f0: ~BSUserContent
-extern "C" bool sub_14125d340(UserContent* self);  // has a valid name
-extern "C" Shared* sub_14058c5e0(UserContent* self);
+extern "C" bool BSPlatform_BSUserContent_IsDownloaded(UserContent* self);  // 14125d340: has a valid name
+extern "C" Shared* MarketplaceContent_GetOrCreate(UserContent* self);  // 14058c5e0
 extern "C" void BSString_Clear(Str* self);  // 14010c3b0
 extern "C" bool BSString_Set_0d710(Str* self, const char* text, unsigned int reserve);  // 14010d710: BSString::Set
 extern "C" void FreeBlockAndNull(Str* self);  // 14010d6a0: ~BSString
 extern "C" Name* BSPlatform_ContentId_ContentId_Copy(Name* self, const Name* other);  // 140584b00
 extern "C" void BSPlatform_ContentId_dtor(Name* self);  // 14125ad10
 extern "C" void MarketplaceContent_ctor_bde20(Record* self, Str* name);  // 1415bde20: MarketplaceContent(BSString name), takes the name
-extern "C" void sub_14058b1d0(UserContent* self, Record* record);
-extern "C" void sub_14058a840(Name* name, unsigned char code, msvc::String* text);  // takes the name
+extern "C" void BSPlatform_BSUserContent_FillMarketplaceContent(UserContent* self, Record* record);  // 14058b1d0
+extern "C" void MakeContentImageName(Name* name, unsigned char code, msvc::String* text);  // 14058a840: takes the name
 extern "C" void sub_1415bd560(Record* self, const char* error);
 extern "C" void sub_1415bd870(Record* self, unsigned char value);
-extern "C" void sub_1415bd8d0(Record* self, unsigned char value);
+extern "C" void MarketplaceContentEntry_SetOwned(Record* self, unsigned char value);  // 1415bd8d0
 extern "C" void sub_1415bd8e0(Record* self, unsigned char value);
 extern "C" void sub_1415bd9e0(Record* self, unsigned char value);
-extern "C" void sub_14058d370(Record* self);
+extern "C" void MarketplaceContent_UpdateBundles(Record* self);  // 14058d370
 extern "C" void MarketplaceContent_dtor_bdb80(Record* self);  // 1415bdb80: ~MarketplaceContent
 extern "C" void** vector_void_ptr_Emplace_reallocate(Arguments* self, void** where, const void* value);  // 14011a950: emplace with reallocation
 extern "C" Record* vector_Emplace_reallocate_1de30(Records* self, Record* where, const Record* value);  // 14011de30
-extern "C" Record* sub_14011e4b0(Record* self, const Record* other);  // MarketplaceContent copy constructor
+extern "C" Record* MarketplaceContent_ctor(Record* self, const Record* other);  // 14011e4b0: MarketplaceContent copy constructor
 extern "C" void DestroyElementVector_Thunk(Records* self);  // 14011cbe0: ~vector
-extern "C" void sub_1415bb460(unsigned int event, Arguments* arguments, unsigned int unused);  // tells the listeners
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int event, Arguments* arguments, unsigned int unused);  // 1415bb460: tells the listeners
 extern "C" const char* sub_1415bd020(unsigned int id);
 extern "C" void BSTArrayHeapAllocator_ctor(Struct_140587640_names* self);  // 140ce0cb0: BSTArrayHeapAllocator()
 extern "C" void BSTArrayBase_ctor(unsigned int* size);  // 140ce0970
@@ -148,8 +148,8 @@ inline void NotifyRecord(unsigned int event, Record* record) {
     Arguments arguments = {};
     void* argument = record;
     vector_void_ptr_Emplace_reallocate(&arguments, nullptr, &argument);
-    sub_14058d370(record);
-    sub_1415bb460(event, &arguments, 0);
+    MarketplaceContent_UpdateBundles(record);
+    BSPlatform_DispatchListenerEvent(event, &arguments, 0);
     if (arguments.first)
         arguments.FreeBlock();
 }
@@ -166,15 +166,15 @@ extern "C" void sub_140587640(unsigned int event /* src: GUESS (high) */, Struct
         alignas(16) UserContent content;
         BSPlatform_BSUserContent_ctor_84ba0(&content, it);
         if (onlyValid) {
-            if (!sub_14125d340(&content) && !content.marked) {
+            if (!BSPlatform_BSUserContent_IsDownloaded(&content) && !content.marked) {
                 BSPlatform_BSUserContent_dtor_5d0f0(&content);
                 ++it;
                 continue;
             }
         } else {
-            sub_14125d340(&content);
+            BSPlatform_BSUserContent_IsDownloaded(&content);
         }
-        Shared* shared = sub_14058c5e0(&content);
+        Shared* shared = MarketplaceContent_GetOrCreate(&content);
         if (event == 0x27)
             shared->marked = 1;
 
@@ -193,7 +193,7 @@ extern "C" void sub_140587640(unsigned int event /* src: GUESS (high) */, Struct
         CopyString(&nameArgument, name);
         alignas(16) Record record;
         MarketplaceContent_ctor_bde20(&record, &nameArgument);
-        sub_14058b1d0(&content, &record);
+        BSPlatform_BSUserContent_FillMarketplaceContent(&content, &record);
 
         msvc::RefCount* sharedCount = shared->readyCount;
         if (sharedCount) {
@@ -224,7 +224,7 @@ extern "C" void sub_140587640(unsigned int event /* src: GUESS (high) */, Struct
                 argument.second = copy.second;
                 CopyString(&argument.text, copy.text);
                 CopyString(&argument.title, copy.title);
-                sub_14058a840(&argument, 0x42, &error);
+                MakeContentImageName(&argument, 0x42, &error);
                 sub_1415bd560(&record, error.Data());
                 BSPlatform_ContentId_dtor(&copy);
                 if (error.capacity >= 16)
@@ -243,7 +243,7 @@ extern "C" void sub_140587640(unsigned int event /* src: GUESS (high) */, Struct
                 keep = false;
             } else {
                 shared->flag8B = content.flagChoice ? content.flag105 : content.flag104;
-                sub_1415bd8d0(&record, content.flagChoice ? content.flag105 : content.flag104);
+                MarketplaceContentEntry_SetOwned(&record, content.flagChoice ? content.flag105 : content.flag104);
                 shared->flag8A = content.flag104;
                 sub_1415bd8e0(&record, content.flag104);
                 NotifyRecord(3, &record);
@@ -258,7 +258,7 @@ extern "C" void sub_140587640(unsigned int event /* src: GUESS (high) */, Struct
             if (records.last == records.endOfBlock) {
                 vector_Emplace_reallocate_1de30(&records, records.last, &record);
             } else {
-                sub_14011e4b0(records.last, &record);
+                MarketplaceContent_ctor(records.last, &record);
                 ++records.last;
             }
         }
@@ -308,7 +308,7 @@ extern "C" void sub_140587640(unsigned int event /* src: GUESS (high) */, Struct
         *arguments.last = &records;
         ++arguments.last;
     }
-    sub_1415bb460(event, &arguments, 0);
+    BSPlatform_DispatchListenerEvent(event, &arguments, 0);
     if (arguments.first) {
         arguments.FreeBlock();
         arguments.first = nullptr;

@@ -7,7 +7,7 @@
 extern "C" void MainMenu_CreateDefaultMessage(void);  // 14095b410
 extern "C" void BNetAccountMenu_ShowEULA(unsigned int);  // 14057b9c0
 extern "C" void sub_140992430_unused_placeholder(void);
-extern "C" bool sub_140992430(unsigned int);
+extern "C" bool IsLoginError(unsigned int);  // 140992430
 extern "C" void BNetAccountMenu_OnLoginError(unsigned int);  // 14057bcb0
 extern "C" void BNetAccountMenu_OnLoginFailedByType(unsigned int);  // 14057c1b0
 extern "C" void BNetLogin_Start(void* a1, void* a2);  // 14060f560
@@ -58,7 +58,7 @@ extern "C" void sub_14057c650(unsigned int a1) {
         ((UIMessageQueue*)g_pUIMessageQueue)->AddMessage(g_pInterfaceStrings + 0x1A0, 3, nullptr);
         return;
     }
-    if (sub_140992430(v1)) {
+    if (IsLoginError(v1)) {
         BNetAccountMenu_OnLoginFailedByType(v1);
         return;
     }

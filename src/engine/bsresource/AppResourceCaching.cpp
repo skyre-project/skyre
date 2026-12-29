@@ -18,15 +18,15 @@ static_assert(sizeof(Struct_14063be60_ctx) == 0x12E, "Struct_14063be60_ctx layou
 extern "C" char* DAT_143230100;
 extern "C" void* DAT_1421a36d8;
 extern "C" void sub_140ecf240(char* a);
-extern "C" void BSResource_UnregisterNameFoundEventSink(char* a);
+extern "C" void BSResource_UnregisterNameFoundEventSink(char* a);  // 140ecf260
 extern "C" void sub_140ecf790(char* a);
 extern "C" void sub_140ecf7b0(char* a);
-extern "C" long long BSResourceContext_RemoveEntry(void* a, char* b);
-extern "C" long long sub_14063e1e0(void* a, char* b);
-extern "C" char* BSResource_GetCacheDrive(void* out);
-extern "C" void* BSResource_CacheDrive_Pause(void* h, int flag);
-extern "C" long long BSResource_CacheDrive_Resume(long long handle /* src: GUESS (low) */);
-extern "C" void BSResource_CacheDrive_Exit(void* a);
+extern "C" long long BSResourceContext_RemoveEntry(void* a, char* b);  // 14063d8d0
+extern "C" long long BSTEventSource_RemoveEventSink(void* a, char* b);  // 14063e1e0
+extern "C" char* BSResource_GetCacheDrive(void* out);  // 140ed79d0
+extern "C" void* BSResource_CacheDrive_Pause(void* h, int flag);  // 140ed8180
+extern "C" long long BSResource_CacheDrive_Resume(long long handle /* src: GUESS (low) */);  // 140ed8250
+extern "C" void BSResource_CacheDrive_Exit(void* a);  // 140ed82a0
 
 // sub_14063be60  name: AppResourceCaching::Enable  // src: FO4_PDB (?Enable@AppResourceCaching@@YAX_N@Z, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 8.3)
 // Sets the byte flag at g_ctx+0x12d to a1 and dispatches the matching enable/disable pair when it changes.
@@ -46,7 +46,7 @@ long long AppResourceCaching::Enable(unsigned char enable /* src: GUESS (high) *
         } else {
             sub_140ecf7b0((char*)ctx);
             BSResource_UnregisterNameFoundEventSink(sub8);
-            return sub_14063e1e0(TESDataHandlerPostBuildFileListS_pInstance, sub10);
+            return BSTEventSource_RemoveEventSink(TESDataHandlerPostBuildFileListS_pInstance, sub10);
         }
     }
     return flagValue;  // src: GUESS (low)

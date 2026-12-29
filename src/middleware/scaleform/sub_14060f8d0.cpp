@@ -1,4 +1,4 @@
-// name: NotifyWaiters_14060f8d0  // src: GUESS (confidence: low) (calls every std::function of a list with the result and empties the list)
+// name: BNetLogin_NotifyWaiters  // src: GUESS (confidence: medium) (calls every waiting login callback with the result, then empties the list)
 // Tells the result to all functions that wait for it, and forgets them.
 #include <windows.h>
 

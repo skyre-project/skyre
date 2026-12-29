@@ -119,7 +119,7 @@ extern "C" int GFxPathDataDecoder_GArrayPagedLH_POD_ReadEdge(void* reader, unsig
 extern "C" void GFxGlyphPathIterator_GArrayPagedLH_POD_readPathHeader(void* reader);  // 140e1f850
 extern "C" void sub_140e247a0(void* path);
 extern "C" void* GFxShapeNoStyles_ctor(void* memory, unsigned int pageSize);  // 140e24970
-extern "C" void sub_140e27050(void* path);
+extern "C" void GFxPathPacker_ClosePath(void* path);  // 140e27050
 extern "C" void GFxPathPacker_CurveToAbs(void* path, int cx, int cy, int ax, int ay);  // 140e27160
 extern "C" void sub_140e291b0(void* path, int x, int y);
 extern "C" void GFxPathPacker_Pack(void* path, void* a, void* b);  // 140e29220
@@ -247,7 +247,7 @@ extern "C" void* sub_140e171b0(Struct_140e171b0_font* self /* src: GUESS (medium
         }
 
         if (path.unk38) {
-            sub_140e27050(&path);
+            GFxPathPacker_ClosePath(&path);
             if (path.unk38)
                 GFxPathPacker_Pack(&path, shape->unk40, shape->unk58);
             anyPath = true;

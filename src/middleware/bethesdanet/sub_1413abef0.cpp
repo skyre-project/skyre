@@ -7,7 +7,7 @@ struct Holder {
 };
 
 extern "C" bool bnet_TokenUpgradeTask_HasUser(void* a1);  // 1413aa5e0
-extern "C" void sub_141382d60(char* thisAdj, Holder* h);
+extern "C" void bnet_TaskList_AddTask(char* thisAdj, Holder* h);  // 141382d60
 
 namespace {
 struct ClearObj {
@@ -23,7 +23,7 @@ extern "C" void* sub_1413abef0(char* object /* src: GUESS (low) */, Holder* a2) 
         v5.fn = a2->fn;
         a2->obj = 0;
         a2->fn = 0;
-        sub_141382d60(object, &v5);
+        bnet_TaskList_AddTask(object, &v5);
         ClearObj g{a2};
         if (a2->fn)
             return a2->fn(a2->obj);

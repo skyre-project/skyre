@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1400f4b30_DAT_14324f418) == 0x320, "Struct_1400f4b30
 // sub_1400f4b30: TLS-guarded AutoRegister factory init for MovementHandlerAgentDirectionPassThrough, then atexit tail.
 extern "C" void* BSFixedString_GetDirectionPassThrough(void);  // 14122c550
 extern "C" unsigned long long BSTScatterTable_InsertOrAssign_a3560(long long param_1, long long* param_2, long long* param_3);  // 1407a3560
-extern "C" void sub_141220170(char c, void* a);
+extern "C" void MovementAgent_RegisterSaveType(char c, void* a);  // 141220170
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -54,7 +54,7 @@ extern "C" int sub_1400f4b30(void) {
     long long* v4 = (long long*)&DAT_1433510e8;
     BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)v0, (long long*)&v4);
     DAT_1433510e8 = AutoRegisterMovementAgentCreator_MovementHandlerAgentDirectionPassThrough_vftable;
-    sub_141220170(5, v0);
+    MovementAgent_RegisterSaveType(5, v0);
     return crt_atexit(dtor_1417b7590);
   } catch (...) {
     throw;

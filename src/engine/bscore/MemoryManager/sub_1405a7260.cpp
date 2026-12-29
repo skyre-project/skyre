@@ -1,4 +1,4 @@
-// name: ReadNextEntryName  // src: GUESS (confidence: low) (calls a callback into a buffer at +0x38, stores begin/end pointers at +0xb8/+0xc0, clears buffer on )
+// name: stbi__refill_buffer  // src: GUESS (confidence: high) (stb_image: calls the read callback, handles zero bytes as end of file, resets the buffer pointers)
 // sub_1405a7260: calls fn at [this+0x10](this->[0x28], this+0x38, this->[0x34]); sets out-pointers at +0xb8/+0xc0 and clears the result path
 #include "types/MemoryManager.h"
 #include "skd_ints.h"

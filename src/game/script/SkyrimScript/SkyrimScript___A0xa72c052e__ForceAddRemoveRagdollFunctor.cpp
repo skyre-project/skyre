@@ -66,7 +66,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" unsigned long long RagdollSystemUtils_RemoveRagdollFromWorldFunctor_call(char* flag, long long** pobj);  // 140555f80
-extern "C" long long sub_140555fd0(char* flag, long long** pp);
+extern "C" long long RagdollSystemUtils_AddRagdollToWorldFunctor_operator(char* flag, long long** pp);  // 140555fd0
 extern "C" unsigned long long RagdollSystemUtils_SetPhysicsWorldFunctor_call(long long* ctx, long long** pobj);  // 140556020
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
@@ -185,7 +185,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::su
                 GraphMgrPtr mgr;
                 void* holder = &refPtr->unk38;  // src: GUESS (medium) (graph manager holder)
                 if ((*(bool (**)(void*, char**))(*(char**)holder + 0x10))(holder, &mgr.p)) {
-                    VisitGraphs(mgr.p, sub_140555fd0, &driverFlag);
+                    VisitGraphs(mgr.p, RagdollSystemUtils_AddRagdollToWorldFunctor_operator, &driverFlag);
                 }
             }
         } else {

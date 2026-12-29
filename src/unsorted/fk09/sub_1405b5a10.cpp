@@ -62,9 +62,9 @@ struct StdStr {
 extern "C" {
 long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);
 bool ContentMenu_GetMovieMember(char* a1, void* a2, char* a3);
-bool sub_140591b80(unsigned int a1);
+bool BSPlatform_IsErrorResult(unsigned int a1);
 void ModManagerMenu_FillEntry(Struct_1405b1bf0* a1);
-Rec* sub_140ce7930(Rec* self, int id, void* a3, void* a4);
+Rec* BSPlatform_ContentVersion_ctor(Rec* self, int id, void* a3, void* a4);
 Rec* Rec_ctor_e7ac0(Rec* self, const Rec* o);
 void FreeBlockAndNull_Member08(char* a);
 void ParseIntStringConfigValue(int* a1, const char* a2, void* a3, void* a4);
@@ -141,7 +141,7 @@ struct GFxValRoot {
 struct ScopedRec {
     Rec r;
     __forceinline ScopedRec() {
-        sub_140ce7930(&r, 0, nullptr, nullptr);
+        BSPlatform_ContentVersion_ctor(&r, 0, nullptr, nullptr);
     }
     __forceinline explicit ScopedRec(const Rec* o) {
         Rec_ctor_e7ac0(&r, o);
@@ -282,7 +282,7 @@ extern "C" void sub_1405b5a10(SharedArg sharedHandle /* src: GUESS (low) */, boo
             }
         }
     }
-    if (!sub_140591b80(((Struct_1405b5a10_ptr*)sharedHandle.ptr)->unk18)) {
+    if (!BSPlatform_IsErrorResult(((Struct_1405b5a10_ptr*)sharedHandle.ptr)->unk18)) {
         *doneOut = false;
     }
 }

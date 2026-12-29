@@ -61,7 +61,7 @@ extern "C" uint32_t DAT_14325a844;
 
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" long long hkpPhysicsSystemWithContacts_addContact(char* a1, char* a2);  // 140ba66a0
-extern "C" int sub_140ba9a60(void* a1, uint8_t* a2, uint64_t a3, RefObj* a4);
+extern "C" int hkpSaveContactPointsUtil_serializeCollisionEntry(void* a1, uint8_t* a2, uint64_t a3, RefObj* a4);  // 140ba9a60
 extern "C" RefObj* hkpSerializedAgentNnEntry_ctor(void* mem);  // 140baae60
 extern "C" __int64 sub_140bab020(void* a1, void* a2, int a3, __int64 a4, int a5);
 
@@ -129,7 +129,7 @@ extern "C" void sub_140ba9390(hkpSaveContactPointsUtil__SavePointsInput* a1, hkp
                                 Struct_140ba9390_raw* raw = (Struct_140ba9390_raw*)allocObj->blockAlloc(0x170);
                                 raw->unk08 = 0x170;
                                 RefObj* obj = hkpSerializedAgentNnEntry_ctor(raw);
-                                if (!sub_140ba9a60(a1, ptr, (uint64_t)(void*)a2->collisionInput, obj)) {
+                                if (!hkpSaveContactPointsUtil_serializeCollisionEntry(a1, ptr, (uint64_t)(void*)a2->collisionInput, obj)) {
                                     hkpPhysicsSystemWithContacts_addContact((char*)a3, (char*)obj);
                                 }
                                 hkReferencedObject_RemoveReference(obj);

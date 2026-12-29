@@ -32,7 +32,7 @@ extern "C" void bnet_Buffer_Close_81e30(bnet::SmallVector<unsigned long long, 4>
 extern "C" void WaitUntilDone_47af0();  // 141347af0: what the network threads run
 extern "C" Thread* bnet_JobQueue_StartThreads(JobQueue* self, size_t count);  // 141347f50: StartThreads
 extern "C" void bnet_BlockAllocator_ctor(void* arena, size_t size);  // 1413e3580: constructor
-extern "C" void sub_1413486a0(Client* self, int unk1, long long error, const char* text);  // AddEvent
+extern "C" void bnet_Client_AddEvent(Client* self, int unk1, long long error, const char* text);  // 1413486a0: AddEvent
 
 static __forceinline void StartWinSock(Client* self, const bnet::ProductInfo* product) {
     self->hasWinSock = false;
@@ -104,7 +104,7 @@ static __forceinline void ReportFailedThread(Client* self) {
     const Thread* last = self->jobs.threads + self->jobs.threadCount;
     for (const Thread* thread = self->jobs.threads; thread != last; ++thread) {
         if (thread->startResult) {
-            sub_1413486a0(self, 3, thread->startResult, "One or more Network thread creations failed");
+            bnet_Client_AddEvent(self, 3, thread->startResult, "One or more Network thread creations failed");
             return;
         }
     }

@@ -16,11 +16,11 @@ struct Str1401143a0 {
     size_t res;
 };
 
-extern "C" void std_string_push_back(void* s, char ch);
+extern "C" void std_string_push_back(void* s, char ch);  // 1401143a0
 extern "C" void std_String_base_Xran(void);  // 140114ab0
 extern "C" void* std_string_insert_size_type_const_string(void* a1, unsigned long long a2, const void* a3);  // 14013fc40
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
-extern "C" void sub_1415c1c10(unsigned int code);
+extern "C" void SendMarketplaceEvent(unsigned int code);  // 1415c1c10
 extern "C" int UI_textField_CursorX(const void* a1);  // 141610fb0
 extern "C" void _invalid_parameter_noinfo_noreturn(void);
 
@@ -79,7 +79,7 @@ extern "C" int sub_141610ca0(Struct_141610ca0* self /* src: GUESS (medium) */, c
     }
     // 9 = tab and 0x1B = escape are rejected
     if (key == 9 || key == 0x1B) {
-        sub_1415c1c10(0x17u);
+        SendMarketplaceEvent(0x17u);
         return 0;
     }
     // 0xA / 0xD = line feed / carriage return: report as enter

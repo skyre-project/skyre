@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1409c01e0_src) == 0x20, "Struct_1409c01e0_src layout
 }
 
 extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;  // 140383b70
-extern "C" void sub_140630200(void* self);
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" void* GameScript_ObjectBindPolicy_QueuedObject_ctor(void* d, void* s);  // 1409bfd80
 
 extern "C" void* sub_1409c01e0(Struct_1409c01e0_src* dstArg /* src: GUESS (medium) */, Struct_1409c01e0_src* srcArg /* src: GUESS (medium) */) {
@@ -38,7 +38,7 @@ extern "C" void* sub_1409c01e0(Struct_1409c01e0_src* dstArg /* src: GUESS (mediu
                 if (srcRef)
                     _InterlockedIncrement((volatile long*)srcRef);
                 *(volatile int**)&dst->unk10 = srcRef;
-                sub_140630200((int*)dstRef);
+                BSScript_BoundScript_DecRef((int*)dstRef);
             }
             volatile int* srcRef2 = (volatile int*)src->unk18;  // src: GUESS (low)
             volatile int* dstRef2 = (volatile int*)dst->unk18;  // src: GUESS (low)
@@ -46,7 +46,7 @@ extern "C" void* sub_1409c01e0(Struct_1409c01e0_src* dstArg /* src: GUESS (mediu
                 if (srcRef2)
                     _InterlockedIncrement((volatile long*)srcRef2);
                 *(volatile int**)&dst->unk18 = srcRef2;
-                sub_140630200((int*)dstRef2);
+                BSScript_BoundScript_DecRef((int*)dstRef2);
             }
         } else {
             // destination holds no refs yet; plain copy of the 0x8 payload
@@ -55,8 +55,8 @@ extern "C" void* sub_1409c01e0(Struct_1409c01e0_src* dstArg /* src: GUESS (mediu
     } else {
         if (dst->unk00 == 1) {
             // release the old destination references before overwriting
-            sub_140630200(dst->unk18);
-            sub_140630200(dst->unk10);
+            BSScript_BoundScript_DecRef(dst->unk18);
+            BSScript_BoundScript_DecRef(dst->unk10);
             BSScript_Object_ReleaseHeld(&dst->unk08);
         }
         dst->unk08 = src->unk08;

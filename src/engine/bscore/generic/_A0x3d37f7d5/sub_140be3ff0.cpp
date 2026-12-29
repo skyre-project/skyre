@@ -13,7 +13,7 @@ struct Struct_140be3ff0_tlsData {
 };
 static_assert(sizeof(Struct_140be3ff0_tlsData) == 0x60, "Struct_140be3ff0_tlsData layout");
 }
-extern "C" void* sub_140be3740(void* self);
+extern "C" void* hkbAssetLoader_dtor(void* self);  // 140be3740
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" char DAT_141a08e58[];
 extern "C" DWORD DAT_14325a844;
@@ -21,7 +21,7 @@ extern "C" _A0x3d37f7d5__NullAssetLoader* sub_140be3ff0(_A0x3d37f7d5__NullAssetL
     _A0x3d37f7d5__NullAssetLoader* self = obj;  // src: GUESS (high)
     try {
         *(void**)self = NullAssetLoader_vftable;
-        sub_140be3740(self);
+        hkbAssetLoader_dtor(self);
         if (!(flags & 1))
             return self;
         if (flags & 4) {

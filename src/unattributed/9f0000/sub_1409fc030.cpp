@@ -7,12 +7,12 @@
 
 // Opaque_1409fc030_reserved: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409fc030_reserved;
-extern "C" void* SkyrimVM_RegisterSleepEvent(SkyrimVM* self, float v, void* p, int z);  // 1409d96a0
+extern "C" void* SkyrimVM_RegisterForUpdateGameTime(SkyrimVM* self, float v, void* p, int z);  // 1409d96a0
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 extern "C" void* sub_1409fc030(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, Opaque_1409fc030_reserved* reserved /* src: GUESS (low) */, ActiveEffect* data /* src: GUESS (low) */, float value /* src: GUESS (low) */) {
     void* target = self->GetObjectHandlePolicy1();  // src: GUESS (low)
     SkyrimVM* global = GameVM_pInstance;  // src: GUESS (medium)
     void* result = (*(void* (**)(void*, int, void*))(*(char**)target + 0x20))(target, 0x8e, data);  // src: GUESS (medium)
-    return SkyrimVM_RegisterSleepEvent(global, value, result, 0);
+    return SkyrimVM_RegisterForUpdateGameTime(global, value, result, 0);
 }

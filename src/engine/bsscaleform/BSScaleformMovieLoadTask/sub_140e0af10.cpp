@@ -9,7 +9,7 @@ extern "C" void GRefCountNTSImpl_Release(void* refCounted);  // 140cf3270: GRefC
 extern "C" void GFxLogBase_GFxStream_LogError(void* log, const char* format, ...);  // 140d63480: GFxLogBase::LogError
 extern "C" void GFxStream_SyncFileStream(gfx::Stream* stream);  // 140d79d80: GFxStream::SyncFileStream
 extern "C" GMemoryHeap* GFxMovieDataDef_LoadTaskData_GetImageHeap(void* loadData);  // 140d80510: GFxMovieDataDef::LoadTaskData::GetImageHeap
-extern "C" unsigned long long sub_140df9620(void* loadStates, unsigned int loadFlags);  // may the images be in the heap of all movies?
+extern "C" unsigned long long GFxLoadStates_GetBindImageCreator(void* loadStates, unsigned int loadFlags);  // 140df9620: may the images be in the heap of all movies?
 extern "C" void GFxLoadProcess_AddImageResource(void* process, unsigned int* resourceId, void* image);  // 140df8400: GFxLoadProcess::AddImageResource
 
 extern "C" GMemoryHeap* DAT_143275ae0;  // GMemory::pGlobalHeap
@@ -50,7 +50,7 @@ struct LoadProcess {  // GFxLoadProcess
 
     __forceinline gfx::Stream* GetStream() { return altStream ? altStream : &ownStream; }
     __forceinline GMemoryHeap* ImageHeap() const {
-        return sub_140df9620(loadStates, loadFlags) ? GMemory_pGlobalHeap : GFxMovieDataDef_LoadTaskData_GetImageHeap(loadData);
+        return GFxLoadStates_GetBindImageCreator(loadStates, loadFlags) ? GMemory_pGlobalHeap : GFxMovieDataDef_LoadTaskData_GetImageHeap(loadData);
     }
 };
 static_assert(sizeof(gfx::Stream) == 0x68 && sizeof(LoadProcess) == 0x3F0, "GFxLoadProcess layout");

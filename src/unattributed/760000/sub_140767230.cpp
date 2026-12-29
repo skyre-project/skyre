@@ -1,4 +1,4 @@
-// name: DestroyNodeChildren  // src: GUESS (confidence: low) (recursively tears down list[1] children, frees each with 0x10-byte dealloc, then clears list[0])
+// name: BSSimpleList::~BSSimpleList  // src: GUESS (confidence: high) (Destroys and frees each following 16-byte node, then clears the item; the caller then frees the head)
 // Recursive teardown of a singly linked node list rooted at a1[1]; clears a1[0] and a1[1].
 #include <windows.h>
 struct Opaque_140767230_ret;

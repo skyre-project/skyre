@@ -1,4 +1,4 @@
-// name: IsSourceNameValid  // src: GUESS (confidence: low) (early-returns on flag at +0x258, else validates string at +0x88 with a default fallback)
+// name: BSPlatform::BSUserContent::IsDownloaded  // src: GUESS (confidence: medium) (true when the flag is set or the file at downloadFilePath exists)
 // Checks flag at +0x258 or delegates string check at +0x88 to sub_141292b40.
 #include "types/BSPlatform__BSUserContent.h"
 #include "global_names.h"  // global names

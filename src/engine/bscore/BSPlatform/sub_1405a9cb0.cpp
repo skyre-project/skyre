@@ -84,11 +84,11 @@ extern "C" void BSString_Clear(void* a);  // 14010c3b0
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
-extern "C" long long ReleaseSharedControlBlock_75800(void* a1);
+extern "C" long long ReleaseSharedControlBlock_75800(void* a1);  // 140575800
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" MarketplaceContent* sub_1405869a0(void* obj);
-extern "C" void sub_140588950(void* self, void* out);
-extern "C" bool sub_140591b80(int code);
+extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
+extern "C" void GetContentIdPath(void* self, void* out);  // 140588950
+extern "C" bool BSPlatform_IsErrorResult(int code);  // 140591b80
 extern "C" bool CopyPlatformEntries(const void* self, void* arr);  // 1405ac640
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
@@ -101,7 +101,7 @@ extern "C" long long BSPlatform_BSBethesdaPlatform_SearchContentList(void* mgr, 
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, const void* b);  // 14125ac30
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void operator_delete_sized(void* ptr, unsigned long long size);  // 1415a743c
-extern "C" void sub_1415bb460(unsigned int code, void* arg2, unsigned int arg3);
+extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 
 static __forceinline void InitRecCopy(Rec* dst, const Rec* src, const char* defStr) {
     dst->f0 = src->f0;
@@ -144,7 +144,7 @@ extern "C" bool sub_1405a9cb0(Struct_140575800* req /* src: GUESS (medium) */) {
     Guard ehGuard;
 
     Struct_140593320* reqVal = req->unk00;  // src: GUESS (low)
-    if (sub_140591b80(reqVal->unk18)) {
+    if (BSPlatform_IsErrorResult(reqVal->unk18)) {
         uint32_t code = *(uint32_t*)((uint64_t)req->unk00 + 0x18);
         if (code != 0x84 && code != 0x87) {
             ReleaseSharedControlBlock_75800(req);
@@ -167,7 +167,7 @@ extern "C" bool sub_1405a9cb0(Struct_140575800* req /* src: GUESS (medium) */) {
         BSTArrayHeapAllocator_ctor(&arr.data);
         BSTArrayBase_ctor(&arr.size);
 
-        MarketplaceContent* item = sub_1405869a0(&mainRec);  // src: GUESS (medium)
+        MarketplaceContent* item = FindMarketplaceContent(&mainRec);  // src: GUESS (medium)
         if (item && item->vf5()) {
             CopyPlatformEntries(&item->unkE0, &arr.data);
         } else {
@@ -228,7 +228,7 @@ extern "C" bool sub_1405a9cb0(Struct_140575800* req /* src: GUESS (medium) */) {
             defStr = mainRec.s2.data;
         BSString_Set_0d710(&tmpRec.s2, defStr, 0);
 
-        sub_140588950(&tmpRec, &outStr);
+        GetContentIdPath(&tmpRec, &outStr);
 
         PtrVec vec;  // src: GUESS (medium)
         vec.begin = nullptr;
@@ -236,7 +236,7 @@ extern "C" bool sub_1405a9cb0(Struct_140575800* req /* src: GUESS (medium) */) {
         vec.cap = nullptr;
         unsigned long long valPtr = (unsigned long long)&outStr;  // src: GUESS (low)
         vector_void_ptr_Emplace_reallocate(&vec, nullptr, &valPtr);
-        sub_1415bb460(0x40, &vec, status);  // BSPlatform::DispatchListenerEvent
+        BSPlatform_DispatchListenerEvent(0x40, &vec, status);  // BSPlatform::DispatchListenerEvent
 
         void* ptr = vec.begin;  // src: GUESS (low)
         if (ptr) {

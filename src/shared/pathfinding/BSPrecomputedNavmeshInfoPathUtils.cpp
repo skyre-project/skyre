@@ -66,8 +66,8 @@ struct Struct_1411f1030_dstSecond {
 };
 static_assert(sizeof(Struct_1411f1030_dstSecond) == 0x20, "Struct_1411f1030_dstSecond layout");
 }
-extern "C" unsigned char BSTArrayBase_SetAllocSize(void* arr, void* functor, unsigned int cap, unsigned int n, int elemSize);
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* arr, void* functor, unsigned int cap, unsigned int elemSize);
+extern "C" unsigned char BSTArrayBase_SetAllocSize(void* arr, void* functor, unsigned int cap, unsigned int n, int elemSize);  // 140ce0c10
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* arr, void* functor, unsigned int cap, unsigned int elemSize);  // 140ce0a20
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
 namespace {
@@ -106,9 +106,9 @@ static_assert(sizeof(Struct_1411f12b0_src) == 0x30, "Struct_1411f12b0_src layout
 }
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
-extern "C" void* BSScrapNavmeshInfoPath_ctor(void* self);
-extern "C" bool BSPrecomputedNavmeshInfoPathUtils_ReversePath(void* a1, void* a2);
-extern "C" void sub_14036d610(void* self);
+extern "C" void* BSScrapNavmeshInfoPath_ctor(void* self);  // 1411b8d60
+extern "C" bool BSPrecomputedNavmeshInfoPathUtils_ReversePath(void* a1, void* a2);  // 1411f1030
+extern "C" void BSScrapNavmeshInfoPath_dtor(void* self);  // 14036d610
 namespace {
 // reserve one slot in the scrap array at `arr` with a stack allocator functor {vtbl, arr}
 inline unsigned reserve(char* arrArg /* src: GUESS (medium) */) {
@@ -319,7 +319,7 @@ bool BSPrecomputedNavmeshInfoPathUtils::MergePaths(Struct_14036d610* src /* src:
         if (slot != 0xFFFFFFFFu)
             ((unsigned long long*)out->unk08)[slot] = ((Struct_1411f12b0_pathNodes_a*)pathNodes)->unk00[lastIdx];
     }
-    sub_14036d610(&path);
+    BSScrapNavmeshInfoPath_dtor(&path);
     return built;  // src: GUESS (low)
 }
 
@@ -419,6 +419,6 @@ bool BSPrecomputedNavmeshInfoPathUtils::MergePaths_1411f1580(Struct_14036d610* l
         if (s != 0xFFFFFFFFu)
             ((u64*)*(char**)&out->unk08)[s] = ((u64*)last)[scrapLast];
     }
-    sub_14036d610(scrap);
+    BSScrapNavmeshInfoPath_dtor(scrap);
     return ok;
 }

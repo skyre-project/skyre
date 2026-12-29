@@ -1,4 +1,4 @@
-// name: bhkPickData::SetupRayAndBasis  // src: GUESS (confidence: low) (fills a hit record from lookups, computes normalized ray direction from two points, derives perpendi)
+// name: CombatCoverEdge::Init  // src: GUESS (confidence: high) (copies the navmesh edge handle, cover key, both edge vertices, direction, length and normal; result goes to CheckCoverLocation)
 // sub_140813630: fill output record from object lookups; compute normalized direction and derived vectors.
 #include "types/BSNavmesh.h"
 #include "types/Struct_140811630.h"

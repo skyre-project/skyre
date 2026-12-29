@@ -517,12 +517,12 @@ float TESHavokUtilities::GetNonSelfDamagingThrownObjectSource(void* self__p) {
     return *(float*)&bits;
 }
 
-// sub_140404f90  name: TESHavokUtilities::AddAngularVelocity  // src: LE_MAP (?AddAngularVelocity@TESHavokUtilities@@YAXPAVNiAVObject@@ABVNiPoint3@@_N@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.3, 2.0 above the next one)
+// sub_140404f90  name: TESHavokUtilities::AddAngularVelocity  // src: GUESS (confidence: high) (scales the vector to Havok units and applies it to the collision tree; missile, debris and severed head spin with it)
 // sub_140404f90 -- scale a 3-vector by 0.0142875 into a 4-float temp (w=0) and forward to sub_140404ea0.
 // arity: sub_140404ea0 reads r8b (movzx ebp,r8b); retail never writes r8 here, so the caller's 3rd argument is forwarded
 // (all three callers pass true).
 // static
-void TESHavokUtilities::AddAngularVelocity(BSFadeNode* self /* src: GUESS (low) */, float* vec /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (medium) */) {
+void TESHavokUtilities::AddAngularVelocity_04f90(BSFadeNode* self /* src: GUESS (low) */, float* vec /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(140404f90);
     float scaled[4];  // src: GUESS (medium) -- scaled copy of vec, w=0
     scaled[0] = vec[0] * 0.0142875f;

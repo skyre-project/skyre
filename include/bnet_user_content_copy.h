@@ -21,7 +21,7 @@ extern "C" void CopyTrimmedText_74c60(const char* text, BSString* result);  // 1
 extern "C" ContentData* BSPlatform_ContentId_ctor_5b430(ContentData* self, const char* text);  // 14125b430: ContentData from a text
 extern "C" ContentData* BSPlatform_ContentId_assign(ContentData* self, const ContentData* other);  // 14058ef50: ContentData assignment
 extern "C" void FormatTime_b4880(const long long* time, BSString* result);  // 1412b4880: FormatTime
-extern "C" unsigned int sub_1412b4530(unsigned long long type);                   // src: GUESS (confidence: low) (a flag for a category type)
+extern "C" unsigned int BSPlatform_GetPlatformFlag(unsigned long long type);  // 1412b4530: src: GUESS (confidence: low) (a flag for a category type)
 extern "C" ContentData* BSPlatform_ContentId_ContentId_FromOther(ContentData* result, ContentData* base, const char* name);  // 14125b360: src: GUESS (confidence: low) (base is passed by value: the callee destroys it)
 extern "C" msvc::SharedPointer* BSTSmartPointer_assign_MakeShared(msvc::SharedPointer* result, const void* source);  // 1412ea760: src: GUESS (confidence: low)
 extern "C" void std_shared_ptr_assign_8eec0(msvc::SharedPointer* self, msvc::SharedPointer* other);  // 14058eec0: SharedPtrMoveAssign
@@ -341,7 +341,7 @@ template <class Record> __forceinline void CopyFromRecord(UserContent* self, con
     }
 
     for (const unsigned long long *type = Items(tail.categoryTypes), *end = type + tail.categoryTypes.size; type != end; ++type) {
-        const unsigned int flag = sub_1412b4530(*type);  // src: GUESS (confidence: high)
+        const unsigned int flag = BSPlatform_GetPlatformFlag(*type);  // src: GUESS (confidence: high)
         bool known = false;                              // src: GUESS (confidence: high)
         for (unsigned int* it = self->categories.begin(); it != self->categories.end(); ++it) {
             if (*it == flag) {

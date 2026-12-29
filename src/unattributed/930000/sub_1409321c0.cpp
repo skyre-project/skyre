@@ -1,4 +1,4 @@
-// name: InitEntryRange  // src: GUESS (confidence: low) (loops over 32-byte entries, sets two FLT_MAX bounds, -1 and 0 fields, default-assigns two pointers)
+// name: BSTArray<HelpMessageManager::Data,BSTArrayHeapAllocator>::ConstructItems  // src: GUESS (confidence: high) (default constructs 0x20-byte help messages; used when HelpMessageManager's activeArray is resized on load)
 #include "skd_ints.h"
 
 namespace {

@@ -1,4 +1,4 @@
-// name: BSTFormattedValue::Init  // src: GUESS (confidence: low) (sets int slot to -1, formats "%d" into an embedded string, assigns src string, stores value)
+// name: SetContentVersion  // src: GUESS (confidence: medium) (stores number and text of a version; callers pass the newest version's time in seconds and its name)
 // sub_140ce7e10: init int slot to -1, format "%d" into embedded string, assign src string, store value.
 #include <windows.h>
 #include <stdint.h>

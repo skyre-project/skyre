@@ -19,7 +19,7 @@ extern "C" void hkpJobQueueUtils_finishIntegrateJob();  // 141107c50: and when i
 extern "C" void hkpJobQueueUtils_popCollideJob();  // 141108510: the same for collision detection
 extern "C" void hkpJobQueueUtils_finishCollideJob();  // 141108760
 extern "C" void hkJobQueue_registerJobWithCpuThread(hkJobQueue* queue, int jobType, unsigned char jobSubType, int thread);  // 140bf8830: registerJobWithCpuThread
-extern "C" void sub_140bf9680(hkJobQueue* queue, int jobType, const hkJobQueue__hkJobHandlerFuncs* functions);  // registerJobHandler
+extern "C" void hkJobQueue_registerJobHandler(hkJobQueue* queue, int jobType, const hkJobQueue__hkJobHandlerFuncs* functions);  // 140bf9680: registerJobHandler
 extern "C" void hkpCollisionQueryJobQueueUtils_registerWithJobQueue(hkJobQueue* queue);  // 14110c6a0: the collision queries
 extern "C" void hkpRayCastQueryJobQueueUtils_registerWithJobQueue(hkJobQueue* queue);  // 14110c760: the ray casts
 
@@ -29,7 +29,7 @@ static __forceinline void RegisterHandler(hkJobQueue* queue, int jobType, Proces
     functions.numProcessJobFuncs = kNumDynamicsJobs;
     functions.popJobFunc = (void*)pop;
     functions.finishJobFunc = (void*)finish;
-    sub_140bf9680(queue, jobType, &functions);
+    hkJobQueue_registerJobHandler(queue, jobType, &functions);
 }
 
 extern "C" void sub_1410e4a20(hkJobQueue* queue) {

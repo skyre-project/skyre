@@ -39,9 +39,9 @@ extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void sub_1403eaef0(void* p);
-extern "C" void sub_140390cf0(void* p);
+extern "C" void BSTArray_BGSHeadPart_BSTArrayHeapAllocator_dtor(void* p);  // 140390cf0
 extern "C" void sub_140972570(void* p);
-extern "C" void sub_140972740(void* p);
+extern "C" void BSTArray_dtor_72740(void* p);  // 140972740
 extern "C" char DAT_14197edb0[];
 extern "C" char DAT_14197ee00[];
 extern "C" char DAT_14197ed90[];
@@ -59,7 +59,7 @@ extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void IAnimationGraphManagerHolder_SetGraphVariableBool(void* p1, void* p2, unsigned char p3);  // 140553560
 extern "C" bool IAnimationGraphManagerHolder_SetGraphVariable(void* p1, void* p2, float p3);  // 1405535a0
-extern "C" __int64 sub_14096ada0();
+extern "C" __int64 RaceSexMenu_ReleasePreloadedAssets();  // 14096ada0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
@@ -82,12 +82,12 @@ RaceSexMenu* RaceSexMenu::Construct() {
     *(short*)&this->registered = 0;
     *(void**)this = RaceSexMenu_vftable;
     *(void**)&static_cast<MenuEventHandler&>(*this) = RaceSexMenu_vftable_MenuEventHandler;
-    EHVectorConstructorIterator(&this->headPartsByType[0], 0x18, 7, sub_1403eaef0, sub_140390cf0);  // src: GUESS (low)
+    EHVectorConstructorIterator(&this->headPartsByType[0], 0x18, 7, sub_1403eaef0, BSTArray_BGSHeadPart_BSTArrayHeapAllocator_dtor);  // src: GUESS (low)
     TESCamera_ctor((char*)&this->camera);  // src: GUESS (low)
     this->camera.__vftable = RaceSexCamera_vftable;
     *(unsigned long long*)&this->camera.unk38 = 0;
     *(int*)&this->camera.unk40 = 0;
-    EHVectorConstructorIterator(&this->racesBySex[0], 0x18, 2, sub_140972570, sub_140972740);  // src: GUESS (low)
+    EHVectorConstructorIterator(&this->racesBySex[0], 0x18, 2, sub_140972570, BSTArray_dtor_72740);  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor((char*)&this->unk170);  // src: GUESS (low)
     BSTArrayBase_ctor((char*)&this->unk170.size);  // src: GUESS (low)
     this->raceIndex = 0;
@@ -140,7 +140,7 @@ void RaceSexMenu::Construct_140967b40() {
         ((PlayerCharacter*)g_pPlayer)->actorState2.weaponState &= ~8u;
         g_pMenuControls->UnregisterHandler(&static_cast<MenuEventHandler&>(*this));
         (*(void (**)(void*, int))((char*)this->camera.__vftable + 8))(&this->camera, 0);
-        sub_14096ada0();
+        RaceSexMenu_ReleasePreloadedAssets();
         g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->faderMenu, 3, 0);
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
@@ -155,10 +155,10 @@ void RaceSexMenu::Construct_140967b40() {
         }
         BSTArrayBase_dtor_e0ca0(&this->unk170.size);
         BSTArrayHeapAllocator_dtor(&this->unk170);
-        CRT_EHVectorDestructorIterator(this->racesBySex, 0x18, 2, sub_140972740);
+        CRT_EHVectorDestructorIterator(this->racesBySex, 0x18, 2, BSTArray_dtor_72740);
         this->camera.__vftable = RaceSexCamera_vftable;
         TESCamera_dtor_58cf0(&this->camera);
-        CRT_EHVectorDestructorIterator(this->headPartsByType, 0x18, 7, (void (*)(void*))sub_140390cf0);
+        CRT_EHVectorDestructorIterator(this->headPartsByType, 0x18, 7, (void (*)(void*))BSTArray_BGSHeadPart_BSTArrayHeapAllocator_dtor);
         *(void**)&static_cast<MenuEventHandler&>(*this) = MenuEventHandler_vftable;
     } catch (...) {
         throw;

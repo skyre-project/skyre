@@ -71,7 +71,7 @@ struct ArrData {
 
 extern "C" TESObjectREFR* TESHavokUtilities_FindCollidableRef(char* a1);  // 140404740
 extern "C" void LoadedAreaBound_FindWarpLocation(LoadedAreaBound* a1, void* a2, void* a3, void* a4);  // 1404025e0
-extern "C" unsigned char sub_140675330(char* a);
+extern "C" unsigned char Actor_GetRagdollPenetrationUtil(char* a);  // 140675330
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
@@ -81,7 +81,7 @@ extern "C" void* sub_140b4b3d0(char* a, unsigned int idx);
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
 extern "C" void CollectConstrainedBodies_FromChainEnd(void* a1, ArrData* a2);  // 141053400
-extern "C" void sub_141058c70(bhkRefObject* self, void* out);
+extern "C" void bhkRigidBody_GetAabbLocal(bhkRefObject* self, void* out);  // 141058c70
 extern "C" bool bhkRagdollPenetrationUtil_Initialize(long long param_1, BSFadeNode* param_2, unsigned param_3);  // 14105e8f0
 
 extern "C" __m128 DAT_1417ed6c0;
@@ -307,7 +307,7 @@ extern "C" void sub_140401e60(LoadedAreaBound* self /* src: GUESS (low) */, bhkR
 
         Actor* target = (Actor*)((obj66 && obj66->formType == 0x3e) ? obj66 : nullptr);
         RefGuard refG;
-        if (target && ((unsigned char (*)(char*, char**))sub_140675330)((char*)target, &refG.p)) {
+        if (target && ((unsigned char (*)(char*, char**))Actor_GetRagdollPenetrationUtil)((char*)target, &refG.p)) {
             // retail: rsi = obj66 is read from its slot BEFORE sub_140690be0 writes its out value into that slot
             // ([rsp+0x60]); the vcall goes through rsi. Ours re-read obj66 after the write -> vcall through a
             // handle (crash sub_140401e60+0x4d7, 11-10).
@@ -319,7 +319,7 @@ extern "C" void sub_140401e60(LoadedAreaBound* self /* src: GUESS (low) */, bhkR
         }
     } else {
         alignas(16) float boundsInfo[8];  // two hkVector4 (16-byte aligned as in retail)
-        sub_141058c70(refObj, boundsInfo);
+        bhkRigidBody_GetAabbLocal(refObj, boundsInfo);
         __m128 extentZ = _mm_set_ss(boundsInfo[2] * scaleToGame);
         extentZ = _mm_and_ps(extentZ, kMask_AllA);
         float extentOffset = boundsInfo[6] * scaleToGame;

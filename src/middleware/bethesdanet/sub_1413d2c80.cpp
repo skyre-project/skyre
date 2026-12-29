@@ -1,4 +1,4 @@
-// name: bnet::RequestBuffers::RequestBuffers_Move  // src: GUESS (confidence: low) (move-initializes a 0x40-byte record from a 0x18-byte source and clears the source pointers)
+// name: bnet::HttpConnection::HttpConnection  // src: GUESS (confidence: high) (move constructor: takes both WinHTTP handles over; the same 0x238-byte part is destroyed by the HttpConnection destructor)
 // sub_1413d2c80: move-initializes a 0x40-byte record from a 0x18-byte source and clears the source pointers.
 #include <stdint.h>
 #include <intrin.h>

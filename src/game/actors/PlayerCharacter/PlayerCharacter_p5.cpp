@@ -1071,7 +1071,7 @@ extern "C" int DAT_143337a50;
 extern "C" int DAT_143338790;
 extern "C" char* TESObjectREFR_FindReferenceFor3D(char* node);  // 1402eece0
 extern "C" char* bhkCollisionObject_func(bhkCollisionObject* self);  // 1402fa190
-extern "C" char* sub_1403fca90(char* a1);
+extern "C" char* bhkNiCollisionObject_Getbhk(char* a1);  // 1403fca90
 extern "C" float NiAVObject_GetHierarchyMass(NiObject* a);  // 1404058f0
 extern "C" void Actor_ForceUpdateCachedMovementType(Actor* self);  // 1406ae230
 extern "C" unsigned int sub_140766b80(NiObject* a1, char** a2);
@@ -1145,7 +1145,7 @@ struct HRef {
     }
 };
 }
-extern "C" void sub_1402a33f0(ImageSpaceModifierInstanceDOF* obj /* src: GUESS (medium) */);
+extern "C" void ImageSpaceModifierInstance_Stop(ImageSpaceModifierInstanceDOF* obj /* src: GUESS (medium) */);  // 1402a33f0
 extern "C" ImageSpaceModifierInstanceDOF* BSTempEffectManager_CreateTempEffect(float a, float b, int kind, float c, float d);  // 1402a48a0
 extern "C" float crt_cosf(float x);  // 1415a98e8
 extern "C" float DAT_141820e34;
@@ -1383,7 +1383,7 @@ extern "C" void Actor_PickpocketAlarm(Actor* thief, void* target, void* a3, int 
 extern "C" int Actor_RequestDetectionLevel(void* actor, void* target, int a3);  // 1406a2520
 extern "C" void Actor_ForceDetectEvent(void* actor, void* target);  // 1406a2580
 extern "C" void BSTEventSource_Event_SendEvent_6c690(void* source, void* event);  // 14076c690
-extern "C" void* sub_14076ef70();
+extern "C" void* Pickpocket_GetEventSource();  // 14076ef70
 extern "C" char* MersenneTwister_ctor(char* rng);  // 140ce4400
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -1413,7 +1413,7 @@ struct Struct_14075b060_entry {
 static_assert(sizeof(Struct_14075b060_entry) == 0x18, "Struct_14075b060_entry layout");
 }
 extern "C" unsigned BGSRelationship_GetFavorPointsValue(unsigned);  // 1403a4f10
-extern "C" void sub_14075b3f0(PlayerCharacter* self);
+extern "C" void PlayerCharacter_ClearMapMarkerArray(PlayerCharacter* self);  // 14075b3f0
 extern "C" void TESWorldSpace_BuildMapMarkerList_10d90(void* a, void* b, int c);  // 140310d90
 extern "C" __declspec(dllimport) DWORD GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) void Sleep(DWORD ms);
@@ -1547,7 +1547,7 @@ struct AllocFunctor_14075cae0 {
 
 }
 extern "C" Struct_1403c86b0* TESNPC_FindTintLayerById(TESNPC* a, unsigned short b);
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" void InventoryChanges_Redress(InventoryChanges* param_1, Actor* param_2);  // 140238290
 extern "C" unsigned long long Actor_GetEquippedShout(char* a);  // 1406d7070
 extern "C" unsigned long long Actor_GetEquippedPower(char* a);  // 1406d7090
@@ -1628,9 +1628,9 @@ struct PosArray {
 
 }
 extern "C" BSSpinLock DAT_143244cd0;
-extern "C" char sub_140765b90(void*, unsigned, long long*);
-extern "C" char sub_140765930(void*, unsigned, long long*);
-extern "C" void sub_1406c3a50(long long, long long);
+extern "C" char AnimationSystemUtils_GetEventSourcePointerFromGraph(void*, unsigned, long long*);  // 140765b90
+extern "C" char GetAnimationGraphEventSource(void*, unsigned, long long*);  // 140765930
+extern "C" void BSTEventSource_UnregisterSink_c3a50(long long, long long);  // 1406c3a50
 extern "C" void BSTEventSource_UnregisterSink_c2dd0(long long, long long);  // 1406c2dd0
 extern "C" void BSTEventSource_AddEventSink_c1c70(long long, long long);  // 1406c1c70
 extern "C" void BSTEventSource_BSAnimationGraphEvent_AddEventSink(long long, long long);  // 1402fe580
@@ -1684,7 +1684,7 @@ extern "C" void AIProcess_HandleExtraArrow3DUpdate(char* self, Actor* a, unsigne
 extern "C" void AIProcess_UpdateTimers(long long a1, Actor* a2, float a3);  // 140728ec0
 extern "C" void sub_14075c770(PlayerCharacter* self);
 extern "C" long long ProcessLists_RebuildActorsCloseToPlayer(char* a1);  // 14077e220
-extern "C" unsigned sub_140852300(char* self, Actor* key, U32Arr* out);
+extern "C" unsigned CombatManager_GetActorsTargeting(char* self, Actor* key, U32Arr* out);  // 140852300
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -2941,7 +2941,7 @@ bhkMouseSpringAction* PlayerCharacter::CreateMouseSpring(char* ref /* src: GUESS
         }
         if (world->PickObject(pd)) {
             hkpWorldObject* hitBody = (hkpWorldObject*)sub_1410488e0((char*)pd);
-            Struct_140752630_col* col = (Struct_140752630_col*)sub_1403fca90((char*)hitBody);
+            Struct_140752630_col* col = (Struct_140752630_col*)bhkNiCollisionObject_Getbhk((char*)hitBody);
             Struct_140752630_hitRef* hitRef = (Struct_140752630_hitRef*)TESObjectREFR_FindReferenceFor3D(col ? col->unk10 : nullptr);
             if (hitRef)
                 _InterlockedIncrement((volatile long*)&hitRef->unk28);
@@ -3404,7 +3404,7 @@ void PlayerCharacter::UpdateIdleDOF() {
         }
     } else {
         if (dof) {
-            sub_1402a33f0(dof);
+            ImageSpaceModifierInstance_Stop(dof);
             this->dynamicDOFInstance = nullptr;
         }
     }
@@ -4096,7 +4096,7 @@ bool PlayerCharacter::AttemptPickpocket(TESObjectREFR* targetRef /* src: GUESS (
 
     if ((int)BSRandom_UnsignedInt(g_MersenneTwister, 0x64) < chance) {
         void* event[2] = {(char*)this, (char*)target};  // src: GUESS (medium)
-        BSTEventSource_Event_SendEvent_6c690(sub_14076ef70(), event);
+        BSTEventSource_Event_SendEvent_6c690(Pickpocket_GetEventSource(), event);
         this->valueStolen += value;
         char* vtbl = *(char**)this;
         float use = sub_140421ca0((float)(long long)(unsigned long long)value);  // src: GUESS (medium) skill use amount
@@ -4214,7 +4214,7 @@ unsigned long PlayerCharacter::RefreshMapMarkerArray() {
     TESWorldSpace* worldSpace = g_pPlayer->GetWorldSpace();
     bool hasChanged = worldSpace && cachedWorldSpace != worldSpace;
     if (hasChanged || (cachedWorldSpace && currentMapMarkers.size == 0)) {
-        sub_14075b3f0(this);
+        PlayerCharacter_ClearMapMarkerArray(this);
         if (worldSpace)
             cachedWorldSpace = worldSpace;
         TESWorldSpace_BuildMapMarkerList_10d90(cachedWorldSpace, &currentMapMarkers, 0);
@@ -4223,9 +4223,9 @@ unsigned long PlayerCharacter::RefreshMapMarkerArray() {
     return 0;
 }
 
-// sub_14075b3f0  name: PlayerCharacter::ClearMapMarkerArray  // src: FO4_PDB (?ClearMapMarkerArray@PlayerCharacter@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 6.6, 3.4 above the next one)
+// sub_14075b3f0  name: PlayerCharacter::ClearMapMarkerArray  // src: GUESS (confidence: high) (frees currentMapMarkers under the map marker lock; called by RefreshMapMarkerArray and Revert)
 // Recursive owner-tracked spin lock acquire/release on a global lock word; calls sub_140ce0ed0 on this+0x508 if set.
-unsigned long PlayerCharacter::ClearMapMarkerArray() {
+unsigned long PlayerCharacter::ClearMapMarkerArray_5b3f0() {
     SKD_FN(14075b3f0);
     DWORD CurrentThreadId = GetCurrentThreadId();  // src: GUESS (medium) owner id stored in the lock word
     _mm_lfence();
@@ -4779,7 +4779,7 @@ void PlayerCharacter::TeardownSubObject0xBE0() {
     SKD_FN(14075d1d0);
     // this+0xBE0 holds the pointer to the 0x40-byte sub-object block freed at the end
     if (this->preTransformationData) {
-        InventoryChanges* subBlock = (InventoryChanges*)ExtraDataList_GetSeedIndex(&this->extraList);  // src: GUESS (medium)
+        InventoryChanges* subBlock = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&this->extraList);  // src: GUESS (medium)
         if (subBlock)
             InventoryChanges_Redress(subBlock, this);
         int slot = 0;  // src: GUESS (high) loop index 0..3, slot 2 skipped
@@ -4921,16 +4921,16 @@ void PlayerCharacter::SwitchBehaviorGraph() {
     {
         SPa ref;  // src: GUESS (low)
         ((IAnimationGraphManagerHolder*)&((Struct_14075e770_a0*)this)->unk38[0])->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
-        found = sub_140765b90(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->unkB0 : 0, &lookupA);  // src: GUESS (low)
+        found = AnimationSystemUtils_GetEventSourcePointerFromGraph(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->unkB0 : 0, &lookupA);  // src: GUESS (low)
     }
     if (found)
-        sub_1406c3a50(lookupA, this ? (long long)this + 0xD0 : 0);
+        BSTEventSource_UnregisterSink_c3a50(lookupA, this ? (long long)this + 0xD0 : 0);
 
     long long lookupB = 0;  // src: GUESS (low) out-param of sub_140765930
     {
         SPa ref;  // src: GUESS (low)
         ((IAnimationGraphManagerHolder*)&((Struct_14075e770_a0*)this)->unk38[0])->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
-        found = sub_140765930(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->unkB0 : 0, &lookupB);  // src: GUESS (low)
+        found = GetAnimationGraphEventSource(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->unkB0 : 0, &lookupB);  // src: GUESS (low)
     }
     if (found)
         BSTEventSource_UnregisterSink_c2dd0(lookupB, ActorMediator_pInstance);
@@ -4945,7 +4945,7 @@ void PlayerCharacter::SwitchBehaviorGraph() {
     {
         SPa ref;  // src: GUESS (low)
         ((IAnimationGraphManagerHolder*)&((Struct_14075e770_a0*)this)->unk38[0])->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
-        found = sub_140765b90(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->unkB0 : 0, &lookupA);  // src: GUESS (low)
+        found = AnimationSystemUtils_GetEventSourcePointerFromGraph(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->unkB0 : 0, &lookupA);  // src: GUESS (low)
     }
     if (found)
         BSTEventSource_AddEventSink_c1c70(lookupA, this ? (long long)this + 0xD0 : 0);
@@ -4953,7 +4953,7 @@ void PlayerCharacter::SwitchBehaviorGraph() {
     {
         SPa ref;  // src: GUESS (low)
         ((IAnimationGraphManagerHolder*)&((Struct_14075e770_a0*)this)->unk38[0])->GetAnimationGraphManagerImpl((void*)&ref.p);  // class: GUESS (confidence: medium) (read, not recorded)
-        found = sub_140765930(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->unkB0 : 0, &lookupB);  // src: GUESS (low)
+        found = GetAnimationGraphEventSource(&ref.p, ref.p ? ((Struct_14075e770_p_2*)ref.p)->unkB0 : 0, &lookupB);  // src: GUESS (low)
     }
     if (found)
         BSTEventSource_BSAnimationGraphEvent_AddEventSink(lookupB, ActorMediator_pInstance);
@@ -4982,7 +4982,7 @@ __forceinline void UpdateChase() {
     PlayerCharacter* const player = g_pPlayer;
     Flags2(player) &= ~kIsChased;
     ScopedU32Arr chasing;  // handles
-    if (!sub_140852300(pCombatManager, player, (U32Arr*)&chasing))
+    if (!CombatManager_GetActorsTargeting(pCombatManager, player, (U32Arr*)&chasing))
         return;
     for (unsigned int i = 0; i < chasing.size; ++i) {
         const ActorPointer actor((unsigned int*)chasing.data + i);

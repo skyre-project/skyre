@@ -58,9 +58,9 @@ extern "C" void Actor_GetCurrentPathingRequest(Actor* self, void* b);  // 1406a5
 extern "C" bool Actor_IsOnFlyingMount(void* self, void* p);  // 1406abb10
 extern "C" unsigned int* Actor_GetMountHandle(char* a1, unsigned int* a2);  // 1406d3120
 extern "C" void Actor_Dismount_5db50(void* a, int b);  // 14075db50
-extern "C" void sub_1407625f0(unsigned int a1);
-extern "C" __m128 sub_1407627f0(void);
-extern "C" long long sub_140762b20(void* a1, char a2);
+extern "C" void ShowFlyingMountHelpMessage(unsigned int a1);  // 1407625f0
+extern "C" __m128 GetFlyingMountSpeedMult(void);  // 1407627f0
+extern "C" long long PlayerCharacter_SetFlyingMountPatrolLocation(void* a1, char a2);  // 140762b20
 extern "C" void sub_140763460(long long a1);
 extern "C" bool sub_140763610();
 extern "C" bool ContainsKeyInEitherArray(void* a1, char* a2);  // 140931870
@@ -148,7 +148,7 @@ extern "C" void sub_1407636f0(float deltaTime /* src: GUESS (medium) */) {
                 g_Actor_UpdateMountedState_float = 0.0f;
                 if (!ContainsKeyInEitherArray(g_UIMessageQueue_QueueLocationMessage_ptr, (char*)&g_pUserEvents->hotkey2) &&
                     !ContainsKeyInEitherArray(g_UIMessageQueue_QueueLocationMessage_ptr, (char*)&g_pUserEvents->sneak)) {
-                    sub_1407625f0(0x105);
+                    ShowFlyingMountHelpMessage(0x105);
                 }
             }
         }
@@ -264,7 +264,7 @@ extern "C" void sub_1407636f0(float deltaTime /* src: GUESS (medium) */) {
                             positionFromPackage = true;
                         }
                     } else if (!g_PlayerCharacter_LoadGame_flag_2 && !mainRefPtr->IsInCombat()) {
-                        sub_140762b20(&pos, 1);
+                        PlayerCharacter_SetFlyingMountPatrolLocation(&pos, 1);
                     }
                 }
             }
@@ -310,7 +310,7 @@ extern "C" void sub_1407636f0(float deltaTime /* src: GUESS (medium) */) {
         delta.y = dy;
         delta.z = 0.0f;
 
-        float speed = _mm_cvtss_f32(sub_1407627f0());  // src: GUESS (low)
+        float speed = _mm_cvtss_f32(GetFlyingMountSpeedMult());  // src: GUESS (low)
         float step = fPlayerFlyingMountBaseTargetSpeed_GENERAL * deltaTime * speed;  // src: GUESS (low)
         step = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(step), _mm_setzero_ps()));
         step = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(step), _mm_set_ss(kFloat_6144)));

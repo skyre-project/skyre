@@ -185,7 +185,7 @@ struct TESRace : public TESForm, public TESFullName, public TESDescription, publ
     SKD_METHOD bool HasDecapitateArmor(int index /* src: GUESS (medium) */);  // sub_1403e7cb0
     SKD_METHOD unsigned short* GetTintingTemplateEntryByID(unsigned short recordId /* src: GUESS (medium) */); // sub_1403e8380
     SKD_METHOD bool GetIsVampire();                     // sub_1403e89d0
-    SKD_METHOD bool IsDefaultActorHandle();             // sub_1403e8a20
+    SKD_METHOD bool IsBeastRace();             // sub_1403e8a20
     SKD_METHOD bool AddDefaultHeadPartSimple(int slot /* src: GUESS (high) */, Opaque_1403e67e0_ptr* ptr /* src: GUESS (high) */); // sub_1403e67e0
     SKD_METHOD void AddEntryToIndexedList(int index /* src: GUESS (medium) */, char* entry /* src: GUESS (medium) */); // sub_1403e6d20
     SKD_METHOD void SetSlotValue(int slot /* src: GUESS (medium) */, Opaque_1403e7080_value* value /* src: GUESS (medium) */); // sub_1403e7080

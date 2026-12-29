@@ -1,4 +1,4 @@
-// name: ResponseNode::ResponseNode  // src: GUESS (confidence: low) (zeroes and initialises a 0x48-byte object, copies a value into +0x28, and is called from TESTopicInf)
+// name: TESResponse::TESResponse  // src: GUESS (confidence: high) (initialises 0x48-byte response node: emotion value 50, empty text; allocated when loading topic info responses)
 // sub_1403ec8a0: initialises a 0x48-byte object, copies the value returned by sub_14017eed0 into +0x28.
 #include "types/Struct_1403ec8a0.h"
 

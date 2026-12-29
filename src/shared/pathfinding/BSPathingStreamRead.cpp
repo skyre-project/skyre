@@ -88,7 +88,7 @@ static_assert(sizeof(Struct_1411eb1f0_arr) == 0x20, "Struct_1411eb1f0_arr layout
 }
 extern "C" char DAT_1418d9768[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void sub_14079aad0(char** a1, unsigned int a2, unsigned int a3);
+extern "C" void BSTArray_ConstructDefaultItems_9aad0(char** a1, unsigned int a2, unsigned int a3);  // 14079aad0
 extern "C" void DestroyRecordRange_9aba0(void** a1, unsigned int a2, unsigned int a3);  // 14079aba0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
@@ -133,9 +133,9 @@ BSPathingStreamRead* BSPathingStreamRead::DeletingDtor(unsigned int flags /* src
     return this;  // src: GUESS (low)
 }
 
-// sub_14079af60  name: MovementControllerNPC::LoadRecordArray  // src: GUESS (confidence: medium) (reads a count from stream, resizes BSTArray of 0x40 records, then deserializes each record's fields;)
+// sub_14079af60  name: BSPathingStreamRead::ReadOptWarpToMessages  // src: GUESS (confidence: medium) (reads a count and that many OptWarpToMessage records)
 // sub_14079af60: deserialize BSTArray of 0x40-byte records from stream
-bool BSPathingStreamRead::LoadRecordArray(void** arr__p) {
+bool BSPathingStreamRead::ReadOptWarpToMessages(void** arr__p) {
     SKD_FN(14079af60);
     ArrayHeader* arr /* src: GUESS (medium) */ = (ArrayHeader*)arr__p;
     unsigned int count;  // src: GUESS (medium) new element count read from stream
@@ -172,9 +172,9 @@ bool BSPathingStreamRead::LoadRecordArray(void** arr__p) {
                 if (!grown)
                     goto read_loop;
                 unsigned int oldSize = arr->size;  // src: GUESS (medium)
-                sub_14079aad0(&arr->data, oldSize, newSize - oldSize);
+                BSTArray_ConstructDefaultItems_9aad0(&arr->data, oldSize, newSize - oldSize);
             } else if (newSize >= curSize) {
-                sub_14079aad0(&arr->data, curSize, newSize - curSize);
+                BSTArray_ConstructDefaultItems_9aad0(&arr->data, curSize, newSize - curSize);
             } else {
                 DestroyRecordRange_9aba0((void**)&arr->data, count, curSize - newSize);
             }

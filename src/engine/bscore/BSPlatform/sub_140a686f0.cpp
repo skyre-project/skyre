@@ -33,7 +33,7 @@ extern "C" void* DAT_1431e0138;
 extern "C" void* DAT_143210eb0;
 
 extern "C" char sub_140604cb0();
-extern "C" void* sub_1406041b0(void* out, const char* name);
+extern "C" void* GetCreationClubContentId(void* out, const char* name);  // 1406041b0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -87,7 +87,7 @@ extern "C" __int64 sub_140a686f0(Struct_140a67fa0* self /* src: GUESS (medium) *
         if (entry->unk00)
             entryName = (const char*)entry->unk00;
         Rec srcRec;  // src: GUESS (medium) rebuilt name record
-        sub_1406041b0(&srcRec, entryName);
+        GetCreationClubContentId(&srcRec, entryName);
         Rec copyRec;  // src: GUESS (medium) record copied into entry+0x48
         copyRec.id0 = srcRec.id0;
         copyRec.id1 = srcRec.id1;

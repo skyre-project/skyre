@@ -34,13 +34,13 @@ constexpr unsigned kIsStandardMemberInAnyCase = 0x30000000;
 extern "C" const StandardMember DAT_1420cd0b0[];
 extern "C" gfx::ActionStringNode* GASStringManager_CreateConstStringNode(void* stringManager, const char* text, size_t length, unsigned flags);  // 140d09b20: CreateConstStringNode
 extern "C" void sub_140d2fdc0(gfx::HashTable** table, void* heapOwner, const NameAndId* entry, size_t hash);  // Add
-extern "C" void sub_140d3a120(gfx::HashTable** table, void* heapOwner, size_t capacity);  // SetCapacity
+extern "C" void GHashSetBase_GHashNode_GASString_unsigned_char_setRawCapacity(gfx::HashTable** table, void* heapOwner, size_t capacity);  // 140d3a120: SetCapacity
 
 extern "C" void sub_140d35bc0(GlobalContext* self) {
     void* stringManager = self->stringManager;
     gfx::HashTable** table = &self->standardMembers;
     if (!*table || (*table)->entryCount < kMinCapacity)
-        sub_140d3a120(table, table, kMinCapacity);
+        GHashSetBase_GHashNode_GASString_unsigned_char_setRawCapacity(table, table, kMinCapacity);
     for (const StandardMember* member = DAT_1420cd0b0; member->name; ++member) {
         const unsigned flags = member->isCaseInsensitive ? kIsStandardMemberInAnyCase : kIsStandardMember;
         gfx::ActionStringNode* name = GASStringManager_CreateConstStringNode(stringManager, member->name, strlen(member->name), flags);

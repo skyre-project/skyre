@@ -1,4 +1,4 @@
-// name: ConstructAlignedArrayPair  // src: GUESS (confidence: low) (builds two members at this and this+0x10, then initialises the second as a 16-byte-aligned array via)
+// name: BSTArray<SkyrimVM::WaitCall,BSTArrayHeapAllocator>::BSTArray  // src: GUESS (confidence: medium) (constructs an array of 16-byte items with a reserve; SkyrimVM's three queued wait call arrays)
 // sub_1409ebf60 -- constructs the two members at this and this+0x10, then initialises the second one
 // with sub_140ce09f0 using a 2-slot allocator functor {vftable 0x1417e16e8, owner=this}; returns this.
 #include "global_names.h"  // global names

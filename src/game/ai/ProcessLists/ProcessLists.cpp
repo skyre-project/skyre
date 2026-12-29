@@ -490,7 +490,7 @@ struct Ref {
     }
 };
 }
-extern "C" void sub_14078a070(void* p, float* f);
+extern "C" void UpdateTempEffectArray(void* p, float* f);  // 14078a070
 extern "C" char DAT_143211920;
 extern "C" char DAT_143211960[];
 extern "C" char DAT_1432118f8[];
@@ -1797,7 +1797,7 @@ unsigned ProcessLists::sub_140784e70(float amount /* src: GUESS (low) */) {
         this->globalEffectsLock.owningThread = threadId;
         _mm_sfence();
     }
-    sub_14078a070(&this->globalTempEffects, &amountCopy);
+    UpdateTempEffectArray(&this->globalTempEffects, &amountCopy);
     _mm_lfence();
     if (this->globalEffectsLock.owningThread == GetCurrentThreadId()) {
         if ((long)this->globalEffectsLock.lockCount == 1) {
@@ -1821,7 +1821,7 @@ unsigned ProcessLists::sub_140784e70(float amount /* src: GUESS (low) */) {
         _mm_sfence();
     }
     g_UpdateWithRecursiveLocks_flag = 1;
-    sub_14078a070(&this->magicEffects, &amountCopy);
+    UpdateTempEffectArray(&this->magicEffects, &amountCopy);
     _mm_lfence();
     lockResult = GetCurrentThreadId();
     if (this->magicEffectsLock.owningThread == lockResult) {
@@ -1888,9 +1888,9 @@ int ProcessLists::NotifyEntriesRemoved(TESObjectREFR* key /* src: GUESS (low) */
     return value;
 }
 
-// sub_140785420  name: BSTEventSource::MarkRemovedCallbacks  // src: GUESS (confidence: low) (walks callback array at +0x108 and releases spin lock at +0x120; caller is VisualEffect::NotifyRemov)
+// sub_140785420  name: ProcessLists::FinishModelEffect  // src: GUESS (confidence: high) (Marks finished all ModelReferenceEffects of a target with the given art object, next to FinishShaderEffect)
 // Walks the 0x108 callback array, marks matching entries, then releases the spin lock at this+0x120 if owned by the current thread.
-int ProcessLists::MarkRemovedCallbacks(TESObjectREFR* ref /* src: GUESS (low) (passed to TESObjectREFR::GetHandle) */, BGSArtObject* form /* src: GUESS (low) (compared against entry+0xb8) */) {
+int ProcessLists::FinishModelEffect(TESObjectREFR* ref /* src: GUESS (low) (passed to TESObjectREFR::GetHandle) */, BGSArtObject* form /* src: GUESS (low) (compared against entry+0xb8) */) {
     SKD_FN(140785420);
     Struct_140785420_lock* lock = (Struct_140785420_lock*)&this->magicEffectsLock;  // src: GUESS (medium) (lock at this+0x120)
     int result;  // src: GUESS (medium) (return value: thread id or lock state)

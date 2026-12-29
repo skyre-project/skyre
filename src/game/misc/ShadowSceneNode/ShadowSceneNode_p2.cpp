@@ -49,8 +49,8 @@ extern "C" int DAT_14331d6f8;
 extern "C" unsigned DAT_1420d9050;
 extern "C" void BSTArrayHeapAllocator_ctor(void* p);  // 140ce0cb0
 extern "C" void BSTArrayBase_ctor(void* p);  // 140ce0970
-extern "C" void sub_141513fc0(void* p, unsigned a);
-extern "C" void sub_140222890(void* p, unsigned a);
+extern "C" void BSTArray_NiPointer_BSLight_ctor(void* p, unsigned a);  // 141513fc0
+extern "C" void BSTArray_ctor_22890(void* p, unsigned a);  // 140222890
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void NiObjectNET_SetName(void* node, void* name);  // 140eeac80
@@ -267,13 +267,13 @@ ShadowSceneNode* ShadowSceneNode::Construct(unsigned addedLights /* src: GUESS (
     };
     makeEmpty(this->activeLights);
     makeEmpty(this->activeShadowLights);
-    sub_141513fc0(&this->lightQueueAdd, addedLights);  // with room for so many
-    sub_141513fc0(&this->lightQueueRemove, removedLights);
-    sub_141513fc0(&this->lightQueueUpdate, lights3);
+    BSTArray_NiPointer_BSLight_ctor(&this->lightQueueAdd, addedLights);  // with room for so many
+    BSTArray_NiPointer_BSLight_ctor(&this->lightQueueRemove, removedLights);
+    BSTArray_NiPointer_BSLight_ctor(&this->lightQueueUpdate, lights3);
     *(long long*)&this->lightQueueLock = 0;
-    sub_140222890(&this->litGeometry, litObjects);
-    sub_140222890(&this->objectList1, objects1);
-    sub_140222890(&this->objectList2, objects2);
+    BSTArray_ctor_22890(&this->litGeometry, litObjects);
+    BSTArray_ctor_22890(&this->objectList1, objects1);
+    BSTArray_ctor_22890(&this->objectList2, objects2);
     *(long long*)&this->objectListLock = 0;
     this->fogProperty = nullptr;
     makeEmpty(this->shadowLightsAccum);

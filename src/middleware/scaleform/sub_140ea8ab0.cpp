@@ -88,7 +88,7 @@ extern "C" long long std_less_std_wstring_call(long long a1, char* a2, char* a3)
 extern "C" char* std_map_std_wstring_Insert_unique(long long* map, char* out, char noDup, unsigned short* key, char unused);  // 140ea5450
 extern "C" int crt_libpadGetBcd(unsigned short version);  // 140ea40b0
 extern "C" unsigned char scePad_IsSupportedDevice(unsigned short vendor, unsigned short product, int version);  // 140ea4850
-extern "C" unsigned char sub_140ea4820(unsigned short vendor, unsigned short product);
+extern "C" unsigned char scePad_IsWirelessAdaptor(unsigned short vendor, unsigned short product);  // 140ea4820
 extern "C" int ReadHidFeatureReport(void* HidDeviceObject, uint8_t* a2, uint8_t a3, uint16_t a4);  // 140ea88b0
 extern "C" long long scePad_LockDeviceTable(void);  // 140ea49b0
 extern "C" void scePad_UnlockDeviceTable();  // 140ea49e0
@@ -380,7 +380,7 @@ extern "C" void sub_140ea8ab0(void* /*arg*/) {
                                                         }
                                                     }
                                                     // first pass: close and skip
-                                                } else if (sub_140ea4820(attrs.VendorID, attrs.ProductID)) {
+                                                } else if (scePad_IsWirelessAdaptor(attrs.VendorID, attrs.ProductID)) {
                                                     alignas(16) DevRec rec2;
                                                     memset(&rec2, 0, sizeof(rec2));
                                                     rec2.handle = h;
@@ -417,7 +417,7 @@ extern "C" void sub_140ea8ab0(void* /*arg*/) {
                                                     // LABEL_106
                                                     if (dev && DAT_14327f862) {
                                                         void (*proc)(void*) =
-                                                            sub_140ea4820(dev->unk20,
+                                                            scePad_IsWirelessAdaptor(dev->unk20,
                                                                           dev->unk22)
                                                                 ? pad_AdapterThread
                                                                 : pad_ReadThread;

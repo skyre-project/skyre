@@ -133,7 +133,7 @@ static_assert(sizeof(Struct_1401a5d30_ref) == 0x100, "Struct_1401a5d30_ref layou
 extern "C" unsigned char TESObjectREFR_GetVisibleDistant(char* a);  // 1402e49c0
 extern "C" bool TESObjectREFR_HasTemp3D(char* a);  // 1402e4a20
 extern "C" void TESObjectREFR_Set3DSimple(char* self, void* a);  // 1402eb8f0
-extern "C" void sub_1402e4a30(TESObjectREFR* self, int flag);
+extern "C" void TESObjectREFR_SetHasTemp3D(TESObjectREFR* self, int flag);  // 1402e4a30
 struct NiAVObject;
 struct ShadowSceneNode;
 extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* ref);  // 1402ebce0
@@ -208,7 +208,7 @@ struct Struct_1401a6af0_cellSlot {
 };
 static_assert(sizeof(Struct_1401a6af0_cellSlot) == 0x8, "Struct_1401a6af0_cellSlot layout");
 }
-extern "C" void sub_1401b5740(TESObjectCELL* obj, unsigned char flag);
+extern "C" void TESObjectCELL_SetBoundMarkersHidden(TESObjectCELL* obj, unsigned char flag);  // 1401b5740
 extern "C" unsigned int DAT_142077750;
 extern "C" void TESDataHandler_UnloadCell_bbc80(TESDataHandler* obj, TESObjectCELL*);  // 1401bbc80
 extern "C" char DAT_14219e5f4;
@@ -248,7 +248,7 @@ struct Struct_1401ac3d0_entry {
 };
 static_assert(sizeof(Struct_1401ac3d0_entry) == 0x8, "Struct_1401ac3d0_entry layout");
 }
-extern "C" unsigned int sub_1401abd40(void** ctx, TESObjectCELL* obj);
+extern "C" unsigned int TESObjectCELL_ForEachReference(void** ctx, TESObjectCELL* obj);  // 1401abd40
 extern "C" void TESObjectCELL_GetWorldXandY(TESObjectCELL* obj, float* x, float* y);  // 1402bc6d0
 namespace {
 struct Ctx {
@@ -313,7 +313,7 @@ extern "C" volatile long DAT_1420b6ec0;
 extern "C" volatile long DAT_143244170;
 extern "C" float DAT_143230524;
 extern "C" void TES_UpdateCellAnimations(char* self, float dt);  // 1401a1500
-extern "C" void sub_1406e4a90(bool set);
+extern "C" void TaskQueueInterface_SetThreadBit(bool set);  // 1406e4a90
 namespace {
 struct ThreadBitScope {
     bool wasSet;  // src: GUESS (high) (previous state of this thread's bit, restored on exit)
@@ -328,7 +328,7 @@ struct ThreadBitScope {
         while (_InterlockedCompareExchange(&g_JobListManager_index, old | bit, old) != old)
             old = g_JobListManager_index;
     }
-    ~ThreadBitScope() { sub_1406e4a90(wasSet); }
+    ~ThreadBitScope() { TaskQueueInterface_SetThreadBit(wasSet); }
 };
 }
 extern "C" void NiPick_ctor(void*, int, int);  // 140f1f810
@@ -569,7 +569,7 @@ void TES::AttachModel(TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectCEL
             ((void (*)(char*, char*))((const NiNode_vtbl*)subVtbl)->DetachChild2)((char*)subNode, (char*)ref380);  // class: GUESS (confidence: medium) (read, not recorded)
         }
         TESObjectREFR_Set3DSimple((char*)ref, 0);
-        sub_1402e4a30(ref, 0);
+        TESObjectREFR_SetHasTemp3D(ref, 0);
     }
     unsigned char baseType = ref->data.objectReference->formType;  // src: GUESS (medium)
     if (ref->formFlags & 0x820)
@@ -657,7 +657,7 @@ long long TES::CleanTemp3D(TESObjectREFR* apRef /* name src: FO4_PDB */) {
                     (*(void (**)(void*, void*))childVtbl->unk1C0)(optionalChild, dispatchResult);
                 }
                 TESObjectREFR_Set3DSimple((char*)apRef, 0);
-                return ((long long (*)(char* a, int b))sub_1402e4a30)((char*)apRef, 0);
+                return ((long long (*)(char* a, int b))TESObjectREFR_SetHasTemp3D)((char*)apRef, 0);
             }
         }
     }
@@ -762,18 +762,18 @@ void TES::UpdateLoadedCells(unsigned char flag /* src: GUESS (medium) */) {
                 Struct_1401a6af0_cellSlot* cellSlot = (Struct_1401a6af0_cellSlot*)GridCellArray_Get(this->gridCells, gridY, gridX);  // src: GUESS (medium) (grid entry slot)
                 TESObjectCELL* cell = (TESObjectCELL*)cellSlot->unk00;  // src: GUESS (medium) (cellState at +0x44 read as type byte)
                 if (cell != nullptr && cell->cellState == 7) {
-                    sub_1401b5740(cell, flag);
+                    TESObjectCELL_SetBoundMarkersHidden(cell, flag);
                 }
             }
         }
     }
     if (g_tes->interiorCell != nullptr) {
-        sub_1401b5740((TESObjectCELL*)((*(void**)&g_tes->interiorCell)), flag);
+        TESObjectCELL_SetBoundMarkersHidden((TESObjectCELL*)((*(void**)&g_tes->interiorCell)), flag);
     }
     if (g_tes->worldSpace != nullptr) {
         TESObjectCELL* skyCell = TESWorldSpace_GetSkyCell(g_tes->worldSpace);  // src: GUESS (high) (sub_140311640 = GetSkyCell)
         if (skyCell != nullptr) {
-            sub_1401b5740(skyCell, flag);
+            TESObjectCELL_SetBoundMarkersHidden(skyCell, flag);
         }
     }
     unsigned long long zero = 0;  // src: GUESS (medium) (zero pair passed to NiAVObject::Update)
@@ -938,7 +938,7 @@ unsigned int TES::VisitCellsInRadius_1401ac3d0(s64 extra /* src: GUESS (low) */,
     {
         TESObjectCELL* interiorCell = g_tes->interiorCell;
         if (interiorCell)
-            return sub_1401abd40((void**)&ctxp, interiorCell);
+            return TESObjectCELL_ForEachReference((void**)&ctxp, interiorCell);
     }
 
     list = this->gridCells;
@@ -963,7 +963,7 @@ unsigned int TES::VisitCellsInRadius_1401ac3d0(s64 extra /* src: GUESS (low) */,
                             state = 1;
                             TESObjectCELL_GetWorldXandY(cell, &bx, &by);  // src: GUESS (low)
                             if (bx < boxMaxX && (bx + 4096.0f) > boxMinX && by < boxMaxY && (by + 4096.0f) > boxMinY)
-                                state = sub_1401abd40((void**)&ctxp, cell);  // src: GUESS (low)
+                                state = TESObjectCELL_ForEachReference((void**)&ctxp, cell);  // src: GUESS (low)
                         }
                     }
                 }
@@ -985,7 +985,7 @@ unsigned int TES::VisitCellsInRadius_1401ac3d0(s64 extra /* src: GUESS (low) */,
             skyCell = worldSpace->GetSkyCell();
     }
     if (skyCell)
-        return sub_1401abd40((void**)&ctxp, skyCell);
+        return TESObjectCELL_ForEachReference((void**)&ctxp, skyCell);
     return result;
 }
 

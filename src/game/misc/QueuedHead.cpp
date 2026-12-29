@@ -126,7 +126,7 @@ extern "C" int BSModelDB_Request(const char* name, void* a, void* b, unsigned c)
 extern "C" int BSFaceGenManager_QueueHeadParts(void* g, void* obj, unsigned int b, QueuedHead* self);  // 140433ab0
 extern "C" void* DAT_14219e5e0;
 extern "C" char* DAT_14219dee8;
-extern "C" void sub_14019d710(char* base, char* val, unsigned int param3);
+extern "C" void BSResource_EntryDB_QueueReleasedEntry(char* base, char* val, unsigned int param3);  // 14019d710
 extern "C" void** QueuedFile_dtor_c79a0(QueuedFile* a1) throw(...);  // 140fc79a0
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 namespace {
@@ -154,9 +154,9 @@ struct Struct_140198080_holder {
 };
 static_assert(sizeof(Struct_140198080_holder) == 0x50, "Struct_140198080_holder layout");
 }
-extern "C" void TESNPC_AttachHead(TESNPC* a1, void* a2, void* a3);
-extern "C" void Actor_CallCurrentProcess_96ba0(void* a, void* aw2);
-extern "C" void BSShaderProperty_SetFadeNodeRecurse(void* p1, BSFadeNode* p2);
+extern "C" void TESNPC_AttachHead(TESNPC* a1, void* a2, void* a3);  // 1403c3cb0
+extern "C" void Actor_CallCurrentProcess_96ba0(void* a, void* aw2);  // 140696ba0
+extern "C" void BSShaderProperty_SetFadeNodeRecurse(void* p1, BSFadeNode* p2);  // 1414e7f80
 // 1414e7f80
 namespace {
 struct TagScope_140198080 {
@@ -294,7 +294,7 @@ struct QueuedEntryHandle {
                 current = _InterlockedCompareExchange((volatile long*)&held->unk0C, 0x40000000, expected);
                 if (current == expected) {
                     Struct_14019c060_base* queue = (Struct_14019c060_base*)&manager->unk1F8;
-                    sub_14019d710((char*)queue, (char*)held, queue->unk30 + 1);
+                    BSResource_EntryDB_QueueReleasedEntry((char*)queue, (char*)held, queue->unk30 + 1);
                     return;
                 }
                 done = false;

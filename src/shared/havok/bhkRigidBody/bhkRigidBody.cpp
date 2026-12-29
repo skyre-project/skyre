@@ -618,11 +618,11 @@ __forceinline void warnOld(char* a2, char* BArg) {
 }
 extern "C" void* bhkWorldObject_GetCollidable(char* self);  // 141047b20
 extern "C" void bhkWorldObject_UpdateCFilter(void* self);  // 141047ba0
-extern "C" __int64 sub_141047be0(void* a1, void* a2, void* a3);
+extern "C" __int64 bhkWorldObject_CopyMembers(void* a1, void* a2, void* a3);  // 141047be0
 extern "C" float DAT_141b5be28;
 extern "C" unsigned long long* hkpWorldObject_GetProperty_47d80(unsigned long long* out, char* self, int key);  // 141047d80
 extern "C" void* bhkWorldObject_GetWorld1(bhkRefObject* a1);  // 141047cc0
-extern "C" void sub_141059330(bhkRigidBody* a1, bhkWorld* a2);
+extern "C" void bhkRigidBody_AddActConToWorld(bhkRigidBody* a1, bhkWorld* a2);  // 141059330
 extern "C" char DAT_1420d1769;
 namespace {
 __forceinline unsigned ownerFlags(char* owner /* src: GUESS (medium) */) {
@@ -669,8 +669,8 @@ struct Guard {
     ~Guard() { st = 0; }
 };
 }
-extern "C" float sub_14105ca70(bhkRefObject* a1);
-extern "C" float sub_14105ca20(bhkRefObject* a1);
+extern "C" float bhkRigidBody_GethkMaxLinearVelocity(bhkRefObject* a1);  // 14105ca70
+extern "C" float bhkRigidBody_GetMaxAngularVelocity(bhkRefObject* a1);  // 14105ca20
 extern "C" float acosf_a98fa(float);  // 1415a98fa
 extern "C" char DAT_1417fde5c[];
 extern "C" char DAT_141b5be14[];
@@ -763,7 +763,7 @@ struct RelGuard_1410586b0 {
     }
 };
 }
-extern "C" void sub_140b4b0c0(void* p);
+extern "C" void hkpEntity_deactivate(void* p);  // 140b4b0c0
 namespace {
 // RAII guard: enter on construction, leave on destruction (same object at +0x430)
 struct G {
@@ -777,7 +777,7 @@ struct G {
     }
 };
 }
-extern "C" int sub_14105c370(void* a1, void* a2);
+extern "C" int BSVisit_TraverseScenegraphAVObjectsPostOrder(void* a1, void* a2);  // 14105c370
 struct MemoryManager;
 // module TLS +0x768
 namespace {
@@ -1220,7 +1220,7 @@ void bhkRigidBody::CloneNodeHierarchy(char* dstNode /* src: GUESS (medium) */, c
     if (stateValue != zeroF)
         bhkRigidBody_ApplyScale(target, stateValue);
     target->unk40 = (unsigned long long)((hkpEntity*)this->referencedObject)->localFrame;
-    sub_141047be0(this, dstNode, state);
+    bhkWorldObject_CopyMembers(this, dstNode, state);
     ((Struct_141058280_dstNode*)dstNode)->unk20 =
         (((Struct_141058280_dstNode*)dstNode)->unk20 | *(unsigned short*)&this->world) & 0xFC07;
     unsigned srcFlags = 0;  // src: GUESS (medium)
@@ -1303,7 +1303,7 @@ unsigned int bhkRigidBody::MoveToWorld_1410583d0(bhkWorld* world /* src: GUESS (
         }
         if (attach && !exact && !(*(unsigned char*)&this->world & 0x40)) {
             if (ownerFlags((char*)this) != 0x21)
-                sub_141059330(this, world);
+                bhkRigidBody_AddActConToWorld(this, world);
         }
         if (rec)
             rec->unk38 = world;
@@ -1317,7 +1317,7 @@ unsigned int bhkRigidBody::ForceAdd(bhkWorld* obj /* src: GUESS (low) (object st
     SKD_FN(141058590);
     bool moved = this->MoveToWorld_141047d00(obj);  // src: GUESS (medium) (MoveToWorld result)
     if (moved)
-        sub_141059330(this, obj);
+        bhkRigidBody_AddActConToWorld(this, obj);
     unsigned long long lookupOut;  // src: GUESS (low) (out-buffer for sub_141047d80)
     bhkNiCollisionObject* lookedUp = (bhkNiCollisionObject*)*hkpWorldObject_GetProperty_47d80(&lookupOut, (char*)this->referencedObject, 2);  // src: GUESS (low)
     if (lookedUp) {
@@ -1586,14 +1586,14 @@ void bhkRigidBody::ApplyHardKeyframe(float* targetPos /* src: GUESS (high) */, f
     const __m128 targetCentre = _mm_add_ps(Rotate(rotation, localCentre), place);
     const __m128 currentCentre = *(const __m128*)this->GetCenterOfMassWorld(buffer);
     __m128 velocity = _mm_mul_ps(_mm_sub_ps(targetCentre, currentCentre), _mm_set1_ps(perSecond));
-    const float maxSpeed = sub_14105ca70(this);
+    const float maxSpeed = bhkRigidBody_GethkMaxLinearVelocity(this);
     if (LengthSquared(velocity) > maxSpeed * maxSpeed) {
         this->SetPosition(&place);
         velocity = _mm_setzero_ps();
     }
 
     __m128 spin = _mm_mul_ps(_mm_set1_ps(perSecond * angle), TurnAxis(turn));
-    const float maxSpin = sub_14105ca20(this);
+    const float maxSpin = bhkRigidBody_GetMaxAngularVelocity(this);
     if (LengthSquared(spin) > maxSpin * maxSpin) {
         this->SetRotation(&rotation);
         spin = _mm_setzero_ps();
@@ -1762,7 +1762,7 @@ void bhkRigidBody::SetActive(unsigned char flag /* src: GUESS (medium) */) {
         if (flag != 0)
             ((void (*)(void* p))hkpEntity_Activate)(obj);
         else
-            sub_140b4b0c0(obj);
+            hkpEntity_deactivate(obj);
     }
 }
 
@@ -1775,7 +1775,7 @@ unsigned int bhkRigidBody::CalculateTotalCenterOfMass(long long self /* src: GUE
     *(__m128i*)hitResult = _mm_setzero_si128();  // zero the 16-byte buffer
     args[0] = hitResult;
     args[1] = outFlag;
-    return sub_14105c370((void*)self, args);
+    return BSVisit_TraverseScenegraphAVObjectsPostOrder((void*)self, args);
 }
 
 // sub_141056de0  name: bhkRigidBody::CreateObject  // src: LE_MAP (?CreateObject@bhkRigidBody@@SAPAVNiObject@@XZ, best candidate within its source file (tools: small pool), confidence: low: score 6.4, 2.3 above the next one)

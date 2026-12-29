@@ -54,7 +54,7 @@ void bhkWorld_EndDeferredOperation(void*, u64);
 void sub_14104e020(void*);
 void bhkWorld_IncRefCount(void*);
 void BGSDynamicPersistenceManager_Pause(void*);
-void sub_140205410(void*);
+void BGSDynamicPersistenceManager_Resume(void*);
 void BGSGrassManager_RemoveCellGrass(void*, void*);
 void AddCellGrassTask_CreateGrassLoadTaskForCell(void*);
 void BGSGrassManager_AddCellGrass(void*, void*, void*);
@@ -273,7 +273,7 @@ extern "C" int sub_1401a0630(TES* self, float* pos /* src: GUESS (medium) */, u8
                             }
                         }
                     }
-                    if (lockedFlag != 0) sub_140205410(BGSDynamicPersistenceManager_pInstance);
+                    if (lockedFlag != 0) BGSDynamicPersistenceManager_Resume(BGSDynamicPersistenceManager_pInstance);
                 }
                 if (F(char, 0x13c) != 0) BSTextureDB_PurgeUnusedTextures(0);
                 if (F(u64, 0xc0) == 0 && F(u64, 0x148) != 0 && (dbg & 1) == 0) {
@@ -443,6 +443,6 @@ extern "C" int sub_1401a0630(TES* self, float* pos /* src: GUESS (medium) */, u8
         }
     }
     if (otherThread) IOManager_Resume(pIOManager);
-    sub_140205410(BGSDynamicPersistenceManager_pInstance);
+    BGSDynamicPersistenceManager_Resume(BGSDynamicPersistenceManager_pInstance);
     return 1;
 }

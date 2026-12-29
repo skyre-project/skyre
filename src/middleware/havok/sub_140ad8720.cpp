@@ -1,4 +1,4 @@
-// name: hkbGeneratorOutput_CopyPoseFillMissing  // src: GUESS (confidence: medium) (copies the pose and takes the bones that are not valid from the skeleton's reference pose)
+// name: hkbLodUtils::initPoseFromPartialPoseLocal  // src: LE_MAP (matched by reading the code, confidence: high: copies the pose and takes the missing bones from the reference pose)
 // Copies up to two 0x30-byte record blocks (conditional second copy of tail records) via sub_140aa5f70/sub_140aecd20.
 #include "types/hkaSkeleton.h"
 

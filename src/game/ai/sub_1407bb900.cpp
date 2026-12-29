@@ -1,4 +1,4 @@
-// name: ZeroRecordRange  // src: GUESS (confidence: low) (loops over count 0x24-byte records from index, zeroing fixed dword and qword fields)
+// name: BSTArray<BSPathingAvoidNode,BSTArrayHeapAllocator>::ConstructDefaultItems  // src: LE_MAP (matched by reading the code, confidence: high: zeroes 0x24-byte new elements; called by this array's SetSize and FleePackage::CreateAvoidNodeArray; LE map name)
 // sub_1407bb900 -- zero `count` 0x24-byte records starting at record `index` of the array whose base is *a1:
 //   dword +0, qword +4, qword +0xc, dword +0x14 (the rest is left alone).
 #include "types/Struct_1407bb900.h"

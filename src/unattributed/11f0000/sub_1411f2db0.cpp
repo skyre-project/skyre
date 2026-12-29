@@ -42,7 +42,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char vtbl_141ac1130[];
 extern "C" void ReleaseRefCountedArrayEntries_f7590(void* p);  // 1411f7590
 extern "C" void ClearRefEntryArray(void* p);  // 1411f7740
-extern "C" void sub_1411f7630(void* p);
+extern "C" void BSTArray_dtor_f7630(void* p);  // 1411f7630
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
 extern "C" void sub_1411f2db0(Struct_1411f2db0_holder* holder /* src: GUESS (high) (pointer slot holding the owner) */) {
@@ -55,7 +55,7 @@ extern "C" void sub_1411f2db0(Struct_1411f2db0_holder* holder /* src: GUESS (hig
         ClearRefEntryArray(((Struct_1411f2db0_owner_3*)owner)->unk10A0);
         owner->unk870 = vtbl_141ac1130;
         owner->unk50 = vtbl_141ac1130;
-        sub_1411f7630(((Struct_1411f2db0_owner_3*)owner)->unk10);
+        BSTArray_dtor_f7630(((Struct_1411f2db0_owner_3*)owner)->unk10);
         operator_delete_sized(owner, 0x10e0);
     }
     *tlsTag = savedTag;

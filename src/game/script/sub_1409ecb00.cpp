@@ -1,4 +1,4 @@
-// name: SkyrimScript::HandlePolicy::ReleaseRecords  // src: GUESS (confidence: low) (frees 0x18-byte record array at +0x20, zeroes count/capacity; called from HandlePolicy destructor)
+// name: BSTHashMap<unsigned __int64,unsigned int>::~BSTHashMap  // src: GUESS (confidence: medium) (clears used entries and frees the table; the HandlePolicy destructors run it on handleRefCounts)
 // Tears down a counted array of 0x18-byte records at this+0x20 (count at this+4), then clears the header.
 // sub_140cde6a0 is MemoryManager::Deallocate.
 #include "types/MemoryManager.h"

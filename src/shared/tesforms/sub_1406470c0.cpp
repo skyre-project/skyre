@@ -1,4 +1,4 @@
-// name: GetStaticSingletonInstance  // src: GUESS (confidence: low) (thread-safe local static init, atexit-registered teardown, returns global block address)
+// name: DaysPassed::QEventSource  // src: LE_MAP (matched by reading the code, confidence: high: static event source that Calendar::Update notifies at midnight; name in LE map and FO4 PDB)
 // Thread-safe function-local static accessor: runs one-time init of 0x1432302a0 block, returns its address.
 #include <intrin.h>
 #include "global_names.h"  // global names

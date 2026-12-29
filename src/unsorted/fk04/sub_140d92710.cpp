@@ -1,4 +1,4 @@
-// name: RangeTable::FindRange  // src: GUESS (confidence: low) (binary search over start/length entries, fills iterator {table, index}, returns it; caller is GFxTex)
+// name: GRangeDataArray::GetIteratorAt  // src: GUESS (confidence: medium) (finds the range containing a position and returns array plus index as iterator)
 // sub_140d92710: binary search in range table, populating result iterator {container, index}
 #include <stdint.h>
 #include "skd_ints.h"

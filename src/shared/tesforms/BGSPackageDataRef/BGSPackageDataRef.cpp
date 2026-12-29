@@ -174,7 +174,7 @@ struct RefGuard_140453db0 {
 }
 extern "C" void PackageTarget_dtor(void* self);  // 1404a5a20
 extern "C" void ByteSwapWordPair(void* p);  // 1404a5800
-extern "C" void sub_1404a57e0(void* p);
+extern "C" void PACK_TARG_FILE_Endian(void* p);  // 1404a57e0
 extern "C" void* PackageTarget_ctor_a5930(void* a, void* b);  // 1404a5930
 extern "C" void* TESPackage_CopyPackageTarget(void* a, void* b);  // 1404a5840
 namespace {
@@ -403,10 +403,10 @@ long long BGSPackageDataRef::InternalLoad(TESFile* tesFile /* src: GUESS (medium
         ptdtChunk.a = 0;
         ptdtChunk.b = 0;
         if (*((char*)&tesFile->isBigEndian) && tesFile->actualChunkSize < 0x10)
-            sub_1404a57e0(&ptdtChunk);
+            PACK_TARG_FILE_Endian(&ptdtChunk);
         tesFile->ReadData(&ptdtChunk, 0x10);
         if (*((char*)&tesFile->isBigEndian))
-            sub_1404a57e0(&ptdtChunk);
+            PACK_TARG_FILE_Endian(&ptdtChunk);
         tesFile->NextChunk();
         recordData = (Struct_140453f60_recordData*)TESPackage_CopyPackageTarget(resultBuf, &ptdtChunk);
     }

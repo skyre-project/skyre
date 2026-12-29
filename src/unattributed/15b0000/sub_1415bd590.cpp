@@ -5,10 +5,10 @@ struct Opaque_1415bd590_result;
 
 // Opaque_1415bd4e0_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415bd4e0_src;
-extern "C" char* sub_1415e3b50(void*, int);
+extern "C" char* RegisterMarketplaceImage(void*, int);  // 1415e3b50
 
 extern "C" void* sub_1415bd590(MarketplaceContentEntry* self, Opaque_1415bd4e0_src* source /* src: GUESS (low) */) {
-    Opaque_1415bd590_result* result = (Opaque_1415bd590_result*)(sub_1415e3b50(source, 0));  // src: GUESS (medium)
+    Opaque_1415bd590_result* result = (Opaque_1415bd590_result*)(RegisterMarketplaceImage(source, 0));  // src: GUESS (medium)
     self->unk100 = result;
     return result;
 }

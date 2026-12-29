@@ -36,7 +36,7 @@ extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void std_vector_Item_Emplace_reallocate_3ccb0(Struct_14143ea50_vector* self, Struct_14143ea50_item* where);  // 14143ccb0
 extern "C" void std_vector_Item_Emplace_reallocate_3cea0(Struct_14143ea50_vector* self, Struct_14143ea50_item* where, const Struct_14143ea50_item* source);  // 14143cea0
 extern "C" void* bnet_Catalog_Category_Category_Move(Struct_14143ea50_item* self, const Struct_14143ea50_item* other);  // 14143d140
-extern "C" void* sub_14143d3b0(Struct_14143ea50_item* self);
+extern "C" void* bnet_Catalog_Category_ctor(Struct_14143ea50_item* self);  // 14143d3b0
 extern "C" void destructor_3db00(Struct_14143ea50_item* item);  // 14143db00
 extern "C" void std_vector_Reallocate_3e920(Struct_14143ea50_vector* self, std::size_t capacity);  // 14143e920
 extern "C" __declspec(noreturn) void std_vector_Xlen_3e9e0();
@@ -51,7 +51,7 @@ static __forceinline void EmplaceHeapItem(Struct_14143ea50_vector* self) {
     if (self->capacityEnd == self->end) {
         std_vector_Item_Emplace_reallocate_3ccb0(self, self->end);
     } else {
-        sub_14143d3b0(self->end);
+        bnet_Catalog_Category_ctor(self->end);
         ++self->end;
     }
 }
@@ -76,7 +76,7 @@ extern "C" void* sub_14143ea50(Struct_14143ea50_vector* self /* src: GUESS (high
 
     const std::size_t newCount = self->inlineCount + 1;
     if (newCount <= 1) {
-        void* result = sub_14143d3b0(&self->inlineItems[newCount - 1]);
+        void* result = bnet_Catalog_Category_ctor(&self->inlineItems[newCount - 1]);
         ++self->inlineCount;
         return result;
     }

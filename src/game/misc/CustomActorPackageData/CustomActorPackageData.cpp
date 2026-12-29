@@ -57,7 +57,7 @@ struct BSStringPool__Entry;
 struct Struct_14044b5a0;
 extern "C" void BGSPackageDataList_ctor(void*) throw(...);  // 14044b560
 extern "C" void BGSPackageDataList_Copy(Struct_14044b5a0* self, long long* src) throw(...);  // 14044ba30
-extern "C" void* sub_14045adc0(void);  // 14045adc0
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" void ActorPackageData_dtor(void** a);  // 1406e0fe0
 extern "C" void BGSPackageDataList_dtor(void* p);  // 14044b580
@@ -132,7 +132,7 @@ void CustomActorPackageData::Destruct() {
     IProcedureTreeExecState* packageRef = this->procedureExecState;  // src: GUESS (low) object released before the member dtor
     if (packageRef) {
         Opaque_1407b8890_key* key = (Opaque_1407b8890_key*)((unsigned long long (*)(void*))(*(const IProcedureTreeExecState_vtbl**)packageRef)->QType)(packageRef);  // src: GUESS (medium) key from vfunc +0x28
-        Opaque_1407b8890_mgr* mgr = (Opaque_1407b8890_mgr*)sub_14045adc0();  // src: GUESS (low) manager singleton
+        Opaque_1407b8890_mgr* mgr = (Opaque_1407b8890_mgr*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low) manager singleton
         unsigned long long released = BSTScatterTable_Lookup_5d070((char*)mgr, (unsigned long long*)key);  // src: GUESS (low) release result
         if (released)
             (*(void (**)(void*, void*))(*(char**)released + 0x10))((void*)released, packageRef);
@@ -171,7 +171,7 @@ void CustomActorPackageData::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUES
     Guard g;  // src: GUESS (medium)
     g.v = 0;
     loadBuffer->LoadStringA_140637c30(&g.v);
-    Struct_1407b89e0_mgr* mgr = (Struct_1407b89e0_mgr*)sub_14045adc0();  // src: GUESS (low)
+    Struct_1407b89e0_mgr* mgr = (Struct_1407b89e0_mgr*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
     unsigned slot;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&slot, g.v);
     unsigned long long result = 0;  // src: GUESS (medium)
@@ -263,7 +263,7 @@ void CustomActorPackageData::ProcessPendingEntry() {
     IProcedureTreeExecState* pending = this->procedureExecState;  // src: GUESS (medium) object stored at +0x20
     if (pending) {
         u64 key = ((unsigned long long (*)(void*))(*(const IProcedureTreeExecState_vtbl**)pending)->QType)(pending);  // src: GUESS (medium) key from vfunc +0x28
-        Opaque_1407b8c30_registry* registry = (Opaque_1407b8c30_registry*)sub_14045adc0();  // src: GUESS (medium) registry object
+        Opaque_1407b8c30_registry* registry = (Opaque_1407b8c30_registry*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium) registry object
         u64 handler = BSTScatterTable_Lookup_5d070((char*)registry, (u64*)key);  // src: GUESS (low) looked-up handler
         if (handler)
             ((BSTDerivedCreator*)handler)->Destroy(pending);
@@ -282,7 +282,7 @@ CustomActorPackageData* CustomActorPackageData::DeletingDtor(unsigned int freeFl
     IProcedureTreeExecState* held = this->procedureExecState;  // src: GUESS (medium) held object at +0x20
     if (held) {
         Opaque_1407b8cb0_key* key = (Opaque_1407b8cb0_key*)((unsigned long long (*)(void*))(*(const IProcedureTreeExecState_vtbl**)held)->QType)(held);  // src: GUESS (medium)
-        Opaque_1407b8cb0_manager* manager = (Opaque_1407b8cb0_manager*)sub_14045adc0();  // src: GUESS (low)
+        Opaque_1407b8cb0_manager* manager = (Opaque_1407b8cb0_manager*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
         BSTDerivedCreator* handle = (BSTDerivedCreator*)BSTScatterTable_Lookup_5d070((char*)manager, (unsigned long long*)key);  // src: GUESS (low)
         if (handle)
             handle->Destroy(held);

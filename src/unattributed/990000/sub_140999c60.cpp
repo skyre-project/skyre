@@ -1,4 +1,4 @@
-// name: ScanRecordArrayForValue  // src: GUESS (confidence: low) (loops 0x38-stride records, filters type 2 via predicate, stores computed value to out and record)
+// name: MapMarker::UpdatePlayerSetMarker  // src: GUESS (confidence: high) (gives every player-set marker of the array the handle visible from here for playerMapMarker and returns it)
 // Walks a 0x38-stride record array at recs->base (count at +0x10); for type-2 records passing sub_14099a5a0, stores sub_140999780 result to *out and record[-5]. Returns out.
 #include "types/Struct_14074cbb0.h"
 #include "types/_nested.h"

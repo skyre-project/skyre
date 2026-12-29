@@ -22,7 +22,7 @@ struct Rec;
 struct IAllocatorFunctor;
 }
 
-extern "C" char* sub_14011e4b0(MarketplaceContent* self, const char* src);
+extern "C" char* MarketplaceContent_ctor(MarketplaceContent* self, const char* src);  // 14011e4b0
 extern "C" void SetFlag_At49(void* a);  // 14057f9f0
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" unsigned char sub_140a696a0(void* self, void* arr);
@@ -102,7 +102,7 @@ struct SrcItem {
     char padE3[0x8D];
 
     __forceinline SrcItem(const char* src) {
-        sub_14011e4b0((MarketplaceContent*)this, src);
+        MarketplaceContent_ctor((MarketplaceContent*)this, src);
     }
     __forceinline ~SrcItem() noexcept {
         MarketplaceContent_dtor_bdb80((MarketplaceContent*)this);

@@ -119,7 +119,7 @@ struct Opaque_1407fc140_sourceNode;
 
 // Opaque_1407fc140_target3D: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407fc140_target3D;
-extern "C" void sub_1407f6c40(void*);
+extern "C" void Projectile_ImpactData_dtor(void*);  // 1407f6c40
 extern "C" void operator_delete_sized(void*, unsigned);  // 1415a743c
 extern "C" bool TESDataHandler_IsFormIDCreated(char* a, char* b);  // 1401c3680
 struct GarbageCollector;
@@ -424,7 +424,7 @@ static_assert(sizeof(Struct_1407f2c00_srcVec) == 0x18, "Struct_1407f2c00_srcVec 
 struct Node1402fa190;
 extern "C" Node1402fa190* bhkCollisionObject_func(bhkCollisionObject* self);
 extern "C" long long TESHavokUtilities_AddVelocity(NiObject* a, float* p, bool flag);  // 140404e40
-extern "C" void sub_140404f90(void* a, float* p, bool flag);
+extern "C" void TESHavokUtilities_AddAngularVelocity(void* a, float* p, bool flag);  // 140404f90
 extern "C" void NiPoint3_Normalize_ece60(float* v);  // 1407ece60
 extern "C" void MissileProjectile_AddCollisionObjectToWorld(TESObjectREFR* self, Node1402fa190* node);  // 1407f4c80
 extern "C" void NiMatrix3_Inverse(void* mat, float* outMat);  // 1407f5390
@@ -782,7 +782,7 @@ void Projectile::ClearImpacts() {
     while ((nextNode = (clib::BSSimpleList<void*>*)this->impacts.next) != 0 || this->impacts.item != nullptr) {
         Struct_1407f2c00* payload = (Struct_1407f2c00*)*(long long*)&this->impacts.item;  // src: GUESS (medium) head payload
         if (payload != 0) {
-            sub_1407f6c40(payload);
+            Projectile_ImpactData_dtor(payload);
             operator_delete_sized(payload, 0x50);
             nextNode = (clib::BSSimpleList<void*>*)this->impacts.next;
         }
@@ -1749,7 +1749,7 @@ void Projectile::ClearHitList() {
     while ((hitNode = (Struct_1407eaf20_hitNode*)self->unkA8, hitNode != 0) || self->unkA0 != 0) {
         Struct_1407f6c40* payload = (Struct_1407f6c40*)self->unkA0;  // src: GUESS (medium) head value at +0xa0
         if (payload != 0) {
-            sub_1407f6c40(payload);
+            Projectile_ImpactData_dtor(payload);
             ((void (*)(void*, unsigned long long))operator_delete_sized)(payload, 0x50);
             hitNode = (Struct_1407eaf20_hitNode*)self->unkA8;
         }

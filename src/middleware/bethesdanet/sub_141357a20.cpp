@@ -49,7 +49,7 @@ extern "C" long long bnet_Mods_MapError(int status, int code, void* ctx);  // 14
 extern "C" void* bnet_Mods_MediaInfo_ctor(char* a1);  // 14134ddb0
 extern "C" void* bnet_Mods_DeleteContentResponse(char* a1);  // 14134f2d0
 extern "C" char* std_vector_ctor_4f4c0(char* a);  // 14134f4c0
-extern "C" char* bnet_ContentDetails_ctor(char* a1);  // 14134f4e0
+extern "C" char* bnet_Mods_ContentBase_ctor(char* a1);  // 14134f4e0
 extern "C" void* bnet_Mods_ContentRequest_StoreErrorMessage(unsigned long long* a1, char* a2);  // 141350950
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
@@ -78,7 +78,7 @@ struct MidMember {
 struct ContentBase {
     char data[0x5750];
     __forceinline ContentBase() {
-        bnet_ContentDetails_ctor(reinterpret_cast<char*>(this));
+        bnet_Mods_ContentBase_ctor(reinterpret_cast<char*>(this));
     }
     __forceinline ~ContentBase() {
         bnet_Mods_DeleteContentResponse(reinterpret_cast<char*>(this));

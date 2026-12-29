@@ -19,7 +19,7 @@ extern "C" void* DAT_143275ae0;
 
 extern "C" void GRefCountNTSImpl_Release(void* obj /* src: GUESS (low) */);  // 140cf3270
 extern "C" void GFxValue_ctor_fcc30(void* dst /* src: GUESS (low) */, void* init /* src: GUESS (low) */);  // 140cfcc30
-extern "C" void sub_140d4fb80(int* entry /* src: GUESS (low) */);
+extern "C" void GFxFontHandle_Release(int* entry /* src: GUESS (low) */);  // 140d4fb80
 extern "C" char* GFxTextFormat_assign(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */);  // 140d8e400
 extern "C" unsigned int* GFxTextFormat_Merge(long long ctx /* src: GUESS (low) */, unsigned int* out /* src: GUESS (low) */, long long styleRef /* src: GUESS (low) */);  // 140dffb60
 extern "C" long long GFxTextStyleManager_GetStyle_35360(void* a1, int a2, char* a3, unsigned long long a4);  // 140e35360
@@ -68,7 +68,7 @@ __forceinline void ReleaseString(uintptr_t raw /* src: GUESS (low) */) {
 
 __forceinline void DestroyStyleEntry(StyleEntry& s /* src: GUESS (medium) */) {
     if (s.p30)
-        sub_140d4fb80(s.p30);
+        GFxFontHandle_Release(s.p30);
     if (s.p28)
         GRefCountNTSImpl_Release(s.p28);
     ReleaseString(s.str2);

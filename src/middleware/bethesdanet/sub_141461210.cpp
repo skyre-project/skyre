@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_141461210_a1) == 0x98, "Struct_141461210_a1 layout")
 extern "C" void** bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(void** self);  // 1412ed570
 extern "C" void BSRandomMT_NextWord_AtOffset_0xb964(char* a);  // 1412fc5e0
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
-extern "C" void** sub_141390450(void** self);
+extern "C" void** bnet_Subscription_ctor(void** self);  // 141390450
 extern "C" char* FixedVector_resize_ac8e0(unsigned long long* a1, unsigned long long a2, long long a3, long long a4);  // 1413ac8e0
 extern "C" uint64_t ByteSwap64_6e780(uint64_t a1);  // 14146e780
 extern "C" void sub_14146e810();
@@ -90,7 +90,7 @@ extern "C" void* sub_141461210(
     a1->unk00 = vtbl_141afd3e0;
     a1->unk08 = 0;
     a1->unk10 = 0;
-    sub_141390450(&a1->unk18);
+    bnet_Subscription_ctor(&a1->unk18);
 
     a1->unk00 = vtbl_141b1cc68;
     a1->unk18 = vtbl_141b1cca0;

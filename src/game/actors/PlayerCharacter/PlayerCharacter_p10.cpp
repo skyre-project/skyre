@@ -131,18 +131,18 @@ extern "C" void AIProcess_SetFurniture(AIProcess* process, Actor* actor, const u
 extern "C" void PlayerCharacter_BuildPathToTarget(PlayerCharacter* self, TESObjectREFR* target, TeleportPath* path, bool unk);  // 14074b720
 extern "C" bool PlayerCharacter_GoToInteriorPrison(PlayerCharacter* self);  // 14075a180
 extern "C" void PlayerCharacter_SetPlayerRefPosition(const clib::NiPoint3* position);  // 140762ac0
-extern "C" long long sub_140762b20(const clib::NiPoint3* position, bool unk);
-extern "C" void sub_14076d890(void* eventSource, const MoveEvent* event);
+extern "C" long long PlayerCharacter_SetFlyingMountPatrolLocation(const clib::NiPoint3* position, bool unk);  // 140762b20
+extern "C" void BSTEventSource_PositionPlayerEvent_Notify(void* eventSource, const MoveEvent* event);  // 14076d890
 extern "C" void ProcessLists_ProcessInitPackageLocationsQueue_7d7b0(ProcessLists* self);  // 14077d7b0
 extern "C" bool sub_14077e200(ProcessLists* self);
 extern "C" long long ProcessLists_RebuildActorsCloseToPlayer(ProcessLists* self);  // 14077e220
 extern "C" void ProcessLists_MoveActorsToJailMarker(ProcessLists* self, TESObjectREFR* reference, TESObjectREFR* reference2, bool unk);  // 140781620
-extern "C" void sub_140935710();
+extern "C" void HUDMenu_ShowHUD();  // 140935710
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, const char* sound, bool skipsIfQueued);  // 140991a30
 extern "C" void AnimationFileManagerSingleton_DemandAllRequests(AnimationFileManagerSingleton* self);  // 140be7a70
 static __forceinline PlayerFlagBytes& FlagsOf(PlayerCharacter* player) { return *(PlayerFlagBytes*)&player->playerFlags; }
 static __forceinline void Notify(PlayerCharacter* self, MoveEvent event) {
-    sub_14076d890(&self->__vftable_BSTEventSource__390, &event);
+    BSTEventSource_PositionPlayerEvent_Notify(&self->__vftable_BSTEventSource__390, &event);
 }
 static __forceinline void MoveToLinkedReference(ReferencePointer* marker) {
     if (TESObjectREFR* linked = TESObjectREFR_GetLinkedRef(marker->object, nullptr))
@@ -170,7 +170,7 @@ static __forceinline void FlyToMarker(PlayerCharacter* self) {
         dragon->InitiateGetUpPackage();
     } else {
         dragon->StopCombat();
-        sub_140762b20(&marker.object->data.location, false);
+        PlayerCharacter_SetFlyingMountPatrolLocation(&marker.object->data.location, false);
     }
 }
 static __forceinline bool AreCellsLoaded(const TESObjectCELL* cell) {
@@ -322,7 +322,7 @@ static __forceinline bool HandleRequest(PlayerCharacter* self) {
     }
     FlagsOf(self).requests |= kIsBeingMoved;
     Main_DoBeforeNewOrLoad();
-    sub_140935710();
+    HUDMenu_ShowHUD();
     if (!Actor_IsOnHorse(g_pPlayer))
         g_pPlayer->StopInteractingQuick(1);
 

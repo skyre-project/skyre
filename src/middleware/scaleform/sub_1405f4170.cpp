@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_1405f4170_subObj) == 0x40, "Struct_1405f4170_subObj 
 }
 
 extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
-extern "C" void sub_1405f9ea0(int a1, void* a2);
-extern "C" char* sub_1405fcf60(int a1, const char* a2, void* a3, char** a4);
+extern "C" void BNETRequester_OnRequestDone(int a1, void* a2);  // 1405f9ea0
+extern "C" char* BNETRequestList_AppendRequest(int a1, const char* a2, void* a3, char** a4);  // 1405fcf60
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 
 extern "C" char vtbl_1418efac8[];
@@ -59,7 +59,7 @@ extern "C" unsigned long long sub_1405f4170(long long a1, unsigned int a2, unsig
 
     void* fnObj[8];
     fnObj[0] = vtbl_1418efac8;
-    fnObj[1] = reinterpret_cast<void*>(&sub_1405f9ea0);
+    fnObj[1] = reinterpret_cast<void*>(&BNETRequester_OnRequestDone);
     fnObj[7] = fnObj;
 
     long long res = a4->fn(g_pBSPlatform_BSBethesdaPlatform + a4->adj, a3, fnObj);
@@ -70,7 +70,7 @@ extern "C" unsigned long long sub_1405f4170(long long a1, unsigned int a2, unsig
         Struct_1405f4170_entry* entry;
         {
             CritSecLock lock(reinterpret_cast<CRITICAL_SECTION*>((char*)&subObj->unk10));
-            entry = (Struct_1405f4170_entry*)sub_1405fcf60(a2, reinterpret_cast<const char*>(a5), reinterpret_cast<void*>(res), reinterpret_cast<char**>(subObj));
+            entry = (Struct_1405f4170_entry*)BNETRequestList_AppendRequest(a2, reinterpret_cast<const char*>(a5), reinterpret_cast<void*>(res), reinterpret_cast<char**>(subObj));
             ++(*(unsigned int*)&subObj->unk38);
         }
         if (entry) {

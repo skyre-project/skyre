@@ -180,9 +180,9 @@ void BSAudioManager::ComposeMessage(int kind /* src: GUESS (medium) */, int valu
     AppendNodeToList_d4e30(this->messageQueues[(long long)*(int*)this], node);
 }
 
-// sub_140cd0db0  name: BSAudioManager::SendRefreshMessage  // src: GUESS (confidence: low) (thin wrapper forwarding fixed kind 0x10 to ComposeMessage; sole named caller is audio/INI refresh)
+// sub_140cd0db0  name: BSAudioManager::RefreshAllSounds  // src: GUESS (confidence: medium) (queues message 0x10, whose handler sets the volume of every active sound again; callers just changed masterVolume)
 // sub_140cd0db0: forwards to sub_140ccd1a0 with kind 0x10 and a zeroed out-slot.
-void BSAudioManager::SendRefreshMessage() {
+void BSAudioManager::RefreshAllSounds() {
     SKD_FN(140cd0db0);
     NiAVObject* outValue = 0;  // src: GUESS (medium) out-slot zeroed before the call
     try {

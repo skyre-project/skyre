@@ -17,7 +17,7 @@ struct Struct_14080e1d0_self {
 static_assert(sizeof(Struct_14080e1d0_self) == 0x88, "Struct_14080e1d0_self layout");
 }
 extern "C" unsigned char AnimationSystemUtils_GetClipInfoFromEvent_477a0(Actor* param_1, void* param_2, void* param_3);  // 1405477a0
-extern "C" bool sub_1405481b0(MovementWeightedPoseTrack* s, void* p2, void* out);
+extern "C" bool AnimationSystemUtils_GetEventTimeFromClipData(MovementWeightedPoseTrack* s, void* p2, void* out);  // 1405481b0
 
 extern "C" char sub_14080e1d0(Struct_14080e1d0_self* self /* src: GUESS (medium) */, void* input /* src: GUESS (low) */, float* output /* src: GUESS (low) */) {
     // state is cached at +0x80; 0 means not yet computed
@@ -30,5 +30,5 @@ extern "C" char sub_14080e1d0(Struct_14080e1d0_self* self /* src: GUESS (medium)
     if (state == 2)
         return 0;
     // sub_1405481b0 is QueryEntriesMinWeightedValue (comment only)
-    return sub_1405481b0((MovementWeightedPoseTrack*)&self->unk60, input, output);
+    return AnimationSystemUtils_GetEventTimeFromClipData((MovementWeightedPoseTrack*)&self->unk60, input, output);
 }

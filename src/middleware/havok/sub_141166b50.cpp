@@ -83,7 +83,7 @@ extern "C" int GJK_SolveSimplex(Query* query, __m128* directionOut, int* status)
 extern "C" float HashIntToUnitFloat(int seed);  // 141167ca0
 extern "C" void hkGskPolytope_InitTetrahedron(Polytope* polytope);  // 140cc8d50
 extern "C" void MinkowskiSupport(Query* query, const __m128* direction, Vertex* result);  // 141167ab0
-extern "C" int sub_140cc8be0(Polytope* polytope, Face* face, Vertex* added, int* count, void** list);
+extern "C" int hkGskPolytope_FindHorizon(Polytope* polytope, Face* face, Vertex* added, int* count, void** list);  // 140cc8be0
 extern "C" int hkGskPolytope_ConnectHorizon(Polytope* polytope, int count, void* list, Vertex* added);  // 140cc8500
 extern "C" void ComputeTriangleBarycentric(const __m128* point, const __m128* a, const __m128* b, const __m128* c, __m128* weights);  // 141168210
 extern "C" Face* sub_140cc8300(Polytope* polytope, Face* face);
@@ -191,7 +191,7 @@ extern "C" int sub_141166b50(Query* query /* src: GUESS (high) */, __m128* direc
                     state = low >= high ? 4 : 2;
                 }
                 best->state = state;
-                if (state != 1 || sub_140cc8be0(&poly, best, added, &status, &work.list)) {
+                if (state != 1 || hkGskPolytope_FindHorizon(&poly, best, added, &status, &work.list)) {
                     restart = true;
                     break;
                 }

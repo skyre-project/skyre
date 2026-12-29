@@ -78,7 +78,7 @@ extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
 extern "C" void BGSVisitProceduresInitActorLocation_SetInitialLocation(void* dst /* src: GUESS (low) */, void* obj /* src: GUESS (low) */);  // 1404964b0
 typedef uint64_t u64;
-extern "C" void* sub_14045adc0(void);
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" long long BGSProcedureTravelExecState_Init(void* a1, void* a2);  // 1404884f0
 extern "C" void BGSProcedureTravelExecState_Process(long long a1, long long* a2, unsigned char a3);  // 140488530
@@ -187,7 +187,7 @@ void BGSProcedureUseMagic::Process(long long* arContext /* name src: FO4_PDB */)
         long long cached = (long long)slot->travelState;  // src: GUESS (medium)
         if (!cached) {
             long long newObj = 0;  // src: GUESS (medium)
-            Opaque_14048efa0_mgr* mgr = (Opaque_14048efa0_mgr*)sub_14045adc0();  // src: GUESS (low)
+            Opaque_14048efa0_mgr* mgr = (Opaque_14048efa0_mgr*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
             u64 fac = BSTScatterTable_Lookup_5d070((char*)mgr, &BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (low)
             if (fac) {
                 newObj = (long long)((BSTDerivedCreator*)fac)->CreateImpl();

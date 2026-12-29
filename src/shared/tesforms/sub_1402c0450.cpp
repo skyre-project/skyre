@@ -1,4 +1,4 @@
-// name: TESForm::UnlockRecursiveLock  // src: GUESS (confidence: low) (lock at +0x120 holds owner thread id and recursion count; decrements or clears it on unlock)
+// name: TESObjectCELL::AddObstaclesAndDoors  // src: GUESS (confidence: high) (under the cell lock runs the obstacle and door visitor over references; directly before RemoveObstaclesAndDoors; FO4 name)
 // sub_1402c0450: recursive owner-checked lock release on this+0x120, with a call to sub_1402cdd80 on this+0x90.
 #include <windows.h>
 #include <intrin.h>

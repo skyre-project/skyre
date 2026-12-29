@@ -1,4 +1,4 @@
-// name: `anonymous namespace'::Reader::readObjectTopLevel  // src: GUESS (confidence: low) (the closest library function by callees, constants and strings (score 0.214))
+// name: hkBinaryTagfileReader::Reader::readObjectTopLevel  // src: GUESS (confidence: high) (reads tag, class and members of one object and resolves forward references; the library declares it)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c69c20: Havok binary tagfile reader helper (hkBinaryTagfileReader). Resolves the object for the current tag
 // (type 5 = indexed pointer, 6 = null, 3/4 = item, otherwise "corrupt file" report), registers type-4 items in the
@@ -81,7 +81,7 @@ extern "C" void sub_140c69610(Struct_140c68730* self, void* a, void* b);
 extern "C" void hkDataObject_ctor_5a910(void* a, void* b);  // 140c5a910
 extern "C" void hkRefPtr_Release(void* a);  // 140c5aa10
 extern "C" void hkDataClass_dtor(void* a);  // 140c5b3e0
-extern "C" void sub_140c5af50(void* a, void* b);
+extern "C" void hkDataArray_Value_assign(void* a, void* b);  // 140c5af50
 extern "C" void hkDataObject_Value_assign_const_hkDataObject(void* a, void* b);  // 140c5ab70
 extern "C" void Reader_ForwardReferences_dtor(Struct_140c68b00* a);
 extern "C" long long hkMapBase_findKey(void* a, long long i);  // 140aa6700
@@ -167,7 +167,7 @@ extern "C" void* sub_140c69c20(Struct_140c68730* self /* src: GUESS (medium) */,
                 Struct_140c68b00* object = (Struct_140c68b00*)ARRAY_ELEMENT(Struct_140c69c20_unk70_el, self->unk70, (int)index)->unk08;
                 if (object->unk08 > 0) {
                     do {
-                        sub_140c5af50((char*)&((Struct_140c69c20_a0_el*)object->unk00)[innerIndex++], v48);
+                        hkDataArray_Value_assign((char*)&((Struct_140c69c20_a0_el*)object->unk00)[innerIndex++], v48);
                     } while (innerIndex < object->unk08);
                 }
                 for (int i = 0; i < object->unk18; ++i)

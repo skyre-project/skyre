@@ -99,9 +99,9 @@ unsigned long ExtraLargeRefOwnerCells::ThreadSafeArrayRemove(TESObjectCELL* cell
     } catch (...) { throw; }
 }
 
-// sub_140294130  name: BSRecursiveSpinLock::LockedGetField28  // src: GUESS (confidence: low) (recursive owner-thread spin lock wrapping a read of self+0x28; the name is a guess)
+// sub_140294130  name: ExtraLargeRefOwnerCells::GetGridKey  // src: GUESS (confidence: medium) (returns gridKey under the owner cells lock; callers use it as key of largeRefOwnerCounts)
 // Reads the field at 28 while holding the lock that guards these lists.
-unsigned int ExtraLargeRefOwnerCells::LockedGetField28() {
+unsigned int ExtraLargeRefOwnerCells::GetGridKey() {
     SKD_FN(140294130);
     auto* lock = (clib::BSSpinLock*)&g_ExtraDataList_AddLargeRefOwnerCell_data;
     spinlock::Lock(lock);

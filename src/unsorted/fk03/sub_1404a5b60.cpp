@@ -1,4 +1,4 @@
-// name: BGSProcedure_GetTaggedUInt32  // src: GUESS (confidence: low) (returns the uint32 at +0x8 only when the tag byte at +0x0 equals 4, else -1; callers are procedure u)
+// name: PackageTarget::GetTargRefAlias  // src: GUESS (confidence: high) (returns the target value only for type 4 alias, else -1; package procedures use it as alias id)
 // sub_1404a5b60: returns uint32 at +0x8 if byte at +0x0 is 4, else 0xFFFFFFFF
 
 namespace {

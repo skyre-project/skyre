@@ -29,7 +29,7 @@ extern "C" char* crt_strchr_a97e0(const char* text, int ch);  // 1415a97e0: strc
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0: std::string::assign
 extern "C" void std_string_append_3a310(Struct_140588d90_string* s, unsigned long long count, char ch);  // 14013a310: std::string::append(count, ch)
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, const char* text);  // 14125ac30
-extern "C" char* sub_1405869a0(void* obj);
+extern "C" char* FindMarketplaceContent(void* obj);  // 1405869a0
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c: operator delete(void*, size)
 extern "C" void (*DAT_1417c8ed8)(void);  // _invalid_parameter_noinfo_noreturn import
@@ -86,7 +86,7 @@ extern "C" char* sub_140588d90(const char* name /* src: GUESS (medium) */) {
     }
 
     Struct_140588d90_content content;
-    char* found = sub_1405869a0(BSPlatform_ContentId_ContentId_FromPath(&content, StringData(&prefix)));
+    char* found = FindMarketplaceContent(BSPlatform_ContentId_ContentId_FromPath(&content, StringData(&prefix)));
     BSPlatform_ContentId_dtor(&content);
     StringFree(&prefix);
     return found;

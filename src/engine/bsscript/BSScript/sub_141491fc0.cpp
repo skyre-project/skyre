@@ -5,13 +5,13 @@
 #include <windows.h>
 #include "skd_ints.h"
 
-extern "C" long long sub_1414968b0(void* a1, const char* a2);
+extern "C" long long BSScript_ObjectTypeInfo_FindLinkedVariable(void* a1, const char* a2);  // 1414968b0
 
 extern "C" void* sub_141491fc0(BSScript__ObjectTypeInfo* self /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (medium) */, u64* key /* src: GUESS (low) */, bool requireFull /* src: GUESS (low) */) {
     unsigned flags /* src: GUESS (medium) */ = self->linkedValid & 3;
     *out = 0;
     if (flags == 3 || (!requireFull && flags == 2)) {
-        Struct_141491fc0* entry /* src: GUESS (medium) */ = (Struct_141491fc0*)sub_1414968b0(self, (const char*)(*key));
+        Struct_141491fc0* entry /* src: GUESS (medium) */ = (Struct_141491fc0*)BSScript_ObjectTypeInfo_FindLinkedVariable(self, (const char*)(*key));
         if (entry)
             *out = entry->unk08;
     }

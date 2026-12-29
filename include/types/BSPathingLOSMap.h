@@ -13,7 +13,7 @@ struct BSPathingLOSMap {
     SKD_METHOD bool Setup(void* list__p);               // sub_141202cb0
     SKD_METHOD char GetNavMeshAndTriangleForIndex(unsigned position /* src: GUESS (low) */, void* outRef__p, unsigned short* outRemainder /* src: GUESS (medium) */); // sub_141202e40
     SKD_METHOD char GetUnseenNavMeshAndTriangle(void* outRef__p, unsigned short* outOffset /* src: GUESS (medium) */); // sub_141202f50
-    SKD_METHOD long long GetArrayForNavMesh(unsigned int key /* src: GUESS (medium) */); // sub_141203070
+    SKD_METHOD long long GetArrayForNavMesh_03070(unsigned int key /* src: GUESS (medium) */); // sub_141203070
     SKD_METHOD void ClearUnseenTriangles();             // sub_141203110
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known

@@ -224,9 +224,9 @@ void ExtraDismemberedLimbs::RemoveLimb(unsigned aeLimb /* name src: FO4_PDB */, 
     }
 }
 
-// sub_140180680  name: ExtraDismemberedLimbs::TestFlagBit16  // src: GUESS (confidence: low) (reads a 16-bit field at +0x10 and tests one bit; owning class unclear)
+// sub_140180680  name: ExtraDismemberedLimbs::Dismembered  // src: LE_MAP (matched by reading the code, confidence: high: tests the limb's bit in limbs, asked by Actor::IsLimbGone; LE map name)
 // sub_140180680: tests bit `bit` in the 16-bit flags at +0x10.
-bool ExtraDismemberedLimbs::TestFlagBit16(int32_t bit) {
+bool ExtraDismemberedLimbs::Dismembered(int32_t bit) {
     SKD_FN(140180680);
     int32_t v = (const uint16_t)this->limbs;
     return _bittest(reinterpret_cast<const long*>(&v), bit) != 0;

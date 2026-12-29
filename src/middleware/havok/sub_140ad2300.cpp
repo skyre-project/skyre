@@ -5,7 +5,7 @@
 //   this: +0x10 hkArray of per-leg state (stride 0x30: +0x00 vec, +0x10 ground normal, +0x20 foot solver,
 //         +0x28 vertical error, +0x2c hit byte, +0x2d below-plane byte), +0x20 last root offset vec,
 //         +0x40 vertical offset, +0x44 last on/off weight, +0x48 "keep local" byte, +0x49 have-offset byte,
-//         +0x4a disabled byte, +0x4c gain fade
+//         +0x4a disabled byte, +0x4c timestep
 //   a2:   context; *a2+0x38 world, *(*a2+0x50): +0x20 skeleton, +0x40 setup (+0x30 up axis, +0x88 leg setup)
 //   leg setup (v7): +0x10 legs (stride 0x60: +0x00 last ankle quat, +0x30 plane height, +0x48 max ankle
 //         angle (deg), +0x50 s16 ankle bone), +0x18 leg count, +0x2c original ground height, +0x30, +0x41 use
@@ -348,7 +348,7 @@ extern "C" char hkbFootIkDriverInfo_isValid(Struct_140ad2300* legSetup, void* sk
 extern "C" void hkbFootIkDriver_disableFootIk(char* self);  // 140ad42a0
 extern "C" void* hkbCharacter_getRaycastInterface(void* a1);  // 140ad7f70
 extern "C" void hkString_memCpy(void* dst, const void* src, unsigned n);  // 140aa5f70
-extern "C" float sub_140af0820(float a1, float a2);
+extern "C" float ScaleGainForTimestep(float a1, float a2);  // 140af0820
 extern "C" void hkaSampleAndCombineUtils_scaleTranslations(float scale, char* arr, int count);  // 140bf06e0
 extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int count, int elemSize);  // 140aa36f0
 extern "C" void hkbFootIkDriver_setup(Struct_140ad42b0* self, char** a2, void* skeleton);
@@ -634,16 +634,16 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
             *(__m128*)(g + 8) = L4(kGains2);
             *(__m128*)(g + 4) = L4(kGains1);
             hkString_memCpy(g, *a3 + ((Struct_140ad2300_a3*)(*a3))->unkC4, 0x30);
-            g[8] = sub_140af0820(g[8], self->unk4C);
-            g[11] = sub_140af0820(g[11], self->unk4C);
-            g[3] = sub_140af0820(g[3], self->unk4C);
-            g[4] = sub_140af0820(g[4], self->unk4C);
-            g[5] = sub_140af0820(g[5], self->unk4C);
-            g[1] = sub_140af0820(g[1], self->unk4C);
-            g[2] = sub_140af0820(g[2], self->unk4C);
-            g[9] = sub_140af0820(g[9], self->unk4C);
-            g[0] = sub_140af0820(g[0], self->unk4C);
-            g[6] = sub_140af0820(g[6], self->unk4C);
+            g[8] = ScaleGainForTimestep(g[8], self->unk4C);
+            g[11] = ScaleGainForTimestep(g[11], self->unk4C);
+            g[3] = ScaleGainForTimestep(g[3], self->unk4C);
+            g[4] = ScaleGainForTimestep(g[4], self->unk4C);
+            g[5] = ScaleGainForTimestep(g[5], self->unk4C);
+            g[1] = ScaleGainForTimestep(g[1], self->unk4C);
+            g[2] = ScaleGainForTimestep(g[2], self->unk4C);
+            g[9] = ScaleGainForTimestep(g[9], self->unk4C);
+            g[0] = ScaleGainForTimestep(g[0], self->unk4C);
+            g[6] = ScaleGainForTimestep(g[6], self->unk4C);
             *(__m128*)((Struct_140ad2300_self*)self)->unk30 = L4(kIdentQ);
 
             unsigned char onOffTrans = 0;  // v369

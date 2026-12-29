@@ -1,10 +1,10 @@
-// name: hkGeometryUtility_CalcObbVolumeForAngle  // src: GUESS (confidence: low) (makes an orthonormal basis from two axes and returns the volume of the points' box in it)
+// name: getVolumeFromAxes  // src: GUESS (confidence: high) (makes three axes from two and returns the volume of the points' box; steepest descent helper)
 // sub_141114f30: orthonormal basis construction and extent volume computation
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" void hkGeometryUtils_CalcObbForAxes(uint64_t a1, int a2, int a3, float* a4, __m128* a5, void* a6);  // 141115c60
+extern "C" void makeOBBUsingAxes(uint64_t a1, int a2, int a3, float* a4, __m128* a5, void* a6);  // 141115c60
 
 extern "C" float DAT_141b5be60;
 extern "C" float DAT_141b5be14;
@@ -58,6 +58,6 @@ extern "C" float sub_141114f30(uint64_t a1, int a2, int a3, const __m128* a4) {
     v40[2] = _mm_mul_ps(v30, _mm_shuffle_ps(inv3, inv3, 0x00));
 
     float* v38 = reinterpret_cast<float*>(&v38_vec);
-    hkGeometryUtils_CalcObbForAxes(a1, a2, a3, v38, v40, &v39);
+    makeOBBUsingAxes(a1, a2, a3, v38, v40, &v39);
     return (v38[1] * v38[0]) * v38[2];
 }

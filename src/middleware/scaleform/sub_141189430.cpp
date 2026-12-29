@@ -70,12 +70,12 @@ struct Struct_141189430_a1 {
 static_assert(sizeof(Struct_141189430_a1) == 0x780, "Struct_141189430_a1 layout");
 }
 
-extern "C" void sub_141187fa0(char* a1, long long a2);
+extern "C" void GRendererD3D1xImpl_QueueForRelease(char* a1, long long a2);  // 141187fa0
 extern "C" void GRendererD3D1xImpl_ReleaseQueuedResources(char* a1);  // 14118eaf0
 extern "C" void GArrayData_GPtr_Resize_8f9e0(void* p, long long a2, unsigned long long a3);  // 14118f9e0
 extern "C" void GArrayDataBase_GPtr_GRenderTarget_Resize(void* a1, void* a2, unsigned long long a3);  // 14118faa0
 extern "C" __int64 GTexture_CallHandlers(char* a1, unsigned int a2);  // 1411a4490
-extern "C" long long sub_1411a45a0(void* a1, unsigned int a2);
+extern "C" long long GTexture_CallHandlers_a45a0(void* a1, unsigned int a2);  // 1411a45a0
 
 extern "C" void sub_141189430(Struct_141189430_a1* a1) {
     if (a1->unk490 != nullptr) {
@@ -138,7 +138,7 @@ extern "C" void sub_141189430(Struct_141189430_a1* a1) {
                     goto unlink_1;
             }
             (*(void(__fastcall**)(char*))(*(char**)node + 0x70))((char*)node);
-            sub_1411a45a0(node, 2);
+            GTexture_CallHandlers_a45a0(node, 2);
             if (node->unk18 != nullptr) {
                 ((Struct_141189430_unk10*)node->unk10)->unk08 = node->unk18;
                 *(void**)node->unk18 = node->unk10;
@@ -172,8 +172,8 @@ extern "C" void sub_141189430(Struct_141189430_a1* a1) {
             if (node->unk38 != nullptr) {
                 char* mgr = node->unk48;
                 if (mgr != nullptr) {
-                    sub_141187fa0(mgr, (long long)node->unk50);
-                    sub_141187fa0(node->unk48, (long long)node->unk58);
+                    GRendererD3D1xImpl_QueueForRelease(mgr, (long long)node->unk50);
+                    GRendererD3D1xImpl_QueueForRelease(node->unk48, (long long)node->unk58);
                 } else {
                     void* p1 = node->unk50;
                     if (p1 != nullptr)

@@ -57,7 +57,7 @@ struct GFxAmpViewStats {
     SKD_METHOD void ClearAmpSourceLineStats();          // sub_140de85f0
     SKD_METHOD void ClearMarkers();                     // sub_140de86b0
     SKD_METHOD void CollectTimingStats(long long param /* src: GUESS (low) */); // sub_140de9a10
-    SKD_METHOD void FuncStatsVisitor_AddFunctionTime(uint64_t functionId, int time, int* totals); // sub_140debb00
+    SKD_METHOD void UpdateStats(uint64_t functionId, int time, int* totals); // sub_140debb00
     SKD_METHOD void ClearAmpInstructionStats();         // sub_140de8510
 };
 

@@ -459,7 +459,7 @@ extern "C" void BSTHashMap_Insert_644c0(void* self, void* key, unsigned* idx);  
 struct OW {
     unsigned long long lo, hi;
 };
-extern "C" void sub_140875cb0(void* a, BGSLoadGameBuffer* b);
+extern "C" void CombatAcquireItem_LoadGame(void* a, BGSLoadGameBuffer* b);  // 140875cb0
 extern "C" void CombatBehaviorContextAcquireWeapon_SaveGame(void* a, BGSSaveGameBuffer* b);  // 140875bf0
 namespace {
 struct OW_14087d5e0 {
@@ -873,8 +873,8 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextAc
     else
         entry = 0;
 
-    sub_140875cb0(entry, stream);
-    sub_140875cb0(&entry->unk18[0], stream);
+    CombatAcquireItem_LoadGame(entry, stream);
+    CombatAcquireItem_LoadGame(&entry->unk18[0], stream);
     newObj = ReadTaggedObject_55090(stream);
     oldObj = (NiRefObject*)entry->unk30;
     if ((void*)oldObj != newObj) {

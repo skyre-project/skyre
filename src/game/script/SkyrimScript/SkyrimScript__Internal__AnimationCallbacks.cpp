@@ -63,7 +63,7 @@ extern "C" void SkyrimScript_AnimCallbackMgr_ProcessAnimationEvent(void* a, void
 extern "C" bool BSTHashMap_FindAndAssignRef(char* self, unsigned long long* a2, long long* a3);  // 1409b16c0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" __int64 SkyrimScript_Internal_CallbackList_ctor(void* p, void* x, unsigned y, unsigned long long z);  // 1409b0d60
-extern "C" char sub_1409b08e0(char* self, unsigned long long* a2, void** a3, long long* a4);
+extern "C" char BSTHashMap_BSFixedString_BSTSmartPointer_CallbackList_Insert(char* self, unsigned long long* a2, void** a3, long long* a4);  // 1409b08e0
 extern "C" unsigned sub_1409b1290(char* self, long** a2);
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14369ac98;
@@ -84,7 +84,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" bool SkyrimScript_ReadFormIDFromSave(BSMemStorage* a, char* b);  // 1409cfa00
 extern "C" bool sub_1409ae1c0(char* a, char* b, char* c);
-extern "C" BSTEventSource* sub_1409b1790(unsigned key) throw(...);
+extern "C" BSTEventSource* SkyrimScript_GetEventSource(unsigned key) throw(...);  // 1409b1790
 struct Registry;
 extern "C" char DAT_1418277a8[];
 extern "C" void BSTEventSource_UnregisterSink_c2dd0(Registry* self, void* x) throw(...);  // 1406c2dd0
@@ -123,7 +123,7 @@ static_assert(sizeof(Struct_1409ae8b0_prevRef) == 0x10, "Struct_1409ae8b0_prevRe
 }
 // Opaque_1409ae8b0_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409ae8b0_key;
-extern "C" long long SkyrimScript_Internal_CallbackList_AddEvent(SkyrimScript__Internal__CallbackList* p, void* q);
+extern "C" long long SkyrimScript_Internal_CallbackList_AddEvent(SkyrimScript__Internal__CallbackList* p, void* q);  // 1409b1300
 namespace {
 struct TagScope_1409ae8b0 {
     unsigned* slot;
@@ -143,10 +143,10 @@ struct Struct_1409aeb20_cur {
 static_assert(sizeof(Struct_1409aeb20_cur) == 0x18, "Struct_1409aeb20_cur layout");
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" FixedStrings* FixedStrings_GetSingleton(void);
-extern "C" unsigned int SkyrimScript_Internal_CallbackList_ReceivedEvent(void* a1);
-extern "C" void SkyrimScript_Internal_CallbackList_ReceivedGraphDead(void* a1);
-extern "C" long long BSTHashMap_erase(void* a1, BSAnimationGraphEvent* a2);
+extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
+extern "C" unsigned int SkyrimScript_Internal_CallbackList_ReceivedEvent(void* a1);  // 1409adbb0
+extern "C" void SkyrimScript_Internal_CallbackList_ReceivedGraphDead(void* a1);  // 1409add90
+extern "C" long long BSTHashMap_erase(void* a1, BSAnimationGraphEvent* a2);  // 1409b2150
 extern "C" void* sub_1409b22c0(void* self, void* out, void* range);
 namespace {
 
@@ -269,7 +269,7 @@ __int64 SkyrimScript__Internal__AnimationCallbacks::RegisterScriptCallback(__int
                 cached = (Struct_1409ae710_cached*)refSlot[0];
             }
         }
-        sub_1409b08e0((char*)&this->eventCallbacks.pad08, (unsigned long long*)eventName, (void**)refSlot, &objSlot);
+        BSTHashMap_BSFixedString_BSTSmartPointer_CallbackList_Insert((char*)&this->eventCallbacks.pad08, (unsigned long long*)eventName, (void**)refSlot, &objSlot);
     }
     {
         TagScope tg2((volatile int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768), 0x14);
@@ -362,14 +362,14 @@ bool SkyrimScript__Internal__AnimationCallbacks::ReadCallbacks(long long ctx /* 
             }
             hasRecords = sub_1409ae1c0((char*)curRec, (char*)ctx, (char*)stream);  // src: GUESS (low)
             if (hasRecords)
-                ((void (*)(char* a, char* b, unsigned long long* c, char* d))sub_1409b08e0)((char*)SCATTER_BODY(&this->eventCallbacks), (char*)&curRec->unk20, slots, &unusedOut);
+                ((void (*)(char* a, char* b, unsigned long long* c, char* d))BSTHashMap_BSFixedString_BSTSmartPointer_CallbackList_Insert)((char*)SCATTER_BODY(&this->eventCallbacks), (char*)&curRec->unk20, slots, &unusedOut);
             if ((unsigned int)++recIndex >= count)
                 goto LABEL_24;
         }
     } else {
     LABEL_24:
         if (hasRecords) {
-            list = sub_1409b1790(this->targetFormID);
+            list = SkyrimScript_GetEventSource(this->targetFormID);
             if (list)
                 BSTEventSource_BSAnimationGraphEvent_AddEventSink((long long*)list, (long long)this);
             else
@@ -397,7 +397,7 @@ struct AnimCallbacksFree1409b10d0 {
 struct AnimCallbacksSink1409b10d0 {
     SkyrimScript__Internal__AnimationCallbacks* obj;
     BSTEventSource* handle;
-    explicit AnimCallbacksSink1409b10d0(SkyrimScript__Internal__AnimationCallbacks* p) : obj(p), handle(sub_1409b1790(p->targetFormID)) {}
+    explicit AnimCallbacksSink1409b10d0(SkyrimScript__Internal__AnimationCallbacks* p) : obj(p), handle(SkyrimScript_GetEventSource(p->targetFormID)) {}
     ~AnimCallbacksSink1409b10d0() {
         if (handle)
             BSTEventSource_UnregisterSink_c2dd0((Registry*)handle, obj);
@@ -436,7 +436,7 @@ void** SkyrimScript__Internal__AnimationCallbacks::Destruct_1409ae640() {
     try {
         // install the first vtable, then look up the registry by the id at +0x18
         *(void**)this = SkyrimScript_Internal_AnimationCallbacks_vftable;
-        Registry* registry = (Registry*)((BSTEventSource * (*)(unsigned int id)) sub_1409b1790)(this->targetFormID);  // src: GUESS (medium) (GetReferenceByFormID)
+        Registry* registry = (Registry*)((BSTEventSource * (*)(unsigned int id)) SkyrimScript_GetEventSource)(this->targetFormID);  // src: GUESS (medium) (GetReferenceByFormID)
         if (registry)
             ((void (*)(void* self, void* x))BSTEventSource_UnregisterSink_c2dd0)(registry, this);  // ActorAnimationRegistry::RemoveActor
         sub_1409b0ea0((char*)SCATTER_BODY(&this->eventCallbacks));  // ScriptEntryList::Free
@@ -484,7 +484,7 @@ long long SkyrimScript__Internal__AnimationCallbacks::AddEvent(void* key__p, voi
                 found = (SkyrimScript__Internal__CallbackList*)refSlot[0];
             }
         }
-        ((char (*)(void* self, void* key, void* holder, void* out))sub_1409b08e0)(&cache->unk28, key, &refSlot[0], &created);
+        ((char (*)(void* self, void* key, void* holder, void* out))BSTHashMap_BSFixedString_BSTSmartPointer_CallbackList_Insert)(&cache->unk28, key, &refSlot[0], &created);
     }
     long long result = SkyrimScript_Internal_CallbackList_AddEvent(found, arg);  // src: GUESS (medium) result of the follow-up call
     if (found) {

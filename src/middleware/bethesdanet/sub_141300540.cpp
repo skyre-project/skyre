@@ -1,4 +1,4 @@
-// name: JsonWriter::GetText  // src: GUESS (confidence: low) (Conditional flush on slot-array state, then tail-dispatch to bnet::FixedString::Append)
+// name: JsonWriter::WriteRaw  // src: GUESS (confidence: high) (writes a comma if one is needed, then the text as it is; callers pass ready JSON members)
 // Conditional flush on slot-array state, then tail-dispatch to sub_141300740.
 #include <stdint.h>
 #include "global_names.h"  // global names

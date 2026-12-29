@@ -22,11 +22,11 @@ extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" long long ShowDownloadWaitingMessageBox(void* a);  // 1406064d0
 // registers fn on the global ctx; -1 signals failure
 extern "C" long long BSPlatform_BSBethesdaPlatform_Mods_UpdateFirstPartyEntitlements(void* ctx, void* fn);  // 1412576f0
-extern "C" unsigned int sub_140648f30(void* ctx, void* a, void* b);
-extern "C" void sub_1406043d0(void* p);
+extern "C" unsigned int StartContentDownload(void* ctx, void* a, void* b);  // 140648f30
+extern "C" void GetCreationClubContentIds(void* p);  // 1406043d0
 extern "C" void MessageBoxMenu_CloseMessage(MessageBoxData* p);  // 140963370
 extern "C" void* CreationsMenu_OnDownloadsFinished(bool a, bool b);  // 140607700
-extern "C" Struct_140352f10* sub_140606890(int a1, long long a2);
+extern "C" Struct_140352f10* DownloadAll_OnDownloadListReady(int a1, long long a2);  // 140606890
 
 extern "C" char DAT_1419051f0[];
 extern "C" char DAT_1419051b8[];
@@ -57,11 +57,11 @@ extern "C" bool sub_140606940(Opaque_140606940_owner* owner /* src: GUESS (low) 
     if (regResult == -1) {
         BSTArrayHeapAllocator_ctor(records);
         BSTArrayBase_ctor(&recordCount);
-        sub_1406043d0(records);
+        GetCreationClubContentIds(records);
         frameSlots[0] = std_BSPlatform_BNetResult_int_vftable_2;
-        frameSlots[1] = (void*)sub_140606890;
+        frameSlots[1] = (void*)DownloadAll_OnDownloadListReady;
         frameCursor = frameSlots;
-        if (sub_140648f30(g_GlobalSingleton_ctor_ptr, records, frameSlots)) {
+        if (StartContentDownload(g_GlobalSingleton_ctor_ptr, records, frameSlots)) {
             MessageBoxData* oldObj = (MessageBoxData*)g_ShowDownloadWaitingMessageBox_pMessageBoxData;  // src: GUESS (low) previous holder, released below
             if (oldObj) {
                 g_ShowDownloadWaitingMessageBox_pMessageBoxData = 0;

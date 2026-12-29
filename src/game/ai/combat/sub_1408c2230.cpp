@@ -1,4 +1,4 @@
-// name: GetCombatPathingGoalPolicyExitWaterId  // src: GUESS (confidence: low) (cached lookup of one fixed policy name string)
+// name: CombatPathingGoalPolicyExitWater::GetClassType  // src: GUESS (confidence: high) (returns the cached checksum of the class name string CombatPathingGoalPolicyExitWater)
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>
 #include "global_names.h"  // global names

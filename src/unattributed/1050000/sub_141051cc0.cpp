@@ -1,4 +1,4 @@
-// name: GetTypedOwnerObject  // src: GUESS (confidence: low) (resolves a slot pointer, checks type field at +0x18 is 8 or 0xA, virtual-calls the object and subtra)
+// name: GetCdBodyShapeCollection  // src: GUESS (confidence: medium) (takes the root body's shape, and for tree shape types returns the collection behind its container)
 #include "types/hkpShape.h"
 #include "types/Struct_1407e2e50.h"
 #include "types/Struct_141051cc0.h"

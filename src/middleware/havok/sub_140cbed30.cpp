@@ -5,7 +5,7 @@
 extern "C" void sub_140cbed30(havok::DataCopier* self, havok::DataValue* to, const havok::DataValue* from) {
     switch (hkDataObject_Value_getType(from)) {
     case havok::kValueByte:
-    case havok::kValueInt: sub_140c5aa80(to, hkDataObject_Value_asInt(from)); break;
+    case havok::kValueInt: hkDataObject_Value_assign(to, hkDataObject_Value_asInt(from)); break;
     case havok::kValueReal: hkDataObject_Value_assign_hkReal(to, hkDataObject_Value_asReal(from)); break;
     case havok::kValueVec4:
     case havok::kValueVec8:
@@ -24,7 +24,7 @@ extern "C" void sub_140cbed30(havok::DataCopier* self, havok::DataValue* to, con
         hkRefPtr_Release(&object);
         break;
     }
-    case havok::kValueString: sub_140c5ab30(to, hkDataObject_Value_asString(from)); break;
+    case havok::kValueString: hkDataObject_Value_assign_5ab30(to, hkDataObject_Value_asString(from)); break;
     default: break;
     }
 }

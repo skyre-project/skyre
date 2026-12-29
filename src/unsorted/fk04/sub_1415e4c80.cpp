@@ -1,4 +1,4 @@
-// name: SortEntriesByCriteria  // src: GUESS (confidence: low) (sorts a pointer range via introsort, picks comparator by mode and direction, default case uses strin)
+// name: SortContentList  // src: GUESS (confidence: medium) (sorts the content vector with a comparator chosen by sort criteria and order from the search page)
 // sub_1415e4c80: sort pointer range [a3[0], a3[1]) with comparator chosen by (a1, a2)
 #include <stdint.h>
 

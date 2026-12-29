@@ -51,7 +51,7 @@ struct TagScope {
 
 extern "C" BGSLocation* BGSStoryEvent_QLocation(void* a, void* b);  // 140532a20
 extern "C" unsigned int BGSStoryEvent_QValue(void* a, void* b);  // 140532a30
-extern "C" unsigned long long* sub_1409d1ed0(void* a1, long long a2, BSScript__IVirtualMachine* a3);
+extern "C" unsigned long long* SkyrimScript_PackLocation(void* a1, long long a2, BSScript__IVirtualMachine* a3);  // 1409d1ed0
 extern "C" void SkyrimScript_ReturnNone(void* a1, void* a2, void* a3, void* a4);  // 1409d5420
 extern "C" void SkyrimScript_ConvertHandleToVariant(void* a1, void* a2, BSScript__Internal__VirtualMachine* a3, void* a4);  // 1409d54a0
 extern "C" bool BSTArray_T_SetSize(void* a, unsigned int n);  // 1409d5630
@@ -60,7 +60,7 @@ extern "C" void BSScript_Variable_Assign(void* dst, void* src) throw(...);  // 1
 
 namespace {
 __forceinline Variant::Variant(long long a2, void* a3) {
-    sub_1409d1ed0(d, a2, (BSScript__IVirtualMachine*)a3);
+    SkyrimScript_PackLocation(d, a2, (BSScript__IVirtualMachine*)a3);
 }
 __forceinline Variant::~Variant() {
     BSScript_Variable_Cleanup(this);

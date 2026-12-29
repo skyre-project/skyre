@@ -71,7 +71,7 @@ extern "C" void FixedString_Append_faf40(char* a1, const char* a2, unsigned long
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 extern "C" long long bnet_ResultFromCoreError(int param_1, int param_2, unsigned long long param_3);  // 1413401a0
 extern "C" char* bnet_FixedString_assign_4b6e0(char* a1, char* a2);  // 14134b6e0
-extern "C" void sub_1413ceff0(void* a1);
+extern "C" void bnet_Entitlements_CombinedItem_ctor(void* a1);  // 1413ceff0
 extern "C" void sub_1413d0e60(void** a1);
 extern "C" char* FixedString_assign_d0f00(char* a1, char* a2);  // 1413d0f00
 extern "C" char* assign_d10c0(char* a1, char* a2);  // 1413d10c0
@@ -114,7 +114,7 @@ struct ResponseData {
     char pad7D1[0x27];
 
     __forceinline ResponseData() {
-        sub_1413ceff0(this);
+        bnet_Entitlements_CombinedItem_ctor(this);
         __m128i zero = _mm_setzero_si128();
         f760 = zero;
         f778 = 0;

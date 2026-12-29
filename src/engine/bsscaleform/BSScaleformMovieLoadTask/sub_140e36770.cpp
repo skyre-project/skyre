@@ -120,7 +120,7 @@ extern "C" long long GFxTextStyleManager_StringIntHashMap_FindIndex(const char* 
 extern "C" void sub_140e378a0(void* obj);
 extern "C" void BSScatterTable_Insert_34390(void* self, void* self2, void* args, unsigned long long extra);  // 140e34390
 extern "C" unsigned long long* GFxValue_ctor_fcc30(void* dst, GMemoryHeap* src);  // 140cfcc30
-extern "C" void sub_140e37760(void* vec, void* vec2, unsigned long long newcap);
+extern "C" void BSTArrayBase_Resize(void* vec, void* vec2, unsigned long long newcap);  // 140e37760
 
 namespace {
 struct Guard {
@@ -208,11 +208,11 @@ extern "C" long long sub_140e36770(Struct_140e36770_map* map /* src: GUESS (medi
     if (newCount >= count) {
         if (newCount >= capacity) {
             u64 newCap = newCount + (newCount >> 2);  // src: GUESS (medium)
-            sub_140e37760(outArr, outArr, newCap);
+            BSTArrayBase_Resize(outArr, outArr, newCap);
         }
     } else {
         if (newCount < (capacity >> 1)) {
-            sub_140e37760(outArr, outArr, newCount);
+            BSTArrayBase_Resize(outArr, outArr, newCount);
         }
     }
     long long* elems = (long long*)arr->unk00;  // src: GUESS (medium)

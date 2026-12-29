@@ -103,8 +103,8 @@ extern "C" void* DAT_1432543f0;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void sub_14055d960(void* a);
 extern "C" void CombatBehaviorRangedAttack_Exit(void* a);  // 14055dc90
-extern "C" Struct_14055d960* sub_14055f610();
-extern "C" bool sub_14080ba70(char* a);
+extern "C" Struct_14055d960* GetCombatBehaviorContext();  // 14055f610
+extern "C" bool CombatProjectileAimController_CheckRange(char* a);  // 14080ba70
 extern "C" void CombatProjectileAimController_UpdateAimPoint(char* a);  // 14080c230
 extern "C" unsigned char CombatAnimation_ConstructAndExecute_0e4c0(char* a1, int a2);  // 14080e4c0
 extern "C" unsigned char CombatDialogueManager_StartDialogue_16f90(void* param_1, long long param_2, unsigned param_3, unsigned param_4, unsigned char param_5);  // 140816f90
@@ -176,13 +176,13 @@ extern "C" void sub_14055e200(float* timers /* src: GUESS (low) */) {
     if (timeout != 0.0f) {
         float now = AITimer_fTimer;  // src: GUESS (medium)
         if (now - timers[2] > fCombatRangedAttackMaximumHoldTime) {
-            Struct_14055d960* p = sub_14055f610();
+            Struct_14055d960* p = GetCombatBehaviorContext();
             CombatBehaviorRangedAttack_Exit(p);
             timers[1] = 0.0f;
             return;
         }
         if (now - timers[0] > timeout) {
-            Struct_14055d960* targetSlot = sub_14055f610();  // src: GUESS (medium)
+            Struct_14055d960* targetSlot = GetCombatBehaviorContext();  // src: GUESS (medium)
             Struct_14055e200_ctx1* ctx1 = (Struct_14055e200_ctx1*)get_ctx();  // src: GUESS (low)
             Struct_14055e200_d1* rangedState = ctx1->unk08;  // src: GUESS (low)
             if (rangedState->unk07 == 0) {
@@ -191,7 +191,7 @@ extern "C" void sub_14055e200(float* timers /* src: GUESS (low) */) {
                 return;
             }
             if (targetSlot->unk00) {
-                if (!sub_14080ba70((char*)targetSlot->unk00)) {
+                if (!CombatProjectileAimController_CheckRange((char*)targetSlot->unk00)) {
                     timers[0] = AITimer_fTimer;
                     timers[1] = 0.25f;
                     return;
@@ -267,7 +267,7 @@ extern "C" void sub_14055e200(float* timers /* src: GUESS (low) */) {
             }
         }
     } else if (combatState == 0xA) {
-        Struct_14055d960* p = sub_14055f610();
+        Struct_14055d960* p = GetCombatBehaviorContext();
         sub_14055d960(p);
         Struct_14055e200_ctx2* ctx4 = (Struct_14055e200_ctx2*)get_ctx();  // src: GUESS (low)
         Actor* otherActor;  // src: GUESS (low) [retyped otherActor -> Actor: GUESS (confidence: medium), read off the code]

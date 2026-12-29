@@ -1,4 +1,4 @@
-// name: DirectX::GetFormatNormalizeVector  // src: GUESS (confidence: low) (17-entry key table with fallback constants, returns bool on miss; DirectXTex-style callers Convert a)
+// name: DirectX::_DXGIToWIC  // src: GUESS (confidence: high) (maps a DXGI format to a WIC pixel format GUID with special cases for sRGB and depth formats)
 // sub_1410208c0: looks up a 16-byte value by integer key in DAT_1420d07c0 or special-case constants.
 #include <intrin.h>
 #include <stdint.h>

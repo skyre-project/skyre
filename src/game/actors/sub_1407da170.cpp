@@ -1,4 +1,4 @@
-// name: Actor::CreateHandleRequest  // src: GUESS (confidence: low) (resolves a handle via src+0x38 vtbl, builds a scrap array, forwards to factory sub_140be7410, releas)
+// name: BGSAnimationSystemUtils::RequestAnimationSet  // src: GUESS (confidence: high) (Event plus actor overload: finds the set through the graph manager, then calls AnimationFileManagerSingleton::RequestAnimationSet)
 // sub_1407da170 -- if the source object yields a handle (vtbl slot 2 on its +0x38 sub-object),
 // build a scrap-array via sub_140543cd0 and forward everything to the global factory sub_140be7410.
 #include "polymorphic_object.h"
@@ -25,7 +25,7 @@ extern "C" long long DAT_1431e0b30;
 extern "C" char* BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void*);  // 140ce11f0
-extern "C" unsigned char sub_140543cd0(void*, BSAnimationGraphManager*, void*, void*);
+extern "C" unsigned char AnimationSetDataSingleton_GetAnimationSet(void*, BSAnimationGraphManager*, void*, void*);  // 140543cd0
 extern "C" void* AnimationFileManagerSingleton_RequestAnimationSet_e7410(long long, int, void*, int, long long, long long, char);  // 140be7410
 
 namespace {
@@ -51,7 +51,7 @@ extern "C" void* sub_1407da170(long long owner /* src: GUESS (low) */, Actor* sr
             scrapArr.data = 0;
             scrapArr.size = 0;
             ScrapHdr scrapHdr;  // src: GUESS (medium)
-            sub_140543cd0((void*)g_AnimationSetDataSingleton_ctor_ptr, handle, (void*)owner, &scrapArr);  // src: GUESS (low)
+            AnimationSetDataSingleton_GetAnimationSet((void*)g_AnimationSetDataSingleton_ctor_ptr, handle, (void*)owner, &scrapArr);  // src: GUESS (low)
             factoryOut = (Opaque_140795350_res78*)AnimationFileManagerSingleton_RequestAnimationSet_e7410(g_pAnimationFileManagerSingleton, flags, &scrapArr, extra, (long long)callback, arg6, arg7);
             if (scrapArr.data) {
                 BSScrapArrayAllocator_Deallocate(&scrapArr);

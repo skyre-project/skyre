@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_141426110_p) == 0x1810, "Struct_141426110_p layout")
 }
 #pragma comment(linker, "/alternatename:DAT_143356368=DAT_143356368")
 extern "C" void bnet_BlockAllocator_dtor(void* p);  // 1413e3640
-extern "C" void sub_141343410(void* p);
+extern "C" void bnet_JsonNode_ClearChildren(void* p);  // 141343410
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
@@ -30,7 +30,7 @@ extern "C" void sub_141426110(void* self) {
         if (hook)
             hook(p->unk1800);
         p->unk1800 = nullptr;
-        sub_141343410(&p->unk17D8);
+        bnet_JsonNode_ClearChildren(&p->unk17D8);
         void* v = p->unk20;
         if (v) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)

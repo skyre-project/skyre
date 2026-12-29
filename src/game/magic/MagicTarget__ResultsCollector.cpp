@@ -43,11 +43,11 @@ namespace {
 }
 extern "C" void* DAT_1431df300;
 extern "C" const char* DAT_1420af908;
-extern "C" Actor* MagicTarget_GetTargetAsActor(MagicTarget*);
-extern "C" unsigned int sub_1401e8420(TESForm*);
-extern "C" void* TESObjectREFR_GetBaseFullName(void*);
-extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
-extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);
+extern "C" Actor* MagicTarget_GetTargetAsActor(MagicTarget*);  // 1405d26e0
+extern "C" unsigned int TESForm_GetFullNameLength(TESForm*);  // 1401e8420
+extern "C" void* TESObjectREFR_GetBaseFullName(void*);  // 1402f0b30
+extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
+extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 
 // sub_1405d1ae0  name: MagicTarget::ResultsCollector::ReportResults  // src: FO4_PDB (MagicTarget::ResultsCollector::ReportResults, loose hash (mnemonics + operand kinds), unique on both sides)
 // sub_1405d1ae0 -- if conditions hold, format "<A> is immune to <B>" into a 1KB buffer and post it
@@ -62,7 +62,7 @@ void MagicTarget__ResultsCollector::ReportResults() {
                 ((int (*)(void*))(*(const MagicItem_vtbl**)((void*)args->spell))->GetDelivery)((void*)args->spell) != 1) {  // class: GUESS (confidence: medium) (read, not recorded)
                 if ((short)args->immunities != 0 && (short)args->immunities == ((Struct_1405d1ae0_args_2*)args)->unk1A) {
                     Actor* magicItem = MagicTarget_GetTargetAsActor((MagicTarget*)args->target);  // src: GUESS (medium) (lookup result, passed on)
-                    if (magicItem != 0 && sub_1401e8420((TESForm*)magicItem->data.objectReference) != 0) {
+                    if (magicItem != 0 && TESForm_GetFullNameLength((TESForm*)magicItem->data.objectReference) != 0) {
                         char buf[0x400];
                         const char* fmt = sMagicEffectNotApplied;  // src: GUESS (medium) (message format string)
                         buf[0] = 0;

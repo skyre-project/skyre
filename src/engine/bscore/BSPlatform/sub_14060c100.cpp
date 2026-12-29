@@ -17,7 +17,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" long long BSPlatform_BSBethesdaPlatform_SearchDefaultContent_56280(void* a1, void* a2, void* a3);  // 141256280
-extern "C" void sub_14060ca70(void* a1);
+extern "C" void ClearContentFileEntries(void* a1);  // 14060ca70
 extern "C" void MainMenu_SendMenuProperties_On_5b110();  // 14095b110
 
 extern "C" char vtbl_1417e16e8[];
@@ -102,7 +102,7 @@ extern "C" void sub_14060c100(Struct_14060c100* self /* src: GUESS (medium) */) 
             return;
     } else {
         // nothing collected: hand the request object to the cleanup helper
-        sub_14060ca70(&self->unk08);
+        ClearContentFileEntries(&self->unk08);
     }
     self->unk38 = -1;
     MainMenu_SendMenuProperties_On_5b110();

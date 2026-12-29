@@ -584,11 +584,11 @@ extern "C" P TESObjectREFR_FindReferenceFor3D(P node);  // 1402eece0
 extern "C" unsigned char TESObjectREFR_IsFurniture_ffa40(char* a);  // 1402ffa40
 extern "C" bool TESWorldSpace_TestFlagsBit2(char* a);  // 14030dc30
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
-extern "C" unsigned long long sub_1403fca90(char* a1);
+extern "C" unsigned long long bhkNiCollisionObject_Getbhk(char* a1);  // 1403fca90
 extern "C" char BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(char* s, int* key);  // 1405503f0
 extern "C" bool IAnimationGraphManagerHolder_SetGraphVariable(void* p1, void* p2, float p3);  // 1405535a0
 extern "C" char* Actor_GetCharController(char* a);  // 140675310
-extern "C" unsigned char sub_140675330(char* a, void* out);
+extern "C" unsigned char Actor_GetRagdollPenetrationUtil(char* a, void* out);  // 140675330
 extern "C" float Actor_GetAngleX(char* a);  // 140692ea0
 extern "C" void Actor_SetLooking(Actor* param_1, float param_2);  // 140692eb0
 extern "C" float Actor_SetActionSoundValue(char* a, unsigned int b);  // 14069fe50
@@ -643,7 +643,7 @@ extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
 extern "C" long long bhkWorldObject_GetAVObject(Table* t, int key);  // 141048140
 extern "C" bool bhkWorld_EnableCollision(void* target, unsigned char val, unsigned char flag, char force);  // 14104d120
 extern "C" void bhkRagdollPenetrationUtil_Update(long long a1);  // 14105f590
-extern "C" char* sub_141066160(bhkCharacterController* a1);
+extern "C" char* bhkCharacterController_GetSupportBody(bhkCharacterController* a1);  // 141066160
 extern "C" long long sub_141066240(bhkCharacterController* a1);
 extern "C" bool UI_GetMenuOpen_69530(char* self, void* p2);  // 141169530
 extern "C" unsigned long long ShadowSceneNode_UpdateQueuedObjectLightingStart(long long* o, ShadowSceneNode* p2, unsigned int p3, char p4);  // 14150e860
@@ -757,7 +757,7 @@ extern "C" int DAT_14369ac98;
 extern "C" char* BipedAnim_ctor(char* a1, long long owner, NiAVObject* root);  // 140217c10
 extern "C" void BipedAnim_dtor(char* self);  // 140217d30
 extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* ref);  // 1402ebce0
-extern "C" void sub_14034c670(const char* fmt, ...);
+extern "C" void Warning_4c670(const char* fmt, ...);  // 14034c670
 extern "C" void Actor_InitLightingPropertyPtr(Actor* self, char* node);  // 140672750
 extern "C" void AIProcess_ClearAll3DUpdateFlags(char* a);  // 140724640
 extern "C" long long SetupPlayerAudioOverrides(BSFadeNode* a1, BSFadeNode* a2);  // 14076f7a0
@@ -966,9 +966,9 @@ struct Registry;
 extern "C" void Actor_PostCreateAnimationGraphManager(char* self, long long* a2);  // 1406b0180
 extern "C" void sub_140bc0d60_decl_guard(void);
 extern "C" unsigned char BSAnimationGraphManager_SetActiveGraph(char* self, unsigned idx);  // 140bc0d60
-extern "C" char sub_140765b90(long long* a1, unsigned a2, long long* a3);
-extern "C" bool sub_140765930(long long* self, unsigned idx, long long* out);
-extern "C" void sub_1406c3a50(char* self, unsigned long long item);
+extern "C" char AnimationSystemUtils_GetEventSourcePointerFromGraph(long long* a1, unsigned a2, long long* a3);  // 140765b90
+extern "C" bool GetAnimationGraphEventSource(long long* self, unsigned idx, long long* out);  // 140765930
+extern "C" void BSTEventSource_UnregisterSink_c3a50(char* self, unsigned long long item);  // 1406c3a50
 extern "C" void BSTEventSource_UnregisterSink_c2dd0(Registry* self, void* x);  // 1406c2dd0
 extern "C" void sub_140765350(BSAnimationGraphManager* a1, char** a2);
 extern "C" void* DAT_143230a38;
@@ -1153,6 +1153,7 @@ bool PlayerCharacter::CenterOnCell(char* form /* src: GUESS (medium) */, char* t
 // sub_140745200  name: PlayerCharacter::Update  // src: COMMONLIB (vtable slot 0xad: virtual void Update(float a_delta))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140745200: Character / Actor main update routine
+// sub_140675330  name: Actor::GetRagdollPenetrationUtil  // src: GUESS (confidence: high) (null-checked forward to AIProcess::GetRagdollPenetrationUtil; callers update or clear the bhkRagdollPenetrationUtil)
 void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(140745200);
     TagScope tagScope(0x69);
@@ -1331,10 +1332,10 @@ void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
     bool flag38 = false;
     bhkCharacterController* cell2 = (bhkCharacterController*)Actor_GetCharController((char*)this);
     if (cell2) {
-        bhkRefObject* controllerRef = (bhkRefObject*)sub_141066160(cell2);
+        bhkRefObject* controllerRef = (bhkRefObject*)bhkCharacterController_GetSupportBody(cell2);
         P nodeP = nullptr;
         if (controllerRef) {
-            NiCollisionObject* collisionObject = (NiCollisionObject*)sub_1403fca90((char*)controllerRef->referencedObject);
+            NiCollisionObject* collisionObject = (NiCollisionObject*)bhkNiCollisionObject_Getbhk((char*)controllerRef->referencedObject);
             if (collisionObject) {
                 nodeP = (P)collisionObject->sceneObject;
             }
@@ -1396,7 +1397,7 @@ void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
     }
 
     long long ref60 = 0;
-    if (sub_140675330((char*)this, &ref60)) {
+    if (Actor_GetRagdollPenetrationUtil((char*)this, &ref60)) {
         bhkRagdollPenetrationUtil_Update(ref60);
     }
 
@@ -1850,7 +1851,7 @@ __forceinline void FindRootBone(PlayerCharacter* player) {
     if (!bone)
         bone = findBone(&FixedStrings::npcRoot);
     if (!bone)
-        sub_14034c670("Missing '%s' on '%s'.", *(void**)&FixedStrings_GetSingleton()->npc, sFirstPersonSkeleton);
+        Warning_4c670("Missing '%s' on '%s'.", *(void**)&FixedStrings_GetSingleton()->npc, sFirstPersonSkeleton);
 }
 
 __forceinline BipedAnim* NewBiped(PlayerCharacter* player, NiAVObject* root) {
@@ -3084,12 +3085,12 @@ void PlayerCharacter::PostCreateAnimationGraphManager(long long* animGraphMgr /*
         }
         unsigned idx = ((unsigned)actorAgain->unkB0 - 1) & 1;  // src: GUESS (low)
         Opaque_140760f50_slot* slot = nullptr;  // src: GUESS (low)
-        if (sub_140765b90(animGraphMgr, idx, (long long*)&slot)) {
+        if (AnimationSystemUtils_GetEventSourcePointerFromGraph(animGraphMgr, idx, (long long*)&slot)) {
             unsigned long long itemArg = ((char*)self - 0x38 == 0) ? 0ULL : (unsigned long long)(&this->refScale);  // src: GUESS (low)
-            sub_1406c3a50((char*)slot, itemArg);
+            BSTEventSource_UnregisterSink_c3a50((char*)slot, itemArg);
         }
         slot = nullptr;
-        if (sub_140765930(animGraphMgr, idx, (long long*)&slot))
+        if (GetAnimationGraphEventSource(animGraphMgr, idx, (long long*)&slot))
             BSTEventSource_UnregisterSink_c2dd0((Registry*)slot, ActorMediator_pInstance);
         BSAnimationGraphManager* actorFinal = (BSAnimationGraphManager*)*animGraphMgr;  // src: GUESS (medium)
         bool isSubtypeOne = (int)actorFinal->activeGraph == 1;  // src: GUESS (low)

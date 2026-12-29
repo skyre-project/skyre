@@ -159,7 +159,7 @@ struct Opaque_141594ad0_context;
 extern "C" void BSSystemMonitor_ProcessClientMessage(void* a1, char* a2);  // 141594b50
 extern "C" __declspec(dllimport) int strcpy_s(char* destination, size_t size, const char* source);
 extern "C" __declspec(dllimport) int strncpy_s(char* destination, size_t size, const char* source, size_t count);
-extern "C" void sub_14019d710(char* trash, BSResourceEntry* entry, unsigned int age);
+extern "C" void BSResource_EntryDB_QueueReleasedEntry(char* trash, BSResourceEntry* entry, unsigned int age);  // 14019d710
 extern "C" unsigned int _tls_index;
 extern "C" CRITICAL_SECTION DAT_14331d900;
 extern "C" NiTexture* DAT_14331d880;
@@ -363,7 +363,7 @@ __forceinline void Release(BSResourceEntry* entry) {
         const long found = _InterlockedCompareExchange(refCount, wanted, expected);  // src: GUESS (high)
         if (found == expected) {
             if (isLast)
-                sub_14019d710(table->unused, entry, table->unk228 + 1);
+                BSResource_EntryDB_QueueReleasedEntry(table->unused, entry, table->unk228 + 1);
             return;
         }
         expected = found;
@@ -707,8 +707,8 @@ struct Struct_141594560_self {
 };
 static_assert(sizeof(Struct_141594560_self) == 0x98, "Struct_141594560_self layout");
 }
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" char* BSFixedString_MoveAssign(void* a, void* b);
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
+extern "C" char* BSFixedString_MoveAssign(void* a, void* b);  // 140eb1250
 
 // sub_141594350  name: BSSystemMonitor::Destroy  // src: FO4_PDB (BSSystemMonitor::Destroy, exact hash of the masked bytes, unique on both sides)
 long long BSSystemMonitor::Destroy() {

@@ -1,4 +1,4 @@
-// name: BSScaleformBuffer::Resize  // src: GUESS (confidence: low) (allocator vtable calls, count rounded to multiple of 4)
+// name: GArrayDataBase::Reserve  // src: GUESS (confidence: high) (rounds the capacity up to four, reallocates the array of 8-byte elements, frees it for zero)
 #include "types/ScaleformByteBuffer.h"
 #include <windows.h>
 #include "types/GMemoryHeap.h"

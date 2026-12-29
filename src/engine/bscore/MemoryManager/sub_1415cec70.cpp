@@ -1,4 +1,4 @@
-// name: MarketplaceEvents::HandleCommand  // src: GUESS (confidence: low) (switches on command codes '7', ':', '<'; finds a type-8 object in a global array; caller is Register)
+// name: MarketplaceEvents::OnAuthoredCreations  // src: GUESS (confidence: medium) (events 0x37, 0x3A and 0x3C for category 8, My Authored Creations: adds collections, then marks it finished)
 // sub_1415cec70: dispatches commands '7', ':', and '<' to the type-8 handler object
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -39,7 +39,7 @@ extern "C" char* std_vector_Emplace_reallocate_1db90(void* v, void* where, const
 extern "C" void sub_1415d0650(void* a1, void* a2);
 extern "C" void MarketplaceContentCollection_dtor_bfad0(void* self) noexcept;  // 1415bfad0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
-extern "C" void sub_1415c1c10(unsigned int code);
+extern "C" void SendMarketplaceEvent(unsigned int code);  // 1415c1c10
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 
 namespace {
@@ -112,7 +112,7 @@ extern "C" void sub_1415cec70(int command /* src: GUESS (high) */, void*** args 
             }
         } else if (command == 0x3C) {
             found->unk40 = found->unk38;
-            sub_1415c1c10(0x41u);
+            SendMarketplaceEvent(0x41u);
         }
     }
 }

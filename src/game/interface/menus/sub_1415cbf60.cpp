@@ -1,4 +1,4 @@
-// name: UIElement::SetSizeAndInvalidateCache  // src: GUESS (confidence: low) (sets float at +0xa8 and int at +0x9c from args, clears cached pointer at +0xd8 on change)
+// name: UI_detailsPage::SetTextStyle  // src: GUESS (confidence: medium) (gives a text element the menu font, a size and an alignment; only the details page constructor calls it)
 // sub_1415cbf60 -- reset cached resource when any of three parameters changes (float +0xa8, int +0x9c, int +0xa4).
 #include "types/Struct_1415cbf60.h"
 
@@ -14,10 +14,10 @@ struct Struct_1415cbf60_unused {
 static_assert(sizeof(Struct_1415cbf60_unused) == 0x70, "Struct_1415cbf60_unused layout");
 }
 
-extern "C" void sub_1415f5330(void*);
+extern "C" void UI_Text_SetStartMenuFont(void*);  // 1415f5330
 extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 extern "C" void sub_1415cbf60(Struct_1415cbf60_unused* unused, Struct_1415cbf60* obj, Opaque_1415cbf60_unused2* unused2, int a, int b) {
-    sub_1415f5330(obj);
+    UI_Text_SetStartMenuFont(obj);
     float fa = a;
     if (fa != obj->unkA8) {
         if (obj->unkD8) GRefCountNTSImpl_Release(obj->unkD8);

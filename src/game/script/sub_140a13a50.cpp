@@ -11,7 +11,7 @@ struct BSScript__IVirtualMachine;
 struct TESObjectREFR;
 struct SkyrimVM;
 extern "C" char SkyrimScript_CheckRegisterLOSValid(Actor* a, TESObjectREFR* b, BSScript__IVirtualMachine* c, unsigned int d);  // 1409d1a40
-extern "C" unsigned int sub_1409d9b80(SkyrimVM* g, long long v, int x, int y);
+extern "C" unsigned int SkyrimVM_RegisterForSingleLOSGain(SkyrimVM* g, long long v, int x, int y);  // 1409d9b80
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 extern "C" char sub_140a13a50(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, BGSBaseAlias* tag /* src: GUESS (low) */, Actor* lhs /* src: GUESS (low) */, TESObjectREFR* rhs /* src: GUESS (low) */) {
@@ -19,7 +19,7 @@ extern "C" char sub_140a13a50(BSScript__Internal__VirtualMachine* self /* src: G
     if (guardPassed) {
         void* owner = self->GetObjectHandlePolicy1();  // src: GUESS (low)
         long long lookupValue = (*(long long (**)(void*, unsigned, void*))(*(char**)owner + 0x20))(owner, 0x8b, tag);  // retail mov rdx, rax: the 64-bit handle (cellfix5)  // src: GUESS (low)
-        guardPassed = sub_1409d9b80(GameVM_pInstance, lookupValue, lhs->formID, rhs->formID);
+        guardPassed = SkyrimVM_RegisterForSingleLOSGain(GameVM_pInstance, lookupValue, lhs->formID, rhs->formID);
     }
     return guardPassed;  // src: GUESS (low)
 }

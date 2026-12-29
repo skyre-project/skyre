@@ -15,8 +15,8 @@ struct Struct_1411b0950_block {
 static_assert(sizeof(Struct_1411b0950_block) == 0x50, "Struct_1411b0950_block layout");
 }
 
-extern "C" char* sub_1411b0d60(void* self, unsigned long long);
-extern "C" void sub_1411b1470(void* self, void* blk, void* a3, void* a4);
+extern "C" char* GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_FindGrEq(void* self, unsigned long long);  // 1411b0d60
+extern "C" void GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_Remove(void* self, void* blk, void* a3, void* a4);  // 1411b1470
 extern "C" void GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_Remove(void* self, void* blk);  // 1411b1340
 extern "C" void GHeapAllocLite_splitNode(Struct_1411b0950* self, char* a2, char* a3, unsigned long long a4);  // 1411b18a0
 
@@ -30,7 +30,7 @@ extern "C" char* sub_1411b0950(Struct_1411b0950* allocator /* src: GUESS (medium
     __int64 alignInv = ~(align - 1);  // src: GUESS (medium)
     unsigned __int64 roundedSize = alignInv & (size + align - 1);  // src: GUESS (medium)
     u64 units = roundedSize >> shiftCopy;  // src: GUESS (low)
-    char* block = sub_1411b0d60((__int64*)allocator + 3, roundedSize >> shiftCopy);  // src: GUESS (medium)
+    char* block = GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_FindGrEq((__int64*)allocator + 3, roundedSize >> shiftCopy);  // src: GUESS (medium)
     char* head;  // src: GUESS (low)
     if (alignMask > (unsigned __int64)allocator->unk10) {
         head = block;
@@ -49,16 +49,16 @@ extern "C" char* sub_1411b0950(Struct_1411b0950* allocator /* src: GUESS (medium
             if (&cand[unitBytes] <= &block[((Struct_1411b0950_block*)block)->unk48 << shift]) break;
             block = ((Struct_1411b0950_block*)block)->unk08;
             if (block == head) {
-                block = sub_1411b0d60((__int64*)allocator + 3, ((Struct_1411b0950_block*)block)->unk48 + 1);
+                block = GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_FindGrEq((__int64*)allocator + 3, ((Struct_1411b0950_block*)block)->unk48 + 1);
                 head = block;
                 if (!block) goto LABEL_20;
             }
         }
-        sub_1411b1470((__int64*)allocator + 3, block, block, head);
+        GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_Remove((__int64*)allocator + 3, block, block, head);
     } else {
         if (!block) goto LABEL_20;
         block = ((Struct_1411b0950_block*)block)->unk08;
-        sub_1411b1470((__int64*)allocator + 3, block, 0, 0);
+        GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_Remove((__int64*)allocator + 3, block, 0, 0);
         if (!block) return nullptr;
     }
     GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_Remove(&allocator->unk20, block);

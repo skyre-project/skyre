@@ -1,4 +1,4 @@
-// name: GetBethesdaPlatformState  // src: GUESS (confidence: low) (turns the platform's status and the two versions into one of four numbers)
+// name: GetBethesdaPlatformState  // src: GUESS (confidence: medium) (maps the platform's status and two versions to nothing, wait, error, other version for the main menu)
 // What the menu shows about the Bethesda.net services: 0 nothing, 1 not available or busy, 2 error, 3 another version is there.
 #include "global_names.h"  // global names
 namespace {

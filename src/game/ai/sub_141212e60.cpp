@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_141212e60_entry) == 0x2C8, "Struct_141212e60_entry l
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
-extern "C" void sub_141212bf0(void* p);
+extern "C" void BSTArray_dtor_12bf0(void* p);  // 141212bf0
 extern "C" void sub_141212de0(void* self, unsigned int a2, unsigned int a3);
 
 extern "C" void sub_141212e60(Struct_141212de0* self, unsigned firstIndex /* src: GUESS (low) */, unsigned count /* src: GUESS (low) */) {
@@ -35,7 +35,7 @@ extern "C" void sub_141212e60(Struct_141212de0* self, unsigned firstIndex /* src
                         // Last reference: destroy the object.
                         if (_InterlockedExchangeAdd((volatile long*)entry, -1) == 1) {
                             BSPathingLocation_dtor_b6ab0(&entry->unk2C0);
-                            sub_141212bf0(&entry->unk08);  // MovementPlannerAgentNavmeshBounds::Clear
+                            BSTArray_dtor_12bf0(&entry->unk08);  // MovementPlannerAgentNavmeshBounds::Clear
                             operator_delete_sized(entry, 0x2f8);
                         }
                     }

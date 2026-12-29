@@ -6,8 +6,8 @@ struct Record {
     char unk000[0xB0];
 };
 
-extern "C" void sub_1412fad10(Record* self, int flags);  // deleting destructor; flags 0 = do not free
+extern "C" void bnet_SystemModel_dtor(Record* self, int flags);  // 1412fad10: deleting destructor; flags 0 = do not free
 
 extern "C" void sub_141416f50(bnet::Vector<Record>* self, Record* records, size_t size, size_t capacity) {
-    bnet::ReplaceStorage(self, records, size, capacity, [](Record* record) { sub_1412fad10(record, 0); });
+    bnet::ReplaceStorage(self, records, size, capacity, [](Record* record) { bnet_SystemModel_dtor(record, 0); });
 }

@@ -161,7 +161,7 @@ struct BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm {
     static SKD_METHOD void KillSDM();                   // sub_14029b780
     SKD_METHOD void Revert_14029bb50(const BGSLoadFormBuffer* loadBuffer /* src: GUESS (high) */); // sub_14029bb50
     static SKD_METHOD void SetRefMetaDataFlag(unsigned key, unsigned bit, bool set); // sub_14029b1f0
-    SKD_METHOD void SetLocationCleared(bool isCleared /* src: GUESS (high) */);        // sub_140299c40
+    SKD_METHOD void SetLocationCleared_99c40(bool isCleared /* src: GUESS (high) */);        // sub_140299c40
     static SKD_METHOD void SetRefMetaDataSeenTime(int a, unsigned b); // sub_14029b2b0
 };
 

@@ -13,7 +13,7 @@ struct InventoryChanges;
 struct TESObjectREFR;
 struct PlayerCharacter;
 
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" float InventoryChanges_RemoveAllItems(InventoryChanges*, void*, TESObjectREFR*, unsigned char, unsigned char, unsigned char, int);  // 140239e60
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" void PlayerCharacter_CheckForQuestTargetUpdate(PlayerCharacter* self, TESObjectREFR* a);  // 14074ad20
@@ -29,7 +29,7 @@ extern "C" char sub_14034da30(SCRIPT_PARAMETER* params /* src: GUESS (medium) */
         if (self) {
             BaseExtraList* ownerPtr = (BaseExtraList*)&self->extraList;  // src: GUESS (low)
             if (ownerPtr) {
-                InventoryChanges* ownerRef = (InventoryChanges*)ExtraDataList_GetSeedIndex(ownerPtr);  // src: GUESS (medium)
+                InventoryChanges* ownerRef = (InventoryChanges*)ExtraDataList_GetInventoryChanges(ownerPtr);  // src: GUESS (medium)
                 if (ownerRef) {
                     unsigned char flagB = removeFlagB != 0;  // src: GUESS (low)
                     ((float (*)(void*, void*, void*, unsigned char, unsigned char, unsigned char, unsigned char))InventoryChanges_RemoveAllItems)(

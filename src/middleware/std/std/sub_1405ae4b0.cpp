@@ -11,7 +11,7 @@ struct Struct_1405ae4b0_a1 {
 static_assert(sizeof(Struct_1405ae4b0_a1) == 0x50, "Struct_1405ae4b0_a1 layout");
 }
 extern "C" void BSPlatform_BSUserContent_ctor_84ba0(void* self, void* arg);  // 140584ba0
-extern "C" void sub_140586cf0(void* self);
+extern "C" void MarketplaceContent_AddOrUpdate(void* self);  // 140586cf0
 extern "C" void BSPlatform_BSUserContent_dtor_5d0f0(void* self);  // 14125d0f0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void std_Xbad_function_call();  // 1415a6bb3
@@ -20,7 +20,7 @@ extern "C" void sub_1405ae4b0(Struct_1405ae4b0_a1* self /* src: GUESS (medium) *
     unsigned long long v8[87];
     if (*a2 == 0) {
         BSPlatform_BSUserContent_ctor_84ba0(v8, a4);
-        sub_140586cf0(v8);
+        MarketplaceContent_AddOrUpdate(v8);
         BSPlatform_BSUserContent_dtor_5d0f0(v8);
     }
     int* result = (int*)self->unk48;

@@ -1,4 +1,4 @@
-// name: ContainsObjectWithName  // src: GUESS (confidence: low) (scans an object array at +0x20/+0x28 comparing each +0x80 name to the target's via _stricmp, returni)
+// name: MarketplaceCategory::Contains  // src: GUESS (confidence: high) (compares the item's id with every item in the category's list; AddItems and Remove ask it first)
 // sub_1415d0480: scan a[0x20..0x28) objects, matching name at +0x80 against a2's name via _stricmp; returns 1 on match.
 #include "types/MemoryManager.h"
 #include "skd_ints.h"

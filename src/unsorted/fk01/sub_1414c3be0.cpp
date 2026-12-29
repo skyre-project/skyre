@@ -1,4 +1,4 @@
-// name: SaveKeyValueArray  // src: GUESS (confidence: low) (writes key dword at key+0x80, a has-value bool, then optional value via sub_1414dd8f0; loops over ar)
+// name: BSTArray<BSScript::Internal::SuspendedStack,BSTArrayHeapAllocator>::ForEach  // src: GUESS (confidence: high) (writes stack id and function query of each overflow entry until one fails; VirtualMachine::Save passes stacksToSuspendOverflow)
 // sub_1414c3be0: serializes array of 16-byte pairs (key->dword_80, has_val, optional val via sub_1414dd8f0)
 #include <intrin.h>
 #include <stdint.h>

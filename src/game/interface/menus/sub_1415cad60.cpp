@@ -373,16 +373,16 @@ extern "C" void operator_delete_sized(void* p);  // 1415a743c
 extern "C" int crt_memcmp(const void* a, const void* b, size_t n);  // 1415a9804
 extern "C" void BSStringUtil_ToUpperUTF8(unsigned long long* src, unsigned long long* dst);  // 1415c09f0
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
-extern "C" void sub_1415c1930(unsigned id, char* ev);
+extern "C" void SendMarketplaceItemEvent(unsigned id, char* ev);  // 1415c1930
 extern "C" void MenuItem_UpdateSaleDisplay(void* self, float a2, float a3, uint8_t a4);  // 1415c2c50
 extern "C" void UIImageListMenu_UpdateImageLayout(void* self, float a2, void* a3);  // 1415c41f0
 extern "C" void sub_1415c4ed0(void* self, void* child);
 extern "C" long long I_detailsPage_SetFocused(void* a1, bool a2);  // 1415c5000
 extern "C" char I_detailsPage_SetFocusedSlot(char* a1, unsigned a2);  // 1415c51c0
-extern "C" void** sub_1415c67d0(char* a1);
+extern "C" void** I_detailsPage_HideOnSale(char* a1);  // 1415c67d0
 extern "C" long long IDetailsPage_UpdateActionButtons(char* self);  // 1415ca000
 extern "C" void CreationClubMenu_PopulateItemDetails(char* self);  // 1415ca830
-extern "C" long long sub_1415e3c30(unsigned long long key);
+extern "C" long long RecordCache_GetTexture(unsigned long long key);  // 1415e3c30
 extern "C" void UI_Text_SetText(UI_Text* self, Str* s);  // 1415f5400
 extern "C" void UIComponent_SetLabelText(char* self, const char* s);  // 1415f54c0
 
@@ -453,7 +453,7 @@ struct StrGuard {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) */, Struct_1415cad60* record /* src: GUESS (medium) */) {
     if (record && (char*)record != self->unk68) {
-        sub_1415c1930(0x13u, (char*)record);
+        SendMarketplaceItemEvent(0x13u, (char*)record);
         self->unk209 = 1;
         self->unkD0 = 0;
     }
@@ -491,12 +491,12 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
         UIComponent_SetLabelText((char*)self->unkF8, owned);
         FindSizerItemFlags(self->unk148, self->unkE8)[2] |= 0x400u;
         FindSizerItemFlags(self->unk148, self->unkF8)[2] &= ~0x400u;
-        sub_1415c67d0((char*)self);
+        I_detailsPage_HideOnSale((char*)self);
     } else if (price == 0 || (item->unkDB && item->unkDE)) {
         UIComponent_SetLabelText(self->unkE8, defStr);
         FindSizerItemFlags(self->unk148, self->unkE8)[2] |= 0x400u;
         FindSizerItemFlags(self->unk148, self->unkF8)[2] |= 0x400u;
-        sub_1415c67d0((char*)self);
+        I_detailsPage_HideOnSale((char*)self);
     } else {
         int val = item->unkE8 ? item->unkD0 : item->unkC8;
         crt_sprintf_s_18990(buffer, 0x80u, "%d", val);
@@ -523,7 +523,7 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
         Struct_1415cad60* item3 = (Struct_1415cad60*)self->unk68;
         int curPrice = item3->unkE8 ? item3->unkD0 : item3->unkC8;
         if (item3->unkCC == curPrice) {
-            sub_1415c67d0((char*)self);
+            I_detailsPage_HideOnSale((char*)self);
         } else {
             self->unk208 = 1;
             Struct_1415cad60_wE8* wE8b = (Struct_1415cad60_wE8*)self->unkE8;
@@ -765,7 +765,7 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
                 uint64_t* arr = (uint64_t*)record->unk110;
                 uint64_t count = ((int64_t)record->unk118 - (int64_t)arr) >> 3;
                 if ((uint64_t)(int64_t)(int)idx < count)
-                    tex = (UIImageTextureSlot*)sub_1415e3c30(arr[(int)idx]);
+                    tex = (UIImageTextureSlot*)RecordCache_GetTexture(arr[(int)idx]);
             }
             img->unkB0 = tex;
 

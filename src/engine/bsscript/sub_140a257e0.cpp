@@ -30,8 +30,8 @@ extern "C" PlayerCharacter* DAT_143230778;
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" int TESShout_GetLowestVariation(void* p);  // 140387e60
 extern "C" int TESShout_GetHighestVariation(TESShout* p);  // 140387e20
-extern "C" long long sub_14073e690(char b);
-extern "C" long long sub_14073e720();
+extern "C" long long WordUnlocked_NotifyOfWordUnlocked(char b);  // 14073e690
+extern "C" long long ShoutMastered_NotifyOfShoutMastered();  // 14073e720
 
 extern "C" long long sub_140a257e0(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, unsigned int reportId /* src: GUESS (low) */, Opaque_140a257e0_context* context /* src: GUESS (low) */, TESWordOfPower* word /* src: GUESS (medium) */) {
     // A None word is reported through the object's error vtable slot and the function returns early.
@@ -70,9 +70,9 @@ extern "C" long long sub_140a257e0(BSScript__Internal__VirtualMachine* self /* s
     }
     // Post-unlock hooks run only when the word requests notification.
     if (shouldNotify) {
-        ret = sub_14073e690(foundInFirst);  // src: GUESS (low)
+        ret = WordUnlocked_NotifyOfWordUnlocked(foundInFirst);  // src: GUESS (low)
         if (foundInSecond)
-            return sub_14073e720();
+            return ShoutMastered_NotifyOfShoutMastered();
     }
     return ret;  // src: GUESS (low)
 }

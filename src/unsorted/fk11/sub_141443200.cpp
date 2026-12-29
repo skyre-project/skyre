@@ -1,4 +1,4 @@
-// name: fk11::fk11  // src: GUESS (confidence: low) (zeroes fields and embedded sub-objects, returns `this`; constructor shape, owner class unknown)
+// name: bnet::Catalog::ItemDetails::ItemDetails  // src: GUESS (confidence: high) (empties the 0x1598 record that the catalog item answer allocates and ~ItemDetails destroys)
 // sub_141443200: constructor zero-initializing member sub-objects and fields
 #include <stdint.h>
 #include <intrin.h>

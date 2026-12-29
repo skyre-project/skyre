@@ -114,7 +114,7 @@ struct bhkUnaryAction : public bhkAction {
     SKD_METHOD long long DeletingDtor_141090bb0(long long unusedFlags /* src: GUESS (low) */); // sub_141090bb0
     SKD_METHOD unsigned int MoveToWorld_141090df0(bhkWorld* world /* src: GUESS (high) */); // sub_141090df0
     SKD_METHOD void* ProcessEntity(char* target /* src: GUESS (medium) */); // sub_141090bf0
-    SKD_METHOD long long RemapCloneReference(bhkSerializable* copyArg /* src: GUESS (low) */, clib::BSTScatterTable* table /* src: GUESS (low) */); // sub_141090d30
+    SKD_METHOD long long CopyMembers_90d30(bhkSerializable* copyArg /* src: GUESS (low) */, clib::BSTScatterTable* table /* src: GUESS (low) */); // sub_141090d30
 };
 
 static_assert(sizeof(bhkUnaryAction) == 0x20, "bhkUnaryAction layout");

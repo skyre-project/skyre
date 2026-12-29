@@ -72,7 +72,7 @@ struct RefGuard {
 };
 }
 
-// sub_1402fb870  name: LookupStringHashEntry  // src: GUESS (confidence: low) (CRC32 hashes a char* key, then walks a 24-byte chained bucket table and returns the value)
+// sub_1402fb870  name: BGSRefAlias::QDisplayName  // src: LE_MAP (matched by reading the code, confidence: high: looks the alias up in the static display name map, result parsed as BGSMessage; LE map)
 // sub_1402fb870 -- lookup in a global chained hash table (24-byte buckets: key, value, next)
 // body: MUDCRAB (skyrim_shared/forms/BGSRefAlias_2fb870.cpp)
 long long BGSBaseAlias::sub_1402fb870() {

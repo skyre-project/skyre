@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_14047ccc0_target) == 0x40, "Struct_14047ccc0_target 
 }
 // sub_14047cc80: resolve singleton via sub_14045adc0/sub_14045d070; if non-null, tail-call its vtable slot 1.
 typedef unsigned long long u64;
-extern "C" void* sub_14045adc0(void);  // 14045adc0
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" char DAT_1431ec800[];
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
@@ -170,7 +170,7 @@ extern "C" char vtbl_1418c8e50[];
 // sub_14047cc80: resolve singleton via sub_14045adc0/sub_14045d070; if non-null, tail-call its vtable slot 1.
 unsigned long long BGSProcedurePursue::CreateExecState_14047cc80() {
     SKD_FN(14047cc80);
-    Opaque_14047cc80_singleton* singleton = (Opaque_14047cc80_singleton*)sub_14045adc0();  // src: GUESS (medium) (per first-line comment)
+    Opaque_14047cc80_singleton* singleton = (Opaque_14047cc80_singleton*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium) (per first-line comment)
     u64 resolved = BSTScatterTable_Lookup_5d070((char*)singleton, (u64*)BGSTypedItem_BGSProcedureFollowExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (medium) (result of lookup)
     if (resolved)
         return (*(u64(**)(void*))(*(char**)resolved + 8))((void*)resolved);

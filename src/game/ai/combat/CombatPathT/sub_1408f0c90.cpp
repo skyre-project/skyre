@@ -1,4 +1,4 @@
-// name: CombatPathT::AssignRefFromSource  // src: GUESS (confidence: low) (fetches a ref via guard vtbl slot 0x68, then refcount-swaps it into *slot)
+// name: CombatPathRequest<CombatPathingRequestStandard>::LoadGame  // src: GUESS (confidence: high) (reads a request through the load stream and replaces the held smart pointer; used by standard, straight paths)
 // sub_1408f0c90: refcounted slot assign via guard object (ctor sub_1407abae0 / dtor sub_1407abb00)
 #include "types/BGSLoadGameBuffer.h"
 #include "polymorphic_object.h"

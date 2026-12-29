@@ -3,7 +3,7 @@
 #include "global_names.h"  // global names
 // sub_1415d3110: guarded vtable dispatch on global object with a 16-byte copied arg block
 
-extern "C" void sub_1415d3460();  // BSRenderer::BeginDrawRecord
+extern "C" void BeginMenuDisplay();  // 1415d3460: BSRenderer::BeginDrawRecord
 extern "C" int DAT_14369acb0;
 extern "C" void* DAT_14369ae18;
 extern "C" char DAT_141b5c180[];
@@ -17,7 +17,7 @@ struct Ov {
 
 extern "C" __int64 sub_1415d3110(Ov* srcBlock /* src: GUESS (medium) */, s64* argPtr /* src: GUESS (medium) */) {
     if (g_MenuManager_UpdateViewportLayout_int_5 != 1)
-        sub_1415d3460();
+        BeginMenuDisplay();
     // (fix 2026-10-27 split-local: retail v3 @rsp+0x40 .. 0x24 bytes incl. v4 @+0x20 as ONE object)
     alignas(16) unsigned char argStorage[0x30];  // src: GUESS (medium) backing store for the arg block
     Ov(&argBlock)[2] = *reinterpret_cast<Ov(*)[2]>(argStorage);  // src: GUESS (medium) 16-byte copied args

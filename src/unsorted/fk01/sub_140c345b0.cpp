@@ -122,7 +122,7 @@ extern "C" char DAT_1419c09c0[];
 extern "C" void** DAT_1420bce08;
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" void* sub_140b3b520(void* self);
+extern "C" void* hkpCollidable_BoundingVolumeData_ctor(void* self);  // 140b3b520
 extern "C" char* hkpListShape_ctor_3ffa0(char* a1, char* a2, int a3, int a4);  // 140b3ffa0
 extern "C" char* hkpCollectionCollectionAgent3_process(const CollInput* a1, void* a2, char* a3, void* a4, void* a5);  // 140c33280
 
@@ -163,7 +163,7 @@ extern "C" char* sub_140c345b0(const CollInput* collData /* src: GUESS (low) */,
     tempBody.f2C = 0;
     tempBody.f2A = 0xFF;
 
-    sub_140b3b520(tempBody.transform);
+    hkpCollidable_BoundingVolumeData_ctor(tempBody.transform);
     tempBody.extra68 = -1.0f;
     tempBody.f29 = (uintptr_t)&tempBody - (uintptr_t)&tempBody.f24;
     tempBody.f21 = 8;

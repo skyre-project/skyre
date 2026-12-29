@@ -403,7 +403,7 @@ struct PathingTaskData_1411f41b0 : BaseTask {
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char* DAT_1431ec8d8;
-extern "C" char** sub_1404d45c0(void);
+extern "C" char** BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" char BSActorPathingMessageQueue_Push(char* self, void* msg);  // 1411f2ab0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
@@ -463,7 +463,7 @@ inline void SendToWorker(char* a1 /* src: GUESS (medium) */, unsigned kind /* sr
     _InterlockedIncrement((volatile long*)&((PathingTaskData*)a1)->_refCount);
     m2.obj = a1;
     ReleaseJob(a1);
-    PathingTaskData_AddTaskEntry(*sub_1404d45c0(), &m2);
+    PathingTaskData_AddTaskEntry(*BSPathManager_GetSingleton(), &m2);
     if (m2.obj)
         ReleaseJob(m2.obj);
 }
@@ -716,10 +716,10 @@ __forceinline void releaseGate(char* self /* src: GUESS (medium) */) {
 struct BSTasklet;
 struct BSTaskletManager;
 extern "C" char DAT_141866280[];
-extern "C" void* PathingTaskData_ComputeRayCasts(char* a1);
-extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);
-extern "C" unsigned char BSTaskletManager_AttachTask(BSTaskletManager* a, void* b, BSTasklet* c, int d) throw(...);
-extern "C" void BSTasklet_dtor(void* a);
+extern "C" void* PathingTaskData_ComputeRayCasts(char* a1);  // 1411f49c0
+extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
+extern "C" unsigned char BSTaskletManager_AttachTask(BSTaskletManager* a, void* b, BSTasklet* c, int d) throw(...);  // 140ec3a50
+extern "C" void BSTasklet_dtor(void* a);  // 140ec3ce0
 // 140ec3ce0
 namespace {
 struct TaskletGuard {
@@ -761,8 +761,8 @@ unsigned PathingTaskData::Process_1411f44d0() {
     SKD_FN(1411f44d0);
     unsigned savedTag /* src: GUESS (medium) */ = core1_tlsAllocTag;
     core1_tlsAllocTag = 0x4E;
-    sub_1404d45c0();
-    Struct_1411f44d0_holder* holder /* src: GUESS (medium) */ = (Struct_1411f44d0_holder*)*sub_1404d45c0();
+    BSPathManager_GetSingleton();
+    Struct_1411f44d0_holder* holder /* src: GUESS (medium) */ = (Struct_1411f44d0_holder*)*BSPathManager_GetSingleton();
     BSRecursiveLock_Lock((unsigned*)&holder->unk30, 0);
     unsigned running /* src: GUESS (medium) */ = holder->unk28;
     if (!running)
@@ -770,7 +770,7 @@ unsigned PathingTaskData::Process_1411f44d0() {
     UnlockRecursive((char*)&holder->unk30);
 
     if (running) {
-        char* h /* src: GUESS (low) */ = *sub_1404d45c0();
+        char* h /* src: GUESS (low) */ = *BSPathManager_GetSingleton();
         if (((Struct_1411f44d0_h_2*)h)->unk3C) {
             SendToWorker((char*)this, 1);
             ReleaseJob((char*)this);
@@ -800,12 +800,12 @@ unsigned PathingTaskData::Process_1411f44d0() {
             }
             ReleaseJob((char*)this);
         }
-        Struct_1411f44d0_h* h /* src: GUESS (low) */ = (Struct_1411f44d0_h*)*sub_1404d45c0();
+        Struct_1411f44d0_h* h /* src: GUESS (low) */ = (Struct_1411f44d0_h*)*BSPathManager_GetSingleton();
         BSRecursiveLock_Lock(&((Struct_1411f44d0_h_2*)h)->unk30, 0);
         --h->unk38;
         UnlockRecursive((char*)&((Struct_1411f44d0_h_2*)h)->unk30);
     }
-    sub_1404d45c0();
+    BSPathManager_GetSingleton();
     core1_tlsAllocTag = savedTag;
     return savedTag;
 }
@@ -1062,7 +1062,7 @@ void PathingTaskData::ProcessAndQueueTasklet() {
     if (!this->waitingForRayCasts && !this->waitingForHavokPath) {
         this->waitingForRayCasts = 0;
         TaskletGuard g((char*)this);
-        Struct_1411f3580* mgr = (Struct_1411f3580*)*(void***)((Struct_140650a90 * (*)()) sub_1404d45c0)();  // src: GUESS (low)
+        Struct_1411f3580* mgr = (Struct_1411f3580*)*(void***)((Struct_140650a90 * (*)()) BSPathManager_GetSingleton)();  // src: GUESS (low)
         BSTaskletManager_AttachTask(BSTaskletManager_QInstance(), mgr, (BSTasklet*)&g, 0);  // src: GUESS (medium)
     }
 }

@@ -41,7 +41,7 @@ struct StrView {
 }
 
 extern "C" char str_141a28e88[];
-extern "C" long long sub_140d1ad40(void* a1, const char* a2, long long a3, unsigned long long* a4);
+extern "C" long long G_Format(void* a1, const char* a2, long long a3, unsigned long long* a4);  // 140d1ad40
 
 extern "C" void sub_140d2bb70(Struct_140d2bb70_a1* a1, const char* a2, ...) {
     va_list va;
@@ -69,7 +69,7 @@ extern "C" void sub_140d2bb70(Struct_140d2bb70_a1* a1, const char* a2, ...) {
                 sv.len = adjLen;
                 fb.cap = 0x100;
 
-                sub_140d1ad40(&fb, str_01, (long long)&sv, &sinkHolder->unk18);
+                G_Format(&fb, str_01, (long long)&sv, &sinkHolder->unk18);
                 void* s = sinkHolder->unk08;
                 (*(void (**)(void*, uint32_t, const char*, va_list))(*(char**)s + 8))(s, 0x22, outBuf, va);
             } else {

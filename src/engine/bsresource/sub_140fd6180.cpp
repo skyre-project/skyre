@@ -67,8 +67,8 @@ extern "C" long long DAT_14331c518;
 extern "C" char DAT_1420b6390[];
 
 extern "C" void ReleasePooledNodeRef(NiRefObject* node);  // 14024dc20
-extern "C" void sub_140fd83c0(void* param_1, char param_2);
-extern "C" void* sub_140fd8670(void);
+extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases(void* param_1, char param_2);  // 140fd83c0
+extern "C" void* BSTextureDB_GetExtensionIDs(void);  // 140fd8670
 extern "C" unsigned int BSResource_RemoveEntryByKey(unsigned int id, void* out);  // 140ece880
 
 namespace {
@@ -85,11 +85,11 @@ extern "C" void sub_140fd6180() {
     TagScope tagGuard((unsigned*)&((Struct_140fd6180_tlsBase_2*)tlsBase)->unk768, 0xE);  // src: GUESS (medium)
     s64 outVal;  // src: GUESS (low)
 
-    Struct_140fd6180_mgr* mgr = (Struct_140fd6180_mgr*)sub_140fd8670();  // src: GUESS (low)
+    Struct_140fd6180_mgr* mgr = (Struct_140fd6180_mgr*)BSTextureDB_GetExtensionIDs();  // src: GUESS (low)
     BSResource_RemoveEntryByKey(mgr->unk1C, &outVal);
-    mgr = (Struct_140fd6180_mgr*)sub_140fd8670();
+    mgr = (Struct_140fd6180_mgr*)BSTextureDB_GetExtensionIDs();
     BSResource_RemoveEntryByKey(mgr->unk10, &outVal);
-    mgr = (Struct_140fd6180_mgr*)sub_140fd8670();
+    mgr = (Struct_140fd6180_mgr*)BSTextureDB_GetExtensionIDs();
     BSResource_RemoveEntryByKey(mgr->unk04, &outVal);
 
     {
@@ -97,7 +97,7 @@ extern "C" void sub_140fd6180() {
         ((BSResource__IEntryDB*)globalObj)->CancelLoads();  // class: GUESS (confidence: medium) (read, not recorded)
     }
     tlsBase->unk9E5 = 0;
-    sub_140fd83c0((void*)g_BSTSingletonSDMBase_QInstancePtr_pinstanceS, 1);
+    BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases((void*)g_BSTSingletonSDMBase_QInstancePtr_pinstanceS, 1);
     tlsBase->unk9E5 = 0;
 
     Struct_140fd6180_obj* obj = (Struct_140fd6180_obj*)g_BSTSingletonSDMBase_QInstancePtr_pinstanceS;  // src: GUESS (medium)

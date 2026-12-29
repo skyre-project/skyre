@@ -72,8 +72,8 @@ extern "C" char* DAT_1432045f0;
 
 extern "C" bool BShkbHkxDB_ProjectDBData_BeginPopulateHandles(void* self, void* out);  // 140bc4cd0
 extern "C" unsigned int BShkbHkxDB_ProjectDBData_EndPopulateHandles(void* job);  // 140bc4d70
-extern "C" void sub_140bc8620(void* base, void* p2, unsigned int p3);
-extern "C" void* sub_140be3740(void* self);
+extern "C" void BSResource_EntryQueue_Push_c8620(void* base, void* p2, unsigned int p3);  // 140bc8620
+extern "C" void* hkbAssetLoader_dtor(void* self);  // 140be3740
 extern "C" long long sub_140be4330(void* self, unsigned char flag);
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
@@ -221,7 +221,7 @@ extern "C" void* sub_140be14e0(Loader* self) {
                 if (v == 0x30000001) {
                     long prev = _InterlockedCompareExchange(&loadStream->state, 0x40000000, v);
                     if (prev == v) {
-                        sub_140bc8620(&mgr->unk1F8, loadStream, (unsigned int)(mgr->unk228 + 1));
+                        BSResource_EntryQueue_Push_c8620(&mgr->unk1F8, loadStream, (unsigned int)(mgr->unk228 + 1));
                         break;
                     }
                     v = prev;
@@ -235,5 +235,5 @@ extern "C" void* sub_140be14e0(Loader* self) {
             }
         }
     }
-    return sub_140be3740(self);
+    return hkbAssetLoader_dtor(self);
 }

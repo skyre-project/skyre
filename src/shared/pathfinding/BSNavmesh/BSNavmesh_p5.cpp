@@ -636,7 +636,7 @@ struct Struct_1411df560_self {
 };
 static_assert(sizeof(Struct_1411df560_self) == 0x30, "Struct_1411df560_self layout");
 }
-extern "C" long long sub_1411fe0d0(void* p, unsigned short a3, unsigned short a4, unsigned char a5, unsigned char a6);
+extern "C" long long BSNavmeshTriangle_SetEdgeCover(void* p, unsigned short a3, unsigned short a4, unsigned char a5, unsigned char a6);  // 1411fe0d0
 namespace {
 // Struct_BSNavmesh_triangles_data_el_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_BSNavmesh_triangles_data_el_2 {
@@ -1783,9 +1783,9 @@ __int64 BSNavmesh::AddEntry(void* value__p) {
     return result;
 }
 
-// sub_1411df5a0  name: BSNavmesh::fk04_UnpackEntrySlotFlags  // src: GUESS (confidence: low) (indexes 16-byte entries at self+0x28, extracts a 6-bit per-slot field, returns a 4-bit value plus tw)
+// sub_1411df5a0  name: BSNavmesh::GetCoverData  // src: LE_MAP (matched by reading the code, confidence: high: unpacks cover level and two side flags of a triangle's edge; LE map, same parameters)
 // sub_1411df5a0: unpacks 4-bit value and two flag bits from entry table at +0x28
-uint16_t BSNavmesh::fk04_UnpackEntrySlotFlags(uint16_t index, uint16_t slot, bool* outFlag1, bool* outFlag2) {
+uint16_t BSNavmesh::GetCoverData(uint16_t index, uint16_t slot, bool* outFlag1, bool* outFlag2) {
     SKD_FN(1411df5a0);
     uint32_t packed = *(uint32_t*)&((Struct_BSNavmesh_triangles_data_el_2*)this->triangles.data)[(uint64_t)index].unk0C;
     if ((packed & 0x0FBE0000u) > 0) {
@@ -1824,10 +1824,10 @@ bool BSNavmesh::GetMatchingEdge_1411e0010(BSNavmeshTriHandle* out /* src: GUESS 
     return found;  // src: GUESS (low)
 }
 
-// sub_1411e02c0  name: BSNavmesh::FindDoorPortalIndex  // src: GUESS (confidence: low) (sole named caller is NavMesh::DeleteDoorPortalFromArray; linear search of 0x10-byte entries by id)
+// sub_1411e02c0  name: BSNavmesh::GetDoorPortalArrayIndex  // src: LE_MAP (matched by reading the code, confidence: high: linear search of doorPortals for a triangle, returns index or -1; LE map)
 // sub_1411e02c0: index of the 0x10-byte entry (+0x58, count +0x68) whose word +8 is the id, -1 otherwise
 // Leaf without unwind data (no row in layout.csv), written from the retail asm (2026-11-25); it was a trap stub.
-int BSNavmesh::FindDoorPortalIndex(unsigned short id) {
+int BSNavmesh::GetDoorPortalArrayIndex(unsigned short id) {
     SKD_FN(1411e02c0);
     Struct_1411e02c0_self* self = (Struct_1411e02c0_self*)this;
     int n = self->unk68;
@@ -1992,9 +1992,9 @@ int BSNavmesh::GetCellIndexForPoint(const float* point /* src: GUESS (medium) */
     return ix + max_idx * dim;
 }
 
-// sub_1411df890  name: BSNavmesh::GetTriangleVertexPointers  // src: GUESS (confidence: medium) (indexes tris by triIdx, returns pointers to three vertices; caller is NavMesh triangle test)
+// sub_1411df890  name: BSNavmesh::GetTriangleVertices  // src: GUESS (confidence: medium) (gives the three vertices of a triangle)
 // sub_1411df890: retrieves pointers to the three 12-byte vertices of a triangle by index.
-void BSNavmesh::GetTriangleVertexPointers(uint16_t triIdx, void* out0__p, void* out1__p, void* out2__p) {
+void BSNavmesh::GetTriangleVertices(uint16_t triIdx, void* out0__p, void* out1__p, void* out2__p) {
     SKD_FN(1411df890);
     const MeshData* self = (const MeshData*)this;
     Vec3** out0 = (Vec3**)out0__p;

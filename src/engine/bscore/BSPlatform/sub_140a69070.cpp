@@ -1,4 +1,4 @@
-// name: BSPlatform_LookupRecordFlag  // src: GUESS (confidence: low) (two map lookups at self+0x10 and self+0x28 on a copied key, returns a flag byte, then releases the k)
+// name: IsContentEnabled  // src: GUESS (confidence: medium) (returns entry byte A9, which mirrors the plugin's checked state; 1405aafa0 compares it with its enable argument)
 // sub_140a69070: lookup on a2 via sub_140584b00/sub_140a76d00 at offsets 0x10 then 0x28 of a1, then sub_14125ad10(a2); returns bool/byte.
 #include "types/Struct_140a68fd0.h"
 

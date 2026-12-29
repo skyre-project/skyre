@@ -7,11 +7,11 @@
 #include "global_names.h"  // global names
 struct BSIStream;
 extern "C" void* DAT_1432309e0;
-extern "C" long long sub_141562800(void*, BSIStream*, void*, void*);
+extern "C" long long BSShaderPackageManager_LoadShadersFromStream(void*, BSIStream*, void*, void*);  // 141562800
 
 // sub_1415224f0  name: BSGrassShader::RegisterShaderTables  // src: GUESS (confidence: medium) (passes vertexShaders and pixelShaders members to a shared registrar, returns 1)
 char BSGrassShader::RegisterShaderTables(BSIStream* renderPass /* src: GUESS (low) */) {
     SKD_FN(1415224f0);
-    sub_141562800(g_BSShaderManager_Free_ptr, renderPass, &this->vertexShaders, &this->pixelShaders);
+    BSShaderPackageManager_LoadShadersFromStream(g_BSShaderManager_Free_ptr, renderPass, &this->vertexShaders, &this->pixelShaders);
     return 1;
 }

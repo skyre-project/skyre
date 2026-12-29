@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1411471f0_a1) == 0x58, "Struct_1411471f0_a1 layout")
 }
 
 extern "C" char DAT_141a98fc0[];
-extern "C" void sub_14113bf30(void* a, void* b, void* c);
+extern "C" void hkAabbTreeQueryUtils_queryAabb(void* a, void* b, void* c);  // 14113bf30
 
 namespace {
 struct TriPack {
@@ -42,6 +42,6 @@ extern "C" unsigned char sub_1411471f0(Struct_1411471f0_a1* self /* src: GUESS (
     pk.res = 0;
     pk.r = a3;
     void* container = (*(void* (**)(void*, void*))(*(char**)a2 + 0x18))(a2, containerBuffer);
-    sub_14113bf30(&self->unk50, container, &pk);
+    hkAabbTreeQueryUtils_queryAabb(&self->unk50, container, &pk);
     return pk.res;
 }

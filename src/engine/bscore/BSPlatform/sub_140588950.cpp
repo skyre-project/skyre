@@ -1,4 +1,4 @@
-// name: BSPlatform_GetPathOrDefault  // src: GUESS (confidence: low) (picks self+0x18 string or global default, copies to out, then calls sub_14125ad10)
+// name: GetContentIdPath  // src: GUESS (confidence: medium) (copies the second text of a ContentId, the one with the folder, into the string and destroys the by-value id)
 // Selects the string at self+0x18 (or the default), assigns it to out, then tail-calls sub_14125ad10(self).
 #include <windows.h>
 #include "global_names.h"  // global names

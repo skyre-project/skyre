@@ -21,7 +21,7 @@ extern "C" void std_string_assign_0d1b0(void* str, const char* p, unsigned long 
 extern "C" void std_string_append_3a310(void* str, unsigned long long n, int ch);  // 14013a310: string append n x ch
 extern "C" void BSPlatform_ContentId_ContentId_FromPath(void* obj, const char* name);  // 14125ac30: lookup key ctor
 extern "C" void BSPlatform_ContentId_dtor(void* obj);  // 14125ad10: lookup key dtor
-extern "C" char* sub_1405869a0(void* obj);  // find record
+extern "C" char* FindMarketplaceContent(void* obj);  // 1405869a0: find record
 extern "C" void std_shared_ptr_assign_8eec0(void* out, void* sp);  // 14058eec0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" __declspec(dllimport) int __cdecl isalpha(int c);
@@ -94,7 +94,7 @@ extern "C" void** sub_1405889f0(void** a1, const char* a2) {
     }
     char key[48];
     BSPlatform_ContentId_ContentId_FromPath(key, str.cap >= 0x10 ? str.ptr : str.buf);
-    MarketplaceContent* rec = (MarketplaceContent*)sub_1405869a0(key);
+    MarketplaceContent* rec = (MarketplaceContent*)FindMarketplaceContent(key);
     if (rec) {
         unsigned char t = dot[1];
         if (isalpha(t)) {

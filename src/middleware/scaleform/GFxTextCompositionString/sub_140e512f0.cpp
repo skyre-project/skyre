@@ -5,8 +5,8 @@
 #include "types/GFxTextEditorKit.h"
 
 extern "C" void* Scaleform_Render_Text_DocView_CreateHighlighterManager(void* p);  // 140e48c80: GetOrCreateLoadedObject
-extern "C" BSScaleformMovieLoadRecord* sub_140e76f30(void* p, unsigned int v);  // FindSortedRecordByKey
-extern "C" void sub_140e503d0(void* p);
+extern "C" BSScaleformMovieLoadRecord* Scaleform_Render_Text_Highlighter_GetHighlighterPtr(void* p, unsigned int v);  // 140e76f30: FindSortedRecordByKey
+extern "C" void GFxTextDocView_InvalidateHighlighter(void* p);  // 140e503d0
 
 extern "C" unsigned long long sub_140e512f0(GFxTextCompositionString* self /* src: GUESS (high) */) {
     // byte-wide flag accesses at 0x78 / 0xF8 are kept as char stores to match the emitted code
@@ -18,10 +18,10 @@ extern "C" unsigned long long sub_140e512f0(GFxTextCompositionString* self /* sr
     if (self->HighlightIdsUsed) {
         unsigned int* keys = (unsigned int*)&self->unkD0;  // src: GUESS (low)
         do {
-            BSScaleformMovieLoadRecord* entry = sub_140e76f30((void*)entryBase, *keys);  // src: GUESS (medium)
+            BSScaleformMovieLoadRecord* entry = Scaleform_Render_Text_Highlighter_GetHighlighterPtr((void*)entryBase, *keys);  // src: GUESS (medium)
             entry->movieHandle = 0;
             entry->movieName = 0;
-            sub_140e503d0(*(void**)&self->pEditorKit->pDocView);
+            GFxTextDocView_InvalidateHighlighter(*(void**)&self->pEditorKit->pDocView);
             result = (unsigned char)self->HighlightIdsUsed;
             ++keys;
             ++i;

@@ -1,4 +1,4 @@
-// name: BaseExtraList::RemoveExtraByTypeIndex  // src: GUESS (confidence: low) (tail-calls RemoveExtraByType with byte index+0x16, called from RemoveItem)
+// name: ExtraDataList::RemoveWorn  // src: GUESS (confidence: high) (removes extra type 0x16 or 0x17, ExtraWorn or ExtraWornLeft, by the left flag; callers unequip)
 // Tail-calls BaseExtraList::RemoveExtraByType (sub_14017f8b0) with the byte index offset by 0x16; the float result passes through in xmm0.
 #include "types/BaseExtraList.h"
 extern "C" float BaseExtraList_RemoveExtraByType(BaseExtraList* a1, unsigned a2);  // 14017f8b0

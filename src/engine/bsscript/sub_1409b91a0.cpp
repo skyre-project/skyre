@@ -35,7 +35,7 @@ struct Struct_1409b91a0_next {
 };
 static_assert(sizeof(Struct_1409b91a0_next) == 0x28, "Struct_1409b91a0_next layout");
 }
-extern "C" void sub_140630200(void* self);
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 struct BSStringPool__Entry;
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -72,13 +72,13 @@ extern "C" bool sub_1409b91a0(clib::BSTScatterTable* table /* src: GUESS (medium
                 node->unk20 = 0;
                 BSFixedString_Release(&node->unk18);
                 BSFixedString_Release(&node->unk10);
-                sub_140630200(node->unk08);
+                BSScript_BoundScript_DecRef(node->unk08);
             } else {
                 // pull the following node's contents into this slot so the bucket head stays in place
                 node->unk20 = 0;
                 BSFixedString_Release(&node->unk18);
                 BSFixedString_Release(&node->unk10);
-                sub_140630200(node->unk08);
+                BSScript_BoundScript_DecRef(node->unk08);
                 if (next) {
                     node->unk00 = next->unk00;
                     *(unsigned long long*)&node->unk08 = next->unk08;

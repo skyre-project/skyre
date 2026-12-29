@@ -10,7 +10,7 @@ struct MemoryManager;
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
-extern "C" void __cdecl sub_14017b050(void* p);
+extern "C" void __cdecl NiPointer_ctor_7b050(void* p);  // 14017b050
 extern "C" void ReleaseRefCountedPtr_473f0(void* p);  // 1401473f0
 
 extern "C" int DAT_14369ac98;
@@ -34,6 +34,6 @@ extern "C" unsigned long long* sub_141536790(unsigned int count /* src: GUESS (m
     // count prefix stored before the elements
     *block = countWide;
     unsigned long long* elements = block + 1;  // src: GUESS (medium)
-    EHVectorConstructorIterator(block + 1, 8, countWide, (void(__cdecl*)(void*))sub_14017b050, (void(__cdecl*)(void*))ReleaseRefCountedPtr_473f0);
+    EHVectorConstructorIterator(block + 1, 8, countWide, (void(__cdecl*)(void*))NiPointer_ctor_7b050, (void(__cdecl*)(void*))ReleaseRefCountedPtr_473f0);
     return elements;  // src: GUESS (low)
 }

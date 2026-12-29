@@ -101,7 +101,7 @@ extern "C" void GArrayDataBase_int_Reserve(Struct_140d68840_pairs* array, Struct
 extern "C" void GArrayDataBase_Reserve_6d440(gfx::Value*** array, gfx::Value*** heapOwner, size_t capacity);  // 140d6d440: GArray<GASValue*>::Reserve
 extern "C" void GArrayData_Resize_6d620(gfx::Value*** array, size_t size);  // 140d6d620: GArray<GASValue*>::Resize
 extern "C" void GASArraySortOnFunctor_ctor(Functor* self, void* arrayInterface, const Names* names, const Ints* options, void* environment, void* log);  // 140d6aeb0: constructor
-extern "C" Functor* sub_140d6adf0(Functor* self, const Functor* other);  // copy constructor
+extern "C" Functor* GASArraySortFunctor_ctor_6adf0(Functor* self, const Functor* other);  // 140d6adf0: copy constructor
 extern "C" void GArray_GASArraySortFunctor_dtor(void* fields);  // 140d6b060: destructor of the functor's fields
 extern "C" int GASArraySortOnFunctor_Compare(const Functor* self, const gfx::Value* left, const gfx::Value* right);  // 140d6b8e0: compares; 0: equal
 extern "C" void G_QuickSortSlicedSafe(Struct_140d68840_view* view, size_t first, size_t last, Functor* less);  // 140d6a6a0: quick sort; destroys `less'
@@ -210,9 +210,9 @@ __forceinline void SortElements(const gfx::FunctionCall* call, Array* self, Arra
         Struct_140d68840_view view = {sorted->elements, (unsigned)sorted->size};  // src: GUESS (high)
         const unsigned count = (unsigned)sorted->size;  // src: GUESS (high)
         Functor copy;  // src: GUESS (high)
-        Functor* const first = sub_140d6adf0(&copy, functor);  // src: GUESS (high)
+        Functor* const first = GASArraySortFunctor_ctor_6adf0(&copy, functor);  // src: GUESS (high)
         Functor less;  // src: GUESS (high)
-        G_QuickSortSlicedSafe(&view, 0, count, sub_140d6adf0(&less, first));
+        G_QuickSortSlicedSafe(&view, 0, count, GASArraySortFunctor_ctor_6adf0(&less, first));
         GArray_GASArraySortFunctor_dtor(first->fields);
     }
     if ((flags & kUniqueSort) && (int)sorted->size > 1) {

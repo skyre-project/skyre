@@ -101,7 +101,7 @@ extern "C" void* sub_140236a60(Struct_140236a60_self* self /* src: GUESS (medium
     TagScope scope(tagSlot, 0x62);  // src: GUESS (medium)
 
     ownerRef = (TESObjectREFR*)self->unk08;
-    container = ownerRef ? ownerRef->GetCalcLevel() : 0;
+    container = ownerRef ? ownerRef->GetContainer() : 0;
     count = container->numContainerObjects;
     entries = (char**)container->containerObjects;
     index = 0;
@@ -146,7 +146,7 @@ L24:
                     found = (TESBoundObject*)listItem->unk00;
                     if (found->formType == 0x1f && found && listItem->unk10) {
                         ownerRef = (TESObjectREFR*)self->unk08;
-                        ownerContainer = ownerRef ? (InventoryChanges*)ownerRef->GetCalcLevel() : 0;
+                        ownerContainer = ownerRef ? (InventoryChanges*)ownerRef->GetContainer() : 0;
                         if (!TESContainer_HasItem(ownerContainer, found))  // src: GUESS (low)
                             break;
                     }

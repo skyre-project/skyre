@@ -38,7 +38,7 @@ struct Struct_141480fc0_self {
 static_assert(sizeof(Struct_141480fc0_self) == 0x1B0, "Struct_141480fc0_self layout");
 }
 
-extern "C" void** sub_141390450(void** self);
+extern "C" void** bnet_Subscription_ctor(void** self);  // 141390450
 extern "C" void* bnet_StepsOperation_ctor(void* a1);  // 1413a4710
 
 extern "C" char vtbl_141b20ca8[];
@@ -57,7 +57,7 @@ extern "C" void* sub_141480fc0(
     void* a9) {
     Struct_141480fc0_self* self = (Struct_141480fc0_self*)a1;
     bnet_StepsOperation_ctor(self);
-    sub_141390450(&self->unk120);
+    bnet_Subscription_ctor(&self->unk120);
 
     self->unk00 = vtbl_141b20ca8;
     self->unk18 = vtbl_141b20cf8;

@@ -266,7 +266,7 @@ extern "C" void bhkRigidBody_AddLinkedObject(char* self, bhkConstraint* obj);  /
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
 extern "C" void bhkRigidBody_ApplyScale(char* self, float scale);  // 1410565d0
-extern "C" void sub_141047be0(bhkSerializable* self, char* clone, char* ctx);
+extern "C" void bhkWorldObject_CopyMembers(bhkSerializable* self, char* clone, char* ctx);  // 141047be0
 extern "C" const float DAT_141b5be28;
 // module TLS +0x768
 namespace {
@@ -288,8 +288,8 @@ extern "C" void bhkWorldObject_GetCollisionFilterInfo(bhkRefObject* a1, char* a2
 extern "C" int hkpRigidBody_getCinfo(char* a1, char* a2);  // 140b4cbd0
 extern "C" hkpMotion* hkpRigidBody_getStoredDynamicMotion(void* a1);  // 140b4d460
 extern "C" float bhkRigidBody_GetInverseMass(char* a1);  // 140b4f4b0
-extern "C" float sub_14105ca70(bhkRefObject* a1);
-extern "C" float sub_14105ca20(bhkRefObject* a1);
+extern "C" float bhkRigidBody_GethkMaxLinearVelocity(bhkRefObject* a1);  // 14105ca70
+extern "C" float bhkRigidBody_GetMaxAngularVelocity(bhkRefObject* a1);  // 14105ca20
 namespace {
 struct TagScope_141057090 {
     unsigned old;
@@ -428,7 +428,7 @@ NiObject* bhkRigidBody::CreateClone(void* ctx__p /* src: GUESS (medium) (NiCloni
     if (ctx->scale.x != unitScale)
         bhkRigidBody_ApplyScale((char*)data, ctx->scale.x);
     data->unk40 = ((Struct_141056e80_referencedObject*)this->referencedObject)->unk2B0;
-    sub_141047be0(this, (char*)clone, (char*)ctx);
+    bhkWorldObject_CopyMembers(this, (char*)clone, (char*)ctx);
     clone->unk20 =
         (*(unsigned short*)&this->world | clone->unk20) & 0xfc07;
 
@@ -497,8 +497,8 @@ long long bhkRigidBody::CreateCinfo(bool* wasNull /* src: GUESS (high) */) {
                 Struct_141057090_refObjThird* refObjThird = (Struct_141057090_refObjThird*)this->referencedObject;  // src: GUESS (medium)
                 char* refBase = refObjThird ? (char*)&refObjThird->unk20 : nullptr;  // src: GUESS (low)
                 if (refBase) {
-                    state->scaleX = sub_14105ca70(this);
-                    state->scaleY = sub_14105ca20(this);
+                    state->scaleX = bhkRigidBody_GethkMaxLinearVelocity(this);
+                    state->scaleY = bhkRigidBody_GetMaxAngularVelocity(this);
                 }
             }
         }

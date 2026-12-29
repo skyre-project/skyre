@@ -1,4 +1,4 @@
-// name: FindNamedEntry  // src: GUESS (confidence: low) (std::map<string,T*> lower_bound over a global head keyed by a C string from obj+0x18; returns node v)
+// name: FindMarketplaceContent  // src: GUESS (confidence: high) (looks the ContentId's path text up in the global map and returns the MarketplaceContent or null)
 // sub_1405869a0 -- std::map<std::string, T*>::find(key) over the global map head DAT_143210e88, key built from
 // the pooled C string at obj+0x18 (null => DAT_141b58020 ""): temp std::string via sub_14010d1b0(assign),
 // MSVC RB-tree lower_bound with std::less<string> (memcmp of min length, then length), then equality check,

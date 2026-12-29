@@ -4,8 +4,8 @@
 
 using Item = bnet::Item<0x380>;
 
-extern "C" void sub_14126ef60(Item* item);  // ~Item
+extern "C" void bnet_Catalog_Price_dtor_6ef60(Item* item);  // 14126ef60: ~Item
 
 extern "C" void sub_141273ee0(bnet::Vector<Item>* self) {
-    bnet::DestroyVector(self, sub_14126ef60);
+    bnet::DestroyVector(self, bnet_Catalog_Price_dtor_6ef60);
 }

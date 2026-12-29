@@ -1,4 +1,4 @@
-// name: AppendVertexStreams  // src: GUESS (confidence: low) (writes three 16-byte vectors to parallel buffers at a shared index, then increments that index)
+// name: AddSimplexPoint  // src: GUESS (confidence: medium) (appends a support point's difference and both shape points to the simplex and raises its count)
 // sub_141167a60: append 3 x __m128 streams into parallel buffers at index [this + 0x88]
 #include "types/Struct_141167a60.h"
 #include <intrin.h>

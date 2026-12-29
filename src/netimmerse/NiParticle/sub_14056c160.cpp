@@ -9,7 +9,7 @@ extern "C" float DAT_1420ced48[];  // initial search direction (3 floats)
 extern "C" char DAT_1417efb40[];  // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vtable
 extern "C" char DAT_1417e1408[];  // BSTArrayBase::IAllocatorFunctor vtable
 
-extern "C" void CombatUtilities_CalculateMovementAngle(float* out, void* shape, const float* dir);  // 1405691d0
+extern "C" void CombatUtilities_GetCapsuleSupportPoint(float* out, void* shape, const float* dir);  // 1405691d0
 extern "C" bool GJKDoSimplex(void* arr, float* dir);  // 1405695b0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSTArrayBase_ctor(void* cnt);  // 140ce0970
@@ -51,11 +51,11 @@ extern "C" bool sub_14056c160(void* shapeA /* src: GUESS (medium) */, void* shap
     float dir[3];  // src: GUESS (medium) current search direction
     Functor fn;  // src: GUESS (medium) allocator functor for the scrap array
 
-    CombatUtilities_CalculateMovementAngle(supportA, shapeA, g_BSCubeMapCamera_SetFace_float);
+    CombatUtilities_GetCapsuleSupportPoint(supportA, shapeA, g_BSCubeMapCamera_SetFace_float);
     nd[0] = -g_BSCubeMapCamera_SetFace_float[0];
     nd[1] = -g_BSCubeMapCamera_SetFace_float[1];
     nd[2] = -g_BSCubeMapCamera_SetFace_float[2];
-    CombatUtilities_CalculateMovementAngle(supportB, shapeB, nd);
+    CombatUtilities_GetCapsuleSupportPoint(supportB, shapeB, nd);
     float diffZ = supportA[2] - supportB[2];  // src: GUESS (medium)
     float diffY = supportA[1] - supportB[1];  // src: GUESS (medium)
     fn.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -77,11 +77,11 @@ extern "C" bool sub_14056c160(void* shapeA /* src: GUESS (medium) */, void* shap
     while (iter < 0x14) {
         float newSupportA[3];  // src: GUESS (medium) support point of shapeA
         float newSupportB[3];  // src: GUESS (medium) support point of shapeB
-        CombatUtilities_CalculateMovementAngle(newSupportA, shapeA, dir);
+        CombatUtilities_GetCapsuleSupportPoint(newSupportA, shapeA, dir);
         nd[0] = -dirX;
         nd[1] = -dirY;
         nd[2] = -dirZ;
-        CombatUtilities_CalculateMovementAngle(newSupportB, shapeB, nd);
+        CombatUtilities_GetCapsuleSupportPoint(newSupportB, shapeB, nd);
         float ptZ = newSupportA[2] - newSupportB[2];  // src: GUESS (medium) new Minkowski point
         float ptY = newSupportA[1] - newSupportB[1];  // src: GUESS (medium)
         float ptX = newSupportA[0] - newSupportB[0];  // src: GUESS (medium)

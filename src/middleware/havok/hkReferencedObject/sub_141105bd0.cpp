@@ -17,7 +17,7 @@ struct Struct_141105bd0_a1 {
 static_assert(sizeof(Struct_141105bd0_a1) == 0x40, "Struct_141105bd0_a1 layout");
 }
 struct RefObj;
-extern "C" char* sub_141104fb0(char* self, void* key);
+extern "C" char* hkbBehaviorClient_getCharacterStateById(char* self, void* key);  // 141104fb0
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_clear(char* obj);  // 140aa6680
@@ -27,7 +27,7 @@ extern "C" void* hkOstream_write_char_const(char* self, const char*);  // 140aaf
 extern "C" void** DAT_14325a898;
 
 extern "C" void sub_141105bd0(Struct_141105bd0_a1* self /* src: GUESS (medium) */, Struct_141105570* command /* src: GUESS (medium) */) {
-    Struct_1411052b0* element = (Struct_1411052b0*)sub_141104fb0((char*)self, command->unk10);
+    Struct_1411052b0* element = (Struct_1411052b0*)hkbBehaviorClient_getCharacterStateById((char*)self, command->unk10);
     if (element) {
         char* unk18 = (char*)command->unk18;
         if (unk18)

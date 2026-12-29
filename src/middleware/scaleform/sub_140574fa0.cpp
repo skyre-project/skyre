@@ -69,7 +69,7 @@ extern "C" void ContentMenu_LogIn(void* a1, const char* a2, const char* a3);  //
 extern "C" void ContentMenu_OnLoginError(char* a1, unsigned a2);  // 1405727a0
 extern "C" long long ContentMenu_OnLoginStateAnswer(void* a1, unsigned a2);  // 140573bd0
 extern "C" void BNetLogin_Start(void* a1, void* a2);  // 14060f560
-extern "C" bool sub_140992430(unsigned a1);
+extern "C" bool IsLoginError(unsigned a1);  // 140992430
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
@@ -116,7 +116,7 @@ extern "C" void sub_140574fa0(Struct_140574fa0_a1* a1, SharedPtrArg a2) {
     Struct_140574fa0_v4* v4 = (Struct_140574fa0_v4*)a2.ptr;
     unsigned int err = v4->unk18;
     if (err != 0) {
-        bool ok = sub_140992430(err);
+        bool ok = IsLoginError(err);
         unsigned int err2 = ((Struct_140574fa0_ptr*)a2.ptr)->unk18;
         if (ok) {
             (*(void (**)(char*, unsigned int, unsigned int))a1->unk00)((char*)a1, err2, 0x6D);

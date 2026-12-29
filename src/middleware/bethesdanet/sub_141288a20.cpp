@@ -1,4 +1,4 @@
-// name: BSPlatform::ModDetails::ReleaseNote_Move  // src: GUESS (confidence: low) (move-constructor for a large record (SSO strings, fixed-string slots, vectors). a1 = destination (uninitialised), a2 = source (left in a moved-from state))
+// name: BSPlatform::CatalogItem::CatalogItem  // src: GUESS (confidence: medium) (moves the 0x150 record made from the library's catalog item: names, description, prices, fulfillments)
 // sub_141288a20: move-constructor for a large record (SSO strings, fixed-string slots, vectors).
 // a1 = destination (uninitialised), a2 = source (left in a moved-from state).
 #include <emmintrin.h>

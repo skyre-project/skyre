@@ -26,7 +26,7 @@ extern "C" int DAT_14369ac98;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" unsigned long long BSDynamicTriShape_LockDynamicDataForRead(void* p1);  // 140efd6b0
 extern "C" unsigned int BSDynamicTriShape_Unlock(void* self);  // 140efd710
-extern "C" void sub_141018b60(void* src, void* dst, int flag);
+extern "C" void BSGraphics_CopyVec4ArrayToVec3Array(void* src, void* dst, int flag);  // 141018b60
 
 namespace {
 struct RelGuard {
@@ -55,7 +55,7 @@ extern "C" long long sub_140602b80(volatile int** refHolder /* src: GUESS (mediu
             ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
             char* scratch = (char*)heap->Allocate(0xC * vertexCount, 8);  // src: GUESS (medium)
             Opaque_140602b80_dynData* dynData = (Opaque_140602b80_dynData*)BSDynamicTriShape_LockDynamicDataForRead(geom);  // src: GUESS (medium)
-            sub_141018b60(dynData, scratch, vertexCount);
+            BSGraphics_CopyVec4ArrayToVec3Array(dynData, scratch, vertexCount);
             for (unsigned i = 0; i < indexList->unk10; ++i) {
                 long long offset = 0x1CLL * i;  // src: GUESS (medium)
                 long long indexBase = indexList->unk00;  // src: GUESS (medium)

@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140fd4ce0_cur) == 0x18, "Struct_140fd4ce0_cur layout
 extern "C" unsigned int BSResource_AcquireEntryReference(BSResourceLoaderContext* a1, void* a2, void* a3, void* a4, void* a5);  // 140509070
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" bool BSResourceRefPtr_CompareExchange(void* self, void* newp, void* expected);  // 140fd5b20
-extern "C" void sub_140fd5c30(void* a1, long long a2, void* a3, void* a4);
+extern "C" void BSTextureDB_DBTraits_Create(void* a1, long long a2, void* a3, void* a4);  // 140fd5c30
 
 extern "C" unsigned sub_140fd4ce0(BSResourceLoaderContext* owner /* src: GUESS (low) */, Struct_140508860* holder /* src: GUESS (low) */, long long handle /* src: GUESS (low) */, BSResourceCacheSlot* outValue /* src: GUESS (low) */, int flags /* src: GUESS (medium) */) {
     unsigned result = 1;  // src: GUESS (high) (returned at end)
@@ -71,7 +71,7 @@ extern "C" unsigned sub_140fd4ce0(BSResourceLoaderContext* owner /* src: GUESS (
         scratch[0] = 0;
         if (!handle && ((BSResource__Stream*)acquired)->DoGetName(scratch))
             handle = scratch[0];
-        sub_140fd5c30(&acquired, handle, outValue, &holder->unk28);
+        BSTextureDB_DBTraits_Create(&acquired, handle, outValue, &holder->unk28);
         result = 0;
         BSFixedString_Release(scratch);
         last = (Struct_140fd4ce0_last*)acquired;

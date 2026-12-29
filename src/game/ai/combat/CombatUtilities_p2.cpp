@@ -128,7 +128,7 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(void*, void*, unsigned, int); 
 extern "C" char BSTArrayBase_InitialReserve(void*, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void AnimationSystemUtils_UtilsClipData_dtor(void*);  // 140547760
-extern "C" char sub_140547910(void*, void*, unsigned, void*);
+extern "C" char AnimationSystemUtils_GetClipInfoFromEvent_47910(void*, void*, unsigned, void*);  // 140547910
 extern "C" float AnimationSystemUtils_GetAnimationEndTime(void*);  // 140548290
 extern "C" extern "C" long long AnimationSystemUtils_GetAnimationDataAtTime(void*, float, float*, void*);  // 140547cf0
 extern "C" extern char vtbl_1417efb40[];

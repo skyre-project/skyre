@@ -11,7 +11,7 @@ struct Struct_140227e60_node {
 };
 static_assert(sizeof(Struct_140227e60_node) == 0x10, "Struct_140227e60_node layout");
 }
-extern "C" void* ExtraDataList_GetSeedIndex(void* self);  // 140164c20: TESObjectREFR::GetInventoryOwnerRef
+extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20: TESObjectREFR::GetInventoryOwnerRef
 extern "C" char DAT_141805930[];
 extern "C" PlayerCharacter* DAT_143230778;
 
@@ -25,7 +25,7 @@ extern "C" unsigned long long sub_140227e60() {
     PlayerCharacter* owner = g_pPlayer;  // src: GUESS (low)
     unsigned long long ret = (unsigned long long)owner;  // src: GUESS (low)
     if (owner && (&owner->extraList) != nullptr) {
-        ret = (unsigned long long)ExtraDataList_GetSeedIndex(&owner->extraList);  // src: GUESS (low)
+        ret = (unsigned long long)ExtraDataList_GetInventoryChanges(&owner->extraList);  // src: GUESS (low)
         listHead = (void**)ret;
     }
     Struct_140227e60_node* node = (Struct_140227e60_node*)(listHead ? (void**)*listHead : (void**)0);  // src: GUESS (medium)

@@ -133,7 +133,7 @@ extern "C" bool sub_140596ba0(unsigned int command, Struct_140591080_arguments* 
 extern "C" bool sub_14059b9c0(unsigned int command, Struct_140591080_arguments* arguments);
 extern "C" bool sub_140585fb0(unsigned int command, Struct_140591080_arguments* arguments);
 extern "C" bool sub_140582850(unsigned int command, Struct_140591080_arguments* arguments);
-extern "C" Struct_140591080_item* sub_140594780(Struct_140591080_item* item, Struct_140591080_arguments* arguments);
+extern "C" Struct_140591080_item* MarketplaceDataProducer_GetCommandItem(Struct_140591080_item* item, Struct_140591080_arguments* arguments);  // 140594780
 extern "C" void MarketplaceContentCollection_EnumerateContentNames(Opaque_140591080_producer* self);  // 1405947e0
 extern "C" void sub_140594b60(Opaque_140591080_producer* self, Struct_140591080_item* item);  // takes the item (by value)
 extern "C" void sub_140594ef0(Opaque_140591080_producer* self, Struct_140591080_item* item);  // takes the item (by value)
@@ -145,13 +145,13 @@ extern "C" bool sub_1412566f0(BethesdaPlatform* platform, void** handle);
 extern "C" bool sub_141256710(BethesdaPlatform* platform, const char* name, void** handle);
 extern "C" void BSFixedString_Release(void** handle);  // 140eb1100: lets the handle go
 extern "C" void BSPlatform_NotifyUserContentEvent(unsigned int what, BSTArray<Struct_140591080_content>* contents, unsigned int id, bool unk4);  // 140587640: the content the game has
-extern "C" void sub_1406043d0(BSTArray<Struct_140591080_key>* keys);
+extern "C" void GetCreationClubContentIds(BSTArray<Struct_140591080_key>* keys);  // 1406043d0
 extern "C" void BSPlatform_ContentId_dtor(Struct_140591080_key* key);  // 14125ad10: ~key
-extern "C" long long sub_1405f4d20(bethesda::Requester* self, unsigned int requestId, unsigned int state, const void* argument,
+extern "C" long long BNETRequester_StartRequestWithArgument(bethesda::Requester* self, unsigned int requestId, unsigned int state, const void* argument,
                                    const bethesda::PlatformRequest* request);
 extern "C" long long BNETRequester_StartRequest_f50c0(bethesda::Requester* self, unsigned int requestId, const bethesda::PlatformRequest* request, unsigned int state);  // 1405f50c0
-extern "C" long long sub_1405f5190(bethesda::Requester* self, unsigned int requestId, const void* what, const void* context);
-extern "C" long long sub_1405f5270(bethesda::Requester* self, unsigned int requestId, const void* what, unsigned int state);
+extern "C" long long BNETRequester_SearchContentList(bethesda::Requester* self, unsigned int requestId, const void* what, const void* context);  // 1405f5190
+extern "C" long long BNETRequester_RequestCuratedList(bethesda::Requester* self, unsigned int requestId, const void* what, unsigned int state);  // 1405f5270
 extern "C" long long BNETRequester_StartRequest_f5b70(bethesda::Requester* self, unsigned int requestId, const bethesda::PlatformRequest* request, unsigned int state);  // 1405f5b70
 // the requests: member functions of the Bethesda.net platform
 extern "C" long long BSPlatform_BSBethesdaPlatform_CallFirstProvider(BethesdaPlatform* platform, const void* argument, bethesda::Callback* callback);  // 141255fc0
@@ -181,7 +181,7 @@ __forceinline void DestroyContent(Struct_140591080_content* content) {
 template <class Function>
 __forceinline void RequestById(Struct_140591080_arguments* arguments, unsigned int requestId, Function function) {
     Struct_140591080_item item;  // src: GUESS (high)
-    sub_140594780(&item, arguments);
+    MarketplaceDataProducer_GetCommandItem(&item, arguments);
     const bethesda::PlatformRequest request = Request(function);  // src: GUESS (high)
     BNETRequester_StartRequest_f50c0(g_pRequester, requestId, &request, item.id);
     FreeBlockAndNull(&item.name);
@@ -192,10 +192,10 @@ template <class Find>
 __forceinline void RequestContent(Struct_140591080_arguments* arguments, Find find, unsigned int requestId, unsigned int what,
                                   bool unk4) {
     Struct_140591080_item item;  // src: GUESS (high)
-    sub_140594780(&item, arguments);
+    MarketplaceDataProducer_GetCommandItem(&item, arguments);
     void* handle = nullptr;  // src: GUESS (high)
     if (find(&item, &handle)) {
-        sub_1405f5270(g_pRequester, requestId, handle, item.id);
+        BNETRequester_RequestCuratedList(g_pRequester, requestId, handle, item.id);
     } else {
         Struct_140591080_list<Struct_140591080_content> contents;  // src: GUESS (high)
         BSPlatform_NotifyUserContentEvent(what, &contents, item.id, unk4);
@@ -208,7 +208,7 @@ __forceinline void RequestContent(Struct_140591080_arguments* arguments, Find fi
 // Searches with a sort of their own; a count in the arguments is the page size.
 __forceinline void SortedSearch(Struct_140591080_arguments* arguments, unsigned int requestId, int sort, int order, int unk18) {
     Struct_140591080_item item;  // src: GUESS (high)
-    sub_140594780(&item, arguments);
+    MarketplaceDataProducer_GetCommandItem(&item, arguments);
     const unsigned int count = item.count;  // src: GUESS (high)
     {
         Struct_140591080_search search;  // src: GUESS (high)
@@ -218,7 +218,7 @@ __forceinline void SortedSearch(Struct_140591080_arguments* arguments, unsigned 
             search.order = order;
         search.unk18 = unk18;
         const bethesda::PlatformRequest request = Request(BSPlatform_BSBethesdaPlatform_StartSearch_ForId);  // src: GUESS (high)
-        sub_1405f4d20(g_pRequester, requestId, requestId, &search, &request);
+        BNETRequester_StartRequestWithArgument(g_pRequester, requestId, requestId, &search, &request);
     }
     FreeBlockAndNull(&item.name);
 }
@@ -241,7 +241,7 @@ extern "C" bool sub_140591080(Opaque_140591080_producer* self /* src: GUESS (med
         const bool byAuthor = arguments->last - arguments->first > 1 && arguments->first[1].number == 1;  // src: GUESS (low)
         BSString_Set_0d710(byAuthor ? &search.author : &search.text, text, 0);
         const bethesda::PlatformRequest request = Request(BSPlatform_BSBethesdaPlatform_CallFirstProvider);  // src: GUESS (high)
-        sub_1405f4d20(g_pRequester, kSearchByText, kSearchByText, &search, &request);
+        BNETRequester_StartRequestWithArgument(g_pRequester, kSearchByText, kSearchByText, &search, &request);
         return true;
     }
     case 0x2D:
@@ -257,7 +257,7 @@ extern "C" bool sub_140591080(Opaque_140591080_producer* self /* src: GUESS (med
         return true;
     case 0x30: {
         Struct_140591080_item item;  // src: GUESS (high)
-        sub_140594780(&item, arguments);
+        MarketplaceDataProducer_GetCommandItem(&item, arguments);
         const bethesda::PlatformRequest first = Request(BSPlatform_BSBethesdaPlatform_SearchDefault);  // src: GUESS (high)
         BNETRequester_StartRequest_f50c0(g_pRequester, 3, &first, item.id);
         const bethesda::PlatformRequest second = Request(BSPlatform_BSBethesdaPlatform_SearchPlayerContent);  // src: GUESS (high)
@@ -267,16 +267,16 @@ extern "C" bool sub_140591080(Opaque_140591080_producer* self /* src: GUESS (med
     }
     case 0x31: {
         Struct_140591080_item item;  // src: GUESS (high)
-        sub_140594b60(self, sub_140594780(&item, arguments));
+        sub_140594b60(self, MarketplaceDataProducer_GetCommandItem(&item, arguments));
         return true;
     }
     case 0x32: {
         Struct_140591080_item item;  // src: GUESS (high)
-        sub_140594780(&item, arguments);
+        MarketplaceDataProducer_GetCommandItem(&item, arguments);
         {
             Struct_140591080_list<Struct_140591080_key> keys;  // src: GUESS (high)
-            sub_1406043d0(&keys);
-            sub_1405f5190(g_pRequester, 5, &keys, TextOf(item.name.text));
+            GetCreationClubContentIds(&keys);
+            BNETRequester_SearchContentList(g_pRequester, 5, &keys, TextOf(item.name.text));
             ClearArray<Struct_140591080_key>(&keys, BSPlatform_ContentId_dtor);
         }
         FreeBlockAndNull(&item.name);
@@ -290,7 +290,7 @@ extern "C" bool sub_140591080(Opaque_140591080_producer* self /* src: GUESS (med
         return true;
     case 0x35: {
         Struct_140591080_item item;  // src: GUESS (high)
-        sub_140594ef0(self, sub_140594780(&item, arguments));
+        sub_140594ef0(self, MarketplaceDataProducer_GetCommandItem(&item, arguments));
         return true;
     }
     case 0x36:
@@ -298,7 +298,7 @@ extern "C" bool sub_140591080(Opaque_140591080_producer* self /* src: GUESS (med
         return true;
     case 0x37: {
         Struct_140591080_item item;  // src: GUESS (high)
-        sub_140594780(&item, arguments);
+        MarketplaceDataProducer_GetCommandItem(&item, arguments);
         const bethesda::PlatformRequest first = Request(BSPlatform_BSBethesdaPlatform_QueryAuthoredContent_55540);  // src: GUESS (high)
         BNETRequester_StartRequest_f50c0(g_pRequester, 0xA, &first, item.id);
         const bethesda::PlatformRequest second = Request(BSPlatform_BSBethesdaPlatform_QueryAuthored);  // src: GUESS (high)

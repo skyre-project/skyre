@@ -1,4 +1,4 @@
-// name: TransferHolderPointer  // src: GUESS (confidence: low) (moves the +0x38 pointer from src to dst and clears src; self-referencing holder case calls vtbl[1] a)
+// name: std::_Func_class::_Reset_move  // src: GUESS (confidence: high) (Moves a std::function: embedded target through its move slot, heap target by pointer, then clears the source)
 // sub_1406075d0: move-transfer of the +0x38 holder pointer from a2 to a1 (self-ref case calls vtbl[1]/vtbl[0x20])
 
 namespace {

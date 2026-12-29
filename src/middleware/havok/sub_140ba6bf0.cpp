@@ -90,7 +90,7 @@ const signed char kBroadPhaseEntity = 1;
 extern "C" char vtbl_1419568f0[];  // hkpClosestCdPointCollector
 extern "C" __m128 DAT_1419ba670;  // the normal reported when nothing was hit
 extern "C" void* hkpSphereShape_ctor(void* self, float radius);  // 140b3a8f0: hkpSphereShape::hkpSphereShape
-extern "C" void* sub_140b3b520(void* boundingVolumeData);  // hkpCollidable::BoundingVolumeData::BoundingVolumeData
+extern "C" void* hkpCollidable_BoundingVolumeData_ctor(void* boundingVolumeData);  // 140b3b520: hkpCollidable::BoundingVolumeData::BoundingVolumeData
 extern "C" void hkpWorld_LinearCast(void* world, const Struct_140ba6bf0_collidable* collidable, const Struct_140ba6bf0_castInput* input,
                                     Struct_140ba6bf0_collector* castCollector, void* startCollector);  // hkpWorld::linearCast
 extern "C" void hkReferencedObject_RemoveReference(void* object);  // 140aa2770: hkReferencedObject::removeReference
@@ -117,7 +117,7 @@ extern "C" int sub_140ba6bf0(void* world /* src: GUESS (high) */, const __m128* 
     collidable.broadPhaseHandle.type = 0;
     collidable.broadPhaseHandle.objectQualityType = 0xFF;
     collidable.broadPhaseHandle.collisionFilterInfo = 0;
-    sub_140b3b520(collidable.boundingVolumeData);
+    hkpCollidable_BoundingVolumeData_ctor(collidable.boundingVolumeData);
     collidable.allowedPenetrationDepth = -1.0f;
     collidable.broadPhaseHandle.ownerOffset = (char*)&collidable - (char*)&collidable.broadPhaseHandle;
 

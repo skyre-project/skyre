@@ -10,7 +10,7 @@
 struct PlayerCharacter;
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" long long sub_140741580(PlayerCharacter* a1);
+extern "C" long long PlayerCharacter_InterruptSleep(PlayerCharacter* a1);  // 140741580
 
 extern "C" PlayerCharacter* DAT_143230778;
 
@@ -25,11 +25,11 @@ extern "C" bool sub_140359a50(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
         int value = val;  // src: GUESS (medium) (copy of parsed value)
         if (value < 0) {
             val = 0;
-            sub_140741580(state);
+            PlayerCharacter_InterruptSleep(state);
             return true;
         }
         if (value == 0) {
-            sub_140741580(state);
+            PlayerCharacter_InterruptSleep(state);
             return true;
         }
         state->Sleep_140741370(value);

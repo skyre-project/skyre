@@ -1,4 +1,4 @@
-// name: BSVisit::TraverseScenegraphNPCollision<<lambda_10e7051753dd422ef460698c15e9bac6> >  // src: FO4_PDB (??$TraverseScenegraphNPCollision@V<lambda_10e7051753dd422ef460698c15e9bac6>@@@BSVisit@@YA?AW4BSVisitControl@0@PEAVNiAVObject@@AEBV<lambda_10e7051753dd422ef460698c15e9bac6>@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 10.0, 4.2 above the next one)
+// name: ForceNoSyncRecursive  // src: GUESS (confidence: medium) (calls bhkNiCollisionObject ForceNoSync for the collision object of each node below the given one)
 // sub_14024c340 -- recursive search: when p1[8] holds an object whose vtbl[2] chain contains &DAT_143337690,
 // call sub_14106b580 on it; then walk p1's children (vtbl[3] node, arr +0x118, count u16 +0x122) recursively,
 // returning the first non-trivial result.

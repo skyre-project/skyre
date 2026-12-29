@@ -1,4 +1,4 @@
-// name: BSSimpleList<BGSCameraShot *>::~BSSimpleList<BGSCameraShot *>  // src: FO4_PDB (??1?$BSSimpleList@PEAVBGSCameraShot@@@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 12.1, 12.1 above the next one)
+// name: BSSimpleList<BGSCameraShot *>::~BSSimpleList  // src: GUESS (confidence: medium) (deletes all following nodes and clears the item; destroys the shot list nodes of BGSCameraPath)
 // Recursive linked-list teardown: frees each node's child list, releases nodes via sub_1415a743c(ptr,16), clears head.
 #include <stdint.h>
 struct Opaque_140317b50_lastLink;

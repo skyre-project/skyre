@@ -1,4 +1,4 @@
-// name: BSPlatform_InitFromTempBuffer  // src: GUESS (confidence: low) (base init, Rec copy-ctor into +0x28, temp buffer from count, copy into self, returns self)
+// name: MakeContentIdWithVersion  // src: GUESS (confidence: medium) (builds a 0x40-byte pair: a ContentId from a content number and the copied version; fills the static content tables)
 // sub_140603bf0: init a1 from a temp (sub_14125b4f0), copy into a1 via sub_14058ef50, finish with sub_140ce7b10, return a1.
 #include <windows.h>
 #include "skd_ints.h"

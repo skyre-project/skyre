@@ -63,8 +63,8 @@ static_assert(sizeof(Struct_141611c60_str) == 0x38, "Struct_141611c60_str layout
 // Opaque_1415c1cc0_extraArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415c1cc0_extraArg;
 extern "C" void std_String_base_Xran(void);  // 140114ab0
-extern "C" void sub_1415c1c10(unsigned code);
-extern "C" void sub_1415c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
+extern "C" void SendMarketplaceEvent(unsigned code);  // 1415c1c10
+extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
 extern "C" void* crt_memmove(void* dst, const void* src, unsigned long long n);  // 1415a97f2
 extern "C" int UI_textField_CursorX(void* p);  // 141610fb0
 extern "C" int TextEdit_HandleCharInput(void* p, unsigned char c);  // 141610ca0
@@ -74,7 +74,7 @@ extern "C" char DAT_141b58f80[];
 extern "C" float DAT_141b5c01c;
 extern "C" float DAT_141b5c05c;
 extern "C" char DAT_141b5c5d0[];
-extern "C" unsigned long long sub_1415ee420(const void** a1, int a2, long long a3, char a4);
+extern "C" unsigned long long UIPageManager_NavigateToPage_ee420(const void** a1, int a2, long long a3, char a4);  // 1415ee420
 extern "C" void sub_141621e10(void* self);
 extern "C" void sub_141621f20(void* self);
 extern "C" char vtbl_141b5ba50[];
@@ -105,11 +105,11 @@ static_assert(sizeof(Struct_141611410_v14) == 0x80, "Struct_141611410_v14 layout
 }
 typedef uint64_t u64;
 typedef uint32_t ColorBytes;
-extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);
-extern "C" unsigned long long* std_string_append_14530(void* self, const char* ptr, unsigned long long count);
-extern "C" unsigned long long* StringInternMap_GetOrInsert(const char* s);
+extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
+extern "C" unsigned long long* std_string_append_14530(void* self, const char* ptr, unsigned long long count);  // 140114530
+extern "C" unsigned long long* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
 extern "C" float* sub_1415d2c20(void* a1, void* a2, void* a3, float a4);
-extern "C" float* sub_1415d2de0(void* a1, void* a2, void* a3, long long a4, int a5, unsigned int a6);
+extern "C" float* DrawMenuText(void* a1, void* a2, void* a3, long long a4, int a5, unsigned int a6);  // 1415d2de0
 extern "C" void sub_141610900(char* a1, ColorBytes a2);
 extern "C" __m128 DAT_141b5c610;
 extern "C" __m128 DAT_141b5c5b0;
@@ -195,12 +195,12 @@ long long SearchPage::Update(float deltaTime /* src: GUESS (medium) */) {
     if (pendingKey != (char)0xFF) {
         char* text = (char*)&this->unk68;  // src: GUESS (medium) text buffer inline at 0x68
         if (!TextEdit_HandleCharInput(text, pendingKey)) {
-            sub_1415c1c10(0x17);
+            SendMarketplaceEvent(0x17);
             this->unk98 = 0;
             this->unk78 = nullptr;
             if (this->unk80 >= 0x10) text = *(char**)text;
             *text = 0;
-            sub_1415c1cc0(3, str_UIMenuCancel, 0, 0);
+            SendMarketplaceEvent_c1cc0(3, str_UIMenuCancel, 0, 0);
         }
     }
     float scrollBase = this->unk88;  // src: GUESS (medium)
@@ -259,7 +259,7 @@ void SearchPage::ProcessPendingInput(Struct_141611c60* state /* src: GUESS (medi
     bool cancelPressed = state->unk178;  // src: GUESS (medium)
     state->unk178 = false;
     if (cancelPressed) {
-        sub_1415c1c10(0x17u);
+        SendMarketplaceEvent(0x17u);
         Struct_141611c60_str* str = (Struct_141611c60_str*)&this->unk68;  // src: GUESS (medium)
         str->unk30 = 0;
         uint64_t cap = str->unk18;  // src: GUESS (medium)
@@ -268,14 +268,14 @@ void SearchPage::ProcessPendingInput(Struct_141611c60* state /* src: GUESS (medi
             str = (Struct_141611c60_str*)str->unk00;
         *(char*)str = 0;
 
-        sub_1415c1cc0(3u, "UIMenuCancel", nullptr, nullptr);
+        SendMarketplaceEvent_c1cc0(3u, "UIMenuCancel", nullptr, nullptr);
 
         const void** itemList = (const void**)this->unk60;  // src: GUESS (medium)
         const int* begin = (const int*)itemList[0];  // src: GUESS (medium)
         const int* end = (const int*)itemList[1];  // src: GUESS (medium)
         intptr_t count = end - begin;  // src: GUESS (medium)
         int lastIndex = (count > 1) ? begin[count - 2] : 0;  // src: GUESS (low)
-        sub_1415ee420(itemList, lastIndex, 0, 1);
+        UIPageManager_NavigateToPage_ee420(itemList, lastIndex, 0, 1);
     }
 
     bool stepBackward = state->unk60;  // src: GUESS (low)
@@ -495,14 +495,14 @@ void SearchPage::Render() {
         noResultsRect[1] = baseRect[1] - offset;
         noResultsRect[3] = baseRect[3] - offset;
         u64* s_nores = StringInternMap_GetOrInsert("No results found");
-        sub_1415d2de0(labelBounds, noResultsRect, s_nores, 0, 0x46, 2);
+        DrawMenuText(labelBounds, noResultsRect, s_nores, 0, 0x46, 2);
     }
 
     if (self_->unkB0 == 1) {
         baseRect[1] = baseRect[1] + offset;
         baseRect[3] = baseRect[3] + offset;
         u64* s_searching = StringInternMap_GetOrInsert("Searching...");
-        sub_1415d2de0(labelBounds, baseRect, s_searching, 0, 0x46, 2);
+        DrawMenuText(labelBounds, baseRect, s_searching, 0, 0x46, 2);
     }
 
     void* resultsPanel = self_->unk58;

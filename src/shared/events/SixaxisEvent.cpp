@@ -46,9 +46,9 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_1419350d0[];
 
-// sub_1407b1380  name: AttackBlockHandler::AttackBlockHandler  // src: FO4_PDB (AttackBlockHandler::AttackBlockHandler, confidence: medium; stands at the same place in 1 paired function; 4 neighbours of the same source file paired; size 2.03; callees same 0, other 0)
+// sub_1407b1380  name: SixaxisEvent::SixaxisEvent  // src: GUESS (confidence: medium) (sets the vtable and the fields of a SixaxisEvent)
 // SixaxisEvent ctor: zero-init fields, vtable, and fill the 16-byte block at +0x80 via sub_140ef8a30.
-SixaxisEvent* SixaxisEvent::Construct_1407b1380() {
+SixaxisEvent* SixaxisEvent::ctor() {
     SKD_FN(1407b1380);
     try {
         __m128 zero = _mm_setzero_ps();  // src: GUESS (high)

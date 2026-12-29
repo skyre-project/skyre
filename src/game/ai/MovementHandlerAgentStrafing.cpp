@@ -18,7 +18,7 @@ struct Struct_14122cb80_self {
 extern "C" char DAT_141ac8a38[];
 extern "C" char DAT_141ac8aa8[];
 extern "C" float crt_fmodf(float a, float b);  // 1415a988e
-extern "C" unsigned char sub_14120eb60(void* a);
+extern "C" unsigned char MovementUtils_CanStrafe(void* a);  // 14120eb60
 extern "C" float DAT_141b5be6c;
 extern "C" float DAT_141b5be64;
 extern "C" float DAT_1417ed6b0;
@@ -27,7 +27,7 @@ extern "C" float DAT_1420d4920;
 extern "C" float DAT_1418121c8;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct MovementHandlerAgentStrafing;
-extern "C" MovementHandlerAgentStrafing* MovementHandlerAgentStrafing_dtor_2cce0(void* a1, char a2);
+extern "C" MovementHandlerAgentStrafing* MovementHandlerAgentStrafing_dtor_2cce0(void* a1, char a2);  // 14122cce0
 
 // sub_14122ca70  name: MovementHandlerAgentStrafing::MovementHandlerAgentStrafing  // src: LE_MAP (??0MovementHandlerAgentStrafing@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14122ca70: MovementHandlerAgentStrafing ctor; base ctor, then primary and +0x18 vtable pointers, returns this.
@@ -42,6 +42,7 @@ MovementHandlerAgentStrafing* MovementHandlerAgentStrafing::Construct() {
 
 // sub_14122cb80  name: MovementHandlerAgentStrafing::UpdateSmallDelta  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2 of IMovementHandlerAgent; 6 of 7 other functions with a known name in this slot have it; the LE vtable of the class too)
 // sub_14122cb80: zero a 10-float probe buffer, query via vtable+0x40, and wrap an angle delta (+/-PI) into v6[0x16] when it exceeds a threshold.
+// sub_14120eb60  name: MovementUtils::CanStrafe  // src: GUESS (confidence: high) (True when all four left and right speeds of the MaxSpeeds are above zero; strafing agent and controls ask it)
 void MovementHandlerAgentStrafing::UpdateSmallDelta(float** owner /* src: GUESS (medium) */) {
     SKD_FN(14122cb80);
     IMovementHandlerAgent* self /* src: GUESS (medium) */ = (IMovementHandlerAgent*)this;
@@ -57,7 +58,7 @@ void MovementHandlerAgentStrafing::UpdateSmallDelta(float** owner /* src: GUESS 
     probe[10] = 0.0f;
     // query through the object's vtable slot 0x40
     if (target->DoGetCurrentMaxSpeeds(probe)) {
-        if (!sub_14120eb60(probe)) {
+        if (!MovementUtils_CanStrafe(probe)) {
             float* data = *owner;  // src: GUESS (medium)
             if (data[0x13] > kFloat_5_copy2) {
                 float angle = data[0x12];  // src: GUESS (low)

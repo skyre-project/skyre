@@ -1,4 +1,4 @@
-// name: CombatTargetReservationUtilities::ClearReservation<BSScrapArray<CombatTargetArc> >  // src: FO4_PDB (??$ClearReservation@V?$BSScrapArray@VCombatTargetArc@@@@@CombatTargetReservationUtilities@@YAXAEAV?$BSScrapArray@VCombatTargetArc@@@@I@Z, best candidate within its source file (tools: small pool), confidence: low: score 12.4, 3.5 above the next one)
+// name: CombatTargetReservationUtilities::ClearReservation  // src: GUESS (confidence: high) (removes one arc by index from a target arc array and merges it into its neighbours)
 // sub_14085f090: wrap-angle ring update; stores {j,i,k,v18} per 0x18-byte element and fixes up neighbours via sub_1408618b0.
 // (draft had the first two lanes swapped relative to retail: lane0=j lane1=i.)
 #include "types/Struct_14085bcc0.h"

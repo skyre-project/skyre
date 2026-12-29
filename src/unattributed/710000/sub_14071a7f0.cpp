@@ -1,4 +1,4 @@
-// name: AppendRecord36  // src: GUESS (confidence: low) (grows a BSTArray via ReserveSlot, then writes a 36-byte record with position and flags)
+// name: BSPathingAvoidNodeArray::AddNode  // src: GUESS (confidence: medium) (Appends a 0x24-byte node with point, two sizes and type; caller fills the request's avoidNodeArray)
 // Append/grow a 36-byte record into a BSTArray via sub_140ce0a20, then fill fields.
 #include "types/_nested.h"
 #include <stdint.h>

@@ -59,13 +59,13 @@ struct Opaque_14091c1f0_block;
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* PlayerInfoUpdater_ctor(MenuItemEntry* mem, void* movie);  // 140966cc0
-extern "C" void* sub_140947110(void* mem, void* movie);
+extern "C" void* ItemCard_ctor(void* mem, void* movie);  // 140947110
 extern "C" long long GFxValue_ObjectInterface_Invoke(long long obj, long long ctx, long long, const char* name, long long arg, long long cnt, bool flag);  // 140cf6160
 struct GFxValue;
 extern "C" void GFxValue_ObjectInterface_SetElement(long long obj, long long ctx, int idx, void* out);  // 140cf8100
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, GFxValue* t, int* p) throw(...);  // 140cf6890
 extern "C" void RefCountImpl_AddRef(void* movie);  // 140cf31e0
-extern "C" void sub_1407b49d0(char* a, char* b);
+extern "C" void BSTEventSource_TESFurnitureEvent_RegisterSink(char* a, char* b);  // 1407b49d0
 extern "C" char DAT_1418ef390[];
 extern "C" char DAT_1419738b8[];
 extern "C" char DAT_141973900[];
@@ -142,8 +142,8 @@ extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: CO
 // Opaque_1409264c0_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409264c0_arg;
 struct VObj;
-extern "C" bool GFxValue_ObjectInterface_GetMember(void* ctx, void* obj, const void* key, void* out, bool flag);
-extern "C" bool GFxValue_ObjectInterface_SetMember(void* self, void* slot2, const void* key, void* out, char flag);
+extern "C" bool GFxValue_ObjectInterface_GetMember(void* ctx, void* obj, const void* key, void* out, bool flag);  // 140cf5a40
+extern "C" bool GFxValue_ObjectInterface_SetMember(void* self, void* slot2, const void* key, void* out, char flag);  // 140cf8350
 extern "C" char DAT_141973a30[];
 extern "C" char str_1418eecd4[];
 namespace {
@@ -168,20 +168,20 @@ static_assert(sizeof(Struct_1409283d0_entryPtr) == 0x48, "Struct_1409283d0_entry
 }
 struct Owner;
 struct GFxObj;
-extern "C" InventoryEntryData* InventoryEntryData_ctor(char* self, void* a, unsigned b);
-extern "C" void InventoryEntryData_dtor(Owner* self);
-extern "C" char* TESObjectREFR_GetInventoryChanges(char* a);
-extern "C" int BGSConstructibleObject_GetRequiredItems(BGSConstructibleObject* a1, char* a2);
-extern "C" void CraftingSubMenus_CraftingSubMenu_UpdateIngredients(CraftingSubMenus__CraftingSubMenu* a1, long long a2, long long* a3, char a4);
-extern "C" void InventoryMenu_PopulatePlayerStats(GFxObj* a1);
-extern "C" char* BSTArrayBase_ctor(char* a);
-extern "C" void BSTArrayBase_dtor_e0ca0();
-extern "C" char* BSTArrayHeapAllocator_ctor(char* a);
-extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);
-extern "C" void BSTArrayHeapAllocator_dtor();
-extern "C" char GFxValue_ObjectInterface_DeleteMember(char** a1, char* a2, const char* a3, bool a4);
-extern "C" bool GFxValue_ObjectInterface_HasMember(char** a1, char* a2, const char* a3, bool a4);
-extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);
+extern "C" InventoryEntryData* InventoryEntryData_ctor(char* self, void* a, unsigned b);  // 140227ef0
+extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
+extern "C" char* TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
+extern "C" int BGSConstructibleObject_GetRequiredItems(BGSConstructibleObject* a1, char* a2);  // 140917a90
+extern "C" void CraftingSubMenus_CraftingSubMenu_UpdateIngredients(CraftingSubMenus__CraftingSubMenu* a1, long long a2, long long* a3, char a4);  // 140927d50
+extern "C" void InventoryMenu_PopulatePlayerStats(GFxObj* a1);  // 140966d10
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
+extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
+extern "C" char GFxValue_ObjectInterface_DeleteMember(char** a1, char* a2, const char* a3, bool a4);  // 140cf4dd0
+extern "C" bool GFxValue_ObjectInterface_HasMember(char** a1, char* a2, const char* a3, bool a4);  // 140cf5ef0
+extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
 extern "C" long long DAT_1420af068;
 namespace {
 
@@ -312,7 +312,7 @@ CraftingSubMenus__CraftingSubMenu* CraftingSubMenus__CraftingSubMenu::CraftingSu
         Opaque_14091abb0_listMem* listMem = (Opaque_14091abb0_listMem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (low) (allocation of first helper)
         void* helperA = 0;  // src: GUESS (low) (helper object stored at +0x28)
         if (listMem)
-            helperA = sub_140947110(listMem, self + 0x18);  // src: GUESS (low)
+            helperA = ItemCard_ctor(listMem, self + 0x18);  // src: GUESS (low)
         *(void**)&this->itemCard = helperA;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -340,7 +340,7 @@ CraftingSubMenus__CraftingSubMenu* CraftingSubMenus__CraftingSubMenu::CraftingSu
             GFxValue_ObjectInterface_Invoke((long long)this->craftingMenu.objectInterface, this->craftingMenu.value, 0, str_UpdateButtonText, 0, 0, typeBits == 8);  // src: GUESS (low)
         ((Inventory3DManager*)g_pInventory3DManager)->Begin3D(1);
         Struct_14091abb0_singleton* singleton = (Struct_14091abb0_singleton*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (UI singleton, registered at +0x528)
-        sub_1407b49d0((char*)&singleton->unk528, self + 0x10);  // src: GUESS (low)
+        BSTEventSource_TESFurnitureEvent_RegisterSink((char*)&singleton->unk528, self + 0x10);  // src: GUESS (low)
         return (CraftingSubMenus__CraftingSubMenu*)self;  // src: GUESS (low)
     } catch (...) {
         throw;

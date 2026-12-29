@@ -1,4 +1,4 @@
-// name: QueueSlotItem  // src: GUESS (confidence: low) (spin-lock on two-slot pool, appends item to tail pointer at +0x10; name is a guess)
+// name: BSResource::EntryDB::QueueReleasedEntry  // src: GUESS (confidence: medium) (links an entry whose last reference went to the tail of one of two locked release lists)
 // sub_14019d710: same spin-lock slot push as sub_140509820.
 #include <intrin.h>
 

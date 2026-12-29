@@ -5,12 +5,12 @@
 #include "bs_string_raw.h"
 #include "types/ContentMenu.h"
 #include "global_names.h"  // global names
-extern "C" void* BSString_Append_497e0(void* string, const char* text);
+extern "C" void* BSString_Append_497e0(void* string, const char* text);  // 1401497e0
 extern "C" void sub_1405f3ce0(void* requester);
-extern "C" void sub_14060f790();
-extern "C" unsigned int GetShownMenuErrorCode(unsigned int error);
-extern "C" bool sub_140992430(int error);
-extern "C" const char* BSPlatform_BSBethesdaPlatform_GetBNetResultString(unsigned int error);
+extern "C" void BNetLogin_LogOut();  // 14060f790
+extern "C" unsigned int GetShownMenuErrorCode(unsigned int error);  // 140992350
+extern "C" bool IsLoginError(int error);  // 140992430
+extern "C" const char* BSPlatform_BSBethesdaPlatform_GetBNetResultString(unsigned int error);  // 1412580f0
 extern "C" void* DAT_1432049c0;
 // the requester of Bethesda.net
 namespace {
@@ -49,6 +49,6 @@ void ContentMenu::OnLoginFailed(unsigned int error /* src: GUESS (high) */, int 
     movie::Invoke(loginScreen, "ShowLoginScreen_AfterFailure", &shownError, 1);
     this->unkFD = 0;
     sub_1405f3ce0(g_pRequester);
-    if (!sub_140992430(error))
-        sub_14060f790();
+    if (!IsLoginError(error))
+        BNetLogin_LogOut();
 }

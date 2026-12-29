@@ -72,7 +72,7 @@ struct ScrapArray {
 extern "C" NavMeshSearchHide* NavMeshSearchHide_ctor(void* a1, void* a2, void* a3, void* a4);  // 1404ede20
 extern "C" void NavMeshSearchHide_dtor(void** a);  // 1404edeb0
 extern "C" bool NavMeshSearchHide_BuildNodePath(void* a1, void* a2, void* a3, void* a4);  // 1404eded0
-extern "C" unsigned sub_1404fae40(char* a1, float* a2, void* a3);
+extern "C" unsigned BSPathingSolution_AddVirtualPathingNode(char* a1, float* a2, void* a3);  // 1404fae40
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
@@ -267,11 +267,11 @@ bool PathBuilderHide::BuildHidePath(void* a1__p, void* a2__p) {
 
                 Struct_141204a20* out1 = (Struct_141204a20*)pathSolution->unk00;
                 Opaque_140502ce0_r1* startNavInfo = (Opaque_140502ce0_r1*)BSNavmesh_QNavmeshInfo(startNode.mesh);
-                sub_1404fae40((char*)out1, startPos, startNavInfo);
+                BSPathingSolution_AddVirtualPathingNode((char*)out1, startPos, startNavInfo);
 
                 Struct_141204a20* out2 = (Struct_141204a20*)pathSolution->unk00;
                 Opaque_140502ce0_r2* endNavInfo = (Opaque_140502ce0_r2*)BSNavmesh_QNavmeshInfo((char*)mesh);
-                sub_1404fae40((char*)out2, endPos, endNavInfo);
+                BSPathingSolution_AddVirtualPathingNode((char*)out2, endPos, endNavInfo);
 
                 BSPathingSolution_SetLoadedVirtualNodeIndices((char*)pathSolution->unk00, nullptr, (char*)1);
 

@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140fd8830_slot) == 0x8, "Struct_140fd8830_slot layou
 
 extern "C" unsigned int* BSResource_ConcurrentCache_GetOrCreate(void* a1, void* a2);  // 140fd4430
 extern "C" void ReleasePooledNodeRef(NiRefObject* node);  // 14024dc20
-extern "C" unsigned int sub_140fd5730(BSResourceLoaderContext* a1, void* a2, void* a3);
+extern "C" unsigned int BSResource_EntryDB_BSTextureDB_DBTraits_ClaimEntry(BSResourceLoaderContext* a1, void* a2, void* a3);  // 140fd5730
 extern "C" void BSTSmartPointer_Assign_d8aa0(void* node, void* a3);  // 140fd8aa0
 extern "C" void sub_140fd80b0(void* a1, void* node);
 extern "C" void BSResource_EntryDB_HandleLoads(void* a1);  // 140fd8120
@@ -43,7 +43,7 @@ extern "C" unsigned sub_140fd8830(Struct_140fd8830_self* self /* src: GUESS (med
     if (!node)
         return 1;
     int status;  // src: GUESS (medium)
-    unsigned result = sub_140fd5730((BSResourceLoaderContext*)self, node, &status);  // src: GUESS (medium)
+    unsigned result = BSResource_EntryDB_BSTextureDB_DBTraits_ClaimEntry((BSResourceLoaderContext*)self, node, &status);  // src: GUESS (medium)
     unsigned retCode = result;  // src: GUESS (medium)
     if (status == 1) {
         volatile signed __int32* oldRef = (volatile int*)node->unk28;  // src: GUESS (medium)

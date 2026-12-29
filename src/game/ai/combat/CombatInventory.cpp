@@ -271,7 +271,7 @@ struct Struct_140823cf0_self {
 static_assert(sizeof(Struct_140823cf0_self) == 0x180, "Struct_140823cf0_self layout");
 }
 extern "C" void BSTArray_NiPointer_dtor_2b480(void* obj /* src: GUESS (low) */);  // 14082b480
-extern "C" void sub_14082b560(void* obj /* src: GUESS (low) */);
+extern "C" void CombatInventoryItemDataMap_dtor(void* obj /* src: GUESS (low) */);  // 14082b560
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* obj /* src: GUESS (low) */);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* obj /* src: GUESS (low) */);  // 140ce0ca0
 extern "C" void CRT_EHVectorDestructorIterator(void* p /* src: GUESS (low) */, unsigned long long size /* src: GUESS (low) */, unsigned long long count /* src: GUESS (low) */, void* dtor /* src: GUESS (low) */);  // 1415a7e5c
@@ -351,7 +351,7 @@ struct ScrapArray;
 extern "C" char* sub_140227ed0(char* a);
 extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
 extern "C" void* TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
-extern "C" char sub_14023e820(InventoryChanges* a1, char* a2, void** a3, char a4);
+extern "C" char InventoryChanges_GetNextItem(InventoryChanges* a1, char* a2, void** a3, char a4);  // 14023e820
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" char* BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
 extern "C" bool TESRace_QCanUseMeleeWeapons(void* a1);  // 1403e8300
@@ -581,7 +581,7 @@ struct Struct_140825300_out {
 };
 static_assert(sizeof(Struct_140825300_out) == 0x10, "Struct_140825300_out layout");
 }
-extern "C" int sub_140825340(Struct_140825340* a1, BGSEquipSlot* a2, long long a3);
+extern "C" int CombatInventory_GetSlot(Struct_140825340* a1, BGSEquipSlot* a2, long long a3);
 extern "C" float CombatInventoryItem_GetMinEquipTime(void* a1);  // 14082ce60
 namespace {
 struct Item {
@@ -975,7 +975,7 @@ struct Struct_1408269a0_bucket {
 static_assert(sizeof(Struct_1408269a0_bucket) == 0x18, "Struct_1408269a0_bucket layout");
 }
 extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
-extern "C" int sub_14082a100(void* pp, void* elem);
+extern "C" int CompareCombatInventoryItems(void* pp, void* elem);  // 14082a100
 extern "C" char DAT_1417e16e8[];
 namespace {
 struct RefGuard_1408269a0 {
@@ -1031,7 +1031,7 @@ extern "C" void BGSEquipType_GetEquipSlotForForm(void*, TESForm*);  // 1401d7470
 extern "C" void* BGSEquipSlot_GetRightHandSlot();  // 14038fa40
 extern "C" void BGSEquipSlot_GetEitherHandSlot();  // 14038fa50
 extern "C" float CombatUtilities_CalculateItemMaxRange(Actor* a1, TESBoundObject* a2, TESForm* a3);  // 14086afe0
-extern "C" unsigned char sub_14068ac70(Actor* self, TESObjectWEAP* p, char f);
+extern "C" unsigned char Actor_CanUseWeapon(Actor* self, TESObjectWEAP* p, char f);  // 14068ac70
 extern "C" bool CombatInventory_CheckSlot(void* self, const BGSEquipSlot* p);  // 140825220
 namespace {
 struct RefRel {
@@ -1512,7 +1512,7 @@ void CombatInventory::Destruct_140823cf0() {
     BSTArray_NiPointer_dtor_2b480(&self->unk178);
     ((void (*)(void* obj /* src: GUESS (low) */))BSTArray_NiPointer_dtor_2b3e0)(&self->unk148);
     ((void (*)(void* obj /* src: GUESS (low) */))BSTArray_NiPointer_dtor_2b3e0)(&self->unk118);
-    sub_14082b560(&self->unkF0);
+    CombatInventoryItemDataMap_dtor(&self->unkF0);
     // BSTArray at +0xc8: free storage only when non-empty, then reset its count
     if (self->unkC8 != 0) {
         BSTArrayHeapAllocator_Deallocate(&self->unkC8);
@@ -1663,7 +1663,7 @@ void CombatInventory::Init() {
     TESObjectREFR* act = (TESObjectREFR*)actorLocal;
     InventoryChanges* container = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)act);
     if (container) {
-        while (sub_14023e820(container, (char*)&iter.o, (void**)&item, 0)) {
+        while (InventoryChanges_GetNextItem(container, (char*)&iter.o, (void**)&item, 0)) {
             Struct_1408272b0* cur = (Struct_1408272b0*)item;
             if (CombatInventory_AddItem_26ba0(self, cur->object)) {
                 CombatInventory_StoreItemData((char*)self, cur);
@@ -1949,7 +1949,7 @@ bool CombatInventory::CreateSlot(BGSEquipSlot* value /* src: GUESS (medium) */, 
     SKD_FN(140825300);
     Struct_140825340* ctx /* src: GUESS (low) */ = (Struct_140825340*)this;
     Struct_140825300_out* out /* src: GUESS (medium) */ = (Struct_140825300_out*)out__p;
-    int found = sub_140825340(ctx, value, (long long)out);  // src: GUESS (medium) (helper result, nonzero means a target was found)
+    int found = CombatInventory_GetSlot(ctx, value, (long long)out);  // src: GUESS (medium) (helper result, nonzero means a target was found)
     out->equipSlot = (long long)value;
     out->unk08 = found;
     return found != 0;
@@ -2396,7 +2396,7 @@ void CombatInventory::UpdateInventory() {
     uint32_t freeCount = set.freeCount;
 
     if (invChanges) {
-        while (sub_14023e820(invChanges, iter.base, (void**)&itemEntry, 0)) {
+        while (InventoryChanges_GetNextItem(invChanges, iter.base, (void**)&itemEntry, 0)) {
             uint64_t itemKey = itemEntry->unk00;
             uint32_t h = 0;
             BSCRC32_CRC_8Bytes(&h, itemKey);
@@ -2749,7 +2749,7 @@ bool CombatInventory::AddItem(volatile int* obj /* src: GUESS (medium) */, BGSEq
     }
     Pair entry;  // src: GUESS (medium) leaf entry
     entry.node = (char*)node;
-    entry.idx = ((unsigned int (*)(void* self, BGSEquipSlot* node))sub_140825340)(self, node);
+    entry.idx = ((unsigned int (*)(void* self, BGSEquipSlot* node))CombatInventory_GetSlot)(self, node);
     if (!entry.idx)
         return result;
     *(Pair*)((Struct_1408269a0_ref*)ref)->unk20 = entry;
@@ -2765,7 +2765,7 @@ bool CombatInventory::AddItem(volatile int* obj /* src: GUESS (medium) */, BGSEq
         } else {
             while (pos == 0xFFFFFFFFu) {
                 int mid = lo + ((hi - lo) >> 1);  // src: GUESS (medium) midpoint
-                int cmp = sub_14082a100(&ref, &((void**)bucket->unk00)[(long long)mid]);  // src: GUESS (medium) comparison result
+                int cmp = CompareCombatInventoryItems(&ref, &((void**)bucket->unk00)[(long long)mid]);  // src: GUESS (medium) comparison result
                 if (cmp <= 0) {
                     if (cmp >= 0)
                         pos = lo + ((hi - lo) >> 1);
@@ -2875,7 +2875,7 @@ bool CombatInventory::AddMeleeWeapon(TESObjectWEAP* target /* src: GUESS (low) *
         targetRef = (Actor*)handleOut[0];
     }
     handleOut[1] = (char*)targetRef;
-    if (sub_14068ac70(targetRef, target, true)) {
+    if (Actor_CanUseWeapon(targetRef, target, true)) {
         if (((char*)target) == (*(char**)&pUnarmed))
             targetObj = (BGSEquipSlot*)(*(char**)&targetRef->race->unarmedEquipSlot);
         else
@@ -2942,7 +2942,7 @@ bool CombatInventory::AddRangedWeapon(TESObjectWEAP* target /* src: GUESS (low) 
         refObj = resolved[0];
     }
     resolved[1] = refObj;
-    if (sub_14068ac70((Actor*)refObj, target, true)) {
+    if (Actor_CanUseWeapon((Actor*)refObj, target, true)) {
         BGSEquipSlot* pipelineCtx = (BGSEquipSlot*)(((void* (*)(char*))BGSEquipType_GetEquipSlotForForm)((char*)target));  // src: GUESS (medium)
         if (CombatInventory_CheckSlot(handleSlot, pipelineCtx)) {
             float outX, outY;  // src: GUESS (low)
@@ -3146,7 +3146,7 @@ bool CombatInventory::AddStaff(TESObjectWEAP* target /* src: GUESS (medium) */) 
     }
     RefHold_140827fb0 g;  // src: GUESS (medium) releases resolved on exit
     g.p = resolved;
-    if (sub_14068ac70(obj, target, true) && target->formEnchanting) {
+    if (Actor_CanUseWeapon(obj, target, true) && target->formEnchanting) {
         BGSEquipSlot* form = (BGSEquipSlot*)((void* (*)(char*))BGSEquipType_GetEquipSlotForForm)((char*)target);  // src: GUESS (medium) form compared against a global [retyped form -> BGSEquipSlot: GUESS (confidence: medium), read off the code]
         if ((obj->race->data.flags & 0x40000000u) &&
             form == (BGSEquipSlot*)BGSEquipSlot_GetRightHandSlot())
@@ -3620,7 +3620,7 @@ void CombatInventory::DetermineEquipment() {
         }
     }
 
-    ((void (*)(char* self))sub_14082b560)((char*)&tbl2 + 8);
+    ((void (*)(char* self))CombatInventoryItemDataMap_dtor)((char*)&tbl2 + 8);
     if (ctx2.arr.data) {
         ((void (*)(ScrapArray_1408283a0* arr))BSScrapArrayAllocator_Deallocate)(&ctx2.arr);
         ctx2.arr.size = 0;
@@ -3641,7 +3641,7 @@ void CombatInventory::DetermineEquipment() {
     }
     ((void (*)())BSTArrayBase_dtor_e0ca0)();
 
-    ((void (*)(char* self))sub_14082b560)((char*)&tbl1 + 8);
+    ((void (*)(char* self))CombatInventoryItemDataMap_dtor)((char*)&tbl1 + 8);
     if (ctx1.arr.data) {
         ((void (*)(ScrapArray_1408283a0* arr))BSScrapArrayAllocator_Deallocate)(&ctx1.arr);
         ctx1.arr.size = 0;

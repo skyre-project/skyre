@@ -44,7 +44,7 @@ struct RefObj;
 }
 
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
-extern "C" void sub_140e5f8c0(long long* a1, unsigned long long a2);
+extern "C" void GArrayData_Resize(long long* a1, unsigned long long a2);  // 140e5f8c0
 extern "C" void BSTArray_Resize_5fe30(void* a1, void* a2, unsigned long long a3);  // 140e5fe30
 
 extern "C" char vtbl_1418ef390[];
@@ -127,7 +127,7 @@ extern "C" void sub_140e5dea0(Struct_140e5dea0_a1* a1, Stream* a2) {
 
         uint32_t v26 = 0;
         a2->Read(&v26, 4);
-        sub_140e5f8c0(&cur->arrData, v26);
+        GArrayData_Resize(&cur->arrData, v26);
 
         for (uint64_t j = 0; j < cur->arrSize; ++j) {
             int32_t v27 = 0;

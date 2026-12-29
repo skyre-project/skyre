@@ -107,7 +107,7 @@ static_assert(sizeof(Struct_1404237c0_self) == 0x230, "Struct_1404237c0_self lay
 }
 extern "C" char sub_140243790(void* p, float f, void* q);
 extern "C" void BSFaceGenKeyframeMultiple_SetTimer(void* p, float f);  // 140430870
-extern "C" char sub_140243af0(void* obj, float t, void* p, unsigned long long);
+extern "C" char LipSynchAnim_SampleFrame(void* obj, float t, void* p, unsigned long long);  // 140243af0
 extern "C" float BSRandom_Float(float minValue /* src: GUESS (medium) */, float maxValue /* src: GUESS (medium) */);  // 1401d6e40
 extern "C" char* DAT_14219e5e0;
 extern "C" float DAT_1420b0348;
@@ -170,9 +170,9 @@ extern "C" char DAT_1418bdcb8[];
 extern "C" void BSRecursiveLock_Lock(DWORD*, int);  // 1401b4d80
 extern "C" void BSFaceGenAnimationData_SetChannelValues(void* self, const float* vals);  // 1404246c0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" void BSFaceGenAnimationData_ReleaseTransitionTargetKeyFrame(void*);
-extern "C" void BSTArrayBase_MoveItems(void*, void*, unsigned, unsigned, unsigned, unsigned);
-extern "C" void BSFaceGenKeyframeMultiple_SetU32Array(void*, int, int, const float*);
+extern "C" void BSFaceGenAnimationData_ReleaseTransitionTargetKeyFrame(void*);  // 1404249c0
+extern "C" void BSTArrayBase_MoveItems(void*, void*, unsigned, unsigned, unsigned, unsigned);  // 140ce0980
+extern "C" void BSFaceGenKeyframeMultiple_SetU32Array(void*, int, int, const float*);  // 140431400
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" extern void** DAT_1431e1128;  // pool data
 extern "C" extern unsigned DAT_1431e1138;  // pool size
@@ -255,7 +255,7 @@ char BSFaceGenAnimationData::Update_1404230e0(float t /* src: GUESS (medium) */,
     if ((((this->dialogueData->unk0C) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu)
         return 0;
     float animTime = t + this->modifier1.timer;  // src: GUESS (low)
-    result = sub_140243af0(this->dialogueData->unk28, animTime, this->modifier1.values, extra);
+    result = LipSynchAnim_SampleFrame(this->dialogueData->unk28, animTime, this->modifier1.values, extra);
     BSFaceGenKeyframeMultiple_SetTimer(&this->modifier1, animTime);
     return result;
 }

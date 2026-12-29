@@ -1,4 +1,4 @@
-// name: BSScript_GetOrCreateCachedEntry  // src: GUESS (confidence: low) (looks up map at self+0xA8, allocates a refcounted 0x20-byte object if missing, stores it in the slot)
+// name: SkyrimScript::FragmentSystem::GetOrCreatePackageFragments  // src: GUESS (confidence: medium) (form id lookup, creates the 0x20 byte record if missing; users load the package form's three fragments)
 // sub_1409b5ed0: conditional TLS-guarded create/replace of refcounted object at *a3 (returns saved TLS word)
 #include "types/MemoryManager.h"
 #include <windows.h>
@@ -45,7 +45,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned char HashMap_TryGet(void* self /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */);  // 1409b76e0
 extern "C" char BSScatterTable_Insert_b66e0(void* self /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* tmp /* src: GUESS (medium) */);  // 1409b66e0
-extern "C" void sub_1409b9000(void* p /* src: GUESS (medium) */);
+extern "C" void BSTSmartPointerIntrusiveRefCount_Release_b9000(void* p /* src: GUESS (medium) */);  // 1409b9000
 
 extern "C" __int64 sub_1409b5ed0(Struct_1409b5ed0_self* self /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, s64* slot /* src: GUESS (medium) */) {
     __int64 result;  // src: GUESS (low) lookup flag, then returned TLS word
@@ -82,9 +82,9 @@ extern "C" __int64 sub_1409b5ed0(Struct_1409b5ed0_self* self /* src: GUESS (medi
             if (newObj)
                 _InterlockedIncrement((volatile long*)newObj);
             *slot = (__int64)newObj;
-            sub_1409b9000((void*)oldObj);
+            BSTSmartPointerIntrusiveRefCount_Release_b9000((void*)oldObj);
         }
-        sub_1409b9000(newObj);
+        BSTSmartPointerIntrusiveRefCount_Release_b9000(newObj);
         BSScatterTable_Insert_b66e0(self->unkB0, &lookupKey, slot, &tmpObj);
         result = savedTls;
         *tlsSlot = savedTls;

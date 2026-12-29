@@ -1,4 +1,4 @@
-// name: hkp3AxisSweep::addPair_140c10e90  // src: GUESS (confidence: medium) (adds the handles (+0x10) of two nodes as a pair to an array)
+// name: hkp3AxisSweep::beginOverlap  // src: LE_MAP (matched by reading the code, confidence: high: adds the handles of two nodes to the list of new pairs)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c10e90: append a {a1+0x10, a2+0x10} pair to growable array at a3 (grow via sub_140aa3780 when full); returns a2+0x10
 #include <windows.h>

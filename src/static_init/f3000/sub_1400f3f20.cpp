@@ -25,7 +25,7 @@ extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" __int64 MovementHandlerArbiter_GetSingleton(void);  // 141223840
 extern "C" void BSTHashMap_Insert_d54e0(void* a, __int64 b, void* c, void* d);  // 1411d54e0
-extern "C" __int64 sub_141220970(char a1, __int64 a2);
+extern "C" __int64 MovementArbiter_RegisterSaveType(char a1, __int64 a2);  // 141220970
 extern "C" void sub_14179da60(void);
 extern "C" void sub_1417b72d0(void);
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
@@ -60,7 +60,7 @@ extern "C" int sub_1400f3f20(void) {
     arbiterTable = (void*)&DAT_143350fc8;
     BSTHashMap_Insert_d54e0(MovementControllerAI_LoadSet_static_data_3, movementHandlerArbiter, (void*)&arbiterTable, (void*)&v2);
     DAT_143350fc8 = (void*)AutoRegisterMovementArbiterCreator_MovementHandlerArbiter_vftable;
-    sub_141220970(0, movementHandlerArbiter);
+    MovementArbiter_RegisterSaveType(0, movementHandlerArbiter);
   } catch (...) {
     throw;
   }

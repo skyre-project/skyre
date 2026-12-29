@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1409ce300_this) == 0x28, "Struct_1409ce300_this layo
 extern "C" char DAT_14198cd18[];
 extern "C" char DAT_143259130[];
 extern "C" void EmptyFunction_ce440(void*, void*);  // 1409ce440
-extern "C" void sub_1409cdfd0(void* p, void* f, bool b) throw(...);
+extern "C" void SkyrimScript_SoundCallbackMgr_ClearCallbacks(void* p, void* f, bool b) throw(...);  // 1409cdfd0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 namespace {
 // Struct_1409cd360_nodeData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -92,19 +92,19 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_1417e16e8[];
-extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);
-extern "C" void ReleaseAllEntries(void* self);
-extern "C" bool BSTHashMap_Lookup_ce370(void* a1, void* a2, void* a3);
-extern "C" char BSTHashMap_InsertOrUpdate_ce0d0(void* a1, void* a2, void* a3, void* a4);
-extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();
-extern "C" void BSAudioManager_SetCompletionCallback(BSAudioManager* a, int b, void* c, int d);
+extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
+extern "C" void ReleaseAllEntries(void* self);  // 1409cad00
+extern "C" bool BSTHashMap_Lookup_ce370(void* a1, void* a2, void* a3);  // 1409ce370
+extern "C" char BSTHashMap_InsertOrUpdate_ce0d0(void* a1, void* a2, void* a3, void* a4);  // 1409ce0d0
+extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
+extern "C" void BSAudioManager_SetCompletionCallback(BSAudioManager* a, int b, void* c, int d);  // 140ccc6c0
 struct BSAudioManager;
 struct MemoryManager;
 extern "C" void sub_1409cdd70(char* a, char* b);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" char* BSTArrayBase_ctor(void* a);
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
-extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 // 1415a743c
 namespace {
 __forceinline void free_obj(void* p, unsigned sz) {
@@ -146,7 +146,7 @@ struct Struct_1409cd720_prevBuf {
 };
 static_assert(sizeof(Struct_1409cd720_prevBuf) == 0x10, "Struct_1409cd720_prevBuf layout");
 }
-extern "C" bool SkyrimScript_LoadKeyedPointerArray(BSMemStorage* a, void* b);
+extern "C" bool SkyrimScript_LoadKeyedPointerArray(BSMemStorage* a, void* b);  // 1409cf510
 namespace {
 // Struct_1409cd610_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409cd610_self_2 {
@@ -198,7 +198,7 @@ struct Struct_1409cd610_s {
 static_assert(sizeof(Struct_1409cd610_s) == 0x20, "Struct_1409cd610_s layout");
 }
 struct Stream;
-extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);
+extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
 extern "C" int sub_1409cde70(void* a1, void* a2);
 namespace {
 
@@ -244,7 +244,7 @@ SkyrimScript__SoundCallbackMgr* SkyrimScript__SoundCallbackMgr::Destruct_1409ce3
     SKD_FN(1409ce300);
     *(void**)this = SkyrimScript_SoundCallbackMgr_vftable;
     // ReleaseSlotRefs: tears down the embedded base at +0x20
-    sub_1409cdfd0(((Struct_1409ce300_this*)this)->unk20, (void*)EmptyFunction_ce440, true);
+    SkyrimScript_SoundCallbackMgr_ClearCallbacks(((Struct_1409ce300_this*)this)->unk20, (void*)EmptyFunction_ce440, true);
     *(void**)GameScript_SoundCallbackMgr_pInstance = 0;
     if (flags & 1)
         operator_delete_sized(this, 0x48);

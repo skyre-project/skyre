@@ -606,9 +606,9 @@ unsigned long long bhkWorldObject::GetCollisionFilterInfo(HavokCachedTransform* 
     return result;
 }
 
-// sub_141047be0  name: bhkWorldObject::UpdateLinkedTarget  // src: GUESS (confidence: low) (sets TLS tag, clears state flag, resolves linked target via vtable, then tail-calls shared update)
+// sub_141047be0  name: bhkWorldObject::CopyMembers  // src: GUESS (confidence: high) (clone override that also carries the world object's own data over; LE map)
 // Sets TLS tag 0x30 around a vtable-driven object update, then tail-calls sub_141082860.
-__int64 bhkWorldObject::UpdateLinkedTarget(bhkSerializable* context /* src: GUESS (low) */, NiCloningProcess* other /* src: GUESS (low) */) {
+__int64 bhkWorldObject::CopyMembers_47be0(bhkSerializable* context /* src: GUESS (low) */, NiCloningProcess* other /* src: GUESS (low) */) {
     SKD_FN(141047be0);
     bhkSerializable* self = (bhkSerializable*)this;
     TagScope_141047be0 ts(0x30);  // src: GUESS (low)
@@ -627,9 +627,9 @@ __int64 bhkWorldObject::UpdateLinkedTarget(bhkSerializable* context /* src: GUES
     return bhkSerializable_CopyMembers(self, context, other);
 }
 
-// sub_141048300  name: bhkWorldObject::ForwardPackedFieldWord  // src: GUESS (confidence: low) (reads self+0x10 object's +0x4c word, packs it with a2<<16, forwards to sub_14066cea0)
+// sub_141048300  name: bhkWorldObject::SetCollisionGroup  // src: LE_MAP (matched by reading the code, confidence: high: puts the group in the filter's high 16 bits and updates it; LE map)
 // Packs (a2 << 16) | u16 of a1->+0x10 object's field +0x4c (0 if none) and forwards to sub_14066cea0.
-long long bhkWorldObject::ForwardPackedFieldWord(int highBits /* src: GUESS (low) */) {
+long long bhkWorldObject::SetCollisionGroup(int highBits /* src: GUESS (low) */) {
     SKD_FN(141048300);
     bhkRefObject* self /* src: GUESS (medium) */ = (bhkRefObject*)this;
     Struct_141048300_inner* inner = (Struct_141048300_inner*)*(char**)&self->referencedObject;  // src: GUESS (medium)
@@ -639,9 +639,9 @@ long long bhkWorldObject::ForwardPackedFieldWord(int highBits /* src: GUESS (low
     return bhkWorldObject_SetCollisionFilter(self, (unsigned short)fieldWord | ((unsigned)highBits << 16));
 }
 
-// sub_141048380  name: bhkWorldObject::AdjustCounter  // src: GUESS (confidence: low) (increments or decrements u16 at self+0x22, decrement guarded against zero; no class context)
+// sub_141048380  name: bhkWorldObject::SetUnderwater  // src: GUESS (confidence: high) (counts water volumes up or down, called by the water code; LE map bool)
 // Increment or decrement the u16 counter at +0x22; decrement is skipped when it is already zero.
-void bhkWorldObject::AdjustCounter(bool increment /* src: GUESS (high) */) {
+void bhkWorldObject::SetUnderwater(bool increment /* src: GUESS (high) */) {
     SKD_FN(141048380);
     if (increment || ((Struct_141048380_self*)this)->unk22) {
         unsigned short counter = ((Struct_141048380_self*)this)->unk22;  // src: GUESS (medium)

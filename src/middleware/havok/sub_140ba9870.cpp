@@ -9,7 +9,7 @@
 #include "types/hkpWorld.h"
 
 extern "C" hkpSerializedAgentNnEntry* hkpSerializedAgentNnEntry_ctor(void* memory);  // 140baae60: hkpSerializedAgentNnEntry()
-extern "C" int sub_140ba9a60(const void* input, const hkpAgentNnEntry* entry, const hkpProcessCollisionInput* collisionInput,
+extern "C" int hkpSaveContactPointsUtil_serializeCollisionEntry(const void* input, const hkpAgentNnEntry* entry, const hkpProcessCollisionInput* collisionInput,
                              hkpSerializedAgentNnEntry* serialized);  // serializeCollisionEntry
 extern "C" void hkpPhysicsSystemWithContacts_addContact(hkpPhysicsSystemWithContacts* self, hkpSerializedAgentNnEntry* entry);  // 140ba66a0: addContact
 
@@ -18,7 +18,7 @@ extern "C" void sub_140ba9870(const void* input, const hkpAgentNnEntry** entries
     const hkpWorld* world = havok::EntityOf(*entries[0]->collidable[0])->world;
     for (int i = 0; i < numEntries; ++i) {
         hkpSerializedAgentNnEntry* serialized = hkpSerializedAgentNnEntry_ctor(havok::AllocateObject<sizeof(hkpSerializedAgentNnEntry)>());
-        if (sub_140ba9a60(input, entries[i], world->collisionInput, serialized) == kSuccess) hkpPhysicsSystemWithContacts_addContact(system, serialized);
+        if (hkpSaveContactPointsUtil_serializeCollisionEntry(input, entries[i], world->collisionInput, serialized) == kSuccess) hkpPhysicsSystemWithContacts_addContact(system, serialized);
         hkReferencedObject_RemoveReference(serialized);
     }
 }

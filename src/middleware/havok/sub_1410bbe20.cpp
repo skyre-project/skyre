@@ -48,7 +48,7 @@ extern "C" char vtbl_141a90058[];
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkConstraintCinfo_CloneData(char* a1, char* a2);  // 1410910a0
 extern "C" char* ahkpBreakableConstraintData_ctor(char* a1, RefObj* a2);  // 1410bbd70
-extern "C" long long sub_1410cf530(char* a1, char* a2);
+extern "C" long long bhkConstraintManager_Clone(char* a1, char* a2);  // 1410cf530
 
 namespace {
 struct TagScope {
@@ -80,7 +80,7 @@ extern "C" void sub_1410bbe20(hkBreakableConstraintCinfo* self /* src: GUESS (me
     }
     char* unk30 = (char*)unk08->unk30;
     if (unk30) {
-        RefObj* refObj = (RefObj*)sub_1410cf530(unk30, a3);
+        RefObj* refObj = (RefObj*)bhkConstraintManager_Clone(unk30, a3);
         if (refObj) {
             ahkpBreakableConstraintData_ctor((char*)breakableData, refObj);
             hkReferencedObject_RemoveReference(refObj);

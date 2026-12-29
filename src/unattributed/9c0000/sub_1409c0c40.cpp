@@ -29,7 +29,7 @@ struct Struct_1409c0c40_entry {
 static_assert(sizeof(Struct_1409c0c40_entry) == 0x18, "Struct_1409c0c40_entry layout");
 }
 extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;  // 140383b70
-extern "C" void sub_140630200(void* self);
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
@@ -37,8 +37,8 @@ extern "C" void sub_1409c0c40(Struct_1409c0c40_table* table /* src: GUESS (mediu
     try {
         if ((int)table->unk00 == 1) {
             // single entry: release inline entry, then the entry array
-            sub_140630200(table->unk18);
-            sub_140630200(table->unk10);
+            BSScript_BoundScript_DecRef(table->unk18);
+            BSScript_BoundScript_DecRef(table->unk10);
             BSScript_Object_ReleaseHeld(&table->unk08);
             *(unsigned long long*)table = 0;
         } else if (table->unk00 <= 1u) {
@@ -47,8 +47,8 @@ extern "C" void sub_1409c0c40(Struct_1409c0c40_table* table /* src: GUESS (mediu
             unsigned index = 0;  // src: GUESS (medium)
             do {
                 Struct_1409c0c40_entry* entry = ARRAY_ELEMENT(Struct_1409c0c40_entry, table->unk08, index);  // src: GUESS (medium)
-                sub_140630200(entry->unk10);
-                sub_140630200(entry->unk08);
+                BSScript_BoundScript_DecRef(entry->unk10);
+                BSScript_BoundScript_DecRef(entry->unk08);
                 BSScript_Object_ReleaseHeld(entry);
                 ++index;
             } while (index < table->unk00);

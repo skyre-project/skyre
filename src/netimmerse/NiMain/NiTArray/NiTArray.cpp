@@ -12,44 +12,44 @@
 // Opaque_1403fb3c0_elements: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403fb3c0_elements;
 extern "C" char DAT_141866248[];
-extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
-extern "C" void operator_delete_array_sized(void* block, unsigned long long size);
-extern "C" void ReleaseRefCountedSlot_b5ff0(void*);
+extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
+extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
+extern "C" void ReleaseRefCountedSlot_b5ff0(void*);  // 1402b5ff0
 extern "C" char DAT_1418d7550[];
-extern "C" void crt_NiFree(const char* a);
-extern "C" void ReleaseRefCountedPtr_473f0(void*);
+extern "C" void crt_NiFree(const char* a);  // 140eaca30
+extern "C" void ReleaseRefCountedPtr_473f0(void*);  // 1401473f0
 extern "C" char DAT_1418fb570[];
 extern "C" char DAT_141a46520[];
-extern "C" long long NiSmartPointerRelease(void*);
+extern "C" long long NiSmartPointerRelease(void*);  // 140152030
 extern "C" char DAT_141a47b00[];
-extern "C" void BSTSmartPointer_Release_4da90(void* p);
+extern "C" void BSTSmartPointer_Release_4da90(void* p);  // 14024da90
 // Opaque_140f13200_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f13200_data;
 extern "C" char DAT_141a4dd50[];
-extern "C" long long NiPointer_Release_131d0(void*);
+extern "C" long long NiPointer_Release_131d0(void*);  // 140f131d0
 extern "C" char DAT_141a51d50[];
-extern "C" long long NiPointer_Release_20e30(void* p);
+extern "C" long long NiPointer_Release_20e30(void* p);  // 140220e30
 // Opaque_140f87a00_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f87a00_data;
 extern "C" char DAT_141a5b778[];
-extern "C" void sub_140f72890(void*);
+extern "C" void NiPointer_NiTransformController_dtor(void*);  // 140f72890
 // Opaque_140f87a60_storage: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f87a60_storage;
 // Opaque_140fb4720_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fb4720_data;
 extern "C" char DAT_141a65d58[];
-extern "C" long long NiPointerRelease_b5fc0(void* p);
+extern "C" long long NiPointerRelease_b5fc0(void* p);  // 1402b5fc0
 // Opaque_140fb47e0_storage: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fb47e0_storage;
 extern "C" char DAT_141a65d78[];
-extern "C" long long NiPointer_Release_b46f0(void* p);
+extern "C" long long NiPointer_Release_b46f0(void* p);  // 140fb46f0
 extern "C" char DAT_141a6cc98[];
 extern "C" char DAT_141a6e9f0[];
-extern "C" void operator_delete_sized(void* block, unsigned long long size);
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // Opaque_14152b1f0_elements: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14152b1f0_elements;
 extern "C" char DAT_141b409f8[];
-extern "C" long long NiPointer_Release_b29d0(void* a1);
+extern "C" long long NiPointer_Release_b29d0(void* a1);  // 1401b29d0
 extern "C" char DAT_141b487c0[];
 extern "C" char DAT_141b487e0[];
 
@@ -215,7 +215,7 @@ void** NiTArray::Destruct_140f87a00() {
     if (data) {
         unsigned long long* header = (unsigned long long*)((char*)data - 8);  // src: GUESS (medium) count stored before elements
         // element dtor is NiSmartPointer_Release (sub_140f72890)
-        CRT_EHVectorDestructorIterator(data, 8, *header, sub_140f72890);
+        CRT_EHVectorDestructorIterator(data, 8, *header, NiPointer_NiTransformController_dtor);
         // frees the block starting at the count header
         return (void**)((void* (*)(void*, unsigned long long))operator_delete_array_sized)(header, 8 * *header + 8);
     }
@@ -237,7 +237,7 @@ void** NiTArray::Destruct_140f87a60() {
         if (storage) {
             // count header sits 8 bytes before the element buffer
             header = (unsigned long long*)((char*)storage - 8);
-            CRT_EHVectorDestructorIterator(storage, 8, *header, sub_140f72890);
+            CRT_EHVectorDestructorIterator(storage, 8, *header, NiPointer_NiTransformController_dtor);
             // free block: header plus 8-byte elements
             operator_delete_array_sized(header, 8 * (*header) + 8);
         }

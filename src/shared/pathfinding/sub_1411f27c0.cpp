@@ -1,4 +1,4 @@
-// name: PointInTransformedBounds  // src: GUESS (confidence: low) (subtracts origin, rotates by 3x3 basis, then range-checks each axis against bounds)
+// name: IsPointInBox  // src: LE_MAP (matched by reading the code, confidence: high: point, BSNavmeshObstacleData pointer and two height margins, tests the turned box; same parameters in LE map)
 // Transforms (a1 - origin) by the 3x3 basis in a2[0x10..0x18] and tests it against the bounds in a2 (0x19..0x1E) and a3/a4.
 extern "C" bool sub_1411f27c0(float* pos /* src: GUESS (medium) */, float** xform /* src: GUESS (medium) */, float lowerBias /* src: GUESS (low) */, float upperBias /* src: GUESS (low) */) {
     float* xf = *xform;  // src: GUESS (medium)

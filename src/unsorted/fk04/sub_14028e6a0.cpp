@@ -1,4 +1,4 @@
-// name: SwapEndian32Fields  // src: GUESS (confidence: low) (byteswaps about 30 dword fields of a 0x90-byte struct in place, no class context)
+// name: OBJ_WEAP::Endian  // src: GUESS (confidence: medium) (byte-swaps the fields of the weapon data block right after the weapon reader loads it)
 // sub_14028e6a0: byte-swaps 32-bit fields of a 0x90-byte structure in place
 #include <intrin.h>
 

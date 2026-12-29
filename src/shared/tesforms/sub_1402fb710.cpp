@@ -1,4 +1,4 @@
-// name: GetStaticFormTable  // src: GUESS (confidence: low) (lazy-init static table with 0x25 buckets, guarded by a TLS tag and atexit dtor, returned by address)
+// name: SAttach::QAttachMap  // src: GUESS (confidence: high) (function-static map from reference handle to multibound handle, cleared by AttachMapManager::KillSDM; LE and FO4 name)
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <intrin.h>
 #include "global_names.h"  // global names

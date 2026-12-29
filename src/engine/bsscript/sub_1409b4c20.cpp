@@ -53,8 +53,8 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" void sub_1409b9000(void* p);
-extern "C" long long sub_1409b5ed0(void* self, int a2, void* out);
+extern "C" void BSTSmartPointerIntrusiveRefCount_Release_b9000(void* p);  // 1409b9000
+extern "C" long long SkyrimScript_FragmentSystem_GetOrCreatePackageFragments(void* self, int a2, void* out);  // 1409b5ed0
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
@@ -90,7 +90,7 @@ extern "C" unsigned sub_1409b4c20(Struct_1409b4c20_self* self /* src: GUESS (med
         LockRelease g{(unsigned*)lock};  // RAII release of the spin lock on scope exit (src: GUESS (medium))
         void* pending[3];  // src: GUESS (medium)
         pending[0] = 0;
-        sub_1409b5ed0(self, key, &pending[0]);
+        SkyrimScript_FragmentSystem_GetOrCreatePackageFragments(self, key, &pending[0]);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Struct_1409b4c20_pair* pair = (Struct_1409b4c20_pair*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
@@ -118,7 +118,7 @@ extern "C" unsigned sub_1409b4c20(Struct_1409b4c20_self* self /* src: GUESS (med
                 }
             }
         }
-        sub_1409b9000(pending[0]);
+        BSTSmartPointerIntrusiveRefCount_Release_b9000(pending[0]);
     }
     *tlsCounter = savedCounter;
     return savedCounter;  // src: GUESS (low)

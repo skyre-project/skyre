@@ -129,7 +129,7 @@ static_assert(sizeof(Struct_140459160_v13) == 0x18, "Struct_140459160_v13 layout
 }
 extern "C" char DAT_1418c7150[];
 extern "C" char DAT_1418c6910[];
-extern "C" void* sub_14045adc0(void);  // 14045adc0
+extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
@@ -186,7 +186,7 @@ void** BGSProcedureTreeSimultaneousExecState::Destruct() {
             void* handler = (void*)*entry;  // src: GUESS (low)
             if (handler) {
                 u64* keyHolder = (u64*)((void* (*)(void*))(*(const IProcedureTreeExecState_vtbl**)handler)->QType)(handler);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
-                Struct_140456fd0_manager* manager = (Struct_140456fd0_manager*)sub_14045adc0();  // src: GUESS (low)
+                Struct_140456fd0_manager* manager = (Struct_140456fd0_manager*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (low)
                 unsigned hash;  // src: GUESS (low)
                 // CRC32 of the 64-bit key selects the bucket
                 BSCRC32_CRC_8Bytes(&hash, *keyHolder);
@@ -250,7 +250,7 @@ BGSProcedureTreeSimultaneousExecState* BGSProcedureTreeSimultaneousExecState::De
                 BGSProcedureGuardExecState* procedureGuardExecState = (BGSProcedureGuardExecState*)*cursor;  // src: GUESS (confidence: medium) (read off the code: v8 -> BGSProcedureGuardExecState)
                 if (procedureGuardExecState) {
                     Struct_140459160_v9* procedure = (Struct_140459160_v9*)((void* (*)(void*))(*(const IProcedureTreeExecState_vtbl**)procedureGuardExecState)->QType)(procedureGuardExecState);
-                    Struct_140459160_v11* aiProcedureManager = (Struct_140459160_v11*)sub_14045adc0();
+                    Struct_140459160_v11* aiProcedureManager = (Struct_140459160_v11*)BGSProcedureTreeExecStateFactory_QInstance();
                     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)procedure->unk00);
                     Opaque_140459160_v12* unk1820 = (Opaque_140459160_v12*)aiProcedureManager->unk1820;
                     if (unk1820) {
@@ -363,7 +363,7 @@ void BGSProcedureTreeSimultaneousExecState::RecycleChildren() {
                 void* item = *p;  // src: GUESS (medium) current entry
                 if (item) {
                     u64* keyPtr = ((uint64_t* (*)(void*))(*(const IProcedureTreeExecState_vtbl**)item)->QType)(item);  // src: GUESS (low) entry key accessor; class: GUESS (confidence: medium) (read, not recorded)
-                    Struct_140459160_v11* mgr = (Struct_140459160_v11*)sub_14045adc0();  // AIProcedureManager::GetSingleton  // src: GUESS (low) manager singleton
+                    Struct_140459160_v11* mgr = (Struct_140459160_v11*)BGSProcedureTreeExecStateFactory_QInstance();  // AIProcedureManager::GetSingleton  // src: GUESS (low) manager singleton
                     unsigned hash;  // src: GUESS (medium) hash of key
                     BSCRC32_CRC_8Bytes(&hash, *keyPtr);  // CRC32Calculator::SizeOf64
                     Bucket* buckets = (Bucket*)mgr->unk1820;  // src: GUESS (low) bucket table
@@ -481,7 +481,7 @@ void BGSProcedureTreeSimultaneousExecState::LoadGame(BGSLoadGameBuffer* apLoadGa
                 FixedStr key;  // src: GUESS (medium)
                 apLoadGameBuffer->LoadStringA_140637c30(&key.data);
                 void* created = 0;  // src: GUESS (medium)
-                Struct_140459160_v11* mgr = (Struct_140459160_v11*)sub_14045adc0();  // src: GUESS (medium)
+                Struct_140459160_v11* mgr = (Struct_140459160_v11*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium)
                 unsigned hash;  // src: GUESS (low)
                 BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key.data);
                 char* table = (char*)mgr->unk1820;  // src: GUESS (low)

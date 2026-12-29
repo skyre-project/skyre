@@ -101,21 +101,21 @@ extern "C" bool sub_140eccb30(Struct_140eccb30_leftNode* leftNode /* src: GUESS 
                 parentEntry->unk04 = newKey[1];
                 parentEntry->unk08 = newKey[2];
                 rightNode->unk258 = newChild;
-                sub_140ecc140(leftNode, leftChildSlotWide, rightNode, 0, insertLimit);
+                BSResource_BPlusTree_CopyEntries(leftNode, leftChildSlotWide, rightNode, 0, insertLimit);
                 splitIndex = splitIndex + 1;
                 insertPos = insertLimit;
                 leftCount = 0x32 - insertLimit;
             } else {
                 crt_memcpy_s_0c240(parentEntry, 0xc, &((Struct_140eccb30_leftNode_el*)rightNode)[(unsigned long long)insertLimit].unk00, 0xc);
                 rightNode->unk258 = ((void**)(&rightNode->unk258))[moveCountWide];
-                sub_140ecc140(leftNode, leftChildSlot, rightNode, 0, insertPos);
+                BSResource_BPlusTree_CopyEntries(leftNode, leftChildSlot, rightNode, 0, insertPos);
                 moveCountWide = leftChildSlot + insertPos;
                 leftChildSlotWide = leftChildSlot + insertPos + 1;
                 ((Struct_140eccb30_leftNode_el*)leftNode)[moveCountWide].unk00 = newKey[0];
                 *(unsigned*)&((Struct_140eccb30_unk04_el*)(((Struct_140eccb30_leftNode_2*)leftNode)->unk04))[moveCountWide].unk00 = newKey[1];
                 *(unsigned*)&((Struct_140eccb30_unk08_el*)(((Struct_140eccb30_leftNode_2*)leftNode)->unk08))[moveCountWide].unk00 = newKey[2];
                 ((void**)(((Struct_140eccb30_leftNode_2*)leftNode)->unk258))[leftChildSlotWide] = newChild;
-                sub_140ecc140(leftNode, leftChildSlotWide, rightNode, insertPos, insertLimit - insertPos);
+                BSResource_BPlusTree_CopyEntries(leftNode, leftChildSlotWide, rightNode, insertPos, insertLimit - insertPos);
                 leftNewCount = leftNewCount + 1;
                 insertPos = moveCount;
                 leftCount = splitIndex;
@@ -123,7 +123,7 @@ extern "C" bool sub_140eccb30(Struct_140eccb30_leftNode* leftNode /* src: GUESS 
             moveCountWide = 0;
             goto L_dce;
         }
-        sub_140ecc140(leftNode, leftChildSlotWide, rightNode, 0, insertLimit);
+        BSResource_BPlusTree_CopyEntries(leftNode, leftChildSlotWide, rightNode, 0, insertLimit);
         {
             char* entryDst = (char*)&((Struct_140eccb30_leftNode_el*)rightNode)[(unsigned long long)insertLimit].unk00;  // src: GUESS (low)
             cp12((char*)parentEntry, entryDst);

@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_140bc87e0_cache) == 0x130, "Struct_140bc87e0_cache l
 extern "C" {
 bool BShkbHkxDB_DBTraits_IsReleasable(void*, void*);
 void hkReferencedObject_RemoveReference(void*);
-void sub_140bc8620(void*, void*, unsigned);
+void BSResource_EntryQueue_Push_c8620(void*, void*, unsigned);
 void operator_delete_sized(void*, unsigned long long);  // sized free
 extern char DAT_1420c5a50[];  // tombstone marker
 }
@@ -56,7 +56,7 @@ extern "C" long long sub_140bc87e0(Struct_140bc87e0_cache* cache /* src: GUESS (
                                    BSResourceCacheEntry* entry /* src: GUESS (medium) */,
                                    int generation /* src: GUESS (low) */) {
     if (_InterlockedCompareExchange((volatile long*)&cache->unk5C, 0x80000000, 0)) {
-        sub_140bc8620(&cache->unk128, entry, generation + 1);
+        BSResource_EntryQueue_Push_c8620(&cache->unk128, entry, generation + 1);
         return 0;
     }
 
@@ -83,7 +83,7 @@ extern "C" long long sub_140bc87e0(Struct_140bc87e0_cache* cache /* src: GUESS (
     cache->unk5C = 0;  // release try-lock
     if (retireState) {
         if (retireState != 3 || _InterlockedCompareExchange((volatile long*)&entry->refCount, 0x70000000, 0x40000000) != 0x40000000) {
-            sub_140bc8620(&cache->unk128, entry, generation + 1);
+            BSResource_EntryQueue_Push_c8620(&cache->unk128, entry, generation + 1);
             return 0;
         }
     }

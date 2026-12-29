@@ -1,4 +1,4 @@
-// name: MenuItemEntry::SetName  // src: GUESS (confidence: low) (compares string at +0x58, replaces it on mismatch, uppercases into +0x78 when flag +0xE0 is set)
+// name: UI_Text2::SetText  // src: GUESS (confidence: high) (assigns the string when different, drops the cached text and refreshes the upper-case copy)
 // sub_141608810: compare this->str(+0x58) with arg string; on mismatch release +0xD8, assign, and notify if +0xE0.
 #include "types/UI_Text2.h"
 

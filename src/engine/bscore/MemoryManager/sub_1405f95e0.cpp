@@ -61,7 +61,7 @@ extern "C" void* BSPlatform_BSUserContent_ctor_84ba0(void* self, const void* src
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void sub_1405f7ea0(void* self, void* pair);
+extern "C" void BNETRequester_QueueResponse(void* self, void* pair);  // 1405f7ea0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 
 extern "C" char DAT_141b58020[];
@@ -130,5 +130,5 @@ extern "C" void sub_1405f95e0(Struct_1405f95e0_queue* queue /* src: GUESS (mediu
     }
     pair.a = responseBody;
     pair.b = response;
-    sub_1405f7ea0(&queue->unk48, &pair);
+    BNETRequester_QueueResponse(&queue->unk48, &pair);
 }

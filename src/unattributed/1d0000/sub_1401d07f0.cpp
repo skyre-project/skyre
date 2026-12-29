@@ -1,4 +1,4 @@
-// name: TESFile_FreeNodeChain  // src: GUESS (confidence: low) (walks singly-linked 16-byte nodes via b, deletes each, nulls a; called from TESFile destructor)
+// name: BSSimpleList<char *>::~BSSimpleList  // src: GUESS (confidence: medium) (deletes all following nodes and clears the item; destroys the nodes of TESFile's master name list)
 // sub_1401d07f0 -- destroy a singly-linked chain of 16-byte nodes owned by this node
 #include <stddef.h>
 

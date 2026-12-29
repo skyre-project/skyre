@@ -1,10 +1,10 @@
-// name: BSStringRecord_LookupAndApply  // src: GUESS (confidence: low) (initializes a local string record, looks up key in global via sub_1405f7950, applies value on succes)
+// name: BNETRequester::OnRequestDone  // src: GUESS (confidence: medium) (callback with result and operation: takes the pending request and queues a plain response for it)
 // sub_1405f9ea0: looks up a value via sub_1405f7950 and, on success, calls sub_1405f81a0; then releases two local refs.
 #include <windows.h>
 #include "global_names.h"  // global names
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" void* BSStringRecord_InitEmpty(void* p);  // 1405fbe40
-extern "C" bool sub_1405f7950(void* self, void* key, void* out);
+extern "C" bool BNETRequestList_Take(void* self, void* key, void* out);  // 1405f7950
 extern "C" void sub_1405f81a0(void* self, int v, void* out);
 extern "C" char* DAT_1432049c0;
 
@@ -30,6 +30,6 @@ extern "C" void sub_1405f9ea0(int value /* src: GUESS (low) */, void* key /* src
     } o;  // src: GUESS (low)
     static_assert(sizeof(o) == 0x38, "retail size");
     BSStringRecord_InitEmpty(&o);
-    if (sub_1405f7950(g_pRequester + 8, key, &o))
+    if (BNETRequestList_Take(g_pRequester + 8, key, &o))
         sub_1405f81a0(g_pRequester, value, &o);
 }

@@ -44,23 +44,23 @@ struct TempEntry {
     int pad;
 };
 }
-extern "C" unsigned sub_1407a2010(unsigned* a1, char* a2);
-extern "C" unsigned sub_1407a20d0(unsigned* a1, void* const* a2);
-extern "C" char* BSTArrayBase_ctor(char* a);
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* a);
-extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);
-extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);
-extern "C" float BSFixedString_Release(void* a);
-extern "C" void* MovementPathManagerArbiter_GetStaticName(void);
-extern "C" void* MovementPostUpdateArbiter_GetArbiterType_1b970(void);
-extern "C" MovementHandlerArbiter* MovementHandlerArbiter_GetSingleton();
-extern "C" void* MovementPlannerArbiter_GetSingleton(void);
-extern "C" char** MovementAgentPathFollowerFlight_GetName();
-extern "C" unsigned long long* GetAngleGainString();
-extern "C" void** ai_GetSpeedPassThroughString(void);
-extern "C" void* BSFixedString_GetDirectionPassThrough();
-extern "C" void* MovementTweenerArbiter_GetSingleton();
+extern "C" unsigned BSTArray_Add_a2010(unsigned* a1, char* a2);  // 1407a2010
+extern "C" unsigned BSTArray_Add_a20d0(unsigned* a1, void* const* a2);  // 1407a20d0
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
+extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
+extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
+extern "C" float BSFixedString_Release(void* a);  // 140eb1100
+extern "C" void* MovementPathManagerArbiter_GetStaticName(void);  // 1411d34e0
+extern "C" void* MovementPostUpdateArbiter_GetArbiterType_1b970(void);  // 14121b970
+extern "C" MovementHandlerArbiter* MovementHandlerArbiter_GetSingleton();  // 141223840
+extern "C" void* MovementPlannerArbiter_GetSingleton(void);  // 141224a00
+extern "C" char** MovementAgentPathFollowerFlight_GetName();  // 141227ff0
+extern "C" unsigned long long* GetAngleGainString();  // 14122b5e0
+extern "C" void** ai_GetSpeedPassThroughString(void);  // 14122bed0
+extern "C" void* BSFixedString_GetDirectionPassThrough();  // 14122c550
+extern "C" void* MovementTweenerArbiter_GetSingleton();  // 141230c40
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1418de258[];
 extern "C" void* vtbl_14192fac8[];
@@ -109,7 +109,7 @@ __forceinline void Register1(unsigned* table /* src: GUESS (medium) */, TempEntr
     BSFixedString_ctor_b1040(&entry.b, &MovementManager_CurrentMovementStateInterfaceName);
     entry.c = c;
     entry.d = tag;
-    sub_1407a2010(table, (char*)&entry);
+    BSTArray_Add_a2010(table, (char*)&entry);
     BSFixedString_Release(&entry.b);
     BSFixedString_Release(&entry.a);
 }
@@ -120,7 +120,7 @@ __forceinline void Register2(unsigned* table2 /* src: GUESS (medium) */, TempEnt
     BSFixedString_ctor_b1040(&entry.b, &MovementManager_CurrentMovementStateInterfaceName);
     entry.c = c;
     entry.d = tag;
-    sub_1407a20d0(table2, &entry.a);
+    BSTArray_Add_a20d0(table2, &entry.a);
     BSFixedString_Release(&entry.b);
     BSFixedString_Release(&entry.a);
 }

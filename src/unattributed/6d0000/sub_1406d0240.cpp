@@ -4,11 +4,11 @@ struct Opaque_1406d0240_manager;
 
 // Opaque_1406d0240_input: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406d0240_input;
-extern "C" void* sub_1406d1570();
+extern "C" void* GetActorBleedoutEventSource();  // 1406d1570
 extern "C" long long BSTEventSource_SendEvent_d0c70(void* self, void** out);  // 1406d0c70
 
 extern "C" long long sub_1406d0240(Opaque_1406d0240_input* input /* src: GUESS (low) */) {
     Opaque_1406d0240_input* slot = input;  // src: GUESS (low) — copy whose address is passed out
-    Opaque_1406d0240_manager* manager = (Opaque_1406d0240_manager*)(sub_1406d1570());  // src: GUESS (low) — object used as receiver
+    Opaque_1406d0240_manager* manager = (Opaque_1406d0240_manager*)(GetActorBleedoutEventSource());  // src: GUESS (low) — object used as receiver
     return BSTEventSource_SendEvent_d0c70(manager, (void**)&slot);
 }

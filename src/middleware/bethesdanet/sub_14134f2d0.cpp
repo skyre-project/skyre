@@ -20,7 +20,7 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void bnet_FixedVector_dtor_6dfc0(char* self);  // 14126dfc0
 extern "C" void bnet_FixedVector_dtor_6df90(char* self);  // 14126df90
 extern "C" void bnet_AccountRecord_dtor(char* self) noexcept;  // 14126ee30
-extern "C" void* sub_14126eab0(char* self);
+extern "C" void* bnet_Mods_ContentBase_dtor(char* self);  // 14126eab0
 extern "C" void* DAT_143356368;
 extern "C" void* (*DAT_143356370)(void*);
 
@@ -32,7 +32,7 @@ extern "C" void* sub_14134f2d0(Struct_14134f2d0_a1* a1) {
         bnet_FixedVector_dtor_6dfc0((char*)&a1->unkA0F8);
         bnet_FixedVector_dtor_6df90((char*)&a1->unk5CF8);
         bnet_AccountRecord_dtor((char*)&a1->unk5750);
-        result = sub_14126eab0((char*)a1);
+        result = bnet_Mods_ContentBase_dtor((char*)a1);
         if (g_bnet_ModDetails_dtor_pItem) {
             result = g_bnet_ModDetails_dtor_ptr;
             if (g_bnet_ModDetails_dtor_ptr)

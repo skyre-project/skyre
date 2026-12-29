@@ -1,4 +1,4 @@
-// name: CombatPathT::SaveRefCountedObject  // src: GUESS (confidence: low) (Refcount bump, virtual call on a holder with the object, then release-if-last; called from SaveGame)
+// name: CombatPathRequest<CombatPathingRequestStandard>::SaveGame  // src: GUESS (confidence: high) (writes the held request pointer through the save stream; used by standard, rotate and straight paths)
 #include "types/BGSSaveGameBuffer.h"
 #include "polymorphic_object.h"
 #include <intrin.h>

@@ -24,13 +24,13 @@ namespace {
 extern "C" unsigned int DAT_14369a278;
 extern "C" float DAT_14324430c;
 extern "C" float DAT_1420a2a70;
-extern "C" bool sub_14080ba70(void* a);
-extern "C" unsigned char CombatBehaviorContextMagic_CheckStartCast(CombatBehaviorTreeNodeObjectBase* a);
-extern "C" unsigned char CombatBehaviorContextMagic_CheckDetection(CombatBehaviorTreeNodeObjectBase* a);
-extern "C" char CombatBehaviorContextMagic_CheckAim(CombatBehaviorTreeNode* a, float b);
-extern "C" char CombatBehaviorContextMagic_CastSpell(char* a, unsigned char b);
-extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);
-extern "C" void CombatBehaviorThread_Ascend(void* a);
+extern "C" bool CombatProjectileAimController_CheckRange(void* a);  // 14080ba70
+extern "C" unsigned char CombatBehaviorContextMagic_CheckStartCast(CombatBehaviorTreeNodeObjectBase* a);  // 1408b4860
+extern "C" unsigned char CombatBehaviorContextMagic_CheckDetection(CombatBehaviorTreeNodeObjectBase* a);  // 1408b4a00
+extern "C" char CombatBehaviorContextMagic_CheckAim(CombatBehaviorTreeNode* a, float b);  // 1408b4b00
+extern "C" char CombatBehaviorContextMagic_CastSpell(char* a, unsigned char b);  // 1408b42d0
+extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);  // 1408732d0
+extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
 struct CombatProjectileAimController;
 namespace {
 // Struct_1408b5580_combatState_3: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -69,11 +69,12 @@ static_assert(sizeof(Struct_1408b5580_threadCtx) == 0x6A8, "Struct_1408b5580_thr
 }
 extern "C" float DAT_14324430C;
 extern "C" float DAT_1420a2b30;
-extern "C" CombatProjectileAimController* CombatBehaviorContextMagic_StopCast(CombatBehaviorTreeNode* a);
-extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* CombatBehaviorContextMagic_StopCast(CombatBehaviorTreeNode* a);  // 1408b4780
+extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 140736f20
 
 // sub_1408b5490  name: CombatBehaviorCastConcentrationSpell::Enter  // src: FO4_PDB (order: between 1408b4fc0 and 1408b5bc0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 233, here 226)
 // sub_1408b5490: TLS-cached state probe; on success writes {dword_14324430C, 1.0f} to a1, else runs the reset path.
+// sub_14080ba70  name: CombatProjectileAimController::CheckRange  // src: GUESS (confidence: high) (compares squared distance of two stored aim points with a radius sum; gates spell and ranged casting)
 char CombatBehaviorCastConcentrationSpell::Enter() {
     SKD_FN(1408b5490);
     CombatBehaviorCastConcentrationSpell* out /* src: GUESS (medium) */ = this;
@@ -93,7 +94,7 @@ char CombatBehaviorCastConcentrationSpell::Enter() {
         state = 0;
     char probeResult;  // src: GUESS (medium) value returned by the flag check
     // gate chain: child check, TryExecuteOnTarget, IsResolvedTargetMatching, threshold, flag check
-    if ((!state->children || sub_14080ba70(state->children)) && CombatBehaviorContextMagic_CheckStartCast(state) && CombatBehaviorContextMagic_CheckDetection(state) && CombatBehaviorContextMagic_CheckAim(state, fCombatMagicProjectileFiringArc) && (probeResult = CombatBehaviorContextMagic_CastSpell((char*)state, out->dualCast)) != 0) {
+    if ((!state->children || CombatProjectileAimController_CheckRange(state->children)) && CombatBehaviorContextMagic_CheckStartCast(state) && CombatBehaviorContextMagic_CheckDetection(state) && CombatBehaviorContextMagic_CheckAim(state, fCombatMagicProjectileFiringArc) && (probeResult = CombatBehaviorContextMagic_CastSpell((char*)state, out->dualCast)) != 0) {
         out->checkCastTimerStartTime = AITimer_fTimer;
         out->checkCastTimerTargetTime = 0x3f800000;
         return probeResult;  // src: GUESS (low)
@@ -128,7 +129,7 @@ void CombatBehaviorCastConcentrationSpell::Update() {
         else
             node = 0;
         // Any failed check below aborts the cast and ascends the combat thread.
-        if (!*(int*)(*(char**)node + 0x30) || ((bool (*)(void*, void*))(*(CombatBehaviorTreeNode_vtbl**)(node->parent))->LoadGame)(node->parent, ((Struct_1408b5580_unk158*)combatState->unk158)->unk20) || (node->children != nullptr && !sub_14080ba70(node->children)) || !CombatBehaviorContextMagic_CheckAim(node, fCombatMagicConcentrationFiringArcMult * fCombatMagicProjectileFiringArc)) {
+        if (!*(int*)(*(char**)node + 0x30) || ((bool (*)(void*, void*))(*(CombatBehaviorTreeNode_vtbl**)(node->parent))->LoadGame)(node->parent, ((Struct_1408b5580_unk158*)combatState->unk158)->unk20) || (node->children != nullptr && !CombatProjectileAimController_CheckRange(node->children)) || !CombatBehaviorContextMagic_CheckAim(node, fCombatMagicConcentrationFiringArcMult * fCombatMagicProjectileFiringArc)) {
             CombatBehaviorContextMagic_StopCast(node);
             CombatBehaviorThread_Ascend(threadCtx->unk6A0);  // Ascend the combat thread
         }

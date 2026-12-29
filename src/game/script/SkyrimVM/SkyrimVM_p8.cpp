@@ -79,8 +79,8 @@ struct LockGuard {
     }
 };
 }
-extern "C" unsigned int sub_1409e36f0(SkyrimVM* vm /* src: GUESS (medium) */);
-extern "C" unsigned int sub_1409e3770(SkyrimVM* vm /* src: GUESS (medium) */);
+extern "C" unsigned int SkyrimVM_GetTimeOutsideMenus(SkyrimVM* vm /* src: GUESS (medium) */);  // 1409e36f0
+extern "C" unsigned int SkyrimVM_GetTimeIncludingMenus(SkyrimVM* vm /* src: GUESS (medium) */);  // 1409e3770
 extern "C" float Calendar_GetDaysPassedExact(void* obj /* src: GUESS (low) */);  // 140646020
 extern "C" void* DAT_1421a05d0;
 extern "C" float DAT_141b5bffc;
@@ -240,8 +240,8 @@ void SkyrimVM::SendEvent_1409e34f0(void* eventName /* src: GUESS (low) */, void*
     this->RelayEvent(eventName, eventArgs, stackId, sink);
 }
 
-// sub_1409e36f0  name: SkyrimVM::ReleaseQueuedWaitLock  // src: GUESS (confidence: low) (recursive lock release on queued wait state)
-unsigned int SkyrimVM::ReleaseQueuedWaitLock() {
+// sub_1409e36f0  name: SkyrimVM::GetTimeOutsideMenus  // src: GUESS (confidence: medium) (returns the clock at 6A0 under its lock; AdvanceClocks stops it in menus, Utility.Wait counts on it)
+unsigned int SkyrimVM::GetTimeOutsideMenus() {
     SKD_FN(1409e36f0);
     unsigned* lockWords = (unsigned*)&this->currentVMTimeLock;  // src: GUESS (low) (pointer into the lock block at 0x694)
     BSRecursiveLock_Lock(lockWords, 0);  // BSRecursiveLock::Lock
@@ -262,9 +262,9 @@ unsigned int SkyrimVM::ReleaseQueuedWaitLock() {
     return savedLockCount;  // src: GUESS (low)
 }
 
-// sub_1409e3770  name: SkyrimVM::UnlockRecursiveLockAndGetValue  // src: GUESS (confidence: low) (releases recursive thread-tagged lock at this+0x694, returns this+0x6a4; owner unknown)
+// sub_1409e3770  name: SkyrimVM::GetTimeIncludingMenus  // src: GUESS (confidence: medium) (returns the clock at 6A4 under its lock; it goes on in menus, Utility.WaitMenuMode counts on it)
 // sub_1409e3770: release a recursive owner-tagged lock at this+0x694 and return this+0x6a4
-unsigned int SkyrimVM::UnlockRecursiveLockAndGetValue() {
+unsigned int SkyrimVM::GetTimeIncludingMenus() {
     SKD_FN(1409e3770);
     // header names 0x694 currentVMGameTime; here it is used as the lock word
     Struct_1409e3770_lock* lock = (Struct_1409e3770_lock*)&this->currentVMTimeLock;  // src: GUESS (medium) recursive owner-tagged lock
@@ -364,8 +364,8 @@ unsigned char SkyrimVM::SaveStatsEvents(BSScript__IHandleReaderWriter* visitor /
 bool SkyrimVM::LoadQueuedWaitState(BSScript__IHandleReaderWriter* ctx /* src: GUESS (low) */, void* stream__p) {
     SKD_FN(1409e5eb0);
     Stream_1409e5eb0* stream /* src: GUESS (medium) */ = (Stream_1409e5eb0*)stream__p;
-    unsigned int gameTimeA = sub_1409e36f0(this);  // src: GUESS (low)
-    unsigned int gameTimeB = sub_1409e3770(this);  // src: GUESS (low)
+    unsigned int gameTimeA = SkyrimVM_GetTimeOutsideMenus(this);  // src: GUESS (low)
+    unsigned int gameTimeB = SkyrimVM_GetTimeIncludingMenus(this);  // src: GUESS (low)
     int64_t gameTimeScaled = Calendar_GetDaysPassedExact(Calendar_pInstance) * kFloat_1000;  // src: GUESS (low)
 
     {
@@ -524,7 +524,7 @@ bool SkyrimVM::LoadUpdate(BSScript__IHandleReaderWriter* reader /* src: GUESS (l
     return true;
 }
 
-// sub_1409e7bb0  name: SaveSpinLockedListWithCount  // src: GUESS (confidence: low) (spin-locks list head, writes node count to stream, then calls each node's save vfunc +0x20)
+// sub_1409e7bb0  name: SkyrimVM::SaveFunctorQueue  // src: GUESS (confidence: high) (writes the number of queued functors, then DelayFunctor::SaveImpl of each; used on the render-safe and post-render queues)
 // Spin-locked node count, write count to stream (byteswapped if flagged), then visit node list via vfunc +0x20.
 bool SkyrimVM::sub_1409e7bb0(void* stream__p, BSTCommonLLMessageQueue* list /* src: GUESS (low) */) {
     SKD_FN(1409e7bb0);
@@ -579,7 +579,7 @@ done:
     return success;  // src: GUESS (low)
 }
 
-// sub_1409e7d00  name: ReadScriptEntryList  // src: GUESS (confidence: low) (reads a u32 count from reader, iterates entries via sub_1409b2780, forwards each to sink vcall)
+// sub_1409e7d00  name: SkyrimVM::LoadFunctorQueue  // src: GUESS (confidence: high) (reads a count, makes each functor with DelayFunctor::LoadAndCreate and pushes it; used on the VM's functor queues)
 // sub_1409e7d00: read u32 count (optional bswap per reader->swapBytes), iterate entries via sub_1409b2780 + sink vcall, release last ref.
 bool SkyrimVM::sub_1409e7d00(BSMemStorage* reader /* src: GUESS (medium) */, unsigned short entryFlags /* src: GUESS (low) */, BSTMessageQueue* sink /* src: GUESS (medium) */) {
     SKD_FN(1409e7d00);

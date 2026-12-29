@@ -32,12 +32,12 @@ struct Struct_141093b60_data {
 static_assert(sizeof(Struct_141093b60_data) == 0x78, "Struct_141093b60_data layout");
 }
 
-extern "C" long long sub_14108a330(bhkRefObject* a, void* b);
+extern "C" long long bhkBvTreeShape_CopyCinfo(bhkRefObject* a, void* b);  // 14108a330
 extern "C" unsigned long long hkpTriSampledHeightFieldCollection_GetHeightfield(char* a);  // 140b4a980
 
 // Copies transform/bounds data from sub-object of a1 into a2; returns the chained pointer result.
 extern "C" unsigned long long sub_141093b60(bhkRefObject* self, Struct_14108a330* bounds /* src: GUESS (medium) (output record written at +0x10..+0x48) */) {
-    unsigned long long result = sub_14108a330(self, bounds);
+    unsigned long long result = bhkBvTreeShape_CopyCinfo(self, bounds);
     Struct_141093b60_refObj* refObj = (Struct_141093b60_refObj*)self->referencedObject;  // src: GUESS (low) (referencedObject, cast kept for raw offsets)
     if (refObj) {
         Opaque_141093b60_subObj* subObj = (Opaque_141093b60_subObj*)refObj->unk30;  // src: GUESS (low) (sub-object pointer at +0x30)

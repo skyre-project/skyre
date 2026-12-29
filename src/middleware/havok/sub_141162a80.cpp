@@ -122,7 +122,7 @@ __forceinline __m128 AcrossSegment(__m128 toEnd1, __m128 toEnd0, __m128 edge, bo
 __forceinline uint8_t VertexIdByte(const __m128& vertex) { return ((const uint8_t*)&vertex)[12]; }
 }  // namespace
 
-extern "C" int sub_1411645e0(State* state, const __m128* point, VertexPairs* triangle, __m128* normalOut);  // GskTriangleRegion
+extern "C" int hkGsk_checkTriangleBoundaries(State* state, const __m128* point, VertexPairs* triangle, __m128* normalOut);  // 1411645e0: GskTriangleRegion
 extern "C" int sub_141163b50(State* state, VertexPairs* edge, VertexPairs* triangle, int* pointHit, int* triangleSize, bool useTriangleNormal,
                              int side);  // GskEdgeAgainstTriangle
 extern "C" void sub_1411641c0(State* state, const ShapeInterface* shapeA, const ShapeInterface* shapeB, const GetClosestPointInput* input,
@@ -207,7 +207,7 @@ extern "C" int sub_141162a80(Solver* solver /* src: GUESS (low) */, const GetClo
             }
                 // fall through: the triangle the point is beyond
             case kPointTriangle: {
-                const int region = sub_1411645e0(s, s->vertexA, setB, &s->direction);
+                const int region = hkGsk_checkTriangleBoundaries(s, s->vertexA, setB, &s->direction);
                 if (region == kInsideTriangle) {
                     s->previousNumB = numB;
                     break;
@@ -367,7 +367,7 @@ extern "C" int sub_141162a80(Solver* solver /* src: GUESS (low) */, const GetClo
             }
                 // fall through
             case kTrianglePoint: {
-                const int region = sub_1411645e0(s, s->vertexBInA, setA, &s->direction);
+                const int region = hkGsk_checkTriangleBoundaries(s, s->vertexBInA, setA, &s->direction);
                 if (region == kInsideTriangle) {
                     s->previousNumB = numB;
                     break;

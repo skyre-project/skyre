@@ -1662,7 +1662,7 @@ extern "C" void* DAT_143242650;
 extern "C" char TESObjectREFR_GetAction(char* a, int b);  // 1402e7a20
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void TESObjectREFR_ClearAction(TESObjectREFR* self, int op);  // 1402e7ac0
-extern "C" long long sub_1402e7a40(TESObjectREFR* self, int op);
+extern "C" long long TESObjectREFR_SetAction(TESObjectREFR* self, int op);  // 1402e7a40
 extern "C" bool TESObjectDOOR_TestFlagsBit4(char* a);  // 1402831c0
 struct BGSDestructibleObjectForm;
 struct BGSWaterCollisionManager__bhkAutoWater;
@@ -1679,7 +1679,7 @@ extern "C" bool bhkWorld_Activate(void* target, unsigned char val, unsigned char
 extern "C" char bhkWorld_RemoveObjects(void* obj, unsigned char b, unsigned char force);  // 14104ca70
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(TESObjectREFR* self, unsigned* out);  // 1402f60c0
 extern "C" void ExtraDataList_SetOpenCloseActivateRef(void* self, unsigned* param_2);  // 140169170
-extern "C" char* sub_1401d93c0(TESForm* form);
+extern "C" char* BGSOpenCloseForm_GetAsOpenCloseForm(TESForm* form);  // 1401d93c0
 namespace {
 typedef char* (*Fn380)(char*);
 inline char* Vcall380(char* p) { return ((Fn380)(*(const TESObjectREFR_vtbl**)p)->Get3D2)(p); }  // class: GUESS (confidence: medium) (read, not recorded)
@@ -1743,7 +1743,7 @@ struct Pair {
 };
 typedef void (*Reset)(void*, float, int);
 }
-extern "C" void* ExtraDataList_GetSeedIndex(BaseExtraList* self);  // 140164c20
+extern "C" void* ExtraDataList_GetInventoryChanges(BaseExtraList* self);  // 140164c20
 extern "C" void* MemoryManager_Allocate_0b9f0(size_t size);  // 14010b9f0
 extern "C" void ExtraDataList_SetOrCreateTyped(long long, void*);  // 140161520
 namespace {
@@ -1772,7 +1772,7 @@ void BSReadWriteLock_LockForRead(unsigned* lock);
 void BSReadWriteLock_UnlockForRead(long long p);
 void ExtraDataList_RemoveExtra(ExtraDataList* self, ExtraPersistentCell* extra, bool flag);
 struct MemoryManager;
-void sub_14017fcd0(TESObjectREFR* self, void* a, bool b);
+void TESObjectREFR_TrySet3D(TESObjectREFR* self, void* a, bool b);
 long long TESObjectREFR_SetRefPersists(TESObjectREFR* self, char attachFlag);
 void* RTDynamicCast_a97da(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);
 extern char DAT_1420dcb40[];   // BSExtraData
@@ -1839,7 +1839,7 @@ typedef char (*VFn_b)(void*);
 extern "C" bool TESForm_FormIDMatchesWithoutIndex(char* a, char* b);  // 1401e6bb0
 extern "C" int DAT_142078250;
 extern "C" long long TESObjectREFR_GetMyLock(void*);  // 140301410
-extern "C" void    sub_1402fbd10(long long, long long*);
+extern "C" void    ScriptEventSourceHolder_SendLockChangedEvent(long long, long long*);  // 1402fbd10
 namespace {
 __forceinline void RelRef(long long obj /* src: GUESS (high) */) {
   if (obj) {
@@ -2211,7 +2211,7 @@ extern "C" void TESObjectREFR_FreeUpAllMarkers(TESObjectREFR* ref);  // 1402ff9f
 extern "C" void VATS_ClearTarget(void* p, TESObjectREFR* ref);  // 140806db0
 extern "C" char BGSSaveLoadGame_GetChange(void* mgr, void* ref, unsigned mask);  // 140616dc0
 extern "C" void* ExtraDataList_GetDismembermentExtra(void* p);  // 140171370
-extern "C" char sub_140180680(void* p, unsigned v);
+extern "C" char ExtraDismemberedLimbs_Dismembered(void* p, unsigned v);  // 140180680
 extern "C" void BGSLoadGameSubBuffer_SaveHavokData(void* out, TESForm* ref);  // 1406384a0
 extern "C" void ExtraDataList_SetSavedHavokData(void* p, void* h);  // 14016ff90
 extern "C" void BGSLoadGameSubBuffer_SaveAnimation(void* out, TESForm* ref);  // 1406383c0
@@ -2231,7 +2231,7 @@ extern "C" NiExtraData* NiObjectNET_GetExtraData(NiObjectNET* self, long long* k
 extern "C" void* Actor_GetCharController(void* p);  // 140675310
 extern "C" void bhkCharacterController_SetNiObject(bhkCharacterController* p, BSFadeNode*);  // 141064ae0
 extern "C" void sub_140727220(void* p, char*);
-extern "C" char sub_140675330(void* p, void* out);
+extern "C" char Actor_GetRagdollPenetrationUtil(void* p, void* out);  // 140675330
 extern "C" void bhkRagdollPenetrationUtil_Clear(void* p);  // 141060190
 extern "C" void* BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" void BSAudioManager_StopMovingSounds(void* mgr, void* ref, float t, int d);  // 140cccaf0
@@ -2262,7 +2262,7 @@ extern "C" void sub_140525000(void* p, void* a);
 extern "C" void* ExtraDataList_GetWaterCurrentActionArray(void* a, char b, unsigned c);  // 140174330
 extern "C" void* BSCurrent_ActionArray_GetFirstActionOfType(void* a, int b, int c);  // 140fcc8a0
 extern "C" void BSCurrent_ActionArray_Add_cc5a0(Struct_1402edbb0* a, void* b, void* c);  // 140fcc5a0
-extern "C" void sub_140fcb7c0(void* dst, void* src);
+extern "C" void BSCurrent_Velocities_SetVel(void* dst, void* src);  // 140fcb7c0
 extern "C" void bhkNiCollisionObject_ctor_6ae10(void* mem, NiNode* root);  // 14106ae10
 extern "C" void bhkWorld_LockForWrite(void* w, void* o);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(void* w);  // 14104fd00
@@ -2347,7 +2347,7 @@ extern "C" void sub_14021aff0(void* self);
 extern "C" void SetGlobal_e9770(unsigned char a);  // 1405e9770
 extern "C" void TaskQueueInterface_QueueNodeRemoveAllChildren(void* disp, NiNode* obj);  // 140667b10
 extern "C" NiNode* AIProcess_GetWeaponBone_21400(char* self, long long* p);  // 140721400
-extern "C" long long AIProcess_GetQuiverBone(char* self, char** pp);  // 140721640
+extern "C" long long AIProcess_GetRightHandMagicNode(char* self, char** pp);  // 140721640
 extern "C" __declspec(thread) void* tls_5f0;
 extern "C" __declspec(thread) void* tls_5f8;
 namespace {
@@ -2429,7 +2429,7 @@ extern "C" void ExtraDataList_SetActionAndRef(char* self, long long v, long long
 extern "C" void ExtraDataList_NotifyGuardsAboutActivation(char* self, TESObjectREFR* p2, void* p3);  // 1401719a0
 extern "C" void sub_1402fa750(Obj_1402f11b0* o, void* arg);
 extern "C" void sub_1402fa990(char* self, void* a2);
-extern "C" void* sub_1402fb8f0(void);
+extern "C" void* TESActivateEvent_GetEventSource(void);  // 1402fb8f0
 extern "C" void TESObjectREFR_InitChildActivates(TESObjectREFR* self, TESObjectREFR* target);  // 140302bf0
 extern "C" void sub_140681af0(Actor* a1, TESObjectREFR* a2);
 extern "C" bool Actor_CanChildUseObject(Actor* self, TESObjectREFR* refr);  // 1406a03d0
@@ -2450,7 +2450,7 @@ extern "C" void TESWorldSpace_RemovePersistentRef(TESWorldSpace* space, TESObjec
 extern "C" void AIProcess_ComputeLastTimeProcessed(AIProcess* process);  // 1406e8370
 extern "C" void sub_1406a0350(Actor* actor, bool isMoving);
 extern "C" void GarbageCollector_Add_4dab0(GarbageCollector* collector, TESObjectREFR* reference, bool isLate);  // 14064dab0
-extern "C" void sub_1406683b0(void* taskQueue, TESObjectREFR* reference);
+extern "C" void TaskQueueInterface_QueueInitHavok(void* taskQueue, TESObjectREFR* reference);  // 1406683b0
 extern "C" void AIProcess_SetDoorActivated(AIProcess* process, const unsigned int* handle, bool flag);  // 1406f6e10
 extern "C" TESObjectCELL* TESWorldSpace_GetPersistentCell(TESWorldSpace* space);  // 140310820: its persistent cell
 extern "C" void TaskQueueInterface_QueueHavokDetach(void* taskQueue, TESObjectREFR* reference);  // 1406686c0
@@ -2649,7 +2649,7 @@ struct RefRel {
 }
 extern "C" char TESObjectREFR_IsEditorMarker(void* self);  // 1402ef4e0
 extern "C" void TESObjectREFR_PruneUnmatchedFlaggedNodes(void* base, void* a2);  // 1403c6330
-extern "C" void sub_1402e7640(TESObjectREFR* self, void* a2, int flag);
+extern "C" void TESObjectREFR_SetLightNodesOn(TESObjectREFR* self, void* a2, int flag);  // 1402e7640
 struct IAllocatorFunctor;
 extern "C" void* DAT_1431df418;
 extern "C" void* DAT_1431df410;
@@ -2670,7 +2670,7 @@ __forceinline char** ArrData(char* listArg /* src: GUESS (medium) */) {
 }
 }
 struct RC { void** vtbl; volatile long rc; };
-extern "C" char sub_1402e56b0(void* a);
+extern "C" char TESObjectREFR_HasTimeControllers(void* a);  // 1402e56b0
 // TESForm::HasBoundParentInTree
 namespace {
 struct RefGuard_1402fdfd0 {
@@ -2835,7 +2835,7 @@ extern "C" void* ExtraDataList_GetLevCreaTemplate(void* a);  // 1401696a0
 extern "C" unsigned long long TESActorBaseData_QBaseTemplateForm(char* a);  // 1401dcb20
 extern "C" float CombatFormulas_CalcWeaponDamagePerSecond(void*, char*, TESAmmo*);  // 14041ec50
 extern "C" char* Actor_GetCombatStyle(void*);  // 1406c8000
-extern "C" int sub_14028c260(TESObjectWEAP*);
+extern "C" int TESObjectWEAP_GetCombatWeaponType(TESObjectWEAP*);  // 14028c260
 extern "C" char TESRace_QCanUseMeleeWeapons(void*);  // 1403e8300
 extern "C" float DAT_1420a7100;
 extern "C" float DAT_1420a7c28;
@@ -2871,8 +2871,8 @@ struct ScrapArray {
 }
 extern "C" void NiQuaternion_ToRotation(float* param_1, float* param_2);  // 1402fbdf0
 extern "C" unsigned long long AnimationClipDataSingleton_GetClipInformation(char* self, void* name, long long* key, long long* out);  // 14053fa80
-extern "C" void sub_14053ff70(void* clip, float time, float* outPos);
-extern "C" void sub_14053ffc0(void* clip, float time, float* outRot);
+extern "C" void BoundAnimationData_GetTranslationAtTime(void* clip, float time, float* outPos);  // 14053ff70
+extern "C" void BoundAnimationData_GetRotationAtTime(void* clip, float time, float* outRot);  // 14053ffc0
 extern "C" void NiQuaternion_multiply_49fa0(float* q1, float* q2);  // 140549fa0
 extern "C" unsigned char BSAnimationGraphManager_QueryAnimations(char* self, float f, void* a3, void* a4, int a5);  // 140bc1770
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
@@ -2960,11 +2960,11 @@ extern "C" unsigned char DAT_1432118f0;
 extern "C" void InventoryChanges_VisitWornItems(InventoryChanges* self, void* visitor);  // 140237300
 extern "C" char DAT_1418f91e0[];
 
-// sub_14017fcd0  name: TESObjectREFR::CallVirtualUnderRecursiveLock  // src: GUESS (confidence: low) (recursive try-lock at +0x90/+0x94, then virtual slot 0x360 call, then release)
+// sub_14017fcd0  name: TESObjectREFR::TrySet3D  // src: GUESS (confidence: medium) (tries referenceLock, calls virtual Set3Dnode, flag, unlocks; gives up when another thread holds it)
 // sub_14017fcd0 -- try-lock wrapper: recursive lock {owner tid @+0x90, count @+0x94}. If the owner is this thread bump the count,
 // otherwise CAS count 0->1 (give up if contended) and record the owner; then call this->vfunc[0x360/8](a, (bool)b);
 // then release (inlined leave: owner check, count==1 -> clear owner + CAS 1->0, else decrement).
-void TESObjectREFR::CallVirtualUnderRecursiveLock(void* a, bool b) {
+void TESObjectREFR::TrySet3D(void* a, bool b) {
     SKD_FN(14017fcd0);
   volatile unsigned* owner = (volatile unsigned*)&this->referenceLock;
   volatile long* cnt = (volatile long*)&this->referenceLock.lockCount;
@@ -3049,7 +3049,7 @@ __forceinline OpenState StateOf(TESObjectREFR* self) {
 
 __forceinline void NoteState(TESObjectREFR* self, bool opens) {
     if (opens)
-        sub_1402e7a40(self, kOpenFlag);
+        TESObjectREFR_SetAction(self, kOpenFlag);
     else
         TESObjectREFR_ClearAction(self, kOpenFlag);
 }
@@ -3159,8 +3159,8 @@ InventoryChanges* TESObjectREFR::MakeInventoryChanges() {
     InventoryChanges* record = 0;                       // src: GUESS (medium) return value
     BaseExtraList* containerAddr;                            // src: GUESS (medium) this+0x70 (extraList)
     if (this != 0 && (containerAddr = (BaseExtraList*)&this->extraList) != 0 &&
-        this->GetCalcLevel() != 0 &&
-        (record = (InventoryChanges*)ExtraDataList_GetSeedIndex(containerAddr)) == 0) {
+        this->GetContainer() != 0 &&
+        (record = (InventoryChanges*)ExtraDataList_GetInventoryChanges(containerAddr)) == 0) {
         TagScope_14022b2e0 outer(0x62);
         InventoryChanges* changes = (InventoryChanges*)MemoryManager_Allocate_0b9f0(0x20);
         InventoryChanges* newChanges = 0;                // src: GUESS (medium)
@@ -3362,7 +3362,7 @@ TESObjectREFR* TESObjectREFR::CreateDuplicateForm(bool unused2 /* src: GUESS (lo
     if (multiBound) holder->Add(multiBound);
 
     this->SetParentCell(saved);
-    sub_14017fcd0(ref, 0, true);
+    TESObjectREFR_TrySet3D(ref, 0, true);
     TESObjectREFR_SetRefPersists(ref, 0);
     return ref;
 }
@@ -3609,7 +3609,7 @@ void TESObjectREFR::AddLockChange() {
         s64 cellHandle = 0;  // src: GUESS (low)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(cellKeyBuf, &cellHandle);
         long long manager = (long long)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-        sub_1402fbd10(manager, &cellHandle);
+        ScriptEventSourceHolder_SendLockChangedEvent(manager, &cellHandle);
         if (cellHandle != 0) { RelRef(cellHandle); holder = holderObj; }
       }
       if (holder != 0) RelRef((long long)holder);
@@ -3623,7 +3623,7 @@ void TESObjectREFR::AddLockChange() {
   s64 selfCellHandle = 0;  // src: GUESS (low)
   BSPointerHandleManagerInterface_GetSmartPointer_7ed00(selfKeyBuf, &selfCellHandle);
   long long manager = (long long)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
-  sub_1402fbd10(manager, &selfCellHandle);
+  ScriptEventSourceHolder_SendLockChangedEvent(manager, &selfCellHandle);
   if (selfCellHandle != 0) RelRef(selfCellHandle);
 }
 
@@ -4697,7 +4697,7 @@ float TESObjectREFR::GetWeightInContainer() {
         if (!((char*)baseObj + off)) goto L16;
     }
     {
-        InventoryChanges* invWeight = (InventoryChanges*)ExtraDataList_GetSeedIndex((BaseExtraList*)&this->extraList);  // src: GUESS (low)
+        InventoryChanges* invWeight = (InventoryChanges*)ExtraDataList_GetInventoryChanges((BaseExtraList*)&this->extraList);  // src: GUESS (low)
         if (invWeight) {
             weight = invWeight->GetInventoryWeight();
         } else {
@@ -4735,7 +4735,7 @@ void TESObjectREFR::AddAliasContainerToInventory(TESContainer* container /* src:
 // sub_1402e88f0 -- look up the extra record in the sub-object at +0x70; if present forward (rec, a, b) to sub_14023cb30.
 long long TESObjectREFR::GetInventoryItem(TESBoundObject* extraArg /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
     SKD_FN(1402e88f0);
-  InventoryChanges* extra = (InventoryChanges*)ExtraDataList_GetSeedIndex((BaseExtraList*)&this->extraList);  // src: GUESS (medium)
+  InventoryChanges* extra = (InventoryChanges*)ExtraDataList_GetInventoryChanges((BaseExtraList*)&this->extraList);  // src: GUESS (medium)
   if (extra) return (long long)extra->GetInventoryItem(extraArg, flags);
   return (long long)extra;
 }
@@ -5739,7 +5739,7 @@ __forceinline void KeepChangesOfNode(TESObjectREFR* ref, Actor* actor) {
     if (HasChanged(ref, kChangedHavokMove)) {
         auto hasLostLimb = [ref] {
             void* limbs = ExtraDataList_GetDismembermentExtra(&ref->extraList);
-            return limbs && sub_140180680(limbs, 1);
+            return limbs && ExtraDismemberedLimbs_Dismembered(limbs, 1);
         };
         if (!actor || actor->ShouldBeRagdolled() || hasLostLimb()) {
             void* saved = nullptr;
@@ -5845,7 +5845,7 @@ __forceinline void DetachActor(Actor* actor) {
     if (actor->currentProcess)
         sub_140727220(actor->currentProcess, nullptr);
     void* penetration = nullptr;
-    if (sub_140675330(actor, &penetration))
+    if (Actor_GetRagdollPenetrationUtil(actor, &penetration))
         bhkRagdollPenetrationUtil_Clear(penetration);
     ReleaseByDestructor(penetration);
 }
@@ -6133,9 +6133,9 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
               char* angularPart = firstAction + 0x10;
               __m128 angularVec = _mm_loadu_ps((const float*)angularPart);
               if (_mm_movemask_ps(_mm_cmpeq_ps(_mm_setzero_ps(), _mm_loadu_ps((const float*)firstAction))) == 0xf)
-                sub_140fcb7c0(linearVector, firstAction);
+                BSCurrent_Velocities_SetVel(linearVector, firstAction);
               if (_mm_movemask_ps(_mm_cmpeq_ps(_mm_setzero_ps(), angularVec)) == 0xf)
-                sub_140fcb7c0(angularVector, angularPart);
+                BSCurrent_Velocities_SetVel(angularVector, angularPart);
             }
           } else {
             actionArray = (Struct_1402edbb0*)ExtraDataList_GetWaterCurrentActionArray(&this->parentCell->extraList, 1, 6);
@@ -6520,7 +6520,7 @@ void TESObjectREFR::RemoveAmmo() {
                     if (type == 7) {
                         obj = AIProcess_GetWeaponBone_21400((char*)actor->currentProcess, (long long*)&sp);
                     } else if (type == 9) {
-                        obj = (NiNode*)AIProcess_GetQuiverBone((char*)actor->currentProcess, (char**)&sp);
+                        obj = (NiNode*)AIProcess_GetRightHandMagicNode((char*)actor->currentProcess, (char**)&sp);
                     }
                     if (type == 7 || type == 9) {
                         if (obj) {
@@ -6968,7 +6968,7 @@ bool TESObjectREFR::ActivateRef(char* activator /* src: COMMONLIB for these */, 
         Actor* who;
         TESObjectREFR* activated;
     } event = {actor, this};
-    sub_1402fa750((Obj_1402f11b0*)sub_1402fb8f0(), &event);
+    sub_1402fa750((Obj_1402f11b0*)TESActivateEvent_GetEventSource(), &event);
     return true;
 }
 
@@ -7064,7 +7064,7 @@ __forceinline void DetachHavokSafely(TESObjectREFR* reference) {
 }
 __forceinline void InitHavokSafely(TESObjectREFR* reference) {
     if (TaskQueueInterface_ShouldUseTaskQueue())
-        sub_1406683b0(TaskQueueInterface_pInstance, reference);
+        TaskQueueInterface_QueueInitHavok(TaskQueueInterface_pInstance, reference);
     else
         reference->InitHavok();
 }
@@ -7129,7 +7129,7 @@ __forceinline void MoveToNoCell(SpaceMove& move) {
         if (move.reference->Get3D2() && TaskQueueInterface_ShouldUseTaskQueue())
             TaskQueueInterface_QueueSet3DNull(TaskQueueInterface_pInstance, move.reference);
         else
-            sub_14017fcd0(move.reference, nullptr, false);
+            TESObjectREFR_TrySet3D(move.reference, nullptr, false);
     }
     if (move.oldCell)
         TESObjectCELL_RemoveReference_bfe20(move.oldCell, move.reference);
@@ -7267,7 +7267,7 @@ void TESObjectREFR::MoveRefToNewSpace(long long* a_interior, long long* a_worldS
             move.oldSpace = IsInterior(cell) ? nullptr : cell->worldSpace;
         move.newCell = move.newSpace ? DestinationCell(move) : interior;
         if (!move.newCell || !IsLoaded(move.newCell, false))
-            sub_14017fcd0(this, nullptr, false);  // Set3D
+            TESObjectREFR_TrySet3D(this, nullptr, false);  // Set3D
         if (IsDead(false)) {
             ExtraDataList_RemoveSavedHavokData(&extraList);  // removes one kind of extra data
             TESForm_SetHavokDeath(this, 0);
@@ -7387,7 +7387,7 @@ long long TESObjectREFR::ResetInventory(char isLeveledOnly /* src: GUESS (high) 
                     if (!ExtraDataList_HasQuestObjectAlias(&refObj->extraList)) {
                         ((void (*)(void*, bool))(*(TESBoundObject_vtbl**)refObj)->SetDelete)(refObj, true);
                         ((void (*)(void*, bool))(*(TESBoundObject_vtbl**)refObj)->SetAltered)(refObj, true);
-                        sub_14017fcd0(refObj, 0, false);
+                        TESObjectREFR_TrySet3D(refObj, 0, false);
                     }
                 }
                 Struct_140676610* nextNode = list->unk08;  // src: GUESS (medium) next node in the list
@@ -7434,7 +7434,7 @@ void TESObjectREFR::MarkAsPickedUp() {
     }
     self->SetDelete(true);
     self->SetAltered(true);
-    sub_14017fcd0(self, 0, false);
+    TESObjectREFR_TrySet3D(self, 0, false);
 }
 
 // sub_1402f3980  name: TESObjectREFR::MarkAsDeleted  // src: FO4_PDB (order: between 1402f3330 and 1402f39f0; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 57, here 52)
@@ -7442,7 +7442,7 @@ void TESObjectREFR::MarkAsDeleted() {
     SKD_FN(1402f3980);
     this->SetDelete(true);
     this->SetAltered(true);
-    sub_14017fcd0(this, 0, false);
+    TESObjectREFR_TrySet3D(this, 0, false);
 }
 
 // sub_1402f39f0  name: TESObjectREFR::SaveGameTest  // src: LE_MAP (LE table ??_7TESObjectREFR@@6BTESForm@@@ aligned with SE's: the slots before and after carry the same names on both sides; FO4 has it there too; CommonLib: Unk_96)
@@ -7450,7 +7450,7 @@ void TESObjectREFR::MarkAsDeleted() {
 void* TESObjectREFR::SaveGameTest() {
     SKD_FN(1402f39f0);
   // Container at +0x70 (extraList); if present, clear its items first.
-  InventoryChanges* changes = (InventoryChanges*)ExtraDataList_GetSeedIndex((BaseExtraList*)&this->extraList);  // src: GUESS (medium)
+  InventoryChanges* changes = (InventoryChanges*)ExtraDataList_GetInventoryChanges((BaseExtraList*)&this->extraList);  // src: GUESS (medium)
   if (changes)
     InventoryChanges_RemoveAllItems(changes, this, g_pPlayer, 0, 0, 1, 0);
   REFR_LOCK* lockData = (REFR_LOCK*)this->GetLock();  // src: GUESS (medium)
@@ -8174,7 +8174,7 @@ char TESObjectREFR::InitKFAnimation(BSFadeNode* node /* src: GUESS (low) */) {
         // kind byte at +0x19d selects the fade-related case
         unsigned char kind = ((TESObjectWEAP*)base)->weaponData.animationType;  // src: GUESS (medium)
         if ((unsigned char)(kind - 7) <= 2 && (((kind - 7) & 0xfd) != 0))
-            sub_1402e7640(this, node, 0);
+            TESObjectREFR_SetLightNodesOn(this, node, 0);
     } else if (formType == 0x2b) {
         if (!TESObjectREFR_IsEditorMarker(this))
             TESObjectREFR_PruneUnmatchedFlaggedNodes(this->data.objectReference, node);
@@ -8355,7 +8355,7 @@ bool TESObjectREFR::HasRenderableData() {
   void** subObj = &(*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this));  // src: GUESS (medium) sub-object at +0x38
   bool hasResult;  // src: GUESS (medium) true if either check succeeds
   if (((IAnimationGraphManagerHolder*)subObj)->GetAnimationGraphManagerImpl((void*)&outRef.p) ||  // class: RECORDED (receiver seen in the original game)
-      sub_1402e56b0(this->Get3D2()))
+      TESObjectREFR_HasTimeControllers(this->Get3D2()))
     hasResult = true;
   else
     hasResult = false;
@@ -8954,7 +8954,7 @@ unsigned long TESObjectREFR::ResetRecordsByKey() {
     return 0;  // retail returns nothing; no caller reads it
 }
 
-// sub_140449940  name: IsRefWithinLocationRadius  // src: GUESS (confidence: low) (caller is PackageLocation::IsRefAtLocation; compares Z delta and XY distance against a radius chosen)
+// sub_140449940  name: TESObjectREFR::IsRefWithinRadius  // src: GUESS (confidence: medium) (same space, then height and planar distance against radius with marker and furniture minimums; IsRefAtLocation callers)
 // locals: src: GUESS (confidence: high) (named from their use)
 // sub_140449940: gate via sub_1402dd3e0, pick radius from globals/sub_1402ffa40, then test dz/dxy against it.
 bool TESObjectREFR::sub_140449940(long long* other__p /* src: GUESS (medium) */, float baseRadius /* src: GUESS (medium) */) {

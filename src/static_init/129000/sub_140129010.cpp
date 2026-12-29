@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_140129010_v7) == 0x28, "Struct_140129010_v7 layout")
 }
 struct Tree;
 struct Node;
-extern "C" char* sub_140129370(void* a, void* b, long long** c);
+extern "C" char* std_Tree_Buynode_29370(void* a, void* b, long long** c);  // 140129370
 extern "C" Node** std_Tree_Emplace_hint(Tree* t, Node** out, Node* where, unsigned long long* key, Node* nn);  // 1401293a0
 
 extern "C" void* sub_140129010(void* object /* src: GUESS (low) */, Struct_140129010_a2* a2, unsigned long long* keyPtr /* src: GUESS (medium) */) {
@@ -79,7 +79,7 @@ extern "C" void* sub_140129010(void* object /* src: GUESS (low) */, Struct_14012
     return a2;
 L10:
     insertPos = keyPtr;
-    mapNode = (Struct_140129010_v10*)sub_140129370(object, header, (long long**)&insertPos);
+    mapNode = (Struct_140129010_v10*)std_Tree_Buynode_29370(object, header, (long long**)&insertPos);
     std_Tree_Emplace_hint((Tree*)object, (Node**)&insertPos, (Node*)v6, (unsigned long long*)&mapNode->unk20, (Node*)mapNode);
     *(unsigned long long**)&a2->unk00 = insertPos;
     a2->unk08 = 1;

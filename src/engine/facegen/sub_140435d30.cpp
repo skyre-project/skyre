@@ -1,4 +1,4 @@
-// name: FaceGenJob::Release  // src: GUESS (confidence: low) (refcount decrement at +0 frees a 0x28-byte object after tearing down children and a lock-free state )
+// name: BSFaceGenModelMeshData::Release  // src: GUESS (confidence: high) (drops a reference on BSFaceGenModel's modelMeshData; last one releases its four members and frees 0x28 bytes)
 // sub_140435d30 -- Release() of a small refcounted job object (rc at +0, 0x28 bytes): on last release its members are
 // torn down in reverse order -- counted refs at +0x20/+0x10/+8 (count at obj+8, vtable slot 1 on last) and the
 // lock-free state handle at +0x18 (CAS 0x30000001 -> 0x40000000 then hands the node to the manager queue, otherwise
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140435d30_StateAt_list) == 0x34, "Struct_140435d30_S
 }
 
 extern "C" char* DAT_1431e1180;
-extern "C" void sub_14042ee60(void*, void*, unsigned int);
+extern "C" void BSResource_EntryQueue_Push_2ee60(void*, void*, unsigned int);  // 14042ee60
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 namespace {
 template <int OFF>
@@ -54,7 +54,7 @@ struct StateAt {
                     cur = old;
                     if (old == snap) {
                         char* list = mgr + 0x1f8;  // src: GUESS (medium)
-                        sub_14042ee60(list, stateNode, *(int*)&((Struct_140435d30_StateAt_list*)list)->unk30 + 1);
+                        BSResource_EntryQueue_Push_2ee60(list, stateNode, *(int*)&((Struct_140435d30_StateAt_list*)list)->unk30 + 1);
                         return;
                     }
                 } else {

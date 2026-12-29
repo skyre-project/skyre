@@ -28,7 +28,7 @@ extern "C" char DAT_141afb9a8[];
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_DownloadRequest_ctor_77020(void* self, void* a2, void* v9);  // 141377020
 extern "C" void* JsonWriter_ctor_07e40(void* out, void* src);  // 141407e40
-extern "C" void sub_141378d60(void* self, void* v);
+extern "C" void JsonWriter_assign(void* self, void* v);  // 141378d60
 
 namespace {
 struct Out {
@@ -49,7 +49,7 @@ extern "C" void* sub_141378260(Struct_141378260_a1* self, void* download /* src:
     if (object->unk08 == 0 && object->unk28 > 0) {
         Scratch scratch;
         void* jsonWriter = JsonWriter_ctor_07e40(&scratch, object);
-        sub_141378d60(&self->unk21FB8, jsonWriter);
+        JsonWriter_assign(&self->unk21FB8, jsonWriter);
     }
     if (out.fn)
         out.fn(out.p);

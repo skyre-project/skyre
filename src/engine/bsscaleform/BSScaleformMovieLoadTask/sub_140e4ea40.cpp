@@ -25,11 +25,11 @@ extern "C" Struct_140e47c00* GFxTextFormattingState_assign(void* dst, void* src)
 extern "C" void* ScaleformTextBlock_assign(void* dst, void* src);  // 140e47e10
 extern "C" void GFxTextFormat_dtor(void* p);  // 140d403b0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
-extern "C" void sub_140d4fb80(void* p);
+extern "C" void GFxFontHandle_Release(void* p);  // 140d4fb80
 extern "C" u64 GetWideStringLength_40870(void* p);  // 140e40870
 extern "C" void GFxParagraphFormatter_InitCustomWordWrapping(void* a1);  // 140e4e8c0
 extern "C" unsigned sub_140e2fcb0(unsigned a, unsigned b, int c);
-extern "C" void sub_140e32fc0(void* pool, void* buf);
+extern "C" void GFxTextLineBuffer_TextLineAllocator_FreeLine(void* pool, void* buf);  // 140e32fc0
 extern "C" void* sub_140e2f760(void* pool, unsigned size, int flag);
 extern "C" u64 sub_140e53a20(char* p, u64 v);
 extern "C" u64 GFxTextLineBuffer_Line_GetFormatData(void* p);  // 140e331c0
@@ -239,7 +239,7 @@ struct LineCursor {
         if (composition)
             GRefCountNTSImpl_Release(composition);
         if (lastFont)
-            sub_140d4fb80(lastFont);
+            GFxFontHandle_Release(lastFont);
     }
 };
 static_assert(sizeof(LineCursor) == 0x110 && offsetof(LineCursor, glyphs) == 0xD8, "retail layout");
@@ -305,7 +305,7 @@ __forceinline Line* GetTemporaryLine(Formatter* formatter, unsigned int size) {
     const bool isBigEnough = line && size < (line->sizeAndFlags & Line::kSizeMask);
     if (!isBigEnough) {
         if (line)
-            sub_140e32fc0(allocator, line);  // FreeLine
+            GFxTextLineBuffer_TextLineAllocator_FreeLine(allocator, line);  // FreeLine
         line = (Line*)sub_140e2f760(allocator, size + kReserve, 1);  // AllocLine
     }
     return line;

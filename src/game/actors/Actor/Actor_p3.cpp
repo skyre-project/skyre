@@ -109,7 +109,7 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" float* sub_1406f66f0(AIProcess*, unsigned char);
-extern "C" float* sub_1406c9fa0(Actor*, unsigned char);
+extern "C" float* Actor_GetWeaponPosition(Actor*, unsigned char);  // 1406c9fa0
 extern "C" void NiPoint3_Unitize(void*);  // 1402b6540
 extern "C" {
 extern char desc_1420db9f8[];
@@ -233,7 +233,7 @@ extern "C" bool TESObjectREFR_GetQuestObject(Actor* actor);  // 1402e5a50
 extern "C" bool TESPackage_IsInterruptPackage(TESPackage* package);  // 14049c4d0: TESPackage::IsInterruptPackage
 extern "C" unsigned char IAnimationGraphManagerHolder_SetGraphVariableInt(IAnimationGraphManagerHolder* holder, const clib::BSFixedString* name, int value);  // 140553580: SetGraphVariableInt
 extern "C" void MagicTarget_Dispel_d1390(MagicTarget* target, bool value);  // 1405d1390: dispels all effects
-extern "C" void sub_14016edb0(clib::ExtraDataList* extraList);  // stops the sound it carries
+extern "C" void ExtraDataList_RemoveSayToInfoExtra(clib::ExtraDataList* extraList);  // 14016edb0: stops the sound it carries
 extern "C" void Actor_EndDeferredKill(Actor* actor, Actor* target);  // 1406cc950
 extern "C" bool ActorState_DoClearMoveModeBits(ActorState* state, unsigned int movementFlags);  // 1406e14d0: clears them
 extern "C" unsigned int* AIProcess_GetTarget(AIProcess* process, unsigned int* result);  // 1406e9700: the target's handle
@@ -287,7 +287,7 @@ __forceinline void LeaveHighProcess(Actor* actor) {
     AIProcess_ReleaseHighProcessRefObject(actor->currentProcess);
     if (AIProcess_GetArrested(actor->currentProcess))
         ProcessLists_pInstance->StopCombatAndAlarmOnActor(actor, false);
-    sub_14016edb0(&actor->extraList);
+    ExtraDataList_RemoveSayToInfoExtra(&actor->extraList);
     actor->boolFlags &= ~0x10u;
 }
 
@@ -447,7 +447,7 @@ bool Actor::GetWeaponMovement(unsigned char mode /* src: GUESS (low) */, float* 
     NiAVObject* obj3D = this->Get3D1(false);  // src: GUESS (medium)
     if (obj3D && this->currentProcess) {
         float* procVec = sub_1406f66f0(this->currentProcess, mode);  // src: GUESS (low)
-        float* actorVec = sub_1406c9fa0(this, mode);  // src: GUESS (low)
+        float* actorVec = Actor_GetWeaponPosition(this, mode);  // src: GUESS (low)
         float actorY = actorVec[1];  // src: GUESS (low)
         float actorZ = actorVec[2];  // src: GUESS (low)
         float actorX = actorVec[0];  // src: GUESS (low)

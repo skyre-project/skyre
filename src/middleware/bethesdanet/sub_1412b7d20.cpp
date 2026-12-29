@@ -1,4 +1,4 @@
-// name: BSPlatform::CuratedContentWatcher::CuratedContentWatcher  // src: GUESS (confidence: low) (Constructs 0x90-byte object: vptr, header fields, two sub-object init pairs at +0x18/+0x30, zeroes +0x80/+0x88; returns self)
+// name: BSBlacklist::BSBlacklist  // src: GUESS (confidence: medium) (its request is called BSBlacklist--bnet::Mods::SearchDefaultContent)
 // Constructs 0x90-byte object: vptr, header fields, two sub-object init pairs at +0x18/+0x30, zeroes +0x80/+0x88; returns self.
 
 namespace {

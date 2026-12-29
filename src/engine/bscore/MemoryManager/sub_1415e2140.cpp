@@ -9,10 +9,10 @@ struct Struct_1415e2140_found {
 };
 static_assert(sizeof(Struct_1415e2140_found) == 0xE0, "Struct_1415e2140_found layout");
 }
-extern "C" unsigned long long sub_1415e2970(const void* name);
+extern "C" unsigned long long FindMarketplaceItem(const void* name);  // 1415e2970
 
 extern "C" unsigned long long sub_1415e2140(unsigned long long unusedArg /* src: GUESS (low) */, const char*** nameRef /* src: GUESS (low) */, int clearFlag /* src: GUESS (low) */) {
-    Struct_1415e2140_found* found = (Struct_1415e2140_found*)sub_1415e2970(**nameRef);  // src: GUESS (medium)
+    Struct_1415e2140_found* found = (Struct_1415e2140_found*)FindMarketplaceItem(**nameRef);  // src: GUESS (medium)
     if (found) {
         if (!clearFlag)
             *((char*)found->unkDE) = clearFlag;

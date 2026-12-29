@@ -17,7 +17,7 @@ struct Opaque_140a714e0_third;
 struct Opaque_140a714e0_unusedOut;
 
 extern "C" void* Rec_ctor_74320(void* out, const void* p, void* q);  // 140a74320
-extern "C" bool sub_140a747c0(void* out, void* a, void* b);
+extern "C" bool CompareCatalogEntriesByPluginName(void* out, void* a, void* b);  // 140a747c0
 extern "C" void Rec_Swap(void* a, Struct_140a6de20* b);  // 140a74010
 
 extern "C" __int64 sub_140a714e0(Opaque_140a714e0_first* first /* src: GUESS (low) */, Struct_140a6de20* second /* src: GUESS (low) */, Opaque_140a714e0_third* third /* src: GUESS (low) */, Opaque_140a714e0_order* order /* src: GUESS (low) */) {
@@ -26,16 +26,16 @@ extern "C" __int64 sub_140a714e0(Opaque_140a714e0_first* first /* src: GUESS (lo
     Opaque_140a714e0_unusedOut* unusedOut;  // src: GUESS (low) out-param passed uninitialised
     Struct_140a6de20* keyA = (Struct_140a6de20*)Rec_ctor_74320(bufA, first, third);  // src: GUESS (low)
     Struct_140a6de20* keyB = (Struct_140a6de20*)Rec_ctor_74320(bufB, second, unusedOut);  // src: GUESS (low)
-    if (sub_140a747c0(&order, keyB, keyA))
+    if (CompareCatalogEntriesByPluginName(&order, keyB, keyA))
         Rec_Swap(second, (Struct_140a6de20*)first);
     Struct_140a6de20* keyB2 = (Struct_140a6de20*)Rec_ctor_74320(bufB, second, unusedOut);  // src: GUESS (low)
     Struct_140a6de20* keyC = (Struct_140a6de20*)Rec_ctor_74320(bufA, third, unusedOut);  // src: GUESS (low)
-    bool stage1 = sub_140a747c0(&order, keyC, keyB2);  // src: GUESS (low)
+    bool stage1 = CompareCatalogEntriesByPluginName(&order, keyC, keyB2);  // src: GUESS (low)
     if (stage1) {
         Rec_Swap(third, second);
         Struct_140a6de20* keyA2 = (Struct_140a6de20*)Rec_ctor_74320(bufB, first, unusedOut);  // src: GUESS (low)
         Struct_140a6de20* keyB3 = (Struct_140a6de20*)Rec_ctor_74320(bufA, second, unusedOut);  // src: GUESS (low)
-        bool stage2 = sub_140a747c0(&order, keyB3, keyA2);  // src: GUESS (low)
+        bool stage2 = CompareCatalogEntriesByPluginName(&order, keyB3, keyA2);  // src: GUESS (low)
         if (stage2)
             Rec_Swap(second, (Struct_140a6de20*)first);
         return stage2;  // src: GUESS (low)

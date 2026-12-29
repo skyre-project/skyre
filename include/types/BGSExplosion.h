@@ -148,7 +148,7 @@ struct BGSExplosion : public TESBoundObject, public TESFullName, public TESModel
     SKD_METHOD BGSExplosion* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140261660
     SKD_METHOD void* GetDecalTextureSet(unsigned flags /* src: GUESS (low) */);    // sub_140261400
     SKD_METHOD long long TestHavokLayer();              // sub_140261450
-    SKD_METHOD float GetOuterRadius();                  // sub_140261290
+    SKD_METHOD float GetOuterRadius_61290();                  // sub_140261290
     SKD_METHOD float GetScaledFloatField();             // sub_1402612d0
 };
 

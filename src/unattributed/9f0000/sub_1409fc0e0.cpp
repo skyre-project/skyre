@@ -7,7 +7,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 struct SkyrimVM;
-extern "C" int sub_1409da820(void* a, u64 b, TESForm* c);
+extern "C" int SkyrimVM_RemoveInventoryEventFilter(void* a, u64 b, TESForm* c);  // 1409da820
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" char DAT_141992df0[];
 
@@ -18,5 +18,5 @@ extern "C" int sub_1409fc0e0(BSScript__Internal__VirtualMachine* self /* src: GU
     SkyrimScript__HandlePolicy* manager = (SkyrimScript__HandlePolicy*)(*(BSScript__Internal__VirtualMachine_vtbl**)self)->GetObjectHandlePolicy1(self);  // src: COMMONLIB (IVirtualMachine::GetObjectHandlePolicy, slot 0x2D)
     u64 query = (*(SkyrimScript__HandlePolicy_vtbl**)manager)->GetHandleForObject(manager, 0x8e, source);  // src: COMMONLIB (IObjectHandlePolicy::GetHandleForObject; 0x8E = ActiveEffect VM type id)
     // Removes the filter entry from the VM event filter table (sub_1409da820 = VirtualMachine::RemoveEventFilterEntry).
-    return sub_1409da820(GameVM_pInstance, query, filter);
+    return SkyrimVM_RemoveInventoryEventFilter(GameVM_pInstance, query, filter);
 }

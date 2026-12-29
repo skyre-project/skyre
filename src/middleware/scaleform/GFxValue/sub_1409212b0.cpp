@@ -76,7 +76,7 @@ extern "C" int EnchantConstructItem_Compare(void** a1, void** a2);  // 14091f0a0
 extern "C" void CraftingSubMenus_EnchantConstructMenu_CreateEffectFunctor_Reset(char* p);  // 14091f720
 extern "C" __int64 EnchantConstructSelections_Clear(__int64* a1);  // 14091f7a0
 extern "C" long long EnchantConstructItem_WriteToMovie(void* a1, void* a2);  // 140923670
-extern "C" long long sub_1409262d0(CraftingSubMenus__EnchantConstructMenu* a1, void* a2);
+extern "C" long long CraftingSubMenus_EnchantConstructMenu_SetItemPreview(CraftingSubMenus__EnchantConstructMenu* a1, void* a2);  // 1409262d0
 extern "C" void CraftingSubMenus_EnchantConstructMenu_SetFilter(CraftingSubMenus__EnchantConstructMenu* a1, int a2, char a3);  // 140927750
 extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateIngredientList(CraftingSubMenus__EnchantConstructMenu* a1);  // 1409280e0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
@@ -186,7 +186,7 @@ extern "C" void sub_1409212b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
     }
 
     EnchantConstructSelections_Clear((__int64*)&enchantConstructMenu->selected);
-    sub_1409262d0(enchantConstructMenu, nullptr);
+    CraftingSubMenus_EnchantConstructMenu_SetItemPreview(enchantConstructMenu, nullptr);
     CraftingSubMenus_EnchantConstructMenu_SetFilter(enchantConstructMenu, 0x7F, 0);
     CraftingSubMenus_EnchantConstructMenu_UpdateIngredientList(enchantConstructMenu);
     CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(enchantConstructMenu, listEntries, 0);

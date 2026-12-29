@@ -98,10 +98,10 @@ __forceinline void UpdatePicture(UI_listEntry* banner) {
         const float x = (right + left) * 0.5f;
         const float y = (top + bottom) * 0.5f;
         ui::ShowImage(banner->unkC8, ui::FindPicture(ui::kPicture_Loading), left, top, right, bottom);
-        ui::ShowImage(banner->unkD0, sub_1415e3c30(PictureKey(banner)), x - 425.0f, y - 250.0f, x + 425.0f, y + 250.0f);
+        ui::ShowImage(banner->unkD0, RecordCache_GetTexture(PictureKey(banner)), x - 425.0f, y - 250.0f, x + 425.0f, y + 250.0f);
         return;
     }
-    sub_1415f5aa0(banner->unkC8, sub_1415e3c30(PictureKey(banner)));
+    UI_image_SetTexture(banner->unkC8, RecordCache_GetTexture(PictureKey(banner)));
     ui::SetRect(banner->unkC8, left, top, right, bottom);
     FillWithPicture(banner->unkC8);
     ui::Slots(banner->unkC8)->Show(true);
@@ -217,12 +217,12 @@ extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char
 extern "C" Vec32* std_vector_T32_ctor(Vec32* self, Vec32* src);  // 140119be0
 extern "C" long long std_vector_EmplaceReallocate_391c0(long long* v, void* where, unsigned long long* val);  // 1401391c0
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
-extern "C" void sub_1415f5330(char* s);
+extern "C" void UI_Text_SetStartMenuFont(char* s);  // 1415f5330
 extern "C" void UI_Text_SetText(UI_Text* self, Str* s);  // 1415f5400
 extern "C" void UI_tag_SetText(char* self, const char* text);  // 141620eb0
 extern "C" void UI_tag_SetRect(char* self, const Vec4* in);  // 141621100
 extern "C" Tag* UI_tag_ctor(Tag* self, void* parent);  // 141621210
-extern "C" long long sub_141624330(UI_listEntry* a1, UI_Text* a2, const char* a3, int a4, Blk16* a5, int a6);
+extern "C" long long UI_listEntry_SetupText(UI_listEntry* a1, UI_Text* a2, const char* a3, int a4, Blk16* a5, int a6);  // 141624330
 extern "C" __m128 DAT_141b5c430;
 extern "C" __m128 DAT_141b5c2b0;
 extern "C" __m128 DAT_141b5c2a0;
@@ -322,7 +322,7 @@ void UI_bannerEntry::Update_141626790(float seconds /* src: GUESS (high) */) {
     const float textLeft = text->left;  // src: GUESS (high)
     const float textRight = UIText_MeasureSelectedString_f50e0(text) + textLeft;  // src: GUESS (high)
     const float textTop = ((UI_Text*)this->unk90)->top;  // src: GUESS (high)
-    sub_1415f5aa0(this->unk170, ui::FindPicture(ui::kPicture_Underline));
+    UI_image_SetTexture(this->unk170, ui::FindPicture(ui::kPicture_Underline));
     ui::SetRect(this->unk170, textLeft, textTop + 180.0f, textRight, textTop + 187.0f);
 
     UpdateTags(this, textLeft, textTop + 187.0f + 216.0f, seconds);
@@ -343,7 +343,7 @@ void UI_bannerEntry::PopulateItemDetails() {
     if (titleStr->cap >= 0x10) {
         titlePtr = titleStr->ptr;
     }
-    sub_141624330(this, (UI_Text*)self_->unk90, titlePtr, 0x96, &blk, 0);
+    UI_listEntry_SetupText(this, (UI_Text*)self_->unk90, titlePtr, 0x96, &blk, 0);
 
     Struct_141624510* info = self_->unk58;  // src: GUESS (medium) detail info block
     if (info->unkCC != info->unkC8) {
@@ -385,7 +385,7 @@ void UI_bannerEntry::PopulateItemDetails() {
         self_->unk145 = 0;
     }
 
-    sub_1415f5330((char*)self_->unk148);
+    UI_Text_SetStartMenuFont((char*)self_->unk148);
     const char* byWhomLoc = (const char*)StringInternMap_GetOrInsert("ByWhom: ");  // src: GUESS (medium) localized label
     AutoStr authorStr(byWhomLoc, str_len(byWhomLoc));  // src: GUESS (medium) author line text
 
@@ -414,7 +414,7 @@ void UI_bannerEntry::PopulateItemDetails() {
     if (authorStr.cap >= 0x10) {
         authCStr = authorStr.ptr;
     }
-    sub_141624330(this, self_->unk148, authCStr, 0x50, &blk, 0);
+    UI_listEntry_SetupText(this, self_->unk148, authCStr, 0x50, &blk, 0);
 
     UI_Text* obj148 = self_->unk148;  // src: GUESS (low) detail sub-object
     if (obj148->unkE0) {

@@ -51,7 +51,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 // sub_14073aa20: IItemChangeVisitor reset; conditional array teardown, then vtable store, returns vtable.
 struct ScrapArray_14073aa20;
-extern "C" long long sub_140955810(void*);
+extern "C" long long BSTHashMap_unsigned_int_ItemChange_dtor(void*);  // 140955810
 
 // sub_140240230  name: InventoryChanges::~InventoryChanges  // src: GUESS (confidence: medium) (destroys member at +0x10 via ArrayRecords::Destroy, then resets vptr; destructor body)
 // sub_140240230 -- sub_140240130(p+0x10); then set vptr at p[0] (IItemChangeVisitor-style).
@@ -128,7 +128,7 @@ void** InventoryChanges__IItemChangeVisitor::Reset() {
 // sub_140955bf0: constructor; runs base ctor on this+0x10, sets vptr at [this], returns vftable.
 void** InventoryChanges__IItemChangeVisitor::InventoryChanges_140955bf0() {
     SKD_FN(140955bf0);
-    sub_140955810(((Struct_140955bf0_this*)this)->unk10);
+    BSTHashMap_unsigned_int_ItemChange_dtor(((Struct_140955bf0_this*)this)->unk10);
     *(void**)this = InventoryChanges_IItemChangeVisitor_vftable;
     return (void**)InventoryChanges_IItemChangeVisitor_vftable;
 }

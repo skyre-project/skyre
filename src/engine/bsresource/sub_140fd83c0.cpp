@@ -1,4 +1,4 @@
-// name: BSResource::EntryBucketQueue<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<BSTextureDB::DBTraits,BSResource::EntryDB<BSTextureDB::DBTraits> >::CArgs>,64>::Process<<lambda_592d2cd0d9b1f403c51dd0738b598f61> >  // src: FO4_PDB (??$Process@V<lambda_592d2cd0d9b1f403c51dd0738b598f61>@@@?$EntryBucketQueue@V?$Entry@V?$NiPointer@VNiTexture@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSTextureDB@@V?$EntryDB@UDBTraits@BSTextureDB@@@BSResource@@@BSResource@@@BSResource@@$0EA@@BSResource@@QEAAXAEBV<lambda_592d2cd0d9b1f403c51dd0738b598f61>@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 12.7, 5.4 above the next one)
+// name: BSResource::EntryDB<BSTextureDB::DBTraits>::FlushReleases  // src: GUESS (confidence: medium) (removes entries waiting in the release queues, one queue or all 32 by flag; callers clear or purge textures)
 // sub_140fd83c0: same double-buffer drain as sub_14042d4a0 but with a 32-entry
 // index ring (index word at +0x428 advanced as (idx+1)&0x1f) and a 32-iteration
 // outer loop. Popped nodes go to sub_140664eb0; the reset path (param_2 == 0)

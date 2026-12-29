@@ -405,7 +405,7 @@ struct Struct_14148fa10_slot {
 static_assert(sizeof(Struct_14148fa10_slot) == 0x10, "Struct_14148fa10_slot layout");
 }
 extern "C" long long* BSScript_Variable_AsArrayReference(void* self);  // 1414909a0
-extern "C" void sub_14149c330(void* obj);
+extern "C" void BSScript_Array_ClearElements(void* obj);  // 14149c330
 extern "C" void BSScript_Object_ReleaseAndFree(BSScript__Object* value);  // 140385410
 extern "C" void BSScript_Variable_FromObject_90830(void* self, void* outValue);  // 141490830
 // 141490830: src: GUESS (medium) out-slot pointer
@@ -465,7 +465,7 @@ static_assert(sizeof(Struct_14148f770_obj) == 0x8, "Struct_14148f770_obj layout"
 extern "C" void* MemoryManager_GetThreadScrapHeap_e3f00(void* out);  // 140ce3f00
 extern "C" char* AllocateFromScrapHeap(char* a, char* b);  // 140ce3f70
 extern "C" unsigned int BSScript_Object_CountReferencesToTarget(void* a1, const void* a2, void* a3, int a4);  // 14148f100
-extern "C" void sub_14148ff60(void* a1);
+extern "C" void BSTBTree_dtor(void* a1);  // 14148ff60
 extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" void* BSScript_Variable_FromArray(void* a1, void* a2);  // 141490a30
 extern "C" void BSScript_Array_dtor(void* a1);  // 14149bce0
@@ -533,7 +533,7 @@ struct ScrapBuf {
     }
 
     __forceinline ~ScrapBuf() {
-        sub_14148ff60(this);
+        BSTBTree_dtor(this);
     }
 };
 
@@ -584,7 +584,7 @@ struct ScrapStream {
     }
 
     __forceinline ~ScrapStream() {
-        sub_14148ff60(this);
+        BSTBTree_dtor(this);
     }
 };
 
@@ -1323,7 +1323,7 @@ void BSScript__Object::ClearObjectVariables() {
             if (tagCopy - 0xBu <= 4u ||
                 (wide = tagCopy, tagCopy >= 0x10u) && ((wide = *(unsigned long long*)slot) & 1)) {
                 Struct_1414d3850** ptr = (Struct_1414d3850**)BSScript_Variable_AsArrayReference(slot);  // src: GUESS (medium) object pointer in slot
-                sub_14149c330(*ptr);
+                BSScript_Array_ClearElements(*ptr);
             } else {
                 if ((unsigned)wide >= 0x10u) {
                     bool isTagged = tagCopy >= 0x10u && (tagCopy & 1);  // src: GUESS (low)

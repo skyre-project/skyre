@@ -1,4 +1,4 @@
-// name: BSTSingletonImplicit<`anonymous namespace'::StageEventSource>::QInstance  // src: FO4_PDB (?QInstance@?$BSTSingletonImplicit@UStageEventSource@?A0x1eb8b661@@@@SAAEAUStageEventSource@?A0x1eb8b661@@XZ, best candidate within its source file (tools: small pool), confidence: low: score 10.0, 7.0 above the next one)
+// name: BSTSingletonImplicit<StageEventSource>::QInstance  // src: GUESS (confidence: medium) (guarded static event source for quest stages; same as ours without the anonymous namespace)
 // sub_140662e10: lazy thread-safe init of static table at 0x143230960; returns its address
 #include "types/Struct_1406635b0.h"
 #include <windows.h>

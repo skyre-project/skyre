@@ -1,7 +1,7 @@
 // name: BSResource::GlobalTree::ProbeRecordStream  // src: GUESS (confidence: medium) (builds a resolver guard, calls OpenRecordStream, returns its negated result)
 // Constructs a guard, runs sub_140ec8d00 into a 192-byte buffer, returns the negated bool result.
 #include "types/Struct_140ec9c20.h"
-extern "C" char* sub_140ec7ef0(void* self);
+extern "C" char* BSResource_ScopedGlobalRef_ctor(void* self);  // 140ec7ef0
 extern "C" void sub_140ec7f60(void*);
 extern "C" bool BSResource_GlobalTree_OpenRecordStream(void* a1, void* a2, void* a3);  // 140ec8d00
 
@@ -10,7 +10,7 @@ namespace {
 // passed to sub_140ec8700 / sub_140ec87d0 / sub_140ec89c0 / sub_140ec8d00 (retail guard+8)
 struct Guard {
     alignas(8) char d[0xc0];
-    Guard() { sub_140ec7ef0(d); }
+    Guard() { BSResource_ScopedGlobalRef_ctor(d); }
     ~Guard() { reinterpret_cast<void (*)(char*)>(&sub_140ec7f60)(d); }
 };
 }

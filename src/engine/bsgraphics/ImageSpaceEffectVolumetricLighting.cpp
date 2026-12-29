@@ -75,7 +75,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 extern "C" void* ImageSpaceShaderParam_ctor(char* self);  // 14152ae10
-extern "C" long long sub_141553df0(ImageSpaceEffect* a1, unsigned n);
+extern "C" long long ImageSpaceEffect_SetEffectCount(ImageSpaceEffect* a1, unsigned n);  // 141553df0
 extern "C" void ImageSpaceTexture_SetTextureRenderTarget(void* self, int a2);  // 141554f40
 extern "C" unsigned long long ImageSpaceTexture_SetTextureDepthBuffer(void* self, unsigned a2);  // 141554f90
 extern "C" void sub_141555130(char* a, unsigned int b);
@@ -154,7 +154,7 @@ __forceinline void mm_free(void* p) {
 }
 
 }
-extern "C" char* sub_14101ccb0(void* a1, uint64_t a2, uint32_t a3);
+extern "C" char* BSGraphics_State_FindCameraDataCache(void* a1, uint64_t a2, uint32_t a3);  // 14101ccb0
 extern "C" void* D3DXMatrixTranspose_a9c78(void* pOut, const void* pM);  // 1415a9c78
 extern "C" void* D3DXMatrixInverse(void* pOut, float* pDeterminant, const void* pM);  // 1415a9c72
 extern "C" float crt_powf(float x, float y);  // 1415a98ca
@@ -253,7 +253,7 @@ void ImageSpaceEffectVolumetricLighting::Teardown() {
 __int64 ImageSpaceEffectVolumetricLighting::Init(char* ctx__p /* src: GUESS (low) */) {
     ImageSpaceManager* ctx = (ImageSpaceManager*)ctx__p;
     SKD_FN(14154fbc0);
-    sub_141553df0(this, 1);
+    ImageSpaceEffect_SetEffectCount(this, 1);
 
     PassSlot* slot1 = new PassSlot();  // src: GUESS (medium)
     this->SetEffectTexture(1, (char*)slot1, 0);
@@ -313,7 +313,7 @@ __int64 ImageSpaceEffectVolumetricLighting::Init(char* ctx__p /* src: GUESS (low
 char ImageSpaceEffectVolumetricLighting::SetupConstantBuffer() {
     SKD_FN(141550010);
     ImageSpaceShaderParam* cb = (ImageSpaceShaderParam*)(*(void**)this->effectParams.data);
-    Opaque_141550010_camMat* camMat = (Opaque_141550010_camMat*)(sub_14101ccb0(g_BSGraphics_ShadowSampleSet, g_ImageSpaceEffectVolumetricLighting_UpdateParams_qword, 0) + 0xB0);
+    Opaque_141550010_camMat* camMat = (Opaque_141550010_camMat*)(BSGraphics_State_FindCameraDataCache(g_BSGraphics_ShadowSampleSet, g_ImageSpaceEffectVolumetricLighting_UpdateParams_qword, 0) + 0xB0);
 
     Mat4x4 matA;
     Mat4x4 matB;

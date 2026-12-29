@@ -21,7 +21,7 @@ extern "C" int DAT_143351354;  // the log channel's number, "bdk_engine_state"
 extern "C" void bnet_Log_BDK_Engine_State(int level, const char* text, ...);  // 1412f8130: log
 extern "C" void bnet_ReportLog_bdk_engine_state(int level, const char* text, ...);  // 1412f81b0: report, the same channel
 extern "C" void bnet_Network_Update(Service* self);  // 141348180: runs the service until it is empty
-extern "C" void sub_141348890(Service* self);  // tells every job that it is over
+extern "C" void bnet_Network_SignalStop(Service* self);  // 141348890: tells every job that it is over
 
 extern "C" void sub_1412fecc0(Service* self) {
     bnet::Log(DAT_143351354, bnet_Log_BDK_Engine_State, bnet_ReportLog_bdk_engine_state, 0, "BDK Terminating Job Queues");
@@ -29,5 +29,5 @@ extern "C" void sub_1412fecc0(Service* self) {
     if (!self->jobQueues.vtbl->IsDone(&self->jobQueues))
         return;
     self->state = Service::kJobQueuesTerminated;
-    sub_141348890(self);
+    bnet_Network_SignalStop(self);
 }

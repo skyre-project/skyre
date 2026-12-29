@@ -50,7 +50,7 @@ namespace {
 struct Variant;
 }
 extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
-extern "C" unsigned long long sub_1409fdfd0(unsigned long long* self, unsigned int idx, unsigned int tag);
+extern "C" unsigned long long BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame(unsigned long long* self, unsigned int idx, unsigned int tag);  // 1409fdfd0
 extern "C" long long BSScript_TypeTraits_BGSKeyword_ExtractFromVariable(int* a1);  // 140a164e0
 extern "C" long long BSScript_TypeTraits_BGSLocation_GetFromStackFrame(char* a1, unsigned a2, unsigned a3);  // 140a165c0
 namespace {
@@ -210,8 +210,8 @@ unsigned int NativeFunction5::MarshallAndDispatch_140a166e0(int* objectHandle /*
     SKD_FN(140a166e0);
     unsigned int typeTag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);  // src: GUESS (low)
     long long objectPtr = BSScript_TypeTraits_BGSLocation_GetFromStackFrame((char*)frame, 0, typeTag);  // src: GUESS (low)
-    unsigned long long nameArg = sub_1409fdfd0((unsigned long long*)frame, 1u, typeTag);  // src: GUESS (low)
-    unsigned long long objNameArg = sub_1409fdfd0((unsigned long long*)frame, 2u, typeTag);  // src: GUESS (low)
+    unsigned long long nameArg = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame((unsigned long long*)frame, 1u, typeTag);  // src: GUESS (low)
+    unsigned long long objNameArg = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame((unsigned long long*)frame, 2u, typeTag);  // src: GUESS (low)
 
     int optArg0;  // src: GUESS (medium)
     if (frame->size > 3) {
@@ -265,8 +265,8 @@ bool NativeFunction5::CallNativeFunction_Bool_3Obj_2Int(int* objHandle /* src: G
     SKD_FN(140a16960);
     unsigned int typeTag = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)args->parent, (unsigned long long)args);  // src: GUESS (medium)
     long long location = ((long long (*)(char*, unsigned, unsigned, void*))BSScript_TypeTraits_BGSLocation_GetFromStackFrame)((char*)args, 0, typeTag, vmCtx);  // src: GUESS (low)
-    unsigned long long objectOne = ((unsigned long long (*)(unsigned long long*, unsigned int, unsigned int, void*))sub_1409fdfd0)((unsigned long long*)args, 1, typeTag, vmCtx);  // src: GUESS (low)
-    unsigned long long objectTwo = ((unsigned long long (*)(unsigned long long*, unsigned int, unsigned int, void*))sub_1409fdfd0)((unsigned long long*)args, 2, typeTag, vmCtx);  // src: GUESS (low)
+    unsigned long long objectOne = ((unsigned long long (*)(unsigned long long*, unsigned int, unsigned int, void*))BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame)((unsigned long long*)args, 1, typeTag, vmCtx);  // src: GUESS (low)
+    unsigned long long objectTwo = ((unsigned long long (*)(unsigned long long*, unsigned int, unsigned int, void*))BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame)((unsigned long long*)args, 2, typeTag, vmCtx);  // src: GUESS (low)
 
     unsigned int argc = args->size;  // src: GUESS (medium)
     unsigned int firstUint;  // src: GUESS (low)

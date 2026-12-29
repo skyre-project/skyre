@@ -1,4 +1,4 @@
-// name: I_detailsPage::UpdateOnSaleState  // src: GUESS (confidence: low) (sets 0x400 flags on two sizer children, clears a byte, dispatches on OnSale vtable)
+// name: I_detailsPage::HideOnSale  // src: GUESS (confidence: medium) (sets the hidden bit of two sizer items and switches the OnSale child off; used for owned or free items)
 // sub_1415c67d0: sets 0x400 flag on two box-sizer child entries, clears a byte, and dispatches on the OnSale vtable.
 #include <windows.h>
 #include "global_names.h"  // global names

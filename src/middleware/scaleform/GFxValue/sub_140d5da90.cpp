@@ -75,8 +75,8 @@ extern "C" void GFxDisplayContext_PreDisplay(GFxDisplayContext* a1, void* a2, vo
 extern "C" void sub_140deffa0(GFxDisplayContext* a1, void* a2, void* a3, void* a4, void* a5, int a6, int a7);
 extern "C" unsigned char GFxDisplayContext_BeginFilters(void* a1, void* a2, void* a3, void* a4);  // 140defa40
 extern "C" int GFxCharacter_GetActiveBlendMode(void* a1);  // 140d33620
-extern "C" char sub_140e06f20(void* a1, void* a2, void* a3, void* a4, int a5, unsigned char a6);
-extern "C" void GFxDisplayList_Display(void* a1, GFxDisplayContext* a2);
+extern "C" char GFxDrawingContext_Display(void* a1, void* a2, void* a3, void* a4, int a5, unsigned char a6);  // 140e06f20
+extern "C" void GFxDisplayList_Display(void* a1, GFxDisplayContext* a2);  // 140d3a7d0
 extern "C" void GFxDisplayContext_EndFilters(GFxDisplayContext* a1, void* a2, void* a3, void* a4, unsigned char a5);  // 140df00a0
 extern "C" long long GFxDisplayContext_PostDisplay(GFxDisplayContext* a1, void* a2);  // 140df09f0
 extern "C" long long GFxDisplayContext_PopMask(GFxDisplayContext* a1);  // 140df09b0
@@ -174,7 +174,7 @@ extern "C" char sub_140d5da90(GFxSprite* self, GFxDisplayContext* context) {
     if (full) {
         if (self->pDrawingAPI) {
             int activeBlendMode = GFxCharacter_GetActiveBlendMode(self);
-            sub_140e06f20(self->pDrawingAPI, context, (void*)context->pParentMatrix, pcxform, activeBlendMode, self->ClipDepth != 0);
+            GFxDrawingContext_Display(self->pDrawingAPI, context, (void*)context->pParentMatrix, pcxform, activeBlendMode, self->ClipDepth != 0);
         }
         Struct_140d66970* userData = (Struct_140d66970*)self->pUserData;
         if (userData) {

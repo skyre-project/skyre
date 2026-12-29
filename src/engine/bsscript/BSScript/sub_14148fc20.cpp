@@ -1,4 +1,4 @@
-// name: ReleaseNodeTree  // src: GUESS (confidence: low) (recurses over child slots at +0x30 with count at +0x68, then frees or pushes node onto ctx+0x18 free)
+// name: BSTBTree::FreeSubtree  // src: GUESS (confidence: medium) (recurses over child count plus one child pointers, then frees the node or puts it on the free list)
 #include "types/ScriptReferenceListNode.h"
 #include "types/Struct_14148fc20.h"
 #include <windows.h>

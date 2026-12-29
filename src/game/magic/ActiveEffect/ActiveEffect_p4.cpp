@@ -57,7 +57,7 @@ struct DisplaceVisitor {
 };
 }
 extern "C" char DAT_1418f5c80[];
-extern "C" void sub_140419db0(void*, void*, void*);
+extern "C" void BSSimpleList_void_RemoveAll(void*, void*, void*);  // 140419db0
 extern "C" void ReferenceEffect_InstantiateHitEffects(void*, void*);  // 1405db1a0
 namespace {
 struct ListHdr {
@@ -73,7 +73,7 @@ struct ListHdr {
 struct LNode {
     void* x;
     LNode* next;
-    __forceinline ~LNode() { sub_140419db0(this, 0, 0); }
+    __forceinline ~LNode() { BSSimpleList_void_RemoveAll(this, 0, 0); }
     static void operator delete(void* p, size_t n) { operator_delete_sized(p, n); }
 };
 }

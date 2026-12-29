@@ -1,4 +1,4 @@
-// name: BSPlatform::CategoryRecord::CategoryRecord_FromBNet  // src: GUESS (confidence: medium) (Constructs an object at a1 from the source record a2 (fields at +0x5A0, +0x658, +0x758) and returns a1)
+// name: BSPlatform::EntitlementMapping_FromBNet  // src: GUESS (confidence: medium) (copies an entitlement mapping of the library into the game's record)
 // Constructs an object at a1 from the source record a2 (fields at +0x5A0, +0x658, +0x758) and returns a1.
 
 namespace {
@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_1413137d0_s) == 0x760, "Struct_1413137d0_s layout");
 }
 struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" unsigned sub_1412b4b00(unsigned v);
+extern "C" unsigned BSPlatform_ToEntitlementStatus(unsigned v);  // 1412b4b00
 extern "C" void sub_141326780(void* dst, void* src);
 
 extern "C" void* sub_1413137d0(void* self, Struct_1413137d0_s* s) {
@@ -41,7 +41,7 @@ extern "C" void* sub_1413137d0(void* self, Struct_1413137d0_s* s) {
         p->unk10 = 0;
         BSString_Set_0d710((BSStr*)&p->unk08, (const char*)&s->unk658, 0);
         p->unk18 = s->unk758;
-        p->unk20 = sub_1412b4b00(s->unk00);
+        p->unk20 = BSPlatform_ToEntitlementStatus(s->unk00);
         sub_141326780(&p->unk28, s);
     } catch (...) {
         throw;

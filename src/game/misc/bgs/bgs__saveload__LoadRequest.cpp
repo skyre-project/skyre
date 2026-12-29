@@ -10,8 +10,8 @@ extern "C" bgs__saveload__Request* BGSSaveLoadRequest_ctor(bgs__saveload__Reques
 extern "C" char DAT_14190ac08[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-// sub_14062b950  name: BGSObjectTaker::BGSObjectTaker  // src: GUESS (confidence: low) (writes vtable, moves a pointer out of srcPtr, sets two bools and an int; constructor shape)
-bgs__saveload__LoadRequest* bgs__saveload__LoadRequest::BGSObjectTaker(void** srcPtr /* src: GUESS (medium) */, int value /* src: GUESS (low) */, bool flag24 /* src: GUESS (low) */, bool flag25 /* src: GUESS (low) */) {
+// sub_14062b950  name: bgs::saveload::LoadRequest::LoadRequest  // src: GUESS (confidence: high) (calls the Request constructor, sets the LoadRequest vtable, takes over the save file and two skip flags)
+bgs__saveload__LoadRequest* bgs__saveload__LoadRequest::ctor(void** srcPtr /* src: GUESS (medium) */, int value /* src: GUESS (low) */, bool flag24 /* src: GUESS (low) */, bool flag25 /* src: GUESS (low) */) {
     SKD_FN(14062b950);
     BGSSaveLoadRequest_ctor(this, 0xD0000010u, 1);
     *(void**)this = bgs_saveload_LoadRequest_vftable;

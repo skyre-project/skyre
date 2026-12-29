@@ -27,7 +27,7 @@ extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" char* std_vector_Emplace_reallocate_a0e70(char** a1, char* a2, void* a3);  // 1412a0e70
 extern "C" __int64 std_allocator_construct_a0ff0(__int64 a1, char* a2, char* a3);  // 1412a0ff0
 extern "C" long long std_vector_Reallocate_a3370(char* a1, long long a2);  // 1412a3370
-extern "C" void* BSPlatform_CategoryRecord_CategoryRecord_FromBNet(void* a1, void* a2);  // 1413137d0
+extern "C" void* BSPlatform_EntitlementMapping_FromBNet(void* a1, void* a2);  // 1413137d0
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" int BSPlatform_GetBNetResultFromError(void* a1);  // 1412b4840
@@ -46,7 +46,7 @@ struct Elem96 {
     void* s3[2];
 
     __forceinline Elem96(void* src) {
-        BSPlatform_CategoryRecord_CategoryRecord_FromBNet(this, src);
+        BSPlatform_EntitlementMapping_FromBNet(this, src);
     }
     __forceinline ~Elem96() {
         FreeBlockAndNull(s3);

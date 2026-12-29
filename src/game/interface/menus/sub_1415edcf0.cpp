@@ -46,8 +46,8 @@ struct Struct_1415edcf0_subObj {
 static_assert(sizeof(Struct_1415edcf0_subObj) == 0x78, "Struct_1415edcf0_subObj layout");
 }
 extern "C" void MenuList_ShowNoContentPlaceholder(OfflineLoadOrder* self);  // 1415e0c60
-extern "C" bool sub_1415e5bb0(void* self, void* arg);
-extern "C" void sub_141603c60(LoadOrderBox* s);
+extern "C" bool UI_bottomBar_HideButton(void* self, void* arg);  // 1415e5bb0
+extern "C" void LoadOrderBox_ResetSelection(LoadOrderBox* s);  // 141603c60
 
 // sub_1415edcf0: init chain on a1->+0x48 sub-object, then tail-jump via vtable +0xB0 on a1->+0x58->+0x70.
 extern "C" long long sub_1415edcf0(Struct_1415edcf0_self* self /* src: GUESS (medium) */) {
@@ -55,11 +55,11 @@ extern "C" long long sub_1415edcf0(Struct_1415edcf0_self* self /* src: GUESS (me
     Struct_1415edcf0_subObj* subObj = self->unk48;  // src: GUESS (medium) sub-object at +0x48
     LoadOrderBox* payload = (LoadOrderBox*)subObj->unk68;  // src: GUESS (low) value passed to sub_141603c60
     subObj->unk70 = 0;
-    sub_141603c60(payload);
+    LoadOrderBox_ResetSelection(payload);
     (*(void (**)(void*))(subObj->unk00)->unk88)(subObj);
-    sub_1415e5bb0(subObj->unk58, (void*)2);
-    sub_1415e5bb0(subObj->unk58, nullptr);
-    sub_1415e5bb0(subObj->unk58, (void*)3);
+    UI_bottomBar_HideButton(subObj->unk58, (void*)2);
+    UI_bottomBar_HideButton(subObj->unk58, nullptr);
+    UI_bottomBar_HideButton(subObj->unk58, (void*)3);
     char* tailObj = subObj->unk58->unk70;  // src: GUESS (medium) object for the tail call
     return (*(long long (**)(void*))(*(char**)tailObj + 0xB0))(tailObj);
 }

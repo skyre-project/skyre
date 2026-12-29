@@ -90,7 +90,7 @@ extern "C" char TESForm_TestFormFlags_e4950(Q ref);  // 1402e4950
 extern "C" unsigned long long hkArrayUtil_reserveMore(Q allocObj, Q arr, Q elemSize);  // 140aa3780
 extern "C" char IAnimationGraphManagerHolder_HasAnimationGraphManager(Q p);  // 140552eb0
 extern "C" void bhkWorld_UpdatePosition(Q root, Q flag, bool);  // 14104cc30
-extern "C" char sub_140675330(Q actor, Q outPtr);
+extern "C" char Actor_GetRagdollPenetrationUtil(Q actor, Q outPtr);  // 140675330
 extern "C" long long Actor_GetCollisionFilter(Q actor, Q out);  // 140690be0
 extern "C" unsigned long long bhkRagdollPenetrationUtil_Initialize(Q p, Q root, Q v);  // 14105e8f0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(Q arr, Q growFunctor, Q size, Q align);  // 140ce0a20
@@ -164,7 +164,7 @@ extern "C" undefined8 sub_1401b3d80(Struct_1401b3d80_collector* collector /* src
                 bhkWorld_UpdatePosition(root_of(ref), 1, 1);
         } else {
             NiPtr handle;  // src: GUESS (medium)
-            if (sub_140675330(actor, &handle.p) != 0) {
+            if (Actor_GetRagdollPenetrationUtil(actor, &handle.p) != 0) {
                 if (handle.p[0x40] != 0) {
                     undefined1 filterBuf[8];  // src: GUESS (low)
                     Struct_14018c870* filterInfo = (Struct_14018c870*)Actor_GetCollisionFilter(actor, filterBuf);  // src: GUESS (medium)

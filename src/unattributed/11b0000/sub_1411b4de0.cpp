@@ -1,5 +1,5 @@
 #include "array_element.h"
-// name: BSMinHeap_RemoveItem  // src: GUESS (confidence: low) (scans heap array for matching pointer, removes it, sifts down by byte key at +0xC)
+// name: BSTPriorityQueue::Remove  // src: GUESS (confidence: medium) (finds an item in the heap array, takes it out and sifts down by priority; music queue uses it)
 // Heap removal of a matching element (sift-down by byte key at +0xC); returns true if removed.
 #include <windows.h>
 #include <stddef.h>

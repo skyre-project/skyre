@@ -5,10 +5,10 @@
 
 // Opaque_14073e3f0_owner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14073e3f0_owner;
-extern "C" BSTEventSource* sub_14076e8e0(void* owner /* src: GUESS (low) */);
+extern "C" BSTEventSource* Bounty_GetEventSource(void* owner /* src: GUESS (low) */);  // 14076e8e0
 extern "C" void* ListenerSet_Remove_73250(void* listenerSet, Opaque_14073e3f0_owner* owner);  // 140773250
 
 extern "C" void* sub_14073e3f0(Opaque_14073e3f0_owner* owner /* src: GUESS (low) */) {
-    BSTEventSource* listenerSet = sub_14076e8e0(owner);  // src: GUESS (medium)
+    BSTEventSource* listenerSet = Bounty_GetEventSource(owner);  // src: GUESS (medium)
     return ListenerSet_Remove_73250(listenerSet, owner);
 }

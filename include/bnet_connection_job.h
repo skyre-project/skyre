@@ -97,8 +97,8 @@ constexpr long long kClosed = 0x2000000000013;
 extern "C" char vtbl_141afd3e0[];  // the job's base class
 extern "C" char DAT_141b20b78[];   // vtable of the job
 extern "C" char DAT_141b20bb0[];   // vtable of its operation
-extern "C" bool sub_14147b3c0(bnet::connection_job::Part** self);  // the connection is being shut down
-extern "C" void* sub_141390450(bnet::connection_job::Operation* self);  // constructor of the operation
+extern "C" bool bnet_SocketHolder_IsClosed(bnet::connection_job::Part** self);  // 14147b3c0: the connection is being shut down
+extern "C" void* bnet_Subscription_ctor(bnet::connection_job::Operation* self);  // 141390450: constructor of the operation
 extern "C" bnet::AsyncOperationProxy* bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(bnet::AsyncOperationProxy* self);  // 1412ed570: constructor: no operation
 extern "C" void bnet_DeleteTask_7e340(void* job);  // 14147e340: deletes it
 extern "C" bnet::AsyncOperationProxy* bnet_AsyncOperationProxy_ctor_ed4b0(bnet::AsyncOperationProxy* self, void* operation);  // 1412ed4b0: the proxy of a running operation
@@ -118,7 +118,7 @@ __forceinline Job* MakeJob(Connection* connection, const Key* key, Runner** runn
     job->vtbl = vtbl_141afd3e0;
     job->unk0008 = 0;
     job->unk0010 = 0;
-    sub_141390450(&job->operation);
+    bnet_Subscription_ctor(&job->operation);
     job->vtbl = DAT_141b20b78;
     job->operation.vtbl = DAT_141b20bb0;
     job->unk0040 = &connection->unk01A0;
@@ -140,7 +140,7 @@ __forceinline Job* MakeJob(Connection* connection, const Key* key, Runner** runn
 
 template <int kJobCloneSlot>
 __forceinline AsyncOperationProxy* Start(Holder* self, AsyncOperationProxy* result, const Key* key, Runner** runner, const Source<kJobCloneSlot>* source) {
-    if (self->connection && !self->connection->closed && !sub_14147b3c0(&self->connection->unk01A0)) {
+    if (self->connection && !self->connection->closed && !bnet_SocketHolder_IsClosed(&self->connection->unk01A0)) {
         Connection* connection = self->connection;
         OwnedPointer request;
         request.object = MakeJob(connection, key, runner, source);

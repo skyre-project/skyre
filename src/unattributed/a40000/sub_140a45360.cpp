@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140a45360_job) == 0x20, "Struct_140a45360_job layout
 }
 
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" void sub_14017fcd0(TESObjectREFR* self, void* a, bool b);
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* self, void* a, bool b);  // 14017fcd0
 extern "C" bool TESForm_IsCreated(char* a);  // 1401e6010
 extern "C" long long TESForm_SetInGameFormFlags(TESForm* self, unsigned short mask, bool set);  // 1401e6b60
 extern "C" bool TESObjectREFR_GetRefPersists(TESObjectREFR* a);  // 1402e4ac0
@@ -66,7 +66,7 @@ extern "C" char sub_140a45360(BSScript__Internal__VirtualMachine* owner /* src: 
     if (TaskQueueInterface_ShouldUseTaskQueue())
         TaskQueueInterface_QueueSet3DNull(TaskQueueInterface_pInstance, form);
     else
-        sub_14017fcd0(form, 0, 0);
+        TESObjectREFR_TrySet3D(form, 0, 0);
 
     if (!TESForm_IsCreated((char*)form))
         goto LABEL_21;

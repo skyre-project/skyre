@@ -1,4 +1,4 @@
-// name: MoppAssembler::AssembleNode  // src: GUESS (confidence: low) (recursive walk of the MOPP split tree in middleware/havok; leaves go to sub_14112d530)
+// name: hkpMoppDefaultAssembler::preCalcCutPositions  // src: GUESS (confidence: high) (first recursive pass over the tree: quantises child bounds and sets cut limits per axis)
 // sub_14112d690: quantises a split-tree node's bounds and recurses into its two children, giving each a child state with its
 // own integer box, depth and precision; afterwards it merges each child's per-axis limits back into the node.
 #include <cstddef>
@@ -74,11 +74,11 @@ static_assert(offsetof(Struct_14112d690_state, alignedMax) == 0x54, "alignedMax"
 }
 
 extern "C" unsigned int hkMath_hkFloatToInt(float a1);  // 140aabd30
-extern "C" int sub_140aabde0(float value);
+extern "C" int hkMath_hkToIntFast(float value);  // 140aabde0
 extern "C" void sub_14112ce60(Struct_14112d690_assembler* self, Struct_14112d690_node* node, Struct_14112d690_state* info, int* rightMin, int* leftMax);
-extern "C" void sub_14112d3f0(Struct_14112d690_assembler* self, Struct_14112d690_state* parent, Struct_14112d690_state* state, char* flag);
+extern "C" void hkpMoppDefaultAssembler_recalcRescale(Struct_14112d690_assembler* self, Struct_14112d690_state* parent, Struct_14112d690_state* state, char* flag);  // 14112d3f0
 extern "C" void sub_14112d530(Struct_14112d690_assembler* self, Struct_14112d690_node* node, Struct_14112d690_state* state);
-extern "C" int sub_14112df90(Struct_14112d690_assembler* self, const float* direction);
+extern "C" int hkpMoppDefaultAssembler_getSplitCode(Struct_14112d690_assembler* self, const float* direction);  // 14112df90
 
 namespace {
 // rounds the integer box outward to multiples of 1 << shift
@@ -110,10 +110,10 @@ extern "C" void sub_14112d690(Struct_14112d690_assembler* self /* src: GUESS (hi
 
     char flag = 0;
     if (node->unk3E == 1)
-        sub_14112d3f0(self, parent, state, &flag);
+        hkpMoppDefaultAssembler_recalcRescale(self, parent, state, &flag);
     AlignBounds(state);
 
-    int direction = sub_14112df90(self, node->direction);
+    int direction = hkpMoppDefaultAssembler_getSplitCode(self, node->direction);
     int rightMin;
     int leftMax;
     sub_14112ce60(self, node, state, &rightMin, &leftMax);
@@ -142,8 +142,8 @@ extern "C" void sub_14112d690(Struct_14112d690_assembler* self /* src: GUESS (hi
         }
 
         for (long long axis = 0; axis < 3; ++axis) {
-            local.range[axis][0] = sub_140aabde0((child->bounds[axis][0] - self->origin[axis]) * self->scale);
-            local.range[axis][1] = sub_140aabde0((child->bounds[axis][1] - self->origin[axis]) * self->scale) + 1;
+            local.range[axis][0] = hkMath_hkToIntFast((child->bounds[axis][0] - self->origin[axis]) * self->scale);
+            local.range[axis][1] = hkMath_hkToIntFast((child->bounds[axis][1] - self->origin[axis]) * self->scale) + 1;
         }
 
         local.depth = state->depth + 1;

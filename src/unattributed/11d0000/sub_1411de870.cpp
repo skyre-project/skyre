@@ -1,4 +1,4 @@
-// name: ConstructInPlace  // src: GUESS (confidence: low) (placement-new of Obj base ctor plus member ctor, returns the same pointer; the real type name is unk)
+// name: BSTArray::BSTArray  // src: GUESS (confidence: high) (runs the allocator and array base constructors; paired with the BSTArray destructor for the navmesh grid cells)
 #include <new>
 
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970

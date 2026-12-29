@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_140fc98c0_StreamEntryPtr_mgr) == 0x22C, "Struct_140f
 struct Desc;
 struct IAllocatorFunctor;
 
-extern "C" void sub_14019d710(void* base, void* val, unsigned int param3);
+extern "C" void BSResource_EntryDB_QueueReleasedEntry(void* base, void* val, unsigned int param3);  // 14019d710
 extern "C" bool BSResource_EntryDB_GetOrCreateEntry_0bd20(void* param_1, void* param_2, void* param_3, char param_4);  // 14020bd20
 extern "C" void sub_14020c310();
 extern "C" int MeshRequestQueue_QueueRequest(void* self, void* src, void* entry, void* owner, int bucket, void* desc);  // 14020ca20
@@ -78,7 +78,7 @@ struct StreamEntryPtr {
                 if (v == 0x30000001) {
                     v = _InterlockedCompareExchange((volatile long*)&c->refCount, 0x40000000, 0x30000001);
                     if (v == 0x30000001) {
-                        sub_14019d710((char*)((Struct_140fc98c0_StreamEntryPtr_mgr*)mgr)->unk1F8, c, *(unsigned int*)&((Struct_140fc98c0_StreamEntryPtr_mgr*)mgr)->unk228 + 1);
+                        BSResource_EntryDB_QueueReleasedEntry((char*)((Struct_140fc98c0_StreamEntryPtr_mgr*)mgr)->unk1F8, c, *(unsigned int*)&((Struct_140fc98c0_StreamEntryPtr_mgr*)mgr)->unk228 + 1);
                         break;
                     }
                 } else {

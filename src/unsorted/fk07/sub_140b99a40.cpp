@@ -58,7 +58,7 @@ extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2
 extern "C" unsigned long long* hkStringPtr_ctor_a77f0(unsigned long long* self, unsigned long long v, int unused);  // 140aa77f0
 extern "C" void* GetHkTransformIdentity();  // 140aaaa40
 extern "C" char* hkpSphereShape_ctor(char* self, float radius);  // 140b3a8f0
-extern "C" void* sub_140b3b520(void* self);
+extern "C" void* hkpCollidable_BoundingVolumeData_ctor(void* self);  // 140b3b520
 extern "C" char* hkpUnaryAction_ctor(hkpUnaryAction* a1, char* a2, char* a3);  // 140b500c0
 
 extern "C" float DAT_1417e2820;
@@ -211,7 +211,7 @@ extern "C" hkpMouseSpringAction* sub_140b99a40(
         *(uint16_t*)&coll.m_broadPhaseHandle_type = 0x7f00;
         coll.m_broadPhaseHandle_collisionFilterInfo = 0;
         coll.m_broadPhaseHandle_objectQualityType = 0xff;
-        sub_140b3b520(coll.m_boundingVolumeData);
+        hkpCollidable_BoundingVolumeData_ctor(coll.m_boundingVolumeData);
 
         char* disp = (char*)world->unkD8;
         coll.m_allowedPenetrationDepth = kFloat_Neg1;

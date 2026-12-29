@@ -1,4 +1,4 @@
-// name: BSResource::ResolveEntryObject  // src: GUESS (confidence: low) (finds or creates a refcounted object via FindById and factory vtable slot 3, publishes it to key+0x2)
+// name: BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>::OpenEntryStream  // src: GUESS (confidence: medium) (takes the stream cached in the entry, else the archive's by ID, else asks the location to open it)
 #include "types/BSResource__StreamBase.h"
 #include "polymorphic_object.h"
 #include "placeholder_slots.h"

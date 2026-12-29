@@ -39,20 +39,20 @@ extern "C" MenuTopicManager* DAT_1431df408;  // class: MenuTopicManager (te: sin
 extern "C" TES* DAT_1432303b8;
 extern "C" SkyrimVM* DAT_1421a36e0;
 
-// BSTerrainEffect::UnregisterKey (known name, comment only)
-extern "C" void sub_1404b8a50(void*, void*);
+// BSTerrainEffect::RemoveEvent (known name, comment only)
+extern "C" void BSTEventSource_PositionPlayerEvent_RegisterSink(void*, void*);  // 1404b8a50
 
 extern "C" void sub_14065d670() {
-    sub_1404b8a50(g_pPlayer + 0x390, g_MovementAvoidBoxEventAdapter);
-    sub_1404b8a50(g_pPlayer + 0x390, g_pGarbageCollector);
-    sub_1404b8a50(g_pPlayer + 0x390, appMain);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, g_MovementAvoidBoxEventAdapter);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, g_pGarbageCollector);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, appMain);
     MovementAvoidBoxEventAdapter* entryPlus8 = (MovementAvoidBoxEventAdapter*)(MenuTopicManager_pInstance ? (char*)&MenuTopicManager_pInstance->unk08 : 0);  // src: GUESS (low) (global base + 8 entry)
-    sub_1404b8a50(g_pPlayer + 0x390, entryPlus8);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, entryPlus8);
     MovementAvoidBoxEventAdapter* entryPlus68 = (MovementAvoidBoxEventAdapter*)(g_tes ? (char*)((Struct_14065d670_DAT_1432303b8*)g_tes)->unk68 : 0);  // src: GUESS (low) (global base + 0x68 entry)
-    sub_1404b8a50(g_pPlayer + 0x390, entryPlus68);
-    sub_1404b8a50(g_pPlayer + 0x390, g_PathManagerPositionPlayerAdapter);
-    sub_1404b8a50(g_pPlayer + 0x390, g_CharacterCollisionMessagePlayerAdapter);
-    sub_1404b8a50(g_pPlayer + 0x390, g_PlayerSleepWaitMovementControllerAdapter_5);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, entryPlus68);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, g_PathManagerPositionPlayerAdapter);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, g_CharacterCollisionMessagePlayerAdapter);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, g_PlayerSleepWaitMovementControllerAdapter_5);
     MovementAvoidBoxEventAdapter* entryPlus1a0 = (MovementAvoidBoxEventAdapter*)(GameVM_pInstance ? (char*)((Struct_14065d670_DAT_1421a36e0*)GameVM_pInstance)->unk1A0 : 0);  // src: GUESS (low) (global base + 0x1A0 entry)
-    sub_1404b8a50(g_pPlayer + 0x390, entryPlus1a0);
+    BSTEventSource_PositionPlayerEvent_RegisterSink(g_pPlayer + 0x390, entryPlus1a0);
 }

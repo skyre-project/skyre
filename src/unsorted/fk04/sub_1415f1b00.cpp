@@ -1,4 +1,4 @@
-// name: CenterChildImage3  // src: GUESS (confidence: low) (moves child at +0x70 so its rect midpoint hits x,y; virtual fallback at +0x38)
+// name: UI_Button3::CenterImageAt  // src: GUESS (confidence: medium) (moves the button's third image so that its centre lies at the given x and y)
 // sub_1415f1b00: center child UI_image3 (+0x70) at (x, y), with fast path for UI_image3 vtable
 #include "types/UI_Button3.h"
 #include <stdint.h>

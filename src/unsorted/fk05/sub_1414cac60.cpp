@@ -44,7 +44,7 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb1
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
 extern "C" void BSTArray_dtor_c6d50(void* a1);  // 1414c6d50
 extern "C" void sub_1414c9000(ScriptObjectTreeNode* a1, void* a2);
-extern "C" bool sub_1414ca1a0(void* a1, void* a2, void* a3);
+extern "C" bool BSTHashMap_GetAt(void* a1, void* a2, void* a3);  // 1414ca1a0
 extern "C" char sub_1414ca640(void* a1, void* a2);
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 
@@ -180,7 +180,7 @@ extern "C" void sub_1414cac60(ScriptObjectTreeNode* node /* src: GUESS (low) */,
         } else {
         fallback:
             Ptr28 item;
-            bool ok = sub_1414ca1a0(((Struct_1414cac60_a1*)node)->unk38, lookupKey, &item.p);
+            bool ok = BSTHashMap_GetAt(((Struct_1414cac60_a1*)node)->unk38, lookupKey, &item.p);
             if (ok && item.p) {
                 sub_1414c9000(node, &item.p);
             }

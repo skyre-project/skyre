@@ -51,7 +51,7 @@ extern "C" char ItemChange_GetWorn(char* self);  // 140228d30
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
 extern "C" const char* TESSoulGem_GetSoulLevelName(unsigned int a1);  // 14028ef00
 extern "C" const char* TESObjectREFR_GetBaseFullName(char* a);  // 1402f0b30
-extern "C" unsigned char sub_14068ac70(Actor* self, TESObjectWEAP* rec, char ignore);
+extern "C" unsigned char Actor_CanUseWeapon(Actor* self, TESObjectWEAP* rec, char ignore);  // 14068ac70
 extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" void operator_delete_sized(__int64 aw1, unsigned long long size);  // 1415a743c
 
@@ -165,7 +165,7 @@ got_ref_name:
                     }
                 } else if (formType == 0x29) {
                     const char* equipStr = &str_Empty_19;
-                    if (actor && !sub_14068ac70(actor, item, 1))
+                    if (actor && !Actor_CanUseWeapon(actor, item, 1))
                         equipStr = " [CANNOT EQUIP]";
 
                     const char* itemName;

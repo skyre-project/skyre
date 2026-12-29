@@ -30,7 +30,7 @@ static_assert(offsetof(SearchState, onTaskletThread) == 0x158, "SearchState layo
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870: the tasklet manager
-extern "C" bool sub_1404ec7e0(AStarSearch* self);  // one step of the search; true = finished
+extern "C" bool AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStep(AStarSearch* self);  // 1404ec7e0: one step of the search; true = finished
 extern "C" void sub_1404eb4a0(NavMeshSearchFitSphere* self, void* lastNode, void* path, void* edges);
 
 // Takes the first node out of the first bucket that has one.
@@ -59,7 +59,7 @@ extern "C" bool sub_1404eb6b0(NavMeshSearchFitSphere* self, clib::BSTArray<void>
     const int kStepsPerSleep = 50;
     int steps = 0;
     for (bool finished = false; !finished;) {
-        finished = sub_1404ec7e0(self);
+        finished = AStarSearch_BSFastNavmeshTriLocation_void_3_BuildPathStep(self);
         if (state->onTaskletThread && ++steps == kStepsPerSleep) {
             steps = 0;
             Sleep(1);  // let other work run

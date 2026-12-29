@@ -46,7 +46,7 @@ struct Guard {
     ~Guard() { BSResourceNiBinaryStream_dtor_014c0((long long*)buf); }
 };
 }
-extern "C" char* sub_14100d6f0(void* mgr, unsigned size, void* src, unsigned a4mask,
+extern "C" char* BSGraphics_Renderer_CreateVertexBuffer(void* mgr, unsigned size, void* src, unsigned a4mask,
                                unsigned long long a4, bool one);
 extern "C" void BSShaderProperty_SetFlags(BSShaderProperty* self, unsigned id, unsigned char v);  // 1414e7ef0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -165,7 +165,7 @@ void BSShaderResourceManager::LoadSourceTextureFromStream_141582680(NiSourceText
 char* BSShaderResourceManager::CreateSkinPartitionBuffer_141582760(unsigned size /* src: GUESS (medium) */, void* src /* src: GUESS (medium) */, unsigned long long strideIndex /* src: GUESS (low) */) {
     SKD_FN(141582760);
     // strideIndex is only used as (4 * strideIndex) & 0x3c for the mask and passed through as-is.
-    return sub_14100d6f0(BSGraphics_gRenderer, size, src, (4 * strideIndex) & 0x3c, strideIndex, true);
+    return BSGraphics_Renderer_CreateVertexBuffer(BSGraphics_gRenderer, size, src, (4 * strideIndex) & 0x3c, strideIndex, true);
 }
 
 // sub_1415827c0  name: BSShaderResourceManager::CreateEffectShaderProperty  // src: GUESS (confidence: medium) (allocates 0xA0 block via MemoryManager, constructs a BSEffectShaderProperty, sets three flags, retur)

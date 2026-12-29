@@ -1,4 +1,4 @@
-// name: CopyElementRange  // src: GUESS (confidence: low) (loops over [first,last copying 0x130-byte records field by field, returns advanced dst; owner class )
+// name: std::_Move_unchecked  // src: GUESS (confidence: medium) (assigns a range of 0x130-byte subscriber records forward; both callers erase items with it)
 // sub_14138ee20: copies a range [first, last) of 0x130-byte records into dst
 #include <stdint.h>
 

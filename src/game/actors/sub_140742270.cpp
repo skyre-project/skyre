@@ -27,7 +27,7 @@ struct U32Arr {
 };  // size at +0x10: sub_140852300 writes it (retail room 0x18)
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
-extern "C" unsigned int sub_140852300(void* self, Actor* key, void* out);
+extern "C" unsigned int CombatManager_GetActorsTargeting(void* self, Actor* key, void* out);  // 140852300
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
@@ -52,7 +52,7 @@ extern "C" void sub_140742270() {
     (*(unsigned char*)&g_pPlayer->playerFlags.aiControlledFromPos) &= 0xdf;
     ArrG handles;  // src: GUESS (medium) holds the handle array filled by sub_140852300
     Cnt count;  // src: GUESS (medium) count.n bounds the scan loop
-    if (sub_140852300(pCombatManager, g_pPlayer, &handles.a)) {
+    if (CombatManager_GetActorsTargeting(pCombatManager, g_pPlayer, &handles.a)) {
         unsigned index = 0;  // src: GUESS (high) loop index into handles.a.data
         if (count.n) {
             do {

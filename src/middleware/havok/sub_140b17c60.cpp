@@ -97,7 +97,7 @@ extern "C" void hkbGeneratorOutputUtils_calcBoneModelSpace(int, void*, void*, vo
 extern "C" void hkVector4_setTransformedPos_a7390(void*, void*, void*);  // 140aa7390
 extern "C" void hkVector4_setTransformedPos_a71c0(void*, void*, void*);  // 140aa71c0
 extern "C" void hkbClosestLocalFrameCollector_ctor(void*, unsigned long long);  // 140b279a0
-extern "C" void sub_140b27b50(void*, void*);
+extern "C" void hkbClosestLocalFrameCollector_setRigidBody(void*, void*);  // 140b27b50
 extern "C" void hkLocalFrame_getTransformToRoot(void*, void*);  // 140ab50f0
 extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb0
 extern "C" float DAT_141867468;
@@ -134,7 +134,7 @@ extern "C" void sub_140b17c60(hkbSenseHandleModifier* self, char** context, char
             // hkbClosestLocalFrameCollector at [rsp+60h]: sub_140b279a0 initialises 0x90 bytes; v23 is its +0x20 field
             alignas(16) char storage[0x90];
             hkbClosestLocalFrameCollector_ctor(storage, m);
-            sub_140b27b50(storage, object);
+            hkbClosestLocalFrameCollector_setRigidBody(storage, object);
             char* o = object->unk2B0;
             (*(void (**)(void*, void*, float, void*))(*(char**)o + 0x30))(
                 o, &self->sensorLocalOffset, kFloat_3p40282e38, storage);  // xmm2 = [0x141867468]

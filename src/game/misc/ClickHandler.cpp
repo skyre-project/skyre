@@ -15,7 +15,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char* DAT_143210e30;
 extern "C" float* DAT_143210e38;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
-extern "C" char* sub_141172c40(void* self, int a, int b, float c, float d, float e, int f);
+extern "C" char* BSInputEventPool_AddMouseEvent(void* self, int a, int b, float c, float d, float e, int f);  // 141172c40
 extern "C" void UIMessageQueue_AddScaleformEvent(void* target /* src: GUESS (medium) */, void* msg /* src: GUESS (medium) */);  // 14116eca0
 namespace {
 struct TagScope {
@@ -68,7 +68,7 @@ bool ClickHandler::ProcessButton_140960d30(ButtonEvent* stick__p /* src: GUESS (
     float d = cfg[2];  // src: GUESS (low) third tuning value
     int type = (x == 0.0f || y != 0.0f) ? 3 : 2;  // src: GUESS (low) message type from axis state
     InterfaceStrings* target = g_pInterfaceStrings;  // src: GUESS (medium) UI message target
-    char* msg = sub_141172c40(g_BSInputDeviceManager_ctor_ptr, type, 0, cfg[1], d, 0.0f, 0);  // src: GUESS (low) builds UI message
+    char* msg = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, type, 0, cfg[1], d, 0.0f, 0);  // src: GUESS (low) builds UI message
     UIMessageQueue_AddScaleformEvent(&target->topMenu, msg);
     return true;
 }

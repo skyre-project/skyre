@@ -122,7 +122,7 @@ extern "C" void JsonWriter_BeginObject(Struct_1413295b0_jsonWriter* self);  // 1
 extern "C" void JsonWriter_EndObject(Struct_1413295b0_jsonWriter* self);  // 1413010b0
 extern "C" Struct_1413295b0_shared* bnet_UserRegistry_Find(Struct_1413295b0_shared* out, void* account);  // 1413050d0
 extern "C" const char* bnet_User_GetText_Locked_051c0(void* self);  // 1413051c0
-extern "C" void* sub_141305620(void* self);
+extern "C" void* bnet_User_GetPersistentUuid(void* self);  // 141305620
 extern "C" bool std_shared_ptr_ReleaseAndTest(Struct_1413295b0_shared* p);  // 141305bc0
 extern "C" void bnet_DeleteObject_27d30(void* p);  // 141327d30
 extern "C" void bnet_Telemetry_WriteCommonFields(Struct_1413295b0_eventSource* self, Struct_1413295b0_jsonWriter* json);  // 141328900
@@ -200,7 +200,7 @@ extern "C" void* sub_1413295b0(void* out /* src: GUESS (high) */, void* ctx /* s
 
     source.unk0 = req->unk0;
     source.unk8 = bnet_User_GetText_Locked_051c0(session.ptr);
-    source.unk10 = sub_141305620(session.ptr);
+    source.unk10 = bnet_User_GetPersistentUuid(session.ptr);
     source.unk18 = 0;
     source.unk20 = nullptr;
 

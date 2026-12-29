@@ -1,4 +1,4 @@
-// name: ProcessPointerPair  // src: GUESS (confidence: low) (builds a temporary two-pointer vector and passes it with mode 4 to a dispatcher)
+// name: UIPageManager::OpenSearchResults  // src: GUESS (confidence: medium) (goes to page 4, the SearchResultsPage, with a list name and a flag; used by home and details page)
 // sub_1415f12d0: builds a temporary vector<void*> {p1, p2}, passes it to sub_1415ee050(a1, 4, &vec, 0), then frees
 // the vector's storage (standard MSVC vector deallocation, including the big-block aligned-header unwrap).
 

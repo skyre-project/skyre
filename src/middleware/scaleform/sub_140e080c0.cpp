@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140e080c0_v4) == 0x28, "Struct_140e080c0_v4 layout")
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
-extern "C" void sub_140e0a280(ScaleformByteBuffer* a, void* b, __int64);
+extern "C" void GArrayDataBase_Reserve_0a280(ScaleformByteBuffer* a, void* b, __int64);  // 140e0a280
 
 extern "C" long long sub_140e080c0(ScaleformByteBuffer* scaleformByteBuffer) {
     size_t capacity = scaleformByteBuffer->capacity;
@@ -61,7 +61,7 @@ extern "C" long long sub_140e080c0(ScaleformByteBuffer* scaleformByteBuffer) {
             *(void**)&scaleformByteBuffer->size = 0;
         }
     } else if (!size) {
-        sub_140e0a280(scaleformByteBuffer, scaleformByteBuffer, 0);
+        GArrayDataBase_Reserve_0a280(scaleformByteBuffer, scaleformByteBuffer, 0);
     }
     *(void**)&scaleformByteBuffer->capacity = 0;
     return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, scaleformByteBuffer->data);

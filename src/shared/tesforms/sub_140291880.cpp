@@ -33,9 +33,9 @@ extern "C" void TESObjectCELL_GetDataXandY(void* owner, int* hi, unsigned* lo); 
 extern "C" void BSCRC32_CRC_4Bytes(unsigned int* outHash, unsigned int key);  // 140ce2570
 extern "C" void BSTHashMap_Erase_951b0(void* map, unsigned int* key);  // 1402951b0
 extern "C" void BSTaskManager_CancelTask(void* mgr, void* obj, void* owner);  // 140fc2e10
-extern "C" void sub_1402057e0(void* guard);
-extern "C" void GlobalRecursiveLock_Release(void* guard);  // 140205810
-extern "C" void sub_14017fcd0(TESObjectREFR* ref, void*, bool a3);
+extern "C" void BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(void* guard);  // 1402057e0
+extern "C" void BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor(void* guard);  // 140205810
+extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* ref, void*, bool a3);  // 14017fcd0
 extern "C" void TESObjectCELL_RemoveReference_bfe20(char* cell, TESObjectREFR* ref);  // 1402bfe20
 extern "C" void ExtraDataList_RemoveLargeRefOwnerCell(char* list, TESObjectCELL* owner);  // 1401633b0
 
@@ -128,8 +128,8 @@ struct RefPtr {
 };
 struct ListGuard {
     char d[8];
-    ListGuard() { sub_1402057e0(this); }
-    ~ListGuard() { GlobalRecursiveLock_Release(this); }
+    ListGuard() { BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(this); }
+    ~ListGuard() { BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor(this); }
 };
 extern "C" Form* TESForm_GetFormByNumericID(unsigned int formID);  // 1401e5860
 
@@ -202,7 +202,7 @@ extern "C" void sub_140291880(Owner* self /* src: GUESS (high) */, TESObjectCELL
                                     if (BGSDynamicPersistenceManager_pInstance->DemoteReference((long long*)r, owner, 0)) {
                                         TESObjectCELL* cell = r->parentCell;  // src: GUESS (medium)
                                         if (cell && ((cell->formFlags >> 13) & 1)) {
-                                            sub_14017fcd0(r, 0, true);
+                                            TESObjectREFR_TrySet3D(r, 0, true);
                                             TESObjectCELL_RemoveReference_bfe20((char*)r->parentCell, r);
                                             g_pGarbageCollector->Add(r, true);
                                         }

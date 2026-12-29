@@ -4,12 +4,12 @@
 
 // Opaque_14065d100_obj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14065d100_obj;
-extern "C" void* sub_140662e10(void* obj /* src: GUESS (low) */);
+extern "C" void* BSTSingletonImplicit_StageEventSource_QInstance(void* obj /* src: GUESS (low) */);  // 140662e10
 extern "C" void sub_1406635b0(void* owner /* src: GUESS (low) */, void* form /* src: GUESS (low) */);
 
 extern "C" void sub_14065d100(Opaque_14065d100_obj* obj /* src: GUESS (medium) */) {
     if (obj) {
-        Struct_1406635b0* owner = (Struct_1406635b0*)sub_140662e10(obj);  // src: GUESS (low)
+        Struct_1406635b0* owner = (Struct_1406635b0*)BSTSingletonImplicit_StageEventSource_QInstance(obj);  // src: GUESS (low)
         sub_1406635b0(owner, obj);
     }
 }

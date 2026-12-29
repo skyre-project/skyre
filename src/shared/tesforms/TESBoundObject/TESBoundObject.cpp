@@ -229,7 +229,7 @@ extern "C" void* TESBipedModelForm_GetWorldTESModel(TESBipedModelForm*, int);  /
 extern "C" char desc_1420dba80[];
 extern "C" char desc_1420dbb20[];
 extern "C" char desc_1420ded08[];
-extern "C" unsigned short* sub_1402792b0();
+extern "C" unsigned short* NiNPShortPoint3_GetZERO();  // 1402792b0
 extern "C" char vtbl_141814920[];
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1431df238;
@@ -259,10 +259,10 @@ extern "C" char BSMultiIndexTriShapeUtils_ProcessMultiIndexGeometry(void* node, 
 extern "C" void sub_141533fc0(void* node, void* extra, char flag);
 extern "C" void BSMultiIndexTriShapeUtils_ProcessMultiIndexProjection(void* node, float* vec3, void* transform);  // 141533ef0
 extern "C" void sub_141516ee0(void* node, float* a, float* b, bool* c);
-extern "C" void sub_140279200(void* ref, void** handle);
+extern "C" void TESObjectREFR_SetModelHandle(void* ref, void** handle);  // 140279200
 extern "C" void NiPointer_Release_9adc0(void** handle);  // 14019adc0
 extern "C" void TESForm_SetFlag0x10(void* ref, char flag);  // 1401e6030
-extern "C" char sub_140fde7a0(void* node);
+extern "C" char BSUtilities_HasMorpherController(void* node);  // 140fde7a0
 extern "C" char TESHavokUtilities_Should3DRagDoll(void* ref, void* node);  // 1404059c0
 extern "C" char sub_1401edbc0(TESForm* form, void* ref);
 extern "C" char FindEmittanceProperty_03bf0(void* node);  // 140303bf0
@@ -272,7 +272,7 @@ extern "C" void* BSFixedString_ctor_b1040(void** dst, const void* src);  // 140e
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, void* key);  // 140ce25f0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void* NiObject_Clone_dc920(void* node, void* ctx);  // 140edc920
-extern "C" unsigned sub_1401e8420(TESForm* form);
+extern "C" unsigned TESForm_GetFullNameLength(TESForm* form);  // 1401e8420
 extern "C" void* BSUtilities_GetObjectByName(void* node, void* a, char b);  // 140fddac0
 extern "C" void BSFlattenedBoneTree_ConvertNodeTree(void* node);  // 140ef4390
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
@@ -406,7 +406,7 @@ extern "C" char* DAT_14207af08;
 extern "C" char TESFurniture_CanSleepOn(long long*);  // 14026e6a0
 extern "C" char TESFurniture_CanSitOn(long long*);  // 14026e680
 extern "C" void* DAT_1431df300;
-extern "C" void* sub_1406c0ae0();
+extern "C" void* ActorItemEquipped_GetEventSource();  // 1406c0ae0
 extern "C" void BSTEventSource_Event_SendEvent_bedf0(void*, void*);  // 1406bedf0
 struct NiAVObject;
 namespace {
@@ -462,11 +462,11 @@ TESBoundObject* TESBoundObject::Construct() {
     ((TESForm*)this)->Construct();
     (*(void**)this) = vtbl_141814920;
     // boundData holds the min and max int16 xyz bounds, stored as 3 x u16 each
-    unsigned short* boundMin = sub_1402792b0();  // src: GUESS (medium)
+    unsigned short* boundMin = NiNPShortPoint3_GetZERO();  // src: GUESS (medium)
     this->boundData.boundMin.x = boundMin[0];
     this->boundData.boundMin.y = boundMin[1];
     this->boundData.boundMin.z = boundMin[2];
-    unsigned short* boundMax = sub_1402792b0();  // src: GUESS (medium)
+    unsigned short* boundMax = NiNPShortPoint3_GetZERO();  // src: GUESS (medium)
     this->boundData.boundMax.x = boundMax[0];
     this->boundData.boundMax.y = boundMax[1];
     this->boundData.boundMax.z = boundMax[2];
@@ -584,7 +584,7 @@ NiAVObject* TESBoundObject::Clone3D(char* ref /* src: GUESS (high) */, char isSh
     if (!useShared && (int)baseNode->_refCount == 1) {
         switch ((unsigned char)this->formType) {
         case 0x18:
-            if (sub_140fde7a0(baseNode))
+            if (BSUtilities_HasMorpherController(baseNode))
                 useShared = 1;
             goto L18;
         case 0x1d: {
@@ -673,7 +673,7 @@ L18:
             }
         }
         if (!named) {
-            if (sub_1401e8420(this))
+            if (TESForm_GetFullNameLength(this))
                 this->GetFullName();
             else if (ref)
                 TESObjectREFR_GetModel(ref);
@@ -720,7 +720,7 @@ L18:
                     isProcessed = BSMultiIndexTriShapeUtils_ProcessMultiIndexGeometry(node, xfB, blk, v12);
                 }
                 if (ref)
-                    sub_140279200(ref, (void**)&cachedHandle);
+                    TESObjectREFR_SetModelHandle(ref, (void**)&cachedHandle);
             }
             NiPointer_Release_9adc0((void**)&cachedHandle);
             goto L137;
@@ -772,7 +772,7 @@ L18:
                 if (ref) {
                     cachedRef = cachedModel;
                     _InterlockedIncrement((volatile long*)cachedModel->unk0C);
-                    sub_140279200(ref, &cachedRef);
+                    TESObjectREFR_SetModelHandle(ref, &cachedRef);
                     NiPointer_Release_9adc0(&cachedRef);
                 }
                 ctxTerm(c3);
@@ -811,7 +811,7 @@ L18:
             ctxInit((Struct_14019ce40_ctxInit_c*)c4, 1.0f);
             node = (Struct_140277e20_node*)NiObject_Clone_dc920(node, c4);
             if (ref)
-                sub_140279200(ref, &scaledHandle);
+                TESObjectREFR_SetModelHandle(ref, &scaledHandle);
             ctxTerm(c4);
         }
         releaseRef(scaledHolder);
@@ -1051,7 +1051,7 @@ void TESBoundObject::SetBoundMinMax(NiObjectNET* node /* src: GUESS (medium) */)
         if (boundMinX != ((int16_t*)this)[19] || ((int16_t*)this)[17] != ((int16_t*)this)[20] || ((int16_t*)this)[18] != ((int16_t*)this)[21]) {
             return;
         }
-        int16_t* defaultBound = (int16_t*)((void* (*)())sub_1402792b0)();  // src: GUESS (medium)
+        int16_t* defaultBound = (int16_t*)((void* (*)())NiNPShortPoint3_GetZERO)();  // src: GUESS (medium)
         if (((int16_t*)this)[16] != defaultBound[0] || ((int16_t*)this)[17] != defaultBound[1] || ((int16_t*)this)[18] != defaultBound[2]) {
             return;
         }

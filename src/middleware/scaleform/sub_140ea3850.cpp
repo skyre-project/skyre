@@ -22,7 +22,7 @@ struct Struct_140ea3850_pkt {
 static_assert(sizeof(Struct_140ea3850_pkt) == 0x20, "Struct_140ea3850_pkt layout");
 }
 
-extern "C" __int64 sub_140ea3a10(__int64 a1, __int64 a2, unsigned int a3);
+extern "C" __int64 scePad_FinishOutputReport(__int64 a1, __int64 a2, unsigned int a3);  // 140ea3a10
 extern "C" long long scePad_QueueOutputReport(int a1, const void* a2, unsigned short a3, void* a4);  // 140ea67c0
 extern "C" unsigned char* FindEntryById(unsigned int a1, unsigned int a2);  // 140ea47c0
 
@@ -82,7 +82,7 @@ extern "C" int sub_140ea3850(unsigned int a1, const unsigned char* a2) {
             ((unsigned char*)pkt)[1] |= 0x40;
             ((unsigned char*)pkt)[0x15] = DAT_141a40d20[a2[3]];
         }
-        return scePad_QueueOutputReport(dev->unk08, pkt, 0x20, (void*)sub_140ea3a10);
+        return scePad_QueueOutputReport(dev->unk08, pkt, 0x20, (void*)scePad_FinishOutputReport);
     } else {
         ((unsigned char*)pkt)[0] = 5;
         if (a2[0] != 0xFF) {

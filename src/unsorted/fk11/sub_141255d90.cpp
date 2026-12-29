@@ -20,7 +20,7 @@ extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" void BSTArray_BSString_dtor(void* self);  // 140144690
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
-extern "C" void sub_141261050(void* a1, const char* a2);
+extern "C" void BSPlatform_ContentQueryParams_AddCategory(void* a1, const char* a2);  // 141261050
 extern "C" unsigned long long sub_1412bf900(void* a1, void* a2, void* a3);
 
 extern "C" int DAT_141acdecc;
@@ -109,7 +109,7 @@ extern "C" unsigned long long sub_141255d90(Struct_141255d90_a1* object /* src: 
             id = requestId;
         req.f00 = id;
         req.f08 = a4;
-        sub_141261050(&req, label);
+        BSPlatform_ContentQueryParams_AddCategory(&req, label);
         FuncCopy fc(callback);
         res = sub_1412bf900(object->unkC8, &req, &fc);
     }

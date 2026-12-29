@@ -251,7 +251,7 @@ extern "C" unsigned int sub_140e96cd0(char* a1, char* a2, char* a3, float a4);
 extern "C" unsigned int GFxMesh_BuildFromTessellator(char* a1, char* a2, char* a3, float a4);  // 140e97080
 extern "C" void GArrayDataBase_GFxMeshSet_MeshSubShape_Reserve(void* a1, void* a2, unsigned long long a3);  // 140e67d70
 extern "C" void GArrayDataBase_Reserve_67eb0(void* a1, void* a2, unsigned long long a3);  // 140e67eb0
-extern "C" void sub_140e67c30(void* a1, void* a2, unsigned long long a3);
+extern "C" void GArrayDataBase_GFxMeshSet_MeshSubShape_Reserve_67c30(void* a1, void* a2, unsigned long long a3);  // 140e67c30
 extern "C" void GFxCachedStroke_AddShapePathVertices(char* elem, Struct_140e64390* a2, unsigned int idx, float f);
 extern "C" long long GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
@@ -579,9 +579,9 @@ L71: {
     unsigned long long v58 = v56 + 1;
     if (v58 >= v56) {
         if (v58 >= v57)
-            sub_140e67c30(v55, v55, v58 + (v58 >> 2));
+            GArrayDataBase_GFxMeshSet_MeshSubShape_Reserve_67c30(v55, v55, v58 + (v58 >> 2));
     } else if (v58 < (v57 >> 1)) {
-        sub_140e67c30(v55, v55, v58);
+        GArrayDataBase_GFxMeshSet_MeshSubShape_Reserve_67c30(v55, v55, v58);
     }
     char* v60 = (char*)v55->unk00;
     v55->unk08 = v58;

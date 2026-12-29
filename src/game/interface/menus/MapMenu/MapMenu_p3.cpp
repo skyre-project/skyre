@@ -83,7 +83,7 @@ extern "C" void MapCamera_ResetCamera(char* a);  // 140996a20
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" void MapMenu_RefreshMarkers(MapMenu* self);  // 14099dac0
 extern "C" long long ShowFaderMenu(char a1, char a2, float a3, char a4, float a5);  // 14098dd00
-extern "C" void* sub_1409a0020(unsigned char a1);
+extern "C" void* WorldCameraMode_ReturnAllToNormal(unsigned char a1);  // 1409a0020
 namespace {
 struct TagScope {
     char* tls;  // src: GUESS (medium)
@@ -179,7 +179,7 @@ char MapMenu::ResetState() {
         if (!*((unsigned char*)((Struct_14099ee30_DAT_14219e5c0*)UI_pInstance)->unk1C1))
             result = ShowFaderMenu(true, true, fMapTransitionSpeed_MapMenu * 0.5f, true, 0.0f);
         if (MapMenu_bPrevLocalMap) {
-            sub_1409a0020(0);
+            WorldCameraMode_ReturnAllToNormal(0);
             g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->mapMenu, 3, 0);
         }
     }

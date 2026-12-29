@@ -18,9 +18,9 @@ extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void* sub_141286db0(void* out, void* a2, void* elem, void* span);
 extern "C" long long std_vector_Emplace_reallocate_87a60(long long* a1, long long a2, long long a3);  // 141287a60
 extern "C" long long std_vector_0x178_Emplace_reallocate(long long* a1, long long a2, long long a3);  // 141287c10
-extern "C" long long sub_1412882a0(void* a1, char* a2, char* a3);
-extern "C" char* sub_141288a20(char* a1, char* a2);
-extern "C" void sub_1412893f0(void* self);
+extern "C" long long BSPlatform_CatalogBundle_ctor(void* a1, char* a2, char* a3);  // 1412882a0
+extern "C" char* BSPlatform_CatalogItem_ctor(char* a1, char* a2);  // 141288a20
+extern "C" void BSPlatform_CatalogItem_dtor(void* self);  // 1412893f0
 extern "C" long long std_vector_Reallocate_89c30(long long* a1, unsigned long long a2);  // 141289c30
 extern "C" void* std_vector_0x178_Reallocate(unsigned long long* a1, unsigned long long a2);  // 141289ce0
 extern "C" void std_vector_Tidy_89fb0(long long* a1);  // 141289fb0
@@ -29,7 +29,7 @@ extern "C" void std_vector_dtor_8a130(long long* a1);  // 14128a130
 extern "C" long long std_vector_Tidy_8a250(char* a1);  // 14128a250
 extern "C" __declspec(noreturn) void std_vector_Xlen_8a6f0(void);
 extern "C" __declspec(noreturn) void std_vector_Xlen_8a730(void);
-extern "C" void* sub_1412f1c60(void* out, uint64_t elem);
+extern "C" void* BSPlatform_CatalogItem_ctor_f1c60(void* out, uint64_t elem);  // 1412f1c60
 extern "C" void operator_delete_sized(void* ptr, unsigned long long size);  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 
@@ -132,14 +132,14 @@ extern "C" long long* sub_141287110(long long* a1, unsigned char* a2, uint64_t* 
 
     uint64_t v12 = v9 + v10 * 0x1598;
     while (v9 != v12) {
-        sub_1412f1c60(tmp, v9);
+        BSPlatform_CatalogItem_ctor_f1c60(tmp, v9);
         int64_t diff = ((Struct_141287110_tmp*)tmp)->unk100 - ((Struct_141287110_tmp*)tmp)->unkF8;
         if (diff / 0x78 != 0) {
             long long cur = a1[5];
             if (a1[6] == cur) {
                 std_vector_Emplace_reallocate_87a60(a1 + 4, cur, (long long)tmp);
             } else {
-                sub_141288a20((char*)cur, tmp);
+                BSPlatform_CatalogItem_ctor((char*)cur, tmp);
                 a1[5] += 0x150;
             }
             DestroyItem1(tmp);
@@ -169,13 +169,13 @@ extern "C" long long* sub_141287110(long long* a1, unsigned char* a2, uint64_t* 
                 if (v8[2] == cur) {
                     std_vector_0x178_Emplace_reallocate((long long*)v8, cur, (long long)tmp);
                 } else {
-                    sub_1412882a0(v8, (char*)cur, tmp);
+                    BSPlatform_CatalogBundle_ctor(v8, (char*)cur, tmp);
                     v8[1] += 0x178;
                 }
             }
             std_vector_dtor_8a070(tmp + 0x160);
             FreeBlockAndNull((void**)(tmp + 0x150));
-            sub_1412893f0(tmp);
+            BSPlatform_CatalogItem_dtor(tmp);
             v20 += 0x1938;
         } while (v20 != v22);
     }

@@ -1,4 +1,4 @@
-// name: SkyrimScript::ClearCountedArray  // src: GUESS (confidence: low) (loops over 0x18-byte elements destroying live payloads, frees storage via MemoryManager::Deallocate,)
+// name: BSTHashMap<unsigned __int64,bool>::~BSTHashMap  // src: GUESS (confidence: medium) (clears used entries and frees the table; runs on HandlePolicy::pendingPersistChanges and the local copy of it)
 // sub_1409bb380: cloned from sub_14020ade0 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1409bb380 -- clear a counted array of 0x18-byte elements (count at +4, storage at +0x20):
 // for each element with a live payload (+0x10) destroy it (sub_1409bb610(elem, elem+8)) and null

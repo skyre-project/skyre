@@ -250,10 +250,10 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void BSTScatterTable_u64_u64_InsertOrAssign_0a5a0(void* table, void* key, void* outEntry, void* allocNode);  // 14020a5a0
 extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
-extern "C" unsigned int sub_14020b970(char* self, void* a2, char* obj, char** out, void* a5);
+extern "C" unsigned int BSModelDB_DemandEntry(char* self, void* a2, char* obj, char** out, void* a5);  // 14020b970
 extern "C" bool BSResource_EntryDB_GetOrCreateEntry_0bd20(long long param_1, long long* param_2, void** param_3, char param_4);  // 14020bd20
 extern "C" void sub_14020c310();
-extern "C" void sub_14020c650(char* node);
+extern "C" void BSModelDB_ReleaseEntry(char* node);  // 14020c650
 extern "C" int MeshRequestQueue_QueueRequest(char* self, void* src, char* entry, char** owner, int bucket, Desc* desc);  // 14020ca20
 extern "C" int BSQueuedResourceCollection_WaitForFormLoadState(char* self, char** pp, bool flag);  // 14020cec0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
@@ -309,7 +309,7 @@ struct StreamRefScope {
     char* p;
     __forceinline StreamRefScope() : p(nullptr) {}
     __forceinline ~StreamRefScope() {
-        sub_14020c650(p);
+        BSModelDB_ReleaseEntry(p);
     }
 };
 
@@ -495,7 +495,7 @@ found_entry:
             } else {
                 void* handle = nullptr;
                 if (BSResource_EntryDB_GetOrCreateEntry_0bd20((long long)&mgr->unkD0, &resId.base, &handle, 0)) {
-                    status = sub_14020b970((char*)&mgr->unkD0, nullptr, (char*)handle, &streamRef.p, &BGSGrassManager_LoadGrassType_static_pDesc);
+                    status = BSModelDB_DemandEntry((char*)&mgr->unkD0, nullptr, (char*)handle, &streamRef.p, &BGSGrassManager_LoadGrassType_static_pDesc);
                 }
             }
 
@@ -609,7 +609,7 @@ found_entry:
                             if (newEntryStream != oldEntryStream) {
                                 streamRef.p = nullptr;
                                 curEntry->unk08 = newEntryStream;
-                                sub_14020c650(oldEntryStream);
+                                BSModelDB_ReleaseEntry(oldEntryStream);
                             }
                             break;
                         } else if (state == 2) {
@@ -625,7 +625,7 @@ found_entry:
                             if (newEntryStream != oldEntryStream) {
                                 streamRef.p = nullptr;
                                 curEntry->unk08 = newEntryStream;
-                                sub_14020c650(oldEntryStream);
+                                BSModelDB_ReleaseEntry(oldEntryStream);
                             }
                             break;
                         }

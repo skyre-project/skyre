@@ -85,17 +85,17 @@ extern "C" char DAT_143334788[];
 extern "C" unsigned DAT_1420cfc98;
 extern "C" unsigned DAT_1420cfca4;
 extern "C" char DAT_1433363a0[];
-extern "C" void Renderer_CreateDeviceAndSwapChain();
-extern "C" void BSGraphics_CreateSwapChainRenderTarget(int window);
-extern "C" void BSGraphics_State_CreateBlendStates();
-extern "C" void BSGraphics_Renderer_CreateDepthStencilStates();
+extern "C" void Renderer_CreateDeviceAndSwapChain();  // 141012060
+extern "C" void BSGraphics_CreateSwapChainRenderTarget(int window);  // 141012480
+extern "C" void BSGraphics_State_CreateBlendStates();  // 14102abd0
+extern "C" void BSGraphics_Renderer_CreateDepthStencilStates();  // 14102b120
 extern "C" void sub_14102b680();
-extern "C" void BSGraphics_CreateRasterStateObjects();
+extern "C" void BSGraphics_CreateRasterStateObjects();  // 14102b6c0
 extern "C" void sub_14102b910();
-extern "C" void BSGraphics_CreateDynamicConstantBuffers();
-extern "C" void BSGraphics_Renderer_InitSharedBuffers();
-extern "C" void BSShaderManager_GenerateNormalizationCubeMap(void* state);
-extern "C" int CreateDirectorySafe(const char* folder, void* security);
+extern "C" void BSGraphics_CreateDynamicConstantBuffers();  // 141012830
+extern "C" void BSGraphics_Renderer_InitSharedBuffers();  // 141012ab0
+extern "C" void BSShaderManager_GenerateNormalizationCubeMap(void* state);  // 14101d750
+extern "C" int CreateDirectorySafe(const char* folder, void* security);  // 140662760
 namespace {
 
 // Names src: FO4_PDB, COMMONLIB
@@ -264,11 +264,11 @@ __forceinline void ResetStates() {
 
 }
 struct RendererContext;
-extern "C" void BSGraphics_Renderer_WindowSizeChanged(void* a1, unsigned int a2);
-extern "C" void BSGraphics_Renderer_ResetWindow(RendererContext* a1, unsigned int a2);
+extern "C" void BSGraphics_Renderer_WindowSizeChanged(void* a1, unsigned int a2);  // 141009360
+extern "C" void BSGraphics_Renderer_ResetWindow(RendererContext* a1, unsigned int a2);  // 1410097f0
 namespace {
 }
-extern "C" void BSGraphics_Renderer_ApplyState(long long self, char flag);
+extern "C" void BSGraphics_Renderer_ApplyState(long long self, char flag);  // 14100a050
 extern "C" unsigned int DAT_1420cfcc0;
 extern "C" unsigned int DAT_1420cfcc4;
 extern "C" unsigned int DAT_1420cfcc8;
@@ -379,8 +379,8 @@ extern "C" float DAT_1420d01bc;
 extern "C" float DAT_141b5be28;
 extern "C" unsigned int sub_141015570(char* a);
 extern "C" unsigned int sub_141015590(char* a);
-extern "C" unsigned int BSGraphics_State_GetCurrentDepthStencilWord(char* a);
-extern "C" unsigned int sub_141015520(char* a);
+extern "C" unsigned int BSGraphics_State_GetCurrentDepthStencilWord(char* a);  // 1410154e0
+extern "C" unsigned int BSGraphics_RenderTargetManager_GetDepthStencilHeight(char* a);  // 141015520
 namespace {
 // Struct_141009f70_DAT_143330198: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141009f70_DAT_143330198 {
@@ -397,9 +397,9 @@ struct Struct_141009f70_DAT_143330188 {
 };
 static_assert(sizeof(Struct_141009f70_DAT_143330188) == 0x34, "Struct_141009f70_DAT_143330188 layout");
 }
-extern "C" long long BSSystemMonitor_StopTimer(int);
-extern "C" long long BSPrecisionTimer_GetTimer();
-extern "C" long long BSSystemMonitor_StartTimer(int);
+extern "C" long long BSSystemMonitor_StopTimer(int);  // 1415948a0
+extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
+extern "C" long long BSSystemMonitor_StartTimer(int);  // 141594850
 extern "C" void* DAT_143330198;
 extern "C" char DAT_1420d0200;
 extern "C" char DAT_1420ccad8[];
@@ -488,7 +488,7 @@ struct Desc_14100c2f0 {
 };
 }
 struct MemoryManager;
-extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);
+extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" unsigned int DAT_14369a278;
 namespace {
 // Struct_14100c720_params: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -501,7 +501,7 @@ struct Struct_14100c720_params {
 };
 static_assert(sizeof(Struct_14100c720_params) == 0x20, "Struct_14100c720_params layout");
 }
-extern "C" unsigned int BSGraphics_State_FlushDeferredState(char);
+extern "C" unsigned int BSGraphics_State_FlushDeferredState(char);  // 141010de0
 extern "C" unsigned long long DAT_1420cff40;
 extern "C" int DAT_1420cff58;
 extern "C" unsigned long long DAT_1433301a0[];
@@ -548,7 +548,7 @@ static_assert(sizeof(Struct_14100de60_w) == 0x24, "Struct_14100de60_w layout");
 }
 // Opaque_14100de60_init: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14100de60_init;
-extern "C" unsigned BSGraphics_GetFormatBPP(unsigned fmt);
+extern "C" unsigned BSGraphics_GetFormatBPP(unsigned fmt);  // 141011c70
 // 141011c70
 struct DevVtbl {
     void* fn[16];
@@ -611,11 +611,11 @@ struct Struct_14100e080_record {
 static_assert(sizeof(Struct_14100e080_record) == 0x28, "Struct_14100e080_record layout");
 }
 extern "C" size_t mbstowcs(wchar_t*, const char*, size_t);
-extern "C" void DirectX_LoadFromDDSFile(wchar_t* f, unsigned mode, void* a, void* b);
-extern "C" void DirectX_LoadFromTGAFile(wchar_t* f, void* a, void* b);
-extern "C" int DirectX_LoadFromWICFile(void* f, unsigned int mode, void* a, void* b);
-extern "C" int DirectX_CreateShaderResourceView(void* obj, void* a, unsigned long long b, void* c, void* d);
-extern "C" void DirectX_ScratchImage_Release(MemoryManager* p);
+extern "C" void DirectX_LoadFromDDSFile(wchar_t* f, unsigned mode, void* a, void* b);  // 1410221b0
+extern "C" void DirectX_LoadFromTGAFile(wchar_t* f, void* a, void* b);  // 141024a90
+extern "C" int DirectX_LoadFromWICFile(void* f, unsigned int mode, void* a, void* b);  // 141026640
+extern "C" int DirectX_CreateShaderResourceView(void* obj, void* a, unsigned long long b, void* c, void* d);  // 141029e70
+extern "C" void DirectX_ScratchImage_Release(MemoryManager* p);  // 141021860
 namespace {
 struct Frame9 {
     long long a[9];
@@ -635,7 +635,7 @@ struct Struct_14100e680_req {
 };
 static_assert(sizeof(Struct_14100e680_req) == 0x18, "Struct_14100e680_req layout");
 }
-extern "C" void BSGraphics_SaveD3D11TextureToFile(void* obj /* src: GUESS (medium) */, const char* data /* src: GUESS (low) */, int size /* src: GUESS (low) */);
+extern "C" void BSGraphics_SaveD3D11TextureToFile(void* obj /* src: GUESS (medium) */, const char* data /* src: GUESS (low) */, int size /* src: GUESS (low) */);  // 141012f80
 namespace {
 // Struct_14100f290_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100f290_holder {
@@ -688,10 +688,10 @@ struct Opaque_14100f980_dstCtx;
 struct Opaque_14100f980_srcCtx;
 namespace {
 }
-extern "C" void* DirectX_ScratchImage_GetImage(const void* a1, unsigned long long a2, unsigned long long a3, unsigned long long a4);
-extern "C" unsigned int DirectX_CopyRectangle(const void* a1, const void* a2, const void* a3, unsigned int a4, unsigned long long a5, unsigned long long a6);
-extern "C" unsigned int DirectX_CreateTexture(void* a1, const void* a2, unsigned long long a3, const void* a4, void* a5);
-extern "C" int DirectX_CaptureTexture(void* a1, void* a2, void* a3, void* a4);
+extern "C" void* DirectX_ScratchImage_GetImage(const void* a1, unsigned long long a2, unsigned long long a3, unsigned long long a4);  // 141021930
+extern "C" unsigned int DirectX_CopyRectangle(const void* a1, const void* a2, const void* a3, unsigned int a4, unsigned long long a5, unsigned long long a6);  // 141028de0
+extern "C" unsigned int DirectX_CreateTexture(void* a1, const void* a2, unsigned long long a3, const void* a4, void* a5);  // 1410299f0
+extern "C" int DirectX_CaptureTexture(void* a1, void* a2, void* a3, void* a4);  // 141029fd0
 namespace {
 
 struct ComObject {
@@ -752,8 +752,8 @@ extern "C" char DAT_143334ff0[];
 extern "C" u64 DAT_143331c80[];
 extern "C" u64 DAT_143331d20[];
 extern "C" u64 DAT_143331dc0[];
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
-extern "C" unsigned int BSIOStreamTraits_Read(void* s, void* a, unsigned int b);
+extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
+extern "C" unsigned int BSIOStreamTraits_Read(void* s, void* a, unsigned int b);  // 140fe45a0
 namespace {
 // Struct_1410102d0_stream: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410102d0_stream {
@@ -830,7 +830,7 @@ struct Struct_141010ae0_entry {
 };
 static_assert(sizeof(Struct_141010ae0_entry) == 0x18, "Struct_141010ae0_entry layout");
 }
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" int DAT_143331a84;
 extern "C" char DAT_143334780[];
 // Opaque_1410155b0_unused: an object the code only passes on; src: SHAPE (class not known)
@@ -848,7 +848,7 @@ struct StateCache {
     int pad1;
     int b[16];
 };
-extern "C" float BSGraphics_Renderer_UpdateViewPort(void*, int, unsigned int, char);
+extern "C" float BSGraphics_Renderer_UpdateViewPort(void*, int, unsigned int, char);  // 141009960
 
 // sub_141007b70  name: BSGraphics::Renderer::Init  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_141007b70: starts the renderer: makes the game's window and the D3D11 device, the states and buffers that all shaders share, and the
@@ -1342,7 +1342,7 @@ float BSGraphics__Renderer::UpdateViewPort(int width /* src: GUESS (medium) */, 
         }
         if (g_BSGraphics_Renderer_SetRenderTarget_index == -1) {
             vpWidth = (float)(long long)BSGraphics_State_GetCurrentDepthStencilWord(BSGraphics_gRenderTargetManager);
-            vpHeight = sub_141015520(BSGraphics_gRenderTargetManager);
+            vpHeight = BSGraphics_RenderTargetManager_GetDepthStencilHeight(BSGraphics_gRenderTargetManager);
         } else {
             vpWidth = (float)(long long)sub_141015570(BSGraphics_gRenderTargetManager);
             vpHeight = sub_141015590(BSGraphics_gRenderTargetManager);

@@ -220,7 +220,7 @@ __forceinline void* ResolveAs(char* owner /* src: GUESS (medium) */, unsigned* i
 }
 extern "C" unsigned long long* BSFixedString_write(unsigned long long* self, const char* str);  // 140eb1120
 extern "C" NiNode* BSUtilities_GetObjectByName(void* a, void* b, bool c);  // 140fddac0
-extern "C" void sub_1403cc770(NiAVObject* a, void* b, unsigned char c);
+extern "C" void HideHeadPartGeometry_cc770(NiAVObject* a, void* b, unsigned char c);  // 1403cc770
 extern "C" void sub_1403ca230(BGSHeadPart*, void* ctx /* src: GUESS (medium) */);
 namespace {
 struct Ev {
@@ -240,7 +240,7 @@ extern "C" char* DAT_1431e1180;
 extern "C" int BSModelDB_Request(const char* name, void* a, void* b, unsigned c);  // 140fc8e80
 extern "C" unsigned BSFaceGenDB_TRI_Request(char* Source, long long* a2, long long a3, unsigned a4);  // 140427d10
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" void sub_14042ee60(char* base, char* val, unsigned int param3);
+extern "C" void BSResource_EntryQueue_Push_2ee60(char* base, char* val, unsigned int param3);  // 14042ee60
 extern "C" void NiPointer_Release_9adc0(void* p);  // 14019adc0
 namespace {
 struct ModelOpts {  // rbp-0x58
@@ -274,7 +274,7 @@ inline void releaseEntry(char* p) {  // src: GUESS (medium)
             cur = _InterlockedCompareExchange((volatile long*)(p + 0xc), 0x40000000, cur);
             if (cur == expected) {
                 char* base = mgr + 0x1f8;  // src: GUESS (medium)
-                sub_14042ee60(base, p, *(unsigned*)(base + 0x30) + 1);
+                BSResource_EntryQueue_Push_2ee60(base, p, *(unsigned*)(base + 0x30) + 1);
                 return;
             }
         } else {
@@ -611,7 +611,7 @@ void BGSHeadPart::BroadcastToChildren(Struct_1403ca230* ctx /* src: GUESS (mediu
         if (!entry) continue;
         Struct_1403ca230* args = ctx;  // src: GUESS (medium)
         NiNode* registered = BSUtilities_GetObjectByName(args->unk00, &entry->formEditorID, true);  // src: GUESS (low)
-        sub_1403cc770(registered, args->unk08, ctx->unk10);
+        HideHeadPartGeometry_cc770(registered, args->unk08, ctx->unk10);
         Ev ev;  // src: GUESS (medium)
         ev.a = args->unk00;
         ev.b = args->unk08;

@@ -7,7 +7,7 @@ extern "C" char g_obj_1421a37e8[];
 extern "C" char g_obj_1421a37f8[];
 extern "C" void BSTArrayHeapAllocator_ctor(void* self);  // 140ce0cb0
 extern "C" void BSTArrayBase_ctor(void* self);  // 140ce0970
-extern "C" void __cdecl sub_141740e30();
+extern "C" void __cdecl DestroyFileArrayRegistry();  // 141740e30
 
 extern "C" void sub_14000eee0()
 {
@@ -16,12 +16,12 @@ extern "C" void sub_14000eee0()
         try {
             BSTArrayBase_ctor(g_obj_1421a37f8);
         } catch (...) {
-            sub_141740e30();   // exception path (approximate: full teardown thunk)
+            DestroyFileArrayRegistry();   // exception path (approximate: full teardown thunk)
             throw;
         }
     } catch (...) {
-        sub_141740e30();
+        DestroyFileArrayRegistry();
         throw;
     }
-    atexit(sub_141740e30);
+    atexit(DestroyFileArrayRegistry);
 }

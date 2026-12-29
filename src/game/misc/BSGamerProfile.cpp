@@ -16,9 +16,9 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
 extern "C" void sub_14062be00(void* a);
 extern "C" void BSTArray_dtor_02f10(void* a);  // 140d02f10
-extern "C" void sub_140d02f90(void* a);
+extern "C" void BSTEventSource_BSGamerProfileEvent_dtor(void* a);  // 140d02f90
 extern "C" BSWin32SaveDataSystemUtility* BSWin32SaveDataSystemUtility_GetSingleton(void* a);  // 14159a8d0
-extern "C" void sub_14062f900(void* a, void* b);
+extern "C" void BSTEventSource_BSSaveDataEvent_RegisterSink(void* a, void* b);  // 14062f900
 extern "C" char vtbl_14190ac28[];
 extern "C" char vtbl_141a27538[];
 namespace {
@@ -48,7 +48,7 @@ struct Lists {
         tail = 0;
         flag = 0;
     }
-    __forceinline ~Lists() { sub_140d02f90(this); }
+    __forceinline ~Lists() { BSTEventSource_BSGamerProfileEvent_dtor(this); }
 };
 struct Sink {
     void* vp;
@@ -86,7 +86,7 @@ struct Profile : Sink {
         fb8 = 0;
         BSWin32SaveDataSystemUtility* util = BSWin32SaveDataSystemUtility_GetSingleton(0);  // src: GUESS (medium) singleton the profile registers with
         // sinks array at +8 of the singleton; registration target
-        sub_14062f900(&util->sinks, this);
+        BSTEventSource_BSSaveDataEvent_RegisterSink(&util->sinks, this);
     }
 };
 }
@@ -158,7 +158,7 @@ BSGamerProfile* BSGamerProfile::DeletingDtor(unsigned int deleteFlag /* src: GUE
     (*(void**)this) = BSGamerProfile_vftable;
     BSWin32SaveDataSystemUtility* saveUtil = (BSWin32SaveDataSystemUtility*)((void* (*)(void*))BSWin32SaveDataSystemUtility_GetSingleton)(this);  // src: GUESS (medium)
     BSTEventSource_UnregisterSink_309a0(&saveUtil->sinks, this);
-    sub_140d02f90(&this->profileEventSource);
+    BSTEventSource_BSGamerProfileEvent_dtor(&this->profileEventSource);
     (*(void**)this) = BSTEventSink_BSSaveDataEvent_vftable;
     if ((deleteFlag & 1) != 0)
         operator_delete_sized(this, 0xc8);

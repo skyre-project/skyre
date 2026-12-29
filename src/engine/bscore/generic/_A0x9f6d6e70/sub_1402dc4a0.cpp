@@ -1,4 +1,4 @@
-// name: ReleaseRefCountedMembers  // src: GUESS (confidence: low) (releases three refcounted pointers at offsets 0x10, 8, 0; no class or caller name pins it down)
+// name: QueuedAttachRecord::~QueuedAttachRecord  // src: GUESS (confidence: high) (releases the three counted pointers of the QUEUED_ATTACH record; map DeleteItem and request copies call it)
 // sub_1402dc4a0 -- release three smart pointers (+0x10, +8, +0)
 #include "types/Struct_1402dc530.h"
 #include "ref_release.h"

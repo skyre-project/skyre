@@ -183,7 +183,7 @@ extern "C" char DAT_141929680[];
 extern "C" char DAT_141929640[];
 extern "C" char DAT_141a4ade8[];
 extern "C" char DAT_141a4ada8[];
-extern "C" void sub_140f02af0(char* a) throw(...);
+extern "C" void NiTMapBase_RemoveAll_02af0(char* a) throw(...);  // 140f02af0
 struct BGSSaveLoadStatsMap;
 extern "C" char DAT_141a6ebb0[];
 extern "C" long long BSTHashMap_Clear_ed410(void* a);  // 140fed410
@@ -577,7 +577,7 @@ struct DtorBase140f02990 {
     explicit DtorBase140f02990(DtorBody140f02990* o) : obj(o) {}
     ~DtorBase140f02990() throw(...) {
         obj->vptr = NiTMapBase_long_BSNiUpdateTracker_Ptr_vftable;
-        sub_140f02af0((char*)obj);
+        NiTMapBase_RemoveAll_02af0((char*)obj);
     }
 };
 }
@@ -592,7 +592,7 @@ NiTMap* NiTMap::DeletingDtor_unsignedlong(unsigned int flags /* src: GUESS (medi
         // derived part: class vtable, entries removed; the base part runs when this scope ends
         DtorBase140f02990 base(self);
         self->vptr = NiTMap_long_BSNiUpdateTracker_Ptr_vftable;
-        sub_140f02af0((char*)self);
+        NiTMapBase_RemoveAll_02af0((char*)self);
     }
     crt_NiFree(self->unk10);  // src: GUESS (low)
     // Bit 0 of flags requests delete of the object itself.

@@ -63,7 +63,7 @@ extern "C" void* bnet_SharedMutex_ctor(void* lock);  // 1413821d0: InitializeSRW
 extern "C" void EHVectorConstructorIterator(void* array, size_t itemSize, size_t count, void* (*construct)(void* item), void (*destroy)(void* item));  // 1415a7fc4: `eh vector constructor iterator'
 extern "C" void* bnet_JobShard_ctor_f9660(void* queue);  // 1412f9660: makes a queue
 extern "C" void bnet_JobShard_dtor_f9f20(void* queue);  // 1412f9f20: destroys a queue
-extern "C" void* sub_141390450(bnet::AsyncOperation* self);                 // constructor
+extern "C" void* bnet_Subscription_ctor(bnet::AsyncOperation* self);  // 141390450: constructor
 extern "C" void bnet_DeleteObject_78fe0(void* operation);  // 141478fe0: deletes the operation
 extern "C" void sub_14147a540(void* event);                                 // closes an event
 extern "C" char DAT_141ae6418[];                                            // vtables of the three base classes ...
@@ -95,7 +95,7 @@ __forceinline void Construct(SocketOperation* self, void* callbackQueue, const S
     self->unk0F0 = 0;
     EHVectorConstructorIterator(self->queues, sizeof(self->queues[0]), 2, bnet_JobShard_ctor_f9660, bnet_JobShard_dtor_f9f20);
     SetVtables(self, DAT_141ae6538, DAT_141ae6588);
-    sub_141390450(&self->async);
+    bnet_Subscription_ctor(&self->async);
     SetVtables(self, DAT_141b1f460, DAT_141b1f4b0);
     self->async.vtbl = DAT_141b1f4c0;
     self->socket = kInvalidSocket;

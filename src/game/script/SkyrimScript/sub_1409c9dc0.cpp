@@ -38,7 +38,7 @@ struct Writer {
 
 extern "C" int BSStorage_PrepareStreamBuffer(void* stream, unsigned long long bytes);  // 1402fec00: makes room in the buffer; 0 = success
 extern "C" bool GameScript_WriteFormIDToSave(BSStorage* stream, unsigned int formID);  // 1409cf9b0: GameScript::WriteFormIDToSave
-extern "C" unsigned char sub_1409c94f0(void* table, void* writer);  // writes the inner table
+extern "C" unsigned char SkyrimScript_QuestCallbackMgr_SaveWaitingScripts(void* table, void* writer);  // 1409c94f0: writes the inner table
 
 static __forceinline bool Write(SaveStorageWrapper* stream, unsigned int value) {
     if (stream->swapBytes)
@@ -66,7 +66,7 @@ static __forceinline bool WriteValue(const Writer* writer, MapValue* value) {
     Writer tableWriter;
     tableWriter.ok = true;
     tableWriter.stream = stream;
-    sub_1409c94f0(value->table, &tableWriter);
+    SkyrimScript_QuestCallbackMgr_SaveWaitingScripts(value->table, &tableWriter);
     return tableWriter.ok;
 }
 

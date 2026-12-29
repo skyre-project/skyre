@@ -1,4 +1,4 @@
-// name: BSPlatform::StringRecord58::operator=  // src: GUESS (confidence: low) (copy-constructs a record (0x38 bytes of POD fields) and two string members from a2; returns a1)
+// name: BSPlatform::CatalogFulfillment::operator=  // src: GUESS (confidence: medium) (assigns the same 0x58 fulfillment record field by field; the sort by display priority swaps with it)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412f42f0: copy-constructs a record (0x38 bytes of POD fields) and two string members from a2; returns a1.
 #include "global_names.h"  // global names

@@ -73,7 +73,7 @@ bool Actor::EvaluateTargetCandidate(TESLevItem* levItem /* src: GUESS (medium) *
         }
         guard.c.a40 = handleValue;
         guard.c.a58 = this->GetDistance(target, 0, 0);
-        if (target->GetCalcLevel()) {
+        if (target->GetContainer()) {
             guard.c.a54 = 2;
             InventoryChanges* ownerHandle = (InventoryChanges*)TESObjectREFR_GetInventoryChanges((char*)target);  // src: GUESS (low)
             if (ownerHandle)

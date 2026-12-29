@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" void sub_140610ea0(void* self, const char* name);
+extern "C" void RegisterOwnedContent(void* self, const char* name);  // 140610ea0
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
@@ -55,7 +55,7 @@ extern "C" void sub_1406109e0(StrArray* a1) {
             }
         not_found:
             BSFixedString_Release(&key);
-            sub_140610ea0(mgr, *it);
+            RegisterOwnedContent(mgr, *it);
         }
     }
 

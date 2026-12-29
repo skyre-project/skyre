@@ -25,7 +25,7 @@ struct BSStr {
 };
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" void sub_1405f7ea0(void* queue /* src: GUESS (medium) */, void* reqPair /* src: GUESS (medium) */);
+extern "C" void BNETRequester_QueueResponse(void* queue /* src: GUESS (medium) */, void* reqPair /* src: GUESS (medium) */);  // 1405f7ea0
 extern "C" void CallVirtualSlot2_fd950(void* shared /* src: GUESS (low) */);  // 1405fd950
 extern "C" void std_Ref_count_obj_Destroy_fdc50(void* self);  // 1405fdc50
 extern "C" void std_Ref_count_obj_Destroy_fdc80(void* base /* src: GUESS (low) */);  // 1405fdc80
@@ -147,6 +147,6 @@ extern "C" void sub_1405f8ba0(Struct_1405f8ba0_self* self /* src: GUESS (medium)
         }
         tmp.p[0] = resp;
         tmp.p[1] = rep;
-        sub_1405f7ea0(&self->unk48, tmp.p);
+        BNETRequester_QueueResponse(&self->unk48, tmp.p);
     }
 }

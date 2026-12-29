@@ -82,7 +82,7 @@ struct SkyrimScript__ObjectBindPolicy : public BSScript__ObjectBindPolicy {
     SKD_METHOD unsigned ClearAllCallbacks();            // sub_1409bc0c0
     SKD_METHOD unsigned long sub_1409bc370();           // sub_1409bc370
     SKD_METHOD unsigned int ResetBindings();            // sub_1409bc510
-    SKD_METHOD int LookupBinding(unsigned long long key /* src: GUESS (medium) */); // sub_1409bc750
+    SKD_METHOD int HandleObjectDeletion(unsigned long long key /* src: GUESS (medium) */); // sub_1409bc750
     SKD_METHOD void InitScriptsImpl(unsigned long long thing /* src: GUESS (high) */, void* scriptList__p); // sub_1409bd960
     SKD_METHOD unsigned long StartSaveLoad();           // sub_1409bc300
     SKD_METHOD unsigned int ProcessAllBindings();       // sub_1409bc3f0

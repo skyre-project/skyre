@@ -137,7 +137,7 @@ extern "C" void BSTEventSource_UnregisterSink_309a0(void* a, void* b);  // 14063
 extern "C" void BGSSaveLoadManager_DestroyMembers(void* self);  // 140614570
 extern "C" void sub_14062bb20(void* self);
 extern "C" void BSTScatterTable_BSFixedString_BSFixedString_dtor(void* self);  // 14062c000
-extern "C" void sub_14062ae20(void* self, void* fn, bool flag);
+extern "C" void BSTScatterTableBase_unsigned_int_BSFixedString_KillTable(void* self, void* fn, bool flag);  // 14062ae20
 extern "C" void sub_14062be10(void* self);
 extern "C" void EmptyFunction_2f270();  // 14062f270
 extern "C" void BSTEventSource_RemoveEventSink_b5f10(EventSource* self, void* sink);  // 1401b5f10
@@ -161,15 +161,15 @@ extern "C" unsigned int sub_14159b430(char* a);
 extern "C" unsigned int sub_14159b410(char* a);
 extern "C" char** sub_14159b400(char* a);
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" void* sub_14062b950(void* self, void** a2, int a3, bool a4, bool a5);
-extern "C" void sub_14062a160(void* a1, void* a2);
+extern "C" void* bgs_saveload_LoadRequest_ctor(void* self, void** a2, int a3, bool a4, bool a5);  // 14062b950
+extern "C" void BGSSaveLoadManager_Thread_RequestTask(void* a1, void* a2);  // 14062a160
 extern "C" long long RevertUIFromBadSave();  // 140627b20
 extern "C" void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char* Source, int a2);  // 140633440
 extern "C" char* BSSaveDataSystemUtility_Entry_ctor(char* self);  // 14159acc0
 extern "C" void sub_14159ad60(char* a, const char* b);
 extern "C" char* BGSSaveLoadManager_AddSaveFileEntry(BGSSaveLoadManager* a1, char* a2, char* a3, int a4);  // 140629280
 extern "C" void BSSaveDataSystemUtility_Entry_dtor(char* self);  // 14062c140
-extern "C" bool sub_140624d70(BGSSaveLoadManager* a1, const char* a2, int a3);
+extern "C" bool BGSSaveLoadManager_SetMostRecentSaveGame(BGSSaveLoadManager* a1, const char* a2, int a3);  // 140624d70
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" void BSSaveDataRequest_Ctor(void* a, int b, int c, unsigned long long d);  // 14159b3b0
 extern "C" void* BGSSaveLoadRequest_ctor(void* a1, int a2, int a3);  // 140632b30
@@ -277,7 +277,7 @@ static_assert(sizeof(Struct_140624ec0_mgr) == 0x268, "Struct_140624ec0_mgr layou
 }
 extern "C" void MemoryManager_CleanCompactingStore(MemoryManager* self, unsigned char a);  // 140cdd6d0
 extern "C" void BSSaveDataRequest_SetField8(void* a, unsigned int b);  // 14159b420
-extern "C" void sub_14159b440(void* a, char b);
+extern "C" void BSSaveDataRequest_SetIgnoreMissingContent(void* a, char b);  // 14159b440
 extern "C" char DAT_141b58020[];
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -349,10 +349,10 @@ extern "C" unsigned int DAT_14322ffe8;
 extern "C" char* DAT_14322fff0;
 extern "C" unsigned int DAT_143230000;
 extern "C" Main* DAT_143230530;
-extern "C" void sub_14057ebe0(void* a1);
+extern "C" void MarketplaceMenu_StartForMissingContent(void* a1);  // 14057ebe0
 extern "C" char BSTArray_BSFixedString_assign(BSTArr* a1, BSTArr* a2);  // 140581c10
 extern "C" unsigned sub_140608820(void* a1, char* a2);
-extern "C" char sub_140614900(BGSSaveLoadFileEntry* a1);
+extern "C" char BGSSaveLoadFileEntry_IsCorrupt(BGSSaveLoadFileEntry* a1);  // 140614900
 extern "C" void UISaveLoadManager_LoadEntry_Thunk(__int64 aw1, __int64 aw2);  // 140990c10
 extern "C" void BGSSaveLoadManager_LoadMostRecentSaveGame_On_PSaveLoadManager();  // 140990c20
 extern "C" unsigned char sub_140a69280(char* a1, char* a2, unsigned char a3);
@@ -406,7 +406,7 @@ void** BGSSaveLoadManager::Destruct() {
     ((void (*)(void*)) reinterpret_cast<void*>(BSTArrayHeapAllocator_dtor))(eventQueue);
     sub_14062bb20(&this->loadedEntries);
     BSTScatterTable_BSFixedString_BSFixedString_dtor(&this->unk0A8);
-    sub_14062ae20(&this->characterIDNameMap, reinterpret_cast<void*>(EmptyFunction_2f270), true);
+    BSTScatterTableBase_unsigned_int_BSFixedString_KillTable(&this->characterIDNameMap, reinterpret_cast<void*>(EmptyFunction_2f270), true);
     ((Struct_1406220c0_this*)this)->unk10 = BSTEventSink_BSSystemEvent_vftable;
     sub_14062be10(&this->sinks);
     ((Struct_1406220c0_this*)this)->unk08 = BSTEventSink_RaceSexMenuEvent_NameChangedEvent_vftable;
@@ -440,11 +440,11 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessSaveLoadRequest(void** request /
                     bool flagBool = sub_14159b430((char*)payload) != 0 || !bDisplayMissingContentDialogue_SaveGame[0];  // src: GUESS (low)
                     bgs__saveload__SaveOperationRequest* cmdBlock = (bgs__saveload__SaveOperationRequest*)MemoryManager_Allocate_0b9f0(0x28);  // src: GUESS (medium)
                     bgs__saveload__LoadRequest* cmdPtr = 0;  // src: GUESS (medium)
-                    if (cmdBlock) cmdPtr = (bgs__saveload__LoadRequest*)sub_14062b950(cmdBlock, (void**)&cmdOut, sub_14159b410((char*)payload), flagBool, false);
+                    if (cmdBlock) cmdPtr = (bgs__saveload__LoadRequest*)bgs_saveload_LoadRequest_ctor(cmdBlock, (void**)&cmdOut, sub_14159b410((char*)payload), flagBool, false);
                     bgs__saveload__LoadRequest* cmdHold = cmdPtr;  // src: GUESS (medium)
                     if (cmdHold) _InterlockedIncrement((volatile long*)&cmdHold->_refCount);
                     if ((int)cmdHold->requestFlags >= 0)
-                        sub_14062a160(&this->saveLoadThread, &cmdHold);
+                        BGSSaveLoadManager_Thread_RequestTask(&this->saveLoadThread, &cmdHold);
                     else
                         ((BSTMessageQueue*)&this->mainThreadRequestQueue)->Push(&cmdHold);
                     releaseObj(cmdHold);
@@ -503,7 +503,7 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessSaveLoadRequest(void** request /
             ++r->saveIndex;
         }
         if (saveInfo->unkBB0) saveName = (const char*)saveInfo->unkBB0;
-        sub_140624d70(this, saveName, -1);
+        BGSSaveLoadManager_SetMostRecentSaveGame(this, saveName, -1);
         this->tickCount = (unsigned)GetTickCount();
         if (saveList && (unsigned)BSFixedString_length((char**)saveList) != 0) {
             unsigned long long cmdArgs[3];  // src: GUESS (low)
@@ -522,7 +522,7 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessSaveLoadRequest(void** request /
             }
             bgs__saveload__SaveOperationRequest* cmdRef = (bgs__saveload__SaveOperationRequest*)cmd;  // src: GUESS (medium)
             if (cmdRef) _InterlockedIncrement((volatile long*)&cmdRef->_refCount);
-            sub_14062a160(&this->saveLoadThread, &cmdRef);
+            BGSSaveLoadManager_Thread_RequestTask(&this->saveLoadThread, &cmdRef);
             releaseObj(cmdRef);
         }
         if ((int)this->displayCharacterID == -1) this->UpdateCurrentCharacter((char*)&this->currentCharacterID);
@@ -742,7 +742,7 @@ char BGSSaveLoadManager::FinalizePendingSave() {
     char nameBuilder[32];  // src: GUESS (medium) builder object
     ((void (*)(void*, char*, char*, unsigned long long, unsigned char))(*(BSWin32SaveDataSystemUtility_vtbl**)(sys))->PrepareFileSavePath)(sys, nameStr, pathBuf, 0, 0);
     ((char* (*)(void* a, void* b, void* c, void* d))BSSaveDataRequest_Ctor)(nameBuilder, nullptr, nullptr, nullptr);
-    sub_14159b440(nameBuilder, 1);
+    BSSaveDataRequest_SetIgnoreMissingContent(nameBuilder, 1);
     BSSaveDataRequest_SetField8(nameBuilder, 0);
     BSWin32SaveDataSystemUtility* sysUtil = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium) same singleton, second use
     ((void (*)(void*, char*, char*))(*(BSWin32SaveDataSystemUtility_vtbl**)(sysUtil))->vf17)(sysUtil, pathBuf, nameBuilder);
@@ -756,17 +756,17 @@ char BGSSaveLoadManager::FinalizePendingSave() {
     return 1;
 }
 
-// sub_1406259e0  name: BGSSaveLoadManager::DispatchByFlagSign  // src: GUESS (confidence: low) (branches on sign of *dispatchItem's +0xC field, routing to +0x3B8 vfunc or sub_14062a160 at +0x2F8)
+// sub_1406259e0  name: BGSSaveLoadManager::QueueRequest  // src: GUESS (confidence: medium) (puts a save/load request into the main thread queue or the save thread, by requestFlags sign)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Dispatches an item to sub-object at +0x3B8 (via vfunc +8) if (*dispatchItem)->field_C < 0, else to sub_14062a160 on +0x2F8.
-void BGSSaveLoadManager::DispatchByFlagSign(void* a2__p) {
+void BGSSaveLoadManager::QueueRequest(void* a2__p) {
     SKD_FN(1406259e0);
     Struct_1406259e0_a2* dispatchItem = (Struct_1406259e0_a2*)a2__p;
     if (dispatchItem->unk00->unk0C < 0) {
         void* sub = &this->mainThreadRequestQueue;
         (*(void (**)(void*, void**))(*(char**)sub + 0x8))(sub, (void**)dispatchItem);
     } else {
-        sub_14062a160(&this->saveLoadThread, dispatchItem);
+        BGSSaveLoadManager_Thread_RequestTask(&this->saveLoadThread, dispatchItem);
     }
 }
 
@@ -906,7 +906,7 @@ void BGSSaveLoadManager::ProcessPendingStateTransition() {
             BSTArrayHeapAllocator_dtor();
         } else if (state == 2) {
             ((Struct_140626e00_DAT_143223e60*)pSaveLoadManager)->unk2B1 = 1;
-            sub_14057ebe0(&g_ProcessPendingStateTransition_BSTArrayHeapAllocator_3);
+            MarketplaceMenu_StartForMissingContent(&g_ProcessPendingStateTransition_BSTArrayHeapAllocator_3);
             char** p = (char**)g_ProcessPendingStateTransition_BSTArrayHeapAllocator_3;
             if (p) {
                 unsigned int cnt = g_ProcessPendingStateTransition_BSTArrayBase_3;
@@ -940,7 +940,7 @@ void BGSSaveLoadManager::ProcessPendingStateTransition() {
                     ++k;
                 } while (k < g_ProcessPendingStateTransition_BSTArrayBase);
             }
-            sub_14057ebe0(&arr);
+            MarketplaceMenu_StartForMissingContent(&arr);
             char* p = g_ProcessPendingStateTransition_BSTArrayHeapAllocator;
             if (p) {
                 unsigned int cnt = g_ProcessPendingStateTransition_BSTArrayBase;
@@ -967,7 +967,7 @@ void BGSSaveLoadManager::ProcessPendingStateTransition() {
         this->isReplayingPendingLoad = 1;
         BGSSaveLoadFileEntry* pendingEntry = (BGSSaveLoadFileEntry*)this->pendingLoadEntry;
         if (pendingEntry) {
-            if (!sub_140614900(pendingEntry)) {
+            if (!BGSSaveLoadFileEntry_IsCorrupt(pendingEntry)) {
                 UISaveLoadManager_LoadEntry_Thunk(UISaveLoadManager_pInstance, (long long)this->pendingLoadEntry);
             }
         } else {

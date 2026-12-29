@@ -33,9 +33,9 @@ extern "C" TESFaction* Actor_GetCrimeTrackingFaction(Actor* self);  // 14067ea40
 extern "C" void Actor_SetPlayerResistingArrest(Actor* unused, char on, TESFaction* obj);  // 1406844b0
 extern "C" bool Actor_IsinDialogue(Actor* self);  // 1406a15e0
 extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* p1, Actor* p2, Actor* p3, void* p4);  // 1406f5520
-extern "C" void* sub_14071fe20(void* p1);
+extern "C" void* AIProcess_GetCurrentPackageSpell(void* p1);  // 14071fe20
 extern "C" bool PlayerCharacter_IsSleepingorResting(PlayerCharacter* a);  // 140741350
-extern "C" long long sub_140741580(PlayerCharacter* a);
+extern "C" long long PlayerCharacter_InterruptSleep(PlayerCharacter* a);  // 140741580
 extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srcType, void* dstType, int isReference);  // 1415a97da
 
 extern "C" char desc_1420de278[];
@@ -73,7 +73,7 @@ extern "C" bool sub_140350e30(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SC
             return true;
     } else {
         if ((char*)target == g_pPlayer && PlayerCharacter_IsSleepingorResting((PlayerCharacter*)g_pPlayer)) {
-            sub_140741580((PlayerCharacter*)g_pPlayer);
+            PlayerCharacter_InterruptSleep((PlayerCharacter*)g_pPlayer);
             ProcessLists_pInstance->RemoveActorFromTempChangeList(actor);
         }
     }
@@ -95,10 +95,10 @@ extern "C" bool sub_140350e30(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SC
         }
     }
 
-    if (actor->combatController && sub_14071fe20(actor->currentProcess)) {
+    if (actor->combatController && AIProcess_GetCurrentPackageSpell(actor->currentProcess)) {
         Opaque_140350e30_magicCaster* magicCaster = (Opaque_140350e30_magicCaster*)((long long* (*)(char*, unsigned int))(*(const Actor_vtbl**)(actor))->GetMagicCaster)((char*)actor, 4);  // src: GUESS (medium)
         if (magicCaster) {
-            MagicItem* process2 = (MagicItem*)sub_14071fe20(actor->currentProcess);  // src: GUESS (low)
+            MagicItem* process2 = (MagicItem*)AIProcess_GetCurrentPackageSpell(actor->currentProcess);  // src: GUESS (low)
             MagicCaster_CastSpell((MagicCaster*)magicCaster, process2, actor, 0);
         }
     }

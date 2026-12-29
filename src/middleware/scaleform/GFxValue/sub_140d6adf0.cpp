@@ -1,4 +1,4 @@
-// name: GASArraySortFunctor::GASArraySortFunctor(const GASArraySortFunctor&)  // src: GUESS (confidence: low) (copies the comparison settings and the arrays of fields and flags)
+// name: GASArraySortFunctor::GASArraySortFunctor  // src: GUESS (confidence: high) (copies every member of another sort functor, taking references)
 // Copy-constructs a 0x38-stride array container: copies header qwords, zeroes count/data slots, calls sub_140d6d750 then sub_140d6ad70 per element.
 #include "types/Struct_140d6adf0.h"
 extern "C" void GArrayData_GASArraySortFunctor_Resize(void*, void*, unsigned long long);  // 140d6d750

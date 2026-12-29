@@ -161,7 +161,7 @@ __forceinline float UnpackFloat(char** frame, unsigned int idx, unsigned int bas
 struct Variant_140a5b840;
 extern "C" long long BSScript_TypeTraits_TESForm_GetFromStackFrame(char* a1, unsigned a2, unsigned a3, void* a4);  // 140a0dee0
 extern "C" long long BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(void* self, void* a3);  // 140a56b20
-extern "C" long long* sub_140a535d0(long long* a1, TESObjectREFR* a2, void* a3);
+extern "C" long long* BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_535d0(long long* a1, TESObjectREFR* a2, void* a3);  // 140a535d0
 namespace {
 inline unsigned norm_type(const unsigned* p) {
     unsigned t = *p;
@@ -550,7 +550,7 @@ char NativeFunction4::MarshallAndDispatch_TESObjectREFR(void* baseVar /* src: GU
     long long resolved = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(baseVar, vm);  // src: GUESS (medium) resolved target
     if (resolved) {
         TESObjectREFR* handler_result = (TESObjectREFR*)handler(vm, stackId, resolved, frame_value, int_arg, flag_arg2, flag_arg3);  // src: GUESS (low)
-        sub_140a535d0((long long*)variant_buf, handler_result, vm);
+        BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_535d0((long long*)variant_buf, handler_result, vm);
         BSScript_Variable_Assign(result, variant_buf);
         BSScript_Variable_Cleanup(variant_buf);
         return 1;

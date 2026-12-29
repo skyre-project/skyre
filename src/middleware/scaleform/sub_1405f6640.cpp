@@ -18,7 +18,7 @@ struct BSStr;
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void BNETRequester_QueueRequestResponse(Struct_1405f3c30* p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
-extern "C" void sub_1405f7140(char* self, unsigned id, void* a, void* b);
+extern "C" void BNETRequestList_Add(char* self, unsigned id, void* a, void* b);  // 1405f7140
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" long long FileStreamRequests_Start(long long a, void* b);  // 1405fe750
 extern "C" void sub_1405fa0d0(int a1, void* a2, void* a3);
@@ -34,7 +34,7 @@ extern "C" unsigned long long sub_1405f6640(Struct_1405f3c30* self /* src: GUESS
         if (r == -1LL) {
             BNETRequester_QueueRequestResponse(self, a2, a3, 2);
         } else {
-            sub_1405f7140((char*)&self->unk08, a2, a3, (void*)r);
+            BNETRequestList_Add((char*)&self->unk08, a2, a3, (void*)r);
             self->unk78 = r;
             BSString_Set_0d710((BSStr*)&self->unk80, (const char*)a3, 0);
         }

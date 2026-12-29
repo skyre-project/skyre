@@ -83,8 +83,8 @@ struct Struct_1405eca60_self {
 };
 static_assert(sizeof(Struct_1405eca60_self) == 0x40, "Struct_1405eca60_self layout");
 }
-extern "C" long long DialogueResponse_SaveGame(void* a1, BGSSaveGameBuffer* a2);
-extern "C" void BGSSaveGameBuffer_WriteVariableSizedInt(BGSSaveGameBuffer* self, unsigned v, unsigned off, __int64 aw4);
+extern "C" long long DialogueResponse_SaveGame(void* a1, BGSSaveGameBuffer* a2);  // 1405ed180
+extern "C" void BGSSaveGameBuffer_WriteVariableSizedInt(BGSSaveGameBuffer* self, unsigned v, unsigned off, __int64 aw4);  // 140639de0
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned size, unsigned elemSize, unsigned flags);  // 140639f00, passes more arguments than SaveDataEndian declares
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* buf, void* form, unsigned flags);  // 140639b00, WriteTag3 with its flags argument
 // 140639de0
@@ -95,10 +95,10 @@ struct ListNode {
 };
 }
 struct TESForm;
-extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);
+extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" char* sub_1405ecff0(void* a);
-extern "C" void DialogueResponse_LoadGame(void* item, BGSLoadGameBuffer* s);
-extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srcType, void* dstType, int isReference);
+extern "C" void DialogueResponse_LoadGame(void* item, BGSLoadGameBuffer* s);  // 1405ed270
+extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srcType, void* dstType, int isReference);  // 1415a97da
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420de310[];
 extern "C" char desc_1420de338[];
@@ -164,8 +164,8 @@ struct Struct_1405ec8e0_rec {
 };
 static_assert(sizeof(Struct_1405ec8e0_rec) == 0x38, "Struct_1405ec8e0_rec layout");
 }
-extern "C" void* TESObjectREFR_GetBaseFullName(void* a);
-extern "C" void sub_1405ec450(const char* f, ...);
+extern "C" void* TESObjectREFR_GetBaseFullName(void* a);  // 1402f0b30
+extern "C" void DebugLogPrintf(const char* f, ...);  // 1405ec450
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1418fe2a8[];
 extern "C" char DAT_1418fe2c0[];
@@ -375,7 +375,7 @@ void DialogueItem::DumpResponses(__int64 ctx /* src: GUESS (low) */, __int64 unu
             int value10 = rec->unk10;  // src: GUESS (medium)
             char* name = rec->unk00 ? (char*)rec->unk00 : str_Empty_19;  // src: GUESS (medium)
             const char* ownerName = (const char*)TESObjectREFR_GetBaseFullName((char*)list[7]);  // src: GUESS (medium)
-            sub_1405ec450(str_ISSIIS, index, ownerName, name, value10, flags, object);
+            DebugLogPrintf(str_ISSIIS, index, ownerName, name, value10, flags, object);
             node = (Struct_1405ec8e0_node*)*nextLink;
             ++index;
         } while (*nextLink);
@@ -407,7 +407,7 @@ void DialogueItem::DumpResponses(__int64 ctx /* src: GUESS (low) */, __int64 unu
         if (!matched)
             position = 0;
         const char* ownerName = (const char*)TESObjectREFR_GetBaseFullName((char*)list[7]);  // src: GUESS (medium)
-        sub_1405ec450(str_CurrentResponseISS, (int)position, ownerName, text);
+        DebugLogPrintf(str_CurrentResponseISS, (int)position, ownerName, text);
     }
 }
 

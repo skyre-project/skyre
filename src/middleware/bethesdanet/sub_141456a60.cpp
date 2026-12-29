@@ -13,11 +13,11 @@ extern "C" Item* std_vector_0x900_Emplace_reallocate(bnet::Vector<Item>* self, I
 extern "C" Item* fk11_VecElem0x900_EmplaceReallocate(bnet::Vector<Item>* self, Item* place);  // 141450ad0: _Emplace_reallocate, an empty item
 extern "C" void std_Destroy_range_0x900_53c30(Items* self);  // 141453c30: destroys the items in the buffer
 extern "C" void std_vector_emplace_back_523a0(bnet::Vector<Item>* self);  // 1414523a0: emplace_back on the heap
-extern "C" Item* sub_141452b10(Item* self);  // sets up the texts in an item of zeros
+extern "C" Item* bnet_Catalog_BundleItem_ctor(Item* self);  // 141452b10: sets up the texts in an item of zeros
 
 static __forceinline Item* Construct(Item* item) {
     memset(item, 0, sizeof(Item));
-    return sub_141452b10(item);
+    return bnet_Catalog_BundleItem_ctor(item);
 }
 
 extern "C" Item* sub_141456a60(Items* self) {

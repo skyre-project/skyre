@@ -16,7 +16,7 @@ struct Struct_140dfa120_base {
 }
 
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
-extern "C" void sub_140df9f10(void* p);
+extern "C" void GFx_NamedEntry_Teardown(void* p);  // 140df9f10
 extern "C" char DAT_141a3c438[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
@@ -26,7 +26,7 @@ extern "C" void sub_140dfa120(GFxFontManager* a1) {
     int* p = (int*)a1->pIMECandidateFont;
     if (p) {
         if ((*p)-- == 1) {
-            sub_140df9f10(p);
+            GFx_NamedEntry_Teardown(p);
             void* mm = GMemory_pGlobalHeap;
             ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, p);
         }
@@ -41,7 +41,7 @@ extern "C" void sub_140dfa120(GFxFontManager* a1) {
     int* q = (int*)a1->pEmptyFont;
     if (q) {
         if ((*q)-- == 1) {
-            sub_140df9f10(q);
+            GFx_NamedEntry_Teardown(q);
             void* mm = GMemory_pGlobalHeap;
             ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, q);
         }

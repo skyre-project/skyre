@@ -104,7 +104,7 @@ extern "C" long long GFxVertexArray_Resize(unsigned int* out, unsigned int count
 extern "C" void GArrayDataBase_GFxMeshSet_MeshSubShape_Reserve(void** arr, void* heapOf, unsigned long long cap);  // 140e67d70
 extern "C" void* sub_140e63ac0(void* mesh);
 extern "C" uint64_t* sub_140e86d50(unsigned int* out, uint64_t* tmp);
-extern "C" void sub_140e68240(int* mesh, int n, int s0, int s1, int s2);
+extern "C" void GFxMesh_SetEdgeAAStyles(int* mesh, int n, int s0, int s1, int s2);  // 140e68240
 extern "C" void sub_140e68260(char* mesh, unsigned int n);
 extern "C" void GArrayDataBase_unsigned_short_Reserve(void** arr, void* heapOf, unsigned long long cap);  // 140e67a50
 extern "C" void GArrayDataBase_Reserve_982f0(void** arr, long long heapOf, unsigned long long cap);  // 140e982f0
@@ -366,18 +366,18 @@ extern "C" unsigned sub_140e97080(Struct_140e97080_shape* shape, Struct_140e9708
                 sub_140e68260(last, n);
                 last = meshes->data + (meshes->size << 6) - 0x40;
                 if (n == 0) {
-                    sub_140e68240((int*)last, 0, -1, -1, -1);
+                    GFxMesh_SetEdgeAAStyles((int*)last, 0, -1, -1, -1);
                 } else if (n <= 2) {
                     int s0 = (int)prev2 < 0 ? -1 : (int)(prev2 & kIdx);
-                    sub_140e68240((int*)last, 1, s0, -1, -1);
+                    GFxMesh_SetEdgeAAStyles((int*)last, 1, s0, -1, -1);
                 } else if (n == 3) {
                     unsigned s1 = prev1;
                     if ((prev2 & kIdx) == (prev1 & kIdx)) s1 = prev0;
                     int b = (int)s1 < 0 ? -1 : (int)(s1 & kIdx);
                     int a = (int)prev2 < 0 ? -1 : (int)(prev2 & kIdx);
-                    sub_140e68240((int*)last, 2, a, b, -1);
+                    GFxMesh_SetEdgeAAStyles((int*)last, 2, a, b, -1);
                 } else {
-                    sub_140e68240((int*)last, 0, -1, -1, -1);
+                    GFxMesh_SetEdgeAAStyles((int*)last, 0, -1, -1, -1);
                 }
             }
         }

@@ -25,8 +25,8 @@ struct Struct_14089bbd0_searchSrc {
 static_assert(sizeof(Struct_14089bbd0_searchSrc) == 0x58, "Struct_14089bbd0_searchSrc layout");
 }
 
-extern "C" char* sub_14089c4b0(char* a1, char* a2);
-extern "C" void sub_14089c980(char* self);
+extern "C" char* CombatPathingSearchPolicyFlank_ctor(char* a1, char* a2);  // 14089c4b0
+extern "C" void CombatPathingSearchPolicyFlank_dtor(char* self);  // 14089c980
 extern "C" void* CombatPath_ctor(void* self, void* src);  // 1408d8ba0
 extern "C" void CombatPath_SetSpeed_d95e0(void* self, unsigned int a2);  // 1408d95e0
 extern "C" void CombatPath_BuildRequest(long long* param_1, void* param_2, void* param_3, void* param_4);  // 1408da190
@@ -81,13 +81,13 @@ struct SmartPtr1 {
 struct SearchPolicy {
     char data[0x58];
     __forceinline SearchPolicy(char* src) {
-        sub_14089c4b0(data, src);
+        CombatPathingSearchPolicyFlank_ctor(data, src);
     }
     __forceinline SearchPolicy(const SearchPolicy& o) {
-        sub_14089c4b0(data, const_cast<char*>(o.data));
+        CombatPathingSearchPolicyFlank_ctor(data, const_cast<char*>(o.data));
     }
     __forceinline ~SearchPolicy() {
-        sub_14089c980(data);
+        CombatPathingSearchPolicyFlank_dtor(data);
     }
 };
 

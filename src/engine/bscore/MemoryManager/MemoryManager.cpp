@@ -143,9 +143,9 @@ struct Opaque_140cdd180_ownedBuf;
 struct Opaque_140cdd180_slotArray;
 namespace {
 }
-extern "C" void MemoryManager_Free_0bac0(void* p);
-extern "C" void BSThreadEvent_KillSDM();
-extern "C" void* crt_memset(void*, int, unsigned long long);
+extern "C" void MemoryManager_Free_0bac0(void* p);  // 14010bac0
+extern "C" void BSThreadEvent_KillSDM();  // 140ceb3d0
+extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
 struct CompactingStore__Store;
 struct IMemoryHeap;
 struct MemoryManager;
@@ -176,10 +176,10 @@ struct Struct_140cdd2f0_self {
 static_assert(sizeof(Struct_140cdd2f0_self) == 0x440, "Struct_140cdd2f0_self layout");
 }
 extern "C" unsigned DAT_14369a278;
-extern "C" unsigned char CompactingStore_Store_Allocate(char* self, int z1, int z2, long long a2, __int64 a3, int a4, __int64 a5, char a6, char a7);
-extern "C" unsigned int MemoryManager_ProcessMemoryProblem(MemoryManager* a, IMemoryHeap* b, unsigned int c, void* d);
-extern "C" void CompactingStore_Store_FlushBatchDeallocates(void* self);
-extern "C" void CompactingStore_Store_RequestCompactForSize(CompactingStore__Store* self, unsigned long long p);
+extern "C" unsigned char CompactingStore_Store_Allocate(char* self, int z1, int z2, long long a2, __int64 a3, int a4, __int64 a5, char a6, char a7);  // 140ce4c40
+extern "C" unsigned int MemoryManager_ProcessMemoryProblem(MemoryManager* a, IMemoryHeap* b, unsigned int c, void* d);  // 140cdde40
+extern "C" void CompactingStore_Store_FlushBatchDeallocates(void* self);  // 140ce5450
+extern "C" void CompactingStore_Store_RequestCompactForSize(CompactingStore__Store* self, unsigned long long p);  // 140ce5840
 namespace {
 // Struct_140cdd4f0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cdd4f0_tlsBlock {
@@ -196,15 +196,15 @@ struct Opaque_140ce5570_a3;
 struct Opaque_140ce5570_a2;
 extern "C" __int64 CompactingStore_Compact(Struct_140ce4c40* p, Opaque_140ce5570_a2* a, Opaque_140ce5570_a3* b, __int64 c, unsigned int d);
 extern "C" int MemoryManager_ProcessMemoryProblemImpl(Struct_14063b4b0* param_1, IMemoryStoreBase* param_2, unsigned int param_3, char* param_4);
-extern "C" void BSTEventSource_SendEvent_dec60(void* o, void* arg);
-extern "C" void* GetPairs3Instance(void);
-extern "C" void CompactingStore_Store_RequestDecommit(void* p, unsigned char a);
-extern "C" void CompactingStore_Store_RequestFullCompact(CompactingStore__Store* self);
+extern "C" void BSTEventSource_SendEvent_dec60(void* o, void* arg);  // 140cdec60
+extern "C" void* GetPairs3Instance(void);  // 140cdeea0
+extern "C" void CompactingStore_Store_RequestDecommit(void* p, unsigned char a);  // 140ce5710
+extern "C" void CompactingStore_Store_RequestFullCompact(CompactingStore__Store* self);  // 140ce57b0
 // Opaque_140cdd780_unset: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cdd780_unset;
 namespace {
 }
-extern "C" void* CompactingStore_Store_RequestStepMerge(char* self);
+extern "C" void* CompactingStore_Store_RequestStepMerge(char* self);  // 140ce58b0
 namespace {
 // Struct_1415e3f40_ancestor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e3f40_ancestor {
@@ -240,10 +240,10 @@ struct Struct_1415e3f40_leftmost {
 static_assert(sizeof(Struct_1415e3f40_leftmost) == 0x20, "Struct_1415e3f40_leftmost layout");
 }
 extern "C" __declspec(dllimport) __declspec(noreturn) void __cdecl _invalid_parameter_noinfo_noreturn();
-extern "C" void sub_1415d4d00(void*);
-extern "C" void SharedPtrControlBlock_Decref(void*);
-extern "C" void std_Tree_clear_283a0(void*);
-extern "C" void operator_delete_sized(void*, unsigned long long);
+extern "C" void ReleaseMenuTexture(void*);  // 1415d4d00
+extern "C" void SharedPtrControlBlock_Decref(void*);  // 14010bd30
+extern "C" void std_Tree_clear_283a0(void*);  // 1401283a0
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" long long* DAT_14369b048;
 extern "C" long long* DAT_14369b050;
 extern "C" float DAT_14369b040;
@@ -636,7 +636,7 @@ void MemoryManager::ShutdownGlobalObjectRegistry() {
                 if (entry) {
                     if (!entry->unk0C) {
                         entry->unk18 = 0;
-                        sub_1415d4d00((void*)((long long)entry + 0x10));
+                        ReleaseMenuTexture((void*)((long long)entry + 0x10));
                         entry->unk20 = 0;
                     }
                     operator_delete_sized(entry, 0x28);

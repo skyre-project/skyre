@@ -16,7 +16,7 @@ struct Struct_140251f50_src {
 };
 static_assert(sizeof(Struct_140251f50_src) == 0x18, "Struct_140251f50_src layout");
 }
-extern "C" void* sub_14020d060(long long* out, const char* name);
+extern "C" void* BGSLocalizedString_ctor_0d060(long long* out, const char* name);  // 14020d060
 extern "C" char DAT_141809a28[];
 extern "C" char* DAT_1431a5388;
 extern "C" char* TESRegionData_ctor_4fe90(char* a, char* b);  // 14024fe90
@@ -63,7 +63,7 @@ TESRegionDataMap* TESRegionDataMap::Construct_140251cb0() {
     try {
         this->Construct();
         (*(void**)this) = TESRegionDataMap_vftable;
-        sub_14020d060((long long*)&this->mapName, g_strDefaultRegionName);
+        BGSLocalizedString_ctor_0d060((long long*)&this->mapName, g_strDefaultRegionName);
     } catch (...) {
         throw;
     }

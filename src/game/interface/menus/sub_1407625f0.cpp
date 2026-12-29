@@ -1,4 +1,4 @@
-// name: Menu::UpdateFormDescription  // src: GUESS (confidence: low) (fetches a form record, reads its DESC via GetDescription, formats the string and pushes it to a UI t)
+// name: ShowFlyingMountHelpMessage  // src: GUESS (confidence: medium) (shows the description of three default objects as help message; callers are flying mount and target lock updates)
 // sub_1407625f0: formats description string for index 0x105..0x107 and dispatches notification
 #include "types/MemoryManager.h"
 #include "types/TESForm.h"

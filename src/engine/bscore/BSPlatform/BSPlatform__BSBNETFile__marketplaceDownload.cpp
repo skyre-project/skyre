@@ -92,7 +92,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" Storage* BSSystemFileStorage_ctor(Storage* self, void* a2, unsigned mode, unsigned a4);  // 140ec3260
 extern "C" unsigned char BSSystemFileStorage_IsGood(char* a);  // 140ec3320
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
-extern "C" void** sub_141294680(void** a1, char a2);
+extern "C" void** BSPlatform_BSBNETFile_DownloadContext_dtor(void** a1, char a2);  // 141294680
 extern "C" DownloadResult* BSPlatform_BSBNETFile_unknown_DownloadFile_95f90(DownloadResult* ret, const char* a2, void* a3);  // 141295f90
 struct BSPlatform__BSAsyncRequestBase;
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
@@ -474,7 +474,7 @@ uint64_t BSPlatform__BSBNETFile__marketplaceDownload::DownloadFile(const char* b
         }
         std_shared_ptr_dtor_84e80(&dr.tail[0]);
     } else {
-        sub_141294680((void**)dlCtx, 1);
+        BSPlatform_BSBNETFile_DownloadContext_dtor((void**)dlCtx, 1);
         const char* errStr = emptyStr;
         uint64_t errHandle = 0xFFFFFFFFFFFFFFFFull;
         int errCode = 0x18;
@@ -560,7 +560,7 @@ __int64 BSPlatform__BSBNETFile__marketplaceDownload::GetFolderPaths(char** out /
     return loaded;  // src: GUESS (low)
 }
 
-// sub_141296550  name: FormatV2Record  // src: GUESS (confidence: low) (reads 0x88 flag to pick one of two format strings, then fills fields and calls sub_140127190 as a si)
+// sub_141296550  name: BSPlatform::BSBNETFile::marketplaceDownload::FormatRecord  // src: GUESS (confidence: medium) (prints all fields into a string with the V2 format, INVALID without size text; ParseDelimitedRecord reads it back)
 // locals: src: GUESS (confidence: low) (named from their use)
 // sub_141296550: formats a V2 record from a 0x88-byte descriptor into the sink a2 via sub_140127190.
 void* BSPlatform__BSBNETFile__marketplaceDownload::sub_141296550(void* sink /* src: GUESS (medium) */) {

@@ -17,7 +17,7 @@ struct Struct_141450530_constructed_first {
 static_assert(sizeof(Struct_141450530_constructed_first) == 0x15B8, "Struct_141450530_constructed_first layout");
 }
 
-extern "C" void* sub_141443200(void* a1);
+extern "C" void* bnet_Catalog_ItemDetails_ctor(void* a1);  // 141443200
 extern "C" void std_Uninitialized_move_52180(char* first, char* last, char* dest, void* alloc, char tag1, char tag2);  // 141452180
 extern "C" void std_vector_Change_array_55540(void* a1, void* a2, unsigned long long a3, unsigned long long a4);  // 141455540
 extern "C" void std_Destroy_range_0x1938(void* a1, void* a2, void* a3);  // 1414558b0
@@ -56,7 +56,7 @@ extern "C" Elem1938* sub_141450530(Elem1938** list /* src: GUESS (medium) */, El
 
     try {
         memset(constructed_first, 0, sizeof(Elem1938));
-        sub_141443200(constructed_first);
+        bnet_Catalog_ItemDetails_ctor(constructed_first);
         ((Struct_141450530_constructed_first*)constructed_first)->unk1598 = 0;
         ((Struct_141450530_constructed_first*)constructed_first)->unk15A0 = 0;
         ((Struct_141450530_constructed_first*)constructed_first)->unk15A8 = 0;

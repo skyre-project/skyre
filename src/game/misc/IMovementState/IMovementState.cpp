@@ -64,7 +64,7 @@ extern "C" float sub_14120f6f0(float, void*);
 extern "C" float sub_14120f780(float a, char* b);
 extern "C" float sub_14120f7a0(float a, char* b);
 extern "C" float IMovementState_DenormalizeAcceleration(char* a1, float a2);  // 1411d6c80
-extern "C" unsigned char sub_14120eb60(char* a);
+extern "C" unsigned char MovementUtils_CanStrafe(char* a);  // 14120eb60
 extern "C" bool BSPathingFaceTarget_HasFaceTarget(char* a);  // 1412442c0
 extern "C" float IMovementState_DenormalizeRotationSpeed(void* self /* src: GUESS (low) */, float speed /* src: GUESS (low) */);  // 1411d6ba0
 extern "C" float IMovementState_DenormalizeTurnWhileMovingSpeed(void* self /* src: GUESS (low) */, float speed /* src: GUESS (low) */);  // 1411d6d60
@@ -388,7 +388,7 @@ float* IMovementState::ComputeAccelerationDeceleration(MovementParameters* scale
         scale = ((float (*)(void*))(*(MovementParameters_vtbl**)(scaler))->GetDeceleration)(scaler)*base;
     }
     *outB = scale;
-    bool queryFlag = sub_14120eb60((char*)limits) != 0;  // src: GUESS (low)
+    bool queryFlag = MovementUtils_CanStrafe((char*)limits) != 0;  // src: GUESS (low)
     bool ownerFlag = false;  // src: GUESS (low)
     if (owner) {
         Opaque_141226ed0_ownerObj* ownerObj = (Opaque_141226ed0_ownerObj*)(char*)((IMovementQueryState*)owner)->QFaceTarget();  // src: GUESS (low)
@@ -422,7 +422,7 @@ float* IMovementState::ComputeMovementSpeedLimit(MovementParameters* speedSrc /*
         ((unsigned long long*)limits)[i] = 0;
     limits[10] = 0.0f;
     this->DoGetCurrentMaxSpeeds(limits);
-    bool hasLimits = ((unsigned char (*)(char* limitsRecord /* src: GUESS (low) */))sub_14120eb60)((char*)limits) != 0;  // src: GUESS (medium)
+    bool hasLimits = ((unsigned char (*)(char* limitsRecord /* src: GUESS (low) */))MovementUtils_CanStrafe)((char*)limits) != 0;  // src: GUESS (medium)
     bool probeHit = false;  // src: GUESS (medium)
     if (probe) {
         Opaque_141227060_probeResult* probeResult = (Opaque_141227060_probeResult*)(char*)((IMovementQueryState*)probe)->QFaceTarget();  // src: GUESS (low)
@@ -512,7 +512,7 @@ bool IMovementState::CanStrafe() {
     slotFloat = 0.0f;
     long long vtbl /* src: GUESS (medium) */ = *((long long*)self);
     // vtable slot 0x40 (index 8) receives the zeroed buffer; its result gates the validation
-    return ((unsigned char (*)(long long*, char*, unsigned long long))(*(const IMovementState_vtbl**)self)->DoGetCurrentMaxSpeeds)((long long*)self, (char*)buf, 0) != 0 && sub_14120eb60((char*)buf) != 0;
+    return ((unsigned char (*)(long long*, char*, unsigned long long))(*(const IMovementState_vtbl**)self)->DoGetCurrentMaxSpeeds)((long long*)self, (char*)buf, 0) != 0 && MovementUtils_CanStrafe((char*)buf) != 0;
 }
 
 // sub_1411d6ac0  name: IMovementState::DenormalizeSpeed  // src: LE_MAP (?DenormalizeSpeed@IMovementState@@QBEMM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

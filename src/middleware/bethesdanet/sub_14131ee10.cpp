@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 
 extern "C" void* (*DAT_143356368)(unsigned long);
-extern "C" long long sub_1413b7260(void* rcx, void* rdx, long long r8, long long r9,
+extern "C" long long bnet_Account_CredentialsAuthenticateRequest_ctor(void* rcx, void* rdx, long long r8, long long r9,
                                    long long s5, long long s6, long long s7);
 
 extern "C" long long sub_14131ee10(long long* a1, long long* userNamePtr /* src: GUESS (medium) */, long long* passwordPtr /* src: GUESS (medium) */, long long* a4,
@@ -24,5 +24,5 @@ extern "C" long long sub_14131ee10(long long* a1, long long* userNamePtr /* src:
     long long v14 = *userNamePtr;
     ((long long*)&v)[0] = a1[0];
     ((long long*)&v)[1] = controlBlock;
-    return sub_1413b7260(blk, &v, v14, v13, v12, a5, a6);
+    return bnet_Account_CredentialsAuthenticateRequest_ctor(blk, &v, v14, v13, v12, a5, a6);
 }

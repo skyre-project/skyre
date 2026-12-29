@@ -1,4 +1,4 @@
-// name: bnet::(unknown)::OnResult  // src: GUESS (confidence: low) (sub_141485350 hands it a request's result without an answer (operation, error, message); the object keeps its callback at 0x1258 and calls it through sub_1412dd9e0)
+// name: SSPIChannelHandler::Complete  // src: GUESS (confidence: medium) (copies the result to the callback, notes success or reports the error, queues the callback)
 // sub_14147cf00: a request without an answer is over: the callback that the object keeps gets the operation, the error and a copy
 // of the message; without an error the object notes the success, else sub_1414868d0 gets the error and the message. Then the
 // callback is taken from the object and handed to sub_1412dd9e0 (which runs it). The result is taken by value: its message is

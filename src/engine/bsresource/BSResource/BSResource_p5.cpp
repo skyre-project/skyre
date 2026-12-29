@@ -41,13 +41,13 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14331d7c0;
 extern "C" void* vtbl_1417eedc8;
-extern "C" void BSStream_dtor_9b3a0(void* self);
-extern "C" long long BSResource_WaitForStreamReady(void* a1, char a2);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" NiStream* NiStream_ctor(void* p);
-extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResourceNiBinaryStream* param_1, void* param_2, char param_3, char param_4);
-extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* param_1);
-extern "C" unsigned char BSStream_Load(BSStream* self, const char* path, NiBinaryStream* obj);
+extern "C" void BSStream_dtor_9b3a0(void* self);  // 14019b3a0
+extern "C" long long BSResource_WaitForStreamReady(void* a1, char a2);  // 14050a490
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" NiStream* NiStream_ctor(void* p);  // 140ee3980
+extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResourceNiBinaryStream* param_1, void* param_2, char param_3, char param_4);  // 140f012f0
+extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* param_1);  // 140f014c0
+extern "C" unsigned char BSStream_Load(BSStream* self, const char* path, NiBinaryStream* obj);  // 140fd1530
 // 140fd1530
 namespace {
 struct TagScope {
@@ -153,16 +153,16 @@ extern "C" char vtbl_141a44d40[];
 struct BSResource___A0xac99f91c__EventSources;
 struct BSTaskletManager;
 extern "C" char DAT_1420ced28[];
-extern "C" void BSResource_InitEntryDB();
-extern "C" unsigned int* BSReadWriteLock_ctor(void*);
-extern "C" char* BSTArrayHeapAllocator_ctor(void*);
-extern "C" char* BSTArrayBase_ctor(void*);
-extern "C" void BSResource_Private_RegisterDefaultLocations(unsigned char);
-extern "C" void BSResource_InitReadAheadArena();
-extern "C" long long* BSTSmartPointer_BSResource_Stream_assign_ca460(void*, void*);
-extern "C" BSResource___A0xac99f91c__EventSources* BSResource_ArchiveRegistry_ctor(BSResource___A0xac99f91c__EventSources*);
-extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance();
-extern "C" char BSTaskletManager_CreateTaskGroup(BSTaskletManager*, void*);
+extern "C" void BSResource_InitEntryDB();  // 140ec7f70
+extern "C" unsigned int* BSReadWriteLock_ctor(void*);  // 140ce3230
+extern "C" char* BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
+extern "C" char* BSTArrayBase_ctor(void*);  // 140ce0970
+extern "C" void BSResource_Private_RegisterDefaultLocations(unsigned char);  // 140ed79f0
+extern "C" void BSResource_InitReadAheadArena();  // 140edb770
+extern "C" long long* BSTSmartPointer_BSResource_Stream_assign_ca460(void*, void*);  // 140eca460
+extern "C" BSResource___A0xac99f91c__EventSources* BSResource_EventSources_ctor(BSResource___A0xac99f91c__EventSources*);  // 140ed0130
+extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance();  // 140ec3870
+extern "C" char BSTaskletManager_CreateTaskGroup(BSTaskletManager*, void*);  // 140ec39f0
 namespace {
 struct TagScope_140ece070 {
     unsigned old;
@@ -306,7 +306,7 @@ char BSResource::Initialize(unsigned char rootFlag /* src: GUESS (low) */) {
         BSTSmartPointer_BSResource_Stream_assign_ca460(&dn->unk20, secondNullStream);
         g_pBSResource_Location_5 = dn;
     }
-    if (!g_BSResource_pPolymorphicObject) g_BSResource_pPolymorphicObject = BSResource_ArchiveRegistry_ctor((BSResource___A0xac99f91c__EventSources*)g_BSResource_ArchiveRegistry);
+    if (!g_BSResource_pPolymorphicObject) g_BSResource_pPolymorphicObject = BSResource_EventSources_ctor((BSResource___A0xac99f91c__EventSources*)g_BSResource_ArchiveRegistry);
     return BSTaskletManager_CreateTaskGroup(BSTaskletManager_QInstance(), &g_pBSWin32TaskletGroupData);
 }
 

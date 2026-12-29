@@ -132,7 +132,7 @@ struct ScriptEventSourceHolder {
     static SKD_METHOD void* GetSingleton();             // sub_1401da8f0
     SKD_METHOD int SendOpenCloseEvent(char** srcA /* src: GUESS (low) */, char** srcB /* src: GUESS (low) */, bool flag /* src: GUESS (medium) */); // sub_1401da980
     SKD_METHOD void* Construct_1401acfc0();             // sub_1401acfc0
-    SKD_METHOD void InsertLockChangeEntry(void* srcPtr__p); // sub_1402fbd10
+    SKD_METHOD void SendLockChangedEvent(void* srcPtr__p); // sub_1402fbd10
     SKD_METHOD void QueueChangeNotification(int x /* src: GUESS (low) */, void* refBIn__p, int y /* src: GUESS (low) */, void* refAIn__p); // sub_1403f5960
     SKD_METHOD void ForwardRefPairToSubobject(void* refA__p, void* refB__p); // sub_140409900
     SKD_METHOD void SendEquipEvent(void* objSlot__p, int a /* src: GUESS (low) */, short c /* src: GUESS (low) */, int b /* src: GUESS (low) */, char d /* src: GUESS (low) */); // sub_1406c2af0

@@ -6,7 +6,7 @@
 #include "skd_ints.h"
 
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
-extern "C" void sub_140630200(void* self);
+extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSTScatterTable_Resize_8d570(void* self);  // 14148d570
 
@@ -43,7 +43,7 @@ extern "C" char sub_14148c720(clib::BSTScatterTableBody* table /* src: GUESS (me
                     if (newVal)
                         _InterlockedIncrement((volatile long*)newVal);
                     node->val = newVal;
-                    sub_140630200((int*)oldVal);
+                    BSScript_BoundScript_DecRef((int*)oldVal);
                 }
                 return 1;
             }

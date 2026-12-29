@@ -1,4 +1,4 @@
-// name: CreateMenuEventHandler  // src: GUESS (confidence: low) (pooled 0x58-byte alloc builds object from key/flags, returns {payload,obj}, then releases and clears)
+// name: MarketplaceEvent::make_EventHandler  // src: GUESS (confidence: high) (RTTI names the shared block MarketplaceEvent::make_EventHandlerEnabler; builds a handler from event, function and result)
 // sub_1415e49d0 -- construct a counted object (0x58 bytes) from (&a, b, &c) with the pooled
 // allocator and return it through `out` as {payload = obj+0x10, obj}; then dispose of b's owned
 // helper (b->+0x38: virtual slot 4 with "not self" flag) and clear it.

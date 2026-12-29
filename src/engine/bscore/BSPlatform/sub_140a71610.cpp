@@ -67,8 +67,8 @@ extern "C" void BSTArray_BSFixedString_dtor(void* self);  // 1401c6510
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 struct Struct_140a6de20;
 extern "C" bool IsPluginFileExtension(const char* a1);  // 14060ba90
-extern "C" void* UserContentItem_ctor(void* dst, void* src);
-extern "C" const char* sub_140a6e040(void* a1);
+extern "C" void* UserContentItem_ctor(void* dst, void* src);  // 140a6de20
+extern "C" const char* GetContentPluginFileName(void* a1);  // 140a6e040
 extern "C" long long Sort3ByKey(void* a1, void* a2, void* a3, void* a4);  // 140a714e0
 extern "C" Rec* Rec_ctor_74320(Rec* a1, const Rec* a2);  // 140a74320
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
@@ -172,8 +172,8 @@ __forceinline bool lessCall(const Rec* x /* src: GUESS (high) */, const Rec* y /
     Rec xCopy;  // src: GUESS (medium)
     copyRec(&yCopy, y);
     copyRec(&xCopy, x);
-    const char* yName = sub_140a6e040(&yCopy);  // src: GUESS (medium)
-    const char* xName = sub_140a6e040(&xCopy);  // src: GUESS (medium)
+    const char* yName = GetContentPluginFileName(&yCopy);  // src: GUESS (medium)
+    const char* xName = GetContentPluginFileName(&xCopy);  // src: GUESS (medium)
     int c = compareNames(xName, yName);  // src: GUESS (medium)
     destroyRec(&xCopy);
     destroyRec(&yCopy);

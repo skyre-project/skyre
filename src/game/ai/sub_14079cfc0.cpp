@@ -27,12 +27,12 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce29
 extern "C" void BSTArrayBase_dtor_e0ca0(unsigned* a);  // 140ce0ca0
 extern "C" void* MovementHandlerAgentSprintActionTrigger_GetAgentType_a5b20(void);  // 1407a5b20
 extern "C" void* MovementPathManagerArbiter_GetStaticName(void);  // 1411d34e0
-extern "C" void sub_1407a2010(unsigned* a1, char* a2);
+extern "C" void BSTArray_Add_a2010(unsigned* a1, char* a2);  // 1407a2010
 extern "C" void* MovementPlannerArbiter_GetSingleton(void);  // 141224a00
 extern "C" MovementHandlerArbiter* MovementHandlerArbiter_GetSingleton();  // 141223840
 extern "C" void* MovementTweenerArbiter_GetSingleton();  // 141230c40
 extern "C" void* MovementPostUpdateArbiter_GetArbiterType_1b970(void);  // 14121b970
-extern "C" unsigned sub_1407a20d0(unsigned* a1, void* const* a2);
+extern "C" unsigned BSTArray_Add_a20d0(unsigned* a1, void* const* a2);  // 1407a20d0
 extern "C" unsigned long long* MovementAgentActorState_GetStateName();  // 1411ca860
 extern "C" unsigned long long* MovementPathManagerAgentAvoidBox_GetSingleton();  // 14122f680
 extern "C" char** MovementTweenerAgentFixedDelta_QClassAgentType();  // 141222350
@@ -123,11 +123,11 @@ struct MovementSetup {  // src: GUESS (medium) (the names)
 
     __forceinline void AddArbiter(void* type, const void* data = str_Empty_6, int dataSize = 4) {  // without data: a zero
         Part arbiter(type, data, dataSize);
-        sub_1407a2010((unsigned*)&arbiters, (char*)&arbiter);
+        BSTArray_Add_a2010((unsigned*)&arbiters, (char*)&arbiter);
     }
     __forceinline void AddAgent(void* type, const void* data = str_Empty_6, int dataSize = 4) {
         Part agent(type, data, dataSize);
-        sub_1407a20d0((unsigned*)&agents, (void* const*)&agent);
+        BSTArray_Add_a20d0((unsigned*)&agents, (void* const*)&agent);
     }
 };
 static_assert(offsetof(MovementSetup, agents) == 0x110 && offsetof(MovementSetup, handlerData) == 0x520 && sizeof(MovementSetup) == 0x638, "retail layout");

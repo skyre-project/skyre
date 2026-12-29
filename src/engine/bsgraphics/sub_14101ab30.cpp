@@ -67,7 +67,7 @@ void* MemoryManager_GetThreadScrapHeap_dd7e0(char* mm, void* p);
 void NiSkinPartition_Partition_MakeGlobalIndex(char* part);
 long long NiSkinPartition_SetVertexBuffer(void* self, void* p);
 char* sub_140f1c2c0(char* a, char* b);
-char* sub_14100d6f0(char* self, unsigned size, void* src, unsigned stride, unsigned long long desc, bool flag);
+char* BSGraphics_Renderer_CreateVertexBuffer(char* self, unsigned size, void* src, unsigned stride, unsigned long long desc, bool flag);
 void* sub_14100bac0(char* a1, long long* a2, long long a3, const void* a4, unsigned int a5);
 unsigned sub_14100c010(void* a1, char* a2);
 void DestroySkinPartitionNode(void* a1, long long* node);
@@ -154,7 +154,7 @@ extern "C" long long sub_14101ab30(NiGeometry* self_ /* src: GUESS (high) */, s6
     unsigned long long desc = BSGraphics_BuildVertexDescAndPackStreams(count, pos, uv, 0, norm, tang, bitang, clr, (long long)weights,
                                                                        (int*)bones, 0, 0, extra, (long long)buf, &size, 0, hasAlt, alt,
                                                                        altStride);
-    Struct_14100bac0* vb = (Struct_14100bac0*)sub_14100d6f0(BSGraphics_gRenderer, size, buf, (unsigned)(desc * 4) & 0x3c, desc, true);  // src: GUESS (medium)
+    Struct_14100bac0* vb = (Struct_14100bac0*)BSGraphics_Renderer_CreateVertexBuffer(BSGraphics_gRenderer, size, buf, (unsigned)(desc * 4) & 0x3c, desc, true);  // src: GUESS (medium)
     heap->Deallocate((unsigned long long)buf);
     heap->Deallocate((unsigned long long)bones);
     heap->Deallocate((unsigned long long)weights);

@@ -21,10 +21,10 @@ struct Rec;
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
-extern "C" void* sub_1405869a0(char* obj);
-extern "C" void* sub_1405890b0(char* obj, unsigned char a2, unsigned char a3);
+extern "C" void* FindMarketplaceContent(char* obj);  // 1405869a0
+extern "C" void* SetMarketplaceContentInstalled(char* obj, unsigned char a2, unsigned char a3);  // 1405890b0
 extern "C" void sub_1405983c0(char* obj, uint64_t count);
-extern "C" long long sub_140598f10();
+extern "C" long long MissingContent_LoadNext();  // 140598f10
 extern "C" __int64 BSPlatform_NotifyCreationsAllDownloaded();  // 14059b480
 extern "C" unsigned char InstalledContent_HasEntry(char* a1, char* a2);  // 1406081b0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
@@ -102,7 +102,7 @@ extern "C" long long sub_140599550(char* a1) {
     ParamGuard pg{a1};
     long long v2 = 0;
 
-    MarketplaceContent* v3 = (MarketplaceContent*)sub_1405869a0(a1);
+    MarketplaceContent* v3 = (MarketplaceContent*)FindMarketplaceContent(a1);
     if (!v3) {
         return v2;
     }
@@ -124,7 +124,7 @@ extern "C" long long sub_140599550(char* a1) {
             const Entry* src = (const Entry*)&((Struct_140599550_unkE0_data_el*)v3->unkE0.data)[i];
             Entry temp(*src);
 
-            MarketplaceContent* v10 = (MarketplaceContent*)sub_1405869a0((char*)&temp);
+            MarketplaceContent* v10 = (MarketplaceContent*)FindMarketplaceContent((char*)&temp);
             if (v10) {
                 Rec rec;
                 BSPlatform_ContentId_ContentId_Copy(&rec, (const Rec*)&v10->unk08[0]);
@@ -162,12 +162,12 @@ extern "C" long long sub_140599550(char* a1) {
                 it = it->next;
             } while (it);
             sub_1405983c0(a1, v2);
-            v2 = sub_140598f10();
+            v2 = MissingContent_LoadNext();
             return v2;
         }
     }
 
-    sub_1405890b0(a1, 1, 1);
+    SetMarketplaceContentInstalled(a1, 1, 1);
     BSPlatform_NotifyCreationsAllDownloaded();
     return v2;
 }

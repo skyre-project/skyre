@@ -35,12 +35,12 @@ extern "C" unsigned int DAT_14369adf8;
 
 extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self) noexcept;  // 1415bdb80: MarketplaceContent::~MarketplaceContent
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0: BSTArrayBase::FreeBuffer
-extern "C" char* sub_14011e4b0(MarketplaceContent* self, const char* src);  // CopyRecord0x170::CopyRecord0x170
+extern "C" char* MarketplaceContent_ctor(MarketplaceContent* self, const char* src);  // 14011e4b0: CopyRecord0x170::CopyRecord0x170
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20: BSTArrayBase::ReserveSlot
-extern "C" void sub_140123a20(void*, unsigned int idx, void*, const char* src);  // CopyConstructRecordAt
+extern "C" void BSTArray_ConstructItems_23a20(void*, unsigned int idx, void*, const char* src);  // 140123a20: CopyConstructRecordAt
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710: BSString::Set
-extern "C" unsigned long long sub_1415e2cc0(void* a1);  // MemoryManager::FreeAndClearSlot
-extern "C" void sub_1415c1930(unsigned int id, void* ev);  // SendMarketplaceEventWithName
+extern "C" unsigned long long FindMarketplaceItem_e2cc0(void* a1);  // 1415e2cc0: MemoryManager::FreeAndClearSlot
+extern "C" void SendMarketplaceItemEvent(unsigned int id, void* ev);  // 1415c1930: SendMarketplaceEventWithName
 
 namespace {
 struct ScopedAllocFunctor {
@@ -57,7 +57,7 @@ struct ScopedAllocFunctor {
 struct TempEntry {
     char buf[0x170];
     __forceinline TempEntry(const char* src) {
-        sub_14011e4b0((MarketplaceContent*)buf, src);
+        MarketplaceContent_ctor((MarketplaceContent*)buf, src);
     }
     __forceinline ~TempEntry() {
         MarketplaceContent_dtor_bdb80((MarketplaceContent*)buf);
@@ -101,7 +101,7 @@ extern "C" void sub_1415e10f0(void* ctx /* src: GUESS (low) */, SrcVec*** srcLis
                         slot = BSTArrayBase_AddUninitialized(&g_ShutdownGlobalRecordArray_BSTArrayBase, &allocFn.f, g_RegisterStaticNamedEntry_int, 0x170u);
                     }
                     if (slot != 0xFFFFFFFFu) {
-                        sub_140123a20(&g_pRecord_2, slot, nullptr, tempEntry.buf);
+                        BSTArray_ConstructItems_23a20(&g_pRecord_2, slot, nullptr, tempEntry.buf);
                     }
                     if (g_MemoryManager_Shutdown_bb9b0_int != 2 && tempEntry.buf[0xE6] == 0) {
                         BSStr nameStr;  // src: GUESS (medium)
@@ -112,8 +112,8 @@ extern "C" void sub_1415e10f0(void* ctx /* src: GUESS (low) */, SrcVec*** srcLis
                         if (entryName)
                             name = entryName;
                         BSString_Set_0d710(&nameStr, name, 0);
-                        if (!sub_1415e2cc0(&nameStr)) {
-                            sub_1415c1930(0x3Fu, tempEntry.buf);
+                        if (!FindMarketplaceItem_e2cc0(&nameStr)) {
+                            SendMarketplaceItemEvent(0x3Fu, tempEntry.buf);
                         }
                     }
                 }

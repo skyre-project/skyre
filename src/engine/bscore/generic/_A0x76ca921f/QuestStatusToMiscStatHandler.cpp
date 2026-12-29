@@ -9,7 +9,7 @@ extern "C" int MiscStatManager_Increment(void* key, char notify);  // 14024a2a0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 extern "C" long long BSFixedString_length(void* self);  // 140eb1380
-extern "C" int sub_14024a230(void* self, int v);
+extern "C" int MiscStatManager_ModVal(void* self, int v);  // 14024a230
 extern "C" char DAT_1431a5100[];
 extern "C" char DAT_1431a5110[];
 extern "C" char DAT_1431a5118[];
@@ -72,8 +72,8 @@ BSEventNotifyControl QuestStatusToMiscStatHandler::ProcessEvent(int* req /* src:
         if (notifyMode) {
             if (notifyMode == 2) {
                 if ((unsigned int)BSFixedString_length(&t.v))
-                    sub_14024a230(&t.v, 0xFFFFFFFFu);
-                sub_14024a230(&TESTrackedEvents_strQuestsCompleted, 0xFFFFFFFFu);
+                    MiscStatManager_ModVal(&t.v, 0xFFFFFFFFu);
+                MiscStatManager_ModVal(&TESTrackedEvents_strQuestsCompleted, 0xFFFFFFFFu);
             }
         } else {
             if ((unsigned int)BSFixedString_length(&t.v))

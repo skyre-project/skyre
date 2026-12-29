@@ -37,7 +37,7 @@ struct EventBody {
 
 extern "C" bnet::user_request::Operation* bnet_MakeErrorResult_0003000000000000_db5d0(bnet::user_request::Operation* result, bnet::OwnedPointer* callback);  // 1412db5d0: no session
 extern "C" const char* bnet_User_GetText_Locked_051c0(const void* session);  // 1413051c0: the user's text
-extern "C" const void* sub_141305620(const void* session);                                     // the device
+extern "C" const void* bnet_User_GetPersistentUuid(const void* session);  // 141305620: the device
 extern "C" void JsonWriter_ctor_ffec0(void* writer);  // 1412ffec0: JsonWriter's constructor
 extern "C" void bnet_TextBuffers_Clear(void* writer);  // 14128b600: JsonWriter's destructor
 extern "C" void JsonWriter_BeginObject(bnet::JsonWriter* json);  // 141301070: {
@@ -74,7 +74,7 @@ __forceinline user_request::Operation* SendCollectionEvent(user_request::Operati
         EventSource about;
         about.product = event->product;
         about.user = bnet_User_GetText_Locked_051c0(session.object);
-        about.device = sub_141305620(session.object);
+        about.device = bnet_User_GetPersistentUuid(session.object);
         about.platform = 0;
         about.hardwarePlatform = 0;
         JsonWriter json;
