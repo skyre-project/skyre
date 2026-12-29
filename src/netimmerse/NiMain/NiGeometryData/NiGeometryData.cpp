@@ -149,8 +149,6 @@ struct Struct_140efb210_node {
 static_assert(sizeof(Struct_140efb210_node) == 0x48, "Struct_140efb210_node layout");
 }
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
-extern "C" long long NiGeometryData_IndexQSort(long long a1, long long p2, unsigned int r8, unsigned int r9,
-                                               long long s5, long long s6, long long s7, long long s8);
 
 // sub_140ef9cc0  name: NiGeometryData::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)
 // sub_140ef9cc0: NiGeometryData::LoadBinary - deserializes geometry buffers from a NiStream
@@ -896,7 +894,7 @@ __int64 NiGeometryData::IndexSort(s64* identityIdx /* src: GUESS (medium) */, s6
     if ((flags & 2) != 0) fieldB = node->unk30;
     if ((flags & 4) != 0) fieldC = node->unk38;
     if ((flags & 8) != 0) fieldD = node->unk40;
-    __int64 sortResult = NiGeometryData_IndexQSort((__int64)node, *identityIdx, 0, (unsigned int)count - 1, fieldA, fieldB, fieldC, fieldD);  // src: GUESS (medium)
+    __int64 sortResult = ((long long (*)(long long, long long, unsigned int, unsigned int, long long, long long, long long, long long))NiGeometryData_IndexQSort)((__int64)node, *identityIdx, 0, (unsigned int)count - 1, fieldA, fieldB, fieldC, fieldD);  // src: GUESS (medium)
     if (count) {
         __int64 byteOff2 = 0;  // src: GUESS (medium)
         do {

@@ -31,7 +31,7 @@ struct Struct_1405ce000_request {
 static_assert(sizeof(Struct_1405ce000_request) == 0xC0, "Struct_1405ce000_request layout");
 }
 
-extern "C" long long sub_1405cefc0(MagicCaster* self, bool b, float f, void* out, void* p5, void* p6);
+extern "C" long long MagicCaster_FindPickTarget(MagicCaster* self, bool b, float f, void* out, void* p5, void* p6);  // 1405cefc0
 extern "C" float DAT_141b5be28;
 extern "C" char DAT_1419ba670[];
 
@@ -82,5 +82,5 @@ extern "C" long long sub_1405ce000(MagicCaster* self /* src: GUESS (high) */, fl
     ((Struct_1405ce000_request*)request)->unk24 = 0;
     request[0xc0] = 0;
     bool searchAll = true;  // src: GUESS (low)
-    return sub_1405cefc0(self, searchAll, maxDistance, &pos, &self, request);
+    return MagicCaster_FindPickTarget(self, searchAll, maxDistance, &pos, &self, request);
 }

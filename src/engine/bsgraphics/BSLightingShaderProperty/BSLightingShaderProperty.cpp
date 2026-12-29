@@ -310,7 +310,7 @@ struct Struct_1415199b0_node1 {
     unsigned char _pad_124[0x4];
 };
 }
-extern "C" void* sub_141519a90(char* self);
+extern "C" void* BSLightingShaderProperty_FindPerPixelLighting_Recurse(char* self);  // 141519a90
 namespace {
 typedef void* (*VFn0)(void*);
 }
@@ -1722,7 +1722,7 @@ void* BSLightingShaderProperty::FindPerPixelLighting(NiNode* self) {
                 }
             }
         }
-        if (next == 0) return ::sub_141519a90((char*)self);
+        if (next == 0) return ::BSLightingShaderProperty_FindPerPixelLighting_Recurse((char*)self);
     }
 }
 
@@ -1755,7 +1755,7 @@ long long* BSLightingShaderProperty::FindPerPixelLighting_Recurse(NiNode* self_1
                     }
                 }
             } else {
-                result = ((long long* (*)(long long* node /* src: GUESS (medium) */))::sub_141519a90)((long long*)child);  // src: GUESS (low)
+                result = ((long long* (*)(long long* node /* src: GUESS (medium) */))::BSLightingShaderProperty_FindPerPixelLighting_Recurse)((long long*)child);  // src: GUESS (low)
             }
         }
         ++index;

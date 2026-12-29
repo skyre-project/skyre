@@ -325,7 +325,7 @@ extern "C" float DAT_1420b8110;
 extern "C" unsigned char DAT_1420b8128;
 extern "C" void IMovementInterface_dtor_15fa0(void** subobject /* src: GUESS (low) */);  // 141215fa0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" long long sub_141223f50(MovementHandlerAgent* p);
+extern "C" long long MovementHandlerAgent_dtor(MovementHandlerAgent* p);  // 141223f50
 extern "C" char DAT_14324fd88[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char DAT_14369ac98[];
@@ -435,7 +435,7 @@ long long MovementHandlerAgentPlayerControls::Destruct_1407a3c00() {
         this->unk40 = 0;
     }
     IMovementInterface_dtor_15fa0((void**)this + 4);
-    return ::sub_141223f50(this);
+    return ::MovementHandlerAgent_dtor(this);
 }
 
 // sub_1407a3ca0  name: MovementHandlerAgentPlayerControls::RegisterWithController  // src: LE_MAP (?RegisterWithController@MovementHandlerAgentPlayerControls@@UAEXAAVIMovementControllerRegisterInterface@@@Z, matched by vtable slot 0x4 of MovementHandlerAgentPlayerControls)

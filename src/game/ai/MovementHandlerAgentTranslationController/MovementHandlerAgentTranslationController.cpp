@@ -84,7 +84,7 @@ extern "C" char DAT_141ac65a8[];
 extern "C" char DAT_141ac65d0[];
 extern "C" char DAT_141ac6520[];
 extern "C" void IMovementInterface_dtor_15fa0(void** a);  // 141215fa0
-extern "C" long long sub_141223f50(MovementHandlerAgent* a);
+extern "C" long long MovementHandlerAgent_dtor(MovementHandlerAgent* a);  // 141223f50
 extern "C" char DAT_143350f88[];
 extern "C" long long MovementUtils_ComputeDirectionFromEulerAngles(long long a1, float* a2, float a3);  // 14120e310
 extern "C" char* MovementMessageFreezeDirection_ctor(char* a, char* b);  // 14121ad50
@@ -143,7 +143,7 @@ long long MovementHandlerAgentTranslationController::Construct_1412211e0() {
     (*(void**)&static_cast<IMovementSetTranslationControllerType&>(*this)) = IMovementSetTranslationControllerType_vftable;
     // Base sub-object lives at +0x20; its ctor runs before the tail call.
     IMovementInterface_dtor_15fa0(&(*(void**)&static_cast<IMovementSetTranslationControllerType&>(*this)));
-    return ::sub_141223f50(this);
+    return ::MovementHandlerAgent_dtor(this);
 }
 
 // sub_141221300  name: MovementHandlerAgentTranslationController::RegisterWithController  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of MovementAgent; the LE vtable of the class has the same number of slots and this function there; 16 of 16 other sourced functions in this slot have the name)

@@ -13,7 +13,7 @@ extern "C" char vtbl_1417ef920[];
 extern "C" __declspec(thread) void* tls_5f0_tls5f0;
 extern "C" __declspec(thread) void* tls_5f8_tls5f8;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
-extern "C" void QueuedCharacter_AttachHeadParts(QueuedCharacter* self) throw(...);  // 140198c30: the head parts load (AttachHeadParts), takes only the object
+extern "C" void QueuedCharacter_AttachHeadParts(QueuedCharacter* param_1, void* param_2, void* param_3, void* param_4);  // 140198c30
 namespace {
 struct TagScope_140198ac0 {
     unsigned old;
@@ -85,7 +85,7 @@ unsigned int QueuedCharacter::ProcessDeferredLoad() {
         char* obj = out;  // src: GUESS (medium) object bound to TLS +0x5f8
         tls_5f8_tls5f8 = obj;
         tls_5f0_tls5f0 = ctx;
-        ((void (*)(QueuedCharacter*, void*, void*, void*))QueuedCharacter_AttachHeadParts)(this, nullptr, nullptr, nullptr);
+        QueuedCharacter_AttachHeadParts(this, nullptr, nullptr, nullptr);
         tls_5f8_tls5f8 = nullptr;
         tls_5f0_tls5f0 = nullptr;
     }
@@ -93,6 +93,7 @@ unsigned int QueuedCharacter::ProcessDeferredLoad() {
 }
 
 // sub_140198bd0  name: QueuedCharacter::FinishAttach  // src: LE_MAP (?FinishAttach@QueuedCharacter@@UAEXXZ, matched by vtable slot 0x17 of QueuedCharacter +1 more)
+extern "C" void sub_140198c30(QueuedCharacter* self) throw(...);  // the head parts load (AttachHeadParts), takes only the object
 
 // sub_140198bd0: invokes sub_140198c30 under the object's TLS alloc tag if +0x2c8 is null.
 // body: MUDCRAB (bsmain/QueuedCharacter_198bd0.cpp)
@@ -101,7 +102,7 @@ void QueuedCharacter::Create3D() {
     // Restore the previous TLS tag when the scope ends.
     TagScope_140198bd0 tag(this->context);
     if (this->cloned3D == nullptr) {
-        QueuedCharacter_AttachHeadParts(this);
+        sub_140198c30(this);
     }
 }
 

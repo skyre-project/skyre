@@ -1221,7 +1221,7 @@ L13:
 }
 
 // sub_141495ad0  name: BSScript::ObjectTypeInfo::QuickSortRecordsByName  // src: GUESS (confidence: medium) (recursive quicksort over 0x48-byte records keyed by case-insensitive _stricmp; called from ScriptCla)
-int BSScript__ObjectTypeInfo::BSScript_ObjectTypeInfo_QuickSortRecordsByName(const char** records /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
+int BSScript__ObjectTypeInfo::QuickSortRecordsByName(const char** records /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(141495ad0);
     unsigned int n = count;  // src: GUESS (medium)
     int result = 0;  // src: GUESS (medium)
@@ -1269,7 +1269,7 @@ L14:
 }
 
 // sub_141495e20  name: BSScript::ObjectTypeInfo::ScriptClassLinker_QuickSortByName  // src: GUESS (confidence: medium) (recursive quicksort over refcounted entries comparing names via _stricmp; called from LinkClass)
-int BSScript__ObjectTypeInfo::BSScript_ObjectTypeInfo_ScriptClassLinker_QuickSortByName(void** entries /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
+int BSScript__ObjectTypeInfo::QuickSortByName(void** entries /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(141495e20);
     unsigned int range = count;  // src: GUESS (medium)
     int result = 0;

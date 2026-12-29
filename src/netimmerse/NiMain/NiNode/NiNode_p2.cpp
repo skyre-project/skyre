@@ -273,7 +273,7 @@ struct Ref_140ee1d60 {
     }
 };
 }
-extern "C" void* sub_141519a90(char* self);
+extern "C" void* BSLightingShaderProperty_FindPerPixelLighting_Recurse(char* self);  // 141519a90
 namespace {
 typedef void* (*VFn0)(void*);
 inline void** vtab(void* o) { return *(void***)o; }

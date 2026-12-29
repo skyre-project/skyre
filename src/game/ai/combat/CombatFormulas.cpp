@@ -51,7 +51,7 @@ struct Struct_14041e9b0_VATS_pInstance {
     int unk20;  // 20
 };
 }
-extern "C" float sub_14041e9b0(void* a, TESObjectWEAP* b, int c, float d, float e, unsigned char f);
+extern "C" float CombatFormulas_CalcWeaponDamage_1e9b0(void* a, TESObjectWEAP* b, int c, float d, float e, unsigned char f);  // 14041e9b0
 namespace {
 // Struct_14041e9b0_other: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14041e9b0_other {
@@ -59,7 +59,7 @@ struct Struct_14041e9b0_other {
     float unk11C;  // 11C
 };
 }
-extern "C" float GamePlayFormulas_CalculateItemHealthDamageBonus(float a1);
+extern "C" float GamePlayFormulas_CalculateItemHealthDamageBonus(float a1);  // 140421a40
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char DAT_1431a5720[];
 extern "C" char DAT_1420a6fc8[];
@@ -111,8 +111,8 @@ struct Struct_14041f230_attackerSub {
 };
 static_assert(sizeof(Struct_14041f230_attackerSub) == 0x8, "Struct_14041f230_attackerSub layout");
 }
-extern "C" char Actor_IsRunning(Actor* self);
-extern "C" char* Actor_GetCurrentAttackData(Actor* a);
+extern "C" char Actor_IsRunning(Actor* self);  // 1406742a0
+extern "C" char* Actor_GetCurrentAttackData(Actor* a);  // 1406ca270
 extern "C" char DAT_1420a6098[];
 extern "C" char DAT_1420a60b0[];
 extern "C" char DAT_1420a60f8[];
@@ -132,12 +132,12 @@ extern "C" float DAT_1420a7e68;
 extern "C" float DAT_1420a7e80;
 extern "C" float DAT_1420a7ef8, DAT_1420a7ee0, DAT_1420a7f10, DAT_1420a7be0, DAT_1420a7bc8;
 extern "C" TESObjectWEAP* DAT_1431df2c0;
-extern "C" TESObjectWEAP* Actor_GetCurrentWeapon(Actor*, unsigned long long);
-extern "C" void BGSEntryPoint_HandleEntryPoint(int, void*, void*, void*);
+extern "C" TESObjectWEAP* Actor_GetCurrentWeapon(Actor*, unsigned long long);  // 1406ca140
+extern "C" void BGSEntryPoint_HandleEntryPoint(int, void*, void*, void*);  // 14038cff0
 // Opaque_14041f890_rngState: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14041f890_rngState;
-extern "C" void* GetSharedRandomGenerator();
-extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);
+extern "C" void* GetSharedRandomGenerator();  // 1401ea850
+extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
 extern "C" float DAT_1420a7940;
 extern "C" float DAT_1420a7958;
 extern "C" float DAT_1420a7250;
@@ -199,7 +199,7 @@ extern "C" float DAT_1420a7460;
 // static
 float CombatFormulas::CalcWeaponDamage(ActorValueOwner* self, TESObjectWEAP* b, float x2, float x3, unsigned char f) {
     SKD_FN(14041e980);
-    return ::sub_14041e9b0(self, b, 0, x2, x3, f);
+    return ::CombatFormulas_CalcWeaponDamage_1e9b0(self, b, 0, x2, x3, f);
 }
 
 // sub_14041e9b0  name: CombatFormulas::CalcWeaponDamage  // src: FO4_PDB (?CalcWeaponDamage@CombatFormulas@@SAMPEBVTESForm@@PEBUInstanceData@TESObjectWEAP@@PEBVTESAmmo@@MM@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)

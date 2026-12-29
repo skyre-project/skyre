@@ -86,7 +86,7 @@ extern "C" char DAT_141a04088[];
 extern "C" char* hkStringPtr_ctor_a77c0(char* subobject /* src: GUESS (low) */);  // 140aa77c0
 extern "C" void hkbEventQueue_Reserve(void* b, int want);  // 140acb130
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* p, long long a, long long b);  // 140aa6960
-extern "C" __int64 sub_140bb72f0(BSEventEveryNEventsModifier* a, void* b);
+extern "C" __int64 BSEventEveryNEventsModifier_ChooseNewRandomNumber(BSEventEveryNEventsModifier* a, void* b);  // 140bb72f0
 extern "C" unsigned int DAT_14325a844;
 extern "C" long long BSEventEveryNEventsModifier_ctor_b7340(void* a, long long b);  // 140bb7340
 extern "C" void* hkStringPtr_ctor_a77f0(void* self, void* a, void*);  // 140aa77f0
@@ -104,8 +104,8 @@ struct Opaque_140bb7340_oldPtrA;
 // Opaque_140bb7340_oldPtrB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bb7340_oldPtrB;
 extern "C" char DAT_1419de6c8[];
-extern "C" hkbNode* hkbNode_ctor(hkbNode* self, const hkbNode* src);
-extern "C" void hkReferencedObject_AddReference(hkReferencedObject* obj);
+extern "C" hkbNode* hkbNode_ctor(hkbNode* self, const hkbNode* src);  // 140adbd30
+extern "C" void hkReferencedObject_AddReference(hkReferencedObject* obj);  // 140aa26b0
 // 140aa26b0
 struct RefObj_140bb7340;
 
@@ -178,7 +178,7 @@ __int64 BSEventEveryNEventsModifier::handleEvent(Struct_140bb70c0* arContext /* 
                 ++buffer->unk14;
             }
             if (this->randomizeNumberOfEvents)
-                return ::sub_140bb72f0(this, arContext);
+                return ::BSEventEveryNEventsModifier_ChooseNewRandomNumber(this, arContext);
         }
     }
     return retval;  // src: GUESS (low)
@@ -288,7 +288,7 @@ unsigned long long BSEventEveryNEventsModifier::activate(void* ctx__p) {
     bool noReroll = this->randomizeNumberOfEvents == 0;  // src: GUESS (medium) flag byte +0x72 gates the re-roll
     this->numberOfEventsSeen = 0;
     if (!noReroll)
-        return ((unsigned long long (*)(BSEventEveryNEventsModifier* a1, void* a2))sub_140bb72f0)(this, ctx);
+        return ((unsigned long long (*)(BSEventEveryNEventsModifier* a1, void* a2))BSEventEveryNEventsModifier_ChooseNewRandomNumber)(this, ctx);
     return 0;
 }
 

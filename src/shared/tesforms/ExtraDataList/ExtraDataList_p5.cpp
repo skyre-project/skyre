@@ -198,7 +198,7 @@ struct LockRelease {
 };
 }
 struct BSExtraData;
-extern "C" void ExtraDataList_AddExtraCopy(void* dst, BSExtraData* x);  // 140157900
+extern "C" void ExtraDataList_AddExtraCopy(void* dst, BSExtraData* x);
 
 // sub_1401722f0  name: ExtraDataList::SetForcedTarget  // src: FO4_PDB (ExtraDataList::SetForcedTarget, vtref sim 0.63)
 // TLS-tagged lock-guarded find-or-create of a 0x18-byte ExtraForcedTarget record on the object at a1.
@@ -348,14 +348,14 @@ void ExtraDataList::GetWaterfallPhantomOffset(unsigned int* out /* src: GUESS (h
         outFloats[2] = g_HighProcessData_ctor_float_2;
     }
 }
-extern "C" void BSReadWriteLock_UnlockForWrite(char* lock) throw(...);  // 140ce3520: BSReadWriteLock::UnlockForWrite, may unwind here
+extern "C" void sub_140ce3520(char* lock) throw(...);  // BSReadWriteLock::UnlockForWrite, may unwind here
 namespace {
 // takes the list's write lock for the scope
 struct ListWriteGuard140174760 {
     char* lock;
     explicit ListWriteGuard140174760(char* l) : lock(l) { BSReadWriteLock_LockForWrite(lock); }
     __forceinline ~ListWriteGuard140174760() {
-        if (lock) BSReadWriteLock_UnlockForWrite(lock);
+        if (lock) sub_140ce3520(lock);
     }
 };
 }
@@ -410,13 +410,14 @@ char ExtraDataList::HasExtra(unsigned query /* src: GUESS (low) */) {
     char result = BaseExtraList_HasExtra(((BaseExtraList*)this), query);  // src: GUESS (medium)
     return result;
 }
+extern "C" void sub_140ce3520(char* lock) throw(...);  // BSReadWriteLock::UnlockForWrite, may unwind here
 namespace {
 // holds the list's write lock for the scope
 struct ListWriteGuard140242020 {
     char* lock;
     explicit ListWriteGuard140242020(char* l) : lock(l) { BSReadWriteLock_LockForWrite(lock); }
     ~ListWriteGuard140242020() {
-        if (lock) BSReadWriteLock_UnlockForWrite(lock);  // BSReadWriteLock::UnlockForWrite
+        if (lock) sub_140ce3520(lock);  // BSReadWriteLock::UnlockForWrite
     }
 };
 }

@@ -799,7 +799,7 @@ extern "C" void ReleaseRefCountedPtr_b2a00(void*);  // 1401b2a00
 extern "C" void NiPointer_Release_9adc0(void*);  // 14019adc0
 extern "C" void ReleaseRefCountedPtr_473f0(void*);  // 1401473f0
 extern "C" char* AIProcess_GetCurrentWeapon(void*, int);  // 140720660
-extern "C" float sub_14041e9b0(void*, void*, void*, float, float, bool);
+extern "C" float CombatFormulas_CalcWeaponDamage_1e9b0(void*, void*, void*, float, float, bool);  // 14041e9b0
 namespace {
 struct RefrBase {
     char raw[0xa0];
@@ -973,7 +973,7 @@ struct Projectile_1407f8a50 : RefrBase {
             if (actor && actor->currentProcess && AIProcess_GetCurrentWeapon(actor->currentProcess, 0)) {
                 s = InventoryEntryData_GetMaxHealthPercent(AIProcess_GetCurrentWeapon(actor->currentProcess, 0));
             }
-            float p = sub_14041e9b0(actor ? &static_cast<ActorValueOwner&>(*actor) : 0, d->unk38, d->unk40, s, 1.0f, false);
+            float p = CombatFormulas_CalcWeaponDamage_1e9b0(actor ? &static_cast<ActorValueOwner&>(*actor) : 0, d->unk38, d->unk40, s, 1.0f, false);
             ((Projectile*)this)->weaponDamage = p;
             Struct_1407f8850_Projectile_1407f8a50_ex* ex = (Struct_1407f8850_Projectile_1407f8a50_ex*)((TESObjectWEAP*)weapon)->weaponData.rangedData;
             unsigned char div = ex ? ex->unk18 : g_BGSProjectile_GetPreCloneCount_flag;

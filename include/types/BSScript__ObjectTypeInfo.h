@@ -47,8 +47,8 @@ struct BSScript__ObjectTypeInfo {
     SKD_METHOD bool IsObjectFlagSet(unsigned long long* key /* src: GUESS (medium) */, unsigned long long* key2 /* src: GUESS (low) */, bool noLock /* src: GUESS (medium) */); // sub_1414925b0
     SKD_METHOD bool CheckPropertyAccess(long long* namePtr /* src: GUESS (medium) */, long long* idPtr /* src: GUESS (medium) */, long long* maskKey /* src: GUESS (medium) */, bool allowSecondary /* src: GUESS (medium) */); // sub_141492a40
     SKD_METHOD int QuickSortEntries(void* entries__p, unsigned count /* src: GUESS (medium) */); // sub_141495940
-    SKD_METHOD int BSScript_ObjectTypeInfo_QuickSortRecordsByName(const char** records /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_141495ad0
-    SKD_METHOD int BSScript_ObjectTypeInfo_ScriptClassLinker_QuickSortByName(void** entries /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_141495e20
+    SKD_METHOD int QuickSortRecordsByName(const char** records /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_141495ad0
+    SKD_METHOD int QuickSortByName(void** entries /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */); // sub_141495e20
     SKD_METHOD const char* FindFunctionByName(const char* name /* src: GUESS (medium) */); // sub_141496600
     SKD_METHOD __int64 FindEntryByName(const char* name /* src: GUESS (medium) */); // sub_1414968b0
     SKD_METHOD bool HasResolvedHandle(void* handle__p, bool noPartial /* src: GUESS (low) */); // sub_141492230

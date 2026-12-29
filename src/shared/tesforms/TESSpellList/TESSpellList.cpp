@@ -284,9 +284,9 @@ struct PtrArr {
     unsigned count;
 };
 }
-extern "C" char sub_1401f1530(TESSpellList* a1, void* a2);
+extern "C" char TESSpellList_AddSpell(TESSpellList* a1, void* a2);  // 1401f1530
 extern "C" char TESSpellList_AddSpell_f1740(void* a1, Opaque_1401f1740_item* a2);
-extern "C" char sub_1401f18e0(TESSpellList* a1, void* a2);
+extern "C" char TESSpellList_AddSpell_f18e0(TESSpellList* a1, void* a2);  // 1401f18e0
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420dba18[];
 extern "C" char DAT_1420e0570[];
@@ -305,7 +305,7 @@ static_assert(sizeof(Struct_1401f1740_playerData) == 0xA8, "Struct_1401f1740_pla
 // Opaque_1401f1740_oldEntries: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401f1740_oldEntries;
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);
+extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 // 14010ba30
 namespace {
 struct PtrElem_1401f1740 {
@@ -754,19 +754,19 @@ char TESSpellList::AddSpellOrShoutForm(void* form /* src: GUESS (medium) */) {
     // per-thread flag at +0x5d8 short-circuits the casts below
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned __int64)g_tls_index * 8);  // src: GUESS (medium)
     if (tls->unk5D8) {
-        ::sub_1401f1530(this, form);
+        ::TESSpellList_AddSpell(this, form);
         return 1;
     }
     Opaque_1401f1ab0_spellItem* spellItem = (Opaque_1401f1ab0_spellItem*)RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, SpellItem_TypeDescriptor, 0);  // src: GUESS (medium)
     if (spellItem)
-        return ::sub_1401f1530(this, spellItem);
+        return ::TESSpellList_AddSpell(this, spellItem);
     Opaque_1401f1740_item* levSpell = (Opaque_1401f1740_item*)RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESLevSpell_TypeDescriptor, 0);  // src: GUESS (medium)
     if (levSpell)
         return TESSpellList_AddSpell_f1740(this, levSpell);
     Opaque_1401f1ab0_shout* shout = (Opaque_1401f1ab0_shout*)RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESShout_TypeDescriptor, 0);  // src: GUESS (medium)
     if (!shout)
         return 1;
-    return ::sub_1401f18e0(this, shout);
+    return ::TESSpellList_AddSpell_f18e0(this, shout);
 }
 
 // sub_1401f2140  name: TESSpellList::SaveGame  // src: LE_MAP (?SaveGame@TESSpellList@@QAEXPAVBGSSaveFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

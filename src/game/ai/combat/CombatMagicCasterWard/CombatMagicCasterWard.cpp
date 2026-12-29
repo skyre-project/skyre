@@ -109,7 +109,7 @@ extern "C" float Actor_GetAimHeading(Actor* self);  // 1406add10
 extern "C" char* Actor_GetCurrentAttackData(char* a);  // 1406ca270
 extern "C" bool sub_1406cb9d0(char* a);
 extern "C" bool sub_1406cb9f0(char* a);
-extern "C" float sub_140866b20(char* a1, char* a2);
+extern "C" float CombatUtilities_GetWeaponReach(char* a1, char* a2);  // 140866b20
 extern "C" float CombatUtilities_GetProjectileMaximumRange(void* a1, float a2);  // 140867c20
 extern "C" bool CombatUtilities_CheckFiringArc(float* a1, float* a2, float angle, float tol);  // 14086b950
 extern "C" float DAT_1418121c8;
@@ -311,7 +311,7 @@ bool CombatMagicCasterWard::CheckForHostileTarget(char* owner__p /* src: GUESS (
                             if (CombatUtilities::IsTargetWithinStrikeAngle(candidate, (TESObjectREFR*)targetRef, (float*)&candidate->data.location, targetPos, (char*)(*castInfo), unitOne, nullptr, 0)) {
                                 float mult = fCombatMagicWardAttackReachMult;
                                 char* candidateBase /* src: GUESS (low) */ = (char*)candidate->GetCurrentWeapon(false);
-                                float r = sub_140866b20((char*)candidate, candidateBase);
+                                float r = CombatUtilities_GetWeaponReach((char*)candidate, candidateBase);
                                 Struct_140834660* ownerData /* src: GUESS (low) */ = (Struct_140834660*)owner->inventory;
                                 float thresh = ownerData->unk1A8 + r * mult;
                                 if (distSq < thresh * thresh) {

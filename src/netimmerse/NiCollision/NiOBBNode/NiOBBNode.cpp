@@ -107,7 +107,6 @@ __forceinline ObbNode* MakeNode() {
     return memory ? NiOBBNode_ctor_408f0((ObbNode*)memory) : nullptr;
 }
 }
-extern "C" void NiOBBNode_CreateRecursive(ObbNode* self, void* root, const unsigned short* triangles, const void* vertices, const void* worldVertices, float* areas, void* centroids, int first, int last, int* order, int* newOrder, int fewest);  // 140f3f3d0
 // Dispatches two object-slot callbacks on a2 (vfn +0x50), swaps the a2 slots and 0x30..0x44 floats, and folds the results into 0/1/2.
 namespace {
 // Struct_140f40580_ownerA: a record only this function uses, as far as it is known; src: SHAPE (class not known)

@@ -359,7 +359,7 @@ struct Obj;
 extern "C" void TESObjectREFR_SetLocationOnReference(void* self, const void* pos);  // 1402f0ef0
 extern "C" float Actor_GetAlphaMult(Actor* obj /* src: GUESS (low) */);  // 1406d45e0
 extern "C" void sub_1406d4600(Actor* obj /* src: GUESS (low) */, float f);
-extern "C" float sub_140866b20(Actor* self, TESObjectWEAP* p);
+extern "C" float CombatUtilities_GetWeaponReach(Actor* self, TESObjectWEAP* p);  // 140866b20
 extern "C" void Actor_SetHeading_741b0(Actor* from /* src: GUESS (low) */, TESObjectREFR* to /* src: GUESS (low) */);  // 1406741b0
 // class: PlayerCharacter (te: singleton (methods retail calls on it + heap scan))
 namespace {
@@ -908,7 +908,7 @@ void VATS::UpdateMeleeAttack(void* request__p) {
                 }
             } else {
                 TESObjectWEAP* result = objA->GetCurrentWeapon(0);  // src: GUESS (low)
-                sub_140866b20(objA, result);
+                CombatUtilities_GetWeaponReach(objA, result);
                 if (((Actor*)self->attacker)->GetCurrentWeapon(0))
                     ((Actor*)self->attacker)->GetCurrentWeapon(0);
             }

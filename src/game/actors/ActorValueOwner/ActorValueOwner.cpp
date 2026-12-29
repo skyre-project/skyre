@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_14041f5e0_inner) == 0x38, "Struct_14041f5e0_inner la
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_14185e6d0[];
 extern "C" float DAT_1420a13a8;
-extern "C" float sub_14041e9b0(void* a, TESObjectWEAP* b, int c, float d, float e, unsigned char f);
+extern "C" float CombatFormulas_CalcWeaponDamage_1e9b0(void* a, TESObjectWEAP* b, int c, float d, float e, unsigned char f);  // 14041e9b0
 extern "C" float GamePlayFormulas_CalculateItemHealthDamageBonus(float a1);  // 140421a40
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char DAT_1431a5720[];
@@ -143,7 +143,7 @@ float ActorValueOwner::CalcWeaponDamagePerSecond(TESObjectWEAP* owner__p /* src:
     TESObjectWEAP* owner = owner__p;
     SKD_FN(14041ec50);
     if (!owner) owner = pUnarmed;  // null owner falls back to a global default
-    float weight = ((float (*)(void*, void*, void*, float, float, char))::sub_14041e9b0)(this, owner, p3, 1.0f, 1.0f, 0);  // src: GUESS (low)
+    float weight = ((float (*)(void*, void*, void*, float, float, char))::CombatFormulas_CalcWeaponDamage_1e9b0)(this, owner, p3, 1.0f, 1.0f, 0);  // src: GUESS (low)
     // owner type byte 7 or 9 selects the second global; any other type selects the first
     if ((((unsigned)owner->weaponData.animationType - 7u) & 0xfd) != 0) return owner->weaponData.speed * fCombatDPSMeleeSpeedMult * weight;
     return owner->weaponData.speed * fCombatDPSBowSpeedMult * weight;

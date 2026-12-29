@@ -260,7 +260,7 @@ extern "C" void VATS_QuitVATSPlayback(VATS* vats, bool, bool, bool);  // 140806b
 extern "C" void VATS_UpdateCurrentCameraAction(VATS* vats, Command* command);  // 140808920
 extern "C" void VATS_UpdateVATSLight(VATS* vats, Actor* target);  // 140808ca0
 extern "C" bool VATS_UseNextCamera(VATS* vats);  // 1408091c0
-extern "C" float sub_140866b20(Actor* actor, TESObjectWEAP* weapon);
+extern "C" float CombatUtilities_GetWeaponReach(Actor* actor, TESObjectWEAP* weapon);  // 140866b20
 extern "C" void PlayerCamera_ForceVATSMode(PlayerCamera* camera, BGSCameraShot* shot);  // 1408f9250
 extern "C" NiAVObject* BSUtilities_GetObjectByName(NiAVObject* root, void** name, bool);  // 140fddac0
 extern "C" float DAT_1420a5558;
@@ -429,7 +429,7 @@ __forceinline void PrepareAttack(VATS* vats, Command* command) {
             vats->stranger->UpdateAlpha();
         }
     } else {  // the results are not used
-        sub_140866b20(attacker, Actor_GetCurrentWeapon(attacker, false));
+        CombatUtilities_GetWeaponReach(attacker, Actor_GetCurrentWeapon(attacker, false));
         if (Actor_GetCurrentWeapon(vats->attacker, false))
             Actor_GetCurrentWeapon(vats->attacker, false);
     }

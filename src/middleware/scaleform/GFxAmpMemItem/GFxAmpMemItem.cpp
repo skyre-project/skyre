@@ -175,7 +175,7 @@ void* GFxAmpMemItem::sub_140e582b0(void* src__p) {
         } else {
             child = 0;
         }
-        ::GFxAmpMemItem_assign(child, (Struct_140e582b0_a2*)(((void**)src->unk30)[i]));
+        ::sub_140e582b0(child, (Struct_140e582b0_a2*)(((void**)src->unk30)[i]));
         BSTArrayBase_Resize_5fbb0(&self->unk30, &self->unk30, self->unk38 + 1);
         char* slot = (char*)&((unsigned long long*)self->unk30)[self->unk38];  // src: GUESS (medium) child-array slot being filled
         if (child)

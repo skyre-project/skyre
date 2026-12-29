@@ -1067,7 +1067,7 @@ extern "C" float DAT_1420a1f48;
 extern "C" float DAT_1420a1f60;
 extern "C" float DAT_1420a15e8;
 extern "C" float sub_14041fba0(float x);
-extern "C" float sub_140866b20(Actor* a1, void* obj);
+extern "C" float CombatUtilities_GetWeaponReach(Actor* a1, void* obj);  // 140866b20
 extern "C" float sub_140261290(const BGSExplosion* p);
 extern "C" TESForm* MagicItem_GetAVEffect(void* obj);  // 140150aa0
 extern "C" int TESShout_GetHighestVariation(void* obj);  // 140387e20
@@ -2484,7 +2484,7 @@ void TESObjectREFR::CalculateItemRanges(char* form /* src: GUESS (medium) */, fl
         case 0x29: {
             int k = (signed char)form[0x19D];
             if ((unsigned)(k + 1) <= 7) {
-                *outClamp = ::sub_140866b20(self, form);
+                *outClamp = ::CombatUtilities_GetWeaponReach(self, form);
                 break;
             }
             if (((k - 7) & 0xFD) != 0) {
@@ -2648,7 +2648,7 @@ float TESObjectREFR::EvaluateTargetScore(TESObjectREFR* ref /* src: GUESS (low) 
     float extraTerm = ((float (*)(char* p1, char* p2))::CombatUtilities_GetAttackerTargetExtents)((char*)this, (char*)ref);  // src: GUESS (low)
     // Same call as the original cast-to-function-pointer form: second argument is passed as 0.
     TESObjectWEAP* weapon = ((Actor*)ref)->GetCurrentWeapon(0);  // src: GUESS (low)
-    return ((float (*)(char* p1, TESObjectWEAP* p2))::sub_140866b20)((char*)ref, weapon) + (blendedTerm + extraTerm);
+    return ((float (*)(char* p1, TESObjectWEAP* p2))::CombatUtilities_GetWeaponReach)((char*)ref, weapon) + (blendedTerm + extraTerm);
 }
 
 // sub_1408f2a50  name: CombatAIFormulas::CalcBlockStopDistance  // src: LE_MAP (?CalcBlockStopDistance@CombatAIFormulas@@SAMPAVActor@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -2662,7 +2662,7 @@ float TESObjectREFR::ScoreCombatTarget(Actor* target /* src: GUESS (low) */) {
     float distance = ((float (*)(char* p1, Actor* p2))::CombatUtilities_GetAttackerTargetExtents)((char*)this, target);  // src: GUESS (low)
     // Call goes through a (char*, int) cast; the result is the target's current weapon.
     TESObjectWEAP* weapon = target->GetCurrentWeapon(0);  // src: GUESS (medium)
-    return ::sub_140866b20(target, weapon) + (blend + distance);
+    return ::CombatUtilities_GetWeaponReach(target, weapon) + (blend + distance);
 }
 
 // sub_140a564c0  name: SkyrimScript::`anonymous namespace'::AddRefItem  // src: LE_MAP (?AddRefItem@?A0xfa5e5c7d@SkyrimScript@@YAXPAVTESObjectREFR@@0_NIPAVIVirtualMachine@BSScript@@@Z, matched by unique string "failed to find in believed container '%s' (%08X)...")

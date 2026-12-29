@@ -107,7 +107,7 @@ struct Struct_140495060_nameObj {
 };
 static_assert(sizeof(Struct_140495060_nameObj) == 0x8, "Struct_140495060_nameObj layout");
 }
-extern "C" long long sub_140495370(char* a1, char*** a2, long long a3);
+extern "C" long long BGSProcedureWanderExecState_ProcessHigh(char* a1, char*** a2, long long a3);  // 140495370
 extern "C" long long BGSProcedureWanderExecState_ProcessLow(char* a1, char*** a2, long long a3);  // 140495d10
 extern "C" char DAT_1418d2d78[];
 extern "C" char DAT_1418c6910[];
@@ -316,7 +316,7 @@ long long BGSProcedureWanderExecState::Process(char*** recPtr /* src: GUESS (med
     Struct_14046f1f0* actor = (Struct_14046f1f0*)rec->unk00;  // src: GUESS (high) actor is record +0
     if (actor->unkF8) {  // process present: dispatch on mode
         unsigned mode = rec->unk34;  // src: GUESS (high) mode dword at record +0x34
-        if (mode == 0) return ::sub_140495370((char*)this, recPtr, arg3);
+        if (mode == 0) return ::BGSProcedureWanderExecState_ProcessHigh((char*)this, recPtr, arg3);
         if (mode - 1 <= 2) return BGSProcedureWanderExecState_ProcessLow((char*)this, recPtr, arg3);
         return mode - 1;
     }

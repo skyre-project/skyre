@@ -227,12 +227,12 @@ struct Music : TForm_1403277a0 {
 }
 extern "C" char vtbl_141834910[];
 extern "C" char vtbl_141834af0[];
-extern "C" long long* TESForm_ctor(long long* self) throw(...);  // 1401e3020: TESForm::TESForm
+extern "C" long long* sub_1401e3020(long long* self) throw(...);  // TESForm::TESForm
 namespace {
 struct Reverb : FormAlloc {
     char d[0x38];
     Reverb() {
-        TESForm_ctor((long long*)this);  // TESForm::TESForm, may throw
+        sub_1401e3020((long long*)this);  // TESForm::TESForm, may throw
         *(void**)this = vtbl_141834910;
         ((BGSReverbParameters*)d)->__vftable_BSIReverbType_ = vtbl_141834af0;
         d[0x1a] = 0x86;

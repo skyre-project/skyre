@@ -5338,7 +5338,7 @@ extern "C" char DAT_14191df48[];
 extern "C" char DAT_141835d38[];
 extern "C" unsigned DAT_1420b3a8c;
 extern "C" unsigned DAT_1420b3a94;
-extern "C" char sub_1401f18e0(char* a, char* b);
+extern "C" char TESSpellList_AddSpell_f18e0(char* a, char* b);  // 1401f18e0
 extern "C" void AIProcess_SetMaxAlpha(char* a, float b);  // 140702990
 extern "C" char DAT_141b5be28[];
 extern "C" void sub_1406d93d0(char* arg /* src: GUESS (low) */);
@@ -5514,7 +5514,7 @@ struct Rec72 {
 };
 }
 extern "C" void* Actor_GetInteractionHandle(Actor* self, void* out);  // 1406d39c0
-extern "C" float sub_14041e9b0(void* obj, TESObjectWEAP* a2, void* a3, float a4, float f, bool b);
+extern "C" float CombatFormulas_CalcWeaponDamage_1e9b0(void* obj, TESObjectWEAP* a2, void* a3, float a4, float f, bool b);  // 14041e9b0
 namespace {
 struct RefObject;
 struct ListNode {
@@ -16025,7 +16025,7 @@ char Actor::AddSpell(MagicItem* spell /* src: GUESS (medium) */, Opaque_1406d3d6
 // sub_1406d4200: gated vcall on this->+0x40 (vtbl+0x50, arg 0x10), then optional sub_140561c00(+0x160, 1); returns sub_1401f18e0 result.
 unsigned int Actor::AddShout(TESShout* shout /* src: GUESS (high) */) {
     SKD_FN(1406d4200);
-    unsigned char added = sub_1401f18e0((char*)&static_cast<TESSpellList&>(*(TESNPC*)this->data.objectReference), (char*)shout); // src: GUESS (medium) (TESSpellList base at +0xA0)
+    unsigned char added = TESSpellList_AddSpell_f18e0((char*)&static_cast<TESSpellList&>(*(TESNPC*)this->data.objectReference), (char*)shout); // src: GUESS (medium) (TESSpellList base at +0xA0)
     if (added) {
         TESBoundObject* obj = this->data.objectReference; // src: GUESS (medium)
         // Flag the bound object as changed once the shout is added.
@@ -16843,7 +16843,7 @@ void Actor::DispatchAIEvent(unsigned int id) {
 float Actor::GetAttackDamageScale(TESObjectWEAP* target /* src: GUESS (low) */, TESAmmo* extra /* src: GUESS (low) */, float scale /* src: GUESS (low) */) {
     SKD_FN(14073ac40);
     ActorValueOwner* subObjArg = (ActorValueOwner*)(this ? (char*)&static_cast<ActorValueOwner&>(*this) : 0);  // src: GUESS (medium) sub-object at +0xb8, passed as first arg
-    float damage = ::sub_14041e9b0(subObjArg, target, extra, scale, 1.0f, false);  // src: GUESS (medium) the perks change it
+    float damage = ::CombatFormulas_CalcWeaponDamage_1e9b0(subObjArg, target, extra, scale, 1.0f, false);  // src: GUESS (medium) the perks change it
     BGSEntryPoint_HandleEntryPoint(0x23, (Obj*)this, (void*)target, ((void*)g_pPlayer), &damage);
     BGSEntryPoint_HandleEntryPoint(0, (Obj*)this, (void*)target, ((void*)g_pPlayer), &damage);
     ActorValueOwner* subObj = &static_cast<ActorValueOwner&>(*this);  // src: GUESS (medium) sub-object at +0xb8
