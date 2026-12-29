@@ -917,7 +917,7 @@ void BGSGrassManager::SetEnabled(char flag /* src: GUESS (medium) */) {
 void BGSGrassManager::UpdateGrassRadius() {
     SKD_FN(140208c60);
     Struct_140206b80* self /* src: GUESS (medium) */ = (Struct_140206b80*)this;
-    float sum = fGrassStartFadeDistance_Grass + fGrassFadeRange_Grass;  // src: GUESS (medium)
+    float sum = fGrassFadeRange_Grass + fGrassStartFadeDistance_Grass;  // src: GUESS (medium)
     self->unk60 = sum;
     float clamped = (float)(uint32_t)(uGridsToLoad_General << 12);  // src: GUESS (medium)
     // the stored value is capped at the clamped maximum

@@ -16,10 +16,10 @@ extern "C" void sub_14008bd80() {
     xmm0 = X16{};
     xmm0.f[0] = *(float*)NiPoint3_ZERO;
     xmm1 = X16{};
-    xmm1.f[0] = *(float*)g_HighProcessData_ctor_float;
+    xmm1.f[0] = *(float*)g_HighProcessData_ctor_float_2;
     *(float*)g_BGSWaterAudio_UpdateExteriorAutoWaterAudio_float = xmm0.f[0];
     xmm0 = X16{};
-    xmm0.f[0] = *(float*)g_HighProcessData_ctor_float_2;
-    *(float*)DAT_143203fc8 = xmm0.f[0];
-    *(float*)DAT_143203fc4 = xmm1.f[0];
+    xmm0.f[0] = *(float*)g_HighProcessData_ctor_float;
+    *(float*)DAT_143203fc4 = xmm0.f[0];
+    *(float*)DAT_143203fc8 = xmm1.f[0];
 }

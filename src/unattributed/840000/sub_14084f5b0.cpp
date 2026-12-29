@@ -27,6 +27,6 @@ extern "C" unsigned sub_14084f5b0(void) throw(...) {
     // src: GUESS (medium) thread-local storage base
     // src: GUESS (low) per-thread cache block
     // src: GUESS (medium) partial hash of the type name
-    static unsigned id = CombatMagicCasterCloak_GetObjectType_508f0() ^ BSCRC32_Hash("CombatInventoryItemMagicT") ^ GetCombatInventoryItemShoutHash();
+    static unsigned id = GetCombatInventoryItemShoutHash() ^ BSCRC32_Hash("CombatInventoryItemMagicT") ^ CombatMagicCasterCloak_GetObjectType_508f0();
     return id;
 }

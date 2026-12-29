@@ -31,6 +31,6 @@ extern "C" unsigned sub_14084e9e0() throw(...) {
     // src: GUESS (low) (per-thread counter)
     // src: GUESS (medium) (hash of type-name string)
     // src: GUESS (low) (XOR of first two helpers)
-    static unsigned id = CombatMagicCasterStagger_GetObjectType_50d70() ^ BSCRC32_Hash("CombatInventoryItemMagicT") ^ CombatInventoryItemPotion_GetClassType();
+    static unsigned id = CombatInventoryItemPotion_GetClassType() ^ BSCRC32_Hash("CombatInventoryItemMagicT") ^ CombatMagicCasterStagger_GetObjectType_50d70();
     return id;
 }

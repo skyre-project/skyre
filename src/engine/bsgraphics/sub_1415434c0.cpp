@@ -49,8 +49,8 @@ extern "C" char* sub_1415434c0(Struct_1415434c0_self* self, BSImagespaceShaderIS
     // copy the global defaults into the shared state block
     B(g_ImageSpaceEffectComposite_ctor_flag) = B(bSAO_CS_Downscaled_Display);
     F(g_ImageSpaceEffectComposite_ctor_float_3) = F(fSAO_CS_Radius_Display);
-    F(g_ImageSpaceEffectComposite_ctor_float_2) = F(fSAO_CS_Bias_Display);
     F(g_ImageSpaceEffectComposite_ctor_float) = F(fSAO_CS_Intensity_Display);
+    F(g_ImageSpaceEffectComposite_ctor_float_2) = F(fSAO_CS_Bias_Display);
     self->unk20 = B(bSAO_CS_Enable_Display);
     self->unk24 = 0;
     (*(unsigned long long*)&self->unk2C) = 0;

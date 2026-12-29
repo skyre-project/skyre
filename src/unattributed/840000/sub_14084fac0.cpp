@@ -18,6 +18,6 @@ extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" unsigned sub_14084fac0(void) throw(...) {
     // src: GUESS (low)
     // src: GUESS (low)
-    static unsigned id = CombatMagicCasterStagger_GetObjectType_50d70() ^ GetCombatInventoryItemShoutHash() ^ BSCRC32_Hash(str_CombatInventoryItemMagicT);
+    static unsigned id = GetCombatInventoryItemShoutHash() ^ CombatMagicCasterStagger_GetObjectType_50d70() ^ BSCRC32_Hash(str_CombatInventoryItemMagicT);
     return id;
 }

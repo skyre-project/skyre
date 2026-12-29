@@ -11,7 +11,7 @@ extern "C" __int64* sub_1412d01c0(__int64* self, __int64 a2, __int64 a3) {
     *self = a2;
     self[1] = a3;
     if (a2 && !a3 &&
-        bnet_ReportAssert(DAT_141acd3e0, DAT_141acd460, DAT_141acd488,
+        bnet_ReportAssert(DAT_141acd488, DAT_141acd460, DAT_141acd3e0,
                           (unsigned)a3 + 0x6b)) {
         __debugbreak();
     }

@@ -1308,7 +1308,7 @@ long long SkyrimVM::BeginShutdown() {
     this->Freeze(true);
     long long startTime = BSPrecisionTimer_GetTimer();  // src: GUESS (medium)
     unsigned char timedOut = 0;  // src: GUESS (medium)
-    long long timeoutTicks = BSPrecisionTimer_fFrequencyMS * kFloat_30000;  // src: GUESS (low)
+    long long timeoutTicks = kFloat_30000 * BSPrecisionTimer_fFrequencyMS;  // src: GUESS (low)
     long long done = ((long long (*)(void*))(*(BSScript__IVirtualMachine_vtbl**)(this->impl))->IsCompletelyFrozen)(this->impl);  // src: GUESS (medium)
     // Pump the object until it reports done; warn once if the timeout passes first.
     while (!(char)done) {
