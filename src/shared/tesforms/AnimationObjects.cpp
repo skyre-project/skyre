@@ -331,10 +331,10 @@ struct Struct_1407d8b60_logger {
 static_assert(sizeof(Struct_1407d8b60_logger) == 0x8, "Struct_1407d8b60_logger layout");
 }
 namespace {
-// Struct_1407d8b60_animContainer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1407d8b60_animContainer: a record only this function uses, as far as it is known; src: SHAPE (used as AnimationObjects by the code it comes from or goes to, field names from there)
 struct Struct_1407d8b60_animContainer {
     unsigned char _pad_0[0x8];
-    Struct_1407d8b60_unk08_el* unk08;  // 08
+    Struct_1407d8b60_unk08_el* animObject;  // 08
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -375,10 +375,10 @@ extern "C" char DAT_1420de278[];
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420e3a98[];
 namespace {
-// Struct_1407d7d40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1407d7d40_self: a record only this function uses, as far as it is known; src: SHAPE (used as AnimationObjects by the code it comes from or goes to, field names from there)
 struct Struct_1407d7d40_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char animObject[0x10];          // 08  src: SHAPE (embedded object: address only)
     unsigned int unk18;                 // 18
 };
 static_assert(sizeof(Struct_1407d7d40_self) == 0x1C, "Struct_1407d7d40_self layout");
@@ -395,10 +395,10 @@ struct Struct_1407d84f0_unk08_el {
 static_assert(sizeof(Struct_1407d84f0_unk08_el) == 0x28, "Struct_1407d84f0_unk08_el layout");
 }
 namespace {
-// Struct_1407d84f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1407d84f0_self: a record only this function uses, as far as it is known; src: SHAPE (used as AnimationObjects by the code it comes from or goes to, field names from there)
 struct Struct_1407d84f0_self {
     unsigned char _pad_0[0x8];
-    Struct_1407d84f0_unk08_el* unk08;  // 08
+    Struct_1407d84f0_unk08_el* animObject;  // 08
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -666,7 +666,7 @@ volatile long* AnimationObjects::ShowDebugText(void* logger__p, int* filterType 
         ((void (*)(unsigned long))Sleep)(0);
     _mm_mfence();
     for (unsigned int i = 0; i < animContainer->unk18; i++) {
-        Struct_1407d8b60_entry* entry = (Struct_1407d8b60_entry*)(animContainer->unk08)[(unsigned long long)i].unk00;  // src: GUESS (medium) 0x28-byte entries
+        Struct_1407d8b60_entry* entry = (Struct_1407d8b60_entry*)(animContainer->animObject)[(unsigned long long)i].unk00;  // src: GUESS (medium) 0x28-byte entries
         if (entry->unk00 == *filterType) {
             Struct_1407d8b60_vtbl* vtbl = logger->unk00;  // src: GUESS (medium) logger's vtable pointer
             void* obj = entry->unk08;
@@ -723,7 +723,7 @@ void AnimationObjects::Destruct_1407d7d40() {
     SKD_FN(1407d7d40);
     Struct_1407d7d40_self* self /* src: GUESS (medium) */ = (Struct_1407d7d40_self*)this;
     try {
-        char* holder = (char*)&self->unk08;  // src: GUESS (medium) (holder at self+8, per the description comment)
+        char* holder = (char*)&self->animObject;  // src: GUESS (medium) (holder at self+8, per the description comment)
         if (*(void**)holder) {
             AnimationObjects_DestroyEntries(holder, 0, self->unk18);
             BSTArrayHeapAllocator_Deallocate(holder);
@@ -752,7 +752,7 @@ bool AnimationObjects::GetUsingAnimationObject(unsigned int* key /* src: GUESS (
     {
         if (found)
             break;
-        found = self->unk08[recordIndex].unk00 == *key;
+        found = self->animObject[recordIndex].unk00 == *key;
     }
     bool result = found;  // src: GUESS (high) copy of found flag
     if (lock) {

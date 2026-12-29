@@ -225,11 +225,11 @@ struct RefGuard {
 }
 struct BGSSaveGameBuffer;
 namespace {
-// Struct_1408aa490_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1408aa490_block: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorHover by the code it comes from or goes to, field names from there)
 struct Struct_1408aa490_block {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    void* path;                        // 00
+    void* disableActionController;                        // 08
+    unsigned char hoverTimer[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1408aa490_block) == 0x18, "Struct_1408aa490_block layout");
 }
@@ -489,9 +489,9 @@ void CombatBehaviorHover::Exit() {
 void CombatBehaviorHover::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408aa490);
     Struct_1408aa490_block* block /* src: GUESS (medium) */ = (Struct_1408aa490_block*)this;
-    CombatObject_Save(stream, block->unk00);
-    CombatObject_Save(stream, block->unk08);
-    AITimer_SaveGame(&block->unk10, stream);
+    CombatObject_Save(stream, block->path);
+    CombatObject_Save(stream, block->disableActionController);
+    AITimer_SaveGame(&block->hoverTimer, stream);
 }
 
 // sub_1408aa4e0  name: CombatBehaviorHover::LoadGame  // src: FO4_PDB (order: between 1408a92a0 and 1408aa8a0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 152, here 155)

@@ -45,12 +45,13 @@ static_assert(sizeof(Struct_140dacb80_obj540) == 0x28, "Struct_140dacb80_obj540 
 
 namespace {
 // Struct_140dacb80_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASObject at the same offsets
 struct Struct_140dacb80_v7 {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* pProto;  // 30
     unsigned char _pad_38[0x30];
     void* unk68;                        // 68
     void* unk70;                        // 70
@@ -150,17 +151,17 @@ extern "C" GASFunctionRef* sub_140dacb80(GASFunctionRef* a1, Struct_140dacb80_a2
     if (v7) {
         char* v8 = (char*)GASGlobalContext_GetPrototype((char*)a2, 1);
         GASObject_ctor_10ff0((Obj*)v7, (void**)&ctx);
-        v7->unk00 = vtbl_141a32270;
-        v7->unk20 = vtbl_141a322b8;
+        v7->__vftable = vtbl_141a32270;
+        v7->objectInterfaceVtable = vtbl_141a322b8;
         v7->unk68 = nullptr;
         v7->unk70 = nullptr;
 
-        if (!v7->unk30) {
-            char* vt = (char*)v7->unk20;
+        if (!v7->pProto) {
+            char* vt = (char*)v7->objectInterfaceVtable;
             *(unsigned char*)&v22 = 3;
             *(unsigned char*)v21 = 0xA;
             (*(void(__fastcall**)(char*, EnvCtx*, char*, void**, int*))(vt + 0x50))(
-                (char*)&v7->unk20,
+                (char*)&v7->objectInterfaceVtable,
                 &ctx,
                 ctx.env + 0x280,
                 v21,
@@ -169,8 +170,8 @@ extern "C" GASFunctionRef* sub_140dacb80(GASFunctionRef* a1, Struct_140dacb80_a2
         }
 
         AddRef(v8);
-        ReleaseRef((char*)v7->unk30);
-        v7->unk30 = v8;
+        ReleaseRef((char*)v7->pProto);
+        v7->pProto = v8;
 
         v7->unk90 = 0;
         v7->unk80 = nullptr;
@@ -179,14 +180,14 @@ extern "C" GASFunctionRef* sub_140dacb80(GASFunctionRef* a1, Struct_140dacb80_a2
         v7->unk98 = nullptr;
         v7->unkA0 = nullptr;
         v7->unkB0 = nullptr;
-        v7->unk00 = vtbl_141a32360;
-        v7->unk20 = vtbl_141a323a8;
+        v7->__vftable = vtbl_141a32360;
+        v7->objectInterfaceVtable = vtbl_141a323a8;
         v7->unk78 = vtbl_141a32450;
         GASObject_SetConstMemberRaw((char*)&v7->unk78, (char*)v7, (long long**)&ctx, a1);
 
         *(unsigned char*)&v23 = 1;
-        v7->unk00 = vtbl_141a32458;
-        v7->unk20 = vtbl_141a324a0;
+        v7->__vftable = vtbl_141a32458;
+        v7->objectInterfaceVtable = vtbl_141a324a0;
         v7->unk78 = vtbl_141a32548;
         GASPrototypeBase_InitFunctionMembers((unsigned long long)&v7->unk78, (long long)v7, (long long*)&ctx, (long long*)vtbl_141a32240, (unsigned long long)&v23);
 

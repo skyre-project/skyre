@@ -120,12 +120,12 @@ struct ScrapArray {
 }
 extern "C" char* BSTArray_ctor(void* arr, const BGSDynamicPersistenceManager* self);  // 140205860
 namespace {
-// Struct_140204360_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140204360_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSDynamicPersistenceManager by the code it comes from or goes to, field names from there)
 struct Struct_140204360_self {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    void* taskArrayLock;                        // 18
+    unsigned int pauseCount;                 // 20
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140204360_self) == 0x28, "Struct_140204360_self layout");
@@ -369,8 +369,8 @@ char* BGSDynamicPersistenceManager::Construct_140204360() {
         BGSDynamicPersistenceManager_pInstance = self;
         BSTArrayHeapAllocator_ctor(self);  // src: GUESS (low)
         ((char* (*)(void* a))BSTArrayBase_ctor)(&self->unk10);  // src: GUESS (low)
-        self->unk18 = 0;
-        self->unk20 = 0;
+        self->taskArrayLock = 0;
+        self->pauseCount = 0;
         return (char*)self;  // src: GUESS (low)
     } catch (...) {
         throw;

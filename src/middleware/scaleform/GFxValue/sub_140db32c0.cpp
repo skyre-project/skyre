@@ -41,10 +41,10 @@ static_assert(sizeof(Struct_140db32c0_d) == 0x14, "Struct_140db32c0_d layout");
 }
 
 namespace {
-// Struct_140db32c0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140db32c0_v5: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASObject, field names from there)
 struct Struct_140db32c0_v5 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterfaceVtable[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140db32c0_v5) == 0x28, "Struct_140db32c0_v5 layout");
 }
@@ -68,18 +68,18 @@ extern "C" void** sub_140db32c0(void* a1, Struct_140db32c0_a2* a2) {
             v5 = (Struct_140db32c0_v5*)r;
             GASObject_ctor_10f50((void**)v5, (char*)a2);
             ((void**)v5)[0] = GASStringObject_vftable;
-            *(void**)&v5->unk20 = GASStringObject_vftable_GASObjectInterface;
+            *(void**)&v5->objectInterfaceVtable = GASStringObject_vftable_GASObjectInterface;
             Struct_140db32c0_d* d = (Struct_140db32c0_d*)((Struct_140db32c0_v2*)(*v2))->unk10;
             ((void**)v5)[0xD] = d;
             ++d->unk10;
             unsigned long long s = GASGlobalContext_GetPrototype((char*)*v2, 3);
-            (*(void (**)(void*, void*, unsigned long long))(*(char**)&v5->unk20 + 0x68))(
-                &v5->unk20, v2, s);
+            (*(void (**)(void*, void*, unsigned long long))(*(char**)&v5->objectInterfaceVtable + 0x68))(
+                &v5->objectInterfaceVtable, v2, s);
         } else {
             v5 = nullptr;
         }
     }
-    char* obj = (char*)&v5->unk20;
+    char* obj = (char*)&v5->objectInterfaceVtable;
     char* vt = *(char**)obj;
     Struct_140db32c0_p* p = (Struct_140db32c0_p*)*v2;
     unsigned char v11[40];

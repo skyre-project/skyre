@@ -256,10 +256,10 @@ struct Functor {
 };
 }
 namespace {
-// Struct_140399740_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140399740_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSQuestInstanceText by the code it comes from or goes to, field names from there)
 struct Struct_140399740_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char valueDatas[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140399740_self) == 0x28, "Struct_140399740_self layout");
 }
@@ -637,7 +637,7 @@ void BGSQuestInstanceText::AddGlobal(TESGlobal* form /* src: GUESS (medium) (rec
         Entry e;  // src: GUESS (medium) (record copied into the array)
         e.form = form;
         e.value = form->value;
-        Struct_140399740_arr* arr = (Struct_140399740_arr*)&self->unk20;  // src: GUESS (high) (BSTArray at this+0x20)
+        Struct_140399740_arr* arr = (Struct_140399740_arr*)&self->valueDatas;  // src: GUESS (high) (BSTArray at this+0x20)
         Functor_140399740 f;  // src: GUESS (medium) (allocator functor passed to the grow call)
         f.vtbl = vtbl_1417e16e8;
         f.array = arr;

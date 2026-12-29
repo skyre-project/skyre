@@ -309,10 +309,10 @@ static_assert(sizeof(Struct_1407e6850_shape0) == 0x18, "Struct_1407e6850_shape0 
 }
 
 namespace {
-// Struct_1407e6850_shape: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1407e6850_shape: the part of an object this function uses; src: SHAPE (a view, passed to methods of bhkShape, field names from there)
 struct Struct_1407e6850_shape {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int materialID;  // 20
 };
 static_assert(sizeof(Struct_1407e6850_shape) == 0x24, "Struct_1407e6850_shape layout");
 }
@@ -1993,7 +1993,7 @@ void Explosion::ApplyImpactDecals() {
                                                         if (shape0) {
                                                             Struct_1407e6850_shape* shape = (Struct_1407e6850_shape*)shape0->unk10;
                                                             if (shape) {
-                                                                bodyMat = shape->unk20;
+                                                                bodyMat = shape->materialID;
                                                                 ok = true;
                                                             }
                                                         }

@@ -68,30 +68,31 @@ static_assert(sizeof(Struct_1411deeb0_obj) == 0x10, "Struct_1411deeb0_obj layout
 }
 namespace {
 // Struct_1411deeb0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSNavmesh at the same offsets
 struct Struct_1411deeb0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* vertices;  // 10
     unsigned char _pad_18[0x8];
     unsigned int unk20;  // 20
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* triangles;  // 28
     unsigned char _pad_30[0x8];
     unsigned int unk38;  // 38
     unsigned char _pad_3C[0x4];
-    void* unk40;  // 40
+    void* extraEdgeInfo;  // 40
     unsigned char _pad_48[0x8];
     unsigned int unk50;  // 50
     unsigned char _pad_54[0x4];
-    void* unk58;  // 58
+    void* doorPortals;  // 58
     unsigned char _pad_60[0x8];
     unsigned int unk68;  // 68
     unsigned char _pad_6C[0x1C];
-    void* unk88;  // 88
+    void* coverArray;  // 88
     unsigned char _pad_90[0x8];
     unsigned int unk98;  // 98
     unsigned char _pad_9C[0x4];
     unsigned char meshGrid[0x30];       // A0  // src: FO4_PDB (confidence: medium) (BSNavmesh::MeshGrid)
-    void* unkD0;                        // D0
+    void* obstacles;                        // D0
     unsigned char _pad_D8[0x8];
     unsigned int unkE0;  // E0
     unsigned char _pad_E4[0x4];
@@ -501,11 +502,12 @@ struct NiPoint3;
 // sub_1411e5e30: gathers two (x,y) float pairs from a vertex table via a u16 index triple and calls sub_1411facd0.
 namespace {
 // Struct_1411e5e30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSNavmesh at the same offsets
 struct Struct_1411e5e30_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* vertices;  // 10
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* triangles;  // 28
 };
 static_assert(sizeof(Struct_1411e5e30_self) == 0x30, "Struct_1411e5e30_self layout");
 }
@@ -687,9 +689,10 @@ struct RefHold {
 // Leaf without unwind data (no row in layout.csv), written from the retail asm (2026-11-25); it was a trap stub.
 namespace {
 // Struct_1411e02c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSNavmesh at the same offsets
 struct Struct_1411e02c0_self {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* doorPortals;  // 58
     unsigned char _pad_60[0x8];
     int unk68;  // 68
     unsigned char _pad_6C[0x4];
@@ -706,17 +709,18 @@ static_assert(sizeof(Struct_1411e02c0_entry) == 0x10, "Struct_1411e02c0_entry la
 // sub_1411e0870: calls vfunc+0x20 on a1->[0x108], then runs two counted loops over a1's arrays (0xC and 0x10 strides)
 namespace {
 // Struct_1411e0870_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSNavmesh at the same offsets
 struct Struct_1411e0870_self {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* extraEdgeInfo;  // 40
     unsigned char _pad_48[0x8];
     unsigned int unk50;  // 50
     unsigned char _pad_54[0x4];
-    void* unk58;  // 58
+    void* doorPortals;  // 58
     unsigned char _pad_60[0x8];
     unsigned int unk68;  // 68
     unsigned char _pad_6C[0x9C];
-    void* unk108;  // 108
+    void* parentCell;  // 108
 };
 static_assert(sizeof(Struct_1411e0870_self) == 0x110, "Struct_1411e0870_self layout");
 }
@@ -817,24 +821,24 @@ void BSNavmesh::DoClearNavMesh() {
     SKD_FN(1411deeb0);
     Struct_1411deeb0_self* self /* src: GUESS (medium) */ = (Struct_1411deeb0_self*)this;
     TagScope_1411deeb0 tag(0x4C);
-    if (self->unk10) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk10);
+    if (self->vertices) {
+        BSTArrayHeapAllocator_Deallocate(&self->vertices);
         self->unk20 = 0;
     }
-    if (self->unk28) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk28);
+    if (self->triangles) {
+        BSTArrayHeapAllocator_Deallocate(&self->triangles);
         self->unk38 = 0;
     }
-    if (self->unk40) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk40);
+    if (self->extraEdgeInfo) {
+        BSTArrayHeapAllocator_Deallocate(&self->extraEdgeInfo);
         self->unk50 = 0;
     }
     BSNavmeshGrid_Clear(&self->meshGrid);
-    if (self->unk88) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk88);
+    if (self->coverArray) {
+        BSTArrayHeapAllocator_Deallocate(&self->coverArray);
         self->unk98 = 0;
     }
-    volatile long** refArray = (volatile long**)self->unkD0;  // src: GUESS (medium) array of refcounted objects
+    volatile long** refArray = (volatile long**)self->obstacles;  // src: GUESS (medium) array of refcounted objects
     if (refArray) {
         unsigned count = self->unkE0;  // src: GUESS (medium) element count
         if (count) {
@@ -847,10 +851,10 @@ void BSNavmesh::DoClearNavMesh() {
                 --remaining;
             } while (remaining);
         }
-        BSTArrayHeapAllocator_Deallocate(&self->unkD0);
+        BSTArrayHeapAllocator_Deallocate(&self->obstacles);
         self->unkE0 = 0;
     }
-    void** entries = (void**)self->unk58;  // src: GUESS (medium) array of object/holder pairs
+    void** entries = (void**)self->doorPortals;  // src: GUESS (medium) array of object/holder pairs
     if (entries) {
         unsigned count = self->unk68;  // src: GUESS (medium) element count
         if (count) {
@@ -863,7 +867,7 @@ void BSNavmesh::DoClearNavMesh() {
                 --remaining;
             } while (remaining);
         }
-        BSTArrayHeapAllocator_Deallocate(&self->unk58);
+        BSTArrayHeapAllocator_Deallocate(&self->doorPortals);
         self->unk68 = 0;
     }
 }
@@ -1538,8 +1542,8 @@ float* BSNavmesh::MoveAwayFromEdge(float* out /* src: GUESS (medium) */, float* 
 bool BSNavmesh::DoesSegmentCrossEdge(unsigned short group /* src: GUESS (low) */, unsigned int edgeIndex /* src: GUESS (low) */, float* outA /* src: GUESS (low) */, float* outB /* src: GUESS (low) */) {
     SKD_FN(1411e5e30);
     Struct_1411e5e30_self* self /* src: GUESS (medium) */ = (Struct_1411e5e30_self*)this;
-    float* vertices = (float*)self->unk10;  // src: GUESS (medium) vertex table at +0x10 [retyped vertices -> float*: GUESS (confidence: low), read off the code]
-    unsigned short* indices = (unsigned short*)self->unk28;  // src: GUESS (medium) index table at +0x28
+    float* vertices = (float*)self->vertices;  // src: GUESS (medium) vertex table at +0x10 [retyped vertices -> float*: GUESS (confidence: low), read off the code]
+    unsigned short* indices = (unsigned short*)self->triangles;  // src: GUESS (medium) index table at +0x28
     u64 groupOffset = (unsigned long long)group * 8ULL;  // src: GUESS (medium) 4 u16 per group
     float edgeEnd[2];  // src: GUESS (medium) (x,y) pair for the first vertex
     float edgeNext[2];  // src: GUESS (medium) (x,y) pair for the second vertex
@@ -1831,7 +1835,7 @@ int BSNavmesh::GetDoorPortalArrayIndex(unsigned short id) {
     SKD_FN(1411e02c0);
     Struct_1411e02c0_self* self = (Struct_1411e02c0_self*)this;
     int n = self->unk68;
-    Struct_1411e02c0_entry* arr = (Struct_1411e02c0_entry*)self->unk58;
+    Struct_1411e02c0_entry* arr = (Struct_1411e02c0_entry*)self->doorPortals;
     for (int i = 0; i < n; ++i) {
         if (arr[(unsigned)i].unk08 == id)
             return i;
@@ -1844,7 +1848,7 @@ long long BSNavmesh::Reset(char* context /* src: GUESS (low) */) {
     SKD_FN(1411e0870);
     Struct_1411e0870_self* self /* src: GUESS (high) */ = (Struct_1411e0870_self*)this;
     // Subobject at +0x108 gets its vfunc at +0x20 called first.
-    char* subObj = (char*)self->unk108;  // src: GUESS (medium)
+    char* subObj = (char*)self->parentCell;  // src: GUESS (medium)
     (*(void (**)(void*))(*(char**)subObj + 0x20))(subObj);
     unsigned entryCount = self->unk50;  // src: GUESS (medium)
     long long byteOffset16 = 0;  // src: GUESS (medium)
@@ -1853,7 +1857,7 @@ long long BSNavmesh::Reset(char* context /* src: GUESS (low) */) {
         long long byteOffset12 = 0;  // src: GUESS (medium)
         s64 remaining12 = entryCount;  // src: GUESS (medium)
         do {
-            sub_14124b070((char*)self->unk40 + byteOffset12, context);
+            sub_14124b070((char*)self->extraEdgeInfo + byteOffset12, context);
             byteOffset12 += 0xC;
             --remaining12;
         } while (remaining12);
@@ -1863,7 +1867,7 @@ long long BSNavmesh::Reset(char* context /* src: GUESS (low) */) {
         // Second array: 16-byte entries at +0x58, each passed to sub_1411ebcf0.
         s64 remaining16 = count;  // src: GUESS (medium)
         do {
-            BSNavmeshTriangleDoorPortal_FixupNumericID((char*)self->unk58 + byteOffset16);
+            BSNavmeshTriangleDoorPortal_FixupNumericID((char*)self->doorPortals + byteOffset16);
             byteOffset16 += 0x10;
             --remaining16;
         } while (remaining16);

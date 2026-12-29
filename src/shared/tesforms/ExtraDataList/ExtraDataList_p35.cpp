@@ -165,10 +165,10 @@ struct LockGuard_140171110 {
 // sub_140171380: lock a1+0x18, conditionally call sub_14017fa30 on sub_14017e840(a1,0x5c), unlock.
 struct BSExtraData_140171380;
 namespace {
-// Struct_140171380_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140171380_self: a record only this function uses, as far as it is known; src: SHAPE (used as ExtraDataList by the code it comes from or goes to, field names from there)
 struct Struct_140171380_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140171380_self) == 0x20, "Struct_140171380_self layout");
 }
@@ -304,7 +304,7 @@ long long ExtraDataList::GetKeyedExtraEntry(TESObjectREFR* key /* src: GUESS (lo
 void ExtraDataList::RemoveDismembermentExtra() {
     SKD_FN(140171380);
     Struct_140171380_self* self /* src: GUESS (medium) */ = (Struct_140171380_self*)this;
-    char* lock = (char*)&self->unk18;  // src: GUESS (medium) lock lives at +0x18
+    char* lock = (char*)&self->_lock;  // src: GUESS (medium) lock lives at +0x18
     try {
         ((void (*)(void* lock /* src: GUESS (medium) */))BSReadWriteLock_LockForWrite)(lock);
         long long* found = (long long*)((BSExtraData_140171380 * (*)(void* owner /* src: GUESS (low) */, unsigned long long typeId /* src: GUESS (low) */)) BaseExtraList_GetExtraByType)(self, 0x5c);  // src: GUESS (low)

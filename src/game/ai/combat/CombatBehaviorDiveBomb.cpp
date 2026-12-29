@@ -129,9 +129,9 @@ struct Struct_1408a9930_ctx_unk00 {
 static_assert(sizeof(Struct_1408a9930_ctx_unk00) == 0x18, "Struct_1408a9930_ctx_unk00 layout");
 }
 namespace {
-// Struct_1408a9930_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1408a9930_ctx: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorDiveBomb by the code it comes from or goes to, field names from there)
 struct Struct_1408a9930_ctx {
-    Struct_1408a9930_ctx_unk00* unk00;  // 00
+    Struct_1408a9930_ctx_unk00* path;  // 00
 };
 static_assert(sizeof(Struct_1408a9930_ctx) == 0x8, "Struct_1408a9930_ctx layout");
 }
@@ -285,8 +285,8 @@ __int64 CombatBehaviorDiveBomb::LoadGame(BGSLoadGameBuffer* source /* src: GUESS
 void CombatBehaviorDiveBomb::Update() {
     SKD_FN(1408a9930);
     Struct_1408a9930_ctx* ctx /* src: GUESS (low) */ = (Struct_1408a9930_ctx*)this;
-    CombatPath_Update(ctx->unk00);
-    int kind = ctx->unk00->unk14;  // src: GUESS (high) per header comment at +0x14
+    CombatPath_Update(ctx->path);
+    int kind = ctx->path->unk14;  // src: GUESS (high) per header comment at +0x14
     if (kind == 5) {
         // Per-thread TLS block, then its +0x6a0 slot.
         Opaque_1408a9930_tlsBlock* tlsBlock = (Opaque_1408a9930_tlsBlock*)*(char**)(*(char**)((char*)__readgsqword(0x58) + (uint64_t)g_tls_index * 8) + 0x6a0);  // src: GUESS (medium)

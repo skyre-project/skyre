@@ -7,11 +7,12 @@
 #include <windows.h>
 namespace {
 // Struct_141244890_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSPathingActorAttributes at the same offsets
 struct Struct_141244890_node {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    float radius;                        // 00
+    float height;                        // 04
+    void* lockData;                        // 08
+    unsigned int data;                 // 10
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141244890_node) == 0x18, "Struct_141244890_node layout");
@@ -36,15 +37,15 @@ extern "C" char sub_1412304c0(PathingStreamLoadGame* a, void* b);
 long long BSPathingActorAttributes::Write(PathingStreamSaveGame* arStream /* name src: FO4_PDB */) {
     SKD_FN(141244890);
     Struct_141244890_node* node /* src: GUESS (low) */ = (Struct_141244890_node*)this;
-    arStream->DoWrite_1(node->unk00);
-    arStream->DoWrite_1(node->unk04);
-    arStream->DoWrite_4(node->unk10);
-    PathingLockData* child = (PathingLockData*)node->unk08;  // src: GUESS (medium) [retyped child -> PathingLockData: GUESS (confidence: medium), read off the code]
+    arStream->DoWrite_1(node->radius);
+    arStream->DoWrite_1(node->height);
+    arStream->DoWrite_4(node->data);
+    PathingLockData* child = (PathingLockData*)node->lockData;  // src: GUESS (medium) [retyped child -> PathingLockData: GUESS (confidence: medium), read off the code]
     if (child) {
         // child's first virtual slot yields a value the visitor records
         unsigned childValue = child->GetType();  // src: GUESS (low)
         arStream->DoWrite_4(childValue);
-        child = (PathingLockData*)node->unk08;
+        child = (PathingLockData*)node->lockData;
         child->Write(arStream);
     } else {
         arStream->DoWrite_4(0);

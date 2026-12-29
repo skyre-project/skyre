@@ -151,10 +151,10 @@ struct Struct_140220120_resolved {
 static_assert(sizeof(Struct_140220120_resolved) == 0x10, "Struct_140220120_resolved layout");
 }
 namespace {
-// Struct_140220120_srcSeq: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140220120_srcSeq: a record only this function uses, as far as it is known; src: SHAPE (used as NiControllerSequence by the code it comes from or goes to, field names from there)
 struct Struct_140220120_srcSeq {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140220120_srcSeq) == 0x18, "Struct_140220120_srcSeq layout");
 }
@@ -566,7 +566,7 @@ long long BSAnimGroupSequence::Create_140220120(char* srcName /* src: GUESS (low
     long long ret = (long long)newSeq;
     if (newSeq) {
         NiControllerSequence* src = (NiControllerSequence*)srcSeq;  // src: GUESS (low)
-        newSeq->Construct_140f55200(&srcSeq->unk10, 0, 1);  // src: GUESS (low)
+        newSeq->Construct_140f55200(&srcSeq->name, 0, 1);  // src: GUESS (low)
         *(void**)newSeq = BSAnimGroupSequence_vftable;
         newSeq->animGroup = 0;
         volatile NiTextKeyExtraData* srcTextKeys = src->textKeys;  // src: GUESS (low)

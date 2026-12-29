@@ -180,10 +180,10 @@ struct Struct_140fda600_ref {
 static_assert(sizeof(Struct_140fda600_ref) == 0xF8, "Struct_140fda600_ref layout");
 }
 namespace {
-// Struct_140fda600_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140fda600_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSPortalGraph by the code it comes from or goes to, field names from there)
 struct Struct_140fda600_self {
     unsigned char _pad_0[0x58];
-    void* unk58;                        // 58
+    void* alwaysRenderChildren;                        // 58
     unsigned char _pad_60[0x8];
     unsigned int unk68;                 // 68
     unsigned char _pad_6C[0x4];
@@ -209,10 +209,10 @@ struct ArrGuard {
 }
 struct NiNode;
 namespace {
-// Struct_140fda6f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140fda6f0_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSPortalGraph by the code it comes from or goes to, field names from there)
 struct Struct_140fda6f0_self {
     unsigned char _pad_0[0x58];
-    void* unk58;                        // 58
+    void* alwaysRenderChildren;                        // 58
     unsigned char _pad_60[0x8];
     unsigned int unk68;                 // 68
     unsigned char _pad_6C[0x4];
@@ -812,7 +812,7 @@ void BSPortalGraph::RemoveAllAlwaysRenderChildren() {
     Struct_140fda600_self* self /* src: GUESS (high) */ = (Struct_140fda600_self*)this;
     ArrGuard guard{(char*)self};  // src: GUESS (medium)
     for (unsigned index = 0; index < self->unk68; index = index + 1) {  // src: GUESS (medium)
-        NiRefObject* ref = (NiRefObject*)((char**)self->unk58)[(size_t)index];  // src: GUESS (medium)
+        NiRefObject* ref = (NiRefObject*)((char**)self->alwaysRenderChildren)[(size_t)index];  // src: GUESS (medium)
         if (ref) {
             _InterlockedIncrement((volatile long*)&ref->_refCount);
             ((Struct_140fda600_ref*)ref)->unkF4 &= ~1u;
@@ -820,7 +820,7 @@ void BSPortalGraph::RemoveAllAlwaysRenderChildren() {
                 ref->DeleteThis();
         }
     }
-    Struct_140fda600_arrayHolder* arrayHolder = (Struct_140fda600_arrayHolder*)&self->unk58;  // src: GUESS (medium)
+    Struct_140fda600_arrayHolder* arrayHolder = (Struct_140fda600_arrayHolder*)&self->alwaysRenderChildren;  // src: GUESS (medium)
     char** cur = (char**)arrayHolder->unk00;  // src: GUESS (medium)
     if (cur) {
         unsigned remaining = arrayHolder->unk10;  // src: GUESS (medium)
@@ -855,7 +855,7 @@ NiNode* BSPortalGraph::GetAlwaysRenderObjectByName(Struct_14069e080* key /* src:
   do {
     if (index >= self->unk68)
       break;
-    result = BSUtilities_GetObjectByName(*(Obj**)((char*)self->unk58 + 8 * index), key, true);
+    result = BSUtilities_GetObjectByName(*(Obj**)((char*)self->alwaysRenderChildren + 8 * index), key, true);
     index++;
   } while (!result);
   return result;

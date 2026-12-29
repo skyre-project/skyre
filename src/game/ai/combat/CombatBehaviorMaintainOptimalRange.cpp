@@ -44,8 +44,9 @@ static_assert(sizeof(Struct_1408c45b0_m) == 0x160, "Struct_1408c45b0_m layout");
 }
 namespace {
 // Struct_1408c45b0_outRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatBehaviorMaintainOptimalRange at the same offsets
 struct Struct_1408c45b0_outRef {
-    void* unk00;                        // 00
+    void* path;                        // 00
     float unk08;                        // 08
     unsigned int unk0C;                 // 0C
 };
@@ -220,25 +221,25 @@ void CombatBehaviorMaintainOptimalRange::Enter() {
         Struct_14080a650* cfg = (Struct_14080a650*)ctx->state;  // src: GUESS (medium)
         if (cfg->unk09 == 0 || CombatController_CheckAim((char*)ctx, (long long)pos)) {
             CombatPathT* newObj = (CombatPathT*)CombatPathUtilities_CreateStraightPath(srcRef, (int*)pos, kFloat_Neg1_copy2, 1);  // src: GUESS (medium)
-            NiRefObject* oldObj = (NiRefObject*)outRef->unk00;  // src: GUESS (medium)
+            NiRefObject* oldObj = (NiRefObject*)outRef->path;  // src: GUESS (medium)
             if (((char*)oldObj) != (char*)newObj) {
                 if (newObj) {
                     _InterlockedIncrement((volatile long*)&newObj->_refCount);
                 }
-                outRef->unk00 = newObj;
+                outRef->path = newObj;
                 if (oldObj) {
                     if (_InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1) {
                         oldObj->DeleteThis();
                     }
                 }
             }
-            CombatPath_Start((long long*)outRef->unk00);  // CombatPath::Start
+            CombatPath_Start((long long*)outRef->path);  // CombatPath::Start
             outRef->unk08 = AITimer_fTimer;
             outRef->unk0C = 0x3F000000;
         }
     }
 
-    if (outRef->unk00 == nullptr) {
+    if (outRef->path == nullptr) {
         Struct_1408c45b0_m* m = (Struct_1408c45b0_m*)tlsBase->unk6A0;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus((char*)m, (char*)1);
         CombatBehaviorThread_Ascend((char*)m);  // CombatBehaviorThread::Ascend

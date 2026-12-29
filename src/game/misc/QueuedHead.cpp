@@ -146,11 +146,11 @@ struct Struct_140198080_current {
 static_assert(sizeof(Struct_140198080_current) == 0x160, "Struct_140198080_current layout");
 }
 namespace {
-// Struct_140198080_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140198080_holder: a record only this function uses, as far as it is known; src: SHAPE (used as QueuedHead by the code it comes from or goes to, field names from there)
 struct Struct_140198080_holder {
     unsigned char _pad_0[0x40];
-    Struct_140198080_current* unk40;    // 40
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    Struct_140198080_current* faceGenNiNode;    // 40
+    unsigned char faceGenGeomEntry[0x8];           // 48  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140198080_holder) == 0x50, "Struct_140198080_holder layout");
 }
@@ -344,16 +344,16 @@ void QueuedHead::Attach(TESObjectREFR* src /* src: GUESS (medium) */) {
     Struct_140198080_holder* holder /* src: GUESS (low) */ = (Struct_140198080_holder*)this;
     TagScope_140198080 tag(0x51);  // src: GUESS (low)
     TESActorBase* objectRef = (TESActorBase*)(*(char**)&src->data.objectReference);  // src: GUESS (medium)
-    TESNPC_AttachHead((TESNPC*)objectRef, src, &holder->unk40);
+    TESNPC_AttachHead((TESNPC*)objectRef, src, &holder->faceGenNiNode);
     NiAVObject* node3D = src->Get3D1(false);  // src: GUESS (medium)
-    BSShaderProperty_SetFadeNodeRecurse(holder->unk40, (BSFadeNode*)node3D);
-    Struct_140198080_current* current = holder->unk40;  // src: GUESS (low)
+    BSShaderProperty_SetFadeNodeRecurse(holder->faceGenNiNode, (BSFadeNode*)node3D);
+    Struct_140198080_current* current = holder->faceGenNiNode;  // src: GUESS (low)
     if (current) {
         unsigned outVal;  // src: GUESS (low)
         current->unk15C = *((Actor*)src)->GetActorHandle(&outVal);
     }
     unsigned char bit = objectRef->actorData.actorBaseFlags >> 5;  // src: GUESS (low)
     if ((bit & 1) == 0) {
-        Actor_CallCurrentProcess_96ba0(src, &holder->unk48);
+        Actor_CallCurrentProcess_96ba0(src, &holder->faceGenGeomEntry);
     }
 }

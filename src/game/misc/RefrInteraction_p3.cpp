@@ -2337,10 +2337,11 @@ static_assert(sizeof(Struct_14078c850_unk00) == 0x68, "Struct_14078c850_unk00 la
 }
 namespace {
 // Struct_14078c850_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of RefrInteraction at the same offsets
 struct Struct_14078c850_self {
     Struct_14078c850_unk00* unk00;  // 00
     unsigned char _pad_8[0x10];
-    char unk18;  // 18
+    char synced;  // 18
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_14078c850_self) == 0x20, "Struct_14078c850_self layout");
@@ -2488,7 +2489,7 @@ long long RefrInteraction::FinishLoadGame() {
     SKD_FN(14078c850);
     Struct_14078c850_self* self /* src: GUESS (medium) */ = (Struct_14078c850_self*)this;
     long long result = (*(long long (**)(void*))(self->unk00)->unk60)(self);  // src: GUESS (medium)
-    if (self->unk18)
+    if (self->synced)
         return (*(long long (**)(void*))(self->unk00)->unk40)(self);
     return result;
 }

@@ -46,11 +46,11 @@ static_assert(sizeof(Struct_140437ed0_entry) == 0x30, "Struct_140437ed0_entry la
 }
 
 namespace {
-// Struct_140437ed0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140437ed0_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSFaceGenMorphDataHead by the code it comes from or goes to, field names from there)
 struct Struct_140437ed0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x48];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char dynamicMorphs[0x8];  // 50  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140437ed0_self) == 0x58, "Struct_140437ed0_self layout");
 }
@@ -167,7 +167,7 @@ BSFaceGenMorphDataHead* BSFaceGenMorphDataHead::Construct(char* morphSrc /* src:
     _InterlockedIncrement((volatile long*)NiRefObject_ms_uiObjects);
     *(char**)&this->tri = morphSrc;
     self->unk00 = BSFaceGenMorphDataHead_vftable;
-    Struct_140437ed0_smallArr* smallArr = (Struct_140437ed0_smallArr*)&self->unk50;  // src: GUESS (medium) unmatched-index list
+    Struct_140437ed0_smallArr* smallArr = (Struct_140437ed0_smallArr*)&self->dynamicMorphs;  // src: GUESS (medium) unmatched-index list
     smallArr->unk00 = 0x80000000u;
     BSTArrayBase_ctor((char*)&smallArr->unk10);
     unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high) restored at end

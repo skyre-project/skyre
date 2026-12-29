@@ -64,11 +64,12 @@ static_assert(sizeof(Struct_140e0b3e0_stateObj) == 0x20, "Struct_140e0b3e0_state
 
 namespace {
 // Struct_140e0b3e0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxResource at the same offsets
 struct Struct_140e0b3e0_record {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* __vftable;                        // 00
+    int RefCount;                          // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* pLib;                        // 10
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
     unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
@@ -105,11 +106,11 @@ extern "C" void sub_140e0b3e0(Struct_140e05a40* self /* src: GUESS (medium) */, 
     record = (Struct_140e0b3e0_record*)(*(void* (**)(void*, unsigned int, unsigned int))(*(char**)(((Struct_140e0b3e0_unk38*)self->unk38)->unk38) + 0x50))(
         ((Struct_140e0b3e0_unk38*)self->unk38)->unk38, 0x98, 0);
     if (record) {
-        record->unk10 = 0;
-        record->unk00 = GFxResource_vftable;
-        record->unk08 = 1;
+        record->pLib = 0;
+        record->__vftable = GFxResource_vftable;
+        record->RefCount = 1;
         record->unk18 = 0x40000;
-        record->unk00 = DAT_141a3ce18;
+        record->__vftable = DAT_141a3ce18;
         GFxConstShapeWithStyles_ctor(&record->unk20);
     } else {
         record = 0;
@@ -123,7 +124,7 @@ extern "C" void sub_140e0b3e0(Struct_140e05a40* self /* src: GUESS (medium) */, 
     stateObj = (Struct_140e0b3e0_stateObj*)((Struct_140e0b3e0_x10*)(((Struct_140e0b3e0_unk18*)(((Struct_140e0b3e0_self*)self)->unk18))->unk10))->unk40;
     if (stateObj) {
         sub_140e77d60(dispatchArgs, stateObj->unk1C != 0 ? 0x10u : 0u, 0xFFFFFFFFu, 0xFFFFFFFFu);
-        (*(void (**)(void*, float, void*))((Struct_140e0b3e0_unk00*)record->unk00)->unk58)(record, stateObj->unk18, dispatchArgs);  // retail: movss xmm1,[rsi+0x18] (rsi = stateObj); v9 was never set
+        (*(void (**)(void*, float, void*))((Struct_140e0b3e0_unk00*)record->__vftable)->unk58)(record, stateObj->unk18, dispatchArgs);  // retail: movss xmm1,[rsi+0x18] (rsi = stateObj); v9 was never set
         if (dispatchArgs[2])
             RefCountImpl_Release(dispatchArgs[2]);
         dispatchArgs[0] = GFxState_vftable;

@@ -79,21 +79,22 @@ extern "C" void BSNavmeshBounds_dtor(void* a);  // 1411ebd60
 struct Opaque_1411ea4e0_subField30;
 namespace {
 // Struct_1411ea4e0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSNavmeshInfo at the same offsets
 struct Struct_1411ea4e0_rec {
     unsigned int unk00;                 // 00
     float unk04;                        // 04
     float unk08;                        // 08
     float unk0C;                        // 0C
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    unsigned short unk20;               // 20
-    unsigned short unk22;               // 22
-    float unk24;                        // 24
+    void* connectedDoors;                        // 10
+    void* adjacentMeshes;                        // 18
+    unsigned short connectedDoorCount;               // 20
+    unsigned short adjacentMeshCount;               // 22
+    float preferredPercent;                        // 24
     unsigned char _pad_28[0x8];
     void* bounds;                        // 30  // src: FO4_PDB (confidence: medium) (BSNavmeshInfo::pBounds)
-    void* unk38;                         // 38
+    void* cell;                         // 38
     unsigned short preferredStartIndex;  // 40  // src: FO4_PDB (confidence: medium) (BSNavmeshInfo::usPreferredStartIndex)
-    unsigned char unk42;                 // 42
+    unsigned char flags;                 // 42
     unsigned char _pad_43[0x5];
 };
 static_assert(sizeof(Struct_1411ea4e0_rec) == 0x48, "Struct_1411ea4e0_rec layout");
@@ -472,17 +473,17 @@ void BSNavmeshInfo::Write(void* writer /* src: GUESS (medium) */) {
     SKD_FN(1411ea4e0);
     Struct_1411ea4e0_rec* rec /* src: GUESS (medium) */ = (Struct_1411ea4e0_rec*)this;
     (*(void (**)(void*, unsigned int))(*(char**)writer + 0x58))(writer, rec->unk00);
-    (*(void (**)(void*, unsigned int))(*(char**)writer + 0x20))(writer, rec->unk42);
+    (*(void (**)(void*, unsigned int))(*(char**)writer + 0x20))(writer, rec->flags);
     (*(void (**)(void*, float))(*(char**)writer + 0x08))(writer, rec->unk04);
     (*(void (**)(void*, float))(*(char**)writer + 0x08))(writer, rec->unk08);
     (*(void (**)(void*, float))(*(char**)writer + 0x08))(writer, rec->unk0C);
-    (*(void (**)(void*, float))(*(char**)writer + 0x08))(writer, rec->unk24);
+    (*(void (**)(void*, float))(*(char**)writer + 0x08))(writer, rec->preferredPercent);
 
-    unsigned int totalIndices = rec->unk22;
+    unsigned int totalIndices = rec->adjacentMeshCount;
     IntScrapArray intArr(totalIndices);
 
     for (unsigned int i = 0; i < rec->preferredStartIndex; ++i) {
-        unsigned int* src = (unsigned int*)rec->unk18;
+        unsigned int* src = (unsigned int*)rec->adjacentMeshes;
         intArr.push_back(src[i]);
     }
 
@@ -506,12 +507,12 @@ void BSNavmeshInfo::Write(void* writer /* src: GUESS (medium) */) {
     intArr.base.size = resetSize;
 
     unsigned int j = rec->preferredStartIndex;
-    if (j < rec->unk22) {
+    if (j < rec->adjacentMeshCount) {
         do {
-            unsigned int* src = (unsigned int*)rec->unk18;
+            unsigned int* src = (unsigned int*)rec->adjacentMeshes;
             intArr.push_back(src[j]);
             ++j;
-        } while (j < rec->unk22);
+        } while (j < rec->adjacentMeshCount);
         resetSize = intArr.base.size;
     }
 
@@ -527,14 +528,14 @@ void BSNavmeshInfo::Write(void* writer /* src: GUESS (medium) */) {
         } while (rem);
     }
 
-    unsigned int ptrCount = rec->unk20;
+    unsigned int ptrCount = rec->connectedDoorCount;
     PtrScrapArray ptrArr(ptrCount, ptrCount);
 
     unsigned short k = 0;
-    if (rec->unk20 != 0) {
+    if (rec->connectedDoorCount != 0) {
         do {
             RefObj** dstBase = (RefObj**)ptrArr.alloc.data;
-            RefObj** srcBase = (RefObj**)rec->unk10;
+            RefObj** srcBase = (RefObj**)rec->connectedDoors;
             RefObj* srcObj = srcBase[k];
             RefObj* dstObj = dstBase[k];
             if (srcObj != dstObj) {
@@ -547,7 +548,7 @@ void BSNavmeshInfo::Write(void* writer /* src: GUESS (medium) */) {
                 }
             }
             ++k;
-        } while (k < rec->unk20);
+        } while (k < rec->connectedDoorCount);
         ptrCount = ptrArr.base.size;
     }
 
@@ -579,11 +580,11 @@ void BSNavmeshInfo::Write(void* writer /* src: GUESS (medium) */) {
         BSNavmeshBounds_Write(tmp.buf, writer);
     }
 
-    void* subField38 = rec->unk38;
+    void* subField38 = rec->cell;
     if (subField38) {
         unsigned int typeId = (*(unsigned int (**)(void*))(*(char**)subField38 + 0x08))(subField38);
         (*(void (**)(void*, unsigned int))(*(char**)writer + 0x20))(writer, typeId);
-        void* subField38_2 = rec->unk38;
+        void* subField38_2 = rec->cell;
         (*(void (**)(void*, void*))(*(char**)subField38_2 + 0x10))(subField38_2, writer);
     } else {
         (*(void (**)(void*, unsigned int))(*(char**)writer + 0x20))(writer, 0);

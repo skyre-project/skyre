@@ -4,13 +4,13 @@
 // sub_140e28d10: virtual (slot at 0x141a3e760): copy the four dwords at this+0x64 .. +0x70 to *out, return out.
 // Retail (leaf): mov eax,[rcx+0x64]; mov [rdx],eax; ... mov eax,[rcx+0x70]; mov [rdx+0xc],eax; mov rax,rdx; ret.
 namespace {
-// Struct_140e28d10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140e28d10_self: a record only this function uses, as far as it is known; src: SHAPE (used as GFxConstShapeWithStyles by the code it comes from or goes to, field names from there)
 struct Struct_140e28d10_self {
     unsigned char _pad_0[0x64];
-    unsigned int unk64;                 // 64
-    unsigned int unk68;                 // 68
-    unsigned int unk6C;                 // 6C
-    unsigned int unk70;                 // 70
+    unsigned int RectBound;                 // 64
+    unsigned int RectBound_Top;                 // 68
+    unsigned int RectBound_Right;                 // 6C
+    unsigned int RectBound_Bottom;                 // 70
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_140e28d10_self) == 0x78, "Struct_140e28d10_self layout");
@@ -22,9 +22,9 @@ static_assert(sizeof(Struct_140e28d10_self) == 0x78, "Struct_140e28d10_self layo
 unsigned* GFxConstShapeWithStyles::GetRectBoundsLocal(unsigned* out /* src: GUESS (high) */) {
     SKD_FN(140e28d10);
     Struct_140e28d10_self* self /* src: GUESS (medium) */ = (Struct_140e28d10_self*)this;
-    out[0] = self->unk64;
-    out[1] = self->unk68;
-    out[2] = self->unk6C;
-    out[3] = self->unk70;
+    out[0] = self->RectBound;
+    out[1] = self->RectBound_Top;
+    out[2] = self->RectBound_Right;
+    out[3] = self->RectBound_Bottom;
     return out;
 }

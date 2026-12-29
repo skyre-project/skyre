@@ -1225,6 +1225,7 @@ static_assert(sizeof(Struct_141238eb0_bytes) == 0x48, "Struct_141238eb0_bytes la
 }
 namespace {
 // Struct_141238eb0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSPathSmootherPOVSearch at the same offsets
 struct Struct_141238eb0_self {
     unsigned char _pad_0[0x1C0];
     int unk1C0;                         // 1C0
@@ -1233,7 +1234,7 @@ struct Struct_141238eb0_self {
     unsigned char _pad_1CC[0x114];
     void* startPov;  // 2E0  // src: FO4_PDB (confidence: medium) (BSPathSmootherPOVSearch::pStartPov)
     unsigned char _pad_2E8[0x8];
-    void* unk2F0;  // 2F0
+    void* tracker;  // 2F0
 };
 static_assert(sizeof(Struct_141238eb0_self) == 0x2F8, "Struct_141238eb0_self layout");
 }
@@ -1370,6 +1371,7 @@ static_assert(sizeof(Struct_14123a6f0_block) == 0x48, "Struct_14123a6f0_block la
 }
 namespace {
 // Struct_14123a6f0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSPathSmootherPOVSearch at the same offsets
 struct Struct_14123a6f0_owner {
     unsigned char _pad_0[0x1E0];
     int unk1E0;                         // 1E0
@@ -1377,7 +1379,7 @@ struct Struct_14123a6f0_owner {
     int unk1E8;                         // 1E8
     unsigned char _pad_1EC[0xFC];
     void* goalPov;                      // 2E8  // src: FO4_PDB (confidence: medium) (BSPathSmootherPOVSearch::pGoalPov)
-    void* unk2F0;                       // 2F0
+    void* tracker;                       // 2F0
 };
 static_assert(sizeof(Struct_14123a6f0_owner) == 0x2F8, "Struct_14123a6f0_owner layout");
 }
@@ -2561,7 +2563,7 @@ void* BSPathSmootherPOVSearch::AddStartPOV() {
     cur->unk0C = self->unk1C8;
     Struct_141238eb0_ret* ret = (Struct_141238eb0_ret*)self->startPov;  // src: GUESS (medium) (record stored at this+0x2e0)
     ret->unk10 = 0;
-    char* listener = (char*)self->unk2F0;  // src: GUESS (medium) (callback object at this+0x2f0)
+    char* listener = (char*)self->tracker;  // src: GUESS (medium) (callback object at this+0x2f0)
     if (listener)
         return (*(void* (**)(void*, void*))(*(char**)listener + 8))(listener, ((Struct_141238eb0_unk2E0*)self->startPov)->unk04);
     return ret;  // src: GUESS (low)
@@ -2709,7 +2711,7 @@ u64 BSPathSmootherPOVSearch::AddGoalPOV() {
     pending->unk08 = owner->unk1E4;
     pending->unk0C = owner->unk1E8;
     ((Struct_14123a6f0_unk2E8*)owner->goalPov)->unk10 = 0;
-    char* sink = (char*)owner->unk2F0;  // src: GUESS (medium)
+    char* sink = (char*)owner->tracker;  // src: GUESS (medium)
     if (sink)
         return (*(u64(**)(void*, char*))(*(char**)sink + 0x8))(sink, (char*)((Struct_14123a6f0_unk2E8*)owner->goalPov)->unk04);
     return (u64)owner->goalPov;

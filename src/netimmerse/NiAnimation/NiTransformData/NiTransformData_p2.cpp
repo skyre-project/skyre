@@ -134,15 +134,16 @@ struct Obj {
 struct Opaque_140f70e90_buf;
 namespace {
 // Struct_140f70e90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of NiTransformData at the same offsets
 struct Struct_140f70e90_self {
     unsigned char _pad_0[0x12];
-    unsigned short unk12;  // 12
+    unsigned short numPosKeys;  // 12
     unsigned char _pad_14[0x8];
-    int unk1C;  // 1C
+    int posType;  // 1C
     unsigned char _pad_20[0x5];
-    unsigned char unk25;  // 25
+    unsigned char posSize;  // 25
     unsigned char _pad_26[0xA];
-    void* unk30;  // 30
+    void* posKeys;  // 30
 };
 static_assert(sizeof(Struct_140f70e90_self) == 0x38, "Struct_140f70e90_self layout");
 }
@@ -401,15 +402,15 @@ void NiTransformData::SetPosAnim(void* buf__p, uint32_t len, int32_t idx) {
     Struct_140f70e90_self* self = (Struct_140f70e90_self*)this;
     Opaque_140f70e90_buf* buf = (Opaque_140f70e90_buf*)buf__p;
     if (buf && len) {
-        self->unk30 = buf;
-        self->unk12 = (uint16_t)len;
-        self->unk1C = idx;
-        self->unk25 = g_NiTransformData_SetPosAnim_data[idx];
+        self->posKeys = buf;
+        self->numPosKeys = (uint16_t)len;
+        self->posType = idx;
+        self->posSize = g_NiTransformData_SetPosAnim_data[idx];
     } else {
-        self->unk12 = 0;
-        self->unk30 = nullptr;
-        self->unk1C = 0;
-        self->unk25 = 0;
+        self->numPosKeys = 0;
+        self->posKeys = nullptr;
+        self->posType = 0;
+        self->posSize = 0;
     }
 }
 

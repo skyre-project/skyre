@@ -127,7 +127,7 @@ static_assert(sizeof(Struct_140fe7840_this) == 0x1C8, "Struct_140fe7840_this lay
 }
 
 namespace {
-// Struct_140fe5e90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140fe5e90_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSOcclusionBox by the code it comes from or goes to, field names from there)
 struct Struct_140fe5e90_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
@@ -143,11 +143,11 @@ struct Struct_140fe5e90_self {
     int unk48;                          // 48
     int unk4C;                          // 4C
     int unk50;                          // 50
-    unsigned char unk54[0xE0];          // 54  src: SHAPE (embedded object: address only)
+    unsigned char frustumPlanes[0xE0];          // 54  src: SHAPE (embedded object: address only)
     unsigned char _pad_134[0x64];
-    long long unk198;  // 198
+    long long boundShape;  // 198
     unsigned char _pad_1A0[0x44];
-    int unk1E4;  // 1E4
+    int hullLength;  // 1E4
 };
 static_assert(sizeof(Struct_140fe5e90_self) == 0x1E8, "Struct_140fe5e90_self layout");
 }
@@ -419,7 +419,7 @@ void* BSOcclusionBox::Construct_140fe5e90(int* posA /* src: GUESS (low) */, int*
     self->unk4C = posB[1];
     self->unk50 = posB[2];
     int outer = 2;  // src: GUESS (medium)
-    Struct_140fe5e90_entry* entry = (Struct_140fe5e90_entry*)&self->unk54;  // src: GUESS (medium)
+    Struct_140fe5e90_entry* entry = (Struct_140fe5e90_entry*)&self->frustumPlanes;  // src: GUESS (medium)
     do {
         --outer;
         char* q = (char*)entry;  // src: GUESS (low)
@@ -446,8 +446,8 @@ void* BSOcclusionBox::Construct_140fe5e90(int* posA /* src: GUESS (low) */, int*
     *(long long*)&((BSOcclusionBox*)self)->cachedVertices[6].z = 0;
     *(long long*)&((BSOcclusionBox*)self)->cachedVertices[7].y = 0;
     self->unk40 = 0;
-    self->unk198 = 0;
-    self->unk1E4 = 0;
+    self->boundShape = 0;
+    self->hullLength = 0;
     *(long long*)&((BSOcclusionBox*)self)->secondaryFacePlanes = -1;  // -1 marks the three slots as unset
     *(long long*)&((BSOcclusionBox*)self)->secondaryFacePlanes[2] = -1;
     *(long long*)&((BSOcclusionBox*)self)->secondaryFacePlanes[4] = -1;

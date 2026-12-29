@@ -4,14 +4,14 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140ad11d0_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140ad11d0_tls: the part of an object this function uses; src: SHAPE (a view, passed to methods of hkLifoAllocator, field names from there)
 struct Struct_140ad11d0_tls {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int slabSize;  // 10
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    void* unk28;                        // 28
+    void* cur;                        // 18
+    unsigned char end[0x8];           // 20  src: SHAPE (embedded object: address only)
+    void* firstNonLifoEnd;                        // 28
 };
 static_assert(sizeof(Struct_140ad11d0_tls) == 0x30, "Struct_140ad11d0_tls layout");
 }
@@ -83,13 +83,13 @@ extern "C" void sub_140ad11d0(Struct_140ad11d0_self* self) {
     if (count != 0) {
         Struct_140ad11d0_tls* tls = (Struct_140ad11d0_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int allocSize = (count * 8 + 0x7F) & ~0x7F;
-        uint64_t* cur = (uint64_t*)tls->unk18;
+        uint64_t* cur = (uint64_t*)tls->cur;
         uint64_t* next = (uint64_t*)((char*)cur + (intptr_t)allocSize);
-        if (allocSize > tls->unk10 || (uintptr_t)next > *(uintptr_t*)tls->unk20) {
+        if (allocSize > tls->slabSize || (uintptr_t)next > *(uintptr_t*)tls->end) {
             arr.data = (uint64_t*)hkLifoAllocator_allocateFromNewSlab(tls, allocSize);
             sz = arr.size;
         } else {
-            tls->unk18 = next;
+            tls->cur = next;
             sz = arr.size;
             arr.data = cur;
         }
@@ -173,12 +173,12 @@ extern "C" void sub_140ad11d0(Struct_140ad11d0_self* self) {
     int releaseBytes = (arr.initialCapacity * 8 + 0x7F) & ~0x7F;
     Struct_140ad11d0_tls* tls = (Struct_140ad11d0_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int alignedBytes = (releaseBytes + 0xF) & ~0xF;
-    if (releaseBytes > tls->unk10 ||
-        (char*)localMem + (intptr_t)alignedBytes != (char*)tls->unk18 ||
-        (uint64_t*)tls->unk28 == localMem) {
+    if (releaseBytes > tls->slabSize ||
+        (char*)localMem + (intptr_t)alignedBytes != (char*)tls->cur ||
+        (uint64_t*)tls->firstNonLifoEnd == localMem) {
         hkLifoAllocator_slowBlockFree(tls, localMem, alignedBytes);
     } else {
-        tls->unk18 = localMem;
+        tls->cur = localMem;
     }
 
     int capFlags = arr.capacityAndFlags;

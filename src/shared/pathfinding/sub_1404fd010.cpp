@@ -183,11 +183,11 @@ static_assert(sizeof(Struct_1404fd010_v121) == 0x48, "Struct_1404fd010_v121 layo
 }
 
 namespace {
-// Struct_1404fd010_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1404fd010_v13: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSPathingGoal, field names from there)
 struct Struct_1404fd010_v13 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x34];          // 10  src: SHAPE (embedded object: address only)
-    float unk44;                        // 44
+    unsigned char location[0x34];          // 10  src: SHAPE (embedded object: address only)
+    float goalRadius;                        // 44
 };
 static_assert(sizeof(Struct_1404fd010_v13) == 0x48, "Struct_1404fd010_v13 layout");
 }
@@ -460,7 +460,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
         Struct_1404fd010_v12* unk00 = (Struct_1404fd010_v12*)curObject->unk00;
         Struct_1404fd010_v13* pathRecord = (Struct_1404fd010_v13*)(unk148 ? (unk00->unk138 + 0x50ULL * startIndex) : (char*)&unk00->unk48);
         Struct_1404fd010_v121* copy = (Struct_1404fd010_v121*)pathRecord;
-        float* unk10 = (float*)&pathRecord->unk10;
+        float* unk10 = (float*)&pathRecord->location;
         float ptBase[3];
         ptBase[0] = unk10[0];
         ptBase[1] = unk10[1];
@@ -576,7 +576,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                         (*(void(__fastcall**)(char*, int))(*(char**)pathDataRef + 0x0))((char*)pathDataRef, 1);
                     candidateZ = candidatePos[2];
                 }
-                float unk44 = pathRecord->unk44;
+                float unk44 = pathRecord->goalRadius;
                 if (candidateZ < (heightDelta - unk44) || candidateZ > (unk44 + heightDelta)) {
                     actionIndex = savedAction + 1;
                     unk148 = saved;
@@ -767,7 +767,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                 endState->unk128 = ptCur[0];
                 endState->unk12C = ptCur[1];
                 endState->unk130 = ptCur[2];
-                float ang2 = BSPathingGoal_GetZAngle((float*)pathRecord, (float*)&pathRecord->unk10);
+                float ang2 = BSPathingGoal_GetZAngle((float*)pathRecord, (float*)&pathRecord->location);
                 Struct_1404fd010_v90* finishState = (Struct_1404fd010_v90*)curObject->unk00;
                 finishState->unk83 = (finishState->unk83 & 0xF7) | 4;
                 finishState->unk48 = ang2;

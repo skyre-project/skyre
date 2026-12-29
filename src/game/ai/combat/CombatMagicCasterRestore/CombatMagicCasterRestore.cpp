@@ -110,10 +110,10 @@ struct Struct_1408354c0_ptr2_2 {
 static_assert(sizeof(Struct_1408354c0_ptr2_2) == 0xC0, "Struct_1408354c0_ptr2_2 layout");
 }
 namespace {
-// Struct_1408354c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1408354c0_a1: a record only this function uses, as far as it is known; src: SHAPE (used as CombatMagicCasterRestore by the code it comes from or goes to, field names from there)
 struct Struct_1408354c0_a1 {
     unsigned char _pad_0[0x24];
-    float unk24;                        // 24
+    float totalMagnitude;                        // 24
     unsigned int unk28;                 // 28
 };
 static_assert(sizeof(Struct_1408354c0_a1) == 0x2C, "Struct_1408354c0_a1 layout");
@@ -434,13 +434,13 @@ void CombatMagicCasterRestore::CheckTotalMagnitude(CombatController* controller 
             float mult = CombatAIFormulas_CalcRestorePercentage(ptr1, av) + fCombatRestoreStopCastThreshold;
             char* avOwner = (char*)((Struct_1408354c0_ptr2_2*)ptr2)->unkB8;
             float cur = (*(float (**)(char*, unsigned int))(*(char**)avOwner + 0x18))(avOwner, self->unk28);
-            if (magnitude + self->unk24 > cur * mult) {
+            if (magnitude + self->totalMagnitude > cur * mult) {
                 float val = CombatAIFormulas_CalcRestoreRestrictTime(self->unk28);
                 EventPair pair;
                 pair.a = AITimer_fTimer;
                 pair.b = val;
                 BSTPointerHashMap_FindOrInsert(controller->blackboard, (CombatBlackboardKey*)MagicRestoreRestrictionTimerKey, &pair);
-                self->unk24 = 0.0f;
+                self->totalMagnitude = 0.0f;
             }
         }
     }

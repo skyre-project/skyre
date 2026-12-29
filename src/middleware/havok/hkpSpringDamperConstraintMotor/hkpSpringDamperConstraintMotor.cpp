@@ -5,6 +5,7 @@
 #include <intrin.h>
 namespace {
 // Struct_140b79f80_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkpSpringDamperConstraintMotor at the same offsets
 struct Struct_140b79f80_p {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
@@ -13,7 +14,7 @@ struct Struct_140b79f80_p {
     unsigned char _pad_11[0x7];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x8];
-    unsigned int unk24;  // 24
+    unsigned int springDamping;  // 24
 };
 static_assert(sizeof(Struct_140b79f80_p) == 0x28, "Struct_140b79f80_p layout");
 }

@@ -22,10 +22,10 @@ extern "C" unsigned int LoadGameSizeFromFile(void* a, void* b, int c);
 extern "C" unsigned int BGSNumericIDIndex_func(void* p);
 extern "C" char* DAT_143223e18;
 namespace {
-// Struct_140637460_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140637460_a1: a record only this function uses, as far as it is known; src: SHAPE (used as BGSLoadFormData by the code it comes from or goes to, field names from there)
 struct Struct_140637460_a1 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int dataSize;  // 04
 };
 static_assert(sizeof(Struct_140637460_a1) == 0x8, "Struct_140637460_a1 layout");
 }
@@ -69,7 +69,7 @@ unsigned int BGSLoadFormData::LoadHeader(NiBinaryStream* src /* src: GUESS (low)
 void BGSLoadFormData::SkipData(NiFile* file, uint32_t bytesRead /* src: GUESS (medium) */) {
     SKD_FN(140637460);
     const Struct_140637460_a1* a1 = (const Struct_140637460_a1*)this;
-    uint32_t diff = (const uint32_t)a1->unk04 - bytesRead;
+    uint32_t diff = (const uint32_t)a1->dataSize - bytesRead;
     if (diff) {
         file->seek_6(diff, kInt32_1);
     }

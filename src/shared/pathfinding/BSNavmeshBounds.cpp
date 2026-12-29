@@ -61,6 +61,7 @@ __forceinline ScrapHeap* get_scrap_heap() {
 }
 namespace {
 // Struct_1411ec200_bounds: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSNavmeshBounds at the same offsets
 struct Struct_1411ec200_bounds {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
@@ -70,8 +71,8 @@ struct Struct_1411ec200_bounds {
     unsigned int unk14;                 // 14
     unsigned long long triangles;       // 18  // src: FO4_PDB (confidence: medium) (BSNavmeshBounds::pTriangles)
     unsigned long long vertices;        // 20  // src: FO4_PDB (confidence: medium) (BSNavmeshBounds::pVertices)
-    unsigned short unk28;               // 28
-    unsigned short unk2A;               // 2A
+    unsigned short numTriangles;               // 28
+    unsigned short numVertices;               // 2A
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1411ec200_bounds) == 0x30, "Struct_1411ec200_bounds layout");
@@ -258,7 +259,7 @@ void BSNavmeshBounds::Clear() {
     }
     u64 block20 = bounds->vertices;  // src: GUESS (low)
     bounds->triangles = 0;
-    bounds->unk28 = 0;
+    bounds->numTriangles = 0;
     if (block20) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -268,7 +269,7 @@ void BSNavmeshBounds::Clear() {
         heap->Deallocate(block20);
     }
     bounds->vertices = 0;
-    bounds->unk2A = 0;
+    bounds->numVertices = 0;
 }
 
 // sub_1411ec460  name: BSNavmeshBounds::DistanceFromPointToBounds  // src: LE_MAP (?DistanceFromPointToBounds@BSNavmeshBounds@@QBE?AVNiPoint3@@ABV2@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

@@ -80,10 +80,11 @@ static_assert(sizeof(Struct_140fcc8a0_start) == 0x30, "Struct_140fcc8a0_start la
 // sub_140fcc8a0: scan 16-byte-stride records from a3 for key a2 (float bits at +0x2c); returns match or 0
 namespace {
 // Struct_140fcc8a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSCurrent::ActionArray at the same offsets
 struct Struct_140fcc8a0_self {
-    unsigned long long unk00;  // 00
+    unsigned long long buffer;  // 00
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int effectiveSize;  // 0C
 };
 static_assert(sizeof(Struct_140fcc8a0_self) == 0x10, "Struct_140fcc8a0_self layout");
 }
@@ -227,13 +228,13 @@ int KindOf_140fcc8a0(unsigned __int64 entry) {
 namespace {
 // First_140fcc8a0: the entry a search starts at: start, or the first entry without one; 0 when the list is empty
 unsigned __int64 First_140fcc8a0(const Struct_140fcc8a0_self* self, unsigned __int64 start) {
-    return self->unk0C ? (start ? start : self->unk00) : 0;
+    return self->effectiveSize ? (start ? start : self->buffer) : 0;
 }
 
 // Next_140fcc8a0: the entry after entry, or 0 when entry is the last one; the stride comes from a per-kind table
 unsigned __int64 Next_140fcc8a0(const Struct_140fcc8a0_self* self, unsigned __int64 entry) {
     unsigned __int64 next = entry + 0x10ULL * ((unsigned int*)BSCurrent_Action_Size)[KindOf_140fcc8a0(entry)];  // src: GUESS (medium)
-    return next < self->unk00 + 0x10ULL * self->unk0C ? next : 0;
+    return next < self->buffer + 0x10ULL * self->effectiveSize ? next : 0;
 }
 }
 

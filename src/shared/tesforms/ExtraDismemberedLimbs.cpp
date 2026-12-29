@@ -143,10 +143,10 @@ struct Struct_140180880_entry {
 static_assert(sizeof(Struct_140180880_entry) == 0x20, "Struct_140180880_entry layout");
 }
 namespace {
-// Struct_140180880_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140180880_self: a record only this function uses, as far as it is known; src: SHAPE (used as ExtraDismemberedLimbs by the code it comes from or goes to, field names from there)
 struct Struct_140180880_self {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* dismemberedLimbs;  // 20
     unsigned char _pad_28[0x8];
     unsigned int unk30;  // 30
     unsigned char _pad_34[0x4];
@@ -219,7 +219,7 @@ void ExtraDismemberedLimbs::RemoveLimb(unsigned aeLimb /* name src: FO4_PDB */, 
     SKD_FN(140180880);
     Struct_140180880_self* self = (Struct_140180880_self*)this;
     for (unsigned index = 0; index < self->unk30; index++) {  // src: GUESS (high)
-        Struct_140180880_entry* entry = (Struct_140180880_entry*)((char**)self->unk20)[(unsigned long long)index];  // src: GUESS (medium)
+        Struct_140180880_entry* entry = (Struct_140180880_entry*)((char**)self->dismemberedLimbs)[(unsigned long long)index];  // src: GUESS (medium)
         if (entry != 0 && entry->unk18 == aeLimb) entry->unk1B = abRemoved;
     }
 }

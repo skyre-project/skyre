@@ -265,12 +265,13 @@ static_assert(sizeof(Struct_140624ec0_pendingObj) == 0xBB8, "Struct_140624ec0_pe
 }
 namespace {
 // Struct_140624ec0_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSSaveLoadManager at the same offsets
 struct Struct_140624ec0_mgr {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x240];         // 18
-    void* unk258;                       // 258
+    void* saveLoadFile;                       // 258
     unsigned char _pad_260[0x1];
-    char unk261;  // 261
+    char sysUtilLoadDataComplete;  // 261
     unsigned char _pad_262[0x6];
 };
 static_assert(sizeof(Struct_140624ec0_mgr) == 0x268, "Struct_140624ec0_mgr layout");
@@ -727,10 +728,10 @@ bool BGSSaveLoadManager::TestSize() {
 char BGSSaveLoadManager::FinalizePendingSave() {
     SKD_FN(140624ec0);
     Struct_140624ec0_mgr* mgr /* src: GUESS (medium) */ = (Struct_140624ec0_mgr*)this;
-    if (mgr->unk261 != 1)
+    if (mgr->sysUtilLoadDataComplete != 1)
         return 0;
-    Struct_140624ec0_pendingObj* pendingObj = (Struct_140624ec0_pendingObj*)mgr->unk258;  // src: GUESS (low) object released below
-    mgr->unk261 = 0;
+    Struct_140624ec0_pendingObj* pendingObj = (Struct_140624ec0_pendingObj*)mgr->saveLoadFile;  // src: GUESS (low) object released below
+    mgr->sysUtilLoadDataComplete = 0;
     char* nameStr = str_Empty_19;  // src: GUESS (low) default name string
     unsigned short prio = 2;  // src: GUESS (low) priority passed to sub_14062f290
     char* nameOverride = pendingObj->unkBB0;  // src: GUESS (low)
@@ -746,10 +747,10 @@ char BGSSaveLoadManager::FinalizePendingSave() {
     BSSaveDataRequest_SetField8(nameBuilder, 0);
     BSWin32SaveDataSystemUtility* sysUtil = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium) same singleton, second use
     ((void (*)(void*, char*, char*))(*(BSWin32SaveDataSystemUtility_vtbl**)(sysUtil))->vf17)(sysUtil, pathBuf, nameBuilder);
-    char* releasing = (char*)mgr->unk258;  // src: GUESS (low) same object as pendingObj
+    char* releasing = (char*)mgr->saveLoadFile;  // src: GUESS (low) same object as pendingObj
     if (releasing)
         ((PolymorphicObject*)releasing)->DeletingDtor(1);
-    mgr->unk258 = 0;
+    mgr->saveLoadFile = 0;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_CleanCompactingStore(&MemoryManager_Instance_cbuffer, 0);

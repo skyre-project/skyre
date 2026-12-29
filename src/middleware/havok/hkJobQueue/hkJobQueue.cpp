@@ -38,14 +38,15 @@ static_assert(sizeof(Struct_140bf9120_base) == 0x48, "Struct_140bf9120_base layo
 struct Opaque_140bf9120_toFree;
 namespace {
 // Struct_140bf9120_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkJobQueue at the same offsets
 struct Struct_140bf9120_self {
     unsigned char _pad_0[0x44];
-    int unk44;                          // 44
-    int unk48;                          // 48
-    int unk4C;                          // 4C
+    int cpuCacheQueuesBegin;                          // 44
+    int cpuCustomQueuesBegin;                          // 48
+    int cpuTypesQueuesBegin;                          // 4C
     unsigned char _pad_50[0x9];
     unsigned char unk59[0xB];           // 59
-    int unk64;                          // 64
+    int numCustomJobs;                          // 64
 };
 static_assert(sizeof(Struct_140bf9120_self) == 0x68, "Struct_140bf9120_self layout");
 }
@@ -106,12 +107,12 @@ void hkJobQueue::setQueueCapacityForJobType(int idx, int newCap) {
 
     Struct_140bf9120_base* base = (Struct_140bf9120_base*)((char* (*)(void*, void*))hkJobQueue_lockQueue)(self, scratch);
 
-    int targetIdx = self->unk4C + idx;
+    int targetIdx = self->cpuTypesQueuesBegin + idx;
     RingBuf* rings = (RingBuf*)&base->unk40;
     hkQueue_hkJobQueue_JobQueueEntry_setCapacity(&rings[targetIdx], newCap);
 
     int i = 0;
-    if (self->unk64 > 0) {
+    if (self->numCustomJobs > 0) {
         unsigned char* pSlot = (unsigned char*)&self->unk59;
         do {
             RingBuf* rb = &rings[*pSlot];
@@ -160,10 +161,10 @@ void hkJobQueue::setQueueCapacityForJobType(int idx, int newCap) {
             }
             ++i;
             pSlot += 8;
-        } while (i < self->unk64);
+        } while (i < self->numCustomJobs);
     }
 
-    for (int j = self->unk44; j < self->unk48; ++j) {
+    for (int j = self->cpuCacheQueuesBegin; j < self->cpuCustomQueuesBegin; ++j) {
         hkQueue_hkJobQueue_JobQueueEntry_setCapacity(&rings[j], newCap);
     }
 

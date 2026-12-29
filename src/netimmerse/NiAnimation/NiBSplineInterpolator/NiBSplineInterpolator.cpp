@@ -82,11 +82,11 @@ struct RefObj {
 };
 }
 namespace {
-// Struct_140f97a40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140f97a40_self: a record only this function uses, as far as it is known; src: SHAPE (used as NiBSplineInterpolator by the code it comes from or goes to, field names from there)
 struct Struct_140f97a40_self {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;                 // 18
-    float unk1C;                        // 1C
+    unsigned int startTime;                 // 18
+    float endTime;                        // 1C
 };
 static_assert(sizeof(Struct_140f97a40_self) == 0x20, "Struct_140f97a40_self layout");
 }
@@ -299,8 +299,8 @@ void NiBSplineInterpolator::GetActiveTimeRange_140f97a40(float* outMin, float* o
         *outMin = 0.0f;
         *outMax = 0.0f;
     } else {
-        *(uint32_t*)outMin = self->unk18;
-        *outMax = self->unk1C;
+        *(uint32_t*)outMin = self->startTime;
+        *outMax = self->endTime;
     }
 }
 

@@ -46,11 +46,11 @@ struct TESTopicInfo;
 extern "C" TESTopicInfo* BGSTopicSubtypeUnion_GetTopicInfo(void*, TESObjectREFR*, TESObjectREFR*, void*);  // 1403ae570
 // sub_1404a2590: qword-0 equality check, then recurse via sub_1403ae800 on +0x10 sub-objects; returns 1 on mismatch/nonzero.
 namespace {
-// Struct_1404a2590_lhs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1404a2590_lhs: a record only this function uses, as far as it is known; src: SHAPE (used as PackageEventAction by the code it comes from or goes to, field names from there)
 struct Struct_1404a2590_lhs {
-    long long unk00;  // 00
+    long long idle;  // 00
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char topic[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1404a2590_lhs) == 0x18, "Struct_1404a2590_lhs layout");
 }
@@ -172,9 +172,9 @@ char PackageEventAction::Compare(void* rhs__p) {
     SKD_FN(1404a2590);
     Struct_1404a2590_lhs* lhs /* src: GUESS (low) */ = (Struct_1404a2590_lhs*)this;
     Struct_1404a2590_rhs* rhs /* src: GUESS (low) */ = (Struct_1404a2590_rhs*)rhs__p;
-    if (lhs->unk00 != rhs->unk00)
+    if (lhs->idle != rhs->unk00)
         return 1;
-    char result = BGSTopicOrSubtype_differs(&lhs->unk10, &rhs->unk10);  // src: GUESS (low)
+    char result = BGSTopicOrSubtype_differs(&lhs->topic, &rhs->unk10);  // src: GUESS (low)
     if (result)
         return 1;
     return result;

@@ -35,17 +35,18 @@ struct BGSSaveGameBuffer;
 struct TESForm;
 namespace {
 // Struct_1405ed180_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of DialogueResponse at the same offsets
 struct Struct_1405ed180_self {
-    void* unk00;  // 00
+    void* text;  // 00
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x4];           // 10
+    unsigned char animFaceArchType[0x4];           // 10
     unsigned char unk14[0x4];           // 14
-    void* unk18;                        // 18
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
-    unsigned char unk38[0x1];           // 38
-    unsigned char unk39[0x1];           // 39 only its address is used: extent unknown
+    void* voice;                        // 18
+    unsigned long long speakerIdle;           // 20
+    unsigned long long listenIdle;           // 28
+    unsigned long long voiceSound;           // 30
+    unsigned char useEmotion[0x1];           // 38
+    unsigned char soundLip[0x1];           // 39 only its address is used: extent unknown
 };
 static_assert(sizeof(Struct_1405ed180_self) == 0x40, "Struct_1405ed180_self layout");
 }
@@ -68,17 +69,18 @@ static_assert(sizeof(Struct_1405ed270_obj_2) == 0x40, "Struct_1405ed270_obj_2 la
 }
 namespace {
 // Struct_1405ed270_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of DialogueResponse at the same offsets
 struct Struct_1405ed270_obj {
-    void* unk00;                        // 00
+    void* text;                        // 00
     unsigned short unk08;               // 08
     unsigned short unk0A;               // 0A
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x4];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char animFaceArchType[0x4];           // 10  src: SHAPE (embedded object: address only)
     unsigned char unk14[0x4];           // 14  src: SHAPE (embedded object: address only)
     unsigned long long unk18;           // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* speakerIdle;                        // 20
+    void* listenIdle;                        // 28
+    void* voiceSound;                        // 30
     unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1405ed270_obj) == 0x40, "Struct_1405ed270_obj layout");
@@ -156,22 +158,22 @@ long long DialogueResponse::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (mediu
     SKD_FN(1405ed180);
     Struct_1405ed180_self* self /* src: GUESS (medium) */ = (Struct_1405ed180_self*)this;
     // first field is a string pointer; fall back to the global default when it is null
-    const char* name = (const char*)self->unk00;  // src: GUESS (medium)
+    const char* name = (const char*)self->text;  // src: GUESS (medium)
     const char* nameOrDefault = name ? name : (const char*)str_Empty_19;  // src: GUESS (medium)
     BGSSaveGameBuffer_SaveString(buf, nameOrDefault, 0);
     // second string at 0x18 is written as-is
-    BGSSaveGameBuffer_SaveString(buf, (const char*)self->unk18, 0);
+    BGSSaveGameBuffer_SaveString(buf, (const char*)self->voice, 0);
     // 32-bit values at 0x10 and 0x14
-    BGSSaveGameBuffer_SaveDataEndian(buf, &self->unk10, 4, 4, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &self->animFaceArchType, 4, 4, 0);
     BGSSaveGameBuffer_SaveDataEndian(buf, &self->unk14, 4, 4, 0);
     // single byte flag at 0x38
-    BGSSaveGameBuffer_SaveDataEndian(buf, &self->unk38, 1, 1, 0);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &self->useEmotion, 1, 1, 0);
     // three 64-bit values at 0x20, 0x28, 0x30
-    ((FnU64)BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, self->unk20, 0);
-    ((FnU64)BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, self->unk28, 0);
-    ((FnU64)BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, self->unk30, 0);
+    ((FnU64)BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, self->speakerIdle, 0);
+    ((FnU64)BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, self->listenIdle, 0);
+    ((FnU64)BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, self->voiceSound, 0);
     // trailing byte at 0x39 is the return value of the write
-    return ((FnBytesR)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &self->unk39, 1, 1, 0);
+    return ((FnBytesR)BGSSaveGameBuffer_SaveDataEndian)((char*)buf, &self->soundLip, 1, 1, 0);
 }
 
 // sub_1405ed270  name: DialogueResponse::LoadGame  // src: FO4_PDB (?LoadGame@DialogueResponse@@QEAAXPEAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.8, gap 11.8)
@@ -185,7 +187,7 @@ void DialogueResponse::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
 
     size_t textLen = strlen(text);  // src: GUESS (medium)
     uint32_t reqSize = (uint32_t)textLen + 1;  // src: GUESS (medium) includes terminator
-    char* oldData = (char*)obj->unk00;  // src: GUESS (medium)
+    char* oldData = (char*)obj->text;  // src: GUESS (medium)
     uint32_t cap = obj->unk0A;  // src: GUESS (medium)
     char* curData = oldData;  // src: GUESS (medium)
     char* newData = oldData;  // src: GUESS (medium)
@@ -196,14 +198,14 @@ void DialogueResponse::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Struct_141619d30* alloc = (Struct_141619d30*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, reqSize, 0, false);  // src: GUESS (medium)
-        obj->unk00 = alloc;
+        obj->text = alloc;
         uint32_t newCap32 = alloc ? reqSize : 0;  // src: GUESS (medium)
         uint16_t newCap16 = (newCap32 <= 0xFFFF) ? (uint16_t)newCap32 : 0xFFFF;  // src: GUESS (medium)
         obj->unk0A = newCap16;
         cap = newCap16;
         if (newCap16 < reqSize)
             reqSize = newCap16;
-        curData = (char*)obj->unk00;
+        curData = (char*)obj->text;
         newData = curData;
     }
 
@@ -224,11 +226,11 @@ void DialogueResponse::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
                     _invalid_parameter_noinfo();
                 }
             }
-            ((char*)obj->unk00)[copyLen] = 0;
+            ((char*)obj->text)[copyLen] = 0;
             if (copyLen <= 0xFFFF)
                 maxLen = copyLen;
             obj->unk08 = maxLen;
-            newData = (char*)obj->unk00;
+            newData = (char*)obj->text;
         } else {
             obj->unk08 = 0;
         }
@@ -241,7 +243,7 @@ void DialogueResponse::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
     // second text read: the fixed string at +0x18
     stream->ReadString(text);
     BSFixedString_write(&obj->unk18, text);
-    stream->LoadDataEndian(&obj->unk10, 4);
+    stream->LoadDataEndian(&obj->animFaceArchType, 4);
     stream->LoadDataEndian(&obj->unk14, 4);
     stream->LoadDataEndian(&obj->unk38, 1);
 
@@ -249,17 +251,17 @@ void DialogueResponse::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
     int formId = 0;  // src: GUESS (medium)
     stream->ReadTag3(&formId);
     TESForm* firstForm = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
-    obj->unk20 = RTDynamicCast_a97da(firstForm, 0, desc_1420db9f8, desc_1420dfd60, 0);
+    obj->speakerIdle = RTDynamicCast_a97da(firstForm, 0, desc_1420db9f8, desc_1420dfd60, 0);
 
     formId = 0;
     stream->ReadTag3(&formId);
     TESForm* secondForm = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
-    obj->unk28 = RTDynamicCast_a97da(secondForm, 0, desc_1420db9f8, desc_1420dfd60, 0);
+    obj->listenIdle = RTDynamicCast_a97da(secondForm, 0, desc_1420db9f8, desc_1420dfd60, 0);
 
     formId = 0;
     stream->ReadTag3(&formId);
     TESForm* thirdForm = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium)
-    obj->unk30 = RTDynamicCast_a97da(thirdForm, 0, desc_1420db9f8, desc_1420e7c70, 0);
+    obj->voiceSound = RTDynamicCast_a97da(thirdForm, 0, desc_1420db9f8, desc_1420e7c70, 0);
 
     stream->LoadDataEndian(((Struct_1405ed270_obj_2*)obj)->unk39, 1);
 }

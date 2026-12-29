@@ -188,12 +188,12 @@ struct Struct_140669920_y {
 static_assert(sizeof(Struct_140669920_y) == 0x30, "Struct_140669920_y layout");
 }
 namespace {
-// Struct_140669920_body: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140669920_body: the part of an object this function uses; src: SHAPE (a view, passed to methods of bhkCharacterController, field names from there)
 struct Struct_140669920_body {
     unsigned char _pad_0[0x218];
-    unsigned int unk218;  // 218
+    unsigned int flags;  // 218
     unsigned char _pad_21C[0x24];
-    unsigned int unk240;  // 240
+    unsigned int fallStartHeight;  // 240
 };
 static_assert(sizeof(Struct_140669920_body) == 0x244, "Struct_140669920_body layout");
 }
@@ -1374,8 +1374,8 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             v[3] = 0.0f;
             ((void (*)(char*, float*, bool, int))(*(const bhkCharacterController_vtbl**)((char*)body))->SetPositionImpl)((char*)body, v, true, 0);  //  class: GUESS (confidence: medium) (read, not recorded)
             ((void (*)(char*, char*))VF((char*)body, SlotOf(bhkCharacterController, SetLinearVelocityImpl)))((char*)body, kVec4_Zero_copy2);  // class: GUESS (confidence: medium) (read, not recorded)
-            body->unk240 = 0;
-            body->unk218 &= 0xffffff7f;
+            body->fallStartHeight = 0;
+            body->flags &= 0xffffff7f;
         }
         HRelease((char*)ref);
         break;

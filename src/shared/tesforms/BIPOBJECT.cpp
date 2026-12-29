@@ -48,17 +48,18 @@ static_assert(sizeof(Struct_1402178d0_deque) == 0x38, "Struct_1402178d0_deque la
 }
 namespace {
 // Struct_1402178d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BIPOBJECT at the same offsets
 struct Struct_1402178d0_self {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    void* unk20;                        // 20
-    unsigned char unk28[0x38];          // 28
-    void* unk60;                        // 60
-    unsigned char unk68;                // 68
+    unsigned long long item;           // 00
+    unsigned long long addon;           // 08
+    unsigned long long part;           // 10
+    unsigned long long skinTexture;           // 18
+    void* partClone;                        // 20
+    unsigned char handleList[0x38];          // 28
+    void* weaponManager;                        // 60
+    unsigned char skinned;                // 68
     unsigned char _pad_69[0x7];
-    void* unk70;  // 70
+    void* partHandle;  // 70
 };
 static_assert(sizeof(Struct_1402178d0_self) == 0x78, "Struct_1402178d0_self layout");
 }
@@ -131,34 +132,34 @@ extern "C" void** BlockPool_AllocateSlot(Struct_14021fd70*);
 void BIPOBJECT::Clear() {
     SKD_FN(1402178d0);
     Struct_1402178d0_self* self /* src: GUESS (high) */ = (Struct_1402178d0_self*)this;
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk18 = 0;
+    self->item = 0;
+    self->addon = 0;
+    self->part = 0;
+    self->skinTexture = 0;
 
     // +0x20: refcounted object, released via vfunc +8 when the count hits zero
-    Struct_1402178d0_refAt20* refAt20 = (Struct_1402178d0_refAt20*)self->unk20;  // src: GUESS (medium)
+    Struct_1402178d0_refAt20* refAt20 = (Struct_1402178d0_refAt20*)self->partClone;  // src: GUESS (medium)
     if (refAt20) {
-        self->unk20 = 0;
+        self->partClone = 0;
         if (_InterlockedExchangeAdd((volatile long*)&refAt20->unk08, -1) == 1)
             ((NiRefObject*)refAt20)->DeleteThis();
     }
     // +0x60: refcounted object, released via vfunc +0 with flag 1 when the count hits zero
-    Struct_1402178d0_refAt60* refAt60 = (Struct_1402178d0_refAt60*)self->unk60;  // src: GUESS (medium)
+    Struct_1402178d0_refAt60* refAt60 = (Struct_1402178d0_refAt60*)self->weaponManager;  // src: GUESS (medium)
     if (refAt60) {
-        self->unk60 = 0;
+        self->weaponManager = 0;
         if (_InterlockedExchangeAdd((volatile long*)&refAt60->unk08, -1) == 1)
             ((PolymorphicObject*)refAt60)->DeletingDtor(1);
     }
-    self->unk68 = 0;
-    Struct_140152b50* pooledNodeAt70 = (Struct_140152b50*)self->unk70;  // src: GUESS (medium)
+    self->skinned = 0;
+    Struct_140152b50* pooledNodeAt70 = (Struct_140152b50*)self->partHandle;  // src: GUESS (medium)
     if (pooledNodeAt70) {
-        self->unk70 = 0;
+        self->partHandle = 0;
         BSModelDB_ReleaseEntry(pooledNodeAt70);
     }
 
     // embedded chunked deque at +0x28
-    Struct_14021eab0* deque = (Struct_14021eab0*)&self->unk28;  // src: GUESS (medium)
+    Struct_14021eab0* deque = (Struct_14021eab0*)&self->handleList;  // src: GUESS (medium)
     Struct_140218000* cursor;  // src: GUESS (low)
     if (deque->unk30 != 0) {
         do {

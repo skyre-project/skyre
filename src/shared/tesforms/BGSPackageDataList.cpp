@@ -165,20 +165,22 @@ extern "C" void crt_Init_thread_header(int* guard);
 extern "C" void AtExit_CreatorRegistry();
 namespace {
 // Struct_14044b9e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSPackageDataList at the same offsets
 struct Struct_14044b9e0_self {
-    void* unk00;  // 00
+    void* data;  // 00
     unsigned char _pad_8[0x8];
-    unsigned short unk10;  // 10
+    unsigned short dataSize;  // 10
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_14044b9e0_self) == 0x18, "Struct_14044b9e0_self layout");
 }
 namespace {
 // Struct_14044be80_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSPackageDataList at the same offsets
 struct Struct_14044be80_table {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    unsigned short unk10;               // 10
+    long long data;                    // 00
+    long long uids;                    // 08
+    unsigned short dataSize;               // 10
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_14044be80_table) == 0x18, "Struct_14044be80_table layout");
@@ -207,11 +209,11 @@ static __forceinline void MMFree(void* buffer /* src: GUESS (medium) */) {
 }
 }
 namespace {
-// Struct_14044c3e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14044c3e0_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSPackageDataList by the code it comes from or goes to, field names from there)
 struct Struct_14044c3e0_self {
-    void* unk00;  // 00
+    void* data;  // 00
     unsigned char _pad_8[0x8];
-    unsigned short unk10;  // 10
+    unsigned short dataSize;  // 10
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_14044c3e0_self) == 0x18, "Struct_14044c3e0_self layout");
@@ -269,21 +271,23 @@ struct KeyedArray {
 }
 namespace {
 // Struct_14044c930_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSPackageDataList at the same offsets
 struct Struct_14044c930_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned short unk10;               // 10
-    unsigned char unk12;                // 12
+    void* uids;                        // 08
+    unsigned short dataSize;               // 10
+    unsigned char nextUID;                // 12
     unsigned char _pad_13[0x5];
 };
 static_assert(sizeof(Struct_14044c930_self) == 0x18, "Struct_14044c930_self layout");
 }
 namespace {
 // Struct_14044c460_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSPackageDataList at the same offsets
 struct Struct_14044c460_self {
-    void* unk00;  // 00
+    void* data;  // 00
     unsigned char _pad_8[0x8];
-    unsigned short unk10;  // 10
+    unsigned short dataSize;  // 10
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_14044c460_self) == 0x18, "Struct_14044c460_self layout");
@@ -410,11 +414,11 @@ __int64 BGSPackageDataList::InitItems(TESPackage* apOwner /* name src: FO4_PDB *
     Struct_14044b9e0_self* self = (Struct_14044b9e0_self*)this;
     __int64 count /* src: GUESS (medium) */;  // holds the 16-bit element count at self+0x10
     unsigned index /* src: GUESS (high) */ = 0;
-    if (self->unk10) {
+    if (self->dataSize) {
         do {
-            IPackageData* element /* src: GUESS (medium) */ = (IPackageData*)*ARRAY_ELEMENT(void*, self->unk00, index);
+            IPackageData* element /* src: GUESS (medium) */ = (IPackageData*)*ARRAY_ELEMENT(void*, self->data, index);
             ((void (*)(void*, void*))(*(const IPackageData_vtbl**)element)->InitPackage)(element, apOwner);
-            count = self->unk10;
+            count = self->dataSize;
             index = index + 1;
         } while (index < (unsigned)count);
     }
@@ -426,23 +430,23 @@ __int64 BGSPackageDataList::InitItems(TESPackage* apOwner /* name src: FO4_PDB *
 unsigned char BGSPackageDataList::SetByUID(char key /* src: GUESS (medium) */, long long value /* src: GUESS (medium) */) {
     SKD_FN(14044be80);
     Struct_14044be80_table* table /* src: GUESS (medium) */ = (Struct_14044be80_table*)this;
-    unsigned short count = table->unk10;  // src: GUESS (medium)
+    unsigned short count = table->dataSize;  // src: GUESS (medium)
     unsigned char found = 0;  // src: GUESS (high)
     unsigned long long index = 0;  // src: GUESS (high)
     if (count) {
         do {
-            if (*(unsigned char*)(index + table->unk08) == (unsigned char)key) {
-                long long slotBase = table->unk00;  // src: GUESS (medium)
+            if (*(unsigned char*)(index + table->uids) == (unsigned char)key) {
+                long long slotBase = table->data;  // src: GUESS (medium)
                 unsigned long long byteOffset = 8 * index;  // src: GUESS (medium)
-                void** oldEntry = *(void***)(8 * index + table->unk00);  // src: GUESS (medium)
+                void** oldEntry = *(void***)(8 * index + table->data);  // src: GUESS (medium)
                 if (oldEntry) {
                     ((PolymorphicObject*)oldEntry)->DeletingDtor(1);
-                    slotBase = table->unk00;
+                    slotBase = table->data;
                 }
                 *(long long*)(byteOffset + slotBase) = value;
                 found = 1;
-                index = table->unk10;
-                count = table->unk10;
+                index = table->dataSize;
+                count = table->dataSize;
             }
             index = (unsigned int)(index + 1);
         } while ((unsigned int)index < count);
@@ -551,8 +555,8 @@ void BGSPackageDataList::DeleteData() {
 void BGSPackageDataList::RemapInterruptData(unsigned key /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, unsigned* data /* src: GUESS (low) */) {
     SKD_FN(14044c3e0);
     Struct_14044c3e0_self* self = (Struct_14044c3e0_self*)this;
-    for (unsigned index = 0; index < self->unk10; index++) {  // src: GUESS (medium) loop index
-        void** listener = ((void***)self->unk00)[index];  // src: GUESS (medium) listener pointer from array
+    for (unsigned index = 0; index < self->dataSize; index++) {  // src: GUESS (medium) loop index
+        void** listener = ((void***)self->data)[index];  // src: GUESS (medium) listener pointer from array
         if (listener) {
             unsigned copy = *data;  // by-value copy passed to the listener (src: GUESS (low))
             ((void (*)(void*, unsigned int, unsigned int, unsigned int*))(*(const IPackageData_vtbl**)listener)->RemapInterruptData)(listener, key, flags, &copy);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -721,17 +725,17 @@ uint8_t BGSPackageDataList::GetNextUID() {
     Struct_14044c930_self* self /* src: GUESS (medium) */ = (Struct_14044c930_self*)this;
     uint32_t tries = 0;  // src: GUESS (medium) attempt counter, bounded by 0xFF
     while (tries < 0xFF) {
-        uint8_t candidateId = self->unk12;  // src: GUESS (medium) ID under test
+        uint8_t candidateId = self->nextUID;  // src: GUESS (medium) ID under test
         ++tries;
-        uint32_t count = self->unk10;  // src: GUESS (medium) number of used IDs
+        uint32_t count = self->dataSize;  // src: GUESS (medium) number of used IDs
         uint8_t nextId = candidateId + 1;  // src: GUESS (medium) next ID to try
         uint32_t index = 0;  // src: GUESS (medium) scan index into the used-ID list
         if (nextId >= 0xFF)
             nextId = 0;  // wrap the cursor back into 0..0xFE
         bool found = false;  // src: GUESS (medium) candidate is already in use
-        self->unk12 = nextId;
+        self->nextUID = nextId;
         if (count) {
-            uint8_t* usedIds = (uint8_t*)self->unk08;  // src: GUESS (medium) list of used IDs
+            uint8_t* usedIds = (uint8_t*)self->uids;  // src: GUESS (medium) list of used IDs
             do {
                 uint32_t step = count;  // src: GUESS (low) loop step, kept as in the original
                 if (usedIds[index] == candidateId)
@@ -810,19 +814,19 @@ bool BGSPackageDataList::QUsesCurrLoc() {
     Struct_14044c460_self* self = (Struct_14044c460_self*)this;
     bool anyTrue = false;  // src: GUESS (medium) set when any element's vtbl+0x60 call returns true
     unsigned long long index = 0;  // src: GUESS (medium) loop index over the element array
-    if ((unsigned short)0 < self->unk10) {
+    if ((unsigned short)0 < self->dataSize) {
         do {
-            IPackageData* element = (IPackageData*)((((char**)self->unk00))[index]);  // src: GUESS (medium) array element at current index [retyped element -> BGSPackageDataTargetSelector: GUESS (confidence: medium), read off the code]
+            IPackageData* element = (IPackageData*)((((char**)self->data))[index]);  // src: GUESS (medium) array element at current index [retyped element -> BGSPackageDataTargetSelector: GUESS (confidence: medium), read off the code]
             if (element) {
                 if (element->QIsCurrLoc()) {
                     // Returning true early-exits the loop by pushing the index to the count.
-                    index = self->unk10;
+                    index = self->dataSize;
                     anyTrue = true;
                 }
             }
             unsigned nextIndex = (unsigned)index + 1;  // src: GUESS (low) advanced index
             index = nextIndex;
-        } while (index < self->unk10);
+        } while (index < self->dataSize);
     }
     return anyTrue;  // src: GUESS (low)
 }

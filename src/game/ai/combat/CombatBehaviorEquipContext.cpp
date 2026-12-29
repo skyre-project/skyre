@@ -157,10 +157,11 @@ static_assert(sizeof(Struct_14088ce80_entries) == 0x18, "Struct_14088ce80_entrie
 }
 namespace {
 // Struct_14088ce80_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatBehaviorEquipContext at the same offsets
 struct Struct_14088ce80_node {
-    unsigned int unk00;  // 00
+    unsigned int slot;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* item;  // 08
 };
 static_assert(sizeof(Struct_14088ce80_node) == 0x10, "Struct_14088ce80_node layout");
 }
@@ -265,9 +266,9 @@ void CombatBehaviorEquipContext::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
 int CombatBehaviorEquipContext::GetEquipmentType() {
     SKD_FN(14088ce80);
     Struct_14088ce80_node* node /* src: GUESS (medium) (value node holding index and object) */ = (Struct_14088ce80_node*)this;
-    char* obj = (char*)node->unk08;  // src: GUESS (medium) (node object, vfunc 0x50 target)
+    char* obj = (char*)node->item;  // src: GUESS (medium) (node object, vfunc 0x50 target)
     if (!obj) return 0;
-    unsigned idx = node->unk00;  // src: GUESS (medium) (entry index at +0x0)
+    unsigned idx = node->slot;  // src: GUESS (medium) (entry index at +0x0)
     Struct_14088ce80_entries* entries = (Struct_14088ce80_entries*)*(char**)(*(char**)(*(char**)(((Struct_14088ce80_unk_tls6a0*)unk_tls6a0)->unk158 + 0x20) + 0x10) + 0xe0);  // src: GUESS (low) (entry array of combat context)
     if (idx >= entries->unk10) return 0;
     Opaque_14088ce80_entry* entry = (Opaque_14088ce80_entry*)((void**)entries->unk00)[idx];  // src: GUESS (medium) (entry looked up by index)

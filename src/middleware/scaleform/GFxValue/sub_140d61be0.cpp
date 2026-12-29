@@ -7,11 +7,11 @@
 #include "types/GFxMovieRoot.h"
 
 namespace {
-// Struct_140d61be0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d61be0_v3: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASObject, field names from there)
 struct Struct_140d61be0_v3 {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x40];
     void* unk68;                        // 68
     unsigned short unk70;               // 70
@@ -49,13 +49,13 @@ extern "C" void* sub_140d61be0(GFxSprite* self) {
         void* environment = ((void* (*)(void*))self->vtbl->vf34)(self);
         void* v5 = GASGlobalContext_GetGC(environment);
         GASObject_ctor_10ed0(clipObject, v5);
-        clipObject->unk00 = DAT_141a2bf30;
-        clipObject->unk20 = DAT_141a2bf78;
+        clipObject->__vftable = DAT_141a2bf30;
+        clipObject->objectInterfaceVtable = DAT_141a2bf78;
         clipObject->unk68 = GRefCountWeakSupportImpl_CreateWeakProxy((char*)self);
         clipObject->unk70 = 0;
         clipObject->unk72 = 0;
         Struct_140d61be0_v6* ownEnvironment = (Struct_140d61be0_v6*)((void* (*)(void*))self->vtbl->vf1C)(self);
-        GASMovieClipObject_Set_proto(&clipObject->unk20, &ownEnvironment->unkF0, self->pProto);
+        GASMovieClipObject_Set_proto(&clipObject->objectInterfaceVtable, &ownEnvironment->unkF0, self->pProto);
     } else {
         clipObject = 0;
     }

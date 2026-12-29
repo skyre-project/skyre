@@ -154,21 +154,22 @@ __forceinline char* tls_block() {
 // Opaque_140872420_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140872420_mem;
 namespace {
-// Struct_140872420_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140872420_manager: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorThread by the code it comes from or goes to, field names from there)
 struct Struct_140872420_manager {
     unsigned char _pad_0[0x138];
-    void* unk138;  // 138
+    void* currentNode;  // 138
     unsigned char _pad_140[0x18];
-    void* unk158;  // 158
+    void* controller;  // 158
 };
 static_assert(sizeof(Struct_140872420_manager) == 0x160, "Struct_140872420_manager layout");
 }
 namespace {
 // Struct_140872420_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatBehaviorAcquireResource at the same offsets
 struct Struct_140872420_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08
-    unsigned int unk0C;                 // 0C
+    unsigned char priority[0x4];           // 08
+    unsigned int flags;                 // 0C
     void* childThread;                  // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorAcquireResource::pChildThread)
 };
 static_assert(sizeof(Struct_140872420_self) == 0x18, "Struct_140872420_self layout");
@@ -197,10 +198,11 @@ static_assert(sizeof(Struct_140872390_unk00) == 0x20, "Struct_140872390_unk00 la
 }
 namespace {
 // Struct_140872390_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatBehaviorAcquireResource at the same offsets
 struct Struct_140872390_self {
     Struct_140872390_unk00* unk00;      // 00
-    unsigned char unk08[0x4];           // 08
-    unsigned int unk0C;                 // 0C
+    unsigned char priority[0x4];           // 08
+    unsigned int flags;                 // 0C
     void* childThread;                  // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorAcquireResource::pChildThread)
 };
 static_assert(sizeof(Struct_140872390_self) == 0x18, "Struct_140872390_self layout");
@@ -363,18 +365,18 @@ void CombatBehaviorAcquireResource::LoadGame(BGSLoadGameBuffer* loadBuf /* src: 
     ref.v = 0;
     char* result = 0;  // src: GUESS (medium)
     loadBuf->LoadStringA_140637c30(&ref.v);
-    loadBuf->LoadDataEndian(&self->unk08, 4);
-    loadBuf->LoadDataEndian(&self->unk0C, 4);
+    loadBuf->LoadDataEndian(&self->priority, 4);
+    loadBuf->LoadDataEndian(&self->flags, 4);
     Struct_140872420_manager* manager = (Struct_140872420_manager*)*(char**)(((char**)__readgsqword(0x58))[g_tls_index] + 0x6a0);  // src: GUESS (medium)
-    CombatBehaviorController_GetResource(manager->unk158, &ref.v, self);
-    if ((unsigned char)(self->unk0C >> 31)) {
+    CombatBehaviorController_GetResource(manager->controller, &ref.v, self);
+    if ((unsigned char)(self->flags >> 31)) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Opaque_140872420_mem* mem = (Opaque_140872420_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x198, 0, false);  // src: GUESS (medium)
         if (mem)
-            result = (char*)CombatBehaviorThread_ctor((void**)mem, (long long)manager->unk158, manager);
+            result = (char*)CombatBehaviorThread_ctor((void**)mem, (long long)manager->controller, manager);
         self->childThread = result;
-        CombatBehaviorThread_SetCurrentNode(result, manager->unk138);
+        CombatBehaviorThread_SetCurrentNode(result, manager->currentNode);
         CombatBehaviorThread::Load(loadBuf, (CombatBehaviorThread*)self->childThread);
     }
 }
@@ -386,9 +388,9 @@ __int64 CombatBehaviorAcquireResource::SaveGame(BGSSaveGameBuffer* buf /* src: G
     SKD_FN(140872390);
     Struct_140872390_self* self = (Struct_140872390_self*)this;
     SaveString3_140872390(buf, self->unk00->unk18, 0);
-    SaveDataEndian5_140872390(buf, &self->unk08, 4, 4, 0);
-    SaveDataEndian5_140872390(buf, &self->unk0C, 4, 4, 0);
-    unsigned int negativeFlag = self->unk0C >> 0x1f;  // src: GUESS (medium)
+    SaveDataEndian5_140872390(buf, &self->priority, 4, 4, 0);
+    SaveDataEndian5_140872390(buf, &self->flags, 4, 4, 0);
+    unsigned int negativeFlag = self->flags >> 0x1f;  // src: GUESS (medium)
     if (!(unsigned char)negativeFlag)
         return negativeFlag;
     return CombatBehaviorThread_Save(buf, self->childThread);

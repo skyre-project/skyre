@@ -22,9 +22,9 @@ struct Struct_14063a790_payloadHeader {
 static_assert(sizeof(Struct_14063a790_payloadHeader) == 0x8, "Struct_14063a790_payloadHeader layout");
 }
 namespace {
-// Struct_14063a790_srcPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14063a790_srcPtr: a record only this function uses, as far as it is known; src: SHAPE (used as BGSUnloadedFormBuffer by the code it comes from or goes to, field names from there)
 struct Struct_14063a790_srcPtr {
-    Struct_14063a790_payloadHeader* unk00;  // 00
+    Struct_14063a790_payloadHeader* bufferBuffer;  // 00
 };
 static_assert(sizeof(Struct_14063a790_srcPtr) == 0x8, "Struct_14063a790_srcPtr layout");
 }
@@ -181,7 +181,7 @@ void BGSUnloadedFormBuffer::Save(void* stream__p, unsigned int numericId /* src:
     SKD_FN(14063a790);
     Struct_14063a790_srcPtr* srcPtr /* src: GUESS (medium) */ = (Struct_14063a790_srcPtr*)this;
     Stream* stream /* src: GUESS (high) */ = (Stream*)stream__p;
-    Struct_14063a790_payloadHeader* payloadHeader = srcPtr->unk00;  // src: GUESS (medium)
+    Struct_14063a790_payloadHeader* payloadHeader = srcPtr->bufferBuffer;  // src: GUESS (medium)
     Header9 recordHeader;  // src: GUESS (medium)
     recordHeader.f0 = 0;
     recordHeader.f2 = 0;

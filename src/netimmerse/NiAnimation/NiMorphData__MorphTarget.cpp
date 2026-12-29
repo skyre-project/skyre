@@ -40,9 +40,9 @@ static_assert(sizeof(Struct_140f81a50_base) == 0x10, "Struct_140f81a50_base layo
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 namespace {
-// Struct_140f81b40_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140f81b40_buf: a record only this function uses, as far as it is known; src: SHAPE (used as NiMorphData::MorphTarget by the code it comes from or goes to, field names from there)
 struct Struct_140f81b40_buf {
-    long long unk00;                    // 00
+    long long targetVerts;                    // 00
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140f81b40_buf) == 0x10, "Struct_140f81b40_buf layout");
@@ -126,7 +126,7 @@ long long NiMorphData__MorphTarget::SaveBinary(NiStream* stream /* src: GUESS (m
     long long retVal = stream->SaveFixedString((long long*)&buf->unk08);  // src: GUESS (medium) (retail: lea rdx,[rcx+0x8] -- the member after the data pointer)
     if (count) {
         NiBinaryStream* oStr = stream->oStr;
-        long long handle = buf->unk00;  // src: GUESS (low)
+        long long handle = buf->targetVerts;  // src: GUESS (low)
         int elemSize = 4;  // src: GUESS (low)
         // bulk write of count records of 12 bytes each
         retVal = ((FnVirt18)oStr->_writeFn)(oStr, handle, 0xC * count, &elemSize, 1);

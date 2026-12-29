@@ -634,12 +634,13 @@ static_assert(sizeof(Struct_1408f8e70_sub) == 0x68, "Struct_1408f8e70_sub layout
 struct TESCameraState;
 namespace {
 // Struct_1408f9450_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of PlayerCamera at the same offsets
 struct Struct_1408f9450_self {
     unsigned char _pad_0[0x28];
     void* unk28;  // 28
     unsigned char _pad_30[0xC];
-    unsigned int unk3C;                 // 3C
-    unsigned unk40;                     // 40
+    unsigned int cameraTarget;                 // 3C
+    unsigned tempReturnStates;                     // 40
     unsigned char _pad_44[0x94];
     void* unkD8;  // D8
     unsigned char _pad_E0[0x10];
@@ -1532,11 +1533,11 @@ void PlayerCamera::Clear1stPersonCamera3D() {
 void PlayerCamera::StartIronSightsMode() {
     SKD_FN(1408f9450);
     Struct_1408f9450_self* self = (Struct_1408f9450_self*)this;
-    if (self->unk3C == (*(unsigned int*)&hPlayer)) {
+    if (self->cameraTarget == (*(unsigned int*)&hPlayer)) {
         char* cur = (char*)self->unk28;  // src: GUESS (medium) current entry at +0x28
         TESCameraState* target = (TESCameraState*)self->unkD8;  // src: GUESS (medium) target entry at +0xD8
         if (cur != (char*)target) {
-            unsigned* arr = &self->unk40;  // src: GUESS (medium) sub-container at +0x40
+            unsigned* arr = &self->tempReturnStates;  // src: GUESS (medium) sub-container at +0x40
             if (cur == (char*)self->unkF0) {
                 // current entry equals the +0xF0 value: append/update via PushBack path
                 ((unsigned int (*)(void* arr /* src: GUESS (low) */, void* item /* src: GUESS (low) */))BSTArray_Add_fc200)(arr, target);

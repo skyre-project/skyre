@@ -27,14 +27,14 @@ static_assert(sizeof(Struct_140f758d0_kStream) == 0x2A8, "Struct_140f758d0_kStre
 }
 
 namespace {
-// Struct_140f75640_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140f75640_newObj: a record only this function uses, as far as it is known; src: SHAPE (used as NiBoolInterpolator by the code it comes from or goes to, field names from there)
 struct Struct_140f75640_newObj {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
     signed char unk18;  // +18
     unsigned char _pad_19[0x7];
-    long long unk20;                    // 20
-    unsigned int unk28;                 // 28
+    long long boolData;                    // 20
+    unsigned int lastIdx;                 // 28
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140f75640_newObj) == 0x30, "Struct_140f75640_newObj layout");
@@ -134,8 +134,8 @@ NiObject* NiBoolInterpolator::CreateClone(void* cloning /* src: GUESS (medium) *
         NiKeyBasedInterpolator_ctor((void**)newObj);
         newObj->unk00 = NiBoolInterpolator_vftable;
         newObj->unk18 = kInt8_2_copy2;
-        newObj->unk20 = 0;
-        newObj->unk28 = 0;
+        newObj->boolData = 0;
+        newObj->lastIdx = 0;
         result = (NiBoolInterpolator*)newObj;
     } else {
         result = 0;

@@ -17,12 +17,12 @@ struct Struct_140e41ca0_idx {
 }
 
 namespace {
-// Struct_140e41ca0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140e41ca0_node: the part of an object this function uses; src: SHAPE (a view, passed to methods of GFxTextParagraph, field names from there)
 struct Struct_140e41ca0_node {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long Text_Size;  // 08
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* pFormat;  // 18
     unsigned char _pad_20[0x18];
     unsigned long long unk38;  // 38
 };
@@ -95,7 +95,7 @@ extern "C" unsigned int sub_140e41ca0(Struct_140e41ca0_table* table /* src: GUES
             unsigned long long mid = ((unsigned long long)count >> 1) + idx;
             Struct_140e41ca0_node* node = (Struct_140e41ca0_node*)((unsigned long long*)arr[0])[mid];
             unsigned long long base = node->unk38;
-            if ((key >= base && key < base + node->unk08) || (int)base - (int)key >= 0) {
+            if ((key >= base && key < base + node->Text_Size) || (int)base - (int)key >= 0) {
                 count >>= 1;
             } else {
                 idx = mid + 1;
@@ -109,7 +109,7 @@ extern "C" unsigned int sub_140e41ca0(Struct_140e41ca0_table* table /* src: GUES
     if (idx < table->Paragraphs_Size) {
         Struct_140e41ca0_node* node = (Struct_140e41ca0_node*)((unsigned long long*)arr[0])[idx];
         unsigned long long base = node->unk38;
-        if ((key >= base && key < base + node->unk08) || (int)base == (int)key)
+        if ((key >= base && key < base + node->Text_Size) || (int)base == (int)key)
             have = true;
     }
     if (have) {
@@ -166,7 +166,7 @@ extern "C" unsigned int sub_140e41ca0(Struct_140e41ca0_table* table /* src: GUES
             if (--*rcOut == 0)
                 FreeRc(rcOut);
         }
-        rcOut = (int*)node->unk18;
+        rcOut = (int*)node->pFormat;
         matched = 1;
         if (resultVal)
             goto finish;

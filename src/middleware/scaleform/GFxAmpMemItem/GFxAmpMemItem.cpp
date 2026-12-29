@@ -93,11 +93,11 @@ static_assert(sizeof(Struct_140e5fed0_found) == 0x40, "Struct_140e5fed0_found la
 }
 extern "C" void* GFxAmpMemItem_SearchForName(Struct_140e5fed0_found* node, const char* targetName);
 namespace {
-// Struct_140e5ff70_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140e5ff70_node: a record only this function uses, as far as it is known; src: SHAPE (used as GFxAmpMemItem by the code it comes from or goes to, field names from there)
 struct Struct_140e5ff70_node {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned int unk18;                 // 18
+    unsigned long long Name;           // 10
+    unsigned int Value;                 // 18
     unsigned char _pad_1C[0x14];
     void* unk30;                        // 30
     unsigned long long unk38;           // 38
@@ -216,7 +216,7 @@ void* GFxAmpMemItem::SearchForName(const char* targetName /* src: GUESS (high) *
 unsigned int GFxAmpMemItem::SumValues(char* key /* src: GUESS (medium) */) {
     SKD_FN(140e5ff70);
     Struct_140e5ff70_node* node /* src: GUESS (medium) */ = (Struct_140e5ff70_node*)this;
-    unsigned char* nodeKey = (unsigned char*)(((uintptr_t)node->unk10 & ~(uintptr_t)3) + 0xC);  // src: GUESS (medium)
+    unsigned char* nodeKey = (unsigned char*)(((uintptr_t)node->Name & ~(uintptr_t)3) + 0xC);  // src: GUESS (medium)
     ptrdiff_t keyOffset = key - (char*)nodeKey;  // src: GUESS (medium)
     int keyChar;  // src: GUESS (medium)
     int diff;  // src: GUESS (medium)
@@ -229,7 +229,7 @@ unsigned int GFxAmpMemItem::SumValues(char* key /* src: GUESS (medium) */) {
     } while (keyChar);
     // Key matched this node: return its stored value.
     if (!diff)
-        return node->unk18;
+        return node->Value;
     unsigned int sum = 0;  // src: GUESS (medium)
     for (uint64_t childIndex = 0; childIndex < node->unk38; ++childIndex)  // src: GUESS (medium)
         sum += GFxAmpMemItem_SumValues((Struct_140e5ff70_node*)(((char**)node->unk30)[childIndex]), key);  // src: GUESS (low)

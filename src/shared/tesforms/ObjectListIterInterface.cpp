@@ -27,9 +27,9 @@ namespace {
 struct Struct_140451680_p;
 }
 namespace {
-// Struct_140451680_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140451680_self: a record only this function uses, as far as it is known; src: SHAPE (used as ObjectListIterInterface by the code it comes from or goes to, field names from there)
 struct Struct_140451680_self {
-    Struct_140451680_p* unk00;  // 00
+    Struct_140451680_p* objList;  // 00
 };
 static_assert(sizeof(Struct_140451680_self) == 0x8, "Struct_140451680_self layout");
 }
@@ -65,7 +65,7 @@ uint64_t* ObjectListIterInterface::Begin(uint64_t* out /* src: GUESS (medium) */
 void** ObjectListIterInterface::End(void** out) {
     SKD_FN(140451680);
     Struct_140451680_self* self = (Struct_140451680_self*)this;
-    Struct_140451680_p* p = self->unk00;
+    Struct_140451680_p* p = self->objList;
     uint32_t count = p->unk30;
     if (!count) {
         *out = nullptr;

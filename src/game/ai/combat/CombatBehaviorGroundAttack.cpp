@@ -309,10 +309,10 @@ __forceinline void ReleaseObj(char* p) {
 }
 struct BGSSaveGameBuffer;
 namespace {
-// Struct_1408ab1d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1408ab1d0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorGroundAttack by the code it comes from or goes to, field names from there)
 struct Struct_1408ab1d0_self {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* path;                        // 00
+    void* disableActionController;                        // 08
     unsigned char waitTimer[0x8];       // 10  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatBehaviorGroundAttack::WaitTimer)
 };
 static_assert(sizeof(Struct_1408ab1d0_self) == 0x18, "Struct_1408ab1d0_self layout");
@@ -323,9 +323,10 @@ extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140
 struct BGSLoadGameBuffer;
 namespace {
 // Struct_1408ab220_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatBehaviorGroundAttack at the same offsets
 struct Struct_1408ab220_self {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* path;                        // 00
+    void* disableActionController;                        // 08
     float unk10;                        // 10
 };
 static_assert(sizeof(Struct_1408ab220_self) == 0x18, "Struct_1408ab220_self layout");
@@ -641,8 +642,8 @@ void CombatBehaviorGroundAttack::SaveGame(BGSSaveGameBuffer* stream /* src: GUES
     SKD_FN(1408ab1d0);
     Struct_1408ab1d0_self* self /* src: GUESS (medium) */ = (Struct_1408ab1d0_self*)this;
     // Visit the two object pointers stored at offsets 0 and 8 first (SaveObjectReference per the known-name list).
-    CombatObject_Save(stream, self->unk00);
-    CombatObject_Save(stream, self->unk08);
+    CombatObject_Save(stream, self->path);
+    CombatObject_Save(stream, self->disableActionController);
     // Tail call on the field at +0x10 (SaveGameVector2WithOffset per the known-name list).
     AITimer_SaveGame(&self->waitTimer, stream);
 }
@@ -652,20 +653,20 @@ void CombatBehaviorGroundAttack::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
     SKD_FN(1408ab220);
     Struct_1408ab220_self* self /* src: GUESS (medium) */ = (Struct_1408ab220_self*)this;
     CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium) (result of sub_140855090)
-    NiRefObject* oldRef = (NiRefObject*)self->unk00;  // src: GUESS (medium) (slot at +0 before overwrite)
-    if (self->unk00 != (void*)newRef) {
+    NiRefObject* oldRef = (NiRefObject*)self->path;  // src: GUESS (medium) (slot at +0 before overwrite)
+    if (self->path != (void*)newRef) {
         if (newRef)
             _InterlockedIncrement((volatile long*)(&newRef->_refCount));  // addref new object
-        self->unk00 = newRef;
+        self->path = newRef;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)  // release old object
             oldRef->DeleteThis();
     }
     CombatProjectileAimController* newRef2 = ReadTaggedObject_55090(stream);  // src: GUESS (medium) (result of sub_140855090)
-    NiRefObject* oldRef2 = (NiRefObject*)self->unk08;  // src: GUESS (medium) (slot at +8 before overwrite)
+    NiRefObject* oldRef2 = (NiRefObject*)self->disableActionController;  // src: GUESS (medium) (slot at +8 before overwrite)
     if ((volatile long*)oldRef2 != (volatile long*)newRef2) {
         if (newRef2)
             _InterlockedIncrement((volatile long*)(&newRef2->_refCount));  // addref new object
-        self->unk08 = newRef2;
+        self->disableActionController = newRef2;
         if (oldRef2 && _InterlockedExchangeAdd((volatile long*)&oldRef2->_refCount, -1) == 1)  // release old object
             oldRef2->DeleteThis();
     }

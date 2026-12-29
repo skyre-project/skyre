@@ -156,9 +156,9 @@ struct Struct_1414ac200_block {
 static_assert(sizeof(Struct_1414ac200_block) == 0x10, "Struct_1414ac200_block layout");
 }
 namespace {
-// Struct_1414ac200_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1414ac200_slot: a record only this function uses, as far as it is known; src: SHAPE (used as BSScript::Internal::ReadableTypeTable by the code it comes from or goes to, field names from there)
 struct Struct_1414ac200_slot {
-    void* unk00;  // 00
+    void* saveTypeInfo;  // 00
 };
 static_assert(sizeof(Struct_1414ac200_slot) == 0x8, "Struct_1414ac200_slot layout");
 }
@@ -328,11 +328,11 @@ void BSScript__Internal__ReadableTypeTable::Clear() {
     SKD_FN(1414ac200);
     Struct_1414ac200_slot* slot /* src: GUESS (medium) */ = (Struct_1414ac200_slot*)this;
     try {
-        Struct_1414ac200_block* block = (Struct_1414ac200_block*)slot->unk00;  // src: GUESS (medium)
+        Struct_1414ac200_block* block = (Struct_1414ac200_block*)slot->saveTypeInfo;  // src: GUESS (medium)
         if (block) {
             BSScrapHashMap_Clear_ae460(&block->unk08);
             ScrapHeap_Deallocate((ScrapHeap*)*(char**)((char*)block - 8), (char*)block - 8);
-            slot->unk00 = 0;
+            slot->saveTypeInfo = 0;
         }
     } catch (...) {
         throw;

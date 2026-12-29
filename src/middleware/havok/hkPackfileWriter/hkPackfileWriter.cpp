@@ -10,10 +10,10 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140c591c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140c591c0_a1: a record only this function uses, as far as it is known; src: SHAPE (used as hkPackfileWriter by the code it comes from or goes to, field names from there)
 struct Struct_140c591c0_a1 {
     unsigned char _pad_0[0xE8];
-    unsigned char unkE8[0x8];  // E8  src: SHAPE (embedded object: address only)
+    unsigned char sectionOverrideByType[0x8];  // E8  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140c591c0_a1) == 0xF0, "Struct_140c591c0_a1 layout");
 }
@@ -139,7 +139,7 @@ void hkPackfileWriter::setSectionForClass(char* k /* name src: FO4_PDB */, char*
     Struct_140c591c0_a1* a1 = (Struct_140c591c0_a1*)this;
     unsigned int v5 = ((unsigned int (*)(char* a, char* b))hkPackfileWriter_sectionTagToIndex)((char*)a1, sectionTag);
     unsigned long long v6 = hkClass_getName(k);
-    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&a1->unkE8, (const char*)v6, (void*)(uintptr_t)v5);
+    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&a1->sectionOverrideByType, (const char*)v6, (void*)(uintptr_t)v5);
 }
 
 // sub_140c59740  name: hkPackfileWriter::addPendingWrite  // src: FO4_PDB (hkPackfileWriter::addPendingWrite, tufill sim 0.70)

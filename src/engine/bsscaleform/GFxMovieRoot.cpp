@@ -260,17 +260,17 @@ struct Struct_GFxMovieRoot_MovieLevels_el {
 }
 // sub_140d48a00: returns the 32-bit value at +0x148 of the object pointed to by +0x58 of the argument; returns 1 when that pointer is null.
 namespace {
-// Struct_140d48a00_owner: the part of the argument this function reads; src: SHAPE (unk<offset>, class not known)
+// Struct_140d48a00_owner: the part of the argument this function reads; src: SHAPE (unk<offset>, used as GFxMovieRoot by the code it comes from or goes to, field names from there)
 struct Struct_140d48a00_owner {
     unsigned char _pad_0[0x58];
-    unsigned char* unk58;  // 58  // src: SHAPE (pointer to a record with the value at 0x148, may be null)
+    unsigned char* pLevel0Movie;  // 58  // src: SHAPE (pointer to a record with the value at 0x148, may be null)
 };
 static_assert(sizeof(Struct_140d48a00_owner) == 0x60, "Struct_140d48a00_owner layout");
 
-// Struct_140d48a00_record: the part of the pointed-to record this function reads; src: SHAPE (unk<offset>, class not known)
+// Struct_140d48a00_record: the part of the pointed-to record this function reads; src: SHAPE (unk<offset>, used as GFxSprite by the code it comes from or goes to, field names from there)
 struct Struct_140d48a00_record {
     unsigned char _pad_0[0x148];
-    unsigned int unk148;  // 148  // src: SHAPE (32-bit value returned when the record exists)
+    unsigned int PlayStatePriv;  // 148  // src: SHAPE (32-bit value returned when the record exists)
 };
 static_assert(sizeof(Struct_140d48a00_record) == 0x14C, "Struct_140d48a00_record layout");
 }
@@ -687,9 +687,9 @@ int64_t GFxMovieRoot::GetLevelMovie(int key /* src: GUESS (high) */) {
 unsigned int GFxMovieRoot::GetPlayState() {
     SKD_FN(140d48a00);
     Struct_140d48a00_owner* owner /* src: GUESS (high) */ = (Struct_140d48a00_owner*)this;
-    Struct_140d48a00_record* record = (Struct_140d48a00_record*)owner->unk58;
+    Struct_140d48a00_record* record = (Struct_140d48a00_record*)owner->pLevel0Movie;
     if (record)
-        return record->unk148;
+        return record->PlayStatePriv;
     return 1;
 }
 

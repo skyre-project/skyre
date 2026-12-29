@@ -59,10 +59,10 @@ static_assert(sizeof(Struct_14110a1b0_unk20) == 0x30, "Struct_14110a1b0_unk20 la
 }
 
 namespace {
-// Struct_14110a1b0_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14110a1b0_tls: the part of an object this function uses; src: SHAPE (a view, passed to methods of hkLifoAllocator, field names from there)
 struct Struct_14110a1b0_tls {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int slabSize;  // 10
 };
 static_assert(sizeof(Struct_14110a1b0_tls) == 0x14, "Struct_14110a1b0_tls layout");
 }
@@ -274,7 +274,7 @@ __forceinline void InitLifoArray(LifoArray& arr, int cap) {
         int alignedSize = (cap * 16 + 0x7F) & ~0x7F;
         uint64_t cur = tls[3];
         uint64_t next = cur + (int64_t)alignedSize;
-        if (alignedSize > ((Struct_14110a1b0_tls*)tls)->unk10 || next > tls[4]) {
+        if (alignedSize > ((Struct_14110a1b0_tls*)tls)->slabSize || next > tls[4]) {
             mem = (char**)hkLifoAllocator_allocateFromNewSlab((Lifo*)tls, alignedSize);
         } else {
             tls[3] = next;
@@ -296,7 +296,7 @@ __forceinline void DestroyLifoArray(LifoArray& arr) {
     int alignedSize = (arr.m_initialCapacity * 16 + 0x7F) & ~0x7F;
     uint64_t* tls = (uint64_t*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int alignedSize16 = (alignedSize + 0xF) & ~0xF;
-    if (alignedSize <= ((Struct_14110a1b0_tls*)tls)->unk10 &&
+    if (alignedSize <= ((Struct_14110a1b0_tls*)tls)->slabSize &&
         (uint64_t)((char*)localMem + (int64_t)alignedSize16) == tls[3] &&
         tls[5] != (uint64_t)localMem) {
         tls[3] = (uint64_t)localMem;
@@ -369,7 +369,7 @@ extern "C" unsigned int sub_14110a1b0(Struct_14110a1b0_a1* a1, hkJobQueue* a2, S
             int allocBytes = (total * 32 + 0x7F) & ~0x7F;
             uint64_t buf = ((uint64_t*)tls)[3];
             uint64_t next = buf + (int64_t)allocBytes;
-            if (allocBytes > tls->unk10 || next > ((uint64_t*)tls)[4]) {
+            if (allocBytes > tls->slabSize || next > ((uint64_t*)tls)[4]) {
                 buf = (uint64_t)hkLifoAllocator_allocateFromNewSlab((Lifo*)tls, allocBytes);
             } else {
                 ((uint64_t*)tls)[3] = next;

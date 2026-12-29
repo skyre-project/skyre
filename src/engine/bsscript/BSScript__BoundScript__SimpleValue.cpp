@@ -113,10 +113,11 @@ extern "C" void MemoryManager_Free_0bac0(void* p);
 // sub_141497660: variant of type 3 -> out = dword at +8, else 0.
 namespace {
 // Struct_141497660_variant: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSScript::BoundScript::SimpleValue at the same offsets
 struct Struct_141497660_variant {
-    unsigned short unk00;  // 00
+    unsigned short type;  // 00
     unsigned char _pad_2[0x6];
-    int unk08;  // 08
+    int data;  // 08
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141497660_variant) == 0x10, "Struct_141497660_variant layout");
@@ -554,8 +555,8 @@ void BSScript__BoundScript__SimpleValue::AsInt(int* out /* src: GUESS (medium) *
     SKD_FN(141497660);
     Struct_141497660_variant* variant /* src: GUESS (medium) */ = (Struct_141497660_variant*)this;
     // Tag word at +0; only type 3 carries the int payload at +8.
-    if (variant->unk00 == 3)
-        *out = variant->unk08;
+    if (variant->type == 3)
+        *out = variant->data;
     else
         *out = 0;
 }

@@ -7,11 +7,11 @@
 #include "global_names.h"  // global names
 
 namespace {
-// Struct_140d761f0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d761f0_v4: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GWaitable::HandlerArray, field names from there)
 struct Struct_140d761f0_v4 {
-    long unk00;  // 00
+    long RefCount;  // 00
     unsigned char _pad_4[0x1C];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char HandlersLock[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d761f0_v4) == 0x28, "Struct_140d761f0_v4 layout");
 }
@@ -53,10 +53,10 @@ extern "C" long long sub_140d761f0(GEvent* self) {
     GMutex_Unlock(unk28);
     if (v5) {
         GWaitable_HandlerArray_CallWaitHandlers((char*)handlerArray);
-        long r = _InterlockedExchangeAdd(&handlerArray->unk00, -1);
+        long r = _InterlockedExchangeAdd(&handlerArray->RefCount, -1);
         result = (unsigned int)r;
         if (r == 1) {
-            GLock_dtor((char*)&handlerArray->unk20);  // retail: lea rcx,[rdi+0x20] (the released block's critical section)
+            GLock_dtor((char*)&handlerArray->HandlersLock);  // retail: lea rcx,[rdi+0x20] (the released block's critical section)
             GMemoryHeap* g = GMemory_pGlobalHeap;
             Struct_140d761f0_rb* rb = (Struct_140d761f0_rb*)curUnk10;
             g->vtbl->Free(g, rb->unk08);

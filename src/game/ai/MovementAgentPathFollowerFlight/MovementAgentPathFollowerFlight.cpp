@@ -328,18 +328,19 @@ static_assert(sizeof(Struct_141229100_st) == 0x100, "Struct_141229100_st layout"
 namespace { struct Struct_141229100_pathData; }
 namespace {
 // Struct_141229100_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of MovementAgentPathFollowerFlight at the same offsets
 struct Struct_141229100_a1 {
     unsigned char _pad_0[0x10];
     void* movementState;                // 10  // src: FO4_PDB (confidence: medium) (MovementAgent::pMovementState)
     unsigned char _pad_18[0x20];
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x4];
-    Struct_141229100_st* unk40;                        // 40
-    Struct_141229100_pathData* unk48;                        // 48
+    Struct_141229100_st* request;                        // 40
+    Struct_141229100_pathData* path;                        // 48
     unsigned char _pad_50[0x8];
-    unsigned int unk58;                 // 58
+    unsigned int curPathNodeIndex;                 // 58
     unsigned char _pad_5C[0x3C];
-    void* unk98;                        // 98
+    void* registerInterface;                        // 98
 };
 static_assert(sizeof(Struct_141229100_a1) == 0xA0, "Struct_141229100_a1 layout");
 }
@@ -863,12 +864,12 @@ void MovementAgentPathFollowerFlight::ProcessUpdate(float* scale /* src: GUESS (
 void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(float* deltaTime /* src: GUESS (medium) */) {
     SKD_FN(141229100);
     Struct_141229100_a1* follower = (Struct_141229100_a1*)this;
-    Struct_141229100_st* state = follower->unk40;
+    Struct_141229100_st* state = follower->request;
     if (state->unkF8 == nullptr) {
         RefPtr tmp;
         void* ctrl = follower->movementState;
         (*(void (__fastcall**)(void*, RefObj**))(*(char**)ctrl + 0x70))(ctrl, &tmp.p);
-        Struct_141229100_st* st = follower->unk40;
+        Struct_141229100_st* st = follower->request;
         RefObj* old = (RefObj*)st->unkF8;
         RefObj* cur = tmp.p;
         if (cur != old) {
@@ -878,15 +879,15 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(float* deltaTi
         }
     }
 
-    RefObj* speedObj = (RefObj*)(follower->unk40)->unkF8;  // src: GUESS (confidence: low) (read off the code: member Struct_141229100_st)
+    RefObj* speedObj = (RefObj*)(follower->request)->unkF8;  // src: GUESS (confidence: low) (read off the code: member Struct_141229100_st)
     void** ctrl = (void**)follower->movementState;
     float baseSpeed = (*(float (__fastcall**)(RefObj*))(speedObj->vtbl)->unk08)(speedObj);
     float dist = IMovementState_DenormalizeSpeed(ctrl, baseSpeed) * (*deltaTime);
 
     if (dist <= 0.0f) return;
 
-    Struct_141229100_pathData* path = follower->unk48;
-    if (follower->unk58 >= (unsigned int)(path->unk80 - 1)) return;
+    Struct_141229100_pathData* path = follower->path;
+    if (follower->curPathNodeIndex >= (unsigned int)(path->unk80 - 1)) return;
 
     Vec3_141229100 pos;
     *(uint64_t*)&pos.x = 0;
@@ -905,8 +906,8 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(float* deltaTi
     dir.y = g_HighProcessData_ctor_float;
     dir.z = g_HighProcessData_ctor_float_2;
 
-    Struct_141229100_pathData* pathData = follower->unk48;
-    unsigned int idx = follower->unk58;
+    Struct_141229100_pathData* pathData = follower->path;
+    unsigned int idx = follower->curPathNodeIndex;
     float eps = kFloat_1em6_copy2;
     float one = kFloat_1_copy10;
     float curZ = pos.z;
@@ -966,7 +967,7 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(float* deltaTi
         curZ = wpZ;
         pos.z = wpZ;
         dist -= segLen;
-        follower->unk58 = idx;
+        follower->curPathNodeIndex = idx;
 
         if (idx == (unsigned int)(pathData->unk80 - 1)) {
             follower->unk38 = 2;
@@ -983,7 +984,7 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(float* deltaTi
         rot.x = MovementUtils_ComputePitchFromVector((char*)&dir);
     }
 
-    void* sinkSrc = follower->unk98;
+    void* sinkSrc = follower->registerInterface;
     if (!sinkSrc) return;
 
     void* sink = (*(void* (__fastcall**)(void*, char*))(*(char**)sinkSrc + 0x18))(sinkSrc, IMovementMessageInterface_TypeString);
@@ -992,12 +993,12 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(float* deltaTi
     RefPtr evPtr;
     MovementMessageWarpToLocation* mem = (MovementMessageWarpToLocation*)(EventObj::operator new(0x50));
     if (mem) {
-        Struct_141229100_pathData* pData = follower->unk48;
+        Struct_141229100_pathData* pData = follower->path;
         char* elems = (char*)&pData->unk10;
         if (pData->unk08 >= 0) {
             elems = (char*)pData->unk10;
         }
-        Opaque_141229100_ref* ref = (Opaque_141229100_ref*)BSPathingLocation_GetCell(elems + (size_t)(follower->unk58) * 0x38);
+        Opaque_141229100_ref* ref = (Opaque_141229100_ref*)BSPathingLocation_GetCell(elems + (size_t)(follower->curPathNodeIndex) * 0x38);
         TempArg temp(&pos, (char*)ref);
         RefObj* created = (RefObj*)mem->Construct_141217c00(temp.buf, (int*)&rot);
         evPtr.p = created;

@@ -356,9 +356,9 @@ static_assert(sizeof(Struct_1414b8b80_recursiveLock) == 0x8, "Struct_1414b8b80_r
 }
 
 namespace {
-// Struct_1414b4e00_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1414b4e00_cur: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSScript::ObjectTypeInfo, field names from there)
 struct Struct_1414b4e00_cur {
-    long unk00;  // 00
+    long _refCount;  // 00
     unsigned char _pad_4[0x4];
     int unk08;  // 08
 };
@@ -3704,7 +3704,7 @@ unsigned int BSScript__Internal__VirtualMachine::DispatchEventToHandlers(char* k
                 }
             } while (cur);
         }
-        if (cur && _InterlockedExchangeAdd(&cur->unk00, -1) == 1) {
+        if (cur && _InterlockedExchangeAdd(&cur->_refCount, -1) == 1) {
             BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)cur);
             ((void (*)(void*, unsigned))operator_delete_sized)((void*)cur, 0x38);
         }

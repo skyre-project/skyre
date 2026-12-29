@@ -15,11 +15,12 @@ static_assert(sizeof(Struct_140e090f0_ownerHolder) == 0x40, "Struct_140e090f0_ow
 
 namespace {
 // Struct_140e090f0_task: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxResource at the same offsets
 struct Struct_140e090f0_task {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* __vftable;                        // 00
+    int RefCount;                          // 08
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
+    unsigned long long pLib;           // 10
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
     void* unk20;                        // 20
@@ -67,11 +68,11 @@ extern "C" void sub_140e090f0(void* ownerRaw /* src: GUESS (low) */, unsigned in
     void* alloc = (*(void* (**)(void*, int))(*(char**)factory + 0x50))(factory, 0x68);  // src: GUESS (low)
     Struct_140e090f0_task* task = (Struct_140e090f0_task*)alloc;  // src: GUESS (medium)
     if (alloc) {
-        task->unk10 = 0;
-        (task->unk00) = GFxResource_vftable;
-        (task->unk08) = 1;
+        task->pLib = 0;
+        (task->__vftable) = GFxResource_vftable;
+        (task->RefCount) = 1;
         task->unk18 = 0x40000;  // raw store, unk18 is not a 4-byte field
-        (task->unk00) = DAT_141a3c950;
+        (task->__vftable) = DAT_141a3c950;
         (task->unk20) = 0;
         (task->unk28) = 0;
         GFxMatrix2D_SetIdentity(&task->unk30);

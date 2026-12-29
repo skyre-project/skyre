@@ -218,11 +218,12 @@ static_assert(sizeof(Struct_1402b3c30_child) == 0x120, "Struct_1402b3c30_child l
 }
 namespace {
 // Struct_1402b3c30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of TESObjectLAND at the same offsets
 struct Struct_1402b3c30_self {
     unsigned char _pad_0[0x28];
     char unk28;  // 28
     unsigned char _pad_29[0x17];
-    void* unk40;  // 40
+    void* loadedData;  // 40
 };
 static_assert(sizeof(Struct_1402b3c30_self) == 0x48, "Struct_1402b3c30_self layout");
 }
@@ -481,7 +482,7 @@ long long TESObjectLAND::RunGeometryEnumBlock(int index /* src: GUESS (medium) *
     Struct_1402b3c30_self* self /* src: GUESS (medium) */ = (Struct_1402b3c30_self*)this;
     long long result = (long long)self;
     if ((self->unk28 & 8) != 0) {
-        Struct_1402b3c30_child* child = (Struct_1402b3c30_child*)((char**)self->unk40)[(long long)index];  // src: GUESS (medium)
+        Struct_1402b3c30_child* child = (Struct_1402b3c30_child*)((char**)self->loadedData)[(long long)index];  // src: GUESS (medium)
         Struct_1402b3c30_target* target = (Struct_1402b3c30_target*)*(char**)(child->unk118);  // src: GUESS (medium)
         float sphere[4];  // src: GUESS (low) copied from target+0xe4..0xf0
         sphere[0] = target->unkE4;

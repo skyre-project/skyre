@@ -21,10 +21,10 @@
 struct TESObjectREFR;
 struct TESQuest;
 namespace {
-// Struct_1404a5a30_handle: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1404a5a30_handle: the part of an object this function uses; src: SHAPE (a view, used as PackageTarget by the code it comes from or goes to, field names from there)
 struct Struct_1404a5a30_handle {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int interruptTarg;  // 08
 };
 static_assert(sizeof(Struct_1404a5a30_handle) == 0xC, "Struct_1404a5a30_handle layout");
 }
@@ -104,11 +104,11 @@ extern "C" char desc_1420de278[];
 extern "C" char desc_1420db9f8[];
 // sub_1404a5b80: returns uint32 at +8 if byte at +0 is 5, else -1
 namespace {
-// Struct_1404a5b80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1404a5b80_a1: a record only this function uses, as far as it is known; src: SHAPE (used as PackageTarget by the code it comes from or goes to, field names from there)
 struct Struct_1404a5b80_a1 {
-    char unk00;  // 00
+    char targType;  // 00
     unsigned char _pad_1[0x7];
-    unsigned int unk08;  // 08
+    unsigned int interruptTarg;  // 08
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404a5b80_a1) == 0x10, "Struct_1404a5b80_a1 layout");
@@ -124,10 +124,10 @@ unsigned* PackageTarget::GetRef(unsigned* result /* src: GUESS (medium) */, Stru
     *result = BSUntypedPointerHandle_16_10_hNull;
     switch (kind) {
     case 0:
-        *result = handle->unk08;
+        *result = handle->interruptTarg;
         break;
     case 3: {
-        TESObjectREFR* form = TESObjectREFR_GetLinkedRef((TESObjectREFR*)ctx->unk00, (kind == 3) ? *(void**)&handle->unk08 : (void*)0);  // src: GUESS (medium)
+        TESObjectREFR* form = TESObjectREFR_GetLinkedRef((TESObjectREFR*)ctx->unk00, (kind == 3) ? *(void**)&handle->interruptTarg : (void*)0);  // src: GUESS (medium)
         if (form != 0 && (form->_refCount & 0x3FF) == 0) {
             *result = BSUntypedPointerHandle_16_10_hNull;
             return result;
@@ -138,7 +138,7 @@ unsigned* PackageTarget::GetRef(unsigned* result /* src: GUESS (medium) */, Stru
     }
     case 4:
         if (ctx->unk08 != 0) {
-            unsigned* lookup = TESQuest_GetAliasedRef((TESQuest*)ctx->unk08, &tmp, handle->unk08);  // src: GUESS (medium)
+            unsigned* lookup = TESQuest_GetAliasedRef((TESQuest*)ctx->unk08, &tmp, handle->interruptTarg);  // src: GUESS (medium)
             *result = *lookup;
             return result;
         }
@@ -514,7 +514,7 @@ void PackageTarget::SetTargObjectType(char* b) {
 unsigned int PackageTarget::GetIdIfTypeTag5() {
     SKD_FN(1404a5b80);
     const Struct_1404a5b80_a1* target = (const Struct_1404a5b80_a1*)this;
-    if ((const char)target->unk00 == 5)
-        return (const unsigned int)target->unk08;
+    if ((const char)target->targType == 5)
+        return (const unsigned int)target->interruptTarg;
     return 0xFFFFFFFF;
 }

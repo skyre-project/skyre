@@ -1118,10 +1118,10 @@ static_assert(sizeof(Struct_1403e9510_self) == 0x460, "Struct_1403e9510_self lay
 }
 #pragma optimize("t", on)
 namespace {
-// Struct_1403e35f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1403e35f0_a1: a record only this function uses, as far as it is known; src: SHAPE (used as TESRace by the code it comes from or goes to, field names from there)
 struct Struct_1403e35f0_a1 {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char skeletonModels[0x8];  // 98  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1403e35f0_a1) == 0xA0, "Struct_1403e35f0_a1 layout");
 }
@@ -2382,7 +2382,7 @@ long long TESRace::GetModelLength(int modelIndex /* src: GUESS (medium) */) {
     s64 idx = modelIndex;
     Struct_1403e35f0_v3* modelSlot = (Struct_1403e35f0_v3*)((char*)racePtr + 8 * (idx * 5 + 0x13));
     if (!(unsigned)((long long (*)(void* self))BSFixedString_length)(&modelSlot->unk08))
-        modelSlot = (Struct_1403e35f0_v3*)&racePtr->unk98;
+        modelSlot = (Struct_1403e35f0_v3*)&racePtr->skeletonModels;
     if (modelSlot)
         return ((long long (*)(void* self))BSFixedString_length)(&modelSlot->unk08);
     return 0;

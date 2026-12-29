@@ -53,11 +53,12 @@ static_assert(sizeof(Struct_140190a40_rhs) == 0x14, "Struct_140190a40_rhs layout
 }
 namespace {
 // Struct_140190a40_lhs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of MapMarkerData at the same offsets
 struct Struct_140190a40_lhs {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;  // 10
+    unsigned char flags;  // 10
     unsigned char _pad_11[0x1];
-    unsigned short unk12;  // 12
+    unsigned short type;  // 12
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140190a40_lhs) == 0x18, "Struct_140190a40_lhs layout");
@@ -116,7 +117,7 @@ bool MapMarkerData::Compare(BaseFormComponent* rhs /* src: GUESS (low) */) {
     Struct_140190a40_lhs* lhs /* src: GUESS (low) */ = (Struct_140190a40_lhs*)this;
     if (TESFullName_CompareComponent(lhs, rhs))
         return true;
-    return lhs->unk10 != *((unsigned char*)((Struct_140190a40_rhs*)rhs)->unk10) || lhs->unk12 != ((Struct_140190a40_rhs*)rhs)->unk12;
+    return lhs->flags != *((unsigned char*)((Struct_140190a40_rhs*)rhs)->unk10) || lhs->type != ((Struct_140190a40_rhs*)rhs)->unk12;
 }
 
 // sub_140190b50  name: MapMarkerData::SetTravelLoc  // src: LE_MAP (matched by hand, confidence: medium: body, callers; MapMarkerData::SetTravelLoc: sets bit 1 (can travel to) of the marker's flags; AddToMap and EnableFastTravel call it)

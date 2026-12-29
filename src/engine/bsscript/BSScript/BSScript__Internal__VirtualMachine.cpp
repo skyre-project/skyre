@@ -337,11 +337,11 @@ static_assert(sizeof(Struct_1414caf90_arr) == 0x18, "Struct_1414caf90_arr layout
 }
 
 namespace {
-// Struct_1414b9750_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1414b9750_cur: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSScript::ObjectTypeInfo, field names from there)
 struct Struct_1414b9750_cur {
-    long unk00;  // 00
+    long _refCount;  // 00
     unsigned char _pad_4[0xC];
-    void* unk10;  // 10
+    void* parentTypeInfo;  // 10
 };
 static_assert(sizeof(Struct_1414b9750_cur) == 0x18, "Struct_1414b9750_cur layout");
 }
@@ -1544,9 +1544,9 @@ unsigned char BSScript__Internal__VirtualMachine::GetMethod(volatile long** srcS
             BSScript_ObjectTypeInfo_GetStateFunction((char*)cur, (__int64*)ctxB, (__int64*)ctxA, (__int64*)outFlag, 1);
             if (*outFlag) {
                 volatile long* oldGlobal = *globalSlot;  // src: GUESS (medium)
-                if (&cur->unk00 != oldGlobal) {
+                if (&cur->_refCount != oldGlobal) {
                     if (cur)
-                        _InterlockedIncrement(&cur->unk00);
+                        _InterlockedIncrement(&cur->_refCount);
                     cur = (Struct_1414b9750_cur*)head;
                     *globalSlot = head;
                     if (oldGlobal) {
@@ -1559,12 +1559,12 @@ unsigned char BSScript__Internal__VirtualMachine::GetMethod(volatile long** srcS
                 }
                 finished = 1;
             } else {
-                volatile long* nextLink = *(volatile long**)&cur->unk10;  // src: GUESS (medium)
-                if (nextLink != &cur->unk00) {
+                volatile long* nextLink = *(volatile long**)&cur->parentTypeInfo;  // src: GUESS (medium)
+                if (nextLink != &cur->_refCount) {
                     if (nextLink)
                         _InterlockedIncrement(nextLink);
                     head = nextLink;
-                    if (_InterlockedExchangeAdd(&cur->unk00, -1) == 1) {
+                    if (_InterlockedExchangeAdd(&cur->_refCount, -1) == 1) {
                         ((BSScript__ObjectTypeInfo*)cur)->Destruct_141491e00();
                         ((void (*)(char*, int))operator_delete_sized)((char*)cur, 0x38);
                     }

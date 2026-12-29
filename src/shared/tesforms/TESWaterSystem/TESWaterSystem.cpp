@@ -178,10 +178,10 @@ static_assert(sizeof(Struct_14052afb0_unk128) == 0x20, "Struct_14052afb0_unk128 
 }
 
 namespace {
-// Struct_14052afb0_ent: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14052afb0_ent: the part of an object this function uses; src: SHAPE (a view, passed to methods of TESWaterReflections, field names from there)
 struct Struct_14052afb0_ent {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;  // 10
+    unsigned short flags;  // 10
 };
 static_assert(sizeof(Struct_14052afb0_ent) == 0x12, "Struct_14052afb0_ent layout");
 }
@@ -1302,7 +1302,7 @@ char TESWaterSystem::AddWater(BSGeometry* sourceGeom /* src: GUESS (medium) */, 
             for (;;) {
                 char* ar = (char*)self_->waterReflections.data;
                 ent = (Struct_14052afb0_ent*)((char**)ar)[reflectIndex];
-                unsigned char b = *(unsigned char*)&ent->unk10;
+                unsigned char b = *(unsigned char*)&ent->flags;
                 unsigned char bit = isLocal ? (b >> 1) : (b >> 2);
                 if (bit & 1) break;
                 if (++reflectIndex >= self_->waterReflections.size) {
@@ -1372,10 +1372,10 @@ L75:
             ent = (Struct_14052afb0_ent*)TESWaterReflections_ctor(ent, &wobj->unk10, mat, reflectQuality, path);
         addrefN((char*)ent);
         if (!this->playerUnderwater && !isLocal)
-            ent->unk10 |= 1;
+            ent->flags |= 1;
         unsigned f = *(unsigned*)&((Struct_BSTriShape_shaderProperty*)shprop)->unk88;
         if (((f & 0x400) || (f & 2)) && bAutoWaterSilhouetteReflections_Water[0])
-            ent->unk10 |= 0x10;
+            ent->flags |= 0x10;
         pushRef((char*)&this->waterReflections, (char*)ent);
         assign((char**)&wobj->unk40, (char*)ent);
         releaseN((char*)ent);

@@ -70,18 +70,19 @@ static_assert(sizeof(Struct_1411d7440_unk90_el) == 0x48, "Struct_1411d7440_unk90
 }
 namespace {
 // Struct_1411d7440_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSPathingSolution at the same offsets
 struct Struct_1411d7440_a1 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int virtualNodeCapacity;  // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* virtualNodes;  // 10
     unsigned char _pad_18[0x70];
-    unsigned char unk88[0x4];           // 88
-    unsigned char unk8C[0x4];           // 8C
-    Struct_1411d7440_unk90_el* unk90;   // 90
+    unsigned char firstLoadedVirtualNodeIndex[0x4];           // 88
+    unsigned char lastLoadedVirtualNodeIndex[0x4];           // 8C
+    Struct_1411d7440_unk90_el* currentPathingNodes;   // 90
     unsigned char _pad_98[0x10];
-    unsigned char unkA8[0x1];           // A8
-    unsigned char unkA9[0x1];           // A9 only its address is used: extent unknown
+    unsigned char incompletePath[0x1];           // A8
+    unsigned char requestGoalUnused[0x1];           // A9 only its address is used: extent unknown
 };
 static_assert(sizeof(Struct_1411d7440_a1) == 0xB0, "Struct_1411d7440_a1 layout");
 }
@@ -332,13 +333,14 @@ struct Opaque_1411d9b70_outPoint;
 struct Opaque_1411d9b70_r2p;
 namespace {
 // Struct_1411d9b70_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSPathingSolution at the same offsets
 struct Struct_1411d9b70_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int virtualNodeCapacity;  // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* virtualNodes;  // 10
     unsigned char _pad_18[0x68];
-    int unk80;  // 80
+    int virtualPathingNodesSize;  // 80
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1411d9b70_self) == 0x88, "Struct_1411d9b70_self layout");
@@ -486,26 +488,26 @@ void BSPathingSolution::Read(PathingStreamLoadGame* stream /* src: GUESS (medium
     unsigned count;
 
     ((void (*)(void*, unsigned*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_4)(stream, &count);
-    BSTSmallArray_SetSize_dd000((char*)&solution->unk08, count);
+    BSTSmallArray_SetSize_dd000((char*)&solution->virtualNodeCapacity, count);
     for (unsigned i = 0; i < count; ++i) {
-        char* base = (char*)&solution->unk10;
-        if (solution->unk08 >= 0) {
-            base = (char*)solution->unk10;
+        char* base = (char*)&solution->virtualNodes;
+        if (solution->virtualNodeCapacity >= 0) {
+            base = (char*)solution->virtualNodes;
         }
         BSVirtualPathingNode_Read(base + (uint64_t)i * 0x38, stream);
     }
 
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_5)(stream, (char*)&solution->unk88);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_5)(stream, (char*)&solution->unk8C);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_5)(stream, (char*)&solution->firstLoadedVirtualNodeIndex);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_5)(stream, (char*)&solution->lastLoadedVirtualNodeIndex);
 
     ((void (*)(void*, unsigned*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_4)(stream, &count);
-    BSTArray_SetCount_dcf10((char*)&solution->unk90, count);
+    BSTArray_SetCount_dcf10((char*)&solution->currentPathingNodes, count);
     for (unsigned i = 0; i < count; ++i) {
-        BSPathingNode_Read((char*)(solution->unk90)[(uint64_t)i].unk00, stream);
+        BSPathingNode_Read((char*)(solution->currentPathingNodes)[(uint64_t)i].unk00, stream);
     }
 
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_A)(stream, (char*)&solution->unkA8);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_A)(stream, (char*)&solution->unkA9);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_A)(stream, (char*)&solution->incompletePath);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_A)(stream, (char*)&solution->requestGoalUnused);
 
     ScrapArr arr;
     ((void (*)(void*, unsigned*))(*(PathingStreamLoadGame_vtbl**)(stream))->DoRead_4)(stream, &count);
@@ -623,7 +625,7 @@ bool BSPathingSolution::FindPointOnVirtualPath(float segPos /* src: GUESS (mediu
     SKD_FN(1411d9b70);
     Struct_1411d9b70_self* self /* src: GUESS (medium) */ = (Struct_1411d9b70_self*)this;
     Opaque_1411d9b70_outPoint* outPoint /* src: GUESS (medium) */ = (Opaque_1411d9b70_outPoint*)outPoint__p;
-    int count = self->unk80;  // src: GUESS (medium)
+    int count = self->virtualPathingNodesSize;  // src: GUESS (medium)
     unsigned int startIdx;  // index of the segment start (r14d) // src: GUESS (medium)
     int endIdx;  // index of the segment end (r15d) // src: GUESS (medium)
     if (segPos == (float)(unsigned long long)(unsigned int)(count - 1)) {
@@ -632,9 +634,9 @@ bool BSPathingSolution::FindPointOnVirtualPath(float segPos /* src: GUESS (mediu
     } else {
         startIdx = (unsigned int)(int)segPos;
         if ((segPos - (float)(int)startIdx) == 0.0f) {
-            char* pathBase = (char*)&self->unk10;  // src: GUESS (medium)
-            if (self->unk08 >= 0)
-                pathBase = (char*)self->unk10;
+            char* pathBase = (char*)&self->virtualNodes;  // src: GUESS (medium)
+            if (self->virtualNodeCapacity >= 0)
+                pathBase = (char*)self->virtualNodes;
             if (BSVirtualPathingNode_IsVirtualTeleportDoorNode((char*)&((Struct_1408e0290_a1_el*)pathBase)[startIdx]))
                 --startIdx;
         }
@@ -648,16 +650,16 @@ bool BSPathingSolution::FindPointOnVirtualPath(float segPos /* src: GUESS (mediu
     bool done = false;
     do {
         if (forward) {
-            if (endIdx >= self->unk80)
+            if (endIdx >= self->virtualPathingNodesSize)
                 return done;
         } else if (endIdx <= 0) {
             return done;
         }
-        int cap = self->unk08;  // src: GUESS (medium)
-        char* inlineBuffer = (char*)&self->unk10;  // src: GUESS (medium)
-        char* base = (cap >= 0) ? *(char**)&self->unk10 : inlineBuffer;  // src: GUESS (medium)
+        int cap = self->virtualNodeCapacity;  // src: GUESS (medium)
+        char* inlineBuffer = (char*)&self->virtualNodes;  // src: GUESS (medium)
+        char* base = (cap >= 0) ? *(char**)&self->virtualNodes : inlineBuffer;  // src: GUESS (medium)
         float* s = (float*)&((Struct_1411d9b70_a2_el*)base)[startIdx];  // segment start record // src: GUESS (medium)
-        char* base2 = (cap >= 0) ? *(char**)&self->unk10 : inlineBuffer;  // src: GUESS (medium)
+        char* base2 = (cap >= 0) ? *(char**)&self->virtualNodes : inlineBuffer;  // src: GUESS (medium)
         float* e = (float*)&((Struct_1411d9b70_base2_el*)base2)[(unsigned int)endIdx];  // segment end record // src: GUESS (medium)
         {
             Ref startCell(*(char**)((char* (*)(void* a))BSPathingLocation_GetCell)(s));

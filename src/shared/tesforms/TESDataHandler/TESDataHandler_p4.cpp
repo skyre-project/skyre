@@ -48,11 +48,11 @@ struct Struct_1401b6ea0_handler_el {
 static_assert(sizeof(Struct_1401b6ea0_handler_el) == 0x18, "Struct_1401b6ea0_handler_el layout");
 }
 namespace {
-// Struct_1401b6ea0_handler: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1401b6ea0_handler: a record only this function uses, as far as it is known; src: SHAPE (used as TESDataHandler by the code it comes from or goes to, field names from there)
 struct Struct_1401b6ea0_handler {
     unsigned char _pad_0[0x6B8];
     unsigned char unk6B8[0x650];        // 6B8  src: SHAPE (embedded object: address only)
-    unsigned char unkD08[0x8];          // D08  src: SHAPE (embedded object: address only)
+    unsigned char interiorCells[0x8];          // D08  src: SHAPE (embedded object: address only)
     long long unkD10;                   // D10
     unsigned char _pad_D18[0x2];
     short unkD1A;                       // D1A
@@ -514,7 +514,7 @@ void TESDataHandler::ReleaseForm(TESForm* pKill /* name src: FO4_PDB */) {
                                 handler->unkD1A = (short)i + 1;
                             }
                             ((long long*)handler->unkD10)[i] = 0;
-                            NiTArray_TESObjectCELL_NiTMallocInterface_TESObjectCELL_Compact(&handler->unkD08);
+                            NiTArray_TESObjectCELL_NiTMallocInterface_TESObjectCELL_Compact(&handler->interiorCells);
                             break;
                         }
                         i = (uint)i + 1;

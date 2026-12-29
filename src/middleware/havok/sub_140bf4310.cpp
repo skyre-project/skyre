@@ -9,10 +9,10 @@
 #include "types/hkaSkeleton.h"
 
 namespace {
-// Struct_140bf4310_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140bf4310_node: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpEntity, field names from there)
 struct Struct_140bf4310_node {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140bf4310_node) == 0x158, "Struct_140bf4310_node layout");
 }
@@ -96,8 +96,8 @@ extern "C" void sub_140bf4310(hkaRagdollInstance* a1, clib::hkQsTransformf* a2, 
 
         hkpRigidBody_setPosition_4cef0(node, &xf.pos, &xf.rot);
         hkpEntity_Activate(node);
-        ((hkpMotion*)&node->unk150)->setLinearVelocity(kVec4_Zero_copy2);
+        ((hkpMotion*)&node->motion)->setLinearVelocity(kVec4_Zero_copy2);
         hkpEntity_Activate(node);
-        ((hkpMotion*)&node->unk150)->setAngularVelocity(kVec4_Zero_copy2);
+        ((hkpMotion*)&node->motion)->setAngularVelocity(kVec4_Zero_copy2);
     }
 }

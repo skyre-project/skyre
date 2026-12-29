@@ -311,10 +311,10 @@ struct Struct_14046b650_pendingObj {
 static_assert(sizeof(Struct_14046b650_pendingObj) == 0x60, "Struct_14046b650_pendingObj layout");
 }
 namespace {
-// Struct_14046b650_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14046b650_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSProcedureFleeExecState by the code it comes from or goes to, field names from there)
 struct Struct_14046b650_self {
     unsigned char _pad_0[0x60];
-    unsigned int unk60;  // 60
+    unsigned int teleportDoorHandle;  // 60
     unsigned char _pad_64[0x5];
     char useDynamicGoalLocation;  // 69  // src: FO4_PDB (confidence: medium) (BGSProcedureFleeExecState::bUseDynamicGoalLocation)
     unsigned char _pad_6A[0x6];
@@ -563,10 +563,10 @@ struct Struct_14046bc90_DAT_1431ec7b8 {
 static_assert(sizeof(Struct_14046bc90_DAT_1431ec7b8) == 0x2C, "Struct_14046bc90_DAT_1431ec7b8 layout");
 }
 namespace {
-// Struct_14046bc90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14046bc90_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSProcedureFleeExecState by the code it comes from or goes to, field names from there)
 struct Struct_14046bc90_self {
     unsigned char _pad_0[0x64];
-    unsigned int unk64;  // 64
+    unsigned int refFleeToHandle;  // 64
     unsigned char _pad_68[0x4];
     char unk6C;  // 6C
     unsigned char _pad_6D[0x3];
@@ -582,10 +582,10 @@ struct Ctx {
 };
 }
 namespace {
-// Struct_14046bd20_cache: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14046bd20_cache: a record only this function uses, as far as it is known; src: SHAPE (used as BGSProcedureFleeExecState by the code it comes from or goes to, field names from there)
 struct Struct_14046bd20_cache {
     unsigned char _pad_0[0x64];
-    unsigned int unk64;  // 64
+    unsigned int refFleeToHandle;  // 64
 };
 static_assert(sizeof(Struct_14046bd20_cache) == 0x68, "Struct_14046bd20_cache layout");
 }
@@ -1071,7 +1071,7 @@ bool BGSProcedureFleeExecState::FindTeleportDoor(void* target__p, void* pendingO
         ((unsigned int* (*)(void* param_1, TESObjectREFR* param_2))CreateRefHandle)(&handleOut, (TESObjectREFR*)spstaticTeleportDoor);
         refreshed = handleOut;
     }
-    self->unk60 = refreshed;
+    self->teleportDoorHandle = refreshed;
     TESObjectREFR* held = (TESObjectREFR*)spstaticTeleportDoor;  // src: GUESS (medium) (global being released)
     bool wasSet = held != 0;  // src: GUESS (medium) (whether a global was present)
     (*(void**)&pcombatActor) = 0;
@@ -1624,7 +1624,7 @@ unsigned int BGSProcedureFleeExecState::FindNearestValidTarget(TESObjectREFR* ta
         foundHandle = BSUntypedPointerHandle_16_10_hNull;
     }
     g_Actor_FindNearestValidTarget_pTESObjectREFR = 0;
-    self->unk64 = foundHandle;
+    self->refFleeToHandle = foundHandle;
     return foundHandle;  // src: GUESS (low)
 }
 
@@ -1637,11 +1637,11 @@ unsigned int BGSProcedureFleeExecState::CacheRefHandle(TESObjectREFR* refr /* sr
     unsigned int refHandle;  // src: GUESS (medium) (output of CreateRefHandle)
     if (!((long long)refr) || (refr->_refCount & 0x3ff) != 0) {
         CreateRefHandle(&refHandle, refr);  // src: GUESS (low)
-        cache->unk64 = refHandle;
+        cache->refFleeToHandle = refHandle;
         return refHandle;  // src: GUESS (low)
     } else {
         unsigned int cachedValue = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (medium) (global value used when refr is null or has no refcount bits)
-        cache->unk64 = cachedValue;
+        cache->refFleeToHandle = cachedValue;
         return cachedValue;  // src: GUESS (low)
     }
 }

@@ -135,10 +135,11 @@ static_assert(sizeof(Struct_1401ccb40_node) == 0x18, "Struct_1401ccb40_node layo
 }
 namespace {
 // Struct_1401ccb40_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of TESFile at the same offsets
 struct Struct_1401ccb40_list {
     unsigned char _pad_0[0x2D8];
-    void* unk2D8;                       // 2D8
-    void* unk2E0;                       // 2E0
+    void* grouplist;                       // 2D8
+    void* grouplistNext;                       // 2E0
 };
 static_assert(sizeof(Struct_1401ccb40_list) == 0x2E8, "Struct_1401ccb40_list layout");
 }
@@ -302,22 +303,22 @@ void* TESFile::OpenGroup(void* payload__p) {
         current = node;
         if (node) {
             // Existing head is moved into a chain link so the tail list keeps it.
-            if (list->unk2D8) {
+            if (list->grouplist) {
                 if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
                 void** chainNode = (void**)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) (0x10 chain link)
                 Struct_1401ccb40_chainLink* chainLink = (Struct_1401ccb40_chainLink*)chainNode;  // src: GUESS (medium) (chain link, nullptr on alloc failure)
                 if (chainNode) {
-                    *chainNode = list->unk2D8;
+                    *chainNode = list->grouplist;
                     chainNode[1] = 0;
                 } else {
                     chainLink = nullptr;
                 }
-                current = list->unk2E0;
+                current = list->grouplistNext;
                 chainLink->unk08 = current;
-                list->unk2E0 = chainLink;
+                list->grouplistNext = chainLink;
             }
-            list->unk2D8 = node;
+            list->grouplist = node;
         }
         // Copy the 16-byte payload into the new node.
         _mm_storeu_si128((__m128i*)node, _mm_loadu_si128((const __m128i*)payload));

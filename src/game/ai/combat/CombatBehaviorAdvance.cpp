@@ -38,10 +38,10 @@ struct Struct_140882fb0_tlsCtx {
 };
 }
 namespace {
-// Struct_140882fb0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140882fb0_target: the part of an object this function uses; src: SHAPE (a view, passed to methods of CombatBehaviorContextCloseMovement, field names from there)
 struct Struct_140882fb0_target {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* targetLocation;  // 08
 };
 }
 namespace {
@@ -192,12 +192,12 @@ void CombatBehaviorAdvance::Update() {
             Struct_140882fb0_tlsCtx* tlsCtx = (Struct_140882fb0_tlsCtx*)core5_tls6a0;  // src: GUESS (medium) TLS context
             SlicePtr slice = *(SlicePtr*)tlsCtx->unk128;  // src: GUESS (medium) scatter slice
             Struct_140882fb0_target* target = (Struct_140882fb0_target*)(slice.base ? (*slice.base + slice.offset) : nullptr);  // src: GUESS (medium) slot address
-            CombatTargetLocation* oldRef = (CombatTargetLocation*)target->unk08;  // src: GUESS (medium) previous handle in slot [retyped vcall CombatTargetLocation: GUESS (confidence: medium), read off the code]
+            CombatTargetLocation* oldRef = (CombatTargetLocation*)target->targetLocation;  // src: GUESS (medium) previous handle in slot [retyped vcall CombatTargetLocation: GUESS (confidence: medium), read off the code]
             if (oldRef != (CombatTargetLocation*)newRef) {
                 if (newRef) {
                     _InterlockedIncrement(&newRef->refCount);
                 }
-                target->unk08 = newRef;
+                target->targetLocation = newRef;
                 if (oldRef) {
                     if (_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1) {
                         oldRef->DeleteThis();

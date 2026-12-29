@@ -240,9 +240,10 @@ struct Struct_1408980d0_ctx;
 }
 namespace {
 // Struct_1408980d0_args: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatBehaviorChase at the same offsets
 struct Struct_1408980d0_args {
-    Struct_1408980d0_ctx* unk00;        // 00
-    Struct_1408980d0_params* unk08;     // 08
+    Struct_1408980d0_ctx* path;        // 00
+    Struct_1408980d0_params* targetLocationSearch;     // 08
     void* targetLocationSearchResult;   // 10  // src: FO4_PDB (confidence: medium) (CombatBehaviorChase::spTargetLocationSearchResult)
 };
 static_assert(sizeof(Struct_1408980d0_args) == 0x18, "Struct_1408980d0_args layout");
@@ -479,11 +480,11 @@ void CombatBehaviorChase::Enter() {
 void CombatBehaviorChase::Update() {
     SKD_FN(1408980d0);
     Struct_1408980d0_args* args /* src: GUESS (medium) */ = (Struct_1408980d0_args*)this;
-    CombatPath_Update((char*)args->unk00);
+    CombatPath_Update((char*)args->path);
 
     RefGuard guard;  // src: GUESS (medium) RAII holder for a refcounted object
 
-    Struct_1408980d0_ctx* ctx = args->unk00;  // src: GUESS (low) args[0] record, shape only
+    Struct_1408980d0_ctx* ctx = args->path;  // src: GUESS (low) args[0] record, shape only
     if (ctx->unk18 == 1 &&
         ((ctx->unk14 - 1) & 0xFFFFFFFD) != 0 &&
         CombatTargetLocationSearchResult_GetResult((char*)args->targetLocationSearchResult, (char**)&guard.p)) {
@@ -502,21 +503,21 @@ void CombatBehaviorChase::Update() {
         }
     }
 
-    ctx = args->unk00;
+    ctx = args->path;
     if (ctx->unk14 - 1 <= 2 &&
         (*(unsigned char*)&ctx->unk30->unk2C & 1) != 0) {
-        Struct_1408980d0_params* params = args->unk08;  // src: GUESS (medium) float at +0x60 read here
+        Struct_1408980d0_params* params = args->targetLocationSearch;  // src: GUESS (medium) float at +0x60 read here
         Pair16 tmp = *(Pair16*)((Struct_1408980d0_tls_6a0*)tls_6a0)->unk128;  // src: GUESS (low) TLS slot descriptor
         Opaque_1408980d0_target* target = (Opaque_1408980d0_target*)(tmp.base ? (void*)(*tmp.base + tmp.offset) : nullptr);  // src: GUESS (medium) object passed to ValidateFlankPath
         if (CombatBehaviorContextFlankingMovement_CheckShouldStop(target, params->unk60)) {
-            CombatPath_Stop((long long*)args->unk00);
+            CombatPath_Stop((long long*)args->path);
         }
     }
 
-    ctx = args->unk00;
+    ctx = args->path;
     unsigned int state = ctx->unk14;  // src: GUESS (medium) state field at +0x14
     if (state == 5) {
-        Struct_1408980d0_params* params = args->unk08;  // src: GUESS (medium) same param block as above
+        Struct_1408980d0_params* params = args->targetLocationSearch;  // src: GUESS (medium) same param block as above
         if (params->unk68 != 2) {
             float val = params->unk60;  // src: GUESS (medium) float param at +0x60
             Struct_1408d3930* tbl = (Struct_1408d3930*)((Struct_1408980d0_x20*)(((Struct_1408980d0_unk158*)(((Struct_1408980d0_tls_6a0*)tls_6a0)->unk158))->unk20))->unk18;  // src: GUESS (low) hash table in TLS chain

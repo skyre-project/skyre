@@ -41,12 +41,12 @@ static_assert(sizeof(Struct_140c5c790_unk40_el) == 0x28, "Struct_140c5c790_unk40
 }
 
 namespace {
-// Struct_140c5c790_tracker: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140c5c790_tracker: the part of an object this function uses; src: SHAPE (a view, passed to methods of hkDataWorldDict::ObjectTracker, field names from there)
 struct Struct_140c5c790_tracker {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* subclasses;  // 20
     unsigned char _pad_28[0x80];
-    char* unkA8;  // A8
+    char* arraysFromClass;  // A8
 };
 static_assert(sizeof(Struct_140c5c790_tracker) == 0xB0, "Struct_140c5c790_tracker layout");
 }
@@ -153,23 +153,23 @@ extern "C" void sub_140c5c790(hkDataWorldDict* self, char** classRef, char* oldM
     arrays.data = 0;
     arrays.size = 0;
     arrays.cap = 0x80000000;
-    int idx = sub_140c60ae0(&tracker->unkA8, klass);
+    int idx = sub_140c60ae0(&tracker->arraysFromClass, klass);
     while (idx != -1) {
-        char* tbl = tracker->unkA8;
+        char* tbl = tracker->arraysFromClass;
         long long o = (long long)idx * 0x10;
         if (arrays.size == (arrays.cap & 0x3fffffff))
             hkArrayUtil_reserveMore((void***)hkContainerTempAllocator_s_alloc, &arrays, 8);
         arrays.data[arrays.size] = *(char**)(tbl + o);
         arrays.size = arrays.size + 1;
-        idx = ((Struct_140c5c790_unkA8*)((char*)tracker->unkA8 + o))->unk08;
+        idx = ((Struct_140c5c790_unkA8*)((char*)tracker->arraysFromClass + o))->unk08;
     }
-    idx = hkSerializeMultiMap_getFirstIndex_60ad0(&tracker->unk20, klass);
+    idx = hkSerializeMultiMap_getFirstIndex_60ad0(&tracker->subclasses, klass);
     if (idx != -1) {
-        char* tbl = tracker->unk20;
+        char* tbl = tracker->subclasses;
         do {
             long long o = (long long)idx * 0x10;
             hkDataWorldDict_ObjectTracker_getTrackedStructArrays((char*)tracker, *(void**)(tbl + o), 1, &arrays);
-            tbl = tracker->unk20;
+            tbl = tracker->subclasses;
             idx = ((Struct_140c5c790_tbl*)((char*)tbl + o))->unk08;
         } while (idx != -1);
     }

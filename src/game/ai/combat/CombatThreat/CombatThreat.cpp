@@ -61,6 +61,7 @@ extern "C" bool CombatThreat_CreateCollisionShape(void* a1, float a2, void* out)
 struct Opaque_140863ac0_out;
 namespace {
 // Struct_140863ac0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatThreat at the same offsets
 struct Struct_140863ac0_self {
     unsigned char _pad_0[0x18];
     float unk18;                        // 18
@@ -69,10 +70,10 @@ struct Struct_140863ac0_self {
     float unk24;                        // 24
     float unk28;                        // 28
     float unk2C;                        // 2C
-    float unk30;                        // 30
+    float radius;                        // 30
     unsigned char _pad_34[0x4];
-    float unk38;                        // 38
-    float unk3C;                        // 3C
+    float coneLength;                        // 38
+    float coneAngle;                        // 3C
     unsigned char _pad_40[0x18];
     float unk58;                        // 58
     float unk5C;                        // 5C
@@ -276,7 +277,7 @@ bool CombatThreat::CreateCollisionShape(float scale, void* out__p) {
     float vx = scale * self->unk58;
     float vz = scale * self->unk60;
     float vy = scale * self->unk5C;
-    float angle = self->unk3C;
+    float angle = self->coneAngle;
 
     Vec3 scaledVel;
     scaledVel.x = vx;
@@ -284,7 +285,7 @@ bool CombatThreat::CreateCollisionShape(float scale, void* out__p) {
     scaledVel.z = vz;
 
     if (angle > 0.0f) {
-        if (self->unk38 > 0.0f) {
+        if (self->coneLength > 0.0f) {
             Mat3x3 mat;
             NiMatrix3_FromEulerAnglesZYX(
                 (unsigned int*)&mat,
@@ -293,10 +294,10 @@ bool CombatThreat::CreateCollisionShape(float scale, void* out__p) {
                 self->unk24);
 
             float unitY = NiPoint3_UNIT_Y;
-            float speedScale = self->unk38;
+            float speedScale = self->coneLength;
             float unitX = g_BSCubeMapCamera_SetFace_float_4;
             float unitZ = g_BSCubeMapCamera_SetFace_float_5;
-            float radiusBase = self->unk30;
+            float radiusBase = self->radius;
 
             float scaledX = unitX * speedScale;
             float scaledY = unitY * speedScale;
@@ -307,7 +308,7 @@ bool CombatThreat::CreateCollisionShape(float scale, void* out__p) {
             rotVec.y = (scaledX * mat.m[4] + scaledY * mat.m[3]) + scaledZ * mat.m[5];
             rotVec.z = (scaledX * mat.m[7] + scaledY * mat.m[6]) + scaledZ * mat.m[8];
 
-            float curAngle = self->unk3C;
+            float curAngle = self->coneAngle;
             if (curAngle > kFloat_0p1745329) {
                 float s = crt_sinf(curAngle);
                 TempBlock tmp;
@@ -366,7 +367,7 @@ bool CombatThreat::CreateCollisionShape(float scale, void* out__p) {
                 }
             }
         } else {
-            float radiusBase = self->unk30;
+            float radiusBase = self->radius;
             if (angle > kFloat_0p1745329) {
                 Out40 dst;
                 memset(&dst.f[0], 0, 6 * sizeof(float));
@@ -398,7 +399,7 @@ bool CombatThreat::CreateCollisionShape(float scale, void* out__p) {
         dst.p1 = self->unk1C;
         dst.tag0 = g_InitCollisionPairDispatchTable_index_3;
         dst.p2 = self->unk20;
-        dst.r = self->unk30;
+        dst.r = self->radius;
         dst.vx = vx;
         dst.vy = vy;
         dst.vz = vz;

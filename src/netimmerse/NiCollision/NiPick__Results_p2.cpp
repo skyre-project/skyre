@@ -49,14 +49,15 @@ static_assert(sizeof(Struct_140f1fd10_minEntry) == 0x24, "Struct_140f1fd10_minEn
 }
 namespace {
 // Struct_140f1fd10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of NiPick::Results at the same offsets
 struct Struct_140f1fd10_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* _data;  // 08
     unsigned char _pad_10[0x2];
-    unsigned short unk12;               // 12
-    short unk14;                        // 14
+    unsigned short _freeIdx;               // 12
+    short _size;                        // 14
     unsigned char _pad_16[0x2];
-    unsigned int unk18;  // 18
+    unsigned int resultsCount;  // 18
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140f1fd10_self) == 0x20, "Struct_140f1fd10_self layout");
@@ -228,9 +229,9 @@ l12:
 void NiPick__Results::FindClosest() {
     SKD_FN(140f1fd10);
     Struct_140f1fd10_self* self = (Struct_140f1fd10_self*)this;
-    unsigned int entryCount = self->unk18;  // src: GUESS (medium) array element count at +0x18
+    unsigned int entryCount = self->resultsCount;  // src: GUESS (medium) array element count at +0x18
     if (entryCount != 0) {
-        long long* slots = (long long*)self->unk08;  // src: GUESS (medium) pointer array at +0x08
+        long long* slots = (long long*)self->_data;  // src: GUESS (medium) pointer array at +0x08
         unsigned int minIndex = 0;  // src: GUESS (medium) index of the chosen entry
         long long firstEntry = slots[0];  // src: GUESS (medium) original value of slot 0
         unsigned int idx = 1;  // src: GUESS (medium) loop index
@@ -249,35 +250,35 @@ void NiPick__Results::FindClosest() {
             } while (idx < entryCount);
         }
         // keep the live count in step with whether slots become empty or filled
-        if (minIndex < self->unk12) {
+        if (minIndex < self->_freeIdx) {
             if (firstEntry == 0) {
-                if (slots[minIndex] != 0) self->unk14 = self->unk14 - 1;
+                if (slots[minIndex] != 0) self->_size = self->_size - 1;
             } else if (slots[minIndex] == 0) {
-                self->unk14 = self->unk14 + 1;
+                self->_size = self->_size + 1;
             }
         } else {
-            self->unk12 = (short)minIndex + 1;
-            if (firstEntry != 0) self->unk14 = self->unk14 + 1;
+            self->_freeIdx = (short)minIndex + 1;
+            if (firstEntry != 0) self->_size = self->_size + 1;
         }
         slots[minIndex] = firstEntry;
-        if (self->unk12 == 0) {
-            self->unk12 = 1;
-            if (minEntry != 0) self->unk14 = self->unk14 + 1;
-            *((long long*)self->unk08) = minEntry;
-            self->unk18 = 1;
+        if (self->_freeIdx == 0) {
+            self->_freeIdx = 1;
+            if (minEntry != 0) self->_size = self->_size + 1;
+            *((long long*)self->_data) = minEntry;
+            self->resultsCount = 1;
             return;
         }
-        slots = (long long*)self->unk08;
+        slots = (long long*)self->_data;
         if (minEntry == 0) {
-            if (*slots != 0) self->unk14 = self->unk14 - 1;
+            if (*slots != 0) self->_size = self->_size - 1;
         } else if (*slots == 0) {
-            self->unk14 = self->unk14 + 1;
+            self->_size = self->_size + 1;
             *slots = minEntry;
-            self->unk18 = 1;
+            self->resultsCount = 1;
             return;
         }
         *slots = minEntry;
-        self->unk18 = 1;
+        self->resultsCount = 1;
     }
 }
 

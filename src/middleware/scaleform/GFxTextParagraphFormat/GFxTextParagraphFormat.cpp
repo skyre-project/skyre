@@ -4,10 +4,10 @@
 #include <intrin.h>
 #include <stdint.h>
 namespace {
-// Struct_140dff010_reader: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140dff010_reader: a record only this function uses, as far as it is known; src: SHAPE (used as GFxTextParagraphFormat by the code it comes from or goes to, field names from there)
 struct Struct_140dff010_reader {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* pTabStops;  // 08
 };
 static_assert(sizeof(Struct_140dff010_reader) == 0x10, "Struct_140dff010_reader layout");
 }
@@ -18,13 +18,13 @@ uint32_t* GFxTextParagraphFormat::GetTabStops(uint32_t* outValue /* src: GUESS (
     SKD_FN(140dff010);
     Struct_140dff010_reader* reader /* src: GUESS (low) */ = (Struct_140dff010_reader*)this;
     // Stream cursor lives at +8 of the reader; read it once up front.
-    uint32_t* cursor = (uint32_t*)reader->unk08;  // src: GUESS (medium)
+    uint32_t* cursor = (uint32_t*)reader->pTabStops;  // src: GUESS (medium)
     if (cursor) {
         if (outValue) {
             *outValue = *cursor;
             _ReadWriteBarrier();
             // Re-read the cursor after the barrier, as the original does.
-            cursor = (uint32_t*)reader->unk08;
+            cursor = (uint32_t*)reader->pTabStops;
         }
         return cursor + 1;
     }

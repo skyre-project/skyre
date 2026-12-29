@@ -132,6 +132,7 @@ static_assert(sizeof(Struct_1411ece40_dst) == 0x30, "Struct_1411ece40_dst layout
 }
 namespace {
 // Struct_1411ece40_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSCompressedNavmeshBounds at the same offsets
 struct Struct_1411ece40_src {
     float unk00;                        // 00
     float unk04;                        // 04
@@ -139,10 +140,10 @@ struct Struct_1411ece40_src {
     float unk0C;                        // 0C
     float unk10;                        // 10
     float unk14;                        // 14
-    void* unk18;                        // 18
-    Struct_1411ece40_unk20_el* unk20;   // 20
-    unsigned char unk28;                // 28
-    unsigned char unk29;                // 29
+    void* triangles;                        // 18
+    Struct_1411ece40_unk20_el* vertices;   // 20
+    unsigned char numTriangles;                // 28
+    unsigned char numVertices;                // 29
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_1411ece40_src) == 0x30, "Struct_1411ece40_src layout");
@@ -268,36 +269,36 @@ unsigned long long BSCompressedNavmeshBounds::ToBSNavmeshBounds(void* arBounds__
     arBounds->unk0C = *(unsigned int*)&src->unk0C;
     arBounds->unk10 = *(unsigned int*)&src->unk10;
     arBounds->unk14 = *(unsigned int*)&src->unk14;
-    arBounds->unk28 = src->unk28;
-    unsigned char count16 = src->unk28;  // src: GUESS (medium) -- element count, 6 bytes each
+    arBounds->unk28 = src->numTriangles;
+    unsigned char count16 = src->numTriangles;  // src: GUESS (medium) -- element count, 6 bytes each
     if (count16) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         }
-        u64 size16 = 6ULL * src->unk28;  // src: GUESS (medium)
+        u64 size16 = 6ULL * src->numTriangles;  // src: GUESS (medium)
         ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
         arBounds->unk18 = heap->Allocate(size16, 8);
         unsigned short i = 0;
-        while (i < src->unk28) {
+        while (i < src->numTriangles) {
             u64 idx = i;
             i++;
             u64 srcOff = idx * 3;  // src: GUESS (low)
             u64 dstOff = idx * 3;  // src: GUESS (low)
             ((unsigned short*)(arBounds->unk18))[dstOff] =
-                ((unsigned char*)(src->unk18))[srcOff];
+                ((unsigned char*)(src->triangles))[srcOff];
             ((unsigned short*)(arBounds->unk18))[dstOff + 1] =
-                ((unsigned char*)(src->unk18))[srcOff + 1];
+                ((unsigned char*)(src->triangles))[srcOff + 1];
             ((unsigned short*)(arBounds->unk18))[dstOff + 2] =
-                ((unsigned char*)(src->unk18))[srcOff + 2];
+                ((unsigned char*)(src->triangles))[srcOff + 2];
         }
     }
-    arBounds->unk2A = src->unk29;
-    unsigned long long ret = src->unk29;  // src: GUESS (medium) -- return value
+    arBounds->unk2A = src->numVertices;
+    unsigned long long ret = src->numVertices;  // src: GUESS (medium) -- return value
     if ((unsigned char)ret) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         }
-        u64 size12 = 12ULL * src->unk29;  // src: GUESS (medium)
+        u64 size12 = 12ULL * src->numVertices;  // src: GUESS (medium)
         ScrapHeap* heap2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
         u64* vecBuf = heap2->Allocate(size12, 8);  // src: GUESS (medium) -- float-triple array
         arBounds->unk20 = vecBuf;
@@ -312,16 +313,16 @@ unsigned long long BSCompressedNavmeshBounds::ToBSNavmeshBounds(void* arBounds__
         if (extentX >= 1.0f) scaleX = extentX * kScale;
         if (extentY >= 1.0f) scaleY = extentY * kScale;
         if (extentZ >= 1.0f) scaleZ = extentZ * kScale;
-        if (src->unk29) {
+        if (src->numVertices) {
             do {
                 Opaque_1411ece40_vecBase* vecBase = (Opaque_1411ece40_vecBase*)arBounds->unk20;  // src: GUESS (medium)
                 u64 idx = elemIndex++;
                 u64 tripleIdx = 3 * idx;  // src: GUESS (low)
-                Struct_1411ece40_bytes* bytes = (Struct_1411ece40_bytes*)(src->unk20)[idx].unk00;  // src: GUESS (medium)
+                Struct_1411ece40_bytes* bytes = (Struct_1411ece40_bytes*)(src->vertices)[idx].unk00;  // src: GUESS (medium)
                 ((float*)vecBase)[tripleIdx] = (float)bytes->unk00 * scaleX + src->unk00;
                 ((float*)vecBase)[tripleIdx + 1] = (float)bytes->unk01 * scaleY + src->unk04;
                 ((float*)vecBase)[tripleIdx + 2] = (float)bytes->unk02 * scaleZ + src->unk08;
-                ret = src->unk29;
+                ret = src->numVertices;
             } while (elemIndex < (unsigned short)ret);
         }
     }

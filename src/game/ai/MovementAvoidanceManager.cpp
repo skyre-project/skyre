@@ -147,13 +147,13 @@ struct Struct_1407934c0_self_2 {
 };
 }
 namespace {
-// Struct_1407934c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1407934c0_self: a record only this function uses, as far as it is known; src: SHAPE (used as IMovementAvoidanceManager by the code it comes from or goes to, field names from there)
 struct Struct_1407934c0_self {
     void* unk00;                        // 00
     unsigned char unk08[0x1];           // 08  src: SHAPE (embedded object: address only)
     unsigned char unk09[0x3];           // 09  src: SHAPE (embedded object: address only)
     unsigned char _pad_C[0xC];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char trackedActors[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 }
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
@@ -383,7 +383,7 @@ IMovementAvoidanceManager* MovementAvoidanceManager::Construct() {
   self->unk00 = MovementAvoidanceManager_vftable;
   *(void**)((Struct_1407934c0_self_2*)self)->unk0C = 0;
   {
-    Guard g((char*)&self->unk18);  // src: GUESS (low)
+    Guard g((char*)&self->trackedActors);  // src: GUESS (low)
     EHCALL(BSTArrayHeapAllocator_ctor(g.p));
     EHCALL(((char* (*)(void* a))BSTArrayBase_ctor)(g.p + 0x10));
   }

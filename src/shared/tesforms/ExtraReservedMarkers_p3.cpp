@@ -6,9 +6,10 @@
 #include "global_names.h"  // global names
 namespace {
 // Struct_1401821a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of ExtraReservedMarkers at the same offsets
 struct Struct_1401821a0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* reservedMarkerArray;  // 10
     unsigned char _pad_18[0x8];
     unsigned int unk20;  // 20
     unsigned char _pad_24[0x4];
@@ -29,7 +30,7 @@ bool ExtraReservedMarkers::GetMarkerReserved(int key /* src: GUESS (medium) */) 
     unsigned long long idx = 0;  // src: GUESS (medium) -- index into the 12-byte entry array
     unsigned count = self->unk20;  // src: GUESS (medium) -- number of entries
     if (count != 0) {
-        char* entries = (char*)self->unk10;  // src: GUESS (medium) -- entry array base
+        char* entries = (char*)self->reservedMarkerArray;  // src: GUESS (medium) -- entry array base
         do {
             if (key == *(int*)(entries + 4 + idx * 0xc)) {
                 // expiry test: entry time minus the global "now" value

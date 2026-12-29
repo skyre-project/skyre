@@ -28,12 +28,12 @@ struct Struct_140994c20_a1_el {
 }
 
 namespace {
-// Struct_140994c20_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140994c20_elem: the part of an object this function uses; src: SHAPE (a view, passed to methods of MapMenuMarker, field names from there)
 struct Struct_140994c20_elem {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int ref;  // 08
     unsigned char _pad_C[0xC];
-    unsigned int unk18;  // 18
+    unsigned int type;  // 18
     unsigned char _pad_1C[0x14];
     char unk30;  // 30
     unsigned char _pad_31[0x3];
@@ -257,8 +257,8 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* a1) {
             if (count != 0) {
                 do {
                     Struct_140994c20_elem* elem = (Struct_140994c20_elem*)&((Struct_140994c20_a1_el*)(*(char**)a1))[(u64)i];
-                    if (elem->unk18 == 1 && IsMarkerOfActiveQuest((char*)elem, (char*)a1)) {
-                        unsigned int key = elem->unk08;
+                    if (elem->type == 1 && IsMarkerOfActiveQuest((char*)elem, (char*)a1)) {
+                        unsigned int key = elem->ref;
                         unsigned int bucket = (*(unsigned int(__fastcall**)(ScrapMap*, unsigned int))((Struct_140994c20_vftable*)map.vftable)->unk08)(&map, key);
                         ScrapMapNode* node = map.buckets[bucket];
                         if (node) {
@@ -287,7 +287,7 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* a1) {
                 do {
                     Struct_140994c20_elem* elem = (Struct_140994c20_elem*)&((Struct_140994c20_a1_el*)(*(char**)a1))[(u64)j];
                     if (MapMenuMarker_GetFrame((char*)elem) == 0x3D) {
-                        unsigned int key = elem->unk08;
+                        unsigned int key = elem->ref;
                         unsigned int bucket = (*(unsigned int(__fastcall**)(ScrapMap*, unsigned int))((Struct_140994c20_vftable*)map.vftable)->unk08)(&map, key);
                         ScrapMapNode* node = map.buckets[bucket];
                         char flag;
@@ -346,7 +346,7 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* a1) {
                 float negOne = kFloat_Neg1;
                 do {
                     Struct_140994c20_elem* elem = (Struct_140994c20_elem*)&((Struct_140994c20_a1_el*)(*(char**)a1))[(u64)idx];
-                    unsigned int handle = elem->unk08;
+                    unsigned int handle = elem->ref;
                     RefPtr ref;
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &ref.ptr);
 
@@ -374,7 +374,7 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* a1) {
                             sy = outY;
                             sx = outX;
 
-                            if (elem->unk18 == 1) {
+                            if (elem->type == 1) {
                                 if (sx < boundMinX || sx > boundMaxX || sy < boundMinY || sy > boundMaxY) {
                                     float origX = sx;
                                     float origY = sy;

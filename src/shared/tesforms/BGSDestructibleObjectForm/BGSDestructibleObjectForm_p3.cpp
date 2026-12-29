@@ -373,11 +373,12 @@ namespace {
 }
 namespace {
 // Struct_1401d5ec0_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of DestructibleObjectData at the same offsets
 struct Struct_1401d5ec0_entries {
-    int unk00;                          // 00
-    unsigned char unk04;                // 04
+    int health;                          // 00
+    unsigned char numStages;                // 04
     unsigned char _pad_5[0x3];
-    void* unk08;  // 08
+    void* stagesArray;  // 08
 };
 static_assert(sizeof(Struct_1401d5ec0_entries) == 0x10, "Struct_1401d5ec0_entries layout");
 }
@@ -946,18 +947,18 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionTerminalTime(unsigne
     int prevWeight = 0;  // src: GUESS (medium)
     unsigned int index = 0;  // src: GUESS (medium)
     Struct_1401d5ec0_found* found = 0;  // src: GUESS (medium)
-    float prevValue = (float)((float)entries->unk00 * (float)levelInt) * 0.0099999998f;  // src: GUESS (medium)
-    if (entries->unk04) {
+    float prevValue = (float)((float)entries->health * (float)levelInt) * 0.0099999998f;  // src: GUESS (medium)
+    if (entries->numStages) {
         for (;;) {
-            Struct_1401d5ec0_entry* entry = (Struct_1401d5ec0_entry*)((char**)entries->unk08)[(size_t)index];  // src: GUESS (medium)
+            Struct_1401d5ec0_entry* entry = (Struct_1401d5ec0_entry*)((char**)entries->stagesArray)[(size_t)index];  // src: GUESS (medium)
             unsigned char entryLevel = entry->unk01;  // src: GUESS (medium)
             if (entryLevel < (unsigned char)levelInt) {
                 if (!prevWeight)
                     return -1.0f;
                 int entryLevelInt = entryLevel;  // src: GUESS (medium)
                 BGSExplosion* entryForm = (BGSExplosion*)entry->unk08;  // src: GUESS (medium)
-                accum = accum + (prevValue - (float)((float)((float)entries->unk00 * (float)entryLevelInt) * 0.0099999998f)) / (float)prevWeight;
-                prevValue = (float)((float)entries->unk00 * (float)entryLevelInt) * 0.0099999998f;
+                accum = accum + (prevValue - (float)((float)((float)entries->health * (float)entryLevelInt) * 0.0099999998f)) / (float)prevWeight;
+                prevValue = (float)((float)entries->health * (float)entryLevelInt) * 0.0099999998f;
                 if (entryForm) {
                     if (((float (*)(BGSExplosion* p))BGSExplosion_GetOuterRadius)(entryForm) >= threshold) {
                         found = (Struct_1401d5ec0_found*)entry->unk08;
@@ -969,7 +970,7 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionTerminalTime(unsigne
             entries = (Struct_1401d5ec0_entries*)self->data;
             ++index;
             prevWeight = entry->unk04;
-            if (index >= entries->unk04)
+            if (index >= entries->numStages)
                 return -1.0f;
         }
         if (outEntry)

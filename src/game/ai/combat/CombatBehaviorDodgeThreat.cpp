@@ -185,10 +185,10 @@ struct Struct_14087e8b0_unk158 {
 static_assert(sizeof(Struct_14087e8b0_unk158) == 0x28, "Struct_14087e8b0_unk158 layout");
 }
 namespace {
-// Struct_14087e8b0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14087e8b0_holder: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorDodgeThreat by the code it comes from or goes to, field names from there)
 struct Struct_14087e8b0_holder {
-    void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    void* path;                        // 00
+    unsigned char pathingRequest[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14087e8b0_holder) == 0x10, "Struct_14087e8b0_holder layout");
 }
@@ -357,14 +357,14 @@ void CombatBehaviorDodgeThreat::LoadGame(BGSLoadGameBuffer* src /* src: GUESS (m
 void CombatBehaviorDodgeThreat::Exit() {
     SKD_FN(14087e8b0);
     Struct_14087e8b0_holder* holder /* src: GUESS (medium) */ = (Struct_14087e8b0_holder*)this;
-    NiRefObject* ref = (NiRefObject*)holder->unk00;  // src: GUESS (high)
+    NiRefObject* ref = (NiRefObject*)holder->path;  // src: GUESS (high)
     if (ref) {
-        holder->unk00 = nullptr;
+        holder->path = nullptr;
         if (_InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1) {
             ref->DeleteThis();
         }
     }
-    char** slot = (char**)&holder->unk08;  // src: GUESS (medium)
+    char** slot = (char**)&holder->pathingRequest;  // src: GUESS (medium)
     if (*slot) {
         ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
         Struct_14087e8b0_ctx* ctx = (Struct_14087e8b0_ctx*)tlsBase->unk6A0;  // src: GUESS (low)

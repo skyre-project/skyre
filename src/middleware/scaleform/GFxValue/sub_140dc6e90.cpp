@@ -33,14 +33,15 @@ static_assert(sizeof(Struct_140dc6e90_v9) == 0x14, "Struct_140dc6e90_v9 layout")
 
 namespace {
 // Struct_140dc6e90_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASObject at the same offsets
 struct Struct_140dc6e90_v7 {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int RefCount;  // 10
     unsigned char _pad_14[0xC];
-    void* unk20;  // 20
+    void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* pProto;  // 30
     unsigned char _pad_38[0x30];
     void* unk68;                        // 68
     long long unk70;                    // 70
@@ -127,18 +128,18 @@ extern "C" long long* sub_140dc6e90(Struct_140dc6e90_a1* a1, long long* object /
     if (prototypeObject) {
         Struct_140dc6e90_v8* v8 = (Struct_140dc6e90_v8*)GASGlobalContext_GetPrototype((char*)object, 1);
         GASObject_ctor_10ff0((Obj*)prototypeObject, (void**)&ctx);
-        prototypeObject->unk00 = vtbl_141a36d58;
-        prototypeObject->unk20 = vtbl_141a36da0;
-        if (!prototypeObject->unk30) {
+        prototypeObject->__vftable = vtbl_141a36d58;
+        prototypeObject->objectInterfaceVtable = vtbl_141a36da0;
+        if (!prototypeObject->pProto) {
             *(unsigned char*)&key = 3;
             *(unsigned char*)v20 = 0xA;
-            GASObject_SetMemberRaw((long long*)&prototypeObject->unk20, (long long*)&ctx, ctx.ptr + 0x50, (char*)v20, (unsigned char*)&key);
+            GASObject_SetMemberRaw((long long*)&prototypeObject->objectInterfaceVtable, (long long*)&ctx, ctx.ptr + 0x50, (char*)v20, (unsigned char*)&key);
             GASValue_dtor((char*)v20);
         }
         if (v8) {
             v8->unk10 = (v8->unk10 + 1) & 0x8FFFFFFF;
         }
-        Struct_140dc6e90_v9* v9 = (Struct_140dc6e90_v9*)prototypeObject->unk30;
+        Struct_140dc6e90_v9* v9 = (Struct_140dc6e90_v9*)prototypeObject->pProto;
         if (v9) {
             unsigned int rc = v9->unk10;
             if ((rc & 0x3FFFFFF) != 0) {
@@ -146,7 +147,7 @@ extern "C" long long* sub_140dc6e90(Struct_140dc6e90_a1* a1, long long* object /
                 GRefCountBaseGC_323_ReleaseInternal((char*)v9);
             }
         }
-        prototypeObject->unk30 = v8;
+        prototypeObject->pProto = v8;
         prototypeObject->unk80 = 0;
         prototypeObject->unk70 = 0;
         prototypeObject->unk78 = 0;
@@ -154,14 +155,14 @@ extern "C" long long* sub_140dc6e90(Struct_140dc6e90_a1* a1, long long* object /
         prototypeObject->unk88 = 0;
         prototypeObject->unk90 = 0;
         prototypeObject->unkA0 = 0;
-        prototypeObject->unk00 = vtbl_141a36e48;
-        prototypeObject->unk20 = vtbl_141a36e90;
+        prototypeObject->__vftable = vtbl_141a36e48;
+        prototypeObject->objectInterfaceVtable = vtbl_141a36e90;
         prototypeObject->unk68 = vtbl_141a36f38;
         GASObject_SetConstMemberRaw((char*)&prototypeObject->unk68, (char*)prototypeObject, &ctx.ptr, a1);
-        prototypeObject->unk00 = vtbl_141a36f40;
-        prototypeObject->unk20 = vtbl_141a36f88;
+        prototypeObject->__vftable = vtbl_141a36f40;
+        prototypeObject->objectInterfaceVtable = vtbl_141a36f88;
         prototypeObject->unk68 = vtbl_141a37030;
-        prototypeObject->unk10 = (prototypeObject->unk10 + 1) & 0x8FFFFFFF;
+        prototypeObject->RefCount = (prototypeObject->RefCount + 1) & 0x8FFFFFFF;
     } else {
         prototypeObject = nullptr;
     }
@@ -200,9 +201,9 @@ extern "C" long long* sub_140dc6e90(Struct_140dc6e90_a1* a1, long long* object /
     GASValue_dtor((char*)v20);
 
     if (prototypeObject) {
-        unsigned int rc = prototypeObject->unk10;
+        unsigned int rc = prototypeObject->RefCount;
         if ((rc & 0x3FFFFFF) != 0) {
-            prototypeObject->unk10 = rc - 1;
+            prototypeObject->RefCount = rc - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)prototypeObject);
         }
     }

@@ -89,11 +89,12 @@ static_assert(sizeof(Struct_1407adfc0_child) == 0xB8, "Struct_1407adfc0_child la
 
 namespace {
 // Struct_1407adfc0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of PlayerControls at the same offsets
 struct Struct_1407adfc0_self {
     unsigned char _pad_0[0x3E];
     char unk3E;  // 3E
     unsigned char _pad_3F[0x129];
-    void* unk168;  // 168
+    void* actorArrayLock;  // 168
 };
 static_assert(sizeof(Struct_1407adfc0_self) == 0x170, "Struct_1407adfc0_self layout");
 }
@@ -785,7 +786,7 @@ BSEventNotifyControl PlayerControls::ProcessEvent(char* ctx /* src: GUESS (low) 
     if (((Struct_1407adfc0_a1*)ctx)->unk08) {
         // self - 0x10 is the base of the enclosing object
         PlayerControls_SetupHeldStatesForForceRelease((char*)self - 0x10);
-        Struct_1407adfc0_child* child = (Struct_1407adfc0_child*)self->unk168;  // src: GUESS (medium)
+        Struct_1407adfc0_child* child = (Struct_1407adfc0_child*)self->actorArrayLock;  // src: GUESS (medium)
         if (child && child->activeSixaxisID != -1) {
             LookHandler_ResetSixaxis(child);
             return BSEventNotifyControl::kContinue;

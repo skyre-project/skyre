@@ -266,9 +266,9 @@ struct NiStr_14156c160 {
 }
 extern "C" void NiString_Concatenate_6cb40(void* a1, char a2);
 namespace {
-// Struct_14156e950_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14156e950_slot: a record only this function uses, as far as it is known; src: SHAPE (used as NiString by the code it comes from or goes to, field names from there)
 struct Struct_14156e950_slot {
-    void* unk00;  // 00
+    void* handle;  // 00
 };
 static_assert(sizeof(Struct_14156e950_slot) == 0x8, "Struct_14156e950_slot layout");
 }
@@ -1409,9 +1409,9 @@ unsigned long long* NiString::sub_14156e0a0(char appendChar /* src: GUESS (mediu
 void NiString::CopyOnWrite(char force /* src: GUESS (medium) */) {
     SKD_FN(14156e950);
     Struct_14156e950_slot* slot /* src: GUESS (medium) */ = (Struct_14156e950_slot*)this;
-    char* obj = (char*)slot->unk00;  // src: GUESS (medium)
+    char* obj = (char*)slot->handle;  // src: GUESS (medium)
     if ((obj && *(unsigned long long*)(obj - 0x10) > 1) || force) {
-        slot->unk00 = ((void* (*)(void* a))NiString_AllocateAndCopyHandle)(obj);
+        slot->handle = ((void* (*)(void* a))NiString_AllocateAndCopyHandle)(obj);
         if (obj) {
             _InterlockedDecrement64((volatile long long*)(obj - 0x10));
             if (*(long long*)(obj - 0x10) == 0)

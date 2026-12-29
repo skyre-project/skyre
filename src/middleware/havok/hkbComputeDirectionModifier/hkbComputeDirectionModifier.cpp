@@ -4,13 +4,13 @@
 #include <intrin.h>
 #include <stdint.h>
 namespace {
-// Struct_140b06b50_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140b06b50_a1: a record only this function uses, as far as it is known; src: SHAPE (used as hkbComputeDirectionModifier by the code it comes from or goes to, field names from there)
 struct Struct_140b06b50_a1 {
     unsigned char _pad_0[0x70];
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
+    unsigned int groundAngleOut;                 // 70
+    unsigned int upAngleOut;                 // 74
     unsigned char _pad_78[0x9];
-    unsigned char unk81;  // 81
+    unsigned char computedOutput;  // 81
     unsigned char _pad_82[0x6];
 };
 static_assert(sizeof(Struct_140b06b50_a1) == 0x88, "Struct_140b06b50_a1 layout");
@@ -28,14 +28,14 @@ struct Struct_140b06b50_a2 {
 static_assert(sizeof(Struct_140b06b50_a2) == 0x30, "Struct_140b06b50_a2 layout");
 }
 namespace {
-// Struct_140b06b80_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140b06b80_dst: a record only this function uses, as far as it is known; src: SHAPE (used as hkbComputeDirectionModifier by the code it comes from or goes to, field names from there)
 struct Struct_140b06b80_dst {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    unsigned int unk70;                 // 70
-    unsigned int unk74;                 // 74
+    unsigned char pointOut[0x10];          // 60  src: SHAPE (embedded object: address only)
+    unsigned int groundAngleOut;                 // 70
+    unsigned int upAngleOut;                 // 74
     unsigned char _pad_78[0x9];
-    unsigned char unk81;  // 81
+    unsigned char computedOutput;  // 81
     unsigned char _pad_82[0x6];
 };
 static_assert(sizeof(Struct_140b06b80_dst) == 0x88, "Struct_140b06b80_dst layout");
@@ -59,9 +59,9 @@ void hkbComputeDirectionModifier::getInternalState_140b06b50(void* a2__p) {
     const Struct_140b06b50_a1* a1 = (const Struct_140b06b50_a1*)this;
     Struct_140b06b50_a2* a2 = (Struct_140b06b50_a2*)a2__p;
     _mm_store_ps(reinterpret_cast<float*>((char*)&a2->unk10), _mm_load_ps(reinterpret_cast<const float*>((const char*)a1 + 0x60)));
-    a2->unk20 = a1->unk70;
-    a2->unk24 = a1->unk74;
-    a2->unk28 = a1->unk81;
+    a2->unk20 = a1->groundAngleOut;
+    a2->unk24 = a1->upAngleOut;
+    a2->unk28 = a1->computedOutput;
 }
 
 // sub_140b06b80  name: hkbComputeDirectionModifier::setInternalState  // src: LE_MAP (?setInternalState@hkbComputeDirectionModifier@@UAEXABVhkReferencedObject@@@Z, matched by vtable slot 0x10 of hkbComputeDirectionModifier)
@@ -70,8 +70,8 @@ void hkbComputeDirectionModifier::setInternalState_140b06b80(void* src__p) {
     SKD_FN(140b06b80);
     Struct_140b06b80_dst* dst = (Struct_140b06b80_dst*)this;
     const Struct_140b06b80_src* src = (const Struct_140b06b80_src*)src__p;
-    (*(__m128*)&dst->unk60) = *(const __m128*)((const char*)src + 0x10);
-    dst->unk70 = src->unk20;
-    dst->unk74 = src->unk24;
-    dst->unk81 = src->unk28;
+    (*(__m128*)&dst->pointOut) = *(const __m128*)((const char*)src + 0x10);
+    dst->groundAngleOut = src->unk20;
+    dst->upAngleOut = src->unk24;
+    dst->computedOutput = src->unk28;
 }

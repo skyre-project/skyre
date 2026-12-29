@@ -176,9 +176,9 @@ extern "C" int DAT_14369ac98;
 extern "C" char DAT_1419608c0[];
 struct BGSSaveGameBuffer;
 namespace {
-// Struct_1408aa8a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1408aa8a0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorOrbit by the code it comes from or goes to, field names from there)
 struct Struct_1408aa8a0_self {
-    void* unk00;                        // 00
+    void* path;                        // 00
     float unk08;                        // 08
     unsigned char _pad_C[0x4];
 };
@@ -189,9 +189,9 @@ extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 struct BGSLoadGameBuffer;
 namespace {
-// Struct_1408aa8e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1408aa8e0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorOrbit by the code it comes from or goes to, field names from there)
 struct Struct_1408aa8e0_self {
-    void* unk00;                        // 00
+    void* path;                        // 00
     float unk08;                        // 08
     unsigned char _pad_C[0x4];
 };
@@ -339,7 +339,7 @@ CombatBehaviorTreeNodeObject* CombatBehaviorOrbit::Create() {
 void CombatBehaviorOrbit::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408aa8a0);
     Struct_1408aa8a0_self* self = (Struct_1408aa8a0_self*)this;
-    CombatObject_Save(stream, self->unk00);
+    CombatObject_Save(stream, self->path);
     AITimer_SaveGame(&self->unk08, stream);
 }
 
@@ -349,11 +349,11 @@ void CombatBehaviorOrbit::LoadGame(BGSLoadGameBuffer* stream) {
     SKD_FN(1408aa8e0);
     Struct_1408aa8e0_self* self = (Struct_1408aa8e0_self*)this;
     CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
-    RcObj* oldRef = (RcObj*)self->unk00;  // src: GUESS (medium)
-    if (self->unk00 != (void*)newRef) {
+    RcObj* oldRef = (RcObj*)self->path;  // src: GUESS (medium)
+    if (self->path != (void*)newRef) {
         if (newRef)
             _InterlockedIncrement((volatile long*)(&newRef->_refCount));
-        self->unk00 = newRef;
+        self->path = newRef;
         // Release the previous reference; free it when the count drops to zero.
         if (oldRef && _InterlockedExchangeAdd(&oldRef->rc, -1) == 1)
             ((NiRefObject*)oldRef)->DeleteThis();

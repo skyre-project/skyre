@@ -39,11 +39,11 @@ namespace {
 struct Struct_140f0e540_record;
 }
 namespace {
-// Struct_140f0e540_records: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140f0e540_records: a record only this function uses, as far as it is known; src: SHAPE (used as NiSkinData by the code it comes from or goes to, field names from there)
 struct Struct_140f0e540_records {
     unsigned char _pad_0[0x50];
-    Struct_140f0e540_record* unk50;     // 50
-    unsigned int unk58;                 // 58
+    Struct_140f0e540_record* boneData;     // 50
+    unsigned int bones;                 // 58
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_140f0e540_records) == 0x60, "Struct_140f0e540_records layout");
@@ -79,8 +79,8 @@ extern "C" int DAT_14369ac98;
 void NiSkinData::SortAndMergeBoneData() {
     SKD_FN(140f0e540);
     Struct_140f0e540_records* records /* src: GUESS (low) */ = (Struct_140f0e540_records*)this;
-    for (unsigned recordIdx = 0; recordIdx < records->unk58; ++recordIdx) {  // src: GUESS (medium)
-        Struct_140f0e540_record* record = &records->unk50[recordIdx];  // src: GUESS (medium)
+    for (unsigned recordIdx = 0; recordIdx < records->bones; ++recordIdx) {  // src: GUESS (medium)
+        Struct_140f0e540_record* record = &records->boneData[recordIdx];  // src: GUESS (medium)
         qsort(record->unk48, record->unk50, 8, CompareIndices_0dfd0);
         unsigned uniqueCount = 1;  // src: GUESS (medium)
         unsigned keyCount = record->unk50;  // src: GUESS (medium)

@@ -245,10 +245,10 @@ struct Opaque_140feaf60_newBuf;
 // Opaque_14100bac0_buf2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14100bac0_buf2;
 namespace {
-// Struct_14100bac0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14100bac0_owner: a record only this function uses, as far as it is known; src: SHAPE (used as BSGraphics::Renderer by the code it comes from or goes to, field names from there)
 struct Struct_14100bac0_owner {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* device;  // 48
 };
 static_assert(sizeof(Struct_14100bac0_owner) == 0x50, "Struct_14100bac0_owner layout");
 }
@@ -281,10 +281,10 @@ struct Struct_14100d7e0_result {
 static_assert(sizeof(Struct_14100d7e0_result) == 0x10, "Struct_14100d7e0_result layout");
 }
 namespace {
-// Struct_14100d7e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14100d7e0_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSGraphics::Renderer by the code it comes from or goes to, field names from there)
 struct Struct_14100d7e0_self {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* device;  // 48
 };
 static_assert(sizeof(Struct_14100d7e0_self) == 0x50, "Struct_14100d7e0_self layout");
 }
@@ -964,7 +964,7 @@ SkinPartitionIndexBuffer* BSGraphics__Renderer::Create(Struct_14100bac0* srcData
     // v20[2] / v21 / v22; CreateBuffer read garbage flags and failed -> skinned geometry had no index buffer.)
     unsigned int bufDesc[6] = {2 * count, 0, 2, 0, 0, 0};  // D3D11_USAGE_DEFAULT, D3D11_BIND_INDEX_BUFFER (src: GUESS (low))
     const void* subData[2] = {indexData, 0};  // src: GUESS (medium)
-    char* dev = (char*)owner->unk48;  // src: GUESS (medium)
+    char* dev = (char*)owner->device;  // src: GUESS (medium)
     ((void (*)(void*, void*, const void**, void*))(*(ID3D11Device_vtbl**)dev)->CreateBuffer)(dev, bufDesc, subData, &record->indexBuffer);
 
     return record;  // src: GUESS (low)
@@ -986,7 +986,7 @@ void* BSGraphics__Renderer::CreateIndexBuffer_0d7e0(int scale /* src: GUESS (low
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_14100d7e0_result* result = (Struct_14100d7e0_result*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10u, 0, 0);  // src: GUESS (medium) allocated 0x10-byte object
-    char* target = (char*)self->unk48;  // src: GUESS (low) object whose vtable is dispatched
+    char* target = (char*)self->device;  // src: GUESS (low) object whose vtable is dispatched
     ((void (*)(void*, void*, void*, void*))(*(ID3D11Device_vtbl**)target)->CreateBuffer)(target, &blob, &ctx, result);
     result->unk08 = 1;
     return result;

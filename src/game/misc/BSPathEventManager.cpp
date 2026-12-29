@@ -30,11 +30,11 @@ static_assert(sizeof(Struct_141211670_members) == 0x58, "Struct_141211670_member
 }
 
 namespace {
-// Struct_141211670_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141211670_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSPathEventManager by the code it comes from or goes to, field names from there)
 struct Struct_141211670_self {
     void* unk00;                        // 00
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x64];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char eventSource[0x64];          // 10  src: SHAPE (embedded object: address only)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_141211670_self) == 0x78, "Struct_141211670_self layout");
@@ -235,7 +235,7 @@ BSPathEventManager* BSPathEventManager::Construct() {
     BSPathEventManager_pInstance = secBase - 8;
   else
     BSPathEventManager_pInstance = 0;
-  Struct_141211670_members* members = (Struct_141211670_members*)&self->unk10;  // src: GUESS (medium)
+  Struct_141211670_members* members = (Struct_141211670_members*)&self->eventSource;  // src: GUESS (medium)
   {
     Guard g0(((char*)members));
     Guard g(((char*)members));

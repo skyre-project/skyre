@@ -6,13 +6,14 @@
 // Initializes object fields after base call sub_1412436f0(this, 0x20); stores args, scales float by constant; returns this.
 namespace {
 // Struct_1412416e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of PathSmootherAddNodeForWaterPath at the same offsets
 struct Struct_1412416e0_self {
     unsigned char _pad_0[0x20];
-    long long unk20;                    // 20
-    long long unk28;                    // 28
-    long long unk30;                    // 30
-    float unk38;                        // 38
-    float unk3C;                        // 3C
+    long long startLocation;                    // 20
+    long long endLocation;                    // 28
+    long long unitDelta;                    // 30
+    float actorRadius;                        // 38
+    float maxDistanceFromNavmesh;                        // 3C
     long long pointOnPlane;             // 40  // src: FO4_PDB (confidence: medium) (PathSmootherAddNodeForWaterPath::rPointOnPlane)
     long long planeNormal;              // 48  // src: FO4_PDB (confidence: medium) (PathSmootherAddNodeForWaterPath::rPlaneNormal)
     long long outNodes;                 // 50  // src: FO4_PDB (confidence: medium) (PathSmootherAddNodeForWaterPath::rOutNodes)
@@ -34,14 +35,14 @@ void* PathSmootherAddNodeForWaterPath::Construct_1412416e0(s64 ptr40 /* src: GUE
     SKD_FN(1412416e0);
     Struct_1412416e0_self* self /* src: GUESS (high) */ = (Struct_1412416e0_self*)this;
     BSScrapArray_ctor_436f0(self, 0x20);
-    self->unk20 = ptr20;
-    self->unk28 = ptr28;
-    self->unk30 = ptr30;
-    self->unk38 = planeDist;
+    self->startLocation = ptr20;
+    self->endLocation = ptr28;
+    self->unitDelta = ptr30;
+    self->actorRadius = planeDist;
     float scaled = fMaxDistanceFromNavmeshMult_Pathfinding * scale;  // src: GUESS (low)
     self->pointOnPlane = ptr40;
     self->outNodes = ptr50;
-    self->unk3C = scaled;
+    self->maxDistanceFromNavmesh = scaled;
     self->planeNormal = ptr48;
     return self;
 }

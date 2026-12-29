@@ -1149,10 +1149,10 @@ struct Struct_1409e3c30_entry {
 static_assert(sizeof(Struct_1409e3c30_entry) == 0x18, "Struct_1409e3c30_entry layout");
 }
 namespace {
-// Struct_1409e3c30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1409e3c30_self: a record only this function uses, as far as it is known; src: SHAPE (used as SkyrimVM by the code it comes from or goes to, field names from there)
 struct Struct_1409e3c30_self {
     unsigned char _pad_0[0x708];
-    void* unk708;  // 708
+    void* queuedLOSEventChecks;  // 708
     unsigned char _pad_710[0x8];
     unsigned int unk718;  // 718
     unsigned char _pad_71C[0x4];
@@ -1182,10 +1182,10 @@ struct Struct_1409e4ff0_lock {
 static_assert(sizeof(Struct_1409e4ff0_lock) == 0x8, "Struct_1409e4ff0_lock layout");
 }
 namespace {
-// Struct_1409e4ff0_serializer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1409e4ff0_serializer: a record only this function uses, as far as it is known; src: SHAPE (used as SkyrimVM by the code it comes from or goes to, field names from there)
 struct Struct_1409e4ff0_serializer {
     unsigned char _pad_0[0x8908];
-    unsigned char unk8908[0x10];        // 8908  src: SHAPE (embedded object: address only)
+    unsigned char userLogMapLock[0x10];        // 8908  src: SHAPE (embedded object: address only)
     unsigned char unk8918[0x4];         // 8918  src: SHAPE (embedded object: address only)
     unsigned int unk891C;               // 891C
     unsigned int unk8920;               // 8920
@@ -2544,7 +2544,7 @@ unsigned char SkyrimVM::FindMatchingRef(long long key /* src: GUESS (low) */, in
         result = 0;
         if (idx == self->unk718)
             break;
-        volatile long** slots = (volatile long**)self->unk708;  // src: GUESS (medium) slot table
+        volatile long** slots = (volatile long**)self->queuedLOSEventChecks;  // src: GUESS (medium) slot table
         volatile long* slotRef = slots[idx];  // src: GUESS (medium) candidate entry
         // swap the held entry for the candidate, adjusting refcounts on both
         if (slotRef != &entry->unk00) {
@@ -2582,8 +2582,8 @@ bool SkyrimVM::WriteBlockSize(void* stream__p) {
     SKD_FN(1409e4ff0);
     Struct_1409e4ff0_serializer* serializer /* src: GUESS (low) */ = (Struct_1409e4ff0_serializer*)this;
     Struct_1409e4ff0_stream* stream /* src: GUESS (low) */ = (Struct_1409e4ff0_stream*)stream__p;
-    Struct_1409e4ff0_lock* lock = (Struct_1409e4ff0_lock*)&serializer->unk8908;  // src: GUESS (medium)
-    char* lockAcquire = (char*)&serializer->unk8908;  // src: GUESS (medium)
+    Struct_1409e4ff0_lock* lock = (Struct_1409e4ff0_lock*)&serializer->userLogMapLock;  // src: GUESS (medium)
+    char* lockAcquire = (char*)&serializer->userLogMapLock;  // src: GUESS (medium)
     ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(lockAcquire, 0);
     char* stringRecords = (char*)&serializer->unk8918;  // src: GUESS (low)
     unsigned int blockSize = serializer->unk891C - serializer->unk8920;  // src: GUESS (medium)

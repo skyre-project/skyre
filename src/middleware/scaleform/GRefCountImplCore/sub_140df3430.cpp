@@ -34,8 +34,9 @@ static_assert(sizeof(Struct_140df3430_v10) == 0x20, "Struct_140df3430_v10 layout
 
 namespace {
 // Struct_140df3430_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxStateBagImpl at the same offsets
 struct Struct_140df3430_v7 {
-    void* unk00;                        // 00
+    void* __vftable;                        // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
@@ -94,9 +95,9 @@ extern "C" void* sub_140df3430(GFxLoaderImpl* loaderImpl, Struct_140df3430_src* 
     mm = GMemory_pGlobalHeap;
     stateBag = (Struct_140df3430_v7*)mm->vtbl->Alloc_A(mm, 0x60, 0);
     if (stateBag) {
-        stateBag->unk00 = GRefCountImplCore_vftable;
+        stateBag->__vftable = GRefCountImplCore_vftable;
         stateBag->unk08 = 1;
-        stateBag->unk00 = GFxStateBagImpl_vftable;
+        stateBag->__vftable = GFxStateBagImpl_vftable;
         stateBag->unk10 = GFxStateBagImpl_vftable_GFxStateBag;
         stateBag->unk20 = GFxStateBagImpl_vftable_GFxLogBase;
         stateBag->unk28 = 0;

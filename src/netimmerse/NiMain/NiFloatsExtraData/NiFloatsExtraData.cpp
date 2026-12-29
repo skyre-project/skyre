@@ -113,23 +113,24 @@ struct TagScope_140f11890 {
 };
 }
 namespace {
-// Struct_140f11850_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140f11850_self: the part of an object this function uses; src: SHAPE (a view, used as NiFloatsExtraData by the code it comes from or goes to, field names from there)
 struct Struct_140f11850_self {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int size;  // 18
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* value;  // 20
 };
 static_assert(sizeof(Struct_140f11850_self) == 0x28, "Struct_140f11850_self layout");
 }
 // Bounds-checked float array element lookup
 namespace {
 // Struct_140f11870_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of NiFloatsExtraData at the same offsets
 struct Struct_140f11870_self {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int size;  // 18
     unsigned char _pad_1C[0x4];
-    unsigned long long unk20;  // 20
+    unsigned long long value;  // 20
 };
 static_assert(sizeof(Struct_140f11870_self) == 0x28, "Struct_140f11870_self layout");
 }
@@ -359,8 +360,8 @@ NiFloatsExtraData* NiFloatsExtraData::Create_140f11890() {
 bool NiFloatsExtraData::SetValue(uint32_t index, float value) {
     SKD_FN(140f11850);
     Struct_140f11850_self* self = (Struct_140f11850_self*)this;
-    if (index < self->unk18) {
-        ((float*)self->unk20)[index] = value;
+    if (index < self->size) {
+        ((float*)self->value)[index] = value;
         return true;
     }
     return false;
@@ -371,8 +372,8 @@ bool NiFloatsExtraData::SetValue(uint32_t index, float value) {
 float NiFloatsExtraData::GetValue(unsigned int index) {
     SKD_FN(140f11870);
     const Struct_140f11870_self* self = (const Struct_140f11870_self*)this;
-    if (index < (const unsigned int)self->unk18) {
-        return (((const float* const)self->unk20))[index];
+    if (index < (const unsigned int)self->size) {
+        return (((const float* const)self->value))[index];
     }
     return 0.0f;
 }

@@ -19,10 +19,10 @@ struct Struct_140983e80_records {
 static_assert(sizeof(Struct_140983e80_records) == 0x18, "Struct_140983e80_records layout");
 }
 namespace {
-// Struct_140983e80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140983e80_self: a record only this function uses, as far as it is known; src: SHAPE (used as SubtitleManager by the code it comes from or goes to, field names from there)
 struct Struct_140983e80_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char subtitlePriorityArray[0x18];          // 08  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140983e80_self) == 0x28, "Struct_140983e80_self layout");
@@ -98,7 +98,7 @@ void SubtitleManager::ShowSubtitle(Actor* ref /* src: GUESS (medium) referenced 
             handle = refHandle;
         }
         Rec rec(handle, (const char*)name, flag);  // src: GUESS (medium) record built before append
-        Struct_140983e80_records* records = (Struct_140983e80_records*)&self->unk08;  // src: GUESS (medium) BSTArray header of the record list
+        Struct_140983e80_records* records = (Struct_140983e80_records*)&self->subtitlePriorityArray;  // src: GUESS (medium) BSTArray header of the record list
         u32 slot;  // src: GUESS (medium) index returned by AddUninitialized, or 0xffffffff
         {
             Functor f(((char*)records));  // src: GUESS (low) allocator functor for the array

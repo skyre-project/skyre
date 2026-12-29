@@ -134,15 +134,16 @@ static_assert(sizeof(Struct_1405bdb00_container) == 0x18, "Struct_1405bdb00_cont
 }
 namespace {
 // Struct_1405bdb00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of ActiveEffect at the same offsets
 struct Struct_1405bdb00_self {
     Struct_1405bdb00_unk00* unk00;  // 00
     unsigned char _pad_8[0x2C];
-    unsigned int unk34;  // 34
+    unsigned int caster;  // 34
     unsigned char _pad_38[0x8];
     void* spell;                        // 40  // src: FO4_PDB (confidence: high) (ActiveEffect::pSpell)
-    Struct_1405bdb00_container* unk48;  // 48
+    Struct_1405bdb00_container* effect;  // 48
     unsigned char _pad_50[0x2C];
-    unsigned int unk7C;  // 7C
+    unsigned int flags;  // 7C
 };
 static_assert(sizeof(Struct_1405bdb00_self) == 0x80, "Struct_1405bdb00_self layout");
 }
@@ -420,13 +421,13 @@ void ActiveEffect::GetDescription(void* outStr__p, void* ctxA /* src: GUESS (low
 bool ActiveEffect::CheckSkillUseConditions() {
     SKD_FN(1405bdb00);
     Struct_1405bdb00_self* self /* src: GUESS (medium) */ = (Struct_1405bdb00_self*)this;
-    Struct_1405bdb00_container* container = self->unk48;  // src: GUESS (low)
+    Struct_1405bdb00_container* container = self->effect;  // src: GUESS (low)
     Struct_1405bdb00_baseForm* baseForm = container->unk10;  // src: GUESS (low)
     unsigned long long formType = baseForm->unkC0;  // src: GUESS (medium)
     // flag bit 7 of the per-type table gates the whole check
     if (((g_EffectSetting_InitItemImpl_data[6 * formType] >> 7) & 1) == 0)
         return 0;
-    unsigned handleId = self->unk34;  // src: GUESS (medium)
+    unsigned handleId = self->caster;  // src: GUESS (medium)
     char* resolved = 0;  // src: GUESS (medium)
     ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handleId, &resolved);
     HandleRef_1405bdb00 guard(resolved);  // src: GUESS (high)
@@ -438,7 +439,7 @@ bool ActiveEffect::CheckSkillUseConditions() {
         if (castKind == 2)
             ok = target->IsCasting((long long)self->spell);
         else
-            ok = (((~(self->unk7C >> 19)) & 1) != 0);
+            ok = (((~(self->flags >> 19)) & 1) != 0);
         if (ok && ((ActiveEffect*)self)->CheckCustomSkillUseConditions())
             result = true;
     }

@@ -26,14 +26,15 @@ static_assert(sizeof(Struct_14073e7b0_list) == 0x18, "Struct_14073e7b0_list layo
 }
 namespace {
 // Struct_14073e7b0_effectList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of PLAYER_TARGET_LOC at the same offsets
 struct Struct_14073e7b0_effectList {
-    void* unk00;  // 00
+    void* world;  // 00
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
     void* unk18;                        // 18
     unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
+    unsigned long long arrivalFunc;           // 28
 };
 static_assert(sizeof(Struct_14073e7b0_effectList) == 0x30, "Struct_14073e7b0_effectList layout");
 }
@@ -88,7 +89,7 @@ void PLAYER_TARGET_LOC::SaveData(BGSSaveGameBuffer* saveBuf /* src: GUESS (mediu
     unsigned long long ref = *reinterpret_cast<unsigned long long*>(Actor_GetActorBase((char*)actor) + 0x1E8);  // src: GUESS (low)
     WriteRef((char*)saveBuf, ref);
 
-    unsigned long long altRef = effectList->unk28;  // src: GUESS (low)
+    unsigned long long altRef = effectList->arrivalFunc;  // src: GUESS (low)
     if (altRef) {
         ref = altRef;
     }
@@ -120,7 +121,7 @@ void PLAYER_TARGET_LOC::SaveData(BGSSaveGameBuffer* saveBuf /* src: GUESS (mediu
         if (entry) {
             entryId = *entry;
             WriteData((char*)saveBuf, &entryId, 2u);
-            unsigned long long* arr = (unsigned long long*)effectList->unk00;
+            unsigned long long* arr = (unsigned long long*)effectList->world;
             WriteData((char*)saveBuf, reinterpret_cast<const void*>(arr[i] + 8ULL), 4u);
             valSrc = reinterpret_cast<const void*>(arr[i] + 0xCULL);
         } else {

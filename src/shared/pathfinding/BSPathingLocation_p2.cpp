@@ -35,10 +35,10 @@ struct Opaque_1411b66b0_newRef;
 // Opaque_1411b66b0_srcPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411b66b0_srcPtr;
 namespace {
-// Struct_1411b66b0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1411b66b0_rec: a record only this function uses, as far as it is known; src: SHAPE (used as BSNavmeshInfo by the code it comes from or goes to, field names from there)
 struct Struct_1411b66b0_rec {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* cell;  // 38
 };
 static_assert(sizeof(Struct_1411b66b0_rec) == 0x40, "Struct_1411b66b0_rec layout");
 }
@@ -92,10 +92,10 @@ static_assert(sizeof(Struct_1411b6760_oldRef) == 0x10, "Struct_1411b6760_oldRef 
 // Opaque_1411b6760_srcPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411b6760_srcPtr;
 namespace {
-// Struct_1411b6760_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1411b6760_obj: a record only this function uses, as far as it is known; src: SHAPE (used as BSNavmeshInfo by the code it comes from or goes to, field names from there)
 struct Struct_1411b6760_obj {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* cell;  // 38
 };
 static_assert(sizeof(Struct_1411b6760_obj) == 0x40, "Struct_1411b6760_obj layout");
 }
@@ -180,9 +180,10 @@ extern "C" bool BSNavmeshInfo_GetNavMesh(void* provider /* src: GUESS (low) */, 
 struct Opaque_1411b6ec0_other;
 namespace {
 // Struct_1411b6ec0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSPathingLocation at the same offsets
 struct Struct_1411b6ec0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* navMeshInfo;  // 10
     unsigned char _pad_18[0x10];
     unsigned short triangle;  // 28  // src: FO4_PDB (confidence: medium) (BSPathingLocation::usTriangle)
     unsigned char _pad_2A[0x6];
@@ -235,7 +236,7 @@ char* BSPathingLocation::ctor_b66b0(void* arLoc__p) {
     _ReadWriteBarrier();
     Struct_1411b66b0_rec* rec = (Struct_1411b66b0_rec*)out->unk10;  // src: GUESS (medium) (object returned by sub_1411deea0)
     if (rec != nullptr) {
-        Opaque_1411b66b0_newRef* newRef = (Opaque_1411b66b0_newRef*)rec->unk38;  // src: GUESS (medium) (ref stored at +0x38)
+        Opaque_1411b66b0_newRef* newRef = (Opaque_1411b66b0_newRef*)rec->cell;  // src: GUESS (medium) (ref stored at +0x38)
         Opaque_1411b66b0_newRef* oldRef = (Opaque_1411b66b0_newRef*)out->unk20;  // src: GUESS (medium) (ref currently held at out+0x20)
         if (newRef != oldRef) {
             RefAcquire((char*)newRef);
@@ -266,7 +267,7 @@ char* BSPathingLocation::ctor_b6760(Struct_1412418c0* arLoc /* name src: FO4_PDB
     dst->unk2A = 1;
     if (obj) {
         // Swap the refcounted pointer at dst+0x20 with obj+0x38, adjusting refcounts.
-        Struct_1411b6760_newRef* newRef = (Struct_1411b6760_newRef*)obj->unk38;  // src: GUESS (medium)
+        Struct_1411b6760_newRef* newRef = (Struct_1411b6760_newRef*)obj->cell;  // src: GUESS (medium)
         Struct_1411b6760_oldRef* oldRef = (Struct_1411b6760_oldRef*)dst->unk20;  // src: GUESS (medium)
         if ((char*)newRef != (char*)oldRef) {
             if (newRef)
@@ -322,7 +323,7 @@ bool BSPathingLocation::GetNavMeshAndTriangle(void* other__p, unsigned short* ou
     SKD_FN(1411b6ec0);
     Struct_1411b6ec0_self* self /* src: GUESS (medium) */ = (Struct_1411b6ec0_self*)this;
     Opaque_1411b6ec0_other* other /* src: GUESS (low) */ = (Opaque_1411b6ec0_other*)other__p;
-    char* target = (char*)self->unk10;  // src: GUESS (medium)
+    char* target = (char*)self->navMeshInfo;  // src: GUESS (medium)
     if (!target || self->triangle == 0xFFFF || !BSPathingQueue_GetFirst(target, other))
         return false;
     *outValue = self->triangle;

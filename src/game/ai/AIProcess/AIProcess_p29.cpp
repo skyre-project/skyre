@@ -326,10 +326,10 @@ struct Struct_1406f7280_self {
 static_assert(sizeof(Struct_1406f7280_self) == 0x18, "Struct_1406f7280_self layout");
 }
 namespace {
-// Struct_1406fd960_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1406fd960_p: a record only this function uses, as far as it is known; src: SHAPE (used as HighProcessData by the code it comes from or goes to, field names from there)
 struct Struct_1406fd960_p {
     unsigned char _pad_0[0x3AC];
-    unsigned char unk3AC[0x4];  // 3AC  src: SHAPE (embedded object: address only)
+    unsigned char sceneHeadTrackTimer[0x4];  // 3AC  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1406fd960_p) == 0x3B0, "Struct_1406fd960_p layout");
 }
@@ -479,10 +479,10 @@ __forceinline void release_lock(void* lockWord /* src: GUESS (medium) */) {
 }
 }
 namespace {
-// Struct_1407023c0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1407023c0_p: a record only this function uses, as far as it is known; src: SHAPE (used as HighProcessData by the code it comes from or goes to, field names from there)
 struct Struct_1407023c0_p {
     unsigned char _pad_0[0x418];
-    unsigned char unk418[0x8];  // 418  src: SHAPE (embedded object: address only)
+    unsigned char animationDelta[0x8];  // 418  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1407023c0_p) == 0x420, "Struct_1407023c0_p layout");
 }
@@ -535,28 +535,28 @@ extern "C" unsigned long long BSUtilities_GetObjectByName(Obj* obj, void* key, b
 struct BSFadeNode;
 struct TESObjectREFR;
 namespace {
-// Struct_140722da0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140722da0_owner: a record only this function uses, as far as it is known; src: SHAPE (used as AIProcess by the code it comes from or goes to, field names from there)
 struct Struct_140722da0_owner {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long middleHigh;  // 08
 };
 static_assert(sizeof(Struct_140722da0_owner) == 0x10, "Struct_140722da0_owner layout");
 }
 extern "C" long long BSFadeNode_GetFurnitureMarkerAt(BSFadeNode* obj, unsigned int idx);  // 14026eb30
 extern "C" unsigned char TESObjectREFR_IsFurniture_ffa60(TESObjectREFR* a);  // 1402ffa60
 namespace {
-// Struct_1407233b0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1407233b0_inner: a record only this function uses, as far as it is known; src: SHAPE (used as MiddleHighProcessData by the code it comes from or goes to, field names from there)
 struct Struct_1407233b0_inner {
     unsigned char _pad_0[0xB0];
-    unsigned char unkB0[0x8];  // B0  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x8];  // B0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1407233b0_inner) == 0xB8, "Struct_1407233b0_inner layout");
 }
 namespace {
-// Struct_1407233b0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1407233b0_owner: a record only this function uses, as far as it is known; src: SHAPE (used as AIProcess by the code it comes from or goes to, field names from there)
 struct Struct_1407233b0_owner {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* middleHigh;  // 08
 };
 static_assert(sizeof(Struct_1407233b0_owner) == 0x10, "Struct_1407233b0_owner layout");
 }
@@ -581,18 +581,19 @@ static_assert(sizeof(Struct_140724430_form) == 0x1A0, "Struct_140724430_form lay
 }
 extern "C" float DAT_14207b160;
 namespace {
-// Struct_140726ee0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140726ee0_obj: a record only this function uses, as far as it is known; src: SHAPE (used as AIProcess by the code it comes from or goes to, field names from there)
 struct Struct_140726ee0_obj {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* middleHigh;  // 08
 };
 static_assert(sizeof(Struct_140726ee0_obj) == 0x10, "Struct_140726ee0_obj layout");
 }
 namespace {
 // Struct_140726ee0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of MiddleHighProcessData at the same offsets
 struct Struct_140726ee0_owner {
     unsigned char _pad_0[0x100];
-    void* unk100;  // 100
+    void* commandedActors;  // 100
     unsigned char _pad_108[0x8];
     unsigned int unk110;  // 110
     unsigned char _pad_114[0x4];
@@ -866,7 +867,7 @@ float AIProcess::ActorProcessData_GetFloat3AC() {
     SKD_FN(1406fd960);
     const Struct_1406fd960_p* p = (Struct_1406fd960_p*)this->high;
     if (p)
-        return *(const float*)&p->unk3AC;
+        return *(const float*)&p->sceneHeadTrackTimer;
     return 0.0f;
 }
 
@@ -1036,7 +1037,7 @@ void* AIProcess::GetMovementControllerOrDefault() {
     SKD_FN(1407023c0);
     Struct_1407023c0_p* p = (Struct_1407023c0_p*)this->high;
     if (p)
-        return &p->unk418;
+        return &p->animationDelta;
     return NiPoint3_ZERO;
 }
 
@@ -1131,7 +1132,7 @@ bool AIProcess::ShouldDisableCharController(TESObjectREFR* target /* src: GUESS 
     SKD_FN(140722da0);
     Struct_140722da0_owner* owner /* src: GUESS (low) */ = (Struct_140722da0_owner*)this;
     bool result = false;
-    if (owner->unk08) {
+    if (owner->middleHigh) {
         if (target) {
             bool flagged = TESObjectREFR_IsFurniture_ffa60(target);  // src: GUESS (medium)
             BSFadeNode* childObj = (BSFadeNode*)target->Get3D2();  // src: GUESS (medium)
@@ -1147,9 +1148,9 @@ bool AIProcess::ShouldDisableCharController(TESObjectREFR* target /* src: GUESS 
 void* AIProcess::GetMovementRotation() {
     SKD_FN(1407233b0);
     Struct_1407233b0_owner* owner /* src: GUESS (low) */ = (Struct_1407233b0_owner*)this;
-    Struct_1407233b0_inner* inner = (Struct_1407233b0_inner*)owner->unk08;  // src: GUESS (medium)
+    Struct_1407233b0_inner* inner = (Struct_1407233b0_inner*)owner->middleHigh;  // src: GUESS (medium)
     if (inner)
-        return &inner->unkB0;
+        return &inner->rotation;
     return NiPoint3_ZERO;
 }
 
@@ -1194,13 +1195,13 @@ uint8_t AIProcess::IsChildFlagSet() {
 void AIProcess::InvalidateCommandedActorEffect(ReanimateEffect* target /* src: GUESS (medium) */) {
     SKD_FN(140726ee0);
     Struct_140726ee0_obj* obj /* src: GUESS (medium) */ = (Struct_140726ee0_obj*)this;
-    if (obj->unk08) {
+    if (obj->middleHigh) {
         // BSRecursiveLock::Lock on the owner's lock word
         ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(&CommandedActorDataSpinLock, 0);
-        Struct_140726ee0_owner* owner = (Struct_140726ee0_owner*)obj->unk08;  // src: GUESS (medium)
+        Struct_140726ee0_owner* owner = (Struct_140726ee0_owner*)obj->middleHigh;  // src: GUESS (medium)
         unsigned count = owner->unk110;  // src: GUESS (medium)
         if (count) {
-            void** begin = (void**)owner->unk100;  // src: GUESS (medium)
+            void** begin = (void**)owner->commandedActors;  // src: GUESS (medium)
             void** end = begin + 2 * count;  // src: GUESS (medium)
             if (begin != end) {
                 void** slot = begin + 1;  // src: GUESS (medium)

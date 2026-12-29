@@ -193,10 +193,11 @@ static_assert(sizeof(Struct_140f5f180_inner) == 0x18, "Struct_140f5f180_inner la
 }
 namespace {
 // Struct_140f5ec40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSMultiTargetTreadTransfController at the same offsets
 struct Struct_140f5ec40_self {
     unsigned char _pad_0[0x58];
-    void* unk58;                        // 58
-    unsigned short unk60;               // 60
+    void* linksA;                        // 58
+    unsigned short numLinks;               // 60
     unsigned char _pad_62[0x6];
 };
 static_assert(sizeof(Struct_140f5ec40_self) == 0x68, "Struct_140f5ec40_self layout");
@@ -564,8 +565,8 @@ BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController::CreateCl
 unsigned short BSMultiTargetTreadTransfController::GetInterpolatorTargetIndex(NiAVObject* p) {
     SKD_FN(140f5ec40);
     Struct_140f5ec40_self* self = (Struct_140f5ec40_self*)this;
-    unsigned short n = self->unk60;
-    char** arr = (char**)self->unk58;
+    unsigned short n = self->numLinks;
+    char** arr = (char**)self->linksA;
     for (unsigned short i = 0; i < n; ++i) {
         if (*(void**)(arr[i] + 8) == p)
             return i;

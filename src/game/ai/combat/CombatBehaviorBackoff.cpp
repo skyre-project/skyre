@@ -156,8 +156,9 @@ static_assert(sizeof(Struct_140885810_self_unk00) == 0x18, "Struct_140885810_sel
 }
 namespace {
 // Struct_140885810_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatBehaviorBackoff at the same offsets
 struct Struct_140885810_self {
-    Struct_140885810_self_unk00* unk00;  // 00
+    Struct_140885810_self_unk00* path;  // 00
     float unk08;                         // 08
     float unk0C;                         // 0C
 };
@@ -333,8 +334,8 @@ void CombatBehaviorBackoff::Enter() {
 void CombatBehaviorBackoff::Update() {
     SKD_FN(140885810);
     Struct_140885810_self* self /* src: GUESS (medium) */ = (Struct_140885810_self*)this;
-    CombatPath_Update((char*)self->unk00);
-    int procState = self->unk00->unk14;  // src: GUESS (medium)
+    CombatPath_Update((char*)self->path);
+    int procState = self->path->unk14;  // src: GUESS (medium)
     if (procState == 5) {
         char* threadCtx = (char*)tls_6a0;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus(threadCtx, (char*)1);
@@ -400,7 +401,7 @@ void CombatBehaviorBackoff::Update() {
 
         // Distance check between the two cached actors; on success, notify and ascend.
         if (CombatUtilities_IsActorMovingToward((float*)actor1, &actor2->unk54)) {
-            CombatPath_Stop((long long*)self->unk00);
+            CombatPath_Stop((long long*)self->path);
             CombatBehaviorThread_Ascend((char*)tls_6a0);
         }
 

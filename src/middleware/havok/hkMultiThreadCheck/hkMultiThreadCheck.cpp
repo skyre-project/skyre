@@ -3,11 +3,11 @@
 #include "types/hkMultiThreadCheck.h"
 #include "global_names.h"  // global names
 namespace {
-// Struct_140aa96a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140aa96a0_self: a record only this function uses, as far as it is known; src: SHAPE (used as hkMultiThreadCheck by the code it comes from or goes to, field names from there)
 struct Struct_140aa96a0_self {
-    unsigned int unk00;  // 00
+    unsigned int threadId;  // 00
     unsigned char _pad_4[0x4];
-    unsigned short unk08;  // 08
+    unsigned short markCount;  // 08
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_140aa96a0_self) == 0x10, "Struct_140aa96a0_self layout");
@@ -20,8 +20,8 @@ extern "C" void* DAT_14325a8f8;
 void hkMultiThreadCheck::enableChecks() {
     SKD_FN(140aa96a0);
     Struct_140aa96a0_self* self = (Struct_140aa96a0_self*)this;
-    if ((self->unk08 & 0x8000) == 0 && hkMultiThreadCheck_m_criticalSection != 0)
+    if ((self->markCount & 0x8000) == 0 && hkMultiThreadCheck_m_criticalSection != 0)
         return;
-    self->unk00 = 0xFFFFFFF1u;
-    self->unk08 = 0;
+    self->threadId = 0xFFFFFFF1u;
+    self->markCount = 0;
 }

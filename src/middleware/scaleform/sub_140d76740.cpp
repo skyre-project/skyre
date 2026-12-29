@@ -14,13 +14,13 @@ static_assert(sizeof(Struct_140d76740_l_2) == 0x10, "Struct_140d76740_l_2 layout
 }
 
 namespace {
-// Struct_140d76740_l: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140d76740_l: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GWaitable::HandlerArray, field names from there)
 struct Struct_140d76740_l {
-    long unk00;  // 00
+    long RefCount;  // 00
     unsigned char _pad_4[0x4];
     long long unk08;  // 08
     unsigned char _pad_10[0x10];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char HandlersLock[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d76740_l) == 0x28, "Struct_140d76740_l layout");
 }
@@ -45,8 +45,8 @@ extern "C" void sub_140d76740(GEvent* self) {
     GMutex_Unlock(&self->unk28);
     if (l) {
         GWaitable_HandlerArray_CallWaitHandlers((void*)l);
-        if (_InterlockedExchangeAdd(&l->unk00, -1) == 1) {
-            GLock_dtor((char*)&l->unk20);
+        if (_InterlockedExchangeAdd(&l->RefCount, -1) == 1) {
+            GLock_dtor((char*)&l->HandlersLock);
             ((void (*)(void*, long long))VT(GMemory_pGlobalHeap, 0x60))(GMemory_pGlobalHeap, ((Struct_140d76740_l_2*)l)->unk08);
             ((void (*)(void*, void*))VT(GMemory_pGlobalHeap, 0x60))(GMemory_pGlobalHeap, (void*)l);
         }

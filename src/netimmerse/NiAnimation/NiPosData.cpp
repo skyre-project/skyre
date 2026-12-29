@@ -48,11 +48,12 @@ struct Opaque_140f718f0_buf;
 // sub_140f71940: copy this+0x18 into a local, call sub_140f606c0(1, this->+0x20, &local, this+0x10, a2, a3), store local back to this+0x18.
 namespace {
 // Struct_140f71940_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of NiPosData at the same offsets
 struct Struct_140f71940_self {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x8];           // 10
-    long long unk18;                    // 18
-    int unk20;                          // 20
+    long long pkKeys;                    // 18
+    int type;                          // 20
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140f71940_self) == 0x28, "Struct_140f71940_self layout");
@@ -239,10 +240,10 @@ void NiPosData::SetAnim(void* buf__p, unsigned int count, int type) {
 long long NiPosData::GuaranteeKeysAtStartAndEnd(float startTime /* src: GUESS (low) */, float endTime /* src: GUESS (low) */) {
     SKD_FN(140f71940);
     Struct_140f71940_self* self /* src: GUESS (medium) */ = (Struct_140f71940_self*)this;
-    int key = self->unk20;  // src: GUESS (low)
-    long long value = self->unk18;  // src: GUESS (medium) value is round-tripped through the callee
+    int key = self->type;  // src: GUESS (low)
+    long long value = self->pkKeys;  // src: GUESS (medium) value is round-tripped through the callee
     NiAnimationKey_GuaranteeKeyAtStartAndEnd(1, key, &value, &self->unk10, startTime, endTime);  // src: GUESS (low)
-    self->unk18 = value;
+    self->pkKeys = value;
     return value;  // src: GUESS (low)
 }
 

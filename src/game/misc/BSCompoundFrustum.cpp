@@ -468,13 +468,14 @@ static_assert(sizeof(Struct_140ff8820_unk00_el) == 0x70, "Struct_140ff8820_unk00
 }
 namespace {
 // Struct_140ff8cf0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSCompoundFrustum at the same offsets
 struct Struct_140ff8cf0_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* functionOperators;  // 18
     unsigned char _pad_20[0x8];
     int unk28;  // 28
     unsigned char _pad_2C[0x90];
-    int unkBC;  // BC
+    int freeOp;  // BC
 };
 static_assert(sizeof(Struct_140ff8cf0_self) == 0xC0, "Struct_140ff8cf0_self layout");
 }
@@ -520,11 +521,12 @@ static_assert(sizeof(Struct_140ff9230_dst) == 0x74, "Struct_140ff9230_dst layout
 // and collapses tag 7/8 pairs. Straight translation of the decompiled control flow.
 namespace {
 // Struct_140ff9280_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSCompoundFrustum at the same offsets
 struct Struct_140ff9280_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* functionOperators;  // 18
     unsigned char _pad_20[0x9C];
-    int unkBC;  // BC
+    int freeOp;  // BC
 };
 static_assert(sizeof(Struct_140ff9280_self) == 0xC0, "Struct_140ff9280_self layout");
 }
@@ -548,12 +550,12 @@ struct Buf {
 };
 }
 namespace {
-// Struct_140ff97e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140ff97e0_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSCompoundFrustum by the code it comes from or goes to, field names from there)
 struct Struct_140ff97e0_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* functionOperators;  // 18
     unsigned char _pad_20[0x9C];
-    int unkBC;  // BC
+    int freeOp;  // BC
 };
 static_assert(sizeof(Struct_140ff97e0_self) == 0xC0, "Struct_140ff97e0_self layout");
 }
@@ -1222,10 +1224,10 @@ void BSCompoundFrustum::MakeIntoUnion() {
 unsigned long long BSCompoundFrustum::MakeIntoIntersection() {
     SKD_FN(140ff8cf0);
     Struct_140ff8cf0_self* self /* src: GUESS (high) */ = (Struct_140ff8cf0_self*)this;
-    int* records = (int*)self->unk18;  // src: GUESS (medium)
+    int* records = (int*)self->functionOperators;  // src: GUESS (medium)
     bool insertOk = true;  // src: GUESS (medium)
     if (*records == 4) {
-        int scanCount = self->unkBC;  // src: GUESS (medium)
+        int scanCount = self->freeOp;  // src: GUESS (medium)
         int depth = 1;  // src: GUESS (low)
         int i = 1;  // src: GUESS (medium)
         bool atEnd;  // src: GUESS (low)
@@ -1247,35 +1249,35 @@ unsigned long long BSCompoundFrustum::MakeIntoIntersection() {
         }
         if (atEnd) insertOk = depth != 0;
     }
-    int count = self->unkBC;  // src: GUESS (medium)
+    int count = self->freeOp;  // src: GUESS (medium)
     unsigned long long result;  // src: GUESS (medium)
     if (insertOk) {
         int capacity = self->unk28;  // src: GUESS (medium)
         if (count + 1 >= capacity) {
-            ((char (*)(void* self, unsigned int n))BSTArray_SetSize_f99b0)(&self->unk18, capacity + 0xA);
-            count = self->unkBC;
+            ((char (*)(void* self, unsigned int n))BSTArray_SetSize_f99b0)(&self->functionOperators, capacity + 0xA);
+            count = self->freeOp;
             capacity = self->unk28;
         }
         if (count + 1 >= capacity) {
-            ((char (*)(void* self, unsigned int n))BSTArray_SetSize_f99b0)(&self->unk18, capacity + 0xA);
-            count = self->unkBC;
+            ((char (*)(void* self, unsigned int n))BSTArray_SetSize_f99b0)(&self->functionOperators, capacity + 0xA);
+            count = self->freeOp;
         }
         if (count >= 1) {
             do {
-                char* base = (char*)self->unk18;  // src: GUESS (medium)
+                char* base = (char*)self->functionOperators;  // src: GUESS (medium)
                 unsigned src = (unsigned)(count - 1) * 3u;  // src: GUESS (medium)
                 unsigned dst = count;  // src: GUESS (medium)
                 --count;
                 *(int*)(base + dst * 12u) = ((int*)base)[src];
             } while (count >= 1);
         }
-        int c = self->unkBC;  // src: GUESS (low)
-        self->unkBC = c + 1;
-        result = (unsigned long long)self->unk18;
+        int c = self->freeOp;  // src: GUESS (low)
+        self->freeOp = c + 1;
+        result = (unsigned long long)self->functionOperators;
         *(int*)result = 4;
     } else {
         result = (unsigned)(count - 1);
-        self->unkBC = result;
+        self->freeOp = result;
     }
     return result;
 }
@@ -1385,7 +1387,7 @@ unsigned BSCompoundFrustum::SetActivePlaneState(unsigned* in /* src: GUESS (medi
 void BSCompoundFrustum::RemoveEmptyGroups() {
     SKD_FN(140ff9280);
     Struct_140ff9280_self* self = (Struct_140ff9280_self*)this;
-    int count = self->unkBC;  // src: GUESS (medium) record count at self+0xbc
+    int count = self->freeOp;  // src: GUESS (medium) record count at self+0xbc
     unsigned long long writeIdx = 0;  // src: GUESS (medium) write cursor
     if (0 < count) {
         unsigned long long skipCount = 0;  // src: GUESS (medium) records dropped so far
@@ -1395,14 +1397,14 @@ void BSCompoundFrustum::RemoveEmptyGroups() {
                 // inner scan: drop matching pairs in place (LAB_140ff92a5 loop)
                 bool shrunk = false;  // src: GUESS (medium) true while another pair may match
                 if (0 < remaining) {
-                    Rec3_140ff9280* recs = (Rec3_140ff9280*)self->unk18;  // src: GUESS (medium) record array base
+                    Rec3_140ff9280* recs = (Rec3_140ff9280*)self->functionOperators;  // src: GUESS (medium) record array base
                     int wi = writeIdx;  // src: GUESS (low) truncated write cursor
                     int si = skipCount;  // src: GUESS (low) truncated skip cursor
                     if ((unsigned int)(recs[(unsigned int)(wi + si)].tag - 4) < 2u &&
                         recs[(unsigned int)(si + 1 + wi)].tag == 6) {
                         remaining -= 2;
                         skipCount = si + 2;
-                        self->unkBC = remaining;
+                        self->freeOp = remaining;
                         if (wi < remaining) shrunk = true;
                     }
                 }
@@ -1412,7 +1414,7 @@ void BSCompoundFrustum::RemoveEmptyGroups() {
         }
         unsigned int outIdx = 0;  // src: GUESS (medium) compacted output index
         do {
-            Rec3_140ff9280* recs = (Rec3_140ff9280*)self->unk18;  // src: GUESS (medium) record array base
+            Rec3_140ff9280* recs = (Rec3_140ff9280*)self->functionOperators;  // src: GUESS (medium) record array base
             outIdx = writeIdx;
             unsigned int srcIdx = outIdx + (unsigned int)skipCount;  // src: GUESS (medium) source record index
             if ((int)srcIdx < count) {
@@ -1422,7 +1424,7 @@ void BSCompoundFrustum::RemoveEmptyGroups() {
                     recs[outIdx].tag = recs[srcIdx + 1].tag;
                 }
             }
-            remaining = self->unkBC;
+            remaining = self->freeOp;
             writeIdx = outIdx + 1;
         } while ((int)(outIdx + 1) < remaining);
     }
@@ -1595,9 +1597,9 @@ void BSCompoundFrustum::VerifyGroups() {
     Struct_140ff97e0_self* self /* src: GUESS (medium) */ = (Struct_140ff97e0_self*)this;
     int depth = 0;  // src: GUESS (medium)
     unsigned int index = 0;  // src: GUESS (medium)
-    if (self->unkBC > 0) {
+    if (self->freeOp > 0) {
         do {
-            int recordType = ((int*)(self->unk18))[index * 3];  // src: GUESS (low)
+            int recordType = ((int*)(self->functionOperators))[index * 3];  // src: GUESS (low)
             // Types 4 and 5 open a nesting level, 6 closes one, 7 and 8 skip the next record.
             if ((unsigned int)(recordType - 4) <= 1) {
                 ++depth;
@@ -1609,7 +1611,7 @@ void BSCompoundFrustum::VerifyGroups() {
             if (depth < 0 && IsDebuggerPresent())
                 DebugBreak();
             ++index;
-        } while ((int)index < self->unkBC);
+        } while ((int)index < self->freeOp);
         // Table ended with depth still open: unbalanced records, so flag it to a debugger.
         if (depth) {
             if (IsDebuggerPresent())

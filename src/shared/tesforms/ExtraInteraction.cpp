@@ -19,9 +19,10 @@ static_assert(sizeof(Struct_14018c320_owner_unk10) == 0x18, "Struct_14018c320_ow
 }
 namespace {
 // Struct_14018c320_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of ExtraInteraction at the same offsets
 struct Struct_14018c320_owner {
     unsigned char _pad_0[0x10];
-    Struct_14018c320_owner_unk10* unk10;  // 10
+    Struct_14018c320_owner_unk10* interaction;  // 10
 };
 static_assert(sizeof(Struct_14018c320_owner) == 0x18, "Struct_14018c320_owner layout");
 }
@@ -83,14 +84,14 @@ void ExtraInteraction::FinishLoadGame(TESObjectREFR* target /* src: GUESS (low) 
     if (target == nullptr) {
         return;
     }
-    if (owner->unk10 == nullptr) {
+    if (owner->interaction == nullptr) {
         return;
     }
-    int innerId = owner->unk10->unk14;  // src: GUESS (medium) (id stored at +0x14 of the inner object)
+    int innerId = owner->interaction->unk14;  // src: GUESS (medium) (id stored at +0x14 of the inner object)
     char outBuf[24];  // src: GUESS (low) (scratch out-buffer passed to sub_140687400)
     int* resolvedId = (int*)((Actor*)target)->GetActorHandle((unsigned*)outBuf);  // src: GUESS (low) (returned pointer to an int id)
     if (*resolvedId == innerId) {
-        RefrInteraction_FinishLoadGame(owner->unk10);
+        RefrInteraction_FinishLoadGame(owner->interaction);
     }
 }
 

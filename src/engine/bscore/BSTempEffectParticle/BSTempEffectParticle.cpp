@@ -345,11 +345,12 @@ static_assert(sizeof(Struct_1404af6e0_parent) == 0x20, "Struct_1404af6e0_parent 
 }
 namespace {
 // Struct_1404af6e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSTempEffectParticle at the same offsets
 struct Struct_1404af6e0_self {
     unsigned char _pad_0[0x10];
     float unk10;  // 10
     unsigned char _pad_14[0x1C];
-    void* unk30;  // 30
+    void* particleObject;  // 30
 };
 static_assert(sizeof(Struct_1404af6e0_self) == 0x38, "Struct_1404af6e0_self layout");
 }
@@ -971,7 +972,7 @@ void BSTempEffectParticle::StartSounds_1404af9d0() {
 void BSTempEffectParticle::ActivateSequenceByName(const char* name /* src: GUESS (medium) */) {
     SKD_FN(1404af6e0);
     Struct_1404af6e0_self* self /* src: GUESS (medium) */ = (Struct_1404af6e0_self*)this;
-    Struct_1404af6e0_parent* parent = (Struct_1404af6e0_parent*)self->unk30;  // src: GUESS (medium) (holds list owner at +0x30)
+    Struct_1404af6e0_parent* parent = (Struct_1404af6e0_parent*)self->particleObject;  // src: GUESS (medium) (holds list owner at +0x30)
     if (!parent) return;
     char* list = (char*)parent->unk18;  // src: GUESS (medium) (node list head)
     if (!list) return;

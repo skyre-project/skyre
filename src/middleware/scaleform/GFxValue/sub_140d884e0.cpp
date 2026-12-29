@@ -53,14 +53,15 @@ static_assert(sizeof(Struct_140d884e0_p) == 0x14, "Struct_140d884e0_p layout");
 
 namespace {
 // Struct_140d884e0_proto: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASObject at the same offsets
 struct Struct_140d884e0_proto {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int RefCount;  // 10
     unsigned char _pad_14[0xC];
-    void* unk20;  // 20
+    void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x8];
-    Struct_140d884e0_oldProto* unk30;  // 30
+    Struct_140d884e0_oldProto* pProto;  // 30
     unsigned char _pad_38[0x30];
     unsigned long long unk68;           // 68
     unsigned long long unk70;           // 70
@@ -145,18 +146,18 @@ extern "C" long long* sub_140d884e0(Struct_140d884e0_a1* a1, long long* a2) {
     if (proto) {
         Struct_140d884e0_baseProto* baseProto = (Struct_140d884e0_baseProto*)GASGlobalContext_GetPrototype((char*)a2, 1);
         GASObject_ctor_10ff0((Obj*)proto, (void**)&envRef);
-        proto->unk00 = vtbl_141a2e8f0;
-        proto->unk20 = vtbl_141a2e938;
-        if (!proto->unk30) {
+        proto->__vftable = vtbl_141a2e8f0;
+        proto->objectInterfaceVtable = vtbl_141a2e938;
+        if (!proto->pProto) {
             *(unsigned char*)&key = 3;
             *(unsigned char*)kv = 0xA;
-            GASObject_SetMemberRaw((long long*)&proto->unk20, (long long*)&envRef, envRef.env + 0x50, (char*)kv, (unsigned char*)&key);
+            GASObject_SetMemberRaw((long long*)&proto->objectInterfaceVtable, (long long*)&envRef, envRef.env + 0x50, (char*)kv, (unsigned char*)&key);
             GASValue_dtor((char*)kv);
         }
         if (baseProto) {
             baseProto->unk10 = (baseProto->unk10 + 1) & 0x8FFFFFFFu;
         }
-        Struct_140d884e0_oldProto* oldProto = proto->unk30;
+        Struct_140d884e0_oldProto* oldProto = proto->pProto;
         if (oldProto) {
             unsigned int rc = oldProto->unk10;
             if ((rc & 0x3FFFFFFu) != 0) {
@@ -164,7 +165,7 @@ extern "C" long long* sub_140d884e0(Struct_140d884e0_a1* a1, long long* a2) {
                 GRefCountBaseGC_323_ReleaseInternal((char*)oldProto);
             }
         }
-        *(unsigned long long*)&proto->unk30 = (unsigned long long)baseProto;
+        *(unsigned long long*)&proto->pProto = (unsigned long long)baseProto;
         proto->unk68 = 0xBFF0000000000000ULL;
         proto->unk70 = 0xBFF0000000000000ULL;
         proto->unk90 = 0;
@@ -174,27 +175,27 @@ extern "C" long long* sub_140d884e0(Struct_140d884e0_a1* a1, long long* a2) {
         proto->unk98 = 0;
         proto->unkA0 = 0;
         proto->unkB0 = 0;
-        proto->unk00 = vtbl_141a2e9e0;
-        proto->unk20 = vtbl_141a2ea28;
+        proto->__vftable = vtbl_141a2e9e0;
+        proto->objectInterfaceVtable = vtbl_141a2ea28;
         proto->unk78 = vtbl_141a2ead0;
         GASObject_SetConstMemberRaw((char*)&proto->unk78, (char*)proto, (long long**)&envRef, a1);
         *(unsigned char*)&protoSlot = 1;
-        proto->unk00 = vtbl_141a2ead8;
-        proto->unk20 = vtbl_141a2eb20;
+        proto->__vftable = vtbl_141a2ead8;
+        proto->objectInterfaceVtable = vtbl_141a2eb20;
         proto->unk78 = vtbl_141a2ebc8;
         GASPrototypeBase_InitFunctionMembers((unsigned long long)&proto->unk78, (long long)proto, (long long*)&envRef, (long long*)DAT_141a2e860, (unsigned long long)&protoSlot);
         propFlags = 1;
         GASValue* fnVal = GASValue_ctor_0bc20((char*)val, (void**)&envRef, (void*)LoadVars_Load);
         strOnData = GASStringManager_CreateConstStringNode((char*)envRef.env[0x9F], "onData", 6, 0);
         ++*((unsigned int*)strOnData + 4);
-        (*(void (**)(char*, EnvRef*, unsigned long long**, void*, unsigned char*))((Struct_140d884e0_unk20*)proto->unk20)->unk50)(
-            (char*)&proto->unk20, &envRef, &strOnData, fnVal, &propFlags);
+        (*(void (**)(char*, EnvRef*, unsigned long long**, void*, unsigned char*))((Struct_140d884e0_unk20*)proto->objectInterfaceVtable)->unk50)(
+            (char*)&proto->objectInterfaceVtable, &envRef, &strOnData, fnVal, &propFlags);
         unsigned long long* s = strOnData;
         if (--*((unsigned int*)s + 4) == 0) {
             GASStringNode_ReleaseNode((Obj*)s);
         }
         GASValue_dtor((char*)val);
-        proto->unk10 = (proto->unk10 + 1) & 0x8FFFFFFFu;
+        proto->RefCount = (proto->RefCount + 1) & 0x8FFFFFFFu;
     } else {
         proto = nullptr;
     }
@@ -225,9 +226,9 @@ extern "C" long long* sub_140d884e0(Struct_140d884e0_a1* a1, long long* a2) {
     GASValue_dtor((char*)val);
 
     if (proto) {
-        unsigned int rc = proto->unk10;
+        unsigned int rc = proto->RefCount;
         if ((rc & 0x3FFFFFFu) != 0) {
-            proto->unk10 = rc - 1;
+            proto->RefCount = rc - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)proto);
         }
     }

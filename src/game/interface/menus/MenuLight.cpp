@@ -31,9 +31,10 @@ static_assert(sizeof(Struct_14098bf90_self_unk28) == 0x50, "Struct_14098bf90_sel
 }
 namespace {
 // Struct_14098bf90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of MenuLight at the same offsets
 struct Struct_14098bf90_self {
     unsigned char _pad_0[0x28];
-    Struct_14098bf90_self_unk28* unk28;  // 28
+    Struct_14098bf90_self_unk28* light;  // 28
     void* next;                          // 30  // src: FO4_PDB (confidence: medium) (MenuLight::pNext)
 };
 static_assert(sizeof(Struct_14098bf90_self) == 0x38, "Struct_14098bf90_self layout");
@@ -70,12 +71,12 @@ long long MenuLight::ClearLights() {
     Struct_14098bf90_child* child = (Struct_14098bf90_child*)self->next;  // src: GUESS (medium) first child pointer at +0x30
     if (child)
         result = MenuLight_ClearLights((Struct_14098bf90_self*)child);
-    if (self->unk28) {
-        ShadowSceneNode_RemoveLight_0d120(UI3DSceneManager_pInstance->shadowSceneNode, &self->unk28);
-        result = ((long long (*)(char*, char*))(*(const NiNode_vtbl**)(*(char**)&UI3DSceneManager_pInstance->shadowSceneNode))->DetachChild2)(((char*)UI3DSceneManager_pInstance->shadowSceneNode), self->unk28->unk48);
-        volatile long* refObj = (volatile long*)self->unk28;  // src: GUESS (low) refcounted object at +0x28
+    if (self->light) {
+        ShadowSceneNode_RemoveLight_0d120(UI3DSceneManager_pInstance->shadowSceneNode, &self->light);
+        result = ((long long (*)(char*, char*))(*(const NiNode_vtbl**)(*(char**)&UI3DSceneManager_pInstance->shadowSceneNode))->DetachChild2)(((char*)UI3DSceneManager_pInstance->shadowSceneNode), self->light->unk48);
+        volatile long* refObj = (volatile long*)self->light;  // src: GUESS (low) refcounted object at +0x28
         if (refObj) {
-            self->unk28 = 0;
+            self->light = 0;
             result = (unsigned)_InterlockedExchangeAdd(refObj + 2, -1);
             if ((int)result == 1)
                 return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);

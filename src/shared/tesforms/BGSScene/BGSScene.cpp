@@ -571,17 +571,18 @@ static_assert(sizeof(Struct_1403a9e40_file) == 0x18, "Struct_1403a9e40_file layo
 }
 namespace {
 // Struct_1403a6420_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSScene at the same offsets
 struct Struct_1403a6420_self {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* actors;  // 38
     unsigned char _pad_40[0x8];
     int unk48;  // 48
     unsigned char _pad_4C[0x4];
-    void* unk50;  // 50
+    void* actorFlags;  // 50
     unsigned char _pad_58[0x8];
     int unk60;  // 60
     unsigned char _pad_64[0x4];
-    void* unk68;  // 68
+    void* actorProgressionFlags;  // 68
     unsigned char _pad_70[0x8];
     int unk78;  // 78
     unsigned char _pad_7C[0x4];
@@ -590,9 +591,10 @@ static_assert(sizeof(Struct_1403a6420_self) == 0x80, "Struct_1403a6420_self layo
 }
 namespace {
 // Struct_1403a66c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSScene at the same offsets
 struct Struct_1403a66c0_self {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* phases;  // 20
     unsigned char _pad_28[0x8];
     unsigned int unk30;  // 30
     unsigned char _pad_34[0x4];
@@ -622,9 +624,10 @@ static_assert(sizeof(Struct_1403a7c30_entry) == 0x18, "Struct_1403a7c30_entry la
 }
 namespace {
 // Struct_1403a7c30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSScene at the same offsets
 struct Struct_1403a7c30_self {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* actions;  // 80
     unsigned char _pad_88[0x8];
     unsigned int unk90;  // 90
     unsigned char _pad_94[0x4];
@@ -720,13 +723,14 @@ static_assert(sizeof(Struct_1403a7d20_entry) == 0x18, "Struct_1403a7d20_entry la
 }
 namespace {
 // Struct_1403a7d20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSScene at the same offsets
 struct Struct_1403a7d20_self {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* actions;  // 80
     unsigned char _pad_88[0x8];
     unsigned int unk90;  // 90
     unsigned char _pad_94[0x4];
-    void* unk98;  // 98
+    void* parentQuest;  // 98
 };
 static_assert(sizeof(Struct_1403a7d20_self) == 0xA0, "Struct_1403a7d20_self layout");
 }
@@ -1994,11 +1998,11 @@ void BGSScene::RemoveActorAlias(int value /* src: GUESS (medium) */) {
             found = i;
             unsigned k = i;  // src: GUESS (high)
             i++;
-            if (*(int*)((char*)self->unk38 + 4 * k) != value) found = -1;
+            if (*(int*)((char*)self->actors + 4 * k) != value) found = -1;
             if (i >= count) break;
         }
         if (found != -1) {
-            char* arr = (char*)self->unk38;  // src: GUESS (medium)
+            char* arr = (char*)self->actors;  // src: GUESS (medium)
             unsigned next;  // src: GUESS (medium)
             if (count == 1) {
                 if (arr) self->unk48 = 0;
@@ -2009,7 +2013,7 @@ void BGSScene::RemoveActorAlias(int value /* src: GUESS (medium) */) {
                 --self->unk48;
             }
             int secondaryCount = self->unk60;  // src: GUESS (medium)
-            char* secondaryArray = (char*)self->unk50;  // src: GUESS (medium)
+            char* secondaryArray = (char*)self->actorFlags;  // src: GUESS (medium)
             if (secondaryCount == 1) {
                 if (secondaryArray) self->unk60 = 0;
             } else {
@@ -2017,7 +2021,7 @@ void BGSScene::RemoveActorAlias(int value /* src: GUESS (medium) */) {
                 --self->unk60;
             }
             int tertiaryCount = self->unk78;  // src: GUESS (medium)
-            char* tertiaryArray = (char*)self->unk68;  // src: GUESS (medium)
+            char* tertiaryArray = (char*)self->actorProgressionFlags;  // src: GUESS (medium)
             if (tertiaryCount == 1) {
                 if (tertiaryArray) self->unk78 = 0;
             } else {
@@ -2041,7 +2045,7 @@ void BGSScene::RemovePhase(u64 item /* src: GUESS (medium) (pointer searched for
             // stop once a match has been recorded
             if (foundIdx != 0xFFFFFFFF)
                 break;
-            uint64_t* data = (uint64_t*)self->unk20;
+            uint64_t* data = (uint64_t*)self->phases;
             foundIdx = index;
             if (data[index] != item)
                 foundIdx = 0xFFFFFFFF;
@@ -2049,7 +2053,7 @@ void BGSScene::RemovePhase(u64 item /* src: GUESS (medium) (pointer searched for
         } while (index < count);
 
         if (foundIdx != 0xFFFFFFFF) {
-            char* arrayData = (char*)self->unk20;  // src: GUESS (medium)
+            char* arrayData = (char*)self->phases;  // src: GUESS (medium)
             if (count == 1) {
                 // removing the only element empties the array
                 if (arrayData)
@@ -2110,7 +2114,7 @@ unsigned char BGSScene::AllowFaceTarget(char* match /* src: GUESS (low) */) {
     unsigned char result = 0;  // src: GUESS (high) returned value
     unsigned count = self->unk90;  // src: GUESS (high) array count
     if (count) {
-        char** it = (char**)self->unk80;  // src: GUESS (high) array base
+        char** it = (char**)self->actions;  // src: GUESS (high) array base
         char** end = it + count;  // src: GUESS (high) array end
         for (; it != end; ++it) {
             Struct_1403a7c30_entry* entry = (Struct_1403a7c30_entry*)*it;  // src: GUESS (medium) array element
@@ -2192,7 +2196,7 @@ long long BGSScene::FindMatchingAliasEntry(Actor* ctx /* src: GUESS (medium) */)
     unsigned ctxHandle;  // src: GUESS (low)
     ret = self->unk90;
     if ((unsigned)ret) {
-        entryIt = (long long*)self->unk80;
+        entryIt = (long long*)self->actions;
         entryEnd = &entryIt[ret];
         if (entryIt != entryEnd) {
             while (1) {
@@ -2200,7 +2204,7 @@ long long BGSScene::FindMatchingAliasEntry(Actor* ctx /* src: GUESS (medium) */)
                 if (entry) {
                     if ((entry->unk14 & 1) != 0) {
                         // Resolve the alias ref handle for this entry (TESQuest::GetAliasedRef).
-                        ((unsigned int* (*)(TESQuest* self, void* out, unsigned int key))TESQuest_GetAliasedRef)((TESQuest*)self->unk98, &aliasHandle, entry->unk08);
+                        ((unsigned int* (*)(TESQuest* self, void* out, unsigned int key))TESQuest_GetAliasedRef)((TESQuest*)self->parentQuest, &aliasHandle, entry->unk08);
                         ret = (long long)ctx->GetHandle(&ctxHandle);  // src: GUESS (low)
                         if (aliasHandle == *(unsigned*)ret) {
                             ret = (*(int (**)(char*))(entry->unk00)->unk38)((char*)entry);

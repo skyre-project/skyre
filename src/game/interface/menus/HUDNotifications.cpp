@@ -93,10 +93,10 @@ static_assert(sizeof(Struct_140937570_data) == 0x30, "Struct_140937570_data layo
 }
 
 namespace {
-// Struct_140936a80_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140936a80_o: a record only this function uses, as far as it is known; src: SHAPE (used as FxDelegateArgs by the code it comes from or goes to, field names from there)
 struct Struct_140936a80_o {
     unsigned char _pad_0[0x28];
-    Struct_140936a80_unk28* unk28;  // 28
+    Struct_140936a80_unk28* _args;  // 28
 };
 static_assert(sizeof(Struct_140936a80_o) == 0x30, "Struct_140936a80_o layout");
 }
@@ -465,8 +465,8 @@ struct TmpStr {
 void HUDNotifications::RegisterHUDComponent(FxDelegateArgs* params /* src: GUESS (high) */) {
     SKD_FN(140936a80);
     Struct_140936a80_o* o = (Struct_140936a80_o*)params;  // src: GUESS (medium) FxDelegateArgs base
-    GFxValue_assign((long long*)&this->root, (long long*)o->unk28);
-    GFxValue_assign((long long*)&this->root_40, &o->unk28->unk30);
+    GFxValue_assign((long long*)&this->root, (long long*)o->_args);
+    GFxValue_assign((long long*)&this->root_40, &o->_args->unk30);
     unsigned int flagsWord = ((Struct_140936a80_root_40*)(&this->root_40))->unk08;  // src: GUESS (medium) flags word at 0x48
     bool flag = ((unsigned char)flagsWord & 0x8f) == 8;  // src: GUESS (low) state bit test on flags
     GFxValue_ObjectInterface_GetMember((Struct_140cf5a40*)(*(void***)&this->root_40), *(VObj**)&((Struct_140936a80_root_40*)(&this->root_40))->unk10, str_ObjectivesA,

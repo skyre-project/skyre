@@ -45,12 +45,13 @@ struct Cursor {
 extern "C" long long BSScript_ByteCode_Argument_SkipBitStream(void*, unsigned int, unsigned int);  // 1414a28c0
 namespace {
 // Struct_1414a3410_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSScript::ByteCode::PackedInstructionStream at the same offsets
 struct Struct_1414a3410_stream {
-    unsigned int unk00;                      // 00
-    unsigned short unk04;                    // 04
+    unsigned int numInstructionBits;                      // 00
+    unsigned short jumpTargetBitCount;                    // 04
     unsigned char ubLocalVariableBitCount;   // 06  // src: FO4_PDB (confidence: medium) (BSScript::ByteCode::PackedInstructionStream::ubLocalVariableBitCount)
     unsigned char ubMemberVariableBitCount;  // 07  // src: FO4_PDB (confidence: medium) (BSScript::ByteCode::PackedInstructionStream::ubMemberVariableBitCount)
-    void* unk08;                             // 08
+    void* instructions;                             // 08
 };
 static_assert(sizeof(Struct_1414a3410_stream) == 0x10, "Struct_1414a3410_stream layout");
 }
@@ -234,7 +235,7 @@ unsigned long long BSScript__ByteCode__PackedInstructionStream::ForEachInstructi
     SKD_FN(1414a3410);
     Struct_1414a3410_stream* stream /* src: GUESS (medium) */ = (Struct_1414a3410_stream*)this;
     Visitor* apFunctor /* name src: FO4_PDB */ = (Visitor*)apFunctor__p;
-    uint64_t* data = (uint64_t*)stream->unk08;  // src: GUESS (medium) stream bit words start
+    uint64_t* data = (uint64_t*)stream->instructions;  // src: GUESS (medium) stream bit words start
     Cursor_1414a3410 cursor;  // src: GUESS (medium) read cursor handed to sub_1414a23a0
     uint64_t* words = data;  // src: GUESS (medium) current 64-bit word
     uint64_t bitPos = 0;  // src: GUESS (medium) bit offset inside words
@@ -243,7 +244,7 @@ unsigned long long BSScript__ByteCode__PackedInstructionStream::ForEachInstructi
     uint32_t instrPos = 0;  // src: GUESS (medium) instruction bit position
     unsigned long long consumed = (unsigned long long)data;  // src: GUESS (medium) bytes consumed so far
 
-    while (cont && instrPos < stream->unk00) {
+    while (cont && instrPos < stream->numInstructionBits) {
         u64 nb = bitPos + 6;  // src: GUESS (medium) end bit of the opcode
         uint64_t w = words[0] >> bitPos;  // src: GUESS (medium) opcode window
         if (nb > 0x40)
@@ -337,7 +338,7 @@ unsigned long long BSScript__ByteCode__PackedInstructionStream::ForEachInstructi
                 var.value = 0;
                 for (uint32_t i = 0; i < nArgs && ok; ++i) {  // src: GUESS (high) argument index
                     if (i == immIdx) {
-                        uint64_t n = stream->unk04;  // src: GUESS (medium) immediate width
+                        uint64_t n = stream->jumpTargetBitCount;  // src: GUESS (medium) immediate width
                         u64 nbi = bitPos + n;
                         uint64_t wi = words[0] >> bitPos;  // src: GUESS (medium) immediate window
                         if (nbi > 0x40)

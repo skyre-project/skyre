@@ -23,12 +23,13 @@ static_assert(sizeof(Struct_1408db0f0_request_unk00) == 0x120, "Struct_1408db0f0
 }
 namespace {
 // Struct_1408db0f0_request: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatPathRequestLanding at the same offsets
 struct Struct_1408db0f0_request {
     Struct_1408db0f0_request_unk00* unk00;  // 00
-    unsigned int unk08;                     // 08
-    float unk0C;                            // 0C
-    unsigned int unk10;                     // 10
-    float unk14;                            // 14
+    unsigned int landingRefHandle;                     // 08
+    float heading;                            // 0C
+    unsigned int landingType;                     // 10
+    float searchRadius;                            // 14
 };
 static_assert(sizeof(Struct_1408db0f0_request) == 0x18, "Struct_1408db0f0_request layout");
 }
@@ -94,7 +95,7 @@ void CombatPathRequestLanding::SetupRequest(CombatPathT* source /* src: GUESS (l
     SKD_FN(1408db0f0);
     Struct_1408db0f0_request* request /* src: GUESS (medium) */ = (Struct_1408db0f0_request*)this;
     Struct_1408db0f0_owner* owner = (Struct_1408db0f0_owner*)request->unk00;  // src: GUESS (high)
-    float distance = request->unk0C;  // src: GUESS (low)
+    float distance = request->heading;  // src: GUESS (low)
     owner->unk83 &= 0xF7;
     owner->unk83 |= 4;
     owner->unk48 = distance;
@@ -104,10 +105,10 @@ void CombatPathRequestLanding::SetupRequest(CombatPathT* source /* src: GUESS (l
     if (object)
         _InterlockedIncrement(&object->unk08);
     object->unk100 = source->actor;
-    object->unk138 = request->unk10;
-    object->unk13C = *(uint32_t*)&request->unk14;
-    object->unk140 = (0.0f != request->unk14) ? 1 : 0;
-    object->unk128 = request->unk08;
+    object->unk138 = request->landingType;
+    object->unk13C = *(uint32_t*)&request->searchRadius;
+    object->unk140 = (0.0f != request->searchRadius) ? 1 : 0;
+    object->unk128 = request->landingRefHandle;
     request->unk00->unkBA |= 1;
     if (_InterlockedExchangeAdd(&object->unk08, -1) == 1)
         ((PolymorphicObject*)object)->DeletingDtor(1);

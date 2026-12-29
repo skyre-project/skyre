@@ -205,10 +205,10 @@ static_assert(sizeof(Struct_1401e3020_DAT_14219ded8) == 0xDB0, "Struct_1401e3020
 }
 
 namespace {
-// Struct_1401e5b30_list: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1401e5b30_list: the part of an object this function uses; src: SHAPE (a view, passed to methods of TESFileArray, field names from there)
 struct Struct_1401e5b30_list {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int numElements;  // 08
 };
 static_assert(sizeof(Struct_1401e5b30_list) == 0xC, "Struct_1401e5b30_list layout");
 }
@@ -1737,7 +1737,7 @@ void* TESForm::SetFile(TESFile* apFile /* name src: FO4_PDB */) {
     Struct_1401e5b30_list* list = (Struct_1401e5b30_list*)this->sourceFiles.array;  // src: GUESS (medium) -- source-file list when clearing
     result = apFile;
     if (list) {
-        result = (TESFile*)TESFileArray_Remove((clib::BSTArray<void>*)list, ((char**)((char**)list)[0])[(unsigned)(list->unk08 - 1)]);
+        result = (TESFile*)TESFileArray_Remove((clib::BSTArray<void>*)list, ((char**)((char**)list)[0])[(unsigned)(list->numElements - 1)]);
         *(void**)&this->sourceFiles.array = result;
     }
     return result;

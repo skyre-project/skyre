@@ -255,13 +255,13 @@ struct Struct_14043f2b0_lodState {
 static_assert(sizeof(Struct_14043f2b0_lodState) == 0x84, "Struct_14043f2b0_lodState layout");
 }
 namespace {
-// Struct_14043f2b0_lodNode: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14043f2b0_lodNode: the part of an object this function uses; src: SHAPE (a view, used as NiSwitchNode by the code it comes from or goes to, field names from there)
 struct Struct_14043f2b0_lodNode {
     unsigned char _pad_0[0x122];
     unsigned short unk122;              // 122
     unsigned short unk124;              // 124
     unsigned char _pad_126[0x6];
-    int unk12C;  // 12C
+    int index;  // 12C
 };
 static_assert(sizeof(Struct_14043f2b0_lodNode) == 0x130, "Struct_14043f2b0_lodNode layout");
 }
@@ -278,12 +278,13 @@ static_assert(sizeof(Struct_14043f2b0_node) == 0x188, "Struct_14043f2b0_node lay
 }
 namespace {
 // Struct_14043f2b0_v27: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of NiSwitchNode at the same offsets
 struct Struct_14043f2b0_v27 {
     unsigned char _pad_0[0x122];
     unsigned short unk122;              // 122
     unsigned short unk124;              // 124
     unsigned char _pad_126[0x6];
-    unsigned int unk12C;  // 12C
+    unsigned int index;  // 12C
 };
 static_assert(sizeof(Struct_14043f2b0_v27) == 0x130, "Struct_14043f2b0_v27 layout");
 }
@@ -893,7 +894,7 @@ void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* cullProc /* src: GUES
                                 }
                                 if (BSFadeNode_bFadeEnabled != 0 && ((Struct_14043f2b0_lodState*)lodState)->unk80 <= node->unk158) {
                                     if (lodIdx >= -1 && lodIdx < (int)childCount) {
-                                        lodNode->unk12C = lodIdx;
+                                        lodNode->index = lodIdx;
                                     }
                                 }
                             }
@@ -904,11 +905,11 @@ void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* cullProc /* src: GUES
                                 unsigned int fallbackIndex = (bRenderSkinnedTrees_Trees == 0 && lodIdx != 0) ? 1u : 0u;
                                 unsigned int childCount = lodNode->unk122;
                                 if (fallbackIndex < childCount) {
-                                    lodNode->unk12C = fallbackIndex;
+                                    lodNode->index = fallbackIndex;
                                 }
                                 if (BSFadeNode_bFadeEnabled != 0) {
                                     if (lodIdx >= -1 && lodIdx < (int)childCount) {
-                                        lodNode->unk12C = lodIdx;
+                                        lodNode->index = lodIdx;
                                     }
                                 }
                             }
@@ -944,10 +945,10 @@ void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* cullProc /* src: GUES
                     unsigned int chosenIndex = (bRenderSkinnedTrees_Trees == 0 && lodLevel != 0) ? 1u : 0u;
                     unsigned int childTotal = lodSwitch->unk122;
                     if (chosenIndex < childTotal) {
-                        lodSwitch->unk12C = chosenIndex;
+                        lodSwitch->index = chosenIndex;
                     }
                     if (BSFadeNode_bFadeEnabled != 0 && lodLevel >= -1 && lodLevel < (int)childTotal) {
-                        lodSwitch->unk12C = lodLevel;
+                        lodSwitch->index = lodLevel;
                     }
                 }
             }

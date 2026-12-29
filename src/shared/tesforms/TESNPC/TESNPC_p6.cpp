@@ -351,10 +351,10 @@ static_assert(__builtin_offsetof(NPC_1403bb820, shortName) == 0x208, "shortName"
 static_assert(__builtin_offsetof(NPC_1403bb820, q258) == 0x258, "q258");
 inline void* operator new(size_t, NPC_1403bb820* p) { return p; }
 namespace {
-// Struct_1403bed00_self: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1403bed00_self: the part of an object this function uses; src: SHAPE (a view, used as TESNPC by the code it comes from or goes to, field names from there)
 struct Struct_1403bed00_self {
     unsigned char _pad_0[0x250];
-    void* unk250;                       // 250
+    void* relationships;                       // 250
 };
 static_assert(sizeof(Struct_1403bed00_self) == 0x258, "Struct_1403bed00_self layout");
 }
@@ -620,7 +620,7 @@ void* TESNPC::Construct_1403bb820() {
 bool TESNPC::HasAssociationType(BGSAssociationType* target) {
     SKD_FN(1403bed00);
     Struct_1403bed00_self* self = (Struct_1403bed00_self*)this;
-    ArrayHolder* holder = (ArrayHolder*)self->unk250;
+    ArrayHolder* holder = (ArrayHolder*)self->relationships;
     if (!holder)
         return false;
 

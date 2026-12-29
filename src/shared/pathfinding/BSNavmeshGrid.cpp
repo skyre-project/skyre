@@ -21,12 +21,13 @@ struct Struct_1411dd1f0_array {
 // sub_1411dd1f0: release array at this+0x28 (cookie-prefixed vector delete), reset this+0xC/+0x0
 namespace {
 // Struct_1411dd1f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSNavmeshGrid at the same offsets
 struct Struct_1411dd1f0_self {
-    unsigned int unk00;  // 00
+    unsigned int gridSize;  // 00
     unsigned char _pad_4[0x8];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x18];
-    void* unk28;  // 28
+    void* gridData;  // 28
 };
 static_assert(sizeof(Struct_1411dd1f0_self) == 0x30, "Struct_1411dd1f0_self layout");
 }
@@ -35,17 +36,18 @@ extern "C" void operator_delete_array_sized(void* block, unsigned long long size
 extern "C" void BSTArray_dtor_de8a0(void*);  // 1411de8a0
 namespace {
 // Struct_1411dd270_grid: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSNavmeshGrid at the same offsets
 struct Struct_1411dd270_grid {
-    unsigned int unk00;                 // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    unsigned int gridSize;                 // 00
+    float columnSectionLen;                        // 04
+    float rowSectionLen;                        // 08
     float unk0C;                        // 0C
     float unk10;                        // 10
     unsigned char _pad_14[0x4];
     float unk18;                        // 18
     float unk1C;                        // 1C
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;  // 28
+    unsigned long long gridData;  // 28
 };
 static_assert(sizeof(Struct_1411dd270_grid) == 0x30, "Struct_1411dd270_grid layout");
 }
@@ -76,10 +78,11 @@ __forceinline unsigned IndexOf(const clib::BSTArray<uint16_t>& list, uint16_t va
 struct MemoryManager;
 namespace {
 // Struct_1411dd7d0_grid: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSNavmeshGrid at the same offsets
 struct Struct_1411dd7d0_grid {
-    unsigned int unk00;                 // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    unsigned int gridSize;                 // 00
+    float columnSectionLen;                        // 04
+    float rowSectionLen;                        // 08
     float unk0C;                        // 0C
     float unk10;                        // 10
     unsigned int unk14;                 // 14
@@ -112,10 +115,11 @@ struct GridCell {
 }
 namespace {
 // Struct_1411dd960_grid: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSNavmeshGrid at the same offsets
 struct Struct_1411dd960_grid {
-    unsigned int unk00;                 // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    unsigned int gridSize;                 // 00
+    float columnSectionLen;                        // 04
+    float rowSectionLen;                        // 08
     float unk0C;                        // 0C
     float unk10;                        // 10
     float unk14;                        // 14
@@ -123,22 +127,23 @@ struct Struct_1411dd960_grid {
     float unk1C;                        // 1C
     float unk20;                        // 20
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* gridData;  // 28
 };
 static_assert(sizeof(Struct_1411dd960_grid) == 0x30, "Struct_1411dd960_grid layout");
 }
 // sub_1411dd1c0 -- zero-init a 0x30-byte record; float at +0xc = FLT_MAX (0x7f7fffff).
 namespace {
 // Struct_1411dd1c0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSNavmeshGrid at the same offsets
 struct Struct_1411dd1c0_rec {
-    unsigned int unk00;  // 00
+    unsigned int gridSize;  // 00
     unsigned char _pad_4[0x8];
     unsigned int unk0C;                 // 0C
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
-    unsigned long long unk28;  // 28
+    unsigned long long gridData;  // 28
 };
 static_assert(sizeof(Struct_1411dd1c0_rec) == 0x30, "Struct_1411dd1c0_rec layout");
 }
@@ -194,19 +199,19 @@ inline int clampIdx(int v, int maxIdx) {
 long long BSNavmeshGrid::Clear() {
     SKD_FN(1411dd1f0);
     Struct_1411dd1f0_self* self /* src: GUESS (medium) */ = (Struct_1411dd1f0_self*)this;
-    char* array = (char*)self->unk28;  // src: GUESS (medium) element buffer at +0x28
+    char* array = (char*)self->gridData;  // src: GUESS (medium) element buffer at +0x28
     s64 ret;  // src: GUESS (high)
     if (array) {
         unsigned long long* cookie = (unsigned long long*)(array - 8);  // src: GUESS (medium) element count stored before the buffer
         CRT_EHVectorDestructorIterator(array, 0x18, ((Struct_1411dd1f0_array*)array)[-1].unk00, BSTArray_dtor_de8a0);
         operator_delete_array_sized(cookie, 0x18ULL * *cookie + 8);
         ret = 0;
-        self->unk28 = 0;
+        self->gridData = 0;
     } else {
         ret = 0;
     }
     self->unk0C = 0x7F7FFFFF;  // float max bit pattern
-    self->unk00 = 0;
+    self->gridSize = 0;
     return ret;  // src: GUESS (low)
 }
 
@@ -228,10 +233,10 @@ void BSNavmeshGrid::GetTriangleData(float* pt /* src: GUESS (medium) */, u64* ou
         *outCell = 0;
         return;
     }
-    float fx = floorLike((x - minX) / grid->unk04);  // src: GUESS (medium)
+    float fx = floorLike((x - minX) / grid->columnSectionLen);  // src: GUESS (medium)
     unsigned ix = (unsigned)(long long)fx;  // src: GUESS (medium)
-    float fy = floorLike((y - minY) / grid->unk08);  // src: GUESS (medium)
-    unsigned stride = grid->unk00;  // src: GUESS (high)
+    float fy = floorLike((y - minY) / grid->rowSectionLen);  // src: GUESS (medium)
+    unsigned stride = grid->gridSize;  // src: GUESS (high)
     unsigned iy = (unsigned)(long long)fy;  // src: GUESS (medium)
     unsigned row = stride - 1;  // src: GUESS (medium)
     if (iy < stride) row = iy;
@@ -239,7 +244,7 @@ void BSNavmeshGrid::GetTriangleData(float* pt /* src: GUESS (medium) */, u64* ou
     unsigned col = stride - 1;  // src: GUESS (medium)
     if (ix < stride) col = ix;
     row += col;
-    *outCell = grid->unk28 + 0x18ull * row;
+    *outCell = grid->gridData + 0x18ull * row;
 }
 
 // sub_1411dd710  name: BSNavmeshGrid::IsTriangleInGridCell  // src: FO4_PDB (order: between 1411dcbd0 and 1411dd780; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 89, here 96)
@@ -285,23 +290,23 @@ void BSNavmeshGrid::SetBoundingExtents(const uint32_t* origin /* src: GUESS (med
     unsigned int gridDim;  // src: GUESS (medium)
     if (itemCount <= 0x10u) {
         gridDim = 1u;
-        grid->unk00 = gridDim;
+        grid->gridSize = gridDim;
     } else {
         gridDim = itemCount / 0x32u + 2u;
-        grid->unk00 = gridDim;
+        grid->gridSize = gridDim;
         if (gridDim > 0xCu) {
             gridDim = 0xCu;
-            grid->unk00 = gridDim;
+            grid->gridSize = gridDim;
         } else if (gridDim < 2u) {
             gridDim = 2u;
-            grid->unk00 = gridDim;
+            grid->gridSize = gridDim;
         }
     }
 
     // cell size = extent / dimension
     float cellInv = 1.0f / (float)(int)gridDim;  // src: GUESS (medium)
-    grid->unk04 = fabsf(cellInv * extentX);
-    grid->unk08 = fabsf(cellInv * extentY);
+    grid->columnSectionLen = fabsf(cellInv * extentX);
+    grid->rowSectionLen = fabsf(cellInv * extentY);
 
     size_t cellCount = gridDim * gridDim;  // src: GUESS (medium)
     grid->gridData = new GridCell[cellCount];
@@ -312,9 +317,9 @@ void BSNavmeshGrid::SetBoundingExtents(const uint32_t* origin /* src: GUESS (med
 void BSNavmeshGrid::Write(BSPathingStreamWrite* stream /* src: FO4_PDB */ /* src: GUESS (medium) */) {
     SKD_FN(1411dd960);
     Struct_1411dd960_grid* grid /* src: GUESS (medium) */ = (Struct_1411dd960_grid*)this;
-    stream->DoWrite_4(grid->unk00);
-    stream->DoWrite_1(grid->unk04);
-    stream->DoWrite_1(grid->unk08);
+    stream->DoWrite_4(grid->gridSize);
+    stream->DoWrite_1(grid->columnSectionLen);
+    stream->DoWrite_1(grid->rowSectionLen);
     stream->DoWrite_1(grid->unk0C);
     stream->DoWrite_1(grid->unk10);
     stream->DoWrite_1(grid->unk14);
@@ -322,13 +327,13 @@ void BSNavmeshGrid::Write(BSPathingStreamWrite* stream /* src: FO4_PDB */ /* src
     stream->DoWrite_1(grid->unk1C);
     stream->DoWrite_1(grid->unk20);
 
-    uint32_t dim = grid->unk00;  // src: GUESS (medium) grid side length
+    uint32_t dim = grid->gridSize;  // src: GUESS (medium) grid side length
     uint32_t cellCount = dim * dim;  // src: GUESS (medium) cells in the grid
     if (cellCount) {
         uint64_t cellOff = 0;  // src: GUESS (medium) byte offset into the cell array, 0x18 stride
         u64 cellsLeft = cellCount;  // src: GUESS (medium) remaining cell iterations
         do {
-            char* cellArray = (char*)grid->unk28;  // src: GUESS (medium) array of cell records
+            char* cellArray = (char*)grid->gridData;  // src: GUESS (medium) array of cell records
             uint32_t elemCount = *(uint32_t*)(cellArray + cellOff + 0x10);  // src: GUESS (medium) element count per cell
             stream->DoWrite_4(elemCount);
             if (elemCount) {
@@ -353,11 +358,11 @@ void BSNavmeshGrid::Write(BSPathingStreamWrite* stream /* src: FO4_PDB */ /* src
 void* BSNavmeshGrid::Construct_1411dd1c0() {
     SKD_FN(1411dd1c0);
     Struct_1411dd1c0_rec* rec /* src: GUESS (medium) */ = (Struct_1411dd1c0_rec*)this;
-    rec->unk00 = 0;
+    rec->gridSize = 0;
     rec->unk10 = 0;
     rec->unk18 = 0;
     rec->unk20 = 0;
-    rec->unk28 = 0;
+    rec->gridData = 0;
     rec->unk0C = 0x7f7fffff;
     return rec;  // src: GUESS (low)
 }

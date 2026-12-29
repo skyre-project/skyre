@@ -21,10 +21,10 @@ struct Struct_141244990_self_unk00 {
 static_assert(sizeof(Struct_141244990_self_unk00) == 0x14, "Struct_141244990_self_unk00 layout");
 }
 namespace {
-// Struct_141244990_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141244990_self: a record only this function uses, as far as it is known; src: SHAPE (used as BSPathingRestrictions by the code it comes from or goes to, field names from there)
 struct Struct_141244990_self {
-    Struct_141244990_self_unk00* unk00;  // 00
-    unsigned char unk08[0x8];            // 08  src: SHAPE (embedded object: address only)
+    Struct_141244990_self_unk00* avoidNodeArray;  // 00
+    unsigned char areaRestrictions[0x8];            // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141244990_self) == 0x10, "Struct_141244990_self layout");
 }
@@ -111,20 +111,20 @@ __int64 BSPathingRestrictions::Write(PathingStreamSaveGame* arStream /* name src
     Struct_141244990_self* self /* src: GUESS (medium) */ = (Struct_141244990_self*)this;
     unsigned __int64 count = 0;  // src: GUESS (medium) element count read from self's array header
     u64 byteOffset = 0;  // src: GUESS (high) running offset, stride 0x24 per element
-    if (self->unk00)
-        count = self->unk00->unk10;
+    if (self->avoidNodeArray)
+        count = self->avoidNodeArray->unk10;
     else
         count = 0;
     // vtbl slot vf4 (+0x20) receives the element count
     ((void (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_4)(arStream, count);
     if ((unsigned int)count) {
         do {
-            BSPathingAvoidNode_Write((char*)*(void**)(self->unk00) + byteOffset, arStream);
+            BSPathingAvoidNode_Write((char*)*(void**)(self->avoidNodeArray) + byteOffset, arStream);
             byteOffset += 0x24;
             --count;
         } while (count);
     }
-    return SaveFourFloats(&self->unk08, arStream);
+    return SaveFourFloats(&self->areaRestrictions, arStream);
 }
 
 // sub_141244a20  name: BSPathingRestrictions::Read  // src: FO4_PDB (?Read@BSPathingRestrictions@@QEAAXAEAVBSPathingStreamRead@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.1, gap 10.1)

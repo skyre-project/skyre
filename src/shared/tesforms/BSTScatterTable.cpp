@@ -10,13 +10,14 @@
 // retail runs it before the main menu. From the bytes.
 namespace {
 // Struct_1403ddd60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSTScatterTable at the same offsets
 struct Struct_1403ddd60_self {
     unsigned char _pad_0[0xC];
     unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    unsigned int good;                 // 14
+    void* sentinel;                        // 18
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* entries;  // 28
 };
 static_assert(sizeof(Struct_1403ddd60_self) == 0x30, "Struct_1403ddd60_self layout");
 }
@@ -157,10 +158,10 @@ extern "C" char DAT_1420d6610[];
 char* BSTScatterTable::Construct_1403ddd60() {
     SKD_FN(1403ddd60);
     Struct_1403ddd60_self* self = (Struct_1403ddd60_self*)this;
-    self->unk18 = g_BSTScatterTable_ctor_ddd60_data;
+    self->sentinel = g_BSTScatterTable_ctor_ddd60_data;
     (*(unsigned long long*)&self->unk0C) = 0;
-    self->unk14 = 0;
-    self->unk28 = nullptr;
+    self->good = 0;
+    self->entries = nullptr;
     return (char*)self;
 }
 

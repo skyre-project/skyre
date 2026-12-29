@@ -465,9 +465,10 @@ static_assert(sizeof(Struct_1403d1230_list) == 0x18, "Struct_1403d1230_list layo
 
 namespace {
 // Struct_1403d28a0_buf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSLoadFormBuffer at the same offsets
 struct Struct_1403d28a0_buf {
     unsigned char _pad_0[0x44];
-    unsigned int unk44;  // 44
+    unsigned int oldChangeFlags;  // 44
 };
 static_assert(sizeof(Struct_1403d28a0_buf) == 0x48, "Struct_1403d28a0_buf layout");
 }
@@ -1944,7 +1945,7 @@ void TESQuest::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) {
 
     TESForm_Revert(this, buf);
 
-    if ((int)buf->unk44 < 0) {
+    if ((int)buf->oldChangeFlags < 0) {
         ListNode* node = (ListNode*)&this->executedStages;  // src: GUESS (medium)
         if (node) {
             do {
@@ -1956,7 +1957,7 @@ void TESQuest::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) {
         this->currentStage = 0;
     }
 
-    unsigned int flags = buf->unk44;  // src: GUESS (medium) buffer flag word
+    unsigned int flags = buf->oldChangeFlags;  // src: GUESS (medium) buffer flag word
     if (test_bit(flags, 0x1D)) {
         ListNode* node = (ListNode*)&this->objectives;  // src: GUESS (medium)
         if (node) {
@@ -1965,14 +1966,14 @@ void TESQuest::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) {
                     node->item[0x1F] = 0;
                 node = node->next;
             } while (node);
-            flags = buf->unk44;
+            flags = buf->oldChangeFlags;
         }
     }
 
     if (test_bit(flags, 0x1C)) {
         operator_delete_sized(this->startEventData, 0x38);
         this->startEventData = nullptr;
-        flags = buf->unk44;
+        flags = buf->oldChangeFlags;
     }
 
     if (test_bit(flags, 0x1B)) {
@@ -1992,7 +1993,7 @@ void TESQuest::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) {
         }
     }
 
-    if (test_bit(buf->unk44, 0x1A)) {
+    if (test_bit(buf->oldChangeFlags, 0x1A)) {
         *(uint8_t*)&this->alreadyRun = 0;
     }
 

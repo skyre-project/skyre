@@ -363,14 +363,14 @@ struct Struct_14070f670_v22 {
 static_assert(sizeof(Struct_14070f670_v22) == 0x48, "Struct_14070f670_v22 layout");
 }
 namespace {
-// Struct_14070f670_h: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_14070f670_h: the part of an object this function uses; src: SHAPE (a view, passed to methods of HighProcessData, field names from there)
 struct Struct_14070f670_h {
     unsigned char _pad_0[0x144];
     unsigned int unk144;  // 144
     unsigned char _pad_148[0x11];
     char unk159;  // 159
     unsigned char _pad_15A[0x1C2];
-    unsigned int unk31C;  // 31C
+    unsigned int idleTimer;  // 31C
 };
 static_assert(sizeof(Struct_14070f670_h) == 0x320, "Struct_14070f670_h layout");
 }
@@ -1548,18 +1548,18 @@ struct Struct_1407277f0_nextNode;
 struct Struct_1407277f0_ownerData;
 }
 namespace {
-// Struct_1407277f0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1407277f0_owner: a record only this function uses, as far as it is known; src: SHAPE (used as AIProcess by the code it comes from or goes to, field names from there)
 struct Struct_1407277f0_owner {
     unsigned char _pad_0[0x8];
-    Struct_1407277f0_ownerData* unk08;  // 08
+    Struct_1407277f0_ownerData* middleHigh;  // 08
 };
 static_assert(sizeof(Struct_1407277f0_owner) == 0x10, "Struct_1407277f0_owner layout");
 }
 namespace {
-// Struct_1407277f0_ownerData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1407277f0_ownerData: a record only this function uses, as far as it is known; src: SHAPE (used as MiddleHighProcessData by the code it comes from or goes to, field names from there)
 struct Struct_1407277f0_ownerData {
     unsigned char _pad_0[0x198];
-    Struct_1407277f0_nextNode* unk198;  // 198
+    Struct_1407277f0_nextNode* headDeferredHideLimb;  // 198
 };
 static_assert(sizeof(Struct_1407277f0_ownerData) == 0x1A0, "Struct_1407277f0_ownerData layout");
 }
@@ -2555,7 +2555,7 @@ char AIProcess::ProcessUseItemAt_High(Actor* actor /* src: GUESS (medium) */) {
             this->middleHigh->occupiedFurniture = 0;
             Struct_14070f670_h* h = (Struct_14070f670_h*)this->high;
             if (h) {
-                h->unk31C = 0;
+                h->idleTimer = 0;
             }
         }
         if (this->middleHigh->occupiedFurniture != 0) {
@@ -4361,13 +4361,13 @@ void* AIProcess::UpdateDeferredHideDismemberedLimbs(Actor* ctx /* src: GUESS (lo
     SKD_FN(1407277f0);
     Struct_1407277f0_owner* owner /* src: GUESS (low) */ = (Struct_1407277f0_owner*)this;
     void* result = 0;
-    Struct_1407277f0_ownerData* ownerData = owner->unk08;  // src: GUESS (low)
+    Struct_1407277f0_ownerData* ownerData = owner->middleHigh;  // src: GUESS (low)
     if (!ownerData)
         return result;
     Struct_1405574f0* settings = (Struct_1405574f0*)(*(char**)&VATS_pInstance);  // src: GUESS (low)
     float threshold = ((int)settings->unk20 == 4) ? *(float*)fExplodeLimbRemovalDelayVATS : *(float*)fExplodeLimbRemovalDelay;  // src: GUESS (low)
     Struct_1407277f0_node* prevNode = 0;  // src: GUESS (medium)
-    Struct_1407277f0_node* node = (Struct_1407277f0_node*)ownerData->unk198;  // src: GUESS (medium)
+    Struct_1407277f0_node* node = (Struct_1407277f0_node*)ownerData->headDeferredHideLimb;  // src: GUESS (medium)
     if (!node)
         return result;
 loop: {
@@ -4398,7 +4398,7 @@ loop: {
     if (prevNode)
         prevNode->unk18 = nextNode;
     else
-        owner->unk08->unk198 = (Struct_1407277f0_nextNode*)nextNode;  // src: GUESS (confidence: low) (read off the code: member Struct_1407277f0_nextNode*)
+        owner->middleHigh->headDeferredHideLimb = (Struct_1407277f0_nextNode*)nextNode;  // src: GUESS (confidence: low) (read off the code: member Struct_1407277f0_nextNode*)
     node = (Struct_1407277f0_node*)*nextSlot;
     // release the node's own ref object, freeing it when the last ref drops
     NiRefObject* nodeRef = (NiRefObject*)expiredNode->unk10;  // src: GUESS (low)

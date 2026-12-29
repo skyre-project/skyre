@@ -80,13 +80,14 @@ static_assert(sizeof(Struct_1404014b0_v21) == 0x161, "Struct_1404014b0_v21 layou
 
 namespace {
 // Struct_1404014b0_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of hkLifoAllocator at the same offsets
 struct Struct_1404014b0_t {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int slabSize;  // 10
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* cur;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* firstNonLifoEnd;  // 28
 };
 static_assert(sizeof(Struct_1404014b0_t) == 0x30, "Struct_1404014b0_t layout");
 }
@@ -268,10 +269,10 @@ extern "C" void sub_1404014b0(LoadedAreaBound* a1, __m128* a2, Struct_1404014b0_
         Struct_1404014b0_t* t = (Struct_1404014b0_t*)tlsBlock();
         int v56 = (8 * v2.lifoCnt + 0x7f) & 0xffffff80;
         int v57 = (v56 + 0xf) & 0xfffffff0;
-        if (v56 > t->unk10 || (char*)v2.lifoPtr + v57 != (char*)t->unk18 || (char*)t->unk28 == (char*)v2.lifoPtr)
+        if (v56 > t->slabSize || (char*)v2.lifoPtr + v57 != (char*)t->cur || (char*)t->firstNonLifoEnd == (char*)v2.lifoPtr)
             hkLifoAllocator_slowBlockFree(t, (char*)v2.lifoPtr, v57);
         else
-            t->unk18 = v2.lifoPtr;
+            t->cur = v2.lifoPtr;
         v2.size = 0;
         if ((int)v2.capFlags >= 0) {
             void* obj = hkContainerHeapAllocator_s_alloc;

@@ -48,12 +48,12 @@ struct Struct_140de85f0_firstNode {
 static_assert(sizeof(Struct_140de85f0_firstNode) == 0x18, "Struct_140de85f0_firstNode layout");
 }
 namespace {
-// Struct_140de85f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140de85f0_self: a record only this function uses, as far as it is known; src: SHAPE (used as GFxAmpViewStats by the code it comes from or goes to, field names from there)
 struct Struct_140de85f0_self {
     unsigned char _pad_0[0x60];
     long long unk60;  // 60
     unsigned char _pad_68[0x8];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char ViewLock_cs[0x8];  // 70  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140de85f0_self) == 0x78, "Struct_140de85f0_self layout");
 }
@@ -154,7 +154,7 @@ void GFxAmpViewStats::ClearAmpFunctionStats() {
 void GFxAmpViewStats::ClearAmpSourceLineStats() {
     SKD_FN(140de85f0);
     Struct_140de85f0_self* self /* src: GUESS (medium) */ = (Struct_140de85f0_self*)this;
-    EnterCriticalSection((LPCRITICAL_SECTION)&self->unk70);
+    EnterCriticalSection((LPCRITICAL_SECTION)&self->ViewLock_cs);
     Struct_140de85f0_firstNode* firstNode = (Struct_140de85f0_firstNode*)self->unk60;  // src: GUESS (medium)
     long long* nodePtr = &self->unk60;  // src: GUESS (medium)
     unsigned __int64 slot = 0;  // src: GUESS (medium)
@@ -184,7 +184,7 @@ void GFxAmpViewStats::ClearAmpSourceLineStats() {
             } while (slot <= curCount);
         }
     }
-    LeaveCriticalSection((LPCRITICAL_SECTION)&self->unk70);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&self->ViewLock_cs);
 }
 
 // sub_140de86b0  name: GFxAmpViewStats::ClearMarkers  // src: SCALEFORM_SDK (identical code 1.000, 1 matched callees agree; declared void GFxAmpViewStats::ClearMarkers(void))

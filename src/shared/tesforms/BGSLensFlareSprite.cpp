@@ -19,11 +19,11 @@ static_assert(sizeof(Struct_140263330_self_2) == 0x28, "Struct_140263330_self_2 
 }
 
 namespace {
-// Struct_140263330_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140263330_self: a record only this function uses, as far as it is known; src: SHAPE (used as BGSLensFlareSprite by the code it comes from or goes to, field names from there)
 struct Struct_140263330_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x40];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char spriteTexture[0x8];  // 48  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140263330_self) == 0x50, "Struct_140263330_self layout");
 }
@@ -81,7 +81,7 @@ BGSLensFlareSprite* BGSLensFlareSprite::Construct() {
     self->unk00 = BGSLensFlareSprite_vftable;
     try {
         // Construct the embedded sub-object; the catch only rethrows, so it is a no-op.
-        TESTexture_ctor((TESTexture*)&self->unk48);
+        TESTexture_ctor((TESTexture*)&self->spriteTexture);
     } catch (...) {
         throw;
     }

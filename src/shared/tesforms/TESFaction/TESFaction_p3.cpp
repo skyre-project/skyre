@@ -279,10 +279,10 @@ extern "C" char* SkipIDTagPrefix(void* p);  // 14020d100
 extern "C" unsigned int BGSLocalizedString_QLength(void* p);  // 14020d280
 extern "C" char DAT_14185c0c8[];
 namespace {
-// Struct_1403b4970_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1403b4970_self: a record only this function uses, as far as it is known; src: SHAPE (used as TESFaction by the code it comes from or goes to, field names from there)
 struct Struct_1403b4970_self {
     unsigned char _pad_0[0xE0];
-    unsigned char unkE0[0x8];  // E0  src: SHAPE (embedded object: address only)
+    unsigned char rankData[0x8];  // E0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1403b4970_self) == 0xE8, "Struct_1403b4970_self layout");
 }
@@ -872,7 +872,7 @@ long long TESFaction::GetRankInsignia(int aiRank /* name src: FO4_PDB */) {
     SKD_FN(1403b4970);
     Struct_1403b4970_self* self /* src: GUESS (high) */ = (Struct_1403b4970_self*)this;
     int i = 0;  // src: GUESS (medium)
-    Struct_1403b4970_node* node = (Struct_1403b4970_node*)&self->unkE0;  // src: GUESS (medium)
+    Struct_1403b4970_node* node = (Struct_1403b4970_node*)&self->rankData;  // src: GUESS (medium)
     Struct_1403b4970_found* found = 0;  // src: GUESS (medium)
     long long next;  // src: GUESS (medium)
     if (!node)

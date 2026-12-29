@@ -226,10 +226,10 @@ struct TagScope_1401e9d60 {
 };
 }
 namespace {
-// Struct_1401e8880_subObj: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1401e8880_subObj: the part of an object this function uses; src: SHAPE (a view, used as TESGlobal by the code it comes from or goes to, field names from there)
 struct Struct_1401e8880_subObj {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float value;  // 34
 };
 static_assert(sizeof(Struct_1401e8880_subObj) == 0x38, "Struct_1401e8880_subObj layout");
 }
@@ -873,7 +873,7 @@ int TESLeveledList::GetChanceNone_1401e8880() {
     SKD_FN(1401e8880);
     const Struct_1401e8880_subObj* subObj = (Struct_1401e8880_subObj*)this->chanceGlobal;  // src: GUESS (medium)
     if (subObj)
-        return subObj->unk34;
+        return subObj->value;
     return (const uint8_t)this->chanceNone;
 }
 

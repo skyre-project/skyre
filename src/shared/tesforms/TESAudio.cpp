@@ -331,10 +331,10 @@ struct Struct_1405e8e30_obj30 {
 static_assert(sizeof(Struct_1405e8e30_obj30) == 0x28, "Struct_1405e8e30_obj30 layout");
 }
 namespace {
-// Struct_1405e8e30_obj40: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1405e8e30_obj40: a record only this function uses, as far as it is known; src: SHAPE (used as BGSReverbParameters by the code it comes from or goes to, field names from there)
 struct Struct_1405e8e30_obj40 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char __vftable_BSIReverbType_[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1405e8e30_obj40) == 0x28, "Struct_1405e8e30_obj40 layout");
 }
@@ -494,10 +494,10 @@ struct ScrapGuard {
 };
 }
 namespace {
-// Struct_1405e9780_reverb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1405e9780_reverb: a record only this function uses, as far as it is known; src: SHAPE (used as BGSReverbParameters by the code it comes from or goes to, field names from there)
 struct Struct_1405e9780_reverb {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char __vftable_BSIReverbType_[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1405e9780_reverb) == 0x28, "Struct_1405e9780_reverb layout");
 }
@@ -758,7 +758,7 @@ void TESAudio::UpdateRegionSounds() {
             if (obj40) {
                 unsigned short v = BSAudioUtil_ClampFadeTimeSeconds(fReverbTransitionTime_Audio);
                 unsigned long long m = BSAudioManager_GetSingleton_ca610();
-                sub_140cccf50(m, &obj40->unk20, v);
+                sub_140cccf50(m, &obj40->__vftable_BSIReverbType_, v);
             }
             if (obj30) {
                 unsigned long long m = BSAudioManager_GetSingleton_ca610();
@@ -1063,7 +1063,7 @@ void TESAudio::SetAcousticSpace(BGSAcousticSpace* self /* src: GUESS (high) */) 
         if (reverb) {
             unsigned reverbParam = (unsigned short)((unsigned int (*)(float x))BSAudioUtil_ClampFadeTimeSeconds)(fReverbTransitionTime_Audio);  // src: GUESS (low)
             Opaque_1405e9780_audioMgr* audioMgr = (Opaque_1405e9780_audioMgr*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (high) (BSAudioManager::GetSingleton)
-            ((void (*)(void*, char*, unsigned))sub_140cccf50)(audioMgr, (char*)&reverb->unk20, reverbParam);
+            ((void (*)(void*, char*, unsigned))sub_140cccf50)(audioMgr, (char*)&reverb->__vftable_BSIReverbType_, reverbParam);
         }
         if (loopingSound) {
             BSAudioManager* handleMgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium) (BSAudioManager singleton for handle)

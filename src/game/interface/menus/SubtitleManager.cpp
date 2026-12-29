@@ -61,9 +61,10 @@ static_assert(sizeof(Struct_140984080_refObj) == 0x28, "Struct_140984080_refObj 
 }
 namespace {
 // Struct_140984080_handleArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of SubtitleManager at the same offsets
 struct Struct_140984080_handleArray {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* subtitlePriorityArray;  // 08
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -329,10 +330,10 @@ __int64 SubtitleManager::HideSubtitle(Actor* actor /* src: GUESS (medium) */) {
     charActor = 0;
     cursor = nullptr;
     if (handleArray->unk18)
-        cursor = (int*)handleArray->unk08;
+        cursor = (int*)handleArray->subtitlePriorityArray;
     while (1) {
         count = handleArray->unk18;
-        endCursor = (unsigned int)count ? (long long)handleArray->unk08 + 0x20 * count : 0;
+        endCursor = (unsigned int)count ? (long long)handleArray->subtitlePriorityArray + 0x20 * count : 0;
         if (cursor == (int*)endCursor)
             break;
         resolvedRef = 0;
@@ -340,7 +341,7 @@ __int64 SubtitleManager::HideSubtitle(Actor* actor /* src: GUESS (medium) */) {
         refObj = resolvedRef;
         if (!refObj || *cursor == ownerHandle) {
             cursorArg = cursor;
-            cursor = *(int**)BSTArray_EraseIter(&handleArray->unk08, scratchBuf, &cursorArg);
+            cursor = *(int**)BSTArray_EraseIter(&handleArray->subtitlePriorityArray, scratchBuf, &cursorArg);
         } else {
             cursor += 8;
         }

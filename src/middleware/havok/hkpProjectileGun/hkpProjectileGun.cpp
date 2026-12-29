@@ -3,11 +3,11 @@
 #include <stdint.h>
 #include "types/hkpProjectileGun.h"
 namespace {
-// Struct_140ba8d20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140ba8d20_self: a record only this function uses, as far as it is known; src: SHAPE (used as hkpProjectileGun by the code it comes from or goes to, field names from there)
 struct Struct_140ba8d20_self {
     unsigned char _pad_0[0x3C];
-    unsigned int unk3C;                 // 3C
-    float unk40;                        // 40
+    unsigned int reloadTime;                 // 3C
+    float reload;                        // 40
 };
 static_assert(sizeof(Struct_140ba8d20_self) == 0x44, "Struct_140ba8d20_self layout");
 }
@@ -39,8 +39,8 @@ uint64_t hkpProjectileGun::stepGun_140ba8ce0(float value /* src: GUESS (low) */,
 void hkpProjectileGun::fireGun_140ba8d20() {
     SKD_FN(140ba8d20);
     Struct_140ba8d20_self* self = (Struct_140ba8d20_self*)this;
-    if (self->unk40 <= 0.0f) {
-        *(uint32_t*)&self->unk40 = self->unk3C;
+    if (self->reload <= 0.0f) {
+        *(uint32_t*)&self->reload = self->reloadTime;
         (*(void (**)(void*))(*(char**)self + 0x48))(self);
     }
 }

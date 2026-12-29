@@ -32,11 +32,12 @@ static_assert(sizeof(Struct_14040ffe0_unk50) == 0x120, "Struct_14040ffe0_unk50 l
 }
 namespace {
 // Struct_14040ffe0_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of Precipitation::OcclusionMapData at the same offsets
 struct Struct_14040ffe0_holder {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-    void* unk48;                        // 48
-    void* unk50;                        // 50
+    void* camera;                        // 40
+    void* accumulator;                        // 48
+    void* cullingProcess;                        // 50
 };
 static_assert(sizeof(Struct_14040ffe0_holder) == 0x58, "Struct_14040ffe0_holder layout");
 }
@@ -52,19 +53,19 @@ extern "C" unsigned char BSCullingProcess_ReserveObjectArray(BSCullingProcess* s
 void** Precipitation__OcclusionMapData::OcclusionMapData() {
     SKD_FN(14040ffe0);
     Struct_14040ffe0_holder* holder /* src: GUESS (medium) */ = (Struct_14040ffe0_holder*)this;
-    holder->unk40 = 0;
-    holder->unk48 = 0;
+    holder->camera = 0;
+    holder->accumulator = 0;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // +0x40 slot: NiCamera allocated and refcounted
     NiCamera* camera = (NiCamera*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x188, 0, false);  // src: GUESS (medium)
     if (camera)
         camera = camera->Construct();
-    NiRefObject* oldCamera = (NiRefObject*)holder->unk40;  // src: GUESS (medium)
+    NiRefObject* oldCamera = (NiRefObject*)holder->camera;  // src: GUESS (medium)
     if ((volatile int*)oldCamera != (volatile int*)camera) {
         if (camera)
             _InterlockedIncrement((volatile long*)&camera->_refCount);
-        holder->unk40 = camera;
+        holder->camera = camera;
         if (oldCamera && _InterlockedExchangeAdd((volatile long*)&oldCamera->_refCount, -1) == 1)
             oldCamera->DeleteThis();
     }
@@ -74,17 +75,17 @@ void** Precipitation__OcclusionMapData::OcclusionMapData() {
     BSShaderAccumulator* accumulator = (BSShaderAccumulator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x180, 0, false);  // src: GUESS (medium)
     if (accumulator)
         accumulator = accumulator->Construct(0x63);
-    NiRefObject* oldAccumulator = (NiRefObject*)holder->unk48;  // src: GUESS (medium)
+    NiRefObject* oldAccumulator = (NiRefObject*)holder->accumulator;  // src: GUESS (medium)
     if ((volatile int*)oldAccumulator != (volatile int*)accumulator) {
         if (accumulator)
             _InterlockedIncrement((volatile long*)&accumulator->_refCount);
-        holder->unk48 = accumulator;
+        holder->accumulator = accumulator;
         if (oldAccumulator && _InterlockedExchangeAdd((volatile long*)&oldAccumulator->_refCount, -1) == 1)
             oldAccumulator->DeleteThis();
     }
-    ((Struct_14040ffe0_unk48*)holder->unk48)->unk150 = 0x1C;
-    *((char*)((Struct_14040ffe0_unk48*)holder->unk48)->unk12C) = 0;
-    *((char*)((Struct_14040ffe0_unk48*)holder->unk48)->unk12D) = 0;
+    ((Struct_14040ffe0_unk48*)holder->accumulator)->unk150 = 0x1C;
+    *((char*)((Struct_14040ffe0_unk48*)holder->accumulator)->unk12C) = 0;
+    *((char*)((Struct_14040ffe0_unk48*)holder->accumulator)->unk12D) = 0;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // +0x50 slot: culling object, 0x30200 bytes, plain pointer (not refcounted)
@@ -99,9 +100,9 @@ void** Precipitation__OcclusionMapData::OcclusionMapData() {
     } else {
         cullingProcess = 0;
     }
-    holder->unk50 = cullingProcess;
+    holder->cullingProcess = cullingProcess;
     cullingProcess->recurseToGeometry = 0;
-    *((char*)((Struct_14040ffe0_unk50*)holder->unk50)->unk11F) = 0;
-    *((char*)((Struct_14040ffe0_unk50*)holder->unk50)->unk11C) = 0;
+    *((char*)((Struct_14040ffe0_unk50*)holder->cullingProcess)->unk11F) = 0;
+    *((char*)((Struct_14040ffe0_unk50*)holder->cullingProcess)->unk11C) = 0;
     return (void**)holder;  // src: GUESS (low)
 }

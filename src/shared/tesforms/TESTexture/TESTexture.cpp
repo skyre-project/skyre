@@ -139,10 +139,10 @@ struct Struct_1401f32b0_messageIcon {
 }
 extern "C" char DAT_1420dbb88[];
 namespace {
-// Struct_1401f2bd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1401f2bd0_self: a record only this function uses, as far as it is known; src: SHAPE (used as TESTexture by the code it comes from or goes to, field names from there)
 struct Struct_1401f2bd0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* textureName;  // 08
 };
 static_assert(sizeof(Struct_1401f2bd0_self) == 0x10, "Struct_1401f2bd0_self layout");
 }
@@ -275,12 +275,12 @@ bool TESTexture::CompareComponent(BaseFormComponent* form /* src: GUESS (medium)
     TESTexture* texture = (TESTexture*)RTDynamicCast_a97da(form, 0, BaseFormComponent_TypeDescriptor, TESTexture_TypeDescriptor, 0);  // src: GUESS (medium)
     if (texture) {
         char* const* textureName = (char* const*)&texture->textureName;  // src: GUESS (medium)
-        if ((int)BSFixedString_length(&self->unk08) == 0 &&
+        if ((int)BSFixedString_length(&self->textureName) == 0 &&
             (int)BSFixedString_length((void*)textureName) == 0)
             return false;
-        int selfNameKey = BSFixedString_length(&self->unk08);  // src: GUESS (low)
+        int selfNameKey = BSFixedString_length(&self->textureName);  // src: GUESS (low)
         if (selfNameKey == (int)BSFixedString_length((void*)textureName) &&
-            _stricmp((const char*)self->unk08, *(const char**)textureName) == 0)
+            _stricmp((const char*)self->textureName, *(const char**)textureName) == 0)
             return false;
     }
     return true;

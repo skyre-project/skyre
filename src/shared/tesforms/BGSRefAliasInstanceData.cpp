@@ -52,9 +52,10 @@ static_assert(sizeof(Struct_1401874d0_owner) == 0x20, "Struct_1401874d0_owner la
 }
 namespace {
 // Struct_1401874d0_pair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSRefAliasInstanceData at the same offsets
 struct Struct_1401874d0_pair {
     unsigned long long quest;           // 00  // src: FO4_PDB (confidence: medium) (BGSRefAliasInstanceData::pQuest)
-    unsigned long long unk08;           // 08
+    unsigned long long alias;           // 08
 };
 static_assert(sizeof(Struct_1401874d0_pair) == 0x10, "Struct_1401874d0_pair layout");
 }
@@ -105,7 +106,7 @@ void BGSRefAliasInstanceData::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (med
     Struct_1401874d0_pair* pair /* src: GUESS (low) */ = (Struct_1401874d0_pair*)this;
     unsigned int value;  // src: GUESS (medium) - dword written to buf
     ((void (*)(char*, unsigned long long, unsigned))BGSSaveGameBuffer_SaveFormID_39b00)((char*)buf, pair->quest, 0);
-    Struct_1401874d0_owner* owner = (Struct_1401874d0_owner*)pair->unk08;  // src: GUESS (low) - object whose +0x18 is written
+    Struct_1401874d0_owner* owner = (Struct_1401874d0_owner*)pair->alias;  // src: GUESS (low) - object whose +0x18 is written
     if (owner)
         value = owner->unk18;
     else

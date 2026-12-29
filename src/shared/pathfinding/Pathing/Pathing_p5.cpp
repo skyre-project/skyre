@@ -190,10 +190,10 @@ struct Struct_1404d8cc0_m {
 static_assert(sizeof(Struct_1404d8cc0_m) == 0x10, "Struct_1404d8cc0_m layout");
 }
 namespace {
-// Struct_1404d8cc0_nextMesh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1404d8cc0_nextMesh: a record only this function uses, as far as it is known; src: SHAPE (used as BSNavmesh by the code it comes from or goes to, field names from there)
 struct Struct_1404d8cc0_nextMesh {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08
 };
 static_assert(sizeof(Struct_1404d8cc0_nextMesh) == 0xC, "Struct_1404d8cc0_nextMesh layout");
 }
@@ -745,7 +745,7 @@ unsigned int Pathing::GetCoverPoints(float** requestHolder /* src: GUESS (low) *
                 BSNavmesh* oldMesh = curMesh;
                 curMesh = (BSNavmesh*)nextMesh;
                 if (nextMesh) {
-                    _InterlockedIncrement((volatile long*)&nextMesh->unk08);
+                    _InterlockedIncrement((volatile long*)&nextMesh->_refCount);
                 }
                 if (oldMesh) {
                     if (_InterlockedExchangeAdd((volatile long*)&oldMesh->_refCount, -1) == 1) {

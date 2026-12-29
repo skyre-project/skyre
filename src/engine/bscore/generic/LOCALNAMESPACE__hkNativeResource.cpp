@@ -16,10 +16,11 @@ struct Opaque_140c3d7b0_lookupA;
 struct Opaque_140c3d7b0_lookupB;
 namespace {
 // Struct_140c3d7b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of LOCALNAMESPACE::hkNativeResource at the same offsets
 struct Struct_140c3d7b0_self {
     unsigned char _pad_0[0x20];
-    long long unk20;                    // 20
-    long long unk28;                    // 28
+    long long contents;                    // 20
+    long long contentsTypeName;                    // 28
 };
 static_assert(sizeof(Struct_140c3d7b0_self) == 0x30, "Struct_140c3d7b0_self layout");
 }
@@ -52,11 +53,11 @@ long long LOCALNAMESPACE__hkNativeResource::getContentsPointer(void* key__p) {
     Opaque_140c3d7b0_lookupB* lookupB;  // src: GUESS (low) second lookup result, keyed by key
     if (key) {
         manager = (hkDefaultClassNameRegistry*)((void* (*)(void*, const char*))(*(const hkClassNameRegistry_vtbl**)hkSingleton_hkBuiltinTypeRegistry_s_instance)->getClassByName)(hkSingleton_hkBuiltinTypeRegistry_s_instance, (const char*)key);
-        lookupA = (Opaque_140c3d7b0_lookupA*)manager->getClassByName((const char*)self->unk28);
+        lookupA = (Opaque_140c3d7b0_lookupA*)manager->getClassByName((const char*)self->contentsTypeName);
         lookupB = (Opaque_140c3d7b0_lookupB*)manager->getClassByName((const char*)key);
         if (lookupA && lookupB && !*hkClass_isSuperClass(lookupB, &flag, lookupA)) {
             return 0;
         }
     }
-    return self->unk20;
+    return self->contents;
 }

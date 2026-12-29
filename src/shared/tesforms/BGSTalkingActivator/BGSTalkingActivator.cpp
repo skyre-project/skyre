@@ -68,10 +68,11 @@ static_assert(sizeof(Struct_140267410_a2) == 0x20, "Struct_140267410_a2 layout")
 }
 namespace {
 // Struct_140267410_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSTalkingActivator at the same offsets
 struct Struct_140267410_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0xC0];
-    void* unkC8;  // C8
+    void* tempRef;  // C8
 };
 static_assert(sizeof(Struct_140267410_a1) == 0xD0, "Struct_140267410_a1 layout");
 }
@@ -267,7 +268,7 @@ void BGSTalkingActivator::SetTempRef(void* a2__p) {
     Struct_140267410_a1* object /* src: GUESS (low) */ = (Struct_140267410_a1*)this;
     Struct_140267410_a2* tempRef = (Struct_140267410_a2*)a2__p;
     if (!tempRef || (*(unsigned char*)&tempRef->unk1A == 0x3E ? (void*)tempRef : nullptr) != nullptr) {
-        object->unkC8 = tempRef;
+        object->tempRef = tempRef;
         Struct_140267410_vtbl* vtbl = (Struct_140267410_vtbl*)object->unk00;
         if (tempRef)
             (((void (*)(void*, uint32_t))vtbl->unk50))(object, 0x800000);

@@ -90,12 +90,13 @@ static_assert(sizeof(Struct_1402547c0_cur) == 0x10, "Struct_1402547c0_cur layout
 }
 namespace {
 // Struct_1402547c0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of TESRegionGrassObjectList at the same offsets
 struct Struct_1402547c0_list {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08
-    void* unk10;                        // 10
+    unsigned char item[0x8];           // 08
+    void* next;                        // 10
     unsigned char _pad_18[0x4];
-    int unk1C;  // 1C
+    int count;  // 1C
 };
 static_assert(sizeof(Struct_1402547c0_list) == 0x20, "Struct_1402547c0_list layout");
 }
@@ -212,11 +213,11 @@ void TESRegionGrassObjectList::AddTailSimple(TESRegionGrassObject* payload /* sr
     Struct_1402547c0_list* list /* src: GUESS (medium) */ = (Struct_1402547c0_list*)this;
     if (payload == nullptr) {
         // null payload only counts
-        (list->unk1C)++;
+        (list->count)++;
         return;
     }
-    void** node = (void**)list->unk10;  // src: GUESS (medium) head of the chain
-    Struct_1402547c0_cur* tail = (Struct_1402547c0_cur*)&list->unk08;  // src: GUESS (medium) slot that receives the payload when the chain is empty
+    void** node = (void**)list->next;  // src: GUESS (medium) head of the chain
+    Struct_1402547c0_cur* tail = (Struct_1402547c0_cur*)&list->item;  // src: GUESS (medium) slot that receives the payload when the chain is empty
     Struct_1402547c0_cur* cur;  // src: GUESS (medium) walker
     // walk to the last link (or the head slot if the chain is empty)
     while ((cur = (Struct_1402547c0_cur*)node) != nullptr) {
@@ -234,11 +235,11 @@ void TESRegionGrassObjectList::AddTailSimple(TESRegionGrassObject* payload /* sr
             node[1] = nullptr;
         }
         tail->unk08 = node;
-        (list->unk1C)++;
+        (list->count)++;
         return;
     }
     tail->unk00 = payload;
-    (list->unk1C)++;
+    (list->count)++;
 }
 
 // sub_140254890  name: TESRegionGrassObjectList::RemoveTOL  // src: FO4_PDB (?RemoveTOL@TESRegionGrassObjectList@@QEAA_NPEAVTESRegionGrassObject@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.1, gap 3.7)

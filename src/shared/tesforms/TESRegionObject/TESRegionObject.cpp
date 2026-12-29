@@ -134,10 +134,10 @@ struct Struct_1402573b0_rec {
 static_assert(sizeof(Struct_1402573b0_rec) == 0x38, "Struct_1402573b0_rec layout");
 }
 namespace {
-// Struct_1402573b0_sourceInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1402573b0_sourceInfo: a record only this function uses, as far as it is known; src: SHAPE (used as TESForm by the code it comes from or goes to, field names from there)
 struct Struct_1402573b0_sourceInfo {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14
 };
 static_assert(sizeof(Struct_1402573b0_sourceInfo) == 0x18, "Struct_1402573b0_sourceInfo layout");
 }
@@ -650,7 +650,7 @@ void TESRegionObject::AddToSaveArray(void* apData__p, unsigned short aiParentInd
     Struct_1402573b0_rec* rec = (Struct_1402573b0_rec*)((char*)apData->unk00 + byteOffset);  // src: GUESS (medium) (new record)
     Struct_1402573b0_sourceInfo* sourceInfo = (Struct_1402573b0_sourceInfo*)node->unk08;  // src: GUESS (low) (source info block)
     rec->unk04 = aiParentIndex;
-    rec->unk00 = sourceInfo->unk14;
+    rec->unk00 = sourceInfo->formID;
     rec->unk08 = node->unk10;
     rec->unk0C = node->unk14;
     rec->unk0D = node->unk15;

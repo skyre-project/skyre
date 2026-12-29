@@ -25,10 +25,11 @@ static_assert(sizeof(Struct_141554f90_refObj) == 0xC, "Struct_141554f90_refObj l
 }
 namespace {
 // Struct_141554f90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of ImageSpaceTexture at the same offsets
 struct Struct_141554f90_self {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    void* texture;                        // 00
+    int renderTarget;                          // 08
+    unsigned int depthBuffer;                 // 0C
 };
 static_assert(sizeof(Struct_141554f90_self) == 0x10, "Struct_141554f90_self layout");
 }
@@ -89,16 +90,16 @@ unsigned long long ImageSpaceTexture::SetTextureDepthBuffer(unsigned value /* sr
     SKD_FN(141554f90);
     Struct_141554f90_self* self /* src: GUESS (high) object whose +0 holds the refcounted ptr */ = (Struct_141554f90_self*)this;
     unsigned long long result = 0xFFFFFFFFull;  // src: GUESS (medium) return value, defaults to -1
-    self->unk08 = -1;
-    volatile Struct_141554f90_refObj* refObj = (Struct_141554f90_refObj*)self->unk00;  // src: GUESS (medium) refcounted object at +0
+    self->renderTarget = -1;
+    volatile Struct_141554f90_refObj* refObj = (Struct_141554f90_refObj*)self->texture;  // src: GUESS (medium) refcounted object at +0
     if (refObj) {
-        self->unk00 = 0;
+        self->texture = 0;
         result = (unsigned)_InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1);
         // Last reference dropped: call the object's slot-1 destructor/release.
         if ((int)result == 1)
             result = ((unsigned long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&refObj->unk00)->DeleteThis)(&refObj->unk00);
     }
-    self->unk0C = value;
+    self->depthBuffer = value;
     return result;
 }
 

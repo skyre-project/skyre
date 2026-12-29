@@ -15,11 +15,11 @@ struct Struct_141244c40_self {
 static_assert(sizeof(Struct_141244c40_self) == 0x10, "Struct_141244c40_self layout");
 }
 namespace {
-// Struct_141244ca0_fields: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_141244ca0_fields: a record only this function uses, as far as it is known; src: SHAPE (used as BSPathingSearchParameters by the code it comes from or goes to, field names from there)
 struct Struct_141244ca0_fields {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
-    unsigned char unk08[0x2];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char tangentSmoothingFactor[0x4];           // 04  src: SHAPE (embedded object: address only)
+    unsigned char retryCount[0x2];           // 08  src: SHAPE (embedded object: address only)
     unsigned char unk0A[0x6];           // 0A  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141244ca0_fields) == 0x10, "Struct_141244ca0_fields layout");
@@ -46,7 +46,7 @@ __int64 BSPathingSearchParameters::Read(PathingStreamLoadGame* arStream /* name 
     PathingStreamLoadGame* obj = arStream;  // src: GUESS (medium) local alias of the dispatch target
     // Slots 0x08 (vf1) and 0x30 (vf6) have no typed signature in the header, so the raw dispatch is kept.
     ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)obj)->DoRead_1)(obj, (char*)fields);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)obj)->DoRead_1)(obj, (char*)&fields->unk04);
-    obj->DoRead_6(&fields->unk08);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)obj)->DoRead_1)(obj, (char*)&fields->tangentSmoothingFactor);
+    obj->DoRead_6(&fields->retryCount);
     return obj->DoRead_6(&fields->unk0A);
 }

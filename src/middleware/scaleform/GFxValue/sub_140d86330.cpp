@@ -37,14 +37,15 @@ static_assert(sizeof(Struct_140d86330_v8) == 0x18, "Struct_140d86330_v8 layout")
 
 namespace {
 // Struct_140d86330_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GASObject at the same offsets
 struct Struct_140d86330_v7 {
-    void* unk00;  // 00
+    void* __vftable;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int RefCount;  // 10
     unsigned char _pad_14[0xC];
-    void* unk20;  // 20
+    void* objectInterfaceVtable;  // 20
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* pProto;  // 30
     unsigned char _pad_38[0x30];
     long long unk68;                    // 68
     void* unk70;                        // 70
@@ -132,21 +133,21 @@ extern "C" GASFunctionRef* sub_140d86330(GASFunctionRef* functionRef, Struct_140
     if (pthis) {
         Struct_140d86330_v8* prototype = (Struct_140d86330_v8*)GASGlobalContext_GetPrototype((char*)object, 1);
         GASObject_ctor_10ff0(pthis, (void**)&stringContext);
-        pthis->unk00 = GASMovieClipLoader_vftable;
-        pthis->unk20 = GASMovieClipLoader_vftable_GASObjectInterface;
+        pthis->__vftable = GASMovieClipLoader_vftable;
+        pthis->objectInterfaceVtable = GASMovieClipLoader_vftable_GASObjectInterface;
         pthis->unk68 = 0;
-        if (pthis->unk30 == 0) {
+        if (pthis->pProto == 0) {
             unsigned char buffer[0x20];
-            char* vt = (char*)pthis->unk20;
+            char* vt = (char*)pthis->objectInterfaceVtable;
             ((unsigned char*)&propertyFlags)[0] = 3;
             buffer[0] = 0xa;
-            (*(void (**)(char*, CtxVal*, char*, unsigned char*, unsigned int*))(vt + 0x50))((char*)&pthis->unk20, &stringContext, stringContext.env + 0x280, buffer,
+            (*(void (**)(char*, CtxVal*, char*, unsigned char*, unsigned int*))(vt + 0x50))((char*)&pthis->objectInterfaceVtable, &stringContext, stringContext.env + 0x280, buffer,
                                                                                             &propertyFlags);
             GASValue_dtor((char*)buffer);
         }
         if (prototype) prototype->unk10 = (prototype->unk10 + 1) & 0x8fffffff;
-        ReleaseMasked((char*)pthis->unk30);
-        pthis->unk30 = prototype;
+        ReleaseMasked((char*)pthis->pProto);
+        pthis->pProto = prototype;
         pthis->unk88 = 0;
         pthis->unk78 = 0;
         pthis->unk80 = 0;
@@ -154,17 +155,17 @@ extern "C" GASFunctionRef* sub_140d86330(GASFunctionRef* functionRef, Struct_140
         pthis->unk90 = 0;
         pthis->unk98 = 0;
         pthis->unkA8 = 0;
-        pthis->unk00 = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable;
-        pthis->unk20 = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable_20;
+        pthis->__vftable = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable;
+        pthis->objectInterfaceVtable = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable_20;
         pthis->unk70 = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable_70;
         GASObject_SetConstMemberRaw((char*)&pthis->unk70, (char*)pthis, (long long**)&stringContext, functionRef);
         ((unsigned char*)&flags)[0] = 1;
-        pthis->unk00 = DAT_141a2e5a8;
-        pthis->unk20 = DAT_141a2e618;
+        pthis->__vftable = DAT_141a2e5a8;
+        pthis->objectInterfaceVtable = DAT_141a2e618;
         pthis->unk70 = DAT_141a2e6c0;
         GASPrototypeBase_InitFunctionMembers((unsigned long long)&pthis->unk70, (long long)pthis, (long long*)&stringContext, (long long*)DAT_141a2e300,
                                              (unsigned long long)&flags);
-        pthis->unk10 = (pthis->unk10 + 1) & 0x8fffffff;
+        pthis->RefCount = (pthis->RefCount + 1) & 0x8fffffff;
     } else {
         pthis = 0;
     }

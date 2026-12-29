@@ -212,10 +212,10 @@ struct Struct_140ce6150_head_2 {
 static_assert(sizeof(Struct_140ce6150_head_2) == 0x10, "Struct_140ce6150_head_2 layout");
 }
 namespace {
-// Struct_140ce6150_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140ce6150_self: a record only this function uses, as far as it is known; src: SHAPE (used as CompactingStore::Store by the code it comes from or goes to, field names from there)
 struct Struct_140ce6150_self {
     unsigned char _pad_0[0x290];
-    unsigned int unk290;  // 290
+    unsigned int numFreeBlocks;  // 290
 };
 static_assert(sizeof(Struct_140ce6150_self) == 0x294, "Struct_140ce6150_self layout");
 }
@@ -382,6 +382,7 @@ static_assert(sizeof(Struct_140ce7100_prevBlock) == 0x18, "Struct_140ce7100_prev
 }
 namespace {
 // Struct_140ce7100_store: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CompactingStore::Store at the same offsets
 struct Struct_140ce7100_store {
     unsigned char _pad_0[0x10];
     unsigned long long allocBase;  // 10  // src: FO4_PDB (confidence: high) (CompactingStore::Store::pAllocBase)
@@ -389,7 +390,7 @@ struct Struct_140ce7100_store {
     unsigned long long allocEnd;        // 20  // src: FO4_PDB (confidence: high) (CompactingStore::Store::pAllocEnd)
     unsigned long long storeEnd;        // 28  // src: FO4_PDB (confidence: medium) (CompactingStore::Store::pStoreEnd)
     unsigned char _pad_30[0x228];
-    unsigned long long unk258;  // 258
+    unsigned long long storeBlockMin;  // 258
     unsigned char _pad_260[0x28];
     unsigned long long free;  // 288  // src: FO4_PDB (confidence: medium) (CompactingStore::Store::uiFree)
 };
@@ -963,7 +964,7 @@ void CompactingStore__Store::InsertFreeBlock(void* node__p, size_t size /* src: 
         node->unk10 = (long long)node;
     }
     *(long long*)((char*)self + off) = (long long)node;
-    ++self->unk290;
+    ++self->numFreeBlocks;
 }
 
 // sub_140ce61d0  name: CompactingStore::Store::ProcessBatchDeallocate  // src: FO4_PDB (CompactingStore::Store::ProcessBatchDeallocate, grow rv6 G1)
@@ -1547,7 +1548,7 @@ void CompactingStore__Store::ValidateBlocks() {
                 unsigned long long highBound = store->allocEnd;  // src: GUESS (medium)
                 if ((unsigned long long)block <= highBound) {
                     u64* link = (u64*)block->unk08;  // src: GUESS (medium)
-                    unsigned long long alignBase = store->unk258;  // src: GUESS (low)
+                    unsigned long long alignBase = store->storeBlockMin;  // src: GUESS (low)
                     if ((((unsigned char)(unsigned long long)link - (unsigned char)alignBase) & 0xF) == 0 &&
                         (unsigned long long)link >= alignBase &&
                         (unsigned long long)link < store->storeEnd &&

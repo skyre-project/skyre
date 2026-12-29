@@ -815,9 +815,10 @@ static_assert(sizeof(Struct_140913020_form) == 0x30, "Struct_140913020_form layo
 }
 namespace {
 // Struct_140913020_menu: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of ContainerMenu at the same offsets
 struct Struct_140913020_menu {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* itemList;  // 48
 };
 static_assert(sizeof(Struct_140913020_menu) == 0x50, "Struct_140913020_menu layout");
 }
@@ -1957,13 +1958,13 @@ long long ContainerMenu::AttemptPickpocket() {
     } else {
         rec.v13 = 0;
     }
-    ((void (*)(ItemList* a))ItemList_ClearItems)((ItemList*)menu->unk48);
+    ((void (*)(ItemList* a))ItemList_ClearItems)((ItemList*)menu->itemList);
     rec.v12 = 0;
     unsigned long long handle = ((unsigned long long (*)(char* a))TESObjectREFR_GetInventoryChanges)((char*)g_pPlayer);  // src: GUESS (low)
-    ((long long (*)(char* a, void* b, void* c))InventoryListUtils_AddAllItems)((char*)menu->unk48, (void*)handle, &rec);
+    ((long long (*)(char* a, void* b, void* c))InventoryListUtils_AddAllItems)((char*)menu->itemList, (void*)handle, &rec);
     rec.v12 = 1;
     InventoryChanges* inventoryChanges = TESObjectREFR_MakeInventoryChanges((long long)form);  // src: GUESS (medium)
-    long long result = ((long long (*)(char* a, void* b, void* c))InventoryListUtils_AddAllItems)((char*)menu->unk48, inventoryChanges, &rec);  // src: GUESS (low)
+    long long result = ((long long (*)(char* a, void* b, void* c))InventoryListUtils_AddAllItems)((char*)menu->itemList, inventoryChanges, &rec);  // src: GUESS (low)
     if (form) {
         unsigned refCount = _InterlockedExchangeAdd((volatile long*)((Struct_140913020_form*)form)->unk28, -1) - 1;  // src: GUESS (medium)
         result = refCount;

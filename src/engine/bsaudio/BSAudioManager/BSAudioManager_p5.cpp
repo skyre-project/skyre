@@ -779,9 +779,10 @@ static_assert(sizeof(Struct_140cd0ad0_unk00) == 0x10, "Struct_140cd0ad0_unk00 la
 }
 namespace {
 // Struct_140cd0ad0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSAudioManager at the same offsets
 struct Struct_140cd0ad0_self {
     unsigned char _pad_0[0xE8];
-    void* unkE8;                        // E8
+    void* audioCache;                        // E8
     unsigned int currentCacheSize;      // F0  // src: FO4_PDB (confidence: medium) (BSAudioManager::uiCurrentCacheSize)
     unsigned char _pad_F4[0x4];
 };
@@ -2256,7 +2257,7 @@ unsigned long BSAudioManager::ClearCache() {
 
     ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(&(*(unsigned*)&CacheSpinLock), 0);
 
-    char* listHead = (char*)self->unkE8;  // src: GUESS (medium)
+    char* listHead = (char*)self->audioCache;  // src: GUESS (medium)
     Struct_140cd0ad0_node* node = (Struct_140cd0ad0_node*)(listHead ? *(char**)listHead : nullptr);  // src: GUESS (medium)
     char* nextNode = nullptr;  // src: GUESS (medium)
     if ((char*)node != listHead) {
@@ -2273,7 +2274,7 @@ unsigned long BSAudioManager::ClearCache() {
             node = (Struct_140cd0ad0_node*)nextNode;
             BSXAudio2Audio* obj = (BSXAudio2Audio*)(*(void**)&tPlatformInstanceS);  // src: GUESS (low)
             obj->ReleaseGameSound(nodeData);
-        } while (nextNode != (char*)self->unkE8);
+        } while (nextNode != (char*)self->audioCache);
     }
 
     self->currentCacheSize = 0;

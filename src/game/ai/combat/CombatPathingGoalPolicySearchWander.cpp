@@ -36,9 +36,10 @@ static_assert(sizeof(Struct_1408c9d50_self_unk28) == 0x170, "Struct_1408c9d50_se
 }
 namespace {
 // Struct_1408c9d50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatPathingGoalPolicySearchWander at the same offsets
 struct Struct_1408c9d50_self {
     unsigned char _pad_0[0x20];
-    void* unk20;                         // 20
+    void* losMap;                         // 20
     Struct_1408c9d50_self_unk28* unk28;  // 28
 };
 static_assert(sizeof(Struct_1408c9d50_self) == 0x30, "Struct_1408c9d50_self layout");
@@ -100,14 +101,15 @@ static_assert(sizeof(Struct_1408c9eb0_rec) == 0x20, "Struct_1408c9eb0_rec layout
 }
 namespace {
 // Struct_1408c9eb0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of CombatPathingGoalPolicySearchWander at the same offsets
 struct Struct_1408c9eb0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* searchVolume;                        // 08
     float unk10;                        // 10
     float unk14;                        // 14
     float unk18;                        // 18
     unsigned char _pad_1C[0x4];
-    void* unk20;                        // 20
+    void* losMap;                        // 20
     void* unk28;                        // 28
 };
 static_assert(sizeof(Struct_1408c9eb0_self) == 0x30, "Struct_1408c9eb0_self layout");
@@ -199,7 +201,7 @@ int CombatPathingGoalPolicySearchWander::IsGoal(void* entry__p) {
     // Outside the gate radius: nothing to do.
     if (distSq <= fCombatSearchWanderDistance * fCombatSearchWanderDistance)
         return 0;
-    Struct_1408c9d50_table* table = (Struct_1408c9d50_table*)self->unk20;  // src: GUESS (medium)
+    Struct_1408c9d50_table* table = (Struct_1408c9d50_table*)self->losMap;  // src: GUESS (medium)
     if (!table)
         return 1;
     unsigned short flags = entry->unk08;  // src: GUESS (low)
@@ -231,7 +233,7 @@ void* CombatPathingGoalPolicySearchWander::Setup(CombatNavmeshSearchT* node /* s
     SKD_FN(1408c9eb0);
     Struct_1408c9eb0_self* self /* src: GUESS (medium) */ = (Struct_1408c9eb0_self*)this;
     char* newObj = 0;  // src: GUESS (medium)
-    if (!self->unk08) {
+    if (!self->searchVolume) {
         TESObjectREFR* handleOut = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(self, &handleOut);
         TESObjectREFR* smartPtr = handleOut;  // src: GUESS (medium)
@@ -240,7 +242,7 @@ void* CombatPathingGoalPolicySearchWander::Setup(CombatNavmeshSearchT* node /* s
             if (hostRec) {
                 Struct_1408c9eb0_hostNode* hostNode = (Struct_1408c9eb0_hostNode*)*hostRec;  // src: GUESS (low)
                 if (hostNode)
-                    BSTSmartPointer_CombatSearchVolume_assign(&self->unk08, &hostNode->unkE0);
+                    BSTSmartPointer_CombatSearchVolume_assign(&self->searchVolume, &hostNode->unkE0);
             }
         }
         if (smartPtr) {
@@ -250,30 +252,30 @@ void* CombatPathingGoalPolicySearchWander::Setup(CombatNavmeshSearchT* node /* s
                 ptrBase->DeleteThis();
         }
     }
-    if (self->unk08) {
+    if (self->searchVolume) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Struct_141202bd0* obj = (Struct_141202bd0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);  // src: GUESS (medium)
         if (obj) {
-            Struct_1408c9eb0_xform* xform = (Struct_1408c9eb0_xform*)self->unk08;  // src: GUESS (medium)
+            Struct_1408c9eb0_xform* xform = (Struct_1408c9eb0_xform*)self->searchVolume;  // src: GUESS (medium)
             float tri[3];  // src: GUESS (medium)
             tri[0] = xform->unk40;
             tri[1] = xform->unk44;
             tri[2] = xform->unk48;
             newObj = BSPathingLOSMap_ctor(obj, tri, xform->unk70);  // retail xmm2 = [xform+0x70]
         }
-        char* oldObj = (char*)self->unk20;  // src: GUESS (medium)
+        char* oldObj = (char*)self->losMap;  // src: GUESS (medium)
         if (newObj != oldObj) {
             if (newObj)
                 _InterlockedIncrement((volatile long*)(newObj + 0x70));
-            self->unk20 = newObj;
+            self->losMap = newObj;
             // release the previous object; destroy at last reference
             if (oldObj && _InterlockedExchangeAdd((volatile long*)(oldObj + 0x70), -1) == 1) {
                 BSPathingLOSMap_dtor(oldObj);
                 operator_delete_sized(oldObj, 0x78);
             }
         }
-        BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(self->unk08, &self->unk20);
+        BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(self->searchVolume, &self->losMap);
     }
     float epsilon = fCombatSearchWanderDistance;  // src: GUESS (low)
     float negEps = -epsilon;  // src: GUESS (low)

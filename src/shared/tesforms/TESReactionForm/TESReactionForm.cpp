@@ -179,10 +179,10 @@ struct TagScope_1401f05e0 {
 }
 extern "C" char vtbl_1417fbb78[];
 namespace {
-// Struct_1401efe00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1401efe00_self: a record only this function uses, as far as it is known; src: SHAPE (used as TESReactionForm by the code it comes from or goes to, field names from there)
 struct Struct_1401efe00_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char reactions[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1401efe00_self) == 0x10, "Struct_1401efe00_self layout");
 }
@@ -233,10 +233,10 @@ struct Struct_1401efe90_a1_3 {
 static_assert(sizeof(Struct_1401efe90_a1_3) == 0x18, "Struct_1401efe90_a1_3 layout");
 }
 namespace {
-// Struct_1401efe90_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1401efe90_a1_2: the part of an object this function uses; src: SHAPE (a view, used as TESReactionForm by the code it comes from or goes to, field names from there)
 struct Struct_1401efe90_a1_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char reactions[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1401efe90_a1_2) == 0x10, "Struct_1401efe90_a1_2 layout");
 }
@@ -297,10 +297,10 @@ __forceinline Item* AllocItem() {
 
 }
 namespace {
-// Struct_1401f00f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1401f00f0_self: a record only this function uses, as far as it is known; src: SHAPE (used as TESReactionForm by the code it comes from or goes to, field names from there)
 struct Struct_1401f00f0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char reactions[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1401f00f0_self) == 0x10, "Struct_1401f00f0_self layout");
 }
@@ -539,7 +539,7 @@ int TESReactionForm::GetHighestReaction(void* outData__p, unsigned char (*pred)(
     Struct_1401efe00_self* self = (Struct_1401efe00_self*)this;
     Struct_1401efe00_outData* outData /* src: GUESS (medium) */ = (Struct_1401efe00_outData*)outData__p;
     Opaque_1401efe00_ctx* ctx = (Opaque_1401efe00_ctx*)ctx__p;
-    Link* link = (Link*)&self->unk08;  // src: GUESS (medium)
+    Link* link = (Link*)&self->reactions;  // src: GUESS (medium)
     int bestPrio = 0x80000000;  // src: GUESS (high) sentinel for "none found"
     if (link) {
         do {
@@ -603,7 +603,7 @@ void TESReactionForm::SetReaction(void* reactTarget /* src: GUESS (medium) */, i
     if (!reactTarget)
         return;
 
-    ListNode_1401efe90* head = (ListNode_1401efe90*)reactHolder->unk08;
+    ListNode_1401efe90* head = (ListNode_1401efe90*)reactHolder->reactions;
     for (ListNode_1401efe90* cur = head; cur; cur = cur->next) {
         Item* it = cur->item;
         if (!it)
@@ -664,7 +664,7 @@ uint32_t TESReactionForm::GetReaction(void* key__p) {
     Struct_1401f00f0_self* self = (Struct_1401f00f0_self*)this;
     Opaque_1401f00f0_key* key = (Opaque_1401f00f0_key*)key__p;
     if (key) {
-        Node_1401f00f0* node = reinterpret_cast<Node_1401f00f0*>((char*)&self->unk08);
+        Node_1401f00f0* node = reinterpret_cast<Node_1401f00f0*>((char*)&self->reactions);
         if (node) {
             do {
                 Entry* entry = node->item;

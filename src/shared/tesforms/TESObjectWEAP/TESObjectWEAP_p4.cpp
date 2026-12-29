@@ -26,9 +26,10 @@ static_assert(sizeof(Struct_14028c1c0_block) == 0x18, "Struct_14028c1c0_block la
 struct MemoryManager;
 namespace {
 // Struct_14028c1c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of TESObjectWEAP at the same offsets
 struct Struct_14028c1c0_self {
     unsigned char _pad_0[0x168];
-    void* unk168;  // 168
+    void* weaponData;  // 168
 };
 static_assert(sizeof(Struct_14028c1c0_self) == 0x170, "Struct_14028c1c0_self layout");
 }
@@ -103,12 +104,12 @@ void* TESObjectWEAP::GetStaggerArmorRating(float value /* src: GUESS (medium) */
     SKD_FN(14028c1c0);
     Struct_14028c1c0_self* self = (Struct_14028c1c0_self*)this;
     Struct_14028c1c0_block* block;  // src: GUESS (low)
-    if (value != g_TESFile_LoadDNAMData_float_5 && !self->unk168) {
+    if (value != g_TESFile_LoadDNAMData_float_5 && !self->weaponData) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        self->unk168 = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1c, 0, 0);
+        self->weaponData = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1c, 0, 0);
     }
-    block = (Struct_14028c1c0_block*)self->unk168;
+    block = (Struct_14028c1c0_block*)self->weaponData;
     if (block)
         block->unk14 = value;
     return block;  // src: GUESS (low)

@@ -22,12 +22,13 @@ struct ActorLockEntry1402682f0 {
     }
 };
 // Struct_1402682f0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of ActorLockData at the same offsets
 struct Struct_1402682f0_dst {
     long long unk00;                    // 00
     long long unk08;                    // 08
     long long unk10;                    // 10
     ActorLockEntry1402682f0* otherKeysA;  // 18  // src: FO4_PDB (confidence: high) (ActorLockData::pOtherKeysA)
-    unsigned char unk20;                // 20
+    unsigned char otherKeyCount;                // 20
     char unk21;                         // 21
     char unk22;                         // 22
     char unk23;                         // 23
@@ -71,17 +72,17 @@ long long* ActorLockData::sub_1402682f0(void* src__p) {
     dst->unk00 = src->unk00;
     dst->unk08 = src->unk08;
     dst->unk10 = src->unk10;
-    if ((char)dst->unk20 != src->unk20) {
+    if ((char)dst->otherKeyCount != src->unk20) {
         // the old list goes back to the memory manager; a new list is taken for this object's own count
         delete[] dst->otherKeysA;
-        if (dst->unk20) {
-            dst->otherKeysA = new ActorLockEntry1402682f0[dst->unk20];
+        if (dst->otherKeyCount) {
+            dst->otherKeysA = new ActorLockEntry1402682f0[dst->otherKeyCount];
         } else {
             dst->otherKeysA = nullptr;
         }
     }
-    if (dst->unk20 != 0) {
-        unsigned long long copyBytes = (unsigned long long)dst->unk20 << 2;  // src: GUESS (medium) (count * 4 bytes)
+    if (dst->otherKeyCount != 0) {
+        unsigned long long copyBytes = (unsigned long long)dst->otherKeyCount << 2;  // src: GUESS (medium) (count * 4 bytes)
         crt_memcpy_s_0c240((void*)dst->otherKeysA, copyBytes, (void*)src->unk18, copyBytes);
     }
     dst->unk21 = src->unk21;

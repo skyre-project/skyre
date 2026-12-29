@@ -89,15 +89,16 @@ static_assert(sizeof(Struct_14046b300_otherRef) == 0x60, "Struct_14046b300_other
 }
 namespace {
 // Struct_14046b300_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSProcedureFleeExecState at the same offsets
 struct Struct_14046b300_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* location;  // 08
     unsigned char _pad_10[0x10];
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
+    unsigned int fleePoint;                 // 20
+    unsigned int fleePointY;                 // 24
+    unsigned int fleePointZ;                 // 28
     unsigned char _pad_2C[0x34];
-    unsigned int unk60;  // 60
+    unsigned int teleportDoorHandle;  // 60
     unsigned char _pad_64[0x5];
     unsigned char unk69;  // 69
     unsigned char _pad_6A[0x6];
@@ -222,7 +223,7 @@ float* BGSProcedureFleeExecState::CalculateFleePointExterior(float* outPos /* sr
             } else {
                 targetHandle = BSUntypedPointerHandle_16_10_hNull;
             }
-            self->unk60 = targetHandle;
+            self->teleportDoorHandle = targetHandle;
 
             uint32_t* srcPos = (uint32_t*)TESObjectREFR_GetLinkedDoorTeleportPosition(spstaticTeleportDoor);  // src: GUESS (medium)
             *(uint32_t*)&outPos[0] = srcPos[0];
@@ -284,15 +285,15 @@ float* BGSProcedureFleeExecState::CalculateFleePointExterior(float* outPos /* sr
             }
         }
     } else {
-        void* owner = self->unk08;  // src: GUESS (medium)
+        void* owner = self->location;  // src: GUESS (medium)
         uint32_t* ownerPos = (*(uint32_t* (**)(void*))(*(uintptr_t*)owner + 0x38))(owner);  // src: GUESS (medium)
         *(uint32_t*)&outPos[0] = ownerPos[0];
         *(uint32_t*)&outPos[1] = ownerPos[1];
         *(uint32_t*)&outPos[2] = ownerPos[2];
     }
 
-    self->unk20 = *(uint32_t*)&outPos[0];
-    self->unk24 = *(uint32_t*)&outPos[1];
-    self->unk28 = *(uint32_t*)&outPos[2];
+    self->fleePoint = *(uint32_t*)&outPos[0];
+    self->fleePointY = *(uint32_t*)&outPos[1];
+    self->fleePointZ = *(uint32_t*)&outPos[2];
     return outPos;  // src: GUESS (low)
 }

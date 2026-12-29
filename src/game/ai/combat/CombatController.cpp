@@ -161,10 +161,10 @@ struct Opaque_140560f60_a4;
 extern "C" void sub_140856190(char* a1, TESObjectREFR* a2, ...);
 extern "C" void CombatState_TargetChanged(void*);  // 1408564d0
 namespace {
-// Struct_140561310_p: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140561310_p: the part of an object this function uses; src: SHAPE (a view, used as CombatGroup by the code it comes from or goes to, field names from there)
 struct Struct_140561310_p {
     unsigned char _pad_0[0xD8];
-    unsigned int unkD8;  // D8
+    unsigned int searchCount;  // D8
 };
 static_assert(sizeof(Struct_140561310_p) == 0xDC, "Struct_140561310_p layout");
 }
@@ -516,7 +516,7 @@ bool CombatController::IsSearching() {
     SKD_FN(140561310);
     Struct_140561310_p* p = (Struct_140561310_p*)this->combatGroup;
     if (p)
-        return p->unkD8 > 0;
+        return p->searchCount > 0;
     return false;
 }
 

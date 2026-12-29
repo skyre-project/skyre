@@ -29,10 +29,11 @@ static_assert(sizeof(Struct_140ed8530_entry) == 0x30, "Struct_140ed8530_entry la
 }
 namespace {
 // Struct_140ed8530_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSResource::CacheDrive::Task at the same offsets
 struct Struct_140ed8530_self {
     Struct_140ed8530_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* ops;  // 10
     unsigned char _pad_18[0x8];
     unsigned int unk20;  // 20
     unsigned char _pad_24[0x4];
@@ -235,10 +236,11 @@ static_assert(sizeof(Struct_140ed9b20_obj) == 0x18, "Struct_140ed9b20_obj layout
 }
 namespace {
 // Struct_140eda0f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSResource::CacheDrive::Task at the same offsets
 struct Struct_140eda0f0_a1 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38;                // 38
-    unsigned char unk39;                // 39
+    unsigned char cancel;                // 38
+    unsigned char initialCachingCompleted;                // 39
 };
 static_assert(sizeof(Struct_140eda0f0_a1) == 0x3A, "Struct_140eda0f0_a1 layout");
 }
@@ -292,7 +294,7 @@ __int64 BSResource__CacheDrive__Task::AccumulateTotals(u64* totalSize /* src: GU
     char comp = 0;  // src: GUESS (low)
     unsigned int count = self->unk20;  // src: GUESS (medium)
     if (count > 1) {
-        BSResource_CacheDrive_Task_SortOps(&self->unk10, &comp, 0, count - 1);
+        BSResource_CacheDrive_Task_SortOps(&self->ops, &comp, 0, count - 1);
         count = self->unk20;
     }
 
@@ -301,12 +303,12 @@ __int64 BSResource__CacheDrive__Task::AccumulateTotals(u64* totalSize /* src: GU
     info.f8 = 0;
     info.size = 0;
 
-    char** it = count ? (char**)self->unk10 : nullptr;  // src: GUESS (medium)
+    char** it = count ? (char**)self->ops : nullptr;  // src: GUESS (medium)
     *totalSize = 0;
 
     for (;;) {
         unsigned int curCount = self->unk20;  // src: GUESS (medium)
-        char** end = curCount ? ((char**)self->unk10 + curCount) : nullptr;  // src: GUESS (medium)
+        char** end = curCount ? ((char**)self->ops + curCount) : nullptr;  // src: GUESS (medium)
         if (it == end)
             break;
 
@@ -494,7 +496,7 @@ uint32_t BSResource__CacheDrive__Task::BSResource_CacheDrive_Task_CopyStreamData
 
     if (remaining != 0) {
         while (true) {
-            if (res != 0 || copyTask->unk38 != 0)
+            if (res != 0 || copyTask->cancel != 0)
                 goto cleanup;
 
             volatile long* s = *srcStream;
@@ -519,7 +521,7 @@ uint32_t BSResource__CacheDrive__Task::BSResource_CacheDrive_Task_CopyStreamData
                             bytesWritten == bytesRead) {
                             (*(void(__fastcall**)(uint64_t, uint64_t))(*(uint64_t*)(*listener) + 0x18))(*listener, request->unk00);
                             remaining -= bytesRead;
-                            if (copyTask->unk39 == 0)
+                            if (copyTask->initialCachingCompleted == 0)
                                 goto notify_progress;
                             goto check_pause;
                         }
@@ -530,7 +532,7 @@ uint32_t BSResource__CacheDrive__Task::BSResource_CacheDrive_Task_CopyStreamData
             BSResource_CacheDrive_VMessage(str_CopyErrorS, *(uint64_t*)(*listener + 0x18));
             (*(void(__fastcall**)(uint64_t, uint64_t))(*(uint64_t*)(*listener) + 0x28))(*listener, request->unk00);
             res = 3;
-            if (copyTask->unk39 == 0) {
+            if (copyTask->initialCachingCompleted == 0) {
             notify_progress:
                 (*(void(__fastcall**)(uint8_t*, uint64_t))(*(uint64_t*)copyTask + 0x28))((uint8_t*)copyTask, remaining);
             }
@@ -566,7 +568,7 @@ uint32_t BSResource__CacheDrive__Task::BSResource_CacheDrive_Task_CopyStreamData
         }
     }
 
-    if (copyTask->unk38 == 0) {
+    if (copyTask->cancel == 0) {
         BSResource_CacheDrive_VMessage(str_OnCompleteS, *(uint64_t*)(*listener + 0x18));
         EmptyFunction_dbc10(request->unk00);
         (*(void(__fastcall**)(uint64_t, uint64_t))(*(uint64_t*)(*listener) + 0x20))(*listener, request->unk00);

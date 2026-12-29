@@ -40,11 +40,11 @@ static_assert(sizeof(Struct_140a29f30_unk30) == 0x50, "Struct_140a29f30_unk30 la
 }
 
 namespace {
-// Struct_140a29f30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140a29f30_self: a record only this function uses, as far as it is known; src: SHAPE (used as NativeFunction5 by the code it comes from or goes to, field names from there)
 struct Struct_140a29f30_self {
     char* unk00;  // 00
     unsigned char _pad_8[0x20];
-    long long unk28;                    // 28
+    long long _retType;                    // 28
     char* unk30;                        // 30
 };
 static_assert(sizeof(Struct_140a29f30_self) == 0x38, "Struct_140a29f30_self layout");
@@ -141,7 +141,7 @@ NativeFunction5* NativeFunction5::Construct_140a29f30(long long name /* src: GUE
     unsigned savedTlsTag = *tlsTag;  // src: GUESS (medium)
     *tlsTag = 0x14;
     s64* argList = paramArgs;  // src: GUESS (low)
-    self->unk28 = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&paramArgs, (BSScript__IVirtualMachine*)*paramArgs);
+    self->_retType = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&paramArgs, (BSScript__IVirtualMachine*)*paramArgs);
     Struct_140a29f30_paramInfo* paramInfo = (Struct_140a29f30_paramInfo*)self->unk30;  // src: GUESS (low)
     paramInfo->unk08 = *BSScript_TypeTraits_TESForm_QTypeInfo(&paramArgs, (BSScript__IVirtualMachine*)(*argList));
     // four param-type slots, each set to 4

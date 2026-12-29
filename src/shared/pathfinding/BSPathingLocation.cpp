@@ -230,11 +230,11 @@ struct Struct_1411b6b80_oldTarget {
 static_assert(sizeof(Struct_1411b6b80_oldTarget) == 0x10, "Struct_1411b6b80_oldTarget layout");
 }
 namespace {
-// Struct_1411b70d0_item: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_1411b70d0_item: the part of an object this function uses; src: SHAPE (a view, passed to methods of BSNavmeshInfo, field names from there)
 struct Struct_1411b70d0_item {
     unsigned char _pad_0[0x20];
-    unsigned short unk20;               // 20
-    unsigned short unk22;               // 22
+    unsigned short connectedDoorCount;               // 20
+    unsigned short adjacentMeshCount;               // 22
 };
 static_assert(sizeof(Struct_1411b70d0_item) == 0x24, "Struct_1411b70d0_item layout");
 }
@@ -406,11 +406,12 @@ struct Temp19 {
 }
 namespace {
 // Struct_1411b7d40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSPathingLocation at the same offsets
 struct Struct_1411b7d40_self {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* pathingCell;  // 20
     unsigned char _pad_28[0x2];
-    unsigned char unk2A;  // 2A
+    unsigned char flags;  // 2A
     unsigned char _pad_2B[0x5];
 };
 static_assert(sizeof(Struct_1411b7d40_self) == 0x30, "Struct_1411b7d40_self layout");
@@ -459,15 +460,16 @@ static_assert(sizeof(Struct_1411b81e0_resolved) == 0x18, "Struct_1411b81e0_resol
 }
 namespace {
 // Struct_1411b81e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSPathingLocation at the same offsets
 struct Struct_1411b81e0_self {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0x4];           // 04
     unsigned char unk08[0x8];           // 08
     void* navMesh;                      // 10  // src: FO4_PDB (confidence: medium) (BSPathingLocation::pNavMesh)
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* navMeshInfoArray;                        // 18
+    void* pathingCell;                        // 20
     unsigned short triangle;            // 28  // src: FO4_PDB (confidence: medium) (BSPathingLocation::usTriangle)
-    unsigned char unk2A[0x1];           // 2A
+    unsigned char flags[0x1];           // 2A
     unsigned char unk2B[0x5];           // 2B
 };
 static_assert(sizeof(Struct_1411b81e0_self) == 0x30, "Struct_1411b81e0_self layout");
@@ -907,7 +909,7 @@ unsigned char BSPathingLocation::ResolveNavMeshInfo(FindTriangleForLocationFilte
             if (!(prevMinDistSq > distSq))
                 nearest = nearestIdx;
             nearestIdx = nearest;
-        } else if (item->unk20 || item->unk22) {
+        } else if (item->connectedDoorCount || item->adjacentMeshCount) {
             lockedIdx = i;
         }
         BSNavmeshBounds_dtor(bounds);
@@ -1134,8 +1136,8 @@ bool BSPathingLocation::QValid() {
     Struct_1411b7d40_self* self /* src: GUESS (high) */ = (Struct_1411b7d40_self*)this;
     bool result = true;  // src: GUESS (medium)
     // Flag bit 0x2 at +0x2A short-circuits; otherwise the child decides.
-    if ((self->unk2A & 2) == 0) {
-        BSPathingCell* /* src: FO4_PDB */ child = (BSPathingCell*)self->unk20;  // src: GUESS (medium)
+    if ((self->flags & 2) == 0) {
+        BSPathingCell* /* src: FO4_PDB */ child = (BSPathingCell*)self->pathingCell;  // src: GUESS (medium)
         if (!child || !child->QValid())
             return false;
     }
@@ -1237,15 +1239,15 @@ __int64 BSPathingLocation::Read(PathingStreamLoadGame* aStream /* name src: FO4_
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(aStream))->DoRead_1)(aStream, self);
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(aStream))->DoRead_1)(aStream, &self->unk04);
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(aStream))->DoRead_1)(aStream, &self->unk08);
-    BSTPathingFactoryManager_Read(aStream, &self->unk20);
+    BSTPathingFactoryManager_Read(aStream, &self->pathingCell);
 
     // Drop the ref at +0x20 if the handle is no longer valid (vslot 0x38 check).
-    refPtr = (BSPathingCell*)self->unk20;
+    refPtr = (BSPathingCell*)self->pathingCell;
     if (refPtr) {
         if (!refPtr->QValid()) {
-            oldRef = (BSPathingCell*)self->unk20;
+            oldRef = (BSPathingCell*)self->pathingCell;
             if (oldRef) {
-                self->unk20 = 0;
+                self->pathingCell = 0;
                 if (_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
                     ((void (*)(void*, int))(*(BSPathingCell_vtbl**)oldRef)->__vecDelDtor)(oldRef, 1);
             }
@@ -1263,24 +1265,24 @@ __int64 BSPathingLocation::Read(PathingStreamLoadGame* aStream /* name src: FO4_
     self->navMesh = newObj;
 
     aStream->DoRead_6(&self->triangle);
-    aStream->DoRead_8(&self->unk2A);
+    aStream->DoRead_8(&self->flags);
     status = ((__int64 (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(aStream))->DoRead_8)(aStream, &self->unk2B);
 
     if (self->navMesh)
         goto LABEL_14;
-    if (!self->unk20)
+    if (!self->pathingCell)
         return status;  // src: GUESS (low)
 
     {
         char* obj = (char*)(*(void**)&BSPathing_pInstance);  // src: GUESS (low)
-        resolved = (Struct_1411b81e0_resolved*)(*(void* (**)(void*, void*))(*(char**)obj + 8))(obj, self->unk20);  // retail 0x1411b82f3: rdx = [a1+0x20] (tested non-null)
+        resolved = (Struct_1411b81e0_resolved*)(*(void* (**)(void*, void*))(*(char**)obj + 8))(obj, self->pathingCell);  // retail 0x1411b82f3: rdx = [a1+0x20] (tested non-null)
     }
-    self->unk18 = resolved;
+    self->navMeshInfoArray = resolved;
     if (resolved && resolved->unk10 == 1) {
         status = resolved->unk00;
         self->navMesh = *(void**)status;
     LABEL_14:
-        self->unk18 = 0;
+        self->navMeshInfoArray = 0;
         return status;  // src: GUESS (low)
     }
     self->triangle = 0xFFFF;

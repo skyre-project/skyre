@@ -127,9 +127,10 @@ struct AllocFn {
 }
 namespace {
 // Struct_1401e2690_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of TESFileArray at the same offsets
 struct Struct_1401e2690_arr {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int numElements;                 // 08
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1401e2690_arr) == 0x10, "Struct_1401e2690_arr layout");
@@ -417,7 +418,7 @@ unsigned char TESFileArray::GetIndexOf(s64 needle /* src: GUESS (medium) */) {
 unsigned TESFileArray::IndexInArray_e2690(TESFile* key /* src: GUESS (medium) */) {
     SKD_FN(1401e2690);
     Struct_1401e2690_arr* arr /* src: GUESS (medium) */ = (Struct_1401e2690_arr*)this;
-    unsigned count = arr->unk08;  // src: GUESS (high) element count at +8
+    unsigned count = arr->numElements;  // src: GUESS (high) element count at +8
     unsigned i = 0;  // src: GUESS (high) loop index
     if (count == 0)
         return 0;

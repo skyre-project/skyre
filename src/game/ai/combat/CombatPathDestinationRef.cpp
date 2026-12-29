@@ -131,11 +131,11 @@ struct Struct_1408dbda0_obj {
 static_assert(sizeof(Struct_1408dbda0_obj) == 0x1C, "Struct_1408dbda0_obj layout");
 }
 namespace {
-// Struct_1408dbda0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1408dbda0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatPathDestinationRef by the code it comes from or goes to, field names from there)
 struct Struct_1408dbda0_self {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    float unk20;                        // 20
+    float destinationRadius;                        // 20
 };
 static_assert(sizeof(Struct_1408dbda0_self) == 0x24, "Struct_1408dbda0_self layout");
 }
@@ -314,7 +314,7 @@ void CombatPathDestinationRef::SetupRequest(int* owner /* src: GUESS (low) */) {
         BSPathingLocation_assign(&target->goal.location, lookup);
         target->goal.location.clientData = savedFlag;
     }
-    float clampedValue = self->unk20;  // src: GUESS (medium) value from self+0x20
+    float clampedValue = self->destinationRadius;  // src: GUESS (medium) value from self+0x20
     if (clampedValue < 0.0f)
         clampedValue = target->goal.goalRadius;
     if (!(clampedValue > 0.0f))

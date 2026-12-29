@@ -161,10 +161,10 @@ struct Opaque_1410e11a0_data;
 // sub_1410e1320 -- Havok thread memory forwarder: rounds sizes <= 0x2000 up to their free-list row's block size
 // (+0x128 + row*4) and tail-calls the parent allocator's vfunc +0x48 with (p, size).
 namespace {
-// Struct_1410e1320_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1410e1320_self: a record only this function uses, as far as it is known; src: SHAPE (used as hkThreadMemory by the code it comes from or goes to, field names from there)
 struct Struct_1410e1320_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* memory;  // 08
 };
 static_assert(sizeof(Struct_1410e1320_self) == 0x10, "Struct_1410e1320_self layout");
 }
@@ -334,7 +334,7 @@ long long hkThreadMemory::getAllocatedSize_1410e1320(void* p__p, int size /* src
             row = *(signed char*)((char*)self + ((long long)(size + 0xf) >> 4) + 0x16c);
         size = *(int*)((char*)self + 4 * (long long)row + 0x128);
     }
-    void** parent = (void**)self->unk08;  // src: GUESS (medium) parent allocator object
+    void** parent = (void**)self->memory;  // src: GUESS (medium) parent allocator object
     return ((long long (*)(void*, void*, int))(((void**)*parent))[9])(parent, p, size);
 }
 

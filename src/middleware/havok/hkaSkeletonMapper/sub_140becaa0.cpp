@@ -69,14 +69,14 @@ static_assert(sizeof(Struct_140becaa0_cur) == 0x18, "Struct_140becaa0_cur layout
 }
 
 namespace {
-// Struct_140becaa0_lifo: the part of an object this function uses; src: SHAPE (a view, class not known)
+// Struct_140becaa0_lifo: the part of an object this function uses; src: SHAPE (a view, passed to methods of hkLifoAllocator, field names from there)
 struct Struct_140becaa0_lifo {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int slabSize;  // 10
     unsigned char _pad_14[0x4];
-    char* unk18;                        // 18
-    char* unk20;                        // 20
-    char* unk28;                        // 28
+    char* cur;                        // 18
+    char* end;                        // 20
+    char* firstNonLifoEnd;                        // 28
 };
 static_assert(sizeof(Struct_140becaa0_lifo) == 0x30, "Struct_140becaa0_lifo layout");
 }
@@ -247,12 +247,12 @@ extern "C" void sub_140becaa0(hkaSkeletonMapper* a1, QsT* poseA, QsT* poseBLocal
             if (n) {
                 Struct_140becaa0_lifo* lifo = (Struct_140becaa0_lifo*)Tls(hkMemoryRouter_s_memoryRouter);
                 int aligned = (n * 2 + 0x7F) & ~0x7F;
-                char* cur = lifo->unk18;
+                char* cur = lifo->cur;
                 char* next = cur + aligned;
-                if (aligned > lifo->unk10 || next > lifo->unk20) {
+                if (aligned > lifo->slabSize || next > lifo->end) {
                     p = (short*)hkLifoAllocator_allocateFromNewSlab(lifo, aligned);
                 } else {
-                    lifo->unk18 = next;
+                    lifo->cur = next;
                     p = (short*)cur;
                 }
             }
@@ -295,10 +295,10 @@ extern "C" void sub_140becaa0(hkaSkeletonMapper* a1, QsT* poseA, QsT* poseBLocal
                 Struct_140becaa0_lifo* lifo = (Struct_140becaa0_lifo*)Tls(hkMemoryRouter_s_memoryRouter);
                 int sz = (aligned + 0xF) & ~0xF;
                 char* o = (char*)chain.origData;
-                if (aligned > lifo->unk10 || o + sz != lifo->unk18 || lifo->unk28 == o)
+                if (aligned > lifo->slabSize || o + sz != lifo->cur || lifo->firstNonLifoEnd == o)
                     hkLifoAllocator_slowBlockFree(lifo, o, sz);
                 else
-                    lifo->unk18 = o;
+                    lifo->cur = o;
             }
             chain.size = 0;
             if (chain.capAndFlags >= 0)

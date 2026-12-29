@@ -161,12 +161,13 @@ static_assert(sizeof(Struct_140e3ea10_para) == 0x28, "Struct_140e3ea10_para layo
 }
 namespace {
 // Struct_140e3ea10_styledText: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxStyledText at the same offsets
 struct Struct_140e3ea10_styledText {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    long long unk20;                    // 20
+    unsigned char Paragraphs[0x8];           // 18  src: SHAPE (embedded object: address only)
+    long long Paragraphs_Size;                    // 20
     unsigned char _pad_28[0x18];
-    unsigned char unk40;  // 40
+    unsigned char RTFlags;  // 40
     unsigned char _pad_41[0x7];
 };
 static_assert(sizeof(Struct_140e3ea10_styledText) == 0x48, "Struct_140e3ea10_styledText layout");
@@ -373,10 +374,10 @@ struct Struct_140e405e0_iter {
 }
 struct IntervalRangeArray;
 namespace {
-// Struct_140e405e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140e405e0_self: a record only this function uses, as far as it is known; src: SHAPE (used as GFxStyledText by the code it comes from or goes to, field names from there)
 struct Struct_140e405e0_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char Paragraphs_Size[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140e405e0_self) == 0x28, "Struct_140e405e0_self layout");
 }
@@ -434,8 +435,8 @@ void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
     unsigned alpha = 0;
     char sb[0x30];
     GStringBuffer_ctor_fcaa0(sb, GlobalHeap());
-    Struct_140e3ea10_list* list = (Struct_140e3ea10_list*)&styledText->unk18;
-    long long last = styledText->unk20;
+    Struct_140e3ea10_list* list = (Struct_140e3ea10_list*)&styledText->Paragraphs;
+    long long last = styledText->Paragraphs_Size;
     s64 counter = 0;
     long long idx = 0;
 
@@ -670,7 +671,7 @@ void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
 
                     for (u64 i = 0; i < r->length; ++i) {
                         uint16_t ch = r->text[i];
-                        uint16_t nl = (styledText->unk40 & 2) ? 0xd : 0xa;
+                        uint16_t nl = (styledText->RTFlags & 2) ? 0xd : 0xa;
                         if (ch == nl || ch == 0)
                             continue;
                         switch (ch) {
@@ -764,8 +765,8 @@ long long* GFxStyledText::GetIteratorAt(long long* iter /* src: GUESS (medium) *
     *(ll*)&((Struct_140e405e0_a1*)iter)->unk08[0] = 0;
     *(ll*)&((Struct_140e405e0_a1*)iter)->unk10[0] = 0;
     *(ll*)&((Struct_140e405e0_a1*)iter)->unk18[0] = 0;
-    *(ll*)&((Struct_140e405e0_a1*)iter)->unk20[0] = (ll)&self->unk20;
-    GRangeDataArray_GetIteratorByNearestIndex((IntervalRangeArray*)&self->unk20, iter + 5, (void*)target);  // src: GUESS (low)
+    *(ll*)&((Struct_140e405e0_a1*)iter)->unk20[0] = (ll)&self->Paragraphs_Size;
+    GRangeDataArray_GetIteratorByNearestIndex((IntervalRangeArray*)&self->Paragraphs_Size, iter + 5, (void*)target);  // src: GUESS (low)
     *(ll*)&((Struct_140e405e0_a1*)iter)->unk38[0] = (ll)self;
     *(ll*)&((Struct_140e405e0_a1*)iter)->unk40[0] = 0;
     unsigned long long rangeIdx = *(ll*)&((Struct_140e405e0_a1*)iter)->unk30[0];  // src: GUESS (medium) current range index

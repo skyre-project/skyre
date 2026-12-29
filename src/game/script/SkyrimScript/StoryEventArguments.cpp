@@ -714,16 +714,17 @@ extern "C" void BSScript_IFunctionArguments_dtor(void** a);  // 141496cd0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
 // Struct_1409d26f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of StoryEventArguments at the same offsets
 struct Struct_1409d26f0_self {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int firstArgMemberId;                 // 08
+    unsigned int secondArgMemberId;                 // 0C
+    unsigned int thirdArgMemberId;                 // 10
+    unsigned int fourthArgMemberId;                 // 14
     unsigned char _pad_18[0x8];
     void* unk20;                        // 20
     void* unk28;                        // 28
-    unsigned int unk30;                 // 30
+    unsigned int argumentCount;                 // 30
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1409d26f0_self) == 0x38, "Struct_1409d26f0_self layout");
@@ -1631,21 +1632,21 @@ void* StoryEventArguments::Construct_1409d26f0(StoryEventPayload* eventInfo /* s
     unsigned eventId1 = eventInfo->eventId;  // src: GUESS (medium)
     int lookupKey1 = (key1[1] << 8) + key1[0];  // src: GUESS (medium)
     BGSStoryEventManager* table1 = (BGSStoryEventManager*)BGSStoryEventManager_func();  // src: GUESS (medium)
-    self->unk08 = table1->FindEntryIndex(eventId1, lookupKey1);  // src: GUESS (low)
+    self->firstArgMemberId = table1->FindEntryIndex(eventId1, lookupKey1);  // src: GUESS (low)
     unsigned eventId2 = eventInfo->eventId;  // src: GUESS (medium)
     int lookupKey2 = (key2[1] << 8) + key2[0];  // src: GUESS (medium)
     BGSStoryEventManager* table2 = (BGSStoryEventManager*)BGSStoryEventManager_func();  // src: GUESS (medium)
-    self->unk0C = table2->FindEntryIndex(eventId2, lookupKey2);  // src: GUESS (low)
+    self->secondArgMemberId = table2->FindEntryIndex(eventId2, lookupKey2);  // src: GUESS (low)
     unsigned eventId3 = eventInfo->eventId;  // src: GUESS (medium)
     int lookupKey3 = (key3[1] << 8) + key3[0];  // src: GUESS (medium)
     BGSStoryEventManager* table3 = (BGSStoryEventManager*)BGSStoryEventManager_func();  // src: GUESS (medium)
-    self->unk10 = table3->FindEntryIndex(eventId3, lookupKey3);  // src: GUESS (low)
+    self->thirdArgMemberId = table3->FindEntryIndex(eventId3, lookupKey3);  // src: GUESS (low)
     unsigned eventId4 = eventInfo->eventId;  // src: GUESS (medium)
     int lookupKey4 = (key4[1] << 8) + key4[0];  // src: GUESS (medium)
     BGSStoryEventManager* table4 = (BGSStoryEventManager*)BGSStoryEventManager_func();  // src: GUESS (medium)
-    self->unk14 = table4->FindEntryIndex(eventId4, lookupKey4);  // src: GUESS (low)
+    self->fourthArgMemberId = table4->FindEntryIndex(eventId4, lookupKey4);  // src: GUESS (low)
     self->unk20 = eventInfo;
     self->unk28 = extra;
-    self->unk30 = 4;
+    self->argumentCount = 4;
     return self;  // src: GUESS (low)
 }

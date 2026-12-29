@@ -357,10 +357,10 @@ struct Struct_1407918b0_releasedObj {
 static_assert(sizeof(Struct_1407918b0_releasedObj) == 0x10, "Struct_1407918b0_releasedObj layout");
 }
 namespace {
-// Struct_1407918b0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1407918b0_owner: a record only this function uses, as far as it is known; src: SHAPE (used as ActorMover by the code it comes from or goes to, field names from there)
 struct Struct_1407918b0_owner {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* actor;  // 08
 };
 static_assert(sizeof(Struct_1407918b0_owner) == 0x10, "Struct_1407918b0_owner layout");
 }
@@ -382,10 +382,10 @@ struct Struct_1407919f0_idRefObject {
 static_assert(sizeof(Struct_1407919f0_idRefObject) == 0x10, "Struct_1407919f0_idRefObject layout");
 }
 namespace {
-// Struct_1407919f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1407919f0_self: a record only this function uses, as far as it is known; src: SHAPE (used as ActorMover by the code it comes from or goes to, field names from there)
 struct Struct_1407919f0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* actor;  // 08
 };
 static_assert(sizeof(Struct_1407919f0_self) == 0x10, "Struct_1407919f0_self layout");
 }
@@ -784,7 +784,7 @@ bool ActorMover::IsRequestComplete(s64* queryKey /* src: GUESS (medium) */, bool
     Struct_1407918b0_owner* owner /* src: GUESS (low) */ = (Struct_1407918b0_owner*)this;
     bool matched = true;  // src: GUESS (high) returned match flag
     bool cachedFlag = true;  // src: GUESS (low) value written to *outFlag
-    volatile long* cachedRef = *(volatile long**)((char* (*)(char* a))Actor_QMovementControllerNPC)((char*)owner->unk08);  // src: GUESS (medium)
+    volatile long* cachedRef = *(volatile long**)((char* (*)(char* a))Actor_QMovementControllerNPC)((char*)owner->actor);  // src: GUESS (medium)
     volatile long* heldRef = cachedRef;  // src: GUESS (low) copy kept for final release
     // take an extra reference while the cached object is queried
     if (cachedRef) {
@@ -828,7 +828,7 @@ bool ActorMover::IsRequestCompleteResend(s64* expectedId /* src: GUESS (low) */,
     Struct_1407919f0_self* self /* src: GUESS (low) */ = (Struct_1407919f0_self*)this;
     bool matchResult = 1;  // src: GUESS (medium)
     bool outFlagLocal = 1;  // src: GUESS (medium)
-    Struct_1407919f0_childIface* childIface = (Struct_1407919f0_childIface*)*(char**)((char* (*)(Actor* a))Actor_QMovementControllerNPC)((Actor*)self->unk08);  // src: GUESS (medium)
+    Struct_1407919f0_childIface* childIface = (Struct_1407919f0_childIface*)*(char**)((char* (*)(Actor* a))Actor_QMovementControllerNPC)((Actor*)self->actor);  // src: GUESS (medium)
     char* heldChildIface = (char*)childIface;  // src: GUESS (medium)
     if (childIface) {
         _InterlockedIncrement((volatile long*)&childIface->unk08);

@@ -110,13 +110,14 @@ static_assert(sizeof(Struct_14046b030_outPos) == 0xC, "Struct_14046b030_outPos l
 struct TESDataHandler;
 namespace {
 // Struct_14046b030_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BGSProcedureFleeExecState at the same offsets
 struct Struct_14046b030_ctx {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* location;  // 08
     unsigned char _pad_10[0x10];
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
+    unsigned int fleePoint;                 // 20
+    unsigned int fleePointY;                 // 24
+    unsigned int fleePointZ;                 // 28
     unsigned char _pad_2C[0x34];
     unsigned int teleportDoorHandle;  // 60  // src: FO4_PDB (confidence: medium) (BGSProcedureFleeExecState::hTeleportDoor)
     unsigned char _pad_64[0x5];
@@ -355,15 +356,15 @@ float* BGSProcedureFleeExecState::CalculateFleePointInterior(float* outPos /* sr
             }
         }
     } else {
-        void* ownerObj = ctx->unk08;  // src: GUESS (low) (owner object)
+        void* ownerObj = ctx->location;  // src: GUESS (low) (owner object)
         unsigned int* posFromObj = (*(unsigned int* (**)(void*))(*(char**)ownerObj + 0x38))(ownerObj);  // src: GUESS (low) (position from owner)
         *(unsigned int*)&outPos[0] = posFromObj[0];
         *(unsigned int*)&outPos[1] = posFromObj[1];
         *(unsigned int*)&outPos[2] = posFromObj[2];
     }
 
-    ctx->unk20 = *(unsigned int*)&outPos[0];
-    ctx->unk24 = *(unsigned int*)&outPos[1];
-    ctx->unk28 = *(unsigned int*)&outPos[2];
+    ctx->fleePoint = *(unsigned int*)&outPos[0];
+    ctx->fleePointY = *(unsigned int*)&outPos[1];
+    ctx->fleePointZ = *(unsigned int*)&outPos[2];
     return outPos;  // src: GUESS (low)
 }

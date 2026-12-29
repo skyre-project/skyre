@@ -90,7 +90,7 @@ static_assert(sizeof(Struct_1404ab410_partitions) == 0x50, "Struct_1404ab410_par
 }
 
 namespace {
-// Struct_1404ab410_refNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1404ab410_refNode: a record only this function uses, as far as it is known; src: SHAPE (used as BSGeometry by the code it comes from or goes to, field names from there)
 struct Struct_1404ab410_refNode {
     unsigned char _pad_0[0x48];
     unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
@@ -108,7 +108,7 @@ struct Struct_1404ab410_refNode {
     unsigned int unkA8;                 // A8
     float unkAC;                        // AC
     unsigned char _pad_B0[0x80];
-    void* unk130;  // 130
+    void* skinInstance;  // 130
 };
 static_assert(sizeof(Struct_1404ab410_refNode) == 0x138, "Struct_1404ab410_refNode layout");
 }
@@ -675,7 +675,7 @@ void BSTempEffectGeometryDecal::DecalProjection() {
                     triShape->unkAC = refNode->unkAC;
 
                     refNode = (Struct_1404ab410_refNode*)this->attachedGeometry;
-                    volatile long* newSkin = (volatile long*)refNode->unk130;
+                    volatile long* newSkin = (volatile long*)refNode->skinInstance;
                     volatile long* curSkin = (volatile long*)triShape->unk130;
                     if (curSkin != newSkin) {
                         if (newSkin)

@@ -92,17 +92,17 @@ static_assert(sizeof(Struct_140be9260_mgr) == 0x34, "Struct_140be9260_mgr layout
 }
 
 namespace {
-// Struct_140be94d0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140be94d0_p: a record only this function uses, as far as it is known; src: SHAPE (used as AnimationFileManagerSingleton by the code it comes from or goes to, field names from there)
 struct Struct_140be94d0_p {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char currentAnimation[0x8];           // 20  src: SHAPE (embedded object: address only)
     unsigned int unk28;                 // 28
     unsigned int unk2C;                 // 2C
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
-    unsigned char unk38[0x10];          // 38  src: SHAPE (embedded object: address only)
+    unsigned char queuedAnimations[0x10];          // 38  src: SHAPE (embedded object: address only)
     unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
+    unsigned char loadedAnimations[0x10];          // 50  src: SHAPE (embedded object: address only)
     unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140be94d0_p) == 0x68, "Struct_140be94d0_p layout");
@@ -779,7 +779,7 @@ long long AnimationFileManagerSingleton::ProcessQueuedAnimations() {
     if (self->currentAnimation.unk00) {
         long long functor[2];  // src: GUESS (medium) allocator functor for the array
         functor[0] = (long long)vtbl_1417e16e8;
-        functor[1] = (long long)&p->unk50;
+        functor[1] = (long long)&p->loadedAnimations;
         unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&p->unk60, (IAllocatorFunctor*)functor,  // src: GUESS (low) new slot index
                                                      self->loadedAnimations.capacity, 0x18);
         result = (Struct_140be94d0_result*)(int)idx;
@@ -813,7 +813,7 @@ long long AnimationFileManagerSingleton::ProcessQueuedAnimations() {
         } else {
             MemSwapViaTemp(queuedRecord, ARRAY_ELEMENT(Struct_140be94d0_queuedRecord_el, queuedRecord, (queuedCount - 1)), Src, 0x10u);
             --*(int*)&self->queuedAnimations.size;
-            AnimationFileManagerSingleton_HeapSiftDown((clib::BSTArray<void>*)&p->unk38, 0);
+            AnimationFileManagerSingleton_HeapSiftDown((clib::BSTArray<void>*)&p->queuedAnimations, 0);
         }
         result = (Struct_140be94d0_result*)key.extra;
         if (self->currentAnimation.unk00) {
@@ -828,7 +828,7 @@ long long AnimationFileManagerSingleton::ProcessQueuedAnimations() {
             p->unk28 = key.id;
             p->unk2C = hi;
             self->currentAnimation.counter = tailType;
-            result = (Struct_140be94d0_result*)BShkbHkxDB_Request_c5230(&key.id, (long long*)&p->unk20, 0, 0, (long long)g_AnimationFileManager_UpdateKeyedRecord_data);
+            result = (Struct_140be94d0_result*)BShkbHkxDB_Request_c5230(&key.id, (long long*)&p->currentAnimation, 0, 0, (long long)g_AnimationFileManager_UpdateKeyedRecord_data);
         }
     }
     return (long long)result;

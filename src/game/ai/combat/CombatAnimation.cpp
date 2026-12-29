@@ -166,14 +166,14 @@ struct TESActionData : BGSActionData {
 extern "C" unsigned char AnimationSystemUtils_GetClipInfoFromEvent_477a0(Actor* param_1, void* param_2, void* param_3);  // 1405477a0
 // sub_14080e450: lazily caches a state flag at +0x80; returns 0.0 if 2, else tail-calls sub_140548290(this+0x60).
 namespace {
-// Struct_14080e450_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14080e450_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatAnimation by the code it comes from or goes to, field names from there)
 struct Struct_14080e450_self {
     unsigned char _pad_0[0x8];
     long long unk08;  // 08
     unsigned char _pad_10[0x18];
     unsigned char unk28[0x38];          // 28  src: SHAPE (embedded object: address only)
     unsigned char clipData[0x20];       // 60  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatAnimation::ClipData)
-    int unk80;                          // 80
+    int state;                          // 80
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_14080e450_self) == 0x88, "Struct_14080e450_self layout");
@@ -289,14 +289,14 @@ struct Actor_14080e250;
 struct MovementWeightedPoseTrack;
 struct TESObjectREFR;
 namespace {
-// Struct_14080e250_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14080e250_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatAnimation by the code it comes from or goes to, field names from there)
 struct Struct_14080e250_self {
     unsigned char _pad_0[0x8];
     long long unk08;  // 08
     unsigned char _pad_10[0x18];
     unsigned char unk28[0x38];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x20];          // 60  src: SHAPE (embedded object: address only)
-    int unk80;                          // 80
+    unsigned char clipData[0x20];          // 60  src: SHAPE (embedded object: address only)
+    int state;                          // 80
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_14080e250_self) == 0x88, "Struct_14080e250_self layout");
@@ -307,14 +307,14 @@ extern "C" void AnimationSystemUtils_GetTranslationFromClipData_48d60(void* s, f
 // sub_14080e320: cached state check via sub_1405477a0, then scales float3 at a2 by sub_1402e6f30(self->+8) if sub_1405485a0 passes.
 struct Actor_14080e320;
 namespace {
-// Struct_14080e320_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14080e320_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatAnimation by the code it comes from or goes to, field names from there)
 struct Struct_14080e320_self {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x18];
     unsigned char unk28[0x38];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x20];          // 60  src: SHAPE (embedded object: address only)
-    int unk80;                          // 80
+    unsigned char clipData[0x20];          // 60  src: SHAPE (embedded object: address only)
+    int state;                          // 80
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_14080e320_self) == 0x88, "Struct_14080e320_self layout");
@@ -323,14 +323,14 @@ extern "C" bool AnimationSystemUtils_GetTranslationFromClipData_485a0(void* self
 // sub_14080e3d0: lazy state-machine float getter over a1+0x80 (state 0 -> init via sub_1405477a0, !=2 -> sub_1405481b0 out-param).
 struct Actor_14080e3d0;
 namespace {
-// Struct_14080e3d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14080e3d0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatAnimation by the code it comes from or goes to, field names from there)
 struct Struct_14080e3d0_self {
     unsigned char _pad_0[0x8];
     long long unk08;  // 08
     unsigned char _pad_10[0x18];
     unsigned char unk28[0x38];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x20];          // 60  src: SHAPE (embedded object: address only)
-    int unk80;                          // 80
+    unsigned char clipData[0x20];          // 60  src: SHAPE (embedded object: address only)
+    int state;                          // 80
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_14080e3d0_self) == 0x88, "Struct_14080e3d0_self layout");
@@ -396,10 +396,10 @@ bool CombatAnimation::LoadClipData() {
 double CombatAnimation::GetLength() {
     SKD_FN(14080e450);
     Struct_14080e450_self* self /* src: GUESS (medium) */ = (Struct_14080e450_self*)this;
-    int state = self->unk80;  // src: GUESS (medium) cached state flag, 0 = not yet computed
+    int state = self->state;  // src: GUESS (medium) cached state flag, 0 = not yet computed
     if (!state) {
         state = 2 - (((unsigned char (*)(long long param_1, void* param_2, void* param_3))AnimationSystemUtils_GetClipInfoFromEvent_477a0)(self->unk08, &self->unk28, &self->clipData) != 0);
-        self->unk80 = state;
+        self->state = state;
     }
     if (state != 2)
         return AnimationSystemUtils_GetAnimationEndTime(&self->clipData);
@@ -469,14 +469,14 @@ void CombatAnimation::ExecuteFromScript() {
 char CombatAnimation::GetEventData(void* queryCtx /* src: GUESS (low) */, float* inVec /* src: GUESS (medium) */, float* outVec /* src: GUESS (medium) */) {
     SKD_FN(14080e250);
     Struct_14080e250_self* self /* src: GUESS (medium) */ = (Struct_14080e250_self*)this;
-    int cachedState = self->unk80;  // 0 = not yet computed (src: GUESS (low))
+    int cachedState = self->state;  // 0 = not yet computed (src: GUESS (low))
     if (!cachedState) {
-        cachedState = 2 - (((unsigned char (*)(Actor_14080e250* param_1, void* param_2, void* param_3))AnimationSystemUtils_GetClipInfoFromEvent_477a0)((Actor_14080e250*)self->unk08, &self->unk28, &self->unk60) != 0);  // src: GUESS (low)
-        self->unk80 = cachedState;
+        cachedState = 2 - (((unsigned char (*)(Actor_14080e250* param_1, void* param_2, void* param_3))AnimationSystemUtils_GetClipInfoFromEvent_477a0)((Actor_14080e250*)self->unk08, &self->unk28, &self->clipData) != 0);  // src: GUESS (low)
+        self->state = cachedState;
     }
-    if (cachedState == 2 || !AnimationSystemUtils_GetEventTimeFromClipData((MovementWeightedPoseTrack*)&self->unk60, queryCtx, inVec))  // src: GUESS (low)
+    if (cachedState == 2 || !AnimationSystemUtils_GetEventTimeFromClipData((MovementWeightedPoseTrack*)&self->clipData, queryCtx, inVec))  // src: GUESS (low)
         return 0;
-    AnimationSystemUtils_GetTranslationFromClipData_48d60(&self->unk60, inVec[0], outVec);  // retail: movss xmm1, [rbp] (a3)
+    AnimationSystemUtils_GetTranslationFromClipData_48d60(&self->clipData, inVec[0], outVec);  // retail: movss xmm1, [rbp] (a3)
     float scale = TESObjectREFR_GetScale((TESObjectREFR*)self->unk08);  // src: GUESS (medium) scale from ref->GetScale
     float scaledX = scale * outVec[0];  // src: GUESS (medium)
     float scaledY = scale * outVec[1];  // src: GUESS (medium)
@@ -493,12 +493,12 @@ char CombatAnimation::GetTranslation(float* vec /* src: GUESS (medium) */) {
     SKD_FN(14080e320);
     Struct_14080e320_self* self = (Struct_14080e320_self*)this;
     // cached result at +0x80: 0 = not yet computed, 2 = failed
-    int cacheState = self->unk80;  // src: GUESS (high)
+    int cacheState = self->state;  // src: GUESS (high)
     if (!cacheState) {
-        cacheState = 2 - (((unsigned char (*)(Actor_14080e320* param_1, void* param_2, void* param_3))AnimationSystemUtils_GetClipInfoFromEvent_477a0)((Actor_14080e320*)self->unk08, &self->unk28, &self->unk60) != 0);
-        self->unk80 = cacheState;
+        cacheState = 2 - (((unsigned char (*)(Actor_14080e320* param_1, void* param_2, void* param_3))AnimationSystemUtils_GetClipInfoFromEvent_477a0)((Actor_14080e320*)self->unk08, &self->unk28, &self->clipData) != 0);
+        self->state = cacheState;
     }
-    if (cacheState == 2 || !AnimationSystemUtils_GetTranslationFromClipData_485a0(&self->unk60, vec))
+    if (cacheState == 2 || !AnimationSystemUtils_GetTranslationFromClipData_485a0(&self->clipData, vec))
         return 0;
     float scale = TESObjectREFR_GetScale((TESObjectREFR*)self->unk08);  // src: GUESS (medium)
     float x = scale * vec[0];  // src: GUESS (medium)
@@ -517,15 +517,15 @@ float CombatAnimation::GetEventTime(void* ctx /* src: GUESS (low) */) {
     Struct_14080e3d0_self* self /* src: GUESS (medium) */ = (Struct_14080e3d0_self*)this;
     float cachedValue = 0.0f;  // src: GUESS (medium) value returned when the state is already ready
     float outValue = 0.0f;  // src: GUESS (medium) output of sub_1405481b0
-    int lazyState = self->unk80;  // src: GUESS (high) lazy-init state: 0 = uninit, 2 = ready
+    int lazyState = self->state;  // src: GUESS (high) lazy-init state: 0 = uninit, 2 = ready
     if (lazyState == 0) {
-        unsigned char initOk = ((unsigned char (*)(Actor_14080e3d0* param_1, void* param_2, void* param_3))AnimationSystemUtils_GetClipInfoFromEvent_477a0)((Actor_14080e3d0*)self->unk08, &self->unk28, &self->unk60);  // src: GUESS (medium) init success flag
+        unsigned char initOk = ((unsigned char (*)(Actor_14080e3d0* param_1, void* param_2, void* param_3))AnimationSystemUtils_GetClipInfoFromEvent_477a0)((Actor_14080e3d0*)self->unk08, &self->unk28, &self->clipData);  // src: GUESS (medium) init success flag
         cachedValue = outValue;
         lazyState = 2 - (initOk != 0);
-        self->unk80 = lazyState;
+        self->state = lazyState;
     }
     if (lazyState != 2) {
-        AnimationSystemUtils_GetEventTimeFromClipData((MovementWeightedPoseTrack*)&self->unk60, ctx, &outValue);  // src: GUESS (low) fills outValue on fallback
+        AnimationSystemUtils_GetEventTimeFromClipData((MovementWeightedPoseTrack*)&self->clipData, ctx, &outValue);  // src: GUESS (low) fills outValue on fallback
         return outValue;  // src: GUESS (low) fallback result
     }
     return cachedValue;  // src: GUESS (low)

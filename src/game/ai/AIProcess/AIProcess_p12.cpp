@@ -519,11 +519,11 @@ struct ActRec {
 };
 }
 namespace {
-// Struct_1406f6690_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1406f6690_p: a record only this function uses, as far as it is known; src: SHAPE (used as HighProcessData by the code it comes from or goes to, field names from there)
 struct Struct_1406f6690_p {
     unsigned char _pad_0[0x2DC];
-    unsigned char unk2DC[0xC];          // 2DC  src: SHAPE (embedded object: address only)
-    unsigned char unk2E8[0x8];          // 2E8  src: SHAPE (embedded object: address only)
+    unsigned char leftWeaponLastPos[0xC];          // 2DC  src: SHAPE (embedded object: address only)
+    unsigned char rightWeaponLastPos[0x8];          // 2E8  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1406f6690_p) == 0x2F0, "Struct_1406f6690_p layout");
 }
@@ -833,10 +833,10 @@ struct Struct_1407029e0_collideNode {
 static_assert(sizeof(Struct_1407029e0_collideNode) == 0x28, "Struct_1407029e0_collideNode layout");
 }
 namespace {
-// Struct_1407029e0_shapeBounds: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1407029e0_shapeBounds: a record only this function uses, as far as it is known; src: SHAPE (used as HighProcessData by the code it comes from or goes to, field names from there)
 struct Struct_1407029e0_shapeBounds {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char lastSpokenToArray[0x8];           // 30  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1407029e0_shapeBounds) == 0x38, "Struct_1407029e0_shapeBounds layout");
 }
@@ -887,21 +887,22 @@ struct Struct_1407029e0_bodyShape {
 static_assert(sizeof(Struct_1407029e0_bodyShape) == 0x18, "Struct_1407029e0_bodyShape layout");
 }
 namespace {
-// Struct_1407029e0_curPhantom: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1407029e0_curPhantom: a record only this function uses, as far as it is known; src: SHAPE (used as HighProcessData by the code it comes from or goes to, field names from there)
 struct Struct_1407029e0_curPhantom {
     unsigned char _pad_0[0x1E8];
-    Struct_1407029e0_bodyShape* unk1E8; // 1E8
-    float unk1F0;                       // 1F0
+    Struct_1407029e0_bodyShape* phantom; // 1E8
+    float iniDetectDoorsForPathingTime;                       // 1F0
     unsigned char _pad_1F4[0x4];
 };
 static_assert(sizeof(Struct_1407029e0_curPhantom) == 0x1F8, "Struct_1407029e0_curPhantom layout");
 }
 namespace {
 // Struct_1407029e0_phantom: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of HighProcessData at the same offsets
 struct Struct_1407029e0_phantom {
     unsigned char _pad_0[0x1E8];
-    void* unk1E8;                       // 1E8
-    float unk1F0;                       // 1F0
+    void* phantom;                       // 1E8
+    float iniDetectDoorsForPathingTime;                       // 1F0
     unsigned char _pad_1F4[0x4];
 };
 static_assert(sizeof(Struct_1407029e0_phantom) == 0x1F8, "Struct_1407029e0_phantom layout");
@@ -2207,9 +2208,9 @@ void AIProcess::SaveWeaponLastPos(bool first, void* v__p) {
     Struct_1406f6690_p* p = (Struct_1406f6690_p*)this->high;
     if (p) {
         if (first) {
-            (*(Vec3_1406f6690*)&p->unk2DC) = *v;
+            (*(Vec3_1406f6690*)&p->leftWeaponLastPos) = *v;
         } else {
-            *(Vec3_1406f6690*)&p->unk2E8 = *v;
+            *(Vec3_1406f6690*)&p->rightWeaponLastPos = *v;
         }
     }
 }
@@ -2950,9 +2951,9 @@ void AIProcess::DetectDoorsForPathing(void* actor__p) {
         return;
     }
 
-    float timeLeft = phantom->unk1F0 - appTimer_2;  // src: GUESS (high)
+    float timeLeft = phantom->iniDetectDoorsForPathingTime - appTimer_2;  // src: GUESS (high)
     if (timeLeft > 0.0f) {
-        phantom->unk1F0 = timeLeft;
+        phantom->iniDetectDoorsForPathingTime = timeLeft;
         return;
     }
 
@@ -2973,7 +2974,7 @@ void AIProcess::DetectDoorsForPathing(void* actor__p) {
             bodyShape = (Struct_1407029e0_bodyShape*)*(char**)(*(char**)bodyCollidable + 0x10);
         }
         Struct_1407029e0_shapeBounds* shapeBounds = (Struct_1407029e0_shapeBounds*)bodyShape->unk10;  // src: GUESS (low)
-        const __m128* boundsVec = shapeBounds ? (const __m128*)&shapeBounds->unk30 : &kVec4_Zero_copy2;  // src: GUESS (low)
+        const __m128* boundsVec = shapeBounds ? (const __m128*)&shapeBounds->lastSpokenToArray : &kVec4_Zero_copy2;  // src: GUESS (low)
 
         __m128 boundsRaw = _mm_loadu_ps((const float*)boundsVec);  // src: GUESS (low)
         __m128 tmpLane = _mm_shuffle_ps(boundsRaw, boundsRaw, 0x55);  // src: GUESS (low)
@@ -3055,7 +3056,7 @@ void AIProcess::DetectDoorsForPathing(void* actor__p) {
         tmpVec = _mm_shuffle_ps(tmpVec, tmpVec, 0xC9);
         hkMat.t = tmpVec;
 
-        bhkRefObject_SetTransform((char*)curPhantom->unk1E8, &hkMat);
+        bhkRefObject_SetTransform((char*)curPhantom->phantom, &hkMat);
 
         {
             TempCollector collector;  // src: GUESS (high)

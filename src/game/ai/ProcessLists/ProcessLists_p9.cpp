@@ -508,10 +508,10 @@ struct Struct_14077cfd0_refObj {
 static_assert(sizeof(Struct_14077cfd0_refObj) == 0x100, "Struct_14077cfd0_refObj layout");
 }
 namespace {
-// Struct_14077cfd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14077cfd0_self: a record only this function uses, as far as it is known; src: SHAPE (used as ProcessLists by the code it comes from or goes to, field names from there)
 struct Struct_14077cfd0_self {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
+    void* highActorHandles;                        // 30
     unsigned char _pad_38[0x8];
     unsigned int unk40;                 // 40
     unsigned char _pad_44[0x4];
@@ -534,10 +534,10 @@ struct RefRelease {
 };
 }
 namespace {
-// Struct_14077d0e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_14077d0e0_self: a record only this function uses, as far as it is known; src: SHAPE (used as ProcessLists by the code it comes from or goes to, field names from there)
 struct Struct_14077d0e0_self {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x18];          // 90  src: SHAPE (embedded object: address only)
+    unsigned char allProcesses[0x18];          // 90  src: SHAPE (embedded object: address only)
     void* unkA8;                        // A8
 };
 static_assert(sizeof(Struct_14077d0e0_self) == 0xB0, "Struct_14077d0e0_self layout");
@@ -792,9 +792,10 @@ static_assert(sizeof(Struct_14077e5d0_ref) == 0x30, "Struct_14077e5d0_ref layout
 }
 namespace {
 // Struct_14077e5d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of ProcessLists at the same offsets
 struct Struct_14077e5d0_self {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
+    void* highActorHandles;                        // 30
     unsigned char _pad_38[0x8];
     unsigned int unk40;                 // 40
     unsigned char _pad_44[0x12C];
@@ -1017,9 +1018,10 @@ struct RefGuard_140780f20 {
 struct PlayerCharacter;
 namespace {
 // Struct_140781b40_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of ProcessLists at the same offsets
 struct Struct_140781b40_owner {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
+    void* highActorHandles;                        // 30
     unsigned char _pad_38[0x8];
     unsigned int unk40;                 // 40
     unsigned char _pad_44[0x4];
@@ -1471,10 +1473,10 @@ struct SpinLockGuard {
 };
 }
 namespace {
-// Struct_1407858c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1407858c0_self: a record only this function uses, as far as it is known; src: SHAPE (used as ProcessLists by the code it comes from or goes to, field names from there)
 struct Struct_1407858c0_self {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
+    void* highActorHandles;                        // 30
     unsigned char _pad_38[0x8];
     unsigned int unk40;                 // 40
     unsigned char _pad_44[0x4];
@@ -2181,7 +2183,7 @@ int ProcessLists::SkipHighListFadeIn() {
     unsigned idx;  // src: GUESS (high) loop index over handle array
     char lastResult = 0;  // src: GUESS (medium) result of last handle resolve
     for (idx = 0; idx < self->unk40; ++idx) {
-        unsigned* handle = (unsigned*)((char*)self->unk30 + 4 * idx);  // src: GUESS (high) array element address
+        unsigned* handle = (unsigned*)((char*)self->highActorHandles + 4 * idx);  // src: GUESS (high) array element address
         Struct_14077cfd0_refObj* refObj = 0;  // src: GUESS (medium) resolved object from handle
         lastResult = BSPointerHandleManagerInterface_GetSmartPointer_676c0(handle, &refObj);  // src: GUESS (low)
         RefRelease release;  // src: GUESS (medium) RAII guard releasing refObj
@@ -2202,7 +2204,7 @@ void ProcessLists::InitPackageLocations() {
     g_ProcessLists_UpdateProcessLists_int = Calendar_GetMonth((*(void**)&Calendar_pInstance));
     g_ProcessLists_UpdateProcessLists_flag = Calendar_GetDay((*(void**)&Calendar_pInstance));
 
-    HandleArray** handleLists = (HandleArray**)&self->unk90;  // src: GUESS (medium) array of 4 handle lists
+    HandleArray** handleLists = (HandleArray**)&self->allProcesses;  // src: GUESS (medium) array of 4 handle lists
     u64 listsLeft = 4;  // src: GUESS (medium) loop counter over handleLists
     do {
         HandleArray* handles = *handleLists;  // src: GUESS (medium) current handle list
@@ -2504,7 +2506,7 @@ void ProcessLists::CalculateAliveActorList() {
     self->unk170 = 0;
 
     for (uint32_t j = 0; j < self->unk40; ++j) {
-        unsigned* handles = (unsigned int*)self->unk30;
+        unsigned* handles = (unsigned int*)self->highActorHandles;
         char* out = nullptr;
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handles[j], &out);
         RefGuard_14077e5d0 g{out};
@@ -2774,7 +2776,7 @@ void ProcessLists::MoveFollowersOnToPlayer() {
     Actor* resolved;  // src: GUESS (medium)
     Actor* refObj;    // src: GUESS (medium)
     for (index = 0; index < owner->unk40; ++index) {
-        char* handleArray = (char*)owner->unk30;  // src: GUESS (medium)
+        char* handleArray = (char*)owner->highActorHandles;  // src: GUESS (medium)
         resolved = 0;
         ((bool (*)(void* handle /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(handleArray + 4 * index, &resolved);
         refObj = resolved;
@@ -3446,7 +3448,7 @@ void ProcessLists::StopAllActorsInDialog() {
     int scratch = 0;                 // src: GUESS (low) out-slot passed to sub_14067f470
     unsigned index;                  // src: GUESS (high) loop counter
     for (index = 0; index < self->unk40; ++index) {
-        unsigned* handles = (unsigned int*)self->unk30;   // src: GUESS (medium) handle array
+        unsigned* handles = (unsigned int*)self->highActorHandles;   // src: GUESS (medium) handle array
         Actor* resolved = 0;                               // src: GUESS (medium) object from handle
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(handles + index, &resolved);
         Actor* target = resolved;                          // src: GUESS (medium) object to act on

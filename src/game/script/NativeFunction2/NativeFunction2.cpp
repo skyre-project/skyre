@@ -49,22 +49,22 @@ static_assert(sizeof(Struct_1409fdbf0_self) == 0x58, "Struct_1409fdbf0_self layo
 }
 
 namespace {
-// Struct_140a0beb0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140a0beb0_self: a record only this function uses, as far as it is known; src: SHAPE (used as NativeFunction2 by the code it comes from or goes to, field names from there)
 struct Struct_140a0beb0_self {
     char* unk00;                        // 00
     unsigned char _pad_8[0x20];
-    unsigned long long unk28;           // 28
+    unsigned long long _retType;           // 28
     char* unk30;                        // 30
 };
 static_assert(sizeof(Struct_140a0beb0_self) == 0x38, "Struct_140a0beb0_self layout");
 }
 
 namespace {
-// Struct_140a0bf60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140a0bf60_self: a record only this function uses, as far as it is known; src: SHAPE (used as NativeFunction2 by the code it comes from or goes to, field names from there)
 struct Struct_140a0bf60_self {
     void* unk00;                        // 00
     unsigned char _pad_8[0x20];
-    void* unk28;                        // 28
+    void* _retType;                        // 28
     char* unk30;                        // 30
 };
 static_assert(sizeof(Struct_140a0bf60_self) == 0x38, "Struct_140a0bf60_self layout");
@@ -230,7 +230,7 @@ NativeFunction2* NativeFunction2::Construct_140a0beb0(const char* name /* src: G
     tagLo = variantTemp;
     unsigned savedTag = *tlsSlot;  // src: GUESS (low) restored at end
     *tlsSlot = 0x14;
-    self->unk28 = 0;
+    self->_retType = 0;
     Struct_1409fdbf0_slotA* entries = (Struct_1409fdbf0_slotA*)self->unk30;  // src: GUESS (low)
     MK(variantTemp, 4);
     tagHi = variantTemp;
@@ -251,7 +251,7 @@ NativeFunction2* NativeFunction2::Construct_140a0bf60(const char* name /* src: G
   self->unk00 = vtbl_1419968a8;
   this->stub = ownerData;
   TagScope tag(0x14); // src: GUESS (low) TLS alloc-tag scope
-  self->unk28 = 0;
+  self->_retType = 0;
   Struct_1409fdbf0_slotA* dst = (Struct_1409fdbf0_slotA*)self->unk30; // src: GUESS (medium) default-slot table
   dst->unk08 = *BSScript_TypeTraits_SpellItem_QTypeInfo((void**)&slotArg, *(void**)slotArg);
   Slot s; // src: GUESS (medium) default-slot value

@@ -3,10 +3,10 @@
 #include "types/hkXmlStreamParser.h"
 #include <stdint.h>
 namespace {
-// Struct_140cc0d30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140cc0d30_a1: a record only this function uses, as far as it is known; src: SHAPE (used as hkXmlStreamParser by the code it comes from or goes to, field names from there)
 struct Struct_140cc0d30_a1 {
     unsigned char _pad_0[0x68];
-    int unk68;  // 68
+    int lex_buffer_bufferStart;  // 68
     unsigned char _pad_6C[0xC];
     unsigned long long unk78;  // 78
     unsigned char _pad_80[0x20];
@@ -24,7 +24,7 @@ int64_t* hkXmlStreamParser::getBlockName(int64_t* a2) {
     const Struct_140cc0d30_a1* a1 = (const Struct_140cc0d30_a1*)this;
     if ((const int32_t)a1->unkA8 > 0) {
         const int32_t* offsets = (const int32_t* const)a1->unkA0;
-        int64_t base = (const int32_t)a1->unk68 + (const int64_t)a1->unk78;
+        int64_t base = (const int32_t)a1->lex_buffer_bufferStart + (const int64_t)a1->unk78;
         a2[0] = base + offsets[0];
         a2[1] = base + offsets[1];
         return a2;

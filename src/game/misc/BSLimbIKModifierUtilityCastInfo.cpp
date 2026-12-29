@@ -83,11 +83,12 @@ static_assert(sizeof(Struct_1405526a0_chainB) == 0x218, "Struct_1405526a0_chainB
 }
 namespace {
 // Struct_1405526a0_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of BSLimbIKModifierUtilityCastInfo at the same offsets
 struct Struct_1405526a0_result {
     unsigned char _pad_0[0x8];
     unsigned int group;  // 08  // src: FO4_PDB (confidence: medium) (BSLimbIKModifierUtilityCastInfo::uiGroup)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* world;  // 10
 };
 static_assert(sizeof(Struct_1405526a0_result) == 0x18, "Struct_1405526a0_result layout");
 }
@@ -190,6 +191,6 @@ bool BSLimbIKModifierUtilityCastInfo::SetCastInfo(void* refHandle__p) {
     if (!cell)
         return false;
     bhkWorld* world = cell->GetbhkWorld();  // src: GUESS (medium)
-    result->unk10 = world;
+    result->world = world;
     return world != nullptr;
 }

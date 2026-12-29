@@ -736,10 +736,10 @@ static_assert(sizeof(Struct_1407eaf20_self) == 0x1E8, "Struct_1407eaf20_self lay
 extern "C" void Projectile_SpawnMuzzleFlash(void*);  // 140802230
 // sub_1407fc290: clears flag bit 0x10 at +0x1d4 and tail-calls vfunc +0x548 if it was set.
 namespace {
-// Struct_1407fc290_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1407fc290_a1: a record only this function uses, as far as it is known; src: SHAPE (used as Projectile by the code it comes from or goes to, field names from there)
 struct Struct_1407fc290_a1 {
     unsigned char _pad_0[0x1D4];
-    unsigned int unk1D4;  // 1D4
+    unsigned int flags;  // 1D4
 };
 static_assert(sizeof(Struct_1407fc290_a1) == 0x1D8, "Struct_1407fc290_a1 layout");
 }
@@ -1774,9 +1774,9 @@ void Projectile::ClearHitList() {
 void Projectile::TurnOffTracer() {
     SKD_FN(1407fc290);
     Struct_1407fc290_a1* self = (Struct_1407fc290_a1*)this;
-    unsigned int flags = self->unk1D4;
+    unsigned int flags = self->flags;
     if ((unsigned char)(flags >> 4) & 1) {
-        self->unk1D4 = flags & ~0x10u;
+        self->flags = flags & ~0x10u;
         (*(void (**)(void*))(*(char**)self + 0x548))(self);
     }
 }

@@ -17,10 +17,10 @@ struct Struct_140b5c130_140b5c130 {
 }
 
 namespace {
-// Struct_140b5c130_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_140b5c130_v13: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpSimulationIsland, field names from there)
 struct Struct_140b5c130_v13 {
     unsigned char _pad_0[0x2C];
-    unsigned short unk2C;  // 2C
+    unsigned short storageIndex;  // 2C
 };
 static_assert(sizeof(Struct_140b5c130_v13) == 0x2E, "Struct_140b5c130_v13 layout");
 }
@@ -88,7 +88,7 @@ extern "C" __int64 sub_140b5c130(hkpWorld* self, hkpAction* action, hkpEntity* e
         do {
             if (*p != (char*)entity) {
                 island = (Struct_140b5c130_v13*)((Struct_140b5c130_140b5c130*)(*p))->unk130;
-                if (island->unk2C != 0xFFFF)
+                if (island->storageIndex != 0xFFFF)
                     break;
             }
             ++entityIndex;
