@@ -3613,7 +3613,6 @@ bool NativeFunction1::MarshallAndDispatch_Global_TESImageSpaceModifier(unsigned*
     return true;
 }
 
-// sub_140a2c860  name: BSScript::NativeFunction1<BSScript::StaticFunctionTag,bool,unsigned int>::MarshallAndDispatch  // src: GUESS (confidence: high) (by vtable slot: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 namespace {
 // packs a flag as a script bool
 inline ScriptValue PackScriptBool(bool number) {
@@ -3622,6 +3621,7 @@ inline ScriptValue PackScriptBool(bool number) {
     result.value = number ? 1u : 0u;
     return result;
 }
+// sub_140a2c860  name: BSScript::NativeFunction1<BSScript::StaticFunctionTag,bool,unsigned int>::MarshallAndDispatch  // src: GUESS (confidence: high) (by vtable slot: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 }
 
 // sub_140a2c860: query via a1+0x50 callee, build 2-slot Variant {5, ok}, pass to sub_141491b00, dtor via sub_141491a00.
@@ -3842,7 +3842,6 @@ bool NativeFunction1::MarshallAndDispatch_140a316d0(void* arSelf /* name src: FO
     return true;
 }
 
-// sub_140a317c0  name: BSScript::NativeFunction1<BSScript::StaticFunctionTag,float,float>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction1@UStaticFunctionTag@BSScript@@MM@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction1@UStaticFunctionTag@BSScript@@MM@BSScript)
 namespace {
 // packs a number as a script float; the bits are read from a copy
 inline ScriptValue PackScriptFloat(float number) {
@@ -3852,6 +3851,7 @@ inline ScriptValue PackScriptFloat(float number) {
     result.value = *(unsigned*)&bits;
     return result;
 }
+// sub_140a317c0  name: BSScript::NativeFunction1<BSScript::StaticFunctionTag,float,float>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction1@UStaticFunctionTag@BSScript@@MM@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction1@UStaticFunctionTag@BSScript@@MM@BSScript)
 }
 
 // sub_140a317c0: fetch float default from variant (tag 4), call object fn at +0x50, push float result into Variant and release.
@@ -3990,8 +3990,6 @@ long long NativeFunction1::MarshallAndDispatch_TESFaction_Bool(unsigned* arSelf 
     return ok;  // src: GUESS (low)
 }
 
-// sub_140a36d50  name: BSScript::NativeFunction1<TESFaction,bool,TESFaction*>::MarshallAndDispatch  // src: FO4_PDB (order: BSScript::NativeFunction1<TESFaction,bool,TESFaction * __ptr64>::MarshallAndDispatch; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 151, here 242)
-// sub_140a36d50: cloned from sub_140a104d0 (same instruction shape; address references re-pointed by shapeclone.py)
 namespace {
 // an argument the script left out reads as null
 inline void* UnpackTESFactionArgument(BSScript__StackFrame* frame, unsigned index, unsigned page, void* vm) {
@@ -4001,6 +3999,8 @@ inline void* UnpackTESFactionArgument(BSScript__StackFrame* frame, unsigned inde
     }
     return 0;
 }
+// sub_140a36d50  name: BSScript::NativeFunction1<TESFaction,bool,TESFaction*>::MarshallAndDispatch  // src: FO4_PDB (order: BSScript::NativeFunction1<TESFaction,bool,TESFaction * __ptr64>::MarshallAndDispatch; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 151, here 242)
+// sub_140a36d50: cloned from sub_140a104d0 (same instruction shape; address references re-pointed by shapeclone.py)
 }
 
 // sub_140a36d50: resolves a dispatch target, invokes the callback at a1+0x50, and stores a Variant result into a5.
@@ -4661,7 +4661,6 @@ bool NativeFunction1::MarshallAndDispatch_TESObjectREFR_String_ToFloat(int* argL
     return success;
 }
 
-// sub_140a587d0  name: BSScript::NativeFunction1<TESObjectREFR,float,TESObjectREFR * __ptr64>::MarshallAndDispatch  // src: FO4_PDB (BSScript::NativeFunction1<TESObjectREFR,float,TESObjectREFR * __ptr64>::MarshallAndDispatch, vtable sim 0.61)
 namespace {
 // an argument the script left out reads as null
 inline void* UnpackTESObjectREFRArgument(BSScript__StackFrame* frame, unsigned index, unsigned page, void* vm) {
@@ -4671,6 +4670,7 @@ inline void* UnpackTESObjectREFRArgument(BSScript__StackFrame* frame, unsigned i
     }
     return 0;
 }
+// sub_140a587d0  name: BSScript::NativeFunction1<TESObjectREFR,float,TESObjectREFR * __ptr64>::MarshallAndDispatch  // src: FO4_PDB (BSScript::NativeFunction1<TESObjectREFR,float,TESObjectREFR * __ptr64>::MarshallAndDispatch, vtable sim 0.61)
 }
 
 // sub_140a587d0: conditional resolve of two lookups, call through self+0x50 vfn, emit variant record to out and return 1 if resolved
@@ -4718,7 +4718,6 @@ bool NativeFunction1::MarshallAndDispatch_TESObjectREFR_Actor(int* key /* src: G
     return success;
 }
 
-// sub_140a58da0  name: BSScript::NativeFunction1<TESObjectREFR,void,TESFaction *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 namespace {
 // the loaded form of the given type that a script value stands for, or null
 __forceinline void* UnpackFormValue(Variant* var, unsigned formType) {
@@ -4740,6 +4739,7 @@ __forceinline void* UnpackFormValue(Variant* var, unsigned formType) {
     }
     return form;
 }
+// sub_140a58da0  name: BSScript::NativeFunction1<TESObjectREFR,void,TESFaction *>::MarshallAndDispatch  // src: LE_MAP (by vtable slot, confidence: high: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 }
 
 namespace {

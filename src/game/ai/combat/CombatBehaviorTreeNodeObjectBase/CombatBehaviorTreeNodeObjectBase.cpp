@@ -5567,7 +5567,6 @@ void CombatBehaviorTreeNodeObjectBase::SaveGame_CombatBehaviorHide(CombatBehavio
     sub_140639f00_full((char*)stream, base + 4, 4, 4, 0);  // src: GUESS (low)
 }
 
-extern "C" __declspec(thread) char* combat_tls6a0;  // the CombatBehaviorThread that runs on this thread
 // sub_1408a90e0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlee>::Update  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatBehaviorTreeNode; 40 of 40 other functions with a known name in this slot have it; the LE vtable of the class too)
 // body: MUDCRAB (unmapped/support/Function_8a90e0.cpp)
 void CombatBehaviorTreeNodeObjectBase::Update_CombatBehaviorFlee(CombatBehaviorThread* apThread /* name src: FO4_PDB */) {
@@ -5585,7 +5584,6 @@ void CombatBehaviorTreeNodeObjectBase::Update_CombatBehaviorFlee(CombatBehaviorT
     }
 }
 
-extern "C" __declspec(thread) char* combat_tls6a0;  // the CombatBehaviorThread that runs on this thread
 // sub_1408a9170  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFleeThroughDoor>::Update  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 46 of 46 other sourced functions in this slot have the name)
 // Dispatch on object type at +0x14 using per-thread slot 0x6a0 (TLS index DAT_14369a278).
 // body: MUDCRAB (unmapped/support/Function_8a9170.cpp)
@@ -5604,7 +5602,6 @@ void CombatBehaviorTreeNodeObjectBase::Update_CombatBehaviorFleeThroughDoor(Comb
     }
 }
 
-extern "C" __declspec(thread) char* combat_tls6a0;  // the CombatBehaviorThread that runs on this thread
 // sub_1408a9200  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFleeToAlly>::Update  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 46 of 46 other sourced functions in this slot have the name)
 // sub_1408a9200: cloned from sub_140893360 (same instruction shape; address references re-pointed by shapeclone.py)
 // body: MUDCRAB (unmapped/support/Function_8a9200.cpp)
@@ -6524,7 +6521,6 @@ void CombatBehaviorTreeNodeObjectBase::Update_WeightedRandomChildSelector(Combat
     CombatBehaviorFallbackSelector_Enter((char*)objBase);
 }
 
-extern "C" __declspec(thread) char* combat_tls6a0;  // the CombatBehaviorThread that runs on this thread
 // sub_1408b2820  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorDiveBomb>::Update  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 46 of 46 other sourced functions in this slot have the name)
 // sub_1408b2820: resolves a[0x120]-indexed object, dispatches on its type tag (0x14) via TLS slot.
 // body: MUDCRAB (unmapped/support/Function_8b2820.cpp)
@@ -7187,7 +7183,6 @@ void CombatBehaviorTreeNodeObjectBase::SaveGame_CombatBehaviorReturnToCombatArea
     CombatObject_Save(stream, entries[1]);
 }
 
-extern "C" __declspec(thread) char* combat_tls6a0;  // the CombatBehaviorThread that runs on this thread
 
 // sub_1408c27a0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorExitWater>::Update  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 46 of 46 other sourced functions in this slot have the name)
 // body: MUDCRAB (unmapped/support/Function_8c27a0.cpp)
@@ -7762,7 +7757,6 @@ void CombatBehaviorTreeNodeObjectBase::SaveGame_CombatBehaviorSearchLocation(Com
     BSPathingLocation_Write(&subObj->unk28, tmp.v);
 }
 
-extern "C" __declspec(thread) char* combat_tls6a0;  // the CombatBehaviorThread that runs on this thread
 // sub_1408d08c0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchCenter>::Update  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 46 of 46 other sourced functions in this slot have the name)
 // body: MUDCRAB (unmapped/support/Function_8d08c0.cpp)
 void CombatBehaviorTreeNodeObjectBase::Update_CombatBehaviorSearchCenter(CombatBehaviorThread* apThread /* name src: FO4_PDB */) {

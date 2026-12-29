@@ -2042,7 +2042,6 @@ NativeFunction0* NativeFunction0::DeletingDtor_SpellItem_ToBool(unsigned int fla
     return this;
 }
 
-// sub_140a33ac0  name: BSScript::NativeFunction0<SpellItem,void>::MarshallAndDispatch  // src: GUESS (confidence: high) (by vtable slot: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 namespace {
 // a copy of a script value (the dispatcher's "no value" result), released when it goes out of scope
 struct ScriptVariableCopy {
@@ -2061,6 +2060,7 @@ struct ScriptVariableCopy {
 };
 }
 
+// sub_140a33ac0  name: BSScript::NativeFunction0<SpellItem,void>::MarshallAndDispatch  // src: GUESS (confidence: high) (by vtable slot: slot 0x16 of BSScript::NF_util::NativeFunctionBase; 184 of 184 other sourced functions in this slot have the name)
 // sub_140a33ac0: dispatch via this->+0x50 on lookup success, then copy a Variant temp into a5 with RAII cleanup.
 // body: MUDCRAB (bsscript/NativeFunction0_a33ac0.cpp)
 bool NativeFunction0::InvokeHandler(int* key /* src: GUESS (low) */, void* arg /* src: GUESS (low) */, unsigned int index /* src: GUESS (low) */, unsigned long long* dst /* src: GUESS (medium) */, unsigned long long* ctx__p /* src: GUESS (medium) */) {
@@ -2907,7 +2907,6 @@ NativeFunction0* NativeFunction0::DeletingDtor_TESObjectLIGH(unsigned int flags 
     return this;
 }
 
-// sub_140a53b30  name: BSScript::NativeFunction0<TESObjectREFR,int>::NativeFunction0<TESObjectREFR,int>  // src: FO4_PDB (BSScript::NativeFunction0<TESObjectREFR,int>::NativeFunction0<TESObjectREFR,int>, vtref sim 0.84)
 namespace {
 // keeps the thread's allocation tag over a scope
 struct AllocTagKeep {
@@ -2941,6 +2940,7 @@ struct NativeFunction0Ctor_140a53b30 : NativeFunctionBuild {
     NativeFunction0Ctor_140a53b30(const char* name, const char* cls, void* a_stub);
 };
 
+// sub_140a53b30  name: BSScript::NativeFunction0<TESObjectREFR,int>::NativeFunction0<TESObjectREFR,int>  // src: FO4_PDB (BSScript::NativeFunction0<TESObjectREFR,int>::NativeFunction0<TESObjectREFR,int>, vtref sim 0.84)
 // Ctor: base init via sub_1414aa0f0, vtable set, stores a4 at +0x50 and tag 3 at +0x28, TLS slot +0x768 round-trip.
 // body: MUDCRAB (unmapped/support/Function_a53b30.cpp)
 NativeFunction0Ctor_140a53b30::NativeFunction0Ctor_140a53b30(const char* name /* src: GUESS (medium) */, const char* cls /* src: GUESS (medium) */, void* a_stub) : NativeFunctionBuild(name, cls), stub(a_stub) {
