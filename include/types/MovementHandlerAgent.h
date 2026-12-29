@@ -53,7 +53,7 @@ struct MovementHandlerAgent {
     void* __vftable_IMovementHandlerAgent_;   // 18
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD MovementHandlerAgent* Construct();           // sub_141223f10
+    __declspec(noinline) MovementHandlerAgent* Construct();           // sub_141223f10
     SKD_METHOD void Destruct();                         // sub_141223f50
     SKD_METHOD void* GetPipelineStageInterface(const uint64_t* typeTag /* src: GUESS (medium) */); // sub_141223fb0
     SKD_METHOD MovementHandlerAgent* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_141224140

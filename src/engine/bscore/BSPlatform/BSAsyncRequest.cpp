@@ -720,22 +720,42 @@ BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_UInt64(int flags 
     return this;  // src: GUESS (low)
 }
 
+namespace {
+// the callback of the request: a small function object, inside this storage or on the heap
+struct CallbackImpl {
+    virtual void Slot0();
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void DeleteThis(bool onHeap) noexcept;
+};
+struct CallbackStorage {
+    unsigned char storage[0x38];  // 00
+    CallbackImpl* impl;           // 38
+    ~CallbackStorage() {
+        if (impl) {
+            impl->DeleteThis((void*)impl != (void*)storage);
+            impl = nullptr;
+        }
+    }
+};
+struct RequestBase {
+    unsigned char unk00[0x48];
+    ~RequestBase() { ((BSPlatform__BSAsyncRequestBase*)this)->Destruct_1412b2090(); }
+};
+struct ResultRequest : RequestBase {
+    CallbackStorage callback;  // 48
+};
+}
 // sub_141337ce0  name: BSPlatform::BSAsyncRequest<std::function<void __cdecl(BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSUserContent const &)> >::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of BSPlatform::BSAsyncRequestBase; 2 of 2 other sourced functions in this slot have the name)
 // Releases the held object at this+0x80 (virtual slot 0x20), runs base cleanup, and conditionally frees this with size 0x88.
+// body: MUDCRAB (unmapped/support/Function_1337ce0.cpp)
 BSAsyncRequest* BSAsyncRequest::DeletingDtor_BNetResult_UInt64_BSUserContent(unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(141337ce0);
-    Struct_141337ce0_heldSlot* heldSlot = (Struct_141337ce0_heldSlot*)((Struct_141282840_this*)this)->unk48;  // src: GUESS (medium) address of the slot that owns the held object
-    char* held = (char*)this->callbackImpl;  // src: GUESS (medium) object released via vtbl slot 0x20
-    char freeFlag = flags;  // src: GUESS (low) bit 0 requests freeing this
-    if (held) {
-        // Slot 0x20 releases the held object; the flag tells it whether it is the inline slot.
-        (*(void (**)(void*, bool))(*(char**)held + 0x20))(held, held != (char*)heldSlot);
-        heldSlot->unk38 = 0;
-    }
-    ((BSPlatform__BSAsyncRequestBase*)this)->Destruct_1412b2090();  // src: GUESS (low) base class cleanup (BSAsyncRequestBase dtor)
-    if (freeFlag & 1)
-        operator_delete_sized(this, 0x88);  // scalar deleting: free sizeof(this)
-    return this;  // src: GUESS (low)
+    ((ResultRequest*)this)->~ResultRequest();
+    if (flags & 1)
+        operator_delete_sized(this, 0x88);
+    return this;
 }
 
 // sub_141338ea0  name: BSPlatform::ReleaseOwnedHandler  // src: GUESS (confidence: low) (calls base cleanup on +8, then releases handler at +0x80 via vfunc+0x20 with a self-embedded flag, c)

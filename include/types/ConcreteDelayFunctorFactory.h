@@ -52,31 +52,31 @@ struct ConcreteDelayFunctorFactory {
     SKD_METHOD long long Create_DamageObjectFunctor(long long* outRef /* src: GUESS (medium) */); // sub_140a501c0
     SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_DamageObjectFunctor(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140a502a0
     SKD_METHOD __int64 Create_EnableFunctor(void** slot /* src: GUESS (medium) */); // sub_140a50390
-    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_EnableFunctor(unsigned int flags /* src: GUESS (medium) */); // sub_140a50480
+    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_EnableFunctor(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140a50480
     SKD_METHOD __int64 Create_DisableFunctor(__int64* slot /* src: GUESS (high) */); // sub_140a50570
-    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_DisableFunctor(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140a50660
+    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_DisableFunctor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept; // sub_140a50660
     SKD_METHOD long long Create_DeleteFunctor(void** slot /* src: GUESS (medium) */); // sub_140a50740
-    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_DeleteFunctor(unsigned int flags /* src: GUESS (medium) */); // sub_140a50820
+    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_DeleteFunctor(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140a50820
     SKD_METHOD void Create_NonLatentDeleteFunctor(void** slot /* src: GUESS (medium) */); // sub_140a50900
-    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_NonLatentDeleteFunctor(unsigned int flags /* src: GUESS (medium) (bit 0 selects the deleting path) */); // sub_140a509e0
+    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_NonLatentDeleteFunctor(unsigned int flags /* src: GUESS (medium) (bit 0 selects the deleting path) */) noexcept; // sub_140a509e0
     SKD_METHOD long long Create_SetPositionFunctor(void** slot /* src: GUESS (medium) */); // sub_140a50ac0
-    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_SetPositionFunctor(unsigned int flags /* src: GUESS (medium) */); // sub_140a50bb0
+    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_SetPositionFunctor(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140a50bb0
     SKD_METHOD long long Create_SetAngleFunctor(void** functorSlot /* src: GUESS (medium) */); // sub_140a50c90
-    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_SetAngleFunctor(unsigned int flags /* src: GUESS (medium) */); // sub_140a50d80
+    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_SetAngleFunctor(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140a50d80
     SKD_METHOD __int64 Create_DropObjectFunctor(__int64* slot /* src: GUESS (medium) */); // sub_140a50e60
-    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_DropObjectFunctor(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140a50f40
+    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_DropObjectFunctor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept; // sub_140a50f40
     SKD_METHOD unsigned long long Create_ForceAddRemoveRagdollFunctor(char** slot /* src: GUESS (medium) */); // sub_140a51020
-    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_ForceAddRemoveRagdollFunctor(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140a51110
+    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_ForceAddRemoveRagdollFunctor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept; // sub_140a51110
     SKD_METHOD long long Create_ApplyHavokImpulseFunctor(char** outHandle /* src: GUESS (medium) */); // sub_140a511f0
-    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_ApplyHavokImpulseFunctor(unsigned int freeFlag /* src: GUESS (medium) */); // sub_140a512e0
+    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_ApplyHavokImpulseFunctor(unsigned int freeFlag /* src: GUESS (medium) */) noexcept; // sub_140a512e0
     SKD_METHOD __int64 Create_ResetFunctor(__int64* slot /* src: GUESS (medium) */); // sub_140a513c0
-    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_ResetFunctor(unsigned int flags /* src: GUESS (low) */); // sub_140a514a0
+    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_ResetFunctor(unsigned int flags /* src: GUESS (low) */) noexcept; // sub_140a514a0
     SKD_METHOD long long Create_TetherFunctor(long long* slot /* src: GUESS (medium) */); // sub_140a51690
-    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_TetherFunctor(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_140a51770
+    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_TetherFunctor(unsigned int deleteFlags /* src: GUESS (medium) */) noexcept; // sub_140a51770
     SKD_METHOD long long Create_SetMotionTypeFunctor(long long* slot /* src: GUESS (medium) */); // sub_140a519b0
-    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_SetMotionTypeFunctor(unsigned int flags /* src: GUESS (high) */); // sub_140a51aa0
+    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_SetMotionTypeFunctor(unsigned int flags /* src: GUESS (high) */) noexcept; // sub_140a51aa0
     SKD_METHOD long long Create_SetScaleFunctor(void** slot /* src: GUESS (medium) */); // sub_140a51c50
-    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_SetScaleFunctor(unsigned int flags /* src: GUESS (medium) */); // sub_140a51d40
+    SKD_METHOD ConcreteDelayFunctorFactory* DeletingDtor_SetScaleFunctor(unsigned int flags /* src: GUESS (medium) */) noexcept; // sub_140a51d40
     SKD_METHOD long long Create_SendPlayerToJailFunctor(char** slot /* src: GUESS (high) */); // sub_140a35f40
     SKD_METHOD void Construct_140a54a00();              // sub_140a54a00
     SKD_METHOD void Construct_140a54c40();              // sub_140a54c40

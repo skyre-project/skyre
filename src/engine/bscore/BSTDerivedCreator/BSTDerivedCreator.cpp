@@ -11205,25 +11205,31 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementHandlerAgentDirection
     return this;  // src: GUESS (low)
 }
 
+namespace {
+// the movement handler objects that the factory makes: MovementHandlerAgent's constructor first, on the game heap
+struct MovementHandlerObjectBase : GameHeapObject {
+    void* vtbl;                     // 00
+    unsigned char unk08[0x10];      // 08
+    void* interfaceVtbl;            // 18
+    __forceinline MovementHandlerObjectBase() { ((MovementHandlerAgent*)this)->Construct(); }
+    static __forceinline void operator delete(void* block) { MemoryManager_Instance_cbuffer.Deallocate(block, false); }
+};
+}
+namespace {
+struct MovementHandlerAgentStrafingObject : MovementHandlerObjectBase {
+    __forceinline MovementHandlerAgentStrafingObject() {
+        vtbl = MovementHandlerAgentStrafing_vftable;
+        interfaceVtbl = MovementHandlerAgentStrafing_vftable_IMovementHandlerAgent;
+    }
+};
+}
+
 // sub_14122c910  name: BSTDerivedCreator<MovementHandlerAgentStrafing,MovementAgent>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<MovementAgent>; the name our header has for it from CommonLib; LE: Create)
 // Lazy-inits the MM singleton, allocates 0x20 bytes, constructs a MovementHandlerAgentStrafing and sets its two vtable slots.
+// body: MUDCRAB (leaves/EhCreateDerived3.cpp)
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementHandlerAgentStrafing() {
     SKD_FN(14122c910);
-    try {
-        // Run the singleton init only until the once-flag reaches 2.
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        void** handler = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
-        if (!handler)
-            return nullptr;
-        // Base constructor (MovementHandlerAgent::MovementHandlerAgent).
-        ((MovementHandlerAgent*)handler)->Construct();  // src: GUESS (low)
-        handler[0] = MovementHandlerAgentStrafing_vftable;  // vtable slot 0
-        ((Struct_14122c910_handler*)handler)->unk18 = MovementHandlerAgentStrafing_vftable_IMovementHandlerAgent;  // vtable slot 3
-        return (MovementAgent*)(handler);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (MovementAgent*)new MovementHandlerAgentStrafingObject();
 }
 
 // sub_14122c9b0  name: BSTDerivedCreator<MovementHandlerAgentStrafing,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementHandlerAgentStrafing,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
@@ -11375,25 +11381,33 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementTweenerArbiter(unsign
     return this;  // src: GUESS (low)
 }
 
+namespace {
+// the movement objects that the factory makes: MovementAgent's constructor first, on the game heap
+struct MovementObjectBase : GameHeapObject {
+    void* vtbl;                     // 00
+    unsigned char unk08[0x10];      // 08
+    void* interfaceVtbl;            // 18
+    __forceinline MovementObjectBase() { ((MovementAgent*)this)->Construct(); }
+    static __forceinline void operator delete(void* block) { MemoryManager_Instance_cbuffer.Deallocate(block, false); }
+};
+}
+namespace {
+struct MovementStateTweenerObject : MovementObjectBase {
+    unsigned long long unk20;       // 20
+    __forceinline MovementStateTweenerObject() {
+        vtbl = MovementStateTweener_vftable;
+        interfaceVtbl = MovementStateTweener_vftable_IMovementState;
+        unk20 = 0;
+    }
+};
+}
+
 // sub_141233020  name: BSTDerivedCreator<MovementStateTweener,MovementAgent>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<MovementAgent>; the name our header has for it from CommonLib; LE: Create)
 // MovementStateTweener factory: lazy-init MM, allocate 0x28 bytes, run base ctor, set vtables, return object or null.
+// body: MUDCRAB (leaves/EhCreateDerived3.cpp)
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementStateTweener() {
     SKD_FN(141233020);
-    try {
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        MovementAgent* allocation = (MovementAgent*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)
-        void** tweener = (void**)allocation;  // src: GUESS (medium)
-        if (!allocation)
-            return nullptr;  // allocation failed
-        allocation->MovementAgent::Construct();
-        tweener[0] = MovementStateTweener_vftable;  // primary vtable
-        ((Struct_141233020_tweener*)tweener)->unk18 = MovementStateTweener_vftable_IMovementState;  // secondary vtable
-        ((Struct_141233020_tweener*)tweener)->unk20 = 0;
-        return (MovementAgent*)(tweener);  // src: GUESS (low)
-    } catch (...) {
-        throw;
-    }
+    return (MovementAgent*)new MovementStateTweenerObject();
 }
 
 // sub_1412330d0  name: BSTDerivedCreator<MovementStateTweener,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementStateTweener,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)
@@ -11408,20 +11422,23 @@ BSTDerivedCreator* BSTDerivedCreator::DeletingDtor_MovementStateTweener(unsigned
     return this;  // src: GUESS (low)
 }
 
+namespace {
+struct MovementStateFollowPathObject : MovementObjectBase {
+    unsigned long long unk20;       // 20
+    __forceinline MovementStateFollowPathObject() {
+        vtbl = MovementStateFollowPath_vftable;
+        interfaceVtbl = MovementStateFollowPath_vftable_IMovementState;
+        unk20 = 0;
+    }
+};
+}
+
 // sub_141233e70  name: BSTDerivedCreator<MovementStateFollowPath,MovementAgent>::CreateImpl  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x1 of IBSTCreator<MovementAgent>; the name our header has for it from CommonLib; LE: Create)
 // sub_141233e70: lazy MM init, allocate 0x28-byte MovementStateFollowPath, run base ctor, set vtables.
+// body: MUDCRAB (leaves/EhCreateDerived3.cpp)
 MovementAgent* BSTDerivedCreator::CreateImpl_MovementStateFollowPath() {
     SKD_FN(141233e70);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MovementStateFollowPath* followPath = (MovementStateFollowPath*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium) allocation for MovementStateFollowPath
-    if (!followPath)
-        return nullptr;
-    followPath->MovementAgent::Construct();  // base-class constructor (src: GUESS (low))
-    *(void**)followPath = MovementStateFollowPath_vftable;  // primary vtable
-    *(void**)(&static_cast<IMovementState&>(*followPath)) = MovementStateFollowPath_vftable_IMovementState;  // secondary vtable
-    followPath->registerInterface = nullptr;
-    return followPath;  // src: GUESS (low)
+    return (MovementAgent*)new MovementStateFollowPathObject();
 }
 
 // sub_141233f20  name: BSTDerivedCreator<MovementStateFollowPath,MovementAgent>::`scalar deleting destructor'  // src: FO4_PDB (BSTDerivedCreator<MovementStateFollowPath,MovementAgent>::`scalar deleting destructor', vtable sim 0.73)

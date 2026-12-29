@@ -232,7 +232,7 @@ struct CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
     SKD_METHOD void* SaveGame_CombatBehaviorFlee(CombatBehaviorThread* self /* src: GUESS (medium) */, BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_1408a8de0
     SKD_METHOD void SaveGame_CombatBehaviorFleeToCover(CombatBehaviorThread* self /* src: GUESS (medium) */, BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_1408a8e70
     SKD_METHOD void SaveGame_CombatBehaviorHide(CombatBehaviorThread* owner /* src: GUESS (medium) */, BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_1408a8ed0
-    SKD_METHOD long long Update_CombatBehaviorFlee(CombatBehaviorThread* self /* src: GUESS (medium) */); // sub_1408a90e0
+    SKD_METHOD void Update_CombatBehaviorFlee(CombatBehaviorThread* self /* src: GUESS (medium) */); // sub_1408a90e0
     SKD_METHOD void Update_CombatBehaviorFleeThroughDoor(CombatBehaviorThread* self /* src: GUESS (medium) */); // sub_1408a9170
     SKD_METHOD void Update_CombatBehaviorFleeToAlly(CombatBehaviorThread* self /* src: GUESS (medium) */); // sub_1408a9200
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorDynamicSelector(unsigned int flags /* src: GUESS (medium) */); // sub_1408af840
@@ -249,7 +249,7 @@ struct CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorTakeoff(unsigned int flags /* src: GUESS (medium) */); // sub_1408afb00
     SKD_METHOD void Abort(CombatBehaviorThread* self /* src: GUESS (low) */);                 // sub_1408afc70
     SKD_METHOD void Exit_CombatBehaviorDynamicSelector(CombatBehaviorThread* stack /* src: GUESS (medium) */); // sub_1408b07e0
-    SKD_METHOD long long Exit_CombatBehaviorDiveBomb(CombatBehaviorThread* slot /* src: GUESS (medium) */); // sub_1408b0850
+    SKD_METHOD void Exit_CombatBehaviorDiveBomb(CombatBehaviorThread* slot /* src: GUESS (medium) */); // sub_1408b0850
     SKD_METHOD void Exit_CombatBehaviorFlyingAttack(CombatBehaviorThread* array /* src: GUESS (medium) */); // sub_1408b08a0
     SKD_METHOD __int64 Exit_CombatBehaviorGroundAttack(CombatBehaviorThread* buffer /* src: GUESS (medium) */); // sub_1408b0930
     SKD_METHOD void Exit_CombatBehaviorHover(CombatBehaviorThread* self /* src: GUESS (medium) */); // sub_1408b09b0
@@ -263,14 +263,14 @@ struct CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
     SKD_METHOD void* GetType_CombatBehaviorTakeoff();   // sub_1408b1650
     SKD_METHOD long long LoadGame_CombatBehaviorDynamicSelector(CombatBehaviorThread* object /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408b18c0
     SKD_METHOD void LoadGame_WeightedRandomChildSelector(CombatBehaviorThread* buffer /* src: GUESS (medium) */, BGSLoadGameBuffer* src /* src: GUESS (medium) */); // sub_1408b1a10
-    SKD_METHOD unsigned long long LoadGame_CombatBehaviorDiveBomb(void** buffer /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408b1a90
+    SKD_METHOD void LoadGame_CombatBehaviorDiveBomb(void** buffer /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408b1a90
     SKD_METHOD void LoadGame_CombatBehaviorFlyingAttack(CombatBehaviorThread* self__p /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (high) */); // sub_1408b1b20
     SKD_METHOD void LoadGame_CombatBehaviorGroundAttack(CombatBehaviorThread* record /* src: GUESS (medium) */, BGSLoadGameBuffer* source /* src: GUESS (medium) */); // sub_1408b1c70
     SKD_METHOD void LoadGame_CombatBehaviorHover(CombatBehaviorThread* self__p, BGSLoadGameBuffer* stream); // sub_1408b1d50
     SKD_METHOD void LoadGame_CombatBehaviorLand(CombatBehaviorThread* self /* src: GUESS (medium) */, BGSLoadGameBuffer* target /* src: GUESS (low) */); // sub_1408b1e30
     SKD_METHOD void* LoadGame_CombatBehaviorLandNearby(CombatBehaviorThread* apThread /* name src: FO4_PDB */, BGSLoadGameBuffer* target /* src: GUESS (low) */); // sub_1408b1e90
     SKD_METHOD void LoadGame_CombatBehaviorOrbit(CombatBehaviorThread* owner /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408b1ef0
-    SKD_METHOD long long LoadGame_CombatBehaviorOrbitDistant(void** holder /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408b1f90
+    SKD_METHOD void LoadGame_CombatBehaviorOrbitDistant(void** holder /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408b1f90
     SKD_METHOD void LoadGame_CombatBehaviorPerchAttack(CombatBehaviorThread* slots /* src: GUESS (medium) */, BGSLoadGameBuffer* source /* src: GUESS (medium) */); // sub_1408b2020
     SKD_METHOD void** LoadGame_CombatBehaviorTakeoff(void** self /* src: GUESS (medium) */); // sub_1408b2100
     SKD_METHOD void SaveGame_WeightedRandomChildSelector(CombatBehaviorThread* holder /* src: GUESS (low) */, BGSSaveGameBuffer* out /* src: GUESS (medium) */); // sub_1408b2260
@@ -283,17 +283,17 @@ struct CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
     SKD_METHOD void SaveGame_CombatBehaviorPerchAttack(CombatBehaviorThread* record /* src: GUESS (medium) */, BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_1408b2500
     SKD_METHOD void Update_CombatBehaviorDynamicSelector(CombatBehaviorThread* owner /* src: GUESS (medium) */); // sub_1408b2690
     SKD_METHOD void Update_WeightedRandomChildSelector(CombatBehaviorThread* obj /* src: GUESS (medium) */); // sub_1408b27c0
-    SKD_METHOD unsigned long long Update_CombatBehaviorDiveBomb(CombatBehaviorThread* combatNode /* src: GUESS (medium) */); // sub_1408b2820
+    SKD_METHOD void Update_CombatBehaviorDiveBomb(CombatBehaviorThread* combatNode /* src: GUESS (medium) */); // sub_1408b2820
     SKD_METHOD void Update_CombatBehaviorOrbitDistant(CombatBehaviorThread* owner /* src: GUESS (medium) */); // sub_1408b2a40
     SKD_METHOD void Update_CombatBehaviorTakeoff();     // sub_1408b2aa0
-    SKD_METHOD unsigned int Validate_CombatBehaviorDynamicSelector(CombatBehaviorTreeNodeObjectBase* target /* src: GUESS (low) */); // sub_1408b2be0
-    SKD_METHOD unsigned int Validate_CombatBehaviorFallbackSelector(CombatBehaviorTreeNode* target /* src: GUESS (medium) */); // sub_1408b2c20
+    SKD_METHOD bool Validate_CombatBehaviorDynamicSelector(CombatBehaviorTreeNodeObjectBase* target /* src: GUESS (low) */); // sub_1408b2be0
+    SKD_METHOD bool Validate_CombatBehaviorFallbackSelector(CombatBehaviorTreeNode* target /* src: GUESS (medium) */); // sub_1408b2c20
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorAttackLow(unsigned int flags /* src: GUESS (medium) */); // sub_1408b3950
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorPursueTarget(unsigned int flag); // sub_1408b3990
-    SKD_METHOD __int64 Exit_CombatBehaviorPursueTarget(CombatBehaviorThread* array /* src: GUESS (medium) */); // sub_1408b3ba0
+    SKD_METHOD void Exit_CombatBehaviorPursueTarget(CombatBehaviorThread* array /* src: GUESS (medium) */); // sub_1408b3ba0
     SKD_METHOD void* GetType_CombatBehaviorPursueTarget(); // sub_1408b3c80
     SKD_METHOD void** LoadGame_CombatBehaviorAttackLow(CombatBehaviorThread* self /* src: GUESS (medium) */); // sub_1408b3df0
-    SKD_METHOD long long LoadGame_CombatBehaviorPursueTarget(CombatBehaviorThread* self /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408b3e10
+    SKD_METHOD void LoadGame_CombatBehaviorPursueTarget(CombatBehaviorThread* self /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408b3e10
     SKD_METHOD void Update_CombatBehaviorPursueTarget(CombatBehaviorThread* owner /* src: GUESS (low) */); // sub_1408b3ef0
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorCastConcentrationSpell(unsigned int flags /* src: GUESS (low) */); // sub_1408b69b0
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorCastImmediateSpell(unsigned int flag /* src: GUESS (medium) */); // sub_1408b69f0
@@ -316,13 +316,13 @@ struct CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorCheckUnreachableTarget(unsigned int flags /* src: GUESS (medium) */); // sub_1408c1aa0
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorExitWater(unsigned int flags /* src: GUESS (medium) */); // sub_1408c1ae0
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorReturnToCombatArea(unsigned int flags); // sub_1408c1b20
-    SKD_METHOD __int64 Exit_CombatBehaviorCheckUnreachableTarget(CombatBehaviorThread* arr /* src: GUESS (medium) */); // sub_1408c1cb0
-    SKD_METHOD __int64 Exit_CombatBehaviorExitWater(CombatBehaviorThread* entryArray /* src: GUESS (medium) */); // sub_1408c1d00
+    SKD_METHOD void Exit_CombatBehaviorCheckUnreachableTarget(CombatBehaviorThread* arr /* src: GUESS (medium) */); // sub_1408c1cb0
+    SKD_METHOD void Exit_CombatBehaviorExitWater(CombatBehaviorThread* entryArray /* src: GUESS (medium) */); // sub_1408c1d00
     SKD_METHOD long long Exit_CombatBehaviorReturnToCombatArea(CombatBehaviorThread* container /* src: GUESS (medium) */); // sub_1408c1d50
     SKD_METHOD void* GetType_CombatBehaviorCheckUnreachableTarget(); // sub_1408c2350
     SKD_METHOD void* GetType_CombatBehaviorReturnToCombatArea(); // sub_1408c2470
     SKD_METHOD long long LoadGame_CombatBehaviorCheckUnreachableTarget(void** owner /* src: GUESS (medium) */, BGSLoadGameBuffer* source /* src: GUESS (medium) */); // sub_1408c2500
-    SKD_METHOD long long LoadGame_CombatBehaviorExitWater(CombatBehaviorThread* self /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408c25a0
+    SKD_METHOD void LoadGame_CombatBehaviorExitWater(CombatBehaviorThread* self /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408c25a0
     SKD_METHOD long long LoadGame_CombatBehaviorReturnToCombatArea(CombatBehaviorThread* owner /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408c2630
     SKD_METHOD void* SaveGame_CombatBehaviorCheckUnreachableTarget(CombatBehaviorThread* ctx /* src: GUESS (medium) */, BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_1408c26f0
     SKD_METHOD void SaveGame_CombatBehaviorReturnToCombatArea(CombatBehaviorThread* self /* src: GUESS (medium) */, BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_1408c2750
@@ -330,11 +330,11 @@ struct CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
     SKD_METHOD void Update_CombatBehaviorReturnToCombatArea(CombatBehaviorThread* ctx /* src: GUESS (low) */); // sub_1408c2830
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorMaintainOptimalRange(unsigned int freeMemory /* src: GUESS (high) (bit 0 gates the sized free) */); // sub_1408c5b10
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorStrafe(unsigned int flags); // sub_1408c5b50
-    SKD_METHOD long long Exit_CombatBehaviorMaintainOptimalRange(CombatBehaviorThread* str /* src: GUESS (medium) */); // sub_1408c5ee0
+    SKD_METHOD void Exit_CombatBehaviorMaintainOptimalRange(CombatBehaviorThread* str /* src: GUESS (medium) */); // sub_1408c5ee0
     SKD_METHOD void Exit_CombatBehaviorStrafe(CombatBehaviorThread* array /* src: GUESS (medium) */); // sub_1408c5f30
     SKD_METHOD void* GetType_CombatBehaviorMaintainOptimalRange(); // sub_1408c6010
     SKD_METHOD void* LoadGame_CombatBehaviorMaintainOptimalRange(CombatBehaviorThread* self /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408c62b0
-    SKD_METHOD long long LoadGame_CombatBehaviorStrafe(void** obj /* src: GUESS (medium) */, BGSLoadGameBuffer* src /* src: GUESS (medium) */); // sub_1408c6350
+    SKD_METHOD void LoadGame_CombatBehaviorStrafe(void** obj /* src: GUESS (medium) */, BGSLoadGameBuffer* src /* src: GUESS (medium) */); // sub_1408c6350
     SKD_METHOD void SaveGame_CombatBehaviorMaintainOptimalRange(CombatBehaviorThread* owner /* src: GUESS (low) */, BGSSaveGameBuffer* stream /* src: GUESS (medium) */); // sub_1408c6400
     SKD_METHOD void Update_CombatBehaviorStrafe(CombatBehaviorThread* obj /* src: GUESS (medium) */); // sub_1408c6470
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorForceFail(unsigned int flag); // sub_1408ceca0
@@ -343,11 +343,11 @@ struct CombatBehaviorTreeNodeObjectBase : public CombatBehaviorTreeNode {
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorSearchInvestigateDoor(unsigned int flags); // sub_1408ced60
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorSearchLocation(unsigned int flags /* src: GUESS (medium) */); // sub_1408ceda0
     SKD_METHOD CombatBehaviorTreeNodeObjectBase* DeletingDtor_CombatBehaviorSearchWander(unsigned int flags /* src: GUESS (high) */); // sub_1408cede0
-    SKD_METHOD __int64 Exit_CombatBehaviorSearch(CombatBehaviorThread* container /* src: GUESS (medium) */); // sub_1408cf440
-    SKD_METHOD long long Exit_CombatBehaviorSearchCenter(CombatBehaviorThread* handleStack /* src: GUESS (medium) */); // sub_1408cf490
+    SKD_METHOD void Exit_CombatBehaviorSearch(CombatBehaviorThread* container /* src: GUESS (medium) */); // sub_1408cf440
+    SKD_METHOD void Exit_CombatBehaviorSearchCenter(CombatBehaviorThread* handleStack /* src: GUESS (medium) */); // sub_1408cf490
     SKD_METHOD void TurnAround(CombatBehaviorThread* stack /* src: GUESS (medium) (script stack frame, base at +0 and top index at +0xC) */); // sub_1408cf4e0
     SKD_METHOD __int64 Exit_CombatBehaviorSearchLocation(CombatBehaviorThread* buffer /* src: GUESS (medium) */); // sub_1408cf660
-    SKD_METHOD __int64 Exit_CombatBehaviorSearchWander(CombatBehaviorThread* container /* src: GUESS (medium) */); // sub_1408cf6c0
+    SKD_METHOD void Exit_CombatBehaviorSearchWander(CombatBehaviorThread* container /* src: GUESS (medium) */); // sub_1408cf6c0
     SKD_METHOD void** LoadGame_CombatBehaviorForceFail(void** items /* src: GUESS (low) */); // sub_1408d0200
     SKD_METHOD void* LoadGame_CombatBehaviorSearch(CombatBehaviorThread* self__p /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408d0220
     SKD_METHOD __int64 LoadGame_CombatBehaviorSearchCenter(void** slotRef /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */); // sub_1408d0300

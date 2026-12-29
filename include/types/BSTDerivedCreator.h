@@ -739,7 +739,7 @@ struct BSTDerivedCreator : public IBSTCreator {
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementHandlerAgentAnglePassThrough(unsigned int flags /* src: GUESS (high) */); // sub_14122c0d0
     SKD_METHOD void** CreateImpl_MovementHandlerAgentDirectionPassThrough(); // sub_14122c3a0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementHandlerAgentDirectionPassThrough(unsigned int flags /* src: GUESS (medium) */); // sub_14122c440
-    SKD_METHOD MovementAgent* CreateImpl_MovementHandlerAgentStrafing(); // sub_14122c910
+    __declspec(noinline) MovementAgent* CreateImpl_MovementHandlerAgentStrafing(); // sub_14122c910
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementHandlerAgentStrafing(unsigned int flags /* src: GUESS (medium) */); // sub_14122c9b0
     SKD_METHOD void** CreateImpl_MovementHandlerAgentLargeDeltaIdle(); // sub_14122cd20
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementHandlerAgentLargeDeltaIdle(unsigned int freeFlag /* src: GUESS (medium) */); // sub_14122cdd0
@@ -749,9 +749,9 @@ struct BSTDerivedCreator : public IBSTCreator {
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementPathManagerAgentAvoidBox(unsigned int flags /* src: GUESS (low) */); // sub_14122f2b0
     SKD_METHOD MovementArbiter* CreateImpl_MovementTweenerArbiter(); // sub_1412306f0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementTweenerArbiter(unsigned int deleteFlags /* src: GUESS (medium) */); // sub_1412308d0
-    SKD_METHOD MovementAgent* CreateImpl_MovementStateTweener(); // sub_141233020
+    __declspec(noinline) MovementAgent* CreateImpl_MovementStateTweener(); // sub_141233020
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementStateTweener(unsigned int flags /* src: GUESS (medium) */); // sub_1412330d0
-    SKD_METHOD MovementAgent* CreateImpl_MovementStateFollowPath(); // sub_141233e70
+    __declspec(noinline) MovementAgent* CreateImpl_MovementStateFollowPath(); // sub_141233e70
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementStateFollowPath(unsigned int flags /* src: GUESS (medium) */); // sub_141233f20
     SKD_METHOD MovementMessage* CreateImpl_MovementMessageNewPath(); // sub_1412371b0
     SKD_METHOD BSTDerivedCreator* DeletingDtor_MovementMessageNewPath(unsigned int flags /* src: GUESS (medium) */); // sub_141237240
