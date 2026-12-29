@@ -5,6 +5,7 @@
 #include "types/Struct_140994c20.h"
 #include "types/PlayerCharacter.h"
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
@@ -27,19 +28,7 @@ struct Struct_140994c20_a1_el {
 };
 }
 
-namespace {
-// Struct_140994c20_elem: the part of an object this function uses; src: SHAPE (a view, passed to methods of MapMenuMarker, field names from there)
-struct Struct_140994c20_elem {
-    unsigned char _pad_0[0x8];
-    unsigned int ref;  // 08
-    unsigned char _pad_C[0xC];
-    unsigned int type;  // 18
-    unsigned char _pad_1C[0x14];
-    char unk30;  // 30
-    unsigned char _pad_31[0x3];
-};
-static_assert(sizeof(Struct_140994c20_elem) == 0x34, "Struct_140994c20_elem layout");
-}
+// MapMenuMarker in sub_140994c20: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140994c20_vftable: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -256,7 +245,7 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* a1) {
             unsigned int count = a1->markerCount;
             if (count != 0) {
                 do {
-                    Struct_140994c20_elem* elem = (Struct_140994c20_elem*)&((Struct_140994c20_a1_el*)(*(char**)a1))[(u64)i];
+                    clib::MapMenuMarker* elem = (clib::MapMenuMarker*)&((Struct_140994c20_a1_el*)(*(char**)a1))[(u64)i];
                     if (elem->type == 1 && IsMarkerOfActiveQuest((char*)elem, (char*)a1)) {
                         unsigned int key = elem->ref;
                         unsigned int bucket = (*(unsigned int(__fastcall**)(ScrapMap*, unsigned int))((Struct_140994c20_vftable*)map.vftable)->unk08)(&map, key);
@@ -285,7 +274,7 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* a1) {
             unsigned int j = 0;
             if (count != 0) {
                 do {
-                    Struct_140994c20_elem* elem = (Struct_140994c20_elem*)&((Struct_140994c20_a1_el*)(*(char**)a1))[(u64)j];
+                    clib::MapMenuMarker* elem = (clib::MapMenuMarker*)&((Struct_140994c20_a1_el*)(*(char**)a1))[(u64)j];
                     if (MapMenuMarker_GetFrame((char*)elem) == 0x3D) {
                         unsigned int key = elem->ref;
                         unsigned int bucket = (*(unsigned int(__fastcall**)(ScrapMap*, unsigned int))((Struct_140994c20_vftable*)map.vftable)->unk08)(&map, key);
@@ -345,7 +334,7 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* a1) {
                 unsigned int arrIdx = 2;
                 float negOne = kFloat_Neg1;
                 do {
-                    Struct_140994c20_elem* elem = (Struct_140994c20_elem*)&((Struct_140994c20_a1_el*)(*(char**)a1))[(u64)idx];
+                    clib::MapMenuMarker* elem = (clib::MapMenuMarker*)&((Struct_140994c20_a1_el*)(*(char**)a1))[(u64)idx];
                     unsigned int handle = elem->ref;
                     RefPtr ref;
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &ref.ptr);

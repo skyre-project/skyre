@@ -403,24 +403,8 @@ inline bool nearBorder(float v) {
 struct NavMeshObstacleManager;
 extern "C" void NavMeshObstacleManager_RemoveActivationListener(NavMeshObstacleManager* t, bhkRefObject* o);  // 1404cf210
 extern "C" void* DAT_1421a05a8;
-namespace {
-// Struct_1404d0e00_a1: a record only this function uses, as far as it is known; src: SHAPE (used as NavMeshObstacleManager by the code it comes from or goes to, field names from there)
-struct Struct_1404d0e00_a1 {
-    unsigned char _pad_0[0x10];
-    unsigned char formIDMap[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1404d0e00_a1) == 0x18, "Struct_1404d0e00_a1 layout");
-}
 struct TES;
-namespace {
-// Struct_1404d0e00_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404d0e00_arr {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1404d0e00_arr) == 0x18, "Struct_1404d0e00_arr layout");
-}
+// TESObjectCELL in sub_1404d0e00: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1404d0e00_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d0e00_item {
@@ -1099,7 +1083,7 @@ int NavMeshObstacleManager::RemoveColObjHelper(bhkRefObject* outPtr /* src: GUES
 // Iterates neighboring grid cells and processes cell reference attachments.
 void NavMeshObstacleManager::CheckTasks() {
     SKD_FN(1404d0e00);
-    Struct_1404d0e00_a1* manager = (Struct_1404d0e00_a1*)this;
+    NavMeshObstacleManager* manager = this;
     BSTHashMap_ForEach((char*)&manager->formIDMap, (int (*)(unsigned int, unsigned int*))Return1_d1530);
 
     int x_out;
@@ -1133,7 +1117,7 @@ void NavMeshObstacleManager::CheckTasks() {
             int x_shifted = x_ext << 16;
             do {
                 unsigned int key = x_shifted | (unsigned short)y_cur;
-                Struct_1404d0e00_arr* found = nullptr;
+                TESObjectCELL* found = nullptr;
                 {
                     ReadLockGuard guard(CellMapLock);
                     unsigned hash;
@@ -1146,7 +1130,7 @@ void NavMeshObstacleManager::CheckTasks() {
                             ScatterEntry* sentinel = (ScatterEntry*)map->cellMap.sentinel;
                             while (true) {
                                 if (entry->key == key) {
-                                    found = (Struct_1404d0e00_arr*)entry->val;
+                                    found = (TESObjectCELL*)entry->val;
                                     break;
                                 }
                                 entry = entry->next;
@@ -1157,11 +1141,11 @@ void NavMeshObstacleManager::CheckTasks() {
                     }
                 }
 
-                if (found && (((found->unk10 >> 3) & 1) != 0 || nav_tls5d8 != 0)) {
-                    Struct_1404d0e00_arr* arr = (Struct_1404d0e00_arr*)TESObjectCELL_GetNavMeshArray((char*)found);
+                if (found && (((found->formFlags >> 3) & 1) != 0 || nav_tls5d8 != 0)) {
+                    TESObjectCELL* arr = (TESObjectCELL*)TESObjectCELL_GetNavMeshArray((char*)found);
                     if (arr) {
                         unsigned int idx = 0;
-                        if (arr->unk10 > 0) {
+                        if (arr->formFlags > 0) {
                             do {
                                 Struct_1404d0e00_obj* obj;
                                 {
@@ -1188,7 +1172,7 @@ void NavMeshObstacleManager::CheckTasks() {
                                     ((PolymorphicObject*)obj)->DeletingDtor(1);
                                 }
                                 ++idx;
-                            } while (idx < arr->unk10);
+                            } while (idx < arr->formFlags);
                         }
                     }
                 }

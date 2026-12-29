@@ -10,8 +10,6 @@
 #include "global_names.h"  // global names
 
 struct ScrapHeap;
-namespace {
-}
 typedef unsigned long long u64;
 extern "C" void BSScrapHashMap_Clear_ae460(void* p) throw(...);  // 1414ae460
 extern "C" void ScrapHeap_Deallocate(ScrapHeap* heap, void* p) throw(...);  // 140cdfc60
@@ -154,13 +152,6 @@ struct Struct_1414ac200_block {
     unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1414ac200_block) == 0x10, "Struct_1414ac200_block layout");
-}
-namespace {
-// Struct_1414ac200_slot: a record only this function uses, as far as it is known; src: SHAPE (used as BSScript::Internal::ReadableTypeTable by the code it comes from or goes to, field names from there)
-struct Struct_1414ac200_slot {
-    void* saveTypeInfo;  // 00
-};
-static_assert(sizeof(Struct_1414ac200_slot) == 0x8, "Struct_1414ac200_slot layout");
 }
 
 // A heap block whose destructor clears the embedded part and whose delete gives the block back to the heap named in front of it.
@@ -326,7 +317,7 @@ unsigned char BSScript__Internal__ReadableTypeTable::BuildTypeIndexArrayRecursiv
 // sub_1414ac200: if *a1 is non-null, release its block via sub_1414ae460/sub_140cdfc60, then null *a1.
 void BSScript__Internal__ReadableTypeTable::Clear() {
     SKD_FN(1414ac200);
-    Struct_1414ac200_slot* slot /* src: GUESS (medium) */ = (Struct_1414ac200_slot*)this;
+    BSScript__Internal__ReadableTypeTable* slot /* src: GUESS (medium) */ = this;
     try {
         Struct_1414ac200_block* block = (Struct_1414ac200_block*)slot->saveTypeInfo;  // src: GUESS (medium)
         if (block) {

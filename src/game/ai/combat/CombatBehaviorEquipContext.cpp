@@ -16,14 +16,7 @@
 #include "global_names.h"  // global names
 struct CombatInventory;
 struct CombatInventoryItem;
-namespace {
-// Struct_14088ccf0_ctx: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of CombatInventory, field names from there)
-struct Struct_14088ccf0_ctx {
-    unsigned char _pad_0[0x148];
-    unsigned char currentEquipment[0x8];  // 148  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14088ccf0_ctx) == 0x150, "Struct_14088ccf0_ctx layout");
-}
+// CombatInventory in sub_14088ccf0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 namespace {
 struct Struct_14088ccf0_manager;
 struct Struct_14088ccf0_node;
@@ -61,8 +54,6 @@ struct Struct_14088ccf0_tree {
 };
 static_assert(sizeof(Struct_14088ccf0_tree) == 0x28, "Struct_14088ccf0_tree layout");
 }
-namespace {
-}
 extern "C" unsigned int DAT_14369a278;
 extern "C" CombatInventoryItem* CombatEquipment_GetItem(void* p, unsigned int bit);  // 140823510
 extern "C" bool CombatInventory_CanEquip(CombatInventory* p, int shift, CombatInventoryItem* obj);  // 140824480
@@ -81,8 +72,6 @@ struct Struct_14088cde0_unk_tls6a0 {
     char* unk158;  // 158
 };
 static_assert(sizeof(Struct_14088cde0_unk_tls6a0) == 0x160, "Struct_14088cde0_unk_tls6a0 layout");
-}
-namespace {
 }
 extern "C" __declspec(thread) char* unk_tls6a0;
 namespace {
@@ -155,16 +144,6 @@ struct Struct_14088ce80_entries {
 };
 static_assert(sizeof(Struct_14088ce80_entries) == 0x18, "Struct_14088ce80_entries layout");
 }
-namespace {
-// Struct_14088ce80_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of CombatBehaviorEquipContext at the same offsets
-struct Struct_14088ce80_node {
-    unsigned int slot;  // 00
-    unsigned char _pad_4[0x4];
-    void* item;  // 08
-};
-static_assert(sizeof(Struct_14088ce80_node) == 0x10, "Struct_14088ce80_node layout");
-}
 
 // sub_14088ccf0  name: CombatBehaviorEquipContext::CheckEquipmentChanged  // src: FO4_PDB (?CheckEquipmentChanged@CombatBehaviorEquipContext@@QEAA_NXZ, matched within its source file (tools: small pool), confidence: medium: score 11.3, gap 5.5)
 // sub_14088ccf0: TLS-resolved lookup; swaps a refcounted pointer at a1+8 and clears flag a1+0x10.
@@ -176,7 +155,7 @@ char CombatBehaviorEquipContext::CheckEquipmentChanged() {
     Struct_14088ccf0_manager* manager = tlsBlock->unk6A0;  // src: GUESS (low)
     Struct_14088ccf0_tree* tree = manager->unk158;  // src: GUESS (low)
     Struct_14088ccf0_node* node = tree->unk20;  // src: GUESS (low)
-    Struct_14088ccf0_ctx* ctx = (Struct_14088ccf0_ctx*)node->unk10;  // src: GUESS (low) passed to the helpers as p
+    CombatInventory* ctx = (CombatInventory*)node->unk10;  // src: GUESS (low) passed to the helpers as p
     CombatInventoryItem* found = CombatEquipment_GetItem(&ctx->currentEquipment, 1u << entry->slot);  // src: GUESS (medium) lookup result
     CombatInventoryItem* newRef = found;  // src: GUESS (medium) candidate to store
     if (((void*)found) == entry->item || !CombatInventory_CanEquip((CombatInventory*)ctx, entry->slot, found)) {
@@ -265,7 +244,7 @@ void CombatBehaviorEquipContext::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
 // Written 2026-11-12 from the retail binary (was a PHASE1 stub returning 0).
 int CombatBehaviorEquipContext::GetEquipmentType() {
     SKD_FN(14088ce80);
-    Struct_14088ce80_node* node /* src: GUESS (medium) (value node holding index and object) */ = (Struct_14088ce80_node*)this;
+    CombatBehaviorEquipContext* node /* src: GUESS (medium) (value node holding index and object) */ = this;
     char* obj = (char*)node->item;  // src: GUESS (medium) (node object, vfunc 0x50 target)
     if (!obj) return 0;
     unsigned idx = node->slot;  // src: GUESS (medium) (entry index at +0x0)

@@ -2,26 +2,17 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Clears a pooled array: releases elements, frees storage, resets header, optionally runs a TLS-based dtor path.
 #include "types/hkMemoryRouter.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140b1d3b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of hkArray at the same offsets
-struct Struct_140b1d3b0_a1 {
-    long long data;                    // 00
-    int size;                          // 08
-    int capacityAndFlags;                          // 0C
-};
-static_assert(sizeof(Struct_140b1d3b0_a1) == 0x10, "Struct_140b1d3b0_a1 layout");
-}
 
 extern "C" void hkStringPtr_dtor(void*);  // 140aa77d0
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" long long* sub_140b1d3b0(Struct_140b1d3b0_a1* self, char flags) {
+extern "C" long long* sub_140b1d3b0(clib::hkArray* self, char flags) {
     int remaining = self->size - 1;
     if (remaining >= 0) {
         char* cursor = (char*)&((unsigned long long*)self->data)[remaining];

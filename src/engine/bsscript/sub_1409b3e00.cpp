@@ -1,6 +1,7 @@
 // name: BSScript::Internal::StringPairMap::InsertOrUpdate  // src: GUESS (confidence: low) (spin-locked bucket hash lookup, refcounted MainItem and SubItem holding two strings, insert-or-repla)
 // sub_1409b3e00: inserts or updates a 2-string refcounted entry in a bucketed hash map under a spin lock
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stddef.h>
@@ -8,14 +9,7 @@
 #include <new>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_1409b3e00_map: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409b3e00_map {
-    unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1409b3e00_map) == 0xA8, "Struct_1409b3e00_map layout");
-}
+// SkyrimScript::FragmentSystem in sub_1409b3e00: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 // Opaque_1409b3e00_dummy: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409b3e00_dummy;
@@ -166,13 +160,13 @@ struct BucketEntry {
 
 }  // namespace
 
-extern "C" void sub_1409b3e00(Struct_1409b3e00_map* map /* src: GUESS (medium) */,
+extern "C" void sub_1409b3e00(clib::SkyrimScript__FragmentSystem* map /* src: GUESS (medium) */,
                               unsigned int index /* src: GUESS (low) */,
                               unsigned int key /* src: GUESS (high) */,
                               void* const* str1Src /* src: GUESS (medium) */,
                               void* const* str2Src /* src: GUESS (medium) */) {
     TagScope tag(0x18);
-    LockGuard lock((char*)&map->unkA0);
+    LockGuard lock((char*)&map->unk0A0);
 
     Guard90E0 lookup;  // src: GUESS (medium)
     SkyrimScript_FragmentSystem_GetOrCreateSceneFragments((char*)map, index, (void**)&lookup.p);

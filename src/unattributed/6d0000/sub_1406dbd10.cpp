@@ -4,6 +4,7 @@
 // (when the "iterating" byte at +0x50 is set) queue it on the pending-remove list (+0x30) if not already queued
 // (push via sub_1406dad00); then drop it from the pending-add list (+0x18).
 #include "types/Actor.h"
+#include "types/BSTEventSource.h"
 #include <windows.h>
 #include <intrin.h>
 
@@ -18,14 +19,6 @@ struct Struct_1406dbd10_self_2 {
 static_assert(sizeof(Struct_1406dbd10_self_2) == 0x50, "Struct_1406dbd10_self_2 layout");
 }
 
-namespace {
-// Struct_1406dbd10_self: the part of an object this function uses; src: SHAPE (a view, the class is BSTEventSource, field names from there)
-struct Struct_1406dbd10_self {
-    unsigned char _pad_0[0x50];
-    char notifying;  // 50
-};
-static_assert(sizeof(Struct_1406dbd10_self) == 0x51, "Struct_1406dbd10_self layout");
-}
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
 extern "C" void BSTArray_Push_dad00(void*, void*);  // 1406dad00
 extern "C" void BSTArrayBase_RemoveRange_dbb20(void*, unsigned, unsigned);  // 1406dbb20
@@ -76,7 +69,7 @@ __forceinline void EraseOne(Arr* c /* src: GUESS (high) */, unsigned idx /* src:
     --c->size;
 }
 }
-extern "C" void sub_1406dbd10(Struct_1406dbd10_self* self, Actor* p /* src: GUESS (medium) (listener to remove) */) {
+extern "C" void sub_1406dbd10(BSTEventSource* self, Actor* p /* src: GUESS (medium) (listener to remove) */) {
     if (!p) return;
     LockGuard g((char*)((Struct_1406dbd10_self_2*)self)->unk48);  // src: GUESS (medium) (scope guard for the lock)
     if (self->notifying) {

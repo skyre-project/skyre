@@ -132,13 +132,6 @@ struct Helper18 {
 
 }
 struct BGSLoadGameBuffer;
-namespace {
-// Struct_1408acd10_self_2: the part of an object this function uses; src: SHAPE (a view, used as CombatBehaviorFlyingAttack by the code it comes from or goes to, field names from there)
-struct Struct_1408acd10_self_2 {
-    void* path;  // 00
-};
-static_assert(sizeof(Struct_1408acd10_self_2) == 0x8, "Struct_1408acd10_self_2 layout");
-}
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 namespace {
@@ -381,9 +374,9 @@ void CombatBehaviorFlyingAttack::Enter() {
 // Reads three refcounted pointers from a stream into slots, then reads float block and 12 bytes.
 void CombatBehaviorFlyingAttack::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(1408acd10);
-    CombatBehaviorFlyingAttack* self = (CombatBehaviorFlyingAttack*)this;
+    CombatBehaviorFlyingAttack* self = this;
     // Three refcounted slots at +0x0, +0x8, +0x10, read in order from the stream.
-    AssignRef((RefObj_1408acd10**)&((Struct_1408acd10_self_2*)self)->path, (RefObj_1408acd10*)ReadTaggedObject_55090(apLoadGameBuffer));
+    AssignRef((RefObj_1408acd10**)&((CombatBehaviorFlyingAttack*)self)->path, (RefObj_1408acd10*)ReadTaggedObject_55090(apLoadGameBuffer));
     AssignRef((RefObj_1408acd10**)&self->targetSelector, (RefObj_1408acd10*)ReadTaggedObject_55090(apLoadGameBuffer));
     AssignRef((RefObj_1408acd10**)&self->disableActionController, (RefObj_1408acd10*)ReadTaggedObject_55090(apLoadGameBuffer));
     AITimer_LoadGame(&self->checkTargetTimerStartTime, apLoadGameBuffer);
@@ -397,7 +390,7 @@ void CombatBehaviorFlyingAttack::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /*
 // without a path it ends once the dragon's flight action is done.
 void CombatBehaviorFlyingAttack::Update() {
     SKD_FN(1408ac9f0);
-    CombatBehaviorFlyingAttack* self = (CombatBehaviorFlyingAttack*)this;
+    CombatBehaviorFlyingAttack* self = this;
     char* pathBase = (char*)self->path;
     if (pathBase) {
         CombatPath_Update(pathBase);

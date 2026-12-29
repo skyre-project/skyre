@@ -8,14 +8,8 @@
 #include "types/BSShader.h"
 #include "types/Struct_1414e7830.h"
 #include "types/BSLightingShaderProperty.h"
+#include "types/_nested.h"
 struct BSRenderPass;
-namespace {
-// Struct_1414e7830_headSlot: a record only this function uses, as far as it is known; src: SHAPE (used as BSShaderProperty::RenderPassArray by the code it comes from or goes to, field names from there)
-struct Struct_1414e7830_headSlot {
-    void* head;  // 00
-};
-static_assert(sizeof(Struct_1414e7830_headSlot) == 0x8, "Struct_1414e7830_headSlot layout");
-}
 extern "C" void BSRenderPass_SetNext(BSRenderPass* node /* src: GUESS (medium) */, BSRenderPass* flag /* src: GUESS (low) */);
 namespace {
 // Struct_1414e78e0_i: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -89,7 +83,7 @@ void BSShaderProperty__RenderPassArray::Clear() {
 // sub_1414e7830  name: BSShaderProperty::RenderPassArray::ClearAfter  // src: FO4_PDB (order: between 1414e7590 and 1414e7ec0; position, no other candidate close, 1 direct neighbour paired; FO4 size 105, here 122)
 unsigned long long BSShaderProperty__RenderPassArray::ClearAfter(BSRenderPass* node /* src: GUESS (high) */) {
     SKD_FN(1414e7830);
-    Struct_1414e7830_headSlot* headSlot /* src: GUESS (high) */ = (Struct_1414e7830_headSlot*)this;
+    clib::BSShaderProperty__RenderPassArray* headSlot /* src: GUESS (high) */ = (clib::BSShaderProperty__RenderPassArray*)this;
     unsigned long long ret = (unsigned long long)node;  // src: GUESS (medium)
     BSRenderPass* next;  // src: GUESS (high)
     BSRenderPass* nextNode;  // src: GUESS (high)

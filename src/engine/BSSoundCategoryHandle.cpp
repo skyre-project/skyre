@@ -5,18 +5,9 @@
 #include "types/BSAudioManager.h"
 #include "types/bsaudio.h"
 struct BSAudioManager;
-namespace {
-}
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();
 extern "C" void BSAudioManager_CategoryFade(BSAudioManager*, void*, unsigned short, int);
 extern "C" void BSAudioManager_ComposeMessage_cd150(BSAudioManager*, int, int, int, void*);
-namespace {
-// Struct_140cd4b00_objSlot: a record only this function uses, as far as it is known; src: SHAPE (used as BSSoundCategoryHandle by the code it comes from or goes to, field names from there)
-struct Struct_140cd4b00_objSlot {
-    void* category;  // 00
-};
-static_assert(sizeof(Struct_140cd4b00_objSlot) == 0x8, "Struct_140cd4b00_objSlot layout");
-}
 
 // sub_140cd48f0  name: BSSoundCategoryHandle::Pause  // src: FO4_PDB (?Pause@BSSoundCategoryHandle@@QEAAX_NG@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // sub_140cd48f0: if *a1 is set, call its vfunc+0x48 with true, then sub_140ccbd30(sub_140cca610(), *a1, a2, 5).
@@ -55,7 +46,7 @@ void BSSoundCategoryHandle::UnPause(unsigned short id /* src: GUESS (low) */) {
 // sub_140cd4b00: if *a1 is non-null, call vfunc+0x28, then sub_140ccd150(sub_140cca610(), 0x33, 0xE, (int)(vfunc+0x20()*1000.0f), obj).
 void BSSoundCategoryHandle::SetFrequency(float frequency) {
     SKD_FN(140cd4b00);
-    Struct_140cd4b00_objSlot* objSlot /* src: GUESS (medium) */ = (Struct_140cd4b00_objSlot*)this;
+    BSSoundCategoryHandle* objSlot /* src: GUESS (medium) */ = this;
     BSISoundCategory* obj = (BSISoundCategory*)objSlot->category;  // src: GUESS (medium)
     if (obj) {
         ((void (*)(void*, float))(*(BSISoundCategory_vtbl**)obj)->SetCategoryFrequency)(obj, frequency);

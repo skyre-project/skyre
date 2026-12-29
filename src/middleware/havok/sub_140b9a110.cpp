@@ -18,14 +18,7 @@ struct Struct_140b9a110_a3 {
 static_assert(sizeof(Struct_140b9a110_a3) == 0xC, "Struct_140b9a110_a3 layout");
 }
 
-namespace {
-// Struct_140b9a110_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b9a110_v7 {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140b9a110_v7) == 0xA, "Struct_140b9a110_v7 layout");
-}
+// hkpMouseSpringAction in sub_140b9a110: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140b9a110_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -67,8 +60,8 @@ extern "C" hkpAction* /* src: LE_MAP */ sub_140b9a110(hkpMouseSpringAction* self
         return nullptr;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
-    Struct_140b9a110_v7* memory = (Struct_140b9a110_v7*)mm->blockAlloc(0x90);
-    memory->unk08 = 0x90;
+    hkpMouseSpringAction* memory = (hkpMouseSpringAction*)mm->blockAlloc(0x90);
+    memory->memSizeAndFlags = 0x90;
     Struct_140b9a110_v8* mouseSpringAction = (Struct_140b9a110_v8*)hkpMouseSpringAction_ctor_999c0((char*)memory, *(void**)newEntities->unk00);
     (*(__m128*)&mouseSpringAction->unk40) = *(__m128*)(unsigned char(*)[0x10]) & self->positionInRbLocal;
     (*(__m128*)&mouseSpringAction->unk50) = *(__m128*)(unsigned char(*)[0x10]) & self->mousePositionInWorld;

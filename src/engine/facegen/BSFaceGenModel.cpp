@@ -69,14 +69,7 @@ struct Struct_1404351a0_unk18 {
 static_assert(sizeof(Struct_1404351a0_unk18) == 0x30, "Struct_1404351a0_unk18 layout");
 }
 
-namespace {
-// Struct_1404352c0_modelMeshData: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1404352c0_modelMeshData {
-    unsigned char _pad_0[0x18];
-    char* triHandle;  // 18  // src: FO4_PDB (confidence: medium) (BSFaceGenModelMeshData::hTri)
-};
-static_assert(sizeof(Struct_1404352c0_modelMeshData) == 0x20, "Struct_1404352c0_modelMeshData layout");
-}
+// BSFaceGenModelMeshData in sub_1404352c0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140435600_p: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -180,8 +173,6 @@ extern "C" char DAT_1417fffb8[];
 // Opaque_140435070_newPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140435070_newPtr;
 namespace {
-}
-namespace {
 struct TryLockGuard {
     volatile long* lock;
     bool acquired;
@@ -277,8 +268,8 @@ char BSFaceGenModel::CreateNewMesh(char** smartRef /* src: GUESS (medium) */) {
     BSShaderProperty* shaderProp = (BSShaderProperty*)((Struct_1404352c0_smartRef*)(*smartRef))->unk128;  // src: GUESS (medium)
     // material is the BSShaderMaterial* at 0x78 of BSShaderProperty
     if (shaderProp) shaderProp->SetMaterial(shaderProp->material, true);
-    if (((Struct_1404352c0_modelMeshData*)this->modelMeshData)->triHandle) {
-        Obj28* morphExtra = new Obj28(*smartRef, ((Struct_1404352c0_unk18*)(((Struct_1404352c0_modelMeshData*)this->modelMeshData)->triHandle))->unk28 + 0x10);  // src: GUESS (medium)
+    if (((BSFaceGenModelMeshData*)this->modelMeshData)->tri) {
+        Obj28* morphExtra = new Obj28(*smartRef, ((Struct_1404352c0_unk18*)(((BSFaceGenModelMeshData*)this->modelMeshData)->tri))->unk28 + 0x10);  // src: GUESS (medium)
         if (morphExtra) NiObjectNET_AddExtraData_ead40(*smartRef, morphExtra);
     }
     Obj60* handler = new Obj60((char*)this);  // src: GUESS (medium)

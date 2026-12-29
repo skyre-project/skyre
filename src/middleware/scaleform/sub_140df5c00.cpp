@@ -2,6 +2,7 @@
 // sub_140df5c00: GFx SWF/GFX header reader (GFxLoader).
 #include "types/GFxParseControl.h"
 #include "types/Struct_140d271d0.h"
+#include "types/GFxLog.h"
 #include "global_names.h"
 
 namespace {
@@ -12,14 +13,7 @@ struct Struct_140df5c00_ret {
 };
 }
 
-namespace {
-// Struct_140df5c00_a3: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxLog, field names from there)
-struct Struct_140df5c00_a3 {
-    unsigned char _pad_0[0x18];
-    unsigned char __vftable_GFxLogBase[0x8];  // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140df5c00_a3) == 0x20, "Struct_140df5c00_a3 layout");
-}
+// GFxLog in sub_140df5c00: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140df5c00_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -73,7 +67,7 @@ __forceinline char* GetExporterInfo(char* p) {
 }
 }
 
-extern "C" bool sub_140df5c00(Struct_140d271d0* a1, char* a2, Struct_140df5c00_a3* a3, void* a4, GFxParseControl* a5, bool a6) {
+extern "C" bool sub_140df5c00(Struct_140d271d0* a1, char* a2, GFxLog* a3, void* a4, GFxParseControl* a5, bool a6) {
     char* stream = a2;
     a1->unk270 = ((VFn)(*(void***)a2)[4])(a2);
     unsigned sig = 0;

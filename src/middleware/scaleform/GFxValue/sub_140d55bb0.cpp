@@ -3,17 +3,9 @@
 // sub_140d55bb0: GFx_SpriteGotoAndPlay action handler (arg check, error print, vtable dispatch)
 #include "types/GFxSprite.h"
 #include "types/GFxCharacterHandle.h"
+#include "types/GASFnCall.h"
 
-namespace {
-// Struct_140d55bb0_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASFnCall, field names from there)
-struct Struct_140d55bb0_a1 {
-    unsigned char _pad_0[0x30];
-    long long Env;                    // 30
-    int NArgs;                          // 38
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140d55bb0_a1) == 0x40, "Struct_140d55bb0_a1 layout");
-}
+// GASFnCall in sub_140d55bb0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140d55bb0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -53,7 +45,7 @@ extern "C" GFxSprite* GFx_SpriteGetTarget(char* self);  // 140d606c0
 extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" long long GFxLogBase_GFxCharacter_LogScriptError(char* a1, const char* a2, ...);  // 140d36170
 
-extern "C" void sub_140d55bb0(Struct_140d55bb0_a1* object /* src: GUESS (low) */) {
+extern "C" void sub_140d55bb0(GASFnCall* object /* src: GUESS (low) */) {
     GFxSprite* sprite = GFx_SpriteGetTarget((char*)object);
     if (!sprite)
         return;
@@ -67,7 +59,7 @@ extern "C" void sub_140d55bb0(Struct_140d55bb0_a1* object /* src: GUESS (low) */
         return;
     }
     char* v5 = GASFnCall_Arg((char*)object, 0);
-    long long unk30 = object->Env;
+    long long unk30 = (long long)object->Env;
     unsigned int frameNumber = 0xFFFFFFFFu;
     if (*v5 == 5) {
         long long labelText;

@@ -5,20 +5,13 @@
 // sub_14108c330: TLS-tagged scope; allocates a 0xC0 object, runs vfunc 0x128 then 0x188 on self.
 #include <windows.h>
 #include "types/bhkPackedNiTriStripsShape.h"
+#include "types/hkPackedNiTriStripsShape.h"
 #include "global_names.h"  // global names
 
 // Opaque_14108c330_input: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14108c330_input;
 
-namespace {
-// Struct_14108c330_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14108c330_buf {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_14108c330_buf) == 0x10, "Struct_14108c330_buf layout");
-}
+// hkPackedNiTriStripsShape in sub_14108c330: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_14108c330_tlsObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -52,8 +45,8 @@ extern "C" long long sub_14108c330(bhkPackedNiTriStripsShape* self /* src: GUESS
 
     hkMemoryRouter* tlsObj = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     void** allocator = (void**)tlsObj->heap;  // src: GUESS (medium) vfunc slot 1 allocates
-    Struct_14108c330_buf* buf = (Struct_14108c330_buf*)((void* (*)(void*, unsigned int))(((void**)*allocator))[1])(allocator, 0xC0u);  // src: GUESS (medium) 0xC0-byte object
-    buf->unk08 = 0xC0;
+    hkPackedNiTriStripsShape* buf = (hkPackedNiTriStripsShape*)((void* (*)(void*, unsigned int))(((void**)*allocator))[1])(allocator, 0xC0u);  // src: GUESS (medium) 0xC0-byte object
+    buf->memSizeAndFlags = 0xC0;
     hkReferencedObject* ref = (hkReferencedObject*)hkPackedNiTriStripsShape_ctor_85ee0(buf, input);  // src: GUESS (medium) passed to RemoveReference
     self->SetReferencedObject(ref);  // vtbl slot 0x25 = SetReferencedObject
     hkReferencedObject_RemoveReference(ref);

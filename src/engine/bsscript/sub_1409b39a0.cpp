@@ -2,17 +2,11 @@
 // sub_1409b39a0: TLS-tagged lock-guarded factory/insert of a 0x18-byte refcounted record, with lock release.
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 
-namespace {
-// Struct_1409b39a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409b39a0_self {
-    unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1409b39a0_self) == 0xA8, "Struct_1409b39a0_self layout");
-}
+// SkyrimScript::FragmentSystem in sub_1409b39a0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1409b39a0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -91,14 +85,14 @@ struct TagScope {
 };
 }
 
-extern "C" unsigned sub_1409b39a0(Struct_1409b39a0_self* self /* src: GUESS (medium) */,
+extern "C" unsigned sub_1409b39a0(clib::SkyrimScript__FragmentSystem* self /* src: GUESS (medium) */,
                                   unsigned id /* src: GUESS (medium) */,
                                   int flags /* src: GUESS (low) */,
                                   Opaque_1409b39a0_srcA* srcA /* src: GUESS (low) */,
                                   Opaque_1409b39a0_srcB* srcB /* src: GUESS (low) */) {
     ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     TagScope ts((unsigned*)&threadBlock->allocTag);
-    Struct_1409b39a0_lock* lock = (Struct_1409b39a0_lock*)&self->unkA0;
+    Struct_1409b39a0_lock* lock = (Struct_1409b39a0_lock*)&self->unk0A0;
     BSRecursiveLock_Lock((unsigned*)lock, 0);
     Opaque_1409b39a0_node* node = nullptr;  // src: GUESS (low)
     SkyrimScript_FragmentSystem_GetOrCreateSceneFragments(self, id, (void**)&node);

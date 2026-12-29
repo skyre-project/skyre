@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "skd_ints.h"
+#include "bnet_request.h"
 
 namespace {
 // Struct_1413bcc20_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -13,16 +14,7 @@ struct Struct_1413bcc20_a1 {
 static_assert(sizeof(Struct_1413bcc20_a1) == 0x23030, "Struct_1413bcc20_a1 layout");
 }
 
-namespace {
-// Struct_1413bcc20_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
-struct Struct_1413bcc20_a2 {
-    unsigned char _pad_0[0xC];
-    int status;                          // 0C
-    int code;                          // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1413bcc20_a2) == 0x18, "Struct_1413bcc20_a2 layout");
-}
+// HttpResponse in sub_1413bcc20: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1413bcc20_span: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -106,7 +98,7 @@ struct TempRecord {
 
 }  // namespace
 
-extern "C" long long sub_1413bcc20(Struct_1413bcc20_a1* client /* src: GUESS (medium) */, Struct_1413bcc20_a2* reply /* src: GUESS (medium) */) {
+extern "C" long long sub_1413bcc20(Struct_1413bcc20_a1* client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     long long span_buf[3];
     Struct_1413bcc20_span* span = (Struct_1413bcc20_span*)bnet_HttpResponse_GetErrorMessage(reply, span_buf);
 

@@ -3,6 +3,7 @@
 // sub_140c8ca70: TLS-MM agent factory; dispatches on vfunc+0x18 result, allocates and builds hkp agent.
 #include "types/hkMemoryAllocator.h"
 #include "types/hkpShapeCollectionAgent.h"
+#include "types/hkpConvexListAgent.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
@@ -15,14 +16,7 @@ struct Struct_140c8ca70_tls {
 static_assert(sizeof(Struct_140c8ca70_tls) == 0x60, "Struct_140c8ca70_tls layout");
 }
 
-namespace {
-// Struct_140c8ca70_o: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c8ca70_o {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140c8ca70_o) == 0xA, "Struct_140c8ca70_o layout");
-}
+// hkpConvexListAgent in sub_140c8ca70: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140c8ca70_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -52,8 +46,8 @@ extern "C" void* sub_140c8ca70(void* bodyA, void* bodyB, Struct_140c8ca70_a3* in
         if (!streamType) {
             Struct_140c8ca70_tls* tls = (Struct_140c8ca70_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             void* mm = tls->unk58;
-            Struct_140c8ca70_o* o = (Struct_140c8ca70_o*)((hkMemoryAllocator*)mm)->blockAlloc(0xA0);
-            o->unk08 = 0xA0;
+            hkpConvexListAgent* o = (hkpConvexListAgent*)((hkMemoryAllocator*)mm)->blockAlloc(0xA0);
+            o->memSizeAndFlags = 0xA0;
             return hkpConvexListAgent_ctor(o, bodyA, bodyB, input, mgr);
         }
         typeMinusOne = streamType - 1;
@@ -62,8 +56,8 @@ extern "C" void* sub_140c8ca70(void* bodyA, void* bodyB, Struct_140c8ca70_a3* in
                 return 0;
             Struct_140c8ca70_tls* tls = (Struct_140c8ca70_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             void* mm = tls->unk58;
-            Struct_140c8ca70_o* o = (Struct_140c8ca70_o*)((hkMemoryAllocator*)mm)->blockAlloc(0x90);
-            o->unk08 = 0x90;
+            hkpConvexListAgent* o = (hkpConvexListAgent*)((hkMemoryAllocator*)mm)->blockAlloc(0x90);
+            o->memSizeAndFlags = 0x90;
             hkpGskfAgent_ctor(o, bodyA, bodyB, mgr);
             allocName = hkpPredGskfAgent_vftable;
             goto LABEL_11;

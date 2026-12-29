@@ -451,14 +451,7 @@ struct Struct_14161d150_unk60 {
 };
 static_assert(sizeof(Struct_14161d150_unk60) == 0x78, "Struct_14161d150_unk60 layout");
 }
-namespace {
-// Struct_14161d150_unkA8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14161d150_unkA8 {
-    unsigned char _pad_0[0x70];
-    unsigned long long unk70;  // 70
-};
-static_assert(sizeof(Struct_14161d150_unkA8) == 0x78, "Struct_14161d150_unkA8 layout");
-}
+// UI_Text3 in sub_14161d150: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_14161d150_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14161d150_record {
@@ -982,7 +975,7 @@ void* FilterSideBar::ApplySelectedSort() {
     if (((char*)record)[0x71]) {
         SortContentList(idLow, idHigh, record->unk78 + 0x20);
         char* nameData = record->unkA8 + 0x58;  // src: GUESS (low)
-        if (((Struct_14161d150_unkA8*)record->unkA8)->unk70 >= 0x10)
+        if (((UI_Text3*)record->unkA8)->unk70 >= 0x10)
             nameData = *(char**)nameData;
         SearchResultsPage_SetItems((SearchResultsPage*)record, nameData, record->unk78 + 0x20);
     } else {
@@ -993,7 +986,7 @@ void* FilterSideBar::ApplySelectedSort() {
         GetSortedSearchResults(idLow, idHigh, &tmp);
         ((char*)record)[0x71] = 0;
         char* nameData = record->unkA8 + 0x58;  // src: GUESS (low)
-        if (((Struct_14161d150_unkA8*)record->unkA8)->unk70 >= 0x10)
+        if (((UI_Text3*)record->unkA8)->unk70 >= 0x10)
             nameData = *(char**)nameData;
         SearchResultsPage_SetItems((SearchResultsPage*)record, nameData, &tmp);
         long long buf = tmp.a;  // src: GUESS (low)

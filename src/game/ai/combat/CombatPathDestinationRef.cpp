@@ -23,6 +23,7 @@
 #include "types/_enums.h"
 #include "types/TESForm.h"
 #include "types/BSPathingRequest.h"
+#include "types/CombatState.h"
 
 namespace {
 // Struct_RefRel_1408dbeb0_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -57,32 +58,19 @@ struct Struct_1408dbce0_dest_2 {
 };
 static_assert(sizeof(Struct_1408dbce0_dest_2) == 0x28, "Struct_1408dbce0_dest_2 layout");
 }
-namespace {
-}
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" float DAT_1420a15b8;
 struct BGSLoadGameBuffer;
 struct TESForm;
-namespace {
-}
 extern "C" TESForm* BGSWorldLocation_LoadGame(void* a, BGSLoadGameBuffer* b);  // 1402a10c0
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* stream, void* dst, unsigned int n, unsigned int count);  // 140637e70
-namespace {
-// Struct_1408dc040_state_v: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408dc040_state_v {
-    unsigned char _pad_0[0x7];
-    signed char unk07;  // 07
-};
-static_assert(sizeof(Struct_1408dc040_state_v) == 0x8, "Struct_1408dc040_state_v layout");
-}
+// CombatState in sub_1408dc040: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 struct Actor;
 struct CombatGroupRecord;
 struct TESObjectREFR;
-namespace {
-}
 extern "C" float DAT_1420a3e08;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle /* src: GUESS (high) */, void* out /* src: GUESS (high) */);  // 1402676c0
 extern "C" char CombatGroup_GetTargetLastNoticedLocation(CombatGroupRecord* entryList /* src: GUESS (low) */, Actor* optRef /* src: GUESS (low) */, void* query /* src: GUESS (low) */);  // 14081aa10
@@ -258,7 +246,7 @@ uint8_t CombatPathDestinationRef::UpdateRef(CombatPathT* srcRec /* src: GUESS (l
         bool gotPos = false;
         if (state->refHandle == obj1->currentCombatTarget) {
             CombatController* combatCtrl = obj1->combatController;
-            if (((Struct_1408dc040_state_v*)combatCtrl->state)->unk07 == 0) {
+            if (((CombatState*)combatCtrl->state)->unk07 == 0) {
                 if (obj2->formType == FormType::kActorCharacter) {
                     optRef = (Actor*)obj2;
                 }

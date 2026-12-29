@@ -87,14 +87,7 @@ struct Struct_1405d8150_channel {
 static_assert(sizeof(Struct_1405d8150_channel) == 0x28, "Struct_1405d8150_channel layout");
 }
 
-namespace {
-// Struct_1405d6a50_cloneTask: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1405d6a50_cloneTask {
-    unsigned char _pad_0[0x88];
-    unsigned int unk88;  // 88
-};
-static_assert(sizeof(Struct_1405d6a50_cloneTask) == 0x8C, "Struct_1405d6a50_cloneTask layout");
-}
+// BGSArtObjectCloneTask in sub_1405d6a50: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1405d7770_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -396,7 +389,7 @@ unsigned int ModelReferenceEffect::Init_1405d6a50() {
         BGSArtObject* artObj = this->artObject;  // src: GUESS (medium)
         if (artObj) {
             BGSArtObjectCloneTask_Create((void**)&this->cloneTask, artObj);
-            Struct_1405d6a50_cloneTask* cloneTask = (Struct_1405d6a50_cloneTask*)this->cloneTask;  // src: GUESS (medium) // raw bytes, field at +0x88 not in header
+            BGSArtObjectCloneTask* cloneTask = (BGSArtObjectCloneTask*)this->cloneTask;  // src: GUESS (medium) // raw bytes, field at +0x88 not in header
             if (cloneTask)
                 cloneTask->unk88 |= 1u;
             this->CheckArtReady();

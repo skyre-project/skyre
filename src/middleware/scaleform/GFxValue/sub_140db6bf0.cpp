@@ -1,17 +1,9 @@
 // name: GASMathCtorFunction::Exp  // src: GUESS (confidence: medium) (ActionScript Math.exp; its address lies between cos and floor)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include <math.h>
+#include "types/GASFnCall.h"
 
-namespace {
-// Struct_140db6bf0_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASFnCall, field names from there)
-struct Struct_140db6bf0_a1 {
-    unsigned char _pad_0[0x8];
-    void* Result;  // 08
-    unsigned char _pad_10[0x20];
-    void* Env;  // 30
-};
-static_assert(sizeof(Struct_140db6bf0_a1) == 0x38, "Struct_140db6bf0_a1 layout");
-}
+// GASFnCall in sub_140db6bf0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140db6bf0_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -30,7 +22,7 @@ extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" double crt_exp(double x);  // 1415a9af2
 extern "C" char* GASFnCall_Arg(char* self, int flag);  // 140d0c7f0
 
-extern "C" void sub_140db6bf0(Struct_140db6bf0_a1* self /* src: GUESS (medium) */) {
+extern "C" void sub_140db6bf0(GASFnCall* self /* src: GUESS (medium) */) {
     char* v2 = GASFnCall_Arg((char*)self, 0);
     double argument = GASValue_ToNumber((Val*)v2, (char*)self->Env);
     double exponential = crt_exp(argument);

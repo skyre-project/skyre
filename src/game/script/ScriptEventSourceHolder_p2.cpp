@@ -12,14 +12,6 @@ struct Struct_SP28_a0 {
 };
 }
 namespace {
-// Struct_1405bf000_self: a record only this function uses, as far as it is known; src: SHAPE (used as ScriptEventSourceHolder by the code it comes from or goes to, field names from there)
-struct Struct_1405bf000_self {
-    unsigned char _pad_0[0xB0];
-    unsigned char __vftable_BSTEventSource__B0[0x8];  // B0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1405bf000_self) == 0xB8, "Struct_1405bf000_self layout");
-}
-namespace {
 // Struct_1405bf000_refA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405bf000_refA {
     void* unk00;  // 00
@@ -56,7 +48,7 @@ struct Rec {
 // sub_1405bf000  name: ScriptEventSourceHolder::SendRefPairEvent  // src: GUESS (confidence: low) (builds a record of two addref'd refs plus short and byte, then passes it to SendEvent on this+0xb0)
 void ScriptEventSourceHolder::SendRefPairEvent(void* refA__p, void* refB__p, short shortVal /* src: GUESS (low) */, char byteVal /* src: GUESS (low) */) {
     SKD_FN(1405bf000);
-    Struct_1405bf000_self* self = (Struct_1405bf000_self*)this;
+    ScriptEventSourceHolder* self = this;
     Struct_1405bf000_refA* refA /* src: GUESS (medium) */ = (Struct_1405bf000_refA*)refA__p;
     Struct_1405bf000_refA* refB /* src: GUESS (medium) */ = (Struct_1405bf000_refA*)refB__p;
     Rec rec = {SP28((char*)refA->unk00), SP28((char*)refB->unk00), shortVal, byteVal};  // src: GUESS (medium)

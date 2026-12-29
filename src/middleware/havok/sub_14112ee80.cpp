@@ -1,6 +1,7 @@
 // name: copyCodeAndEmbedTerminals  // src: HAVOK_SDK (matching code (stage callgraph, score 0.817))
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/hkMemoryRouter.h"
+#include "types/hkpMoppCodeGenerator.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
@@ -47,17 +48,7 @@ struct Struct_14112ee80_Value {
 static_assert(sizeof(Struct_14112ee80_Value) == 0x28, "Struct_14112ee80_Value layout");
 }
 
-namespace {
-// Struct_14112ee80_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14112ee80_a2 {
-    unsigned char _pad_0[0x10];
-    int unk10;                          // 10
-    int unk14;                          // 14
-    void* unk18;                        // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14112ee80_a2) == 0x28, "Struct_14112ee80_a2 layout");
-}
+// hkpMoppCodeGenerator in sub_14112ee80: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_14112ee80_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -81,7 +72,7 @@ extern "C" void copyJumpCommandInfo(char* d, char* s, unsigned int n);  // 14112
 extern "C" unsigned int DAT_14325a844;
 
 // Pads/copies a byte-buffer block from src into dst using TLS-backed scratch allocation.
-extern "C" unsigned int sub_14112ee80(Struct_14112ee80_a1* object /* src: GUESS (low) */, Struct_14112ee80_a2* a2, Struct_14112ee80_a3* a3, Struct_14112ee80_a4* a4) {
+extern "C" unsigned int sub_14112ee80(Struct_14112ee80_a1* object /* src: GUESS (low) */, hkpMoppCodeGenerator* a2, Struct_14112ee80_a3* a3, Struct_14112ee80_a4* a4) {
     int padding = -a3->unk14 & 3;
     if (!object->unk28)
         a4->unk08 = 0;

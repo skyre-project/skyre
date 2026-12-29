@@ -79,14 +79,7 @@ struct Struct_14028d7f0_payload {
 static_assert(sizeof(Struct_14028d7f0_payload) == 0x18, "Struct_14028d7f0_payload layout");
 }
 
-namespace {
-// Struct_14028d7f0_resource: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14028d7f0_resource {
-    unsigned char _pad_0[0x38];
-    void* unk38;  // 38
-};
-static_assert(sizeof(Struct_14028d7f0_resource) == 0x40, "Struct_14028d7f0_resource layout");
-}
+// BSQueuedResourceCollection in sub_14028d7f0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 // Opaque_14028d7f0_payload__p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14028d7f0_payload__p;
@@ -1251,12 +1244,12 @@ void TESObjectWEAP::QueueModelsImpl(Opaque_14028d7f0_payload__p* payload__p /* s
             if (mem) {
                 ((void* (*)(char*, unsigned, char*))BSQueuedResourceCollectionBase_ctor_c8380)((char*)mem, payload->size, ((Struct_14028d7f0_payload*)payload)->unk10);
                 *(void**)resource = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable;
-                ((Struct_14028d7f0_resource*)resource)->unk38 = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotify;
+                ((BSQueuedResourceCollection*)resource)->__vftable_BSResource__IEntryDB__PostFlushNotify_ = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotify;
                 char* statePtr = (char*)&resource->entryCapacity;  // src: GUESS (low)
                 resource->entryCapacity = 0x80000000u;
                 BSTArrayBase_ctor((char*)&resource->unk80);
                 *(void**)resource = TESModelDB_TESQueuedHandles_vftable;
-                ((Struct_14028d7f0_resource*)resource)->unk38 = TESModelDB_TESQueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
+                ((BSQueuedResourceCollection*)resource)->__vftable_BSResource__IEntryDB__PostFlushNotify_ = TESModelDB_TESQueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
             } else {
                 resource = 0;
             }

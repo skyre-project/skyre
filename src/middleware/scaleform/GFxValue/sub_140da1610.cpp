@@ -2,6 +2,7 @@
 // sub_140da1610: GASMatrixProto::DeltaTransformPoint (Scaleform GFx ActionScript Matrix.deltaTransformPoint)
 #include <stdint.h>
 #include <stddef.h>
+#include "types/GASPointObject.h"
 
 namespace {
 // Struct_140da1610_env: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -27,14 +28,7 @@ struct Struct_140da1610_xF0 {
 };
 }
 
-namespace {
-// Struct_140da1610_pt_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140da1610_pt_obj {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140da1610_pt_obj) == 0x28, "Struct_140da1610_pt_obj layout");
-}
+// GASPointObject in sub_140da1610: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 
@@ -131,7 +125,7 @@ extern "C" void sub_140da1610(GASFnCall* a1) {
     }
 
     char* arg0 = GASFnCall_Arg(a1, 0);
-    Struct_140da1610_pt_obj* pt_obj = (Struct_140da1610_pt_obj*)GASValue_ToObject(arg0, reinterpret_cast<long long*>(a1->env));
+    GASPointObject* pt_obj = (GASPointObject*)GASValue_ToObject(arg0, reinterpret_cast<long long*>(a1->env));
     if (!pt_obj) {
         return;
     }

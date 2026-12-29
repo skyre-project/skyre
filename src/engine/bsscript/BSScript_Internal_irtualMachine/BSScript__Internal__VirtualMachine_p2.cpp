@@ -14,6 +14,7 @@
 #include "types/_nested.h"
 #include "types/MemoryManager.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
+#include "types/BSScript__ObjectTypeInfo.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stddef.h>
@@ -54,14 +55,7 @@ struct Struct_1414b5fc0_a2_el {
 };
 }
 
-namespace {
-// Struct_1414b1a80_FuncPtr_v: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1414b1a80_FuncPtr_v {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
-};
-static_assert(sizeof(Struct_1414b1a80_FuncPtr_v) == 0x10, "Struct_1414b1a80_FuncPtr_v layout");
-}
+// BSScript::ObjectTypeInfo in sub_1414b1a80: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1414b40e0_v26_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -510,7 +504,7 @@ struct FuncPtr {
     void* p;
     __forceinline FuncPtr() : p(nullptr) {}
     __forceinline ~FuncPtr() {
-        Struct_1414b1a80_FuncPtr_v* v = (Struct_1414b1a80_FuncPtr_v*)p;
+        BSScript__ObjectTypeInfo* v = (BSScript__ObjectTypeInfo*)p;
         if (v) refs::Release((refs::CountedObject*)v);
     }
 };

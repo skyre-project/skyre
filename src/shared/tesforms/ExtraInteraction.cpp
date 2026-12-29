@@ -9,23 +9,7 @@
 #include "global_names.h"  // global names
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1417e5f20[];
-namespace {
-// Struct_14018c320_owner_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14018c320_owner::unk10; used as RefrInteraction by the code it comes from or goes to, field names from there)
-struct Struct_14018c320_owner_unk10 {
-    unsigned char _pad_0[0x14];
-    int targetRefr;  // 14
-};
-static_assert(sizeof(Struct_14018c320_owner_unk10) == 0x18, "Struct_14018c320_owner_unk10 layout");
-}
-namespace {
-// Struct_14018c320_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of ExtraInteraction at the same offsets
-struct Struct_14018c320_owner {
-    unsigned char _pad_0[0x10];
-    Struct_14018c320_owner_unk10* interaction;  // 10
-};
-static_assert(sizeof(Struct_14018c320_owner) == 0x18, "Struct_14018c320_owner layout");
-}
+// RefrInteraction in sub_14018c320: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 extern "C" long long RefrInteraction_FinishLoadGame(void* obj /* src: GUESS (low) */);
 namespace {
 // Struct_14018c280_p: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -80,7 +64,7 @@ bool ExtraInteraction::ShouldSave(TESObjectREFR* other /* src: GUESS (low) */) {
 // sub_14018c320 -- if p2 and p1->+0x10 are non-null and sub_140687400(p2) yields an int equal to (*(p1+0x10))+0x14, call sub_14078c850(p1->+0x10).
 void ExtraInteraction::FinishLoadGame(TESObjectREFR* target /* src: GUESS (low) */) {
     SKD_FN(14018c320);
-    Struct_14018c320_owner* owner /* src: GUESS (low) */ = (Struct_14018c320_owner*)this;
+    ExtraInteraction* owner /* src: GUESS (low) */ = this;
     if (target == nullptr) {
         return;
     }

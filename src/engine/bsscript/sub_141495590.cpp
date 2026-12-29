@@ -1,5 +1,6 @@
 // name: BSScript::ObjectTypeInfo::ForEachVariable<BSScript::`anonymous namespace'::InitObjectMembersFunctor>  // src: FO4_PDB (BSScript::ObjectTypeInfo::ForEachVariable<BSScript::`anonymous namespace'::InitObjectMembersFunctor>, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 0.78; callees same 0, other 0)
 #include "array_element.h"
+#include "types/BSScript__ObjectTypeInfo.h"
 // name: BSScript::ObjectTypeInfo::ForEachVariable<BSScript::`anonymous namespace'::InitObjectMembersFunctor>  // src: FO4_PDB (??$ForEachVariable@VInitObjectMembersFunctor@?A0x378562dc@BSScript@@@ObjectTypeInfo@BSScript@@QEBA?AW4ForEachResult@BSContainer@@AEAVInitObjectMembersFunctor@?A0x378562dc@1@W4ParentTraversalOrder@01@@Z, best candidate within its source file (tools: small pool), confidence: low: score 16.8, 7.5 above the next one)
 // sub_141495590: recursive node-walk emitting 16-byte (ptr,0) records into a cursor buffer; returns v7 (1 = ok)
 
@@ -26,14 +27,6 @@ struct Struct_141495590_src {
 static_assert(sizeof(Struct_141495590_src) == 0x10, "Struct_141495590_src layout");
 }
 
-namespace {
-// Struct_141495590_node: a record only this function uses, as far as it is known; src: SHAPE (the class is BSScript::ObjectTypeInfo, field names from there)
-struct Struct_141495590_node {
-    unsigned char _pad_0[0x20];
-    unsigned int linkedValid;  // 20
-};
-static_assert(sizeof(Struct_141495590_node) == 0x24, "Struct_141495590_node layout");
-}
 
 namespace {
 // Struct_141495590_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -64,7 +57,7 @@ struct Struct_141495590_dst {
 };
 static_assert(sizeof(Struct_141495590_dst) == 0x10, "Struct_141495590_dst layout");
 }
-extern "C" unsigned int sub_141495590(Struct_141495590_node* node /* src: GUESS (medium) */, Struct_141495590_buf* outCursor /* src: GUESS (medium) */, int mode /* src: GUESS (low) */) {
+extern "C" unsigned int sub_141495590(BSScript__ObjectTypeInfo* node /* src: GUESS (medium) */, Struct_141495590_buf* outCursor /* src: GUESS (medium) */, int mode /* src: GUESS (low) */) {
     unsigned int result;  // src: GUESS (medium)
     for (;;) {
         Struct_141495590_buf* buf = outCursor;  // src: GUESS (medium)
@@ -78,7 +71,7 @@ extern "C" unsigned int sub_141495590(Struct_141495590_node* node /* src: GUESS 
             char* child = owner->unk10;  // src: GUESS (medium)
             if (child) {
                 // recurse into the child before emitting this node's records
-                result = sub_141495590((Struct_141495590_node*)child, buf, mode);
+                result = sub_141495590((BSScript__ObjectTypeInfo*)child, buf, mode);
                 flags = owner->unk20;
             }
         }
@@ -96,7 +89,7 @@ extern "C" unsigned int sub_141495590(Struct_141495590_node* node /* src: GUESS 
         }
         if (origMode != 2)
             break;
-        node = (Struct_141495590_node*)owner->unk10;
+        node = (BSScript__ObjectTypeInfo*)owner->unk10;
         if (!node || result != 1)
             break;
         mode = 2;

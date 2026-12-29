@@ -141,6 +141,8 @@
 #include "types/BSLightingShaderProperty.h"
 #include "types/FixedStrings.h"
 #include "types/NiCollisionObject.h"
+#include "types/hkpBvShape.h"
+#include "types/hkpShape.h"
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
@@ -635,14 +637,7 @@ struct Struct_1402ebd20_c {
 static_assert(sizeof(Struct_1402ebd20_c) == 0x28, "Struct_1402ebd20_c layout");
 }
 
-namespace {
-// Struct_1402ebd20_m: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1402ebd20_m {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;               // 08
-};
-static_assert(sizeof(Struct_1402ebd20_m) == 0xA, "Struct_1402ebd20_m layout");
-}
+// hkpBvShape in sub_1402ebd20: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1402ebd20_cinfo: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1210,15 +1205,7 @@ struct Struct_1402ea8c0_v35 {
 static_assert(sizeof(Struct_1402ea8c0_v35) == 0x18, "Struct_1402ea8c0_v35 layout");
 }
 
-namespace {
-// Struct_1402ebd20_v116: a record only this function uses, as far as it is known; src: SHAPE (used as hkpShape by the code it comes from or goes to, field names from there)
-struct Struct_1402ebd20_v116 {
-    unsigned char _pad_0[0x18];
-    int type;                          // 18
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_1402ebd20_v116) == 0x20, "Struct_1402ebd20_v116 layout");
-}
+// hkpShape in sub_1402ebd20: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1402ebd20_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1276,17 +1263,7 @@ struct Struct_1402fdd30_timerEntry {
 static_assert(sizeof(Struct_1402fdd30_timerEntry) == 0x10, "Struct_1402fdd30_timerEntry layout");
 }
 
-namespace {
-// Struct_140301160_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140301160_lock {
-    unsigned char unk00;                // 00
-    unsigned char _pad_1[0x7];
-    unsigned long long unk08;           // 08
-    unsigned char unk10;                // 10
-    unsigned char _pad_11[0x7];
-};
-static_assert(sizeof(Struct_140301160_lock) == 0x18, "Struct_140301160_lock layout");
-}
+// REFR_LOCK in sub_140301160: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140302bf0_entryObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -6164,14 +6141,14 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
       Struct_1402ebd20_v45* shapeHolder;
       Struct_1402ebd20_v46* shapeWrapper;
       char** shapeSlot;
-      Struct_1402ebd20_v116* shapeEntry;
+      hkpShape* shapeEntry;
       if (!rootChild || !(collisionView = (Struct_1402ebd20_v44*)(char *)((NiObject*)rootChild)->AsBhkNiCollisionObject()) || !(shapeHolder = collisionView->unk20))
         goto LABEL_80;
       shapeWrapper = shapeHolder->unk10;
       shapeSlot = shapeWrapper ? (char**)&shapeWrapper->unk20 : nullptr;
       if (!shapeSlot)
         goto LABEL_80;
-      shapeEntry = (Struct_1402ebd20_v116*)*shapeSlot;
+      shapeEntry = (hkpShape*)*shapeSlot;
       if (!shapeEntry || shapeEntry->type == 0x1c)
         goto LABEL_80;
       {
@@ -6214,8 +6191,8 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
         rotationBits[1] = *(unsigned*)&q[2];
         rotationBits[2] = *(unsigned*)&q[3];
         rotationBits[3] = *(unsigned*)&q[0];
-        Struct_1402ebd20_m* m = (Struct_1402ebd20_m*)hkAlloc(0x38);
-        m->unk08 = 0x38;
+        hkpBvShape* m = (hkpBvShape*)hkAlloc(0x38);
+        m->memSizeAndFlags = 0x38;
         void* shape = hkpBvShape_ctor(m, shapeEntry, placeableWater);
         hkReferencedObject_RemoveReference(placeableWater);
         alignas(16) char cinfo[0x180];
@@ -8704,12 +8681,12 @@ void* TESObjectREFR::AddLock() {
   if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
     MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
   }
-  Struct_140301160_lock* lockObj = (Struct_140301160_lock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
-  Struct_140301160_lock* lock;  // src: GUESS (medium)
+  REFR_LOCK* lockObj = (REFR_LOCK*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
+  REFR_LOCK* lock;  // src: GUESS (medium)
   if (lockObj) {
-    lockObj->unk00 = 0;
-    lockObj->unk08 = 0;
-    lockObj->unk10 = 0;
+    lockObj->baseLevel = 0;
+    lockObj->key = 0;
+    lockObj->flags = 0;
     *(unsigned long long*)((Struct_140301160_lockObj*)lockObj)->numTries = 0;
     lock = lockObj;
   } else {

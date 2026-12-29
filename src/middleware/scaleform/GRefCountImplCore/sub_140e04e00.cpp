@@ -2,15 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GFxImageResource.h"
 #include "types/GFxResourceKey.h"
+#include "types/GFxResourceWeakLib.h"
 
-namespace {
-// Struct_140e04e00_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxResourceWeakLib, field names from there)
-struct Struct_140e04e00_a2 {
-    unsigned char _pad_0[0x48];
-    void* pImageHeap;  // 48
-};
-static_assert(sizeof(Struct_140e04e00_a2) == 0x50, "Struct_140e04e00_a2 layout");
-}
+// GFxResourceWeakLib in sub_140e04e00: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140e04e00_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -55,7 +49,7 @@ extern "C" void* GFxGradientData_CreateGradientImage(char* a, void* b, void* c);
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
-extern "C" GFxImageResource* sub_140e04e00(char* self, Struct_140e04e00_a2* plib, void* pparams, char* pimageCreator, void* prconfig, void* plog, char threadedLoading) {
+extern "C" GFxImageResource* sub_140e04e00(char* self, GFxResourceWeakLib* plib, void* pparams, char* pimageCreator, void* prconfig, void* plog, char threadedLoading) {
     long long result = 0;
     long long imageHolder;
     Struct_140e04e00_v15* v15;

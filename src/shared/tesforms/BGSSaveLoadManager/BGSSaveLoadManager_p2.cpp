@@ -263,19 +263,6 @@ struct Struct_140624ec0_pendingObj {
 };
 static_assert(sizeof(Struct_140624ec0_pendingObj) == 0xBB8, "Struct_140624ec0_pendingObj layout");
 }
-namespace {
-// Struct_140624ec0_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BGSSaveLoadManager at the same offsets
-struct Struct_140624ec0_mgr {
-    unsigned char _pad_0[0x18];
-    unsigned char unk18[0x240];         // 18
-    void* saveLoadFile;                       // 258
-    unsigned char _pad_260[0x1];
-    char sysUtilLoadDataComplete;  // 261
-    unsigned char _pad_262[0x6];
-};
-static_assert(sizeof(Struct_140624ec0_mgr) == 0x268, "Struct_140624ec0_mgr layout");
-}
 extern "C" void MemoryManager_CleanCompactingStore(MemoryManager* self, unsigned char a);  // 140cdd6d0
 extern "C" void BSSaveDataRequest_SetField8(void* a, unsigned int b);  // 14159b420
 extern "C" void BSSaveDataRequest_SetIgnoreMissingContent(void* a, char b);  // 14159b440
@@ -727,7 +714,7 @@ bool BGSSaveLoadManager::TestSize() {
 // sub_140624ec0: if a1->[0x261]==1, clear it, build a name/config string via vtable calls, invoke vtable+0xB8 on the service, release a1->[0x258] (vtbl[0](obj,1)) and reset it; returns 1 (else 0).
 char BGSSaveLoadManager::FinalizePendingSave() {
     SKD_FN(140624ec0);
-    Struct_140624ec0_mgr* mgr /* src: GUESS (medium) */ = (Struct_140624ec0_mgr*)this;
+    BGSSaveLoadManager* mgr /* src: GUESS (medium) */ = this;
     if (mgr->sysUtilLoadDataComplete != 1)
         return 0;
     Struct_140624ec0_pendingObj* pendingObj = (Struct_140624ec0_pendingObj*)mgr->saveLoadFile;  // src: GUESS (low) object released below
@@ -737,7 +724,7 @@ char BGSSaveLoadManager::FinalizePendingSave() {
     char* nameOverride = pendingObj->unkBB0;  // src: GUESS (low)
     if (nameOverride)
         nameStr = nameOverride;
-    ((int (*)(BGSSaveLoadManager* self, void* p))BSTEventSource_BGSSaveLoadManagerEvent_Notify)((BGSSaveLoadManager*)&mgr->unk18, &prio);
+    ((int (*)(BGSSaveLoadManager* self, void* p))BSTEventSource_BGSSaveLoadManagerEvent_Notify)((BGSSaveLoadManager*)&mgr->sinks, &prio);
     BSWin32SaveDataSystemUtility* sys = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (medium) singleton returned by sub_14159a8d0
     char pathBuf[280];  // src: GUESS (medium) output buffer filled by vtbl+0x10
     char nameBuilder[32];  // src: GUESS (medium) builder object

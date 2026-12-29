@@ -16,6 +16,7 @@
 #include "types/BSStream.h"
 #include "types/NiStream.h"
 #include "types/hkReferencedObject.h"
+#include "types/hkpCapsuleShape.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -42,15 +43,7 @@ struct Opaque_1410888c0_baseResult;
 // Opaque_1410888c0_scaledRecord: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410888c0_scaledRecord;
 
-namespace {
-// Struct_141088790_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141088790_mem {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_141088790_mem) == 0x10, "Struct_141088790_mem layout");
-}
+// hkpCapsuleShape in sub_141088790: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" char DAT_141a844f8[];
 extern "C" int DAT_143337948;
 extern "C" void** bhkConvexShape_dtor_83bd0(bhkConvexShape* self);  // 141083bd0
@@ -231,8 +224,8 @@ long long bhkCapsuleShape::Init(float* capsuleDesc /* src: GUESS (medium) */) {
     unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium) saved to restore after alloc
     core1_tlsAllocTag = 0x35;
     void** router = *(void***)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium) allocator router
-    Struct_141088790_mem* mem = (Struct_141088790_mem*)(char*)((hkMemoryAllocator*)router)->blockAlloc(0x50);  // src: GUESS (medium) raw block for hkpCapsuleShape; class: RECORDED (receiver seen in the original game)
-    mem->unk08 = 0x50;
+    hkpCapsuleShape* mem = (hkpCapsuleShape*)(char*)((hkMemoryAllocator*)router)->blockAlloc(0x50);  // src: GUESS (medium) raw block for hkpCapsuleShape; class: RECORDED (receiver seen in the original game)
+    mem->memSizeAndFlags = 0x50;
     void* shape = hkpCapsuleShape_ctor_3b6e0(mem, ptA, ptB, radius);  // src: GUESS (medium) constructed capsule
     this->SetReferencedObject((hkReferencedObject*)shape);  // vtbl 025 SetReferencedObject
     hkReferencedObject_RemoveReference((RefObj*)shape);

@@ -18,6 +18,7 @@
 #include "types/ahkpWorld.h"
 #include "types/bhkWorld.h"
 #include "types/HavokError.h"
+#include "types/hkpConstraintChainInstance.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -31,14 +32,7 @@ struct Struct_1410ecd50_owner {
 static_assert(sizeof(Struct_1410ecd50_owner) == 0x80, "Struct_1410ecd50_owner layout");
 }
 
-namespace {
-// Struct_1410ecf30_clone: the part of an object this function uses; src: SHAPE (a view, passed to methods of hkpConstraintChainInstance, field names from there)
-struct Struct_1410ecf30_clone {
-    unsigned char _pad_0[0x80];
-    char* action;  // 80
-};
-static_assert(sizeof(Struct_1410ecf30_clone) == 0x88, "Struct_1410ecf30_clone layout");
-}
+// hkpConstraintChainInstance in sub_1410ecf30: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1410ed450_arrObj: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -405,7 +399,7 @@ __int64 bhkConstraintChain::BuildInstanceFromData(char* src /* src: GUESS (low) 
     Struct_1410ecf30_block* block = (Struct_1410ecf30_block*)alloc->blockAlloc(0x88);  // src: GUESS (medium)
     block->unk08 = 0x88;
 
-    Struct_1410ecf30_clone* clone = (Struct_1410ecf30_clone*)hkpConstraintChainInstance_ctor((char*)block, (char*)srcData);  // src: GUESS (medium)
+    hkpConstraintChainInstance* clone = (hkpConstraintChainInstance*)hkpConstraintChainInstance_ctor((char*)block, (char*)srcData);  // src: GUESS (medium)
 
     int idx = 0;  // src: GUESS (high)
     int* countPtr = (int*)(src ? (src + 0x28) : (char*)0x30);  // src: GUESS (medium) element count

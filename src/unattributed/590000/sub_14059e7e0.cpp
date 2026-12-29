@@ -1,6 +1,7 @@
 // name: LockFreeQueue::Push  // src: GUESS (confidence: medium) (enqueues a node via CAS on tail, hazard pointers, copies payload value, spin-lock guard at self+0x34)
 // sub_14059e7e0: lock-free hazard-pointer queue push
 #include "types/MemoryManager.h"
+#include "types/SynchronizedQueue.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -10,14 +11,7 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-namespace {
-// Struct_14059e7e0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of SynchronizedQueue, field names from there)
-struct Struct_14059e7e0_self {
-    unsigned char _pad_0[0x34];
-    unsigned int queueLock;  // 34
-};
-static_assert(sizeof(Struct_14059e7e0_self) == 0x38, "Struct_14059e7e0_self layout");
-}
+// SynchronizedQueue in sub_14059e7e0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_14059e7e0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -95,7 +89,7 @@ struct LockGuard {
 };
 }  // namespace
 
-extern "C" void sub_14059e7e0(Struct_14059e7e0_self* self /* src: GUESS (medium) */, u64* payload /* src: GUESS (medium) */) {
+extern "C" void sub_14059e7e0(SynchronizedQueue* self /* src: GUESS (medium) */, u64* payload /* src: GUESS (medium) */) {
     LockGuard guard((volatile unsigned long*)&self->queueLock);  // src: GUESS (medium)
     ThreadRecord* rec = (ThreadRecord*)SynchronizedQueue_GetThreadInterface_9e280(self);  // src: GUESS (medium)
 

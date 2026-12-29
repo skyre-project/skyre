@@ -9,25 +9,12 @@
 #include <stdint.h>
 #include "types/Struct_14080a650.h"
 #include "types/DetectionState.h"
+#include "types/CombatState.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14080a310_state: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14080a310_state {
-    unsigned char _pad_0[0x9];
-    unsigned char unk09;  // 09
-};
-static_assert(sizeof(Struct_14080a310_state) == 0xA, "Struct_14080a310_state layout");
-}
+// CombatState in sub_14080a310: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
-namespace {
-// Struct_14080a4b0_state: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14080a4b0_state {
-    unsigned char _pad_0[0x7];
-    unsigned char unk07;  // 07
-};
-static_assert(sizeof(Struct_14080a4b0_state) == 0x8, "Struct_14080a4b0_state layout");
-}
+// CombatState in sub_14080a4b0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" unsigned char Actor_Request360LOS(char* self, void* a, unsigned b);  // 1406a2460
 namespace {
@@ -132,7 +119,7 @@ unsigned char CombatAimController::GetRelationshipToTarget() {
         unsigned entryVal = curVal ? entry->targetHandle : (curVal = entry->targetHandle);  // src: GUESS (low)
         if (entryVal == curVal) {
             // Early out: relation flag stored on the entry's linked object.
-            return ((Struct_14080a310_state*)entry->state)->unk09;
+            return ((CombatState*)entry->state)->unk09;
         }
         if (entry->cacheCount != 0) {
             actorA = (char*)entry->cachedAttacker;
@@ -213,7 +200,7 @@ unsigned char CombatAimController::GetTargetRelationship() {
         unsigned mode = this->targetHandle;  // src: GUESS (low)
         unsigned cmp = mode ? ai->targetHandle : (mode = ai->targetHandle);  // src: GUESS (low)
         if (cmp == mode) {
-            return ((Struct_14080a4b0_state*)ai->state)->unk07;
+            return ((CombatState*)ai->state)->unk07;
         }
         if (ai->cacheCount != 0) {
             obj1 = ai->cachedAttacker;

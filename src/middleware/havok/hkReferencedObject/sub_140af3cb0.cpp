@@ -6,17 +6,9 @@
 #include "types/hkbStateMachine__EventPropertyArray.h"
 #include <windows.h>
 #include "types/hkReferencedObject.h"
+#include "types/hkbStateMachine__StateInfo.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140af3cb0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of hkbStateMachine::StateInfo at the same offsets
-struct Struct_140af3cb0_a1 {
-    unsigned char _pad_0[0x40];
-    void* enterNotifyEvents;  // 40
-};
-static_assert(sizeof(Struct_140af3cb0_a1) == 0x48, "Struct_140af3cb0_a1 layout");
-}
 
 namespace {
 // Struct_140af3cb0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -48,7 +40,7 @@ extern "C" DWORD DAT_14325a844;
 extern "C" char DAT_1419e2948[];
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_140af3cb0(Struct_140af3cb0_a1* self, int eventId, hkReferencedObject* eventPayload) {
+extern "C" void sub_140af3cb0(hkbStateMachine__StateInfo* self, int eventId, hkReferencedObject* eventPayload) {
     if (!self->enterNotifyEvents) {
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkbStateMachine__EventPropertyArray* eventPropertyArray = (hkbStateMachine__EventPropertyArray*)(char*)Value->heap->blockAlloc(0x20);

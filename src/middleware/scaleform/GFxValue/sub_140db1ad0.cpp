@@ -3,6 +3,7 @@
 // Builds a String-typed value from the children of a1 (string-table lookup, tagged slot store); early-outs to sub_140d0dd80 for non-String.
 #include "types/GASStringNode.h"
 #include "types/GASValue.h"
+#include "types/GASFnCall.h"
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -34,20 +35,7 @@ struct Struct_140db1ad0_o {
 static_assert(sizeof(Struct_140db1ad0_o) == 0xF8, "Struct_140db1ad0_o layout");
 }
 
-namespace {
-// Struct_140db1ad0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of GASFnCall at the same offsets
-struct Struct_140db1ad0_a1 {
-    unsigned char _pad_0[0x8];
-    void* Result;                        // 08
-    Struct_140db1ad0_v3* ThisPtr;         // 10
-    unsigned char _pad_18[0x18];
-    Struct_140db1ad0_o* Env;          // 30
-    int NArgs;                          // 38
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140db1ad0_a1) == 0x40, "Struct_140db1ad0_a1 layout");
-}
+// GASFnCall in sub_140db1ad0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140db1ad0_q: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -88,14 +76,14 @@ extern "C" void GASValue_DropRefs(GASValue* self);
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, unsigned long long, void*);  // 140d0dd80
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 
-extern "C" void sub_140db1ad0(Struct_140db1ad0_a1* fnCall /* src: GUESS (medium) */) {
+extern "C" void sub_140db1ad0(GASFnCall* fnCall /* src: GUESS (medium) */) {
     long long v14[7];
     long long v15;
     if (!GASFnCall_CheckThisPtr((void**)fnCall, 8)) {
         GASFnCall_ThisPtrError((char*)fnCall, str_String, 0, 0);
         return;
     }
-    Struct_140db1ad0_v3* unk10 = fnCall->ThisPtr;
+    Struct_140db1ad0_v3* unk10 = (Struct_140db1ad0_v3*)fnCall->ThisPtr;
     char* sourceText = unk10 ? (char*)&unk10->unk48 : (char*)0x68;
     Struct_140db1ad0_q* q = (Struct_140db1ad0_q*)*(void**)sourceText;
     GStringBuffer_ctor_fcb40(v14, q->unk00, q->unk18, GMemory_pGlobalHeap);
@@ -111,7 +99,7 @@ extern "C" void sub_140db1ad0(Struct_140db1ad0_a1* fnCall /* src: GUESS (medium)
     char* v10 = str_Empty_19;
     if (v14[0])
         v10 = (char*)v14[0];
-    Struct_140db1ad0_o* o = fnCall->Env;
+    Struct_140db1ad0_o* o = (Struct_140db1ad0_o*)fnCall->Env;
     long long p1 = o->unkF0->unk4F8;
     GASStringNode* rb = (GASStringNode*)GASStringManager_CreateStringNode_0a130(p1, v10, v14[1]);
     ++rb->RefCount;

@@ -38,8 +38,6 @@ extern "C" void BSFixedString_Release(void* p);  // 140eb1100
 extern "C" char vtbl_1417df548[];
 struct TESFile;
 struct TESFullName;
-namespace {
-}
 extern "C" void TESFullName_LoadFullNameChunk(TESFullName*, TESFile*);  // 1401e83d0
 struct BaseFormComponent;
 namespace {
@@ -50,18 +48,6 @@ struct Struct_140190a40_rhs {
     unsigned short unk12;               // 12
 };
 static_assert(sizeof(Struct_140190a40_rhs) == 0x14, "Struct_140190a40_rhs layout");
-}
-namespace {
-// Struct_140190a40_lhs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of MapMarkerData at the same offsets
-struct Struct_140190a40_lhs {
-    unsigned char _pad_0[0x10];
-    unsigned char flags;  // 10
-    unsigned char _pad_11[0x1];
-    unsigned short type;  // 12
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_140190a40_lhs) == 0x18, "Struct_140190a40_lhs layout");
 }
 extern "C" bool TESFullName_CompareComponent(void*, BaseFormComponent*);  // 1401e8370
 namespace {
@@ -114,7 +100,7 @@ char MapMarkerData::Load(TESFile* apFile /* name src: FO4_PDB */) {
 // sub_140190a40: returns true if sub_1401e8370() is nonzero or the byte at +0x10 or word at +0x12 differ between a1 and a2.
 bool MapMarkerData::Compare(BaseFormComponent* rhs /* src: GUESS (low) */) {
     SKD_FN(140190a40);
-    Struct_140190a40_lhs* lhs /* src: GUESS (low) */ = (Struct_140190a40_lhs*)this;
+    MapMarkerData* lhs /* src: GUESS (low) */ = this;
     if (TESFullName_CompareComponent(lhs, rhs))
         return true;
     return lhs->flags != *((unsigned char*)((Struct_140190a40_rhs*)rhs)->unk10) || lhs->type != ((Struct_140190a40_rhs*)rhs)->unk12;

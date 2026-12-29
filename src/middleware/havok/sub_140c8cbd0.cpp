@@ -3,6 +3,7 @@
 // hkp agent factory: allocates and constructs a convex/pred agent via TLS-held allocator, dispatching on a3->+0x20 vtable.
 #include "types/hkMemoryAllocator.h"
 #include "types/hkpPredGskfAgent.h"
+#include "types/hkpShapeCollectionAgent.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
@@ -15,14 +16,7 @@ struct Struct_140c8cbd0_tls {
 static_assert(sizeof(Struct_140c8cbd0_tls) == 0x60, "Struct_140c8cbd0_tls layout");
 }
 
-namespace {
-// Struct_140c8cbd0_v14: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140c8cbd0_v14 {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140c8cbd0_v14) == 0xA, "Struct_140c8cbd0_v14 layout");
-}
+// hkpShapeCollectionAgent in sub_140c8cbd0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140c8cbd0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -68,8 +62,8 @@ extern "C" void* sub_140c8cbd0(void* bodyA, void* bodyB, Struct_140c8cbd0_a3* in
         if (!typeMinusOne) {
             Struct_140c8cbd0_tls* tls = (Struct_140c8cbd0_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             char* mm = tls->unk58;
-            Struct_140c8cbd0_v14* memory = (Struct_140c8cbd0_v14*)((hkMemoryAllocator*)mm)->blockAlloc(0x68);
-            memory->unk08 = 0x68;
+            hkpShapeCollectionAgent* memory = (hkpShapeCollectionAgent*)((hkMemoryAllocator*)mm)->blockAlloc(0x68);
+            memory->memSizeAndFlags = 0x68;
             return hkpShapeCollectionAgent_ctor(memory, bodyA, bodyB, input, mgr);
         }
         if (typeMinusOne != 1)
@@ -84,8 +78,8 @@ extern "C" void* sub_140c8cbd0(void* bodyA, void* bodyB, Struct_140c8cbd0_a3* in
     } else {
         Struct_140c8cbd0_tls* tls = (Struct_140c8cbd0_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         char* mm = tls->unk58;
-        Struct_140c8cbd0_v14* memory = (Struct_140c8cbd0_v14*)((hkMemoryAllocator*)mm)->blockAlloc(0x68);
-        memory->unk08 = 0x68;
+        hkpShapeCollectionAgent* memory = (hkpShapeCollectionAgent*)((hkMemoryAllocator*)mm)->blockAlloc(0x68);
+        memory->memSizeAndFlags = 0x68;
         return hkpShapeCollectionAgent_ctor(memory, bodyA, bodyB, input, 0);
     }
 }

@@ -1,5 +1,6 @@
 // name: NiAVObject::GetBlendCollisionObject  // src: COMMUNITY (CrashLogger; the code agrees: returns collisionObject only if RTTI chain matches the blend collision type)
 #include "global_names.h"  // global names
+#include "types/NiAVObject.h"
 
 namespace {
 // Struct_14108d6c0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -10,16 +11,8 @@ struct Struct_14108d6c0_rtti {
 static_assert(sizeof(Struct_14108d6c0_rtti) == 0x10, "Struct_14108d6c0_rtti layout");
 }
 
-namespace {
-// Struct_14108d6c0_obj: a record only this function uses, as far as it is known; src: SHAPE (the class is NiAVObject, field names from there)
-struct Struct_14108d6c0_obj {
-    unsigned char _pad_0[0x40];
-    void* collisionObject;  // 40
-};
-static_assert(sizeof(Struct_14108d6c0_obj) == 0x48, "Struct_14108d6c0_obj layout");
-}
 extern "C" char DAT_1433379f0[];
-extern "C" void* sub_14108d6c0(Struct_14108d6c0_obj* obj /* src: GUESS (medium) */) {
+extern "C" void* sub_14108d6c0(NiAVObject* obj /* src: GUESS (medium) */) {
     char* result = 0;  // src: GUESS (high) (null return value)
     if (obj) {
         char* target = (char*)obj->collisionObject;  // src: GUESS (medium) (object held at +0x40)

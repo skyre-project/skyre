@@ -6,6 +6,7 @@
 #include "types/BSScript__IVirtualMachine.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/TESFaction.h"
+#include "types/NativeFunction2.h"
 // Opaque_140a34990_unused2: an object the code only passes on; src: SHAPE (class not known)
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -29,16 +30,7 @@ struct Struct_140a34ef0_slots {
 static_assert(sizeof(Struct_140a34ef0_slots) == 0x10, "Struct_140a34ef0_slots layout");
 }
 
-namespace {
-// Struct_140a34ef0_nativeFn: the part of an object this function uses; src: SHAPE (a view, passed to methods of NativeFunction2, field names from there)
-struct Struct_140a34ef0_nativeFn {
-    unsigned char _pad_0[0x42];
-    unsigned char _isLatent;  // 42
-    unsigned char _pad_43[0xD];
-    void* stub;  // 50
-};
-static_assert(sizeof(Struct_140a34ef0_nativeFn) == 0x58, "Struct_140a34ef0_nativeFn layout");
-}
+// NativeFunction2 in sub_140a34ef0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 struct Opaque_140a34990_unused2;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, bool isStatic, int np);  // 1414aa0f0
@@ -102,7 +94,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a34ef0_nativeFn* nativeFn = (Struct_140a34ef0_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "CanPayCrimeGold", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4170;
@@ -118,7 +110,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a34ef0_nativeFn* nativeFn = (Struct_140a34ef0_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetCrimeGold", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4230;
@@ -134,7 +126,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a34ef0_nativeFn* nativeFn = (Struct_140a34ef0_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetCrimeGoldNonViolent", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4230;
@@ -150,7 +142,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a34ef0_nativeFn* nativeFn = (Struct_140a34ef0_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetCrimeGoldViolent", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4230;
@@ -166,7 +158,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a34ef0_nativeFn* nativeFn = (Struct_140a34ef0_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetInfamy", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4230;
@@ -182,7 +174,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a34ef0_nativeFn* nativeFn = (Struct_140a34ef0_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetInfamyNonViolent", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4230;
@@ -198,7 +190,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a34ef0_nativeFn* nativeFn = (Struct_140a34ef0_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetInfamyViolent", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4230;
@@ -214,7 +206,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a34ef0_nativeFn* nativeFn = (Struct_140a34ef0_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetReaction", "Faction", false, 1);
             *(void**)nativeFn = vtbl_1419a42f0;
@@ -234,7 +226,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a34ef0_nativeFn* nativeFn = (Struct_140a34ef0_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetStolenItemValueCrime", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4230;
@@ -250,7 +242,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a34ef0_nativeFn* nativeFn = (Struct_140a34ef0_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetStolenItemValueNoCrime", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4230;
@@ -266,7 +258,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a34ef0_nativeFn* nativeFn = (Struct_140a34ef0_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "IsFactionInCrimeGroup", "Faction", false, 1);
             *(void**)nativeFn = vtbl_1419a43b0;
@@ -286,7 +278,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a34ef0_nativeFn* nativeFn = (Struct_140a34ef0_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "IsPlayerExpelled", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4170;
@@ -302,7 +294,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a34ef0_nativeFn* nativeFn = (Struct_140a34ef0_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "ModCrimeGold", "Faction", false, 2);
             *(void**)nativeFn = vtbl_1419a4470;
@@ -334,7 +326,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a34ef0_nativeFn* nativeFn = (Struct_140a34ef0_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "PlayerPayCrimeGold", "Faction", false, 2);
             *(void**)nativeFn = vtbl_1419a45f0;
@@ -353,7 +345,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a34ef0_nativeFn* nativeFn = (Struct_140a34ef0_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "SendAssaultAlarm", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a46b0;
@@ -369,7 +361,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a34ef0_nativeFn* nativeFn = (Struct_140a34ef0_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "SendPlayerToJail", "Faction", false, 2);
             *(void**)nativeFn = vtbl_1419a4770;
@@ -400,7 +392,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a34ef0_nativeFn* nativeFn = (Struct_140a34ef0_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "SetCrimeGold", "Faction", false, 1);
             *(void**)nativeFn = vtbl_1419a49b0;
@@ -418,7 +410,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a34ef0_nativeFn* nativeFn = (Struct_140a34ef0_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "SetCrimeGoldViolent", "Faction", false, 1);
             *(void**)nativeFn = vtbl_1419a49b0;
@@ -444,7 +436,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a34ef0_nativeFn* nativeFn = (Struct_140a34ef0_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "SetPlayerEnemy", "Faction", false, 1);
             *(void**)nativeFn = vtbl_1419a4a70;
@@ -462,7 +454,7 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_140a34ef0_nativeFn* nativeFn = (Struct_140a34ef0_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
+        NativeFunction2* nativeFn = (NativeFunction2*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "SetPlayerExpelled", "Faction", false, 1);
             *(void**)nativeFn = vtbl_1419a4a70;

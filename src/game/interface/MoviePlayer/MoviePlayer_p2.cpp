@@ -79,13 +79,7 @@ struct TagScope_1411b2560 {
 extern "C" void MoviePlaybackEntry_Shutdown(MoviePlaybackEntry* p);  // 1411b22e0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 // sub_1411b3ef0: if obj->+0x18 is non-null, BinkPause(*(obj->+0x18), 1), move +0x18 to +0x20, clear +0x18.
-namespace {
-// Struct_1411b3ef0_binkHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1411b3ef0_binkHandle {
-    void* bink;  // 00  // src: FO4_PDB (confidence: medium) (Movie::pBink)
-};
-static_assert(sizeof(Struct_1411b3ef0_binkHandle) == 0x8, "Struct_1411b3ef0_binkHandle layout");
-}
+// MoviePlaybackEntry in sub_1411b3ef0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1411b3ef0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b3ef0_self {
@@ -95,16 +89,7 @@ struct Struct_1411b3ef0_self {
 };
 static_assert(sizeof(Struct_1411b3ef0_self) == 0x28, "Struct_1411b3ef0_self layout");
 }
-namespace {
-// Struct_1411b42a0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1411b42a0_ref {
-    unsigned char _pad_0[0x28];
-    char loading;  // 28  // src: FO4_PDB (confidence: medium) (Movie::bLoading)
-};
-static_assert(sizeof(Struct_1411b42a0_ref) == 0x29, "Struct_1411b42a0_ref layout");
-}
-namespace {
-}
+// MoviePlaybackEntry in sub_1411b42a0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1411b42e0_vtable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b42e0_vtable {
@@ -329,9 +314,9 @@ __int64 MoviePlayer::Pause() {
     SKD_FN(1411b3ef0);
     Struct_1411b3ef0_self* self /* src: GUESS (medium) */ = (Struct_1411b3ef0_self*)this;
     __int64 prevHandle;  // src: GUESS (medium)
-    Struct_1411b3ef0_binkHandle* binkHandle = (Struct_1411b3ef0_binkHandle*)self->currentMovie;  // src: GUESS (medium)
+    MoviePlaybackEntry* binkHandle = (MoviePlaybackEntry*)self->currentMovie;  // src: GUESS (medium)
     if (binkHandle) {
-        BinkPause(binkHandle->bink, 1);
+        BinkPause(binkHandle->binkHandle, 1);
         prevHandle = (long long)self->currentMovie;
         self->pausedMovie = prevHandle;  // keeps the handle for later resume/close
         self->currentMovie = 0;
@@ -344,8 +329,8 @@ void MoviePlayer::WaitForSequenceToBegin() {
     SKD_FN(1411b42a0);
     MoviePlayer* self /* src: GUESS (medium) */ = this;
     while (self->sequenceThreadHandle) {
-        Struct_1411b42a0_ref* ref = (Struct_1411b42a0_ref*)self->currentMovie;  // src: GUESS (low) (only the shape is known)
-        if (ref && !ref->loading)
+        MoviePlaybackEntry* ref = (MoviePlaybackEntry*)self->currentMovie;  // src: GUESS (low) (only the shape is known)
+        if (ref && !ref->isLoading)
             break;
         Sleep(1);
     }

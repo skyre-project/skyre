@@ -98,17 +98,7 @@ struct LockGuard {
     }
 };
 }
-namespace {
-// Struct_140163a10_extra: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of ExtraFromAlias at the same offsets
-struct Struct_140163a10_extra {
-    unsigned char _pad_0[0x10];
-    void* quest;                        // 10
-    unsigned int aliasID;                 // 18
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140163a10_extra) == 0x20, "Struct_140163a10_extra layout");
-}
+// ExtraFromAlias in sub_140163a10: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 extern "C" char DAT_1417e9a18[];
 extern "C" void* ExtraDataList_Add(char* self, void* arg);  // 14017e0e0
 extern "C" void ExtraDataList_RemoveExtra(BaseExtraList* self, void* a, bool b);  // 14017fa30
@@ -352,14 +342,14 @@ long long BaseExtraList::SetFromAlias(TESQuest* alias /* src: GUESS (medium) */,
     char* lock = (char*)&((ExtraDataList*)this)->_lock;  // src: GUESS (high)
     BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
     long long* found = (long long*)this->GetExtraByType(0x95);  // src: GUESS (medium)
-    Struct_140163a10_extra* extra = (Struct_140163a10_extra*)found;  // src: GUESS (medium)
+    ExtraFromAlias* extra = (ExtraFromAlias*)found;  // src: GUESS (medium)
     long long result = (long long)found;  // src: GUESS (high)
     if (alias) {
         if (!found) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             ExtraFromAlias* newEntry = (ExtraFromAlias*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
-            extra = (Struct_140163a10_extra*)newEntry;
+            extra = (ExtraFromAlias*)newEntry;
             if (newEntry) {
                 newEntry->next = 0;
                 *(void**)newEntry = ExtraFromAlias_vftable;

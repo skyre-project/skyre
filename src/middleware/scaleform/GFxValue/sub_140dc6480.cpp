@@ -1,3 +1,4 @@
+#include "types/GASFnCall.h"
 // name: GASAmpMarkerCtorFunction::AddMarker  // src: GUESS (confidence: medium) (ActionScript AMP marker function: gives the first argument's text to the statistics)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Releases a refcounted holder at a1+0x30 (via sub_140d0ead0 / sub_140de7f50) and marks *(a1+8) = 1; returns char.
@@ -11,19 +12,7 @@ struct Struct_140dc6480_v7 {
 static_assert(sizeof(Struct_140dc6480_v7) == 0x2BE8, "Struct_140dc6480_v7 layout");
 }
 
-namespace {
-// Struct_140dc6480_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of GASFnCall at the same offsets
-struct Struct_140dc6480_a1 {
-    unsigned char _pad_0[0x8];
-    void* Result;  // 08
-    unsigned char _pad_10[0x20];
-    void* Env;                        // 30
-    int NArgs;                          // 38
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140dc6480_a1) == 0x40, "Struct_140dc6480_a1 layout");
-}
+// GASFnCall in sub_140dc6480: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140dc6480_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -43,7 +32,7 @@ extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" char* GASFnCall_Arg(char* a, int b);  // 140d0c7f0
 extern "C" char GFxAmpViewStats_AddMarker(long long a, long long b);  // 140de7f50
 
-extern "C" char sub_140dc6480(Struct_140dc6480_a1* object /* src: GUESS (low) */) {
+extern "C" char sub_140dc6480(GASFnCall* object /* src: GUESS (low) */) {
     unsigned char* unk08 = (unsigned char*)object->Result;
     char result = ((char (*)(unsigned char*))GASValue_DropRefs)(unk08);
     *unk08 = 1;

@@ -1,20 +1,10 @@
 // name: BSShaderAccumulator::FinishAccumulatingMode24  // src: COMMUNITY (CrashLogger; the code agrees: installed at finish-accumulating table index 24; drains pass group)
 // sub_141520610: if a1->+0x10 set, unlink/release list at a1->+0x130->+0x60, then sub_14155ee00(a1->+0x130)
 #include "types/BSSimpleListNode.h"
+#include "types/BSShaderAccumulator.h"
 #include "global_names.h"  // global names
 struct BSSimpleListNode;
 
-namespace {
-// Struct_141520610_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BSShaderAccumulator at the same offsets
-struct Struct_141520610_self {
-    unsigned char _pad_0[0x10];
-    void* unk10;  // 10
-    unsigned char _pad_18[0x118];
-    void* batchRenderer;  // 130
-};
-static_assert(sizeof(Struct_141520610_self) == 0x138, "Struct_141520610_self layout");
-}
 
 namespace {
 // Struct_141520610_group: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -33,8 +23,8 @@ extern "C" char DAT_1436939f0[];
 extern "C" int BSBatchRenderer_ReturnPassListNodeToPool(BSSimpleListNode*, void*);  // 1415613c0: src: GUESS (medium) (known as ReleaseRenderPassToPool)
 extern "C" long long sub_14155ee00(void*);
 
-extern "C" long long sub_141520610(Struct_141520610_self* self /* src: GUESS (medium) */) {
-    if (self->unk10) {
+extern "C" long long sub_141520610(BSShaderAccumulator* self /* src: GUESS (medium) */) {
+    if (self->camera) {
         Struct_141520610_group* group = (Struct_141520610_group*)self->batchRenderer;  // src: GUESS (low)
         if (group->unk6C) {
             // Drain the singly linked entry list, releasing each entry as it is unlinked.

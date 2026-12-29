@@ -90,14 +90,7 @@ struct Struct_14045f920_n {
 static_assert(sizeof(Struct_14045f920_n) == 0x84, "Struct_14045f920_n layout");
 }
 
-namespace {
-// Struct_14045f510_pkgRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14045f510_pkgRef {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14045f510_pkgRef) == 0x10, "Struct_14045f510_pkgRef layout");
-}
+// BGSPackageDataRef in sub_14045f510: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_14045f920_t: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -535,7 +528,7 @@ void BGSProcedureActivateExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUES
     bool hasRadius = this->location != nullptr;  // src: GUESS (medium) flag: radius-world ref present
     char resultByte = 0xFF;  // src: GUESS (medium) default when no peer
     if (peer) {
-        Struct_14045f510_pkgRef* pkgRef = (Struct_14045f510_pkgRef*)this->activateItem;  // src: GUESS (low)
+        BGSPackageDataRef* pkgRef = (BGSPackageDataRef*)this->activateItem;  // src: GUESS (low)
         char* target = pkgRef ? (char*)&pkgRef->unk08 : 0;  // src: GUESS (low)
         resultByte = BGSPackageDataList_GetUIDForData((char*)&peer->packageData[0], target);
     }

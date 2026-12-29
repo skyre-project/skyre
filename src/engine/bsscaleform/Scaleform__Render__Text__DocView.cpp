@@ -21,6 +21,8 @@
 #include "types/Struct_140e4b740.h"
 #include "types/Struct_140e4cd90.h"
 #include "types/GFxTextSpanRecord.h"
+#include "types/GFxTextLineBuffer.h"
+#include "types/GParagraph.h"
 #include <string.h>
 #include "public_slots.h"
 #include "global_names.h"  // global names
@@ -152,17 +154,7 @@ struct Struct_140e48ee0_child {
 };
 static_assert(sizeof(Struct_140e48ee0_child) == 0xB0, "Struct_140e48ee0_child layout");
 }
-namespace {
-// Struct_140e48ee0_entryArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of GFxTextLineBuffer at the same offsets
-struct Struct_140e48ee0_entryArray {
-    unsigned long long Lines;           // 00
-    unsigned long long Lines_Size;           // 08
-};
-static_assert(sizeof(Struct_140e48ee0_entryArray) == 0x10, "Struct_140e48ee0_entryArray layout");
-}
-namespace {
-}
+// GFxTextLineBuffer in sub_140e48ee0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" char GFxDrawingContext_Display(void* a1, void* a2, void* a3, const void* a4, int a5, unsigned char a6);  // 140e06f20
 extern "C" unsigned int GFxTextLineBuffer_GetVScrollOffsetInTwips(const void* a1);  // 140e332c0
 extern "C" void Scaleform_Render_Text_DocView_Format(void* self);  // 140e4b740
@@ -1016,14 +1008,7 @@ struct Struct_140e4f0b0_lineArr {
 };
 static_assert(sizeof(Struct_140e4f0b0_lineArr) == 0x10, "Struct_140e4f0b0_lineArr layout");
 }
-namespace {
-// Struct_140e4f0b0_styledText: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140e4f0b0_styledText {
-    unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
-};
-static_assert(sizeof(Struct_140e4f0b0_styledText) == 0x40, "Struct_140e4f0b0_styledText layout");
-}
+// GParagraph in sub_140e4f0b0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
 extern "C" void GFxTextFormat_dtor(char* self);  // 140d403b0
 extern "C" long long* GFxTextParagraph_FormatRunIterator_times(long long* a1);  // 140e3b9a0
@@ -1117,8 +1102,6 @@ struct Struct_140e4faf0_list {
     unsigned long long unk08;           // 08
 };
 static_assert(sizeof(Struct_140e4faf0_list) == 0x10, "Struct_140e4faf0_list layout");
-}
-namespace {
 }
 namespace {
 // Struct_140e500c0_children: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1220,7 +1203,7 @@ char Scaleform__Render__Text__DocView::CreateVisibleTextLayout(Struct_140e48ee0*
     _ReadWriteBarrier();
     (void)localCopy;
 
-    Struct_140e48ee0_entryArray* entryArray = (Struct_140e48ee0_entryArray*)&srcState->unk48;  // {data, count} array (src: GUESS (low))
+    GFxTextLineBuffer* entryArray = (GFxTextLineBuffer*)&srcState->unk48;  // {data, count} array (src: GUESS (low))
     float layoutWidth = srcState->unk84;  // src: GUESS (medium)
     float layoutHeight = GFxTextLineBuffer_GetVScrollOffsetInTwips(entryArray);  // src: GUESS (medium)
 
@@ -1955,7 +1938,7 @@ unsigned int Scaleform__Render__Text__DocView::IsUrlAtPoint(float pointX /* src:
                 RunLookup run;
                 GFxStyledText_GetParagraphByIndex((char*)self->unk10, (long long*)&run, absPos, &localOff);
                 if (run.arr && run.idx >= 0 && run.idx < (int64_t)run.arr->unk08) {
-                    Struct_140e4f0b0_styledText* styledText = (Struct_140e4f0b0_styledText*)*(char**)(*(uint64_t*)run.arr + 8 * run.idx);
+                    GParagraph* styledText = (GParagraph*)*(char**)(*(uint64_t*)run.arr + 8 * run.idx);
                     TextFormat fmt;
                     GFxTextParagraph_GetTextFormat((char*)styledText, (char*)&fmt, localOff, localOff + 1);
                     FormatIter fmtIt;

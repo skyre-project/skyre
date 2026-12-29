@@ -127,19 +127,6 @@ extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140
 extern "C" void TESIdleManager_GetBehaviorGraphNameFromModelAnd3D(const char* a1, NiNode* a2, void* a3);  // 1403b9f30
 extern "C" bool TESNPC_GetRootBehaviorGraphName(char* self, void* x);  // 1403be360
 struct TESFile;
-namespace {
-// Struct_1403b8480_owner_2: the part of an object this function uses; src: SHAPE (a view, used as TESIdleManager by the code it comes from or goes to, field names from there)
-struct Struct_1403b8480_owner_2 {
-    unsigned char _pad_0[0x38];
-    void* loadedIdleArrayBuffer;  // 38
-    unsigned char _pad_40[0x8];
-    unsigned int loadedIdleArraySize;  // 48
-    unsigned char _pad_4C[0x4];
-};
-static_assert(sizeof(Struct_1403b8480_owner_2) == 0x50, "Struct_1403b8480_owner_2 layout");
-}
-namespace {
-}
 struct IAllocatorFunctor;
 extern "C" char DAT_1417e16e8[];
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
@@ -170,8 +157,6 @@ struct Struct_1403b85a0_key {
 static_assert(sizeof(Struct_1403b85a0_key) == 0x30, "Struct_1403b85a0_key layout");
 }
 namespace {
-}
-namespace {
 // Struct_1403b8620_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403b8620_obj {
     void* unk00;  // 00
@@ -194,8 +179,6 @@ struct Str {
     Str() {}
     ~Str() { BSFixedString_Release(this); }
 };
-}
-namespace {
 }
 namespace {
 // Struct_1403b8e80_base: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -422,9 +405,9 @@ void TESIdleManager::AddLoadedIdle(TESIdleForm* form /* src: GUESS (medium) */) 
     TESIdleManager* owner /* src: GUESS (medium) */ = this;
     if (!form)
         return;
-    void** table = &((Struct_1403b8480_owner_2*)owner)->loadedIdleArrayBuffer;  // src: GUESS (medium)
-    Functor f((char*)&((Struct_1403b8480_owner_2*)owner)->loadedIdleArrayBuffer);
-    unsigned bucketIdx = BSTArrayBase_AddUninitialized(&((Struct_1403b8480_owner_2*)owner)->loadedIdleArraySize, &f,  // src: GUESS (low)
+    void** table = &((TESIdleManager*)owner)->loadedIdleArrayBuffer;  // src: GUESS (medium)
+    Functor f((char*)&((TESIdleManager*)owner)->loadedIdleArrayBuffer);
+    unsigned bucketIdx = BSTArrayBase_AddUninitialized(&((TESIdleManager*)owner)->loadedIdleArraySize, &f,  // src: GUESS (low)
                                                        owner->loadedIdleArrayAllocSize, 8);  // src: GUESS (medium)
     if (bucketIdx != 0xFFFFFFFFu)
         ((void**)*table)[bucketIdx] = form;

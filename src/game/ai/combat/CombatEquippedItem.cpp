@@ -6,19 +6,9 @@
 #include <intrin.h>
 #include "types/NiRefObject.h"
 #include "types/BGSSaveGameBuffer.h"
-namespace {
-}
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 extern "C" void* AITimeStamp_LoadGame(float* p, BGSLoadGameBuffer* a2);  // 140736ff0
 struct BGSSaveGameBuffer;
-namespace {
-// Struct_140823950_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatEquippedItem by the code it comes from or goes to, field names from there)
-struct Struct_140823950_self {
-    void* item;                           // 00
-    unsigned char equippedTimeStamp[0x8];  // 08  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatEquippedItem::fEquippedTimeStamp)
-};
-static_assert(sizeof(Struct_140823950_self) == 0x10, "Struct_140823950_self layout");
-}
 struct VObj;
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 extern "C" void* AITimeStamp_SaveGame(float* p, BGSSaveGameBuffer* q);  // 140736f90
@@ -46,7 +36,7 @@ void* CombatEquippedItem::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name s
 // Known callee names: sub_140854fa0 = SaveObjectReference, sub_140736f90 = SaveGame_WriteOffsetFloat.
 void* CombatEquippedItem::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(140823950);
-    Struct_140823950_self* self /* src: GUESS (medium) */ = (Struct_140823950_self*)this;
+    CombatEquippedItem* self /* src: GUESS (medium) */ = this;
     // self's first field is a VObj* that is passed along with stream.
     CombatObject_Save(apSaveGameBuffer, self->item);
     return AITimeStamp_SaveGame((float*)&self->equippedTimeStamp, apSaveGameBuffer);

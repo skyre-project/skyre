@@ -11,6 +11,7 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include "types/NiStream.h"
+#include "types/hkpAngularDashpotAction.h"
 #include <intrin.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "global_names.h"  // global names
@@ -70,15 +71,7 @@ struct Struct_1410bcca0_cinfo {
 static_assert(sizeof(Struct_1410bcca0_cinfo) == 0x38, "Struct_1410bcca0_cinfo layout");
 }
 
-namespace {
-// Struct_1410bcca0_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410bcca0_mem {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_1410bcca0_mem) == 0x10, "Struct_1410bcca0_mem layout");
-}
+// hkpAngularDashpotAction in sub_1410bcca0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1410bcca0_action: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -278,8 +271,8 @@ void bhkAngularDashpotAction::CreateHavokObject(char* cinfo /* src: GUESS (low) 
     SKD_FN(1410bcca0);
     TagScope_1410bcca0 tag(0x31);
     void** router = *(void***)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low)
-    Struct_1410bcca0_mem* mem = (Struct_1410bcca0_mem*)(*(char* (**)(void*, int))(*(char**)router + 8))(router, 0x60);  // src: GUESS (low)
-    mem->unk08 = 0x60;
+    hkpAngularDashpotAction* mem = (hkpAngularDashpotAction*)(*(char* (**)(void*, int))(*(char**)router + 8))(router, 0x60);  // src: GUESS (low)
+    mem->memSizeAndFlags = 0x60;
     // hkp action ctor; entities come from the cinfo, user data is 0
     Struct_1410bcca0_action* action = (Struct_1410bcca0_action*)hkpAngularDashpotAction_ctor(mem, ((Struct_1410bcca0_cinfo*)cinfo)->unk08, ((Struct_1410bcca0_cinfo*)cinfo)->unk10, nullptr);  // src: GUESS (medium)
     action->unk50 = ((Struct_1410bcca0_cinfo*)cinfo)->unk30;

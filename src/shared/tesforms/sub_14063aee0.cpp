@@ -3,17 +3,12 @@
 #include "types/BGSSaveFormBuffer.h"
 #include "types/MemoryManager.h"
 #include "types/ScrapHeap.h"
+#include "types/_nested.h"
 #include <string.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_14063aee0_recordOut: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BGSSaveLoadBuffer, field names from there)
-struct Struct_14063aee0_recordOut {
-    void* buffer;  // 00
-};
-static_assert(sizeof(Struct_14063aee0_recordOut) == 0x8, "Struct_14063aee0_recordOut layout");
-}
+// BGSSaveLoadBuffer in sub_14063aee0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 typedef unsigned long long u64;
 
@@ -28,7 +23,7 @@ extern "C" void SaveGameSizeToBuffer(void* p, unsigned int n, int k);  // 140614
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
-extern "C" char* sub_14063aee0(Struct_14063aee0_recordOut* recordOut /* src: GUESS (medium) */, BGSSaveFormBuffer* srcRecord /* src: GUESS (medium) */) {
+extern "C" char* sub_14063aee0(clib::BGSSaveLoadBuffer* recordOut /* src: GUESS (medium) */, BGSSaveFormBuffer* srcRecord /* src: GUESS (medium) */) {
     char buf[0x1000];
     char* srcBuf;  // src: GUESS (medium) (source data pointer, freed at end if heap)
     char* srcData = (char*)srcRecord->buffer;  // src: GUESS (medium)

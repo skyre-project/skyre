@@ -4,15 +4,9 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "skd_ints.h"
+#include "types/SynchronizedQueue.h"
 
-namespace {
-// Struct_14059e4c0_owner: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of SynchronizedQueue, field names from there)
-struct Struct_14059e4c0_owner {
-    unsigned char _pad_0[0x34];
-    unsigned int queueLock;  // 34
-};
-static_assert(sizeof(Struct_14059e4c0_owner) == 0x38, "Struct_14059e4c0_owner layout");
-}
+// SynchronizedQueue in sub_14059e4c0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_14059e4c0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -78,7 +72,7 @@ struct LockGuard {
 }  // namespace
 
 // owner holds the queue's spin lock at +0x34 and the thread record lookup
-extern "C" bool sub_14059e4c0(Struct_14059e4c0_owner* owner /* src: GUESS (medium) */, u64* outVal /* src: GUESS (high) */) {
+extern "C" bool sub_14059e4c0(SynchronizedQueue* owner /* src: GUESS (medium) */, u64* outVal /* src: GUESS (high) */) {
     LockGuard guard((volatile unsigned long*)&owner->queueLock);  // src: GUESS (medium)
     ThreadRecord* rec = (ThreadRecord*)SynchronizedQueue_GetThreadInterface_9e280(owner);  // src: GUESS (medium)
     unsigned spins = 0;  // src: GUESS (medium)

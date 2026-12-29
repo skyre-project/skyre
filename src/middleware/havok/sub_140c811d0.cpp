@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/hkpCollisionInput.h"
 #include "types/hkpCollisionAgent.h"
+#include "types/hkpPhantomAgent.h"
 
 namespace {
 // Struct_140c811d0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -14,14 +15,6 @@ static_assert(sizeof(Struct_140c811d0_unk00) == 0x60, "Struct_140c811d0_unk00 la
 
 namespace {
 struct Struct_140c811d0_p;
-}
-namespace {
-// Struct_140c811d0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkpPhantomAgent, field names from there)
-struct Struct_140c811d0_a1 {
-    unsigned char _pad_0[0x18];
-    Struct_140c811d0_p* collidableA;  // 18
-};
-static_assert(sizeof(Struct_140c811d0_a1) == 0x20, "Struct_140c811d0_a1 layout");
 }
 
 namespace {
@@ -102,7 +95,7 @@ struct Struct_140c811d0_v5 {
 };
 static_assert(sizeof(Struct_140c811d0_v5) == 0x20, "Struct_140c811d0_v5 layout");
 }
-extern "C" hkpCollisionAgent* sub_140c811d0(Struct_140c811d0_a1* bodyA, Struct_140c811d0_a2* bodyB, hkpCollisionInput* input) {
+extern "C" hkpCollisionAgent* sub_140c811d0(hkpPhantomAgent* bodyA, Struct_140c811d0_a2* bodyB, hkpCollisionInput* input) {
     Struct_140c811d0_v3* curBodyA = (Struct_140c811d0_v3*)bodyA;
     Struct_140c811d0_v5* shapeA = (Struct_140c811d0_v5*)*(void**)bodyA;
     Struct_140c811d0_v6* currentBody = (Struct_140c811d0_v6*)bodyB;
@@ -114,7 +107,7 @@ extern "C" hkpCollisionAgent* sub_140c811d0(Struct_140c811d0_a1* bodyA, Struct_1
             p = p->unk18;
         }
         void** j = (void**)bodyA;
-        p = bodyA->collidableA;
+        p = (Struct_140c811d0_p*)bodyA->collidableA;
         while (p) {
             j = (void**)p;
             p = p->unk18;

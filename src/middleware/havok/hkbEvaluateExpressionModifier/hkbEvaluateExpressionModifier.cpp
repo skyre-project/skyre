@@ -103,14 +103,7 @@ struct Struct_140b083f0_c2 {
 static_assert(sizeof(Struct_140b083f0_c2) == 0x18, "Struct_140b083f0_c2 layout");
 }
 
-namespace {
-// Struct_140b084a0_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b084a0_mem {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140b084a0_mem) == 0xA, "Struct_140b084a0_mem layout");
-}
+// hkbCompiledExpressionSet in sub_140b084a0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140b084a0_p88: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -239,6 +232,7 @@ struct ArrData_140b09350;
 
 #include "types/hkbEvaluateExpressionModifierInternalExpressionData.h"
 #include "types/hkbEvaluateExpressionModifierInternalState.h"
+#include "types/hkbCompiledExpressionSet.h"
 #include "global_names.h"  // global names
 
 typedef clib::hkArrayOf<hkbEvaluateExpressionModifierInternalExpressionData> ExpressionStates;
@@ -447,8 +441,8 @@ void hkbEvaluateExpressionModifier::precompute_084a0(hkbContext* context /* src:
 
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* alloc = tls->heap;
-    Struct_140b084a0_mem* mem = (Struct_140b084a0_mem*)alloc->blockAlloc(0x38);
-    mem->unk08 = 0x38;
+    hkbCompiledExpressionSet* mem = (hkbCompiledExpressionSet*)alloc->blockAlloc(0x38);
+    mem->memSizeAndFlags = 0x38;
     RefObj* obj = hkbCompiledExpressionSet_ctor(mem);
 
     RefObj* old = (RefObj*)this->compiledExpressionSet;

@@ -279,8 +279,6 @@ struct Struct_1411f5e60_self_3 {
 static_assert(sizeof(Struct_1411f5e60_self_3) == 0x10C8, "Struct_1411f5e60_self_3 layout");
 }
 namespace {
-}
-namespace {
 // Struct_1411f5e60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f5e60_self {
     unsigned char _pad_0[0x10A4];
@@ -340,8 +338,6 @@ struct Struct_1411f5f80_entry {
     char* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1411f5f80_entry) == 0x18, "Struct_1411f5f80_entry layout");
-}
-namespace {
 }
 extern "C" unsigned int PathingTaskData_GetRayCastPathToNavmesh(PathingTaskData* a, void* b, void* c, void* d, unsigned char e);  // 1411f4e90
 // 1411f4e90
@@ -404,8 +400,6 @@ struct Struct_1411f6330_recLock {
 };
 static_assert(sizeof(Struct_1411f6330_recLock) == 0x8, "Struct_1411f6330_recLock layout");
 }
-namespace {
-}
 extern "C" unsigned char BSTaskletManager_OpenTaskGroup(BSTaskletManager* a, void* b);  // 140ec3a30
 extern "C" unsigned char BSTaskletManager_CloseTaskGroup(BSTaskletManager* a, void* b);  // 140ec3a80
 extern "C" void ClearDataMapFunctor_call(void* self, void* out, bool flag);  // 1411f7070
@@ -437,14 +431,6 @@ static_assert(sizeof(Struct_1411f5ce0_self) == 0x878, "Struct_1411f5ce0_self lay
 struct Opaque_1411f5ce0_self;
 // Opaque_1411f5ce0_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411f5ce0_unused;
-namespace {
-// Struct_1411f5d60_self_2: the part of an object this function uses; src: SHAPE (a view, used as PathManagerImpl by the code it comes from or goes to, field names from there)
-struct Struct_1411f5d60_self_2 {
-    unsigned char _pad_0[0x1090];
-    unsigned int requestDataMapLock;  // 1090
-};
-static_assert(sizeof(Struct_1411f5d60_self_2) == 0x1094, "Struct_1411f5d60_self_2 layout");
-}
 namespace {
 // Struct_1411f5d60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f5d60_self {
@@ -1074,7 +1060,7 @@ bool PathManagerImpl::LookupAndMarkFlag89(u64* keyPtr /* src: GUESS (medium) */)
     SmartPtr_1411f5d60 ref;  // src: GUESS (medium)
     RefObj_1411f5d60* found = nullptr;  // src: GUESS (medium)
     {
-        LockGuard_1411f5d60 guard((unsigned*)&((Struct_1411f5d60_self_2*)self)->requestDataMapLock);
+        LockGuard_1411f5d60 guard((unsigned*)&((PathManagerImpl*)self)->requestDataMapLock);
         uint64_t key = *keyPtr;  // src: GUESS (high)
         unsigned hash;  // src: GUESS (medium)
         ((unsigned long long (*)(unsigned* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, key);  // CRC32 of the key

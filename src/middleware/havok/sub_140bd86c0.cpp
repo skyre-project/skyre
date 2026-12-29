@@ -2,6 +2,7 @@
 // Resets a dynamic buffer {ptr, count, capacity|flag}; frees ptr via global allocator vtbl+0x20 when capacity is non-negative.
 #include <windows.h>
 #include "types/hkMemoryAllocator.h"
+#include "types/_nested.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -12,15 +13,6 @@ struct Struct_BufReset_p {
 };
 }
 
-namespace {
-// Struct_140bd86c0_self: a record only this function uses, as far as it is known; src: SHAPE (the class is hkArray, field names from there)
-struct Struct_140bd86c0_self {
-    void* data;                        // 00
-    int size;                          // 08
-    int capacityAndFlags;                          // 0C
-};
-static_assert(sizeof(Struct_140bd86c0_self) == 0x10, "Struct_140bd86c0_self layout");
-}
 
 extern "C" char DAT_1420bce08[];
 
@@ -34,7 +26,7 @@ struct BufReset {
 };
 }
 
-extern "C" long long sub_140bd86c0(Struct_140bd86c0_self* self) {
+extern "C" long long sub_140bd86c0(clib::hkArray* self) {
     BufReset g = {(char*)self};
     self->size = 0;
     int v = self->capacityAndFlags;

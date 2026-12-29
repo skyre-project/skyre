@@ -5,19 +5,12 @@
 // sub_1402d3e00), call sub_14151dbf0((BSGrassShaderProperty*)(owner+0x128), idx+1), and zero the owner's dword slot. Lock released with a store.
 #include "types/CellGrassArray.h"
 #include "types/BSGrassShaderProperty.h"
+#include "types/TESObjectCELL.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct BaseExtraList;
 struct CellGrassArray;
 
-namespace {
-// Struct_1402cb4f0_holder: a record only this function uses, as far as it is known; src: SHAPE (the class is TESObjectCELL, field names from there)
-struct Struct_1402cb4f0_holder {
-    unsigned char _pad_0[0x48];
-    unsigned char extraList[0x8];  // 48  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1402cb4f0_holder) == 0x50, "Struct_1402cb4f0_holder layout");
-}
 
 namespace {
 // Struct_1402cb4f0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -56,7 +49,7 @@ extern "C" char DAT_14332e210[];
 extern "C" CellGrassArray* ExtraDataList_GetGrassHandleArray(BaseExtraList* a, char b);  // 140173540
 extern "C" unsigned int BSTArray_float_AppendCopies(void* arr, const void* val, unsigned int count);  // 1402d3e00: append count copies of *val
 
-extern "C" void sub_1402cb4f0(Struct_1402cb4f0_holder* holder /* src: GUESS (low) */) {
+extern "C" void sub_1402cb4f0(TESObjectCELL* holder /* src: GUESS (low) */) {
     if (!*(unsigned char*)bEnableGrassFade_Grass)
         return;
     CellGrassArray* table = ExtraDataList_GetGrassHandleArray((BaseExtraList*)&holder->extraList, 0);  // src: GUESS (medium)

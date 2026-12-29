@@ -139,14 +139,6 @@ struct Struct_140625850_ref {
 static_assert(sizeof(Struct_140625850_ref) == 0x10, "Struct_140625850_ref layout");
 }
 
-namespace {
-// Struct_140625b90_this: the part of an object this function uses; src: SHAPE (a view, used as BGSSaveLoadManager by the code it comes from or goes to, field names from there)
-struct Struct_140625b90_this {
-    unsigned char _pad_0[0x261];
-    unsigned char sysUtilLoadDataComplete;  // 261
-};
-static_assert(sizeof(Struct_140625b90_this) == 0x262, "Struct_140625b90_this layout");
-}
 
 namespace {
 struct Struct_140625b90_reqData;
@@ -1766,8 +1758,8 @@ long long BGSSaveLoadManager::ProcessPendingRequests() {
         } else {
             switch (reqType) {
             case 0xD0002000u:
-                if (((Struct_140625b90_this*)this)->sysUtilLoadDataComplete == 1) {
-                    ((Struct_140625b90_this*)this)->sysUtilLoadDataComplete = 0;
+                if (this->sysUtilLoadDataComplete == 1) {
+                    this->sysUtilLoadDataComplete = 0;
                     const char* fileName = str_Empty_19;  // src: GUESS (medium)
                     Struct_140625b90_oldRef* saveCtx = (Struct_140625b90_oldRef*)*(char**)&this->saveLoadFile;  // src: GUESS (low)
                     if (saveCtx->unkBB0)

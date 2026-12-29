@@ -3,6 +3,7 @@
 #include "types/BSSaveDataSystemUtility.h"
 #include "skd_ints.h"
 #include "types/BSWin32SaveDataSystemUtility.h"
+#include "types/BSSaveDataSystemUtility__Entry.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
@@ -16,15 +17,7 @@ struct Opaque_14062ac20_form;
 // Opaque_14062ac20_inserted: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14062ac20_inserted;
 
-namespace {
-// Struct_14062ac20_entry: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSSaveDataSystemUtility::Entry, field names from there)
-struct Struct_14062ac20_entry {
-    unsigned char _pad_0[0x189];
-    unsigned char modded;  // 189
-    unsigned char _pad_18A[0x6];
-};
-static_assert(sizeof(Struct_14062ac20_entry) == 0x190, "Struct_14062ac20_entry layout");
-}
+// BSSaveDataSystemUtility::Entry in sub_14062ac20: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_14062ac20_nameRec_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14062ac20_nameRec::unk00; class not known)
@@ -121,7 +114,7 @@ extern "C" long long sub_14062ac20(Opaque_14062ac20_form* form /* src: GUESS (lo
         size_t offset = 0;  // src: GUESS (medium)
         unsigned remaining = count;  // src: GUESS (medium)
         do {
-            Struct_14062ac20_entry* entry = (Struct_14062ac20_entry*)((char*)entries[0] + offset);  // src: GUESS (medium)
+            BSSaveDataSystemUtility__Entry* entry = (BSSaveDataSystemUtility__Entry*)((char*)entries[0] + offset);  // src: GUESS (medium)
             Struct_14062ac20_nameRec* nameRec = (Struct_14062ac20_nameRec*)BSSaveDataSystemUtility_Entry_GetCharacterNameAddress((char*)entry);  // src: GUESS (medium)
             const char* name = (const char*)nameRec->unk00;  // src: GUESS (medium)
             if (!name)

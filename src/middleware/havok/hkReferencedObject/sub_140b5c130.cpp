@@ -16,14 +16,7 @@ struct Struct_140b5c130_140b5c130 {
 };
 }
 
-namespace {
-// Struct_140b5c130_v13: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpSimulationIsland, field names from there)
-struct Struct_140b5c130_v13 {
-    unsigned char _pad_0[0x2C];
-    unsigned short storageIndex;  // 2C
-};
-static_assert(sizeof(Struct_140b5c130_v13) == 0x2E, "Struct_140b5c130_v13 layout");
-}
+// hkpSimulationIsland in sub_140b5c130: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140b5c130_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -82,12 +75,12 @@ extern "C" __int64 sub_140b5c130(hkpWorld* self, hkpAction* action, hkpEntity* e
     __int64 result = (*(__int64 (**)(void*, void*))(*(char**)action + 0x20))(action, &arr);
     int entityIndex = 0;
     void** v12 = arr.data;
-    Struct_140b5c130_v13* island = 0;
+    hkpSimulationIsland* island = 0;
     if (arr.size > 0) {
         char** p = (char**)arr.data;
         do {
             if (*p != (char*)entity) {
-                island = (Struct_140b5c130_v13*)((Struct_140b5c130_140b5c130*)(*p))->unk130;
+                island = (hkpSimulationIsland*)((Struct_140b5c130_140b5c130*)(*p))->unk130;
                 if (island->storageIndex != 0xFFFF)
                     break;
             }

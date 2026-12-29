@@ -26,14 +26,7 @@ struct Struct_140ba3820_a3 {
 static_assert(sizeof(Struct_140ba3820_a3) == 0xC, "Struct_140ba3820_a3 layout");
 }
 
-namespace {
-// Struct_140ba3820_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ba3820_v6 {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140ba3820_v6) == 0xA, "Struct_140ba3820_v6 layout");
-}
+// hkpSpringAction in sub_140ba3820: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140ba3820_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -69,8 +62,8 @@ extern "C" hkpAction* /* src: LE_MAP */ sub_140ba3820(hkpSpringAction* a1, Struc
         return nullptr;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    Struct_140ba3820_v6* v6 = (Struct_140ba3820_v6*)obj->blockAlloc(0x80);
-    v6->unk08 = 0x80;
+    hkpSpringAction* v6 = (hkpSpringAction*)obj->blockAlloc(0x80);
+    v6->memSizeAndFlags = 0x80;
     Struct_140ba3820_r* r = (Struct_140ba3820_r*)hkpSpringAction_ctor(v6, *(void**)(a2->unk00), a2->unk00->unk08, *(void**)&a1->userData);
     (*(__m128*)&r->unk50) = *(__m128*)(unsigned char(*)[0x10]) & a1->positionAinA;
     (*(__m128*)&r->unk60) = *(__m128*)(unsigned char(*)[0x10]) & a1->positionBinB;

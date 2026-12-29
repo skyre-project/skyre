@@ -11,6 +11,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/Actor.h"
+#include "types/CombatState.h"
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 
 namespace {
@@ -22,14 +23,7 @@ struct Struct_Hold_p {
 };
 }
 
-namespace {
-// Struct_1408358a0_state: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408358a0_state {
-    unsigned char _pad_0[0x5];
-    unsigned char unk05;  // 05
-};
-static_assert(sizeof(Struct_1408358a0_state) == 0x6, "Struct_1408358a0_state layout");
-}
+// CombatState in sub_1408358a0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 struct Actor;
 struct CombatBlackboardKey;
@@ -74,14 +68,7 @@ extern "C" float DAT_1420a2d28;
 extern "C" char DAT_141953718[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void NiRefObject_dtor_54f30(NiRefObject*);  // 140854f30
-namespace {
-// Struct_1408356e0_state: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408356e0_state {
-    unsigned char _pad_0[0x5];
-    unsigned char unk05;  // 05
-};
-static_assert(sizeof(Struct_1408356e0_state) == 0x6, "Struct_1408356e0_state layout");
-}
+// CombatState in sub_1408356e0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1408356e0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408356e0_unk20 {
@@ -173,7 +160,7 @@ found:
             if (this->inventoryItem->tacticalDuration <= fCombatMagicDefaultLongDuration)
                 castResult = CombatState_CheckTargetEngaged(apCombatController->state);
             else
-                castResult = ((Struct_1408358a0_state*)apCombatController->state)->unk05;
+                castResult = ((CombatState*)apCombatController->state)->unk05;
         }
     }
     return (unsigned int)(unsigned char)(castResult);
@@ -286,7 +273,7 @@ __int64 CombatMagicCasterSummon::CheckShouldEquip(CombatController* apCombatCont
                 if (apMagicItem[0xE] <= fCombatMagicDefaultLongDuration)
                     result = ((unsigned char (*)(char* p))CombatState_CheckTargetEngaged)((char*)apCombatController->state);
                 else
-                    result = ((Struct_1408356e0_state*)apCombatController->state)->unk05;
+                    result = ((CombatState*)apCombatController->state)->unk05;
             }
             // Release the handle reference when this was the last user.
             if (handleRef && ((_InterlockedExchangeAdd((volatile long*)&handleRef->unk28, -1) - 1) & 0x3ff) == 0)

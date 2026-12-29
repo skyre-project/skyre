@@ -1092,23 +1092,12 @@ struct Struct_1404ca3e0_p {
 static_assert(sizeof(Struct_1404ca3e0_p) == 0x20, "Struct_1404ca3e0_p layout");
 }
 struct TES;
-namespace {
-struct Struct_1404ca3e0_cell;
-}
-namespace {
-// Struct_1404ca3e0_cell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1404ca3e0_cell {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1404ca3e0_cell) == 0x18, "Struct_1404ca3e0_cell layout");
-}
+// TESObjectCELL in sub_1404ca3e0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1404ca3e0_p18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ca3e0_p18 {
     unsigned char _pad_0[0x10];
-    Struct_1404ca3e0_cell* unk10;  // 10
+    TESObjectCELL* unk10;  // 10
 };
 static_assert(sizeof(Struct_1404ca3e0_p18) == 0x18, "Struct_1404ca3e0_p18 layout");
 }
@@ -1165,7 +1154,7 @@ struct BatchEntry {
 struct CellMapEntry {
     unsigned int key;
     unsigned int pad;
-    Struct_1404ca3e0_cell* val;
+    TESObjectCELL* val;
     CellMapEntry* next;
 };
 
@@ -2912,7 +2901,7 @@ int NavMeshObstacleManager::PrintDebugText(char* output /* src: GUESS (medium) *
                             int xShift = (int)(short)x << 16;
                             do {
                                 unsigned int key = (unsigned int)xShift | (unsigned short)y;
-                                Struct_1404ca3e0_cell* cell = nullptr;
+                                TESObjectCELL* cell = nullptr;
                                 {
                                     ReadLockGuard guard(CellMapLock);
                                     unsigned int hash;
@@ -2934,11 +2923,11 @@ int NavMeshObstacleManager::PrintDebugText(char* output /* src: GUESS (medium) *
                                     }
                                 }
                                 if (cell) {
-                                    unsigned int flags = cell->unk10;
+                                    unsigned int flags = cell->formFlags;
                                     if (((unsigned char)(flags >> 3) & 1) != 0 || *((char*)(tlsSlot->unk00)->unk5D8) != 0) {
-                                        Struct_1404ca3e0_cell* navArr = (Struct_1404ca3e0_cell*)TESObjectCELL_GetNavMeshArray((char*)cell);
+                                        TESObjectCELL* navArr = (TESObjectCELL*)TESObjectCELL_GetNavMeshArray((char*)cell);
                                         if (navArr) {
-                                            unsigned int navCount = navArr->unk10;
+                                            unsigned int navCount = navArr->formFlags;
                                             for (unsigned int m = 0; m < navCount; ++m) {
                                                 NavMeshPtr navMesh;
                                                 {
@@ -2971,8 +2960,8 @@ int NavMeshObstacleManager::PrintDebugText(char* output /* src: GUESS (medium) *
                                                     }
                                                     if (fmt) {
                                                         Struct_1404ca3e0_p18* obstacleOwner = ((Struct_1404ca3e0_p*)obs.p)->unk18;
-                                                        Struct_1404ca3e0_cell* ownerRecord = obstacleOwner->unk10;
-                                                        unsigned int obsId = ownerRecord->unk10;
+                                                        TESObjectCELL* ownerRecord = obstacleOwner->unk10;
+                                                        unsigned int obsId = ownerRecord->formFlags;
                                                         (*(LogFn*)(*(char**)output + 0x30))(output, 2, 1, fmt, obsId);
                                                     }
                                                 }

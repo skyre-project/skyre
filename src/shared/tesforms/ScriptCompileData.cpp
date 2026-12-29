@@ -15,8 +15,6 @@ struct PlayerCharacter;
 extern "C" TESForm* TESForm_GetFormByNumericID(u32 formID);
 extern "C" PlayerCharacter* DAT_143230778;
 namespace {
-}
-namespace {
 // Struct_1403476d0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403476d0_node {
     long long unk00;                    // 00
@@ -37,14 +35,6 @@ static_assert(sizeof(Struct_1403476d0_entry) == 0x20, "Struct_1403476d0_entry la
 }
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_14183b4e0[];
-namespace {
-// Struct_140347680_self_2: the part of an object this function uses; src: SHAPE (a view, used as ScriptCompileData by the code it comes from or goes to, field names from there)
-struct Struct_140347680_self_2 {
-    unsigned char _pad_0[0x60];
-    unsigned char listRefObjects[0x8];  // 60  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140347680_self_2) == 0x68, "Struct_140347680_self_2 layout");
-}
 namespace {
 // Struct_140347680_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140347680_self {
@@ -207,7 +197,7 @@ void* ScriptCompileData::GetReferencedObject_140347680(unsigned int index) {
     if (!index || index > self->unk40)
         return 0;
 
-    ListNode* node = (ListNode*)((Struct_140347680_self_2*)self)->listRefObjects;
+    ListNode* node = (ListNode*)((ScriptCompileData*)self)->listRefObjects;
     unsigned int i = 1;
     while (node && (node->next || node->item)) {
         if (i >= index)

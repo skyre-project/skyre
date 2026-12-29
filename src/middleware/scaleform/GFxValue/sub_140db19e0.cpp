@@ -1,4 +1,5 @@
 #include "global_names.h"
+#include "types/GASFnCall.h"
 // name: GASStringProto::StringCharCodeAt  // src: GUESS (confidence: medium) (ActionScript charCodeAt: the code of the character at an index, or not a number)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140db19e0: validate Val-indexed numeric source; on success forward double, else store tag-3 fallback value
@@ -12,20 +13,7 @@ struct Struct_140db19e0_v2 {
 static_assert(sizeof(Struct_140db19e0_v2) == 0x50, "Struct_140db19e0_v2 layout");
 }
 
-namespace {
-// Struct_140db19e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of GASFnCall at the same offsets
-struct Struct_140db19e0_a1 {
-    unsigned char _pad_0[0x8];
-    void* Result;                        // 08
-    void* ThisPtr;                        // 10
-    unsigned char _pad_18[0x18];
-    void* Env;                        // 30
-    int NArgs;                          // 38
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140db19e0_a1) == 0x40, "Struct_140db19e0_a1 layout");
-}
+// GASFnCall in sub_140db19e0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140db19e0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -49,7 +37,7 @@ extern "C" void GASValue_SetNumber(char* p, double d);  // 140d2e430
 extern "C" double GASNumberUtil_NaN();  // 140d0b210
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 
-extern "C" void sub_140db19e0(Struct_140db19e0_a1* object /* src: GUESS (low) */) {
+extern "C" void sub_140db19e0(GASFnCall* object /* src: GUESS (low) */) {
     if (!GASFnCall_CheckThisPtr((void**)object, 8)) {
         GASFnCall_ThisPtrError((char*)object, str_String, 0, 0);
         return;

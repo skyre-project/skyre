@@ -37,6 +37,7 @@
 #include "types/BSHandleRefObject.h"
 #include "array_element.h"
 #include "types/BGSSaveGameBuffer.h"
+#include "types/CombatState.h"
 extern "C" void CombatManager_AddLocalActor(char* self, TESObjectREFR* obj);  // 140853180
 extern "C" void SpectatorPackage_AddThreatFromActorToCombatTarget(char* self, Actor* a2);  // 1407c1530
 namespace {
@@ -117,8 +118,6 @@ struct Struct_140851a00_cursor {
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_140851a00_cursor) == 0x18, "Struct_140851a00_cursor layout");
-}
-namespace {
 }
 // Opaque_140851910_arr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140851910_arr;
@@ -334,16 +333,12 @@ struct RefPtr {
 };
 }
 namespace {
-}
-namespace {
 // Struct_140852ca0_DAT_143223E18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140852ca0_DAT_143223E18 {
     unsigned char _pad_0[0x340];
     unsigned int unk340;                // 340
 };
 static_assert(sizeof(Struct_140852ca0_DAT_143223E18) == 0x344, "Struct_140852ca0_DAT_143223E18 layout");
-}
-namespace {
 }
 extern "C" float DAT_14324430C;
 extern "C" float DAT_1420A5048;
@@ -371,14 +366,7 @@ struct Struct_140852df0_self {
 };
 static_assert(sizeof(Struct_140852df0_self) == 0x50, "Struct_140852df0_self layout");
 }
-namespace {
-// Struct_140852df0_state: the part of an object this function uses; src: SHAPE (a view, used as CombatState by the code it comes from or goes to, field names from there)
-struct Struct_140852df0_state {
-    unsigned char _pad_0[0x74];
-    float confidenceModifier;                        // 74
-};
-static_assert(sizeof(Struct_140852df0_state) == 0x78, "Struct_140852df0_state layout");
-}
+// CombatState in sub_140852df0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 extern "C" unsigned Actor_RequestDetectionLevel(char* self, Actor* b, int c);  // 1406a2520
 extern "C" float Actor_CalculateCombatStrength(char* self, float x);  // 1406c9130
 extern "C" bool CombatGroup_IsTarget_18c50(char* self, void* key);  // 140818c50
@@ -410,8 +398,6 @@ struct RefGuard_140852df0 {
 
 }
 struct TESObjectREFR;
-namespace {
-}
 namespace {
 // Struct_140853270_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140853270_tbl {
@@ -538,8 +524,6 @@ struct Struct_140853c70_p {
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140853c70_p) == 0x28, "Struct_140853c70_p layout");
-}
-namespace {
 }
 // Opaque_140853c70_nullVal: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140853c70_nullVal;
@@ -1367,7 +1351,7 @@ bool CombatManager::ShouldPlayCombatMusic() {
                             if ((int)Actor_RequestDetectionLevel((*(char**)&g_pPlayer), ref, 3) > 0) {
                                 CombatController* linked = ref->combatController; // src: GUESS (low) linked object at +0x160
                                 if (linked) {
-                                    sumValue += ((Struct_140852df0_state*)linked->state)->confidenceModifier;
+                                    sumValue += ((CombatState*)linked->state)->confidenceModifier;
                                 }
                             }
                         }

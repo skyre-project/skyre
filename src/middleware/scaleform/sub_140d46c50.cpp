@@ -1,3 +1,4 @@
+#include "types/GFxMovieRoot__ActionQueueType.h"
 // name: GFxMovieRoot::FindPreviousSessionFrameActions  // src: GUESS (confidence: low) (goes back through the action levels for the entries of a character; AddDisplayObject and CallFrameActions call it)
 // locals: src: GUESS (confidence: medium) (named from their use)
 
@@ -32,14 +33,7 @@ struct Struct_140d46c50_v2_el {
 static_assert(sizeof(Struct_140d46c50_v2_el) == 0x18, "Struct_140d46c50_v2_el layout");
 }
 
-namespace {
-// Struct_140d46c50_v2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxMovieRoot::ActionQueueType, field names from there)
-struct Struct_140d46c50_v2 {
-    unsigned char _pad_0[0x90];
-    int ModId;  // 90
-};
-static_assert(sizeof(Struct_140d46c50_v2) == 0x94, "Struct_140d46c50_v2 layout");
-}
+// GFxMovieRoot::ActionQueueType in sub_140d46c50: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140d46c50_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -72,7 +66,7 @@ static_assert(sizeof(Struct_140d46c50_v9) == 0x70, "Struct_140d46c50_v9 layout")
 extern "C" long long GFxMovieRoot_ActionQueueType_AddToFreeList(char* p, char* n);  // 140d42df0
 
 extern "C" long long sub_140d46c50(Struct_140d46c50_a1* self /* src: GUESS (medium) */, int a2) {
-    Struct_140d46c50_v2* unk2510;
+    GFxMovieRoot__ActionQueueType* unk2510;
     int index;
     int searchPriority;
     char* v6;
@@ -83,7 +77,7 @@ extern "C" long long sub_140d46c50(Struct_140d46c50_a1* self /* src: GUESS (medi
     char* nextEntry;
     Struct_140d46c50_v12* unk10;
 
-    unk2510 = (Struct_140d46c50_v2*)&self->unk2510;
+    unk2510 = (GFxMovieRoot__ActionQueueType*)&self->unk2510;
     index = 0;
     searchPriority = 0;
     v6 = 0;

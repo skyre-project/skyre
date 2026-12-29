@@ -51,15 +51,6 @@ struct Struct_1411b0af0_slot {
 static_assert(sizeof(Struct_1411b0af0_slot) == 0x38, "Struct_1411b0af0_slot layout");
 }
 namespace {
-// Struct_1411b0af0_tree: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1411b0af0_tree {
-    unsigned long long unk00;  // 00
-    unsigned char _pad_8[0x20];
-    unsigned long long unk28;  // 28
-};
-static_assert(sizeof(Struct_1411b0af0_tree) == 0x30, "Struct_1411b0af0_tree layout");
-}
-namespace {
 // Struct_BSFreeBlockTreeNode_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_BSFreeBlockTreeNode_unk00_el {
     unsigned char unk00[0x8];  // 00
@@ -328,19 +319,19 @@ long long GHeapAllocLite::pullBest(unsigned long long key /* src: GUESS (low) */
 // sub_1411b0af0: splice a block into the offset-keyed tree at a1+0x20 (fast-path merge or fresh insert), then update a2's size.
 BSFreeBlockTreeNode* GHeapAllocLite::Extend(Struct_1411b0af0* block /* src: GUESS (medium) */, size_t bytesIn /* src: GUESS (low) */) {
     SKD_FN(1411b0af0);
-    Struct_1411b0af0_tree* treeOwner /* src: GUESS (medium) */ = (Struct_1411b0af0_tree*)this;
-    Struct_1411b0af0_tree* tree = treeOwner;  // src: GUESS (medium)
+    GHeapAllocLite* treeOwner /* src: GUESS (medium) */ = this;
+    GHeapAllocLite* tree = treeOwner;  // src: GUESS (medium)
     BSFreeBlockTreeNode* root = (BSFreeBlockTreeNode*)((unsigned long long*)tree + 4);  // src: GUESS (medium)
     BSFreeBlockTreeNode* blockEnd = (BSFreeBlockTreeNode*)(block->unk28 + block->unk20);  // src: GUESS (medium)
     BSFreeBlockTreeNode* found = GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_FindLeEq((unsigned long long*)root, (unsigned long long)((char*)blockEnd - 1));  // src: GUESS (medium)
     BSFreeBlockTreeNode* result;  // src: GUESS (medium)
-    if (found && (char*)found->blockData == (char*)block && (unsigned long long*)((char*)found + (found->blockEnd << tree->unk00)) == (unsigned long long*)blockEnd) {
+    if (found && (char*)found->blockData == (char*)block && (unsigned long long*)((char*)found + (found->blockEnd << tree->MinShift)) == (unsigned long long*)blockEnd) {
         // Fast path: the neighbouring free node is contiguous, so grow it in place.
         unsigned long long oldSize = found->blockEnd;  // src: GUESS (medium)
-        tree->unk28 -= oldSize;
+        tree->FreeBlocks -= oldSize;
         ((void (*)(void* a, void* b))GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_Remove)((unsigned long long*)tree + 3, found);
         ((void (*)(void* tree, void* node))GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_Remove)(root, found);
-        unsigned long long newSize = found->blockEnd + (bytesIn >> tree->unk00);  // src: GUESS (medium)
+        unsigned long long newSize = found->blockEnd + (bytesIn >> tree->MinShift);  // src: GUESS (medium)
         found->blockEnd = newSize;
         found->blockData = block;
         ((void (*)(void* a, void* node))InsertFreeBlockIntoRadixTree)((unsigned long long*)tree + 3, found);
@@ -362,22 +353,22 @@ BSFreeBlockTreeNode* GHeapAllocLite::Extend(Struct_1411b0af0* block /* src: GUES
                         break;
                     cur = (unsigned long long*)slot->unk30;
                     if (result == found) {
-                        tree->unk28 += newSize;
+                        tree->FreeBlocks += newSize;
                         goto LABEL_20;
                     }
                 }
                 slot->unk30 = (unsigned long long)found;
                 found->blockKey = (unsigned long long)cur;
             }
-            tree->unk28 += newSize;
+            tree->FreeBlocks += newSize;
         } else {
             root->rootNode = (unsigned long long)found;
             found->blockKey = (unsigned long long)root;
-            tree->unk28 += newSize;
+            tree->FreeBlocks += newSize;
         }
     } else {
         // Slow path: no contiguous neighbour, so insert the block as a fresh node.
-        unsigned long long shiftedSize = bytesIn >> tree->unk00;  // src: GUESS (medium)
+        unsigned long long shiftedSize = bytesIn >> tree->MinShift;  // src: GUESS (medium)
         blockEnd->blockEnd = shiftedSize;
         blockEnd->blockData = block;
         ((void (*)(void* a, void* node))InsertFreeBlockIntoRadixTree)((unsigned long long*)tree + 3, blockEnd);
@@ -409,7 +400,7 @@ BSFreeBlockTreeNode* GHeapAllocLite::Extend(Struct_1411b0af0* block /* src: GUES
             blockEnd->blockKey = (unsigned long long)root;
         }
     LABEL_19:
-        tree->unk28 += shiftedSize;
+        tree->FreeBlocks += shiftedSize;
     }
 LABEL_20:
     block->unk28 += bytesIn;

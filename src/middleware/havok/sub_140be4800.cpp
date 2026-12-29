@@ -5,18 +5,12 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/hkbAnimationBindingSet.h"
 #include "types/hkbBehaviorGraph.h"
+#include "types/hkbAnimationBindingWithTriggers.h"
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140be4800_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140be4800_mem {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140be4800_mem) == 0xA, "Struct_140be4800_mem layout");
-}
+// hkbAnimationBindingWithTriggers in sub_140be4800: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140be4800_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -237,8 +231,8 @@ extern "C" bool sub_140be4800(hkbBehaviorGraph* a1, Opaque_140be4800_a2* a2, voi
                         if (v13 >= 0 && (int)v13 < v6->bindings.size) {
                             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                             hkMemoryAllocator* allocObj = tls->heap;
-                            Struct_140be4800_mem* mem = (Struct_140be4800_mem*)allocObj->blockAlloc(0x28);
-                            mem->unk08 = 0x28;
+                            hkbAnimationBindingWithTriggers* mem = (hkbAnimationBindingWithTriggers*)allocObj->blockAlloc(0x28);
+                            mem->memSizeAndFlags = 0x28;
                             void* volatile spill = mem;
                             (void)spill;
                             void* obj = hkbAnimationBindingWithTriggers_ctor(mem);

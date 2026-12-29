@@ -57,15 +57,6 @@ struct Struct_1408c8280_manager {
 static_assert(sizeof(Struct_1408c8280_manager) == 0xD8, "Struct_1408c8280_manager layout");
 }
 namespace {
-// Struct_1408c8280_outRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1408c8280_outRef {
-    long long path;                     // 00  // src: FO4_PDB (confidence: high) (CombatBehaviorSearchInvestigateDoor::spPath)
-    unsigned int searchDoorHandle;      // 08  // src: FO4_PDB (confidence: medium) (CombatBehaviorSearchInvestigateDoor::hSearchDoor)
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_1408c8280_outRef) == 0x10, "Struct_1408c8280_outRef layout");
-}
-namespace {
 // Struct_1408c8280_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c8280_state {
     unsigned char _pad_0[0x48];
@@ -181,8 +172,6 @@ static_assert(sizeof(Struct_1408c85a0_mgrSlot) == 0x8, "Struct_1408c85a0_mgrSlot
 }
 // Opaque_1408c85a0_tlsObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408c85a0_tlsObj;
-namespace {
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" int Actor_GetCurrentProcessType(char* a);  // 140675520
 // 140675520
@@ -244,8 +233,6 @@ struct Struct_1408c8860_unk6A0 {
 static_assert(sizeof(Struct_1408c8860_unk6A0) == 0x160, "Struct_1408c8860_unk6A0 layout");
 }
 namespace {
-}
-namespace {
 // Struct_1408c8860_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c8860_tlsBlock {
     unsigned char _pad_0[0x6A0];
@@ -301,7 +288,7 @@ extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140
 // Reconstructs sub_1408c8280 (SkyrimSE.exe 1.7.104.0)
 void CombatBehaviorSearchInvestigateDoor::Enter() {
     SKD_FN(1408c8280);
-    Struct_1408c8280_outRef* outRef /* src: GUESS (medium) */ = (Struct_1408c8280_outRef*)this;
+    CombatBehaviorSearchInvestigateDoor* outRef /* src: GUESS (medium) */ = this;
     // Per-thread base; the manager lives at a fixed chain of offsets from it.
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
     Struct_1408c8280_manager* manager = (Struct_1408c8280_manager*)((Struct_1408c8280_unk158*)(((Struct_1408c8280_unk6A0*)tlsBase->unk6A0)->unk158))->unk20;  // src: GUESS (medium)
@@ -341,7 +328,7 @@ void CombatBehaviorSearchInvestigateDoor::Enter() {
                 long long newRef = CombatPathUtilities_CreatePath_eca50((char*)target, pFloats, kFloat_Neg1_copy2, 2);  // src: GUESS (low)
                 AssignRef((long long*)outRef, newRef);
 
-                long long curRef = outRef->path;  // src: GUESS (low)
+                long long curRef = (long long)outRef->path;  // src: GUESS (low)
                 float scale = fDefaultAngleTolerance;  // src: GUESS (low)
                 float* angleVec = (float*)itemNode->GetLinkedDoorTeleportRotation();  // src: GUESS (low)
                 float angle = angleVec[2] - kFloat_3p141593;  // src: GUESS (low)

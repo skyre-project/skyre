@@ -65,16 +65,6 @@ static_assert(sizeof(Struct_1404a2590_rhs) == 0x18, "Struct_1404a2590_rhs layout
 }
 extern "C" char BGSTopicOrSubtype_differs(void* lhsSub /* src: GUESS (low) */, void* rhsSub /* src: GUESS (low) */);  // 1403ae800
 // sub_1404a25c0: copy qword at +0 and dword at +8 from a2 to a1, calling sub_1403ae7d0 on +0x10 sub-objects
-namespace {
-// Struct_1404a25c0_dstBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404a25c0_dstBase {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
-    unsigned char _pad_C[0x4];
-    unsigned char unk10[0x1];  // 10 only its address is used: extent unknown
-};
-static_assert(sizeof(Struct_1404a25c0_dstBase) == 0x18, "Struct_1404a25c0_dstBase layout");
-}
 extern "C" void sub_1403ae7d0(void* dst, void* src);
 
 // sub_1404a2350  name: PackageEventAction::PackageEventAction  // src: FO4_PDB (PackageEventAction::PackageEventAction, grow rv6 G1)
@@ -184,13 +174,13 @@ char PackageEventAction::Compare(void* rhs__p) {
 // sub_1404a25c0: copy qword at +0 and dword at +8 from a2 to a1, calling sub_1403ae7d0 on +0x10 sub-objects
 unsigned int PackageEventAction::Copy(void* src__p) {
     SKD_FN(1404a25c0);
-    Struct_1404a25c0_dstBase* dst /* src: GUESS (medium) */ = (Struct_1404a25c0_dstBase*)this;
-    Struct_1404a25c0_dstBase* src /* src: GUESS (medium) */ = (Struct_1404a25c0_dstBase*)src__p;
-    Struct_1404a25c0_dstBase* dstBase = dst;  // src: GUESS (medium)
-    Struct_1404a25c0_dstBase* srcBase = src;  // src: GUESS (medium)
-    dstBase->unk00 = srcBase->unk00;
-    sub_1403ae7d0(&dstBase->unk10, &srcBase->unk10);
-    unsigned int value = srcBase->unk08;  // src: GUESS (medium)
-    dstBase->unk08 = value;
+    clib::PackageEventAction* dst /* src: GUESS (medium) */ = (clib::PackageEventAction*)this;
+    clib::PackageEventAction* src /* src: GUESS (medium) */ = (clib::PackageEventAction*)src__p;
+    clib::PackageEventAction* dstBase = dst;  // src: GUESS (medium)
+    clib::PackageEventAction* srcBase = src;  // src: GUESS (medium)
+    dstBase->idle = srcBase->idle;
+    sub_1403ae7d0(&dstBase->topic, &srcBase->topic);
+    unsigned int value = srcBase->type;  // src: GUESS (medium)
+    dstBase->type = value;
     return value;  // src: GUESS (low)
 }

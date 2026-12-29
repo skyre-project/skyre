@@ -4,17 +4,8 @@
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/hkbMessageLog.h"
 
-namespace {
-// Struct_140b1d2b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of hkbMessageLog at the same offsets
-struct Struct_140b1d2b0_a1 {
-    void* messages;                        // 00
-    int maxMessages;                          // 08
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140b1d2b0_a1) == 0x10, "Struct_140b1d2b0_a1 layout");
-}
 
 namespace {
 // Struct_140b1d2b0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -36,7 +27,7 @@ extern "C" void* hkStringPtr_ctor_a7740(unsigned long long* out, unsigned long l
 extern "C" long long hkStringPtr_dtor(void* p);  // 140aa77d0
 
 struct Opaque_140b1d2b0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140b1d2b0(Struct_140b1d2b0_a1* self, Opaque_140b1d2b0_a2* msg /* name src: FO4_PDB */) {
+extern "C" long long sub_140b1d2b0(hkbMessageLog* self, Opaque_140b1d2b0_a2* msg /* name src: FO4_PDB */) {
     int result = sub_140b1d280((char*)self);
     if (result < self->maxMessages) {
         unsigned long long v12;

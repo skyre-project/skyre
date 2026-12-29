@@ -3,8 +3,6 @@
 #include "types/ObjectListIterInterface.h"
 #include <stdint.h>
 namespace {
-}
-namespace {
 // Struct_140451650_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140451650_p {
     unsigned char _pad_0[0x20];
@@ -25,13 +23,6 @@ static_assert(sizeof(Struct_140451680_unk20_el) == 0x30, "Struct_140451680_unk20
 }
 namespace {
 struct Struct_140451680_p;
-}
-namespace {
-// Struct_140451680_self: a record only this function uses, as far as it is known; src: SHAPE (used as ObjectListIterInterface by the code it comes from or goes to, field names from there)
-struct Struct_140451680_self {
-    Struct_140451680_p* objList;  // 00
-};
-static_assert(sizeof(Struct_140451680_self) == 0x8, "Struct_140451680_self layout");
 }
 namespace {
 // Struct_140451680_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -64,8 +55,8 @@ uint64_t* ObjectListIterInterface::Begin(uint64_t* out /* src: GUESS (medium) */
 // sub_140451680: returns end iterator (base + count * 0x30) or nullptr if count is 0
 void** ObjectListIterInterface::End(void** out) {
     SKD_FN(140451680);
-    Struct_140451680_self* self = (Struct_140451680_self*)this;
-    Struct_140451680_p* p = self->objList;
+    ObjectListIterInterface* self = this;
+    Struct_140451680_p* p = (Struct_140451680_p*)self->objList;
     uint32_t count = p->unk30;
     if (!count) {
         *out = nullptr;

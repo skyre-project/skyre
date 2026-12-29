@@ -2,27 +2,10 @@
 // Sets up an empty free list: it will hand out elements of one size and get its memory in blocks.
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "types/hkFreeList.h"
 
 struct hkMemoryAllocator;
 
-// Member names src: HAVOK_SDK (hkFreeList.h)
-struct hkFreeList {
-    void* free;                           // 00
-    size_t elementSize;                   // 08
-    void* lastIncrementalBlock;           // 10
-    void* activeBlocks;                   // 18
-    void* freeBlocks;                     // 20
-    size_t blockSize;                     // 28
-    size_t align;                         // 30
-    size_t numBlockElements;              // 38
-    unsigned char* top;                   // 40
-    unsigned char* blockEnd;              // 48
-    hkMemoryAllocator* elementAllocator;  // 50
-    hkMemoryAllocator* blockAllocator;    // 58
-    size_t totalNumElements;              // 60
-    size_t numFreeElements;               // 68
-};
-static_assert(sizeof(hkFreeList) == 0x70, "hkFreeList layout");
 
 struct MemoryRouter {  // hkMemoryRouter, one per thread
     char unk00[0x58];

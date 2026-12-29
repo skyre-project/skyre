@@ -84,23 +84,7 @@ struct Struct_141048e80_ref {
 static_assert(sizeof(Struct_141048e80_ref) == 0x10, "Struct_141048e80_ref layout");
 }
 
-namespace {
-// Struct_14104e8e0_lockBase: a record only this function uses, as far as it is known; src: SHAPE (used as bhkWorld by the code it comes from or goes to, field names from there)
-struct Struct_14104e8e0_lockBase {
-    unsigned char _pad_0[0xC598];
-    unsigned char worldLock[0x8];  // C598  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14104e8e0_lockBase) == 0xC5A0, "Struct_14104e8e0_lockBase layout");
-}
 
-namespace {
-// Struct_14104e8e0_lockBase2: a record only this function uses, as far as it is known; src: SHAPE (used as bhkWorld by the code it comes from or goes to, field names from there)
-struct Struct_14104e8e0_lockBase2 {
-    unsigned char _pad_0[0xC598];
-    unsigned char worldLock[0x8];  // C598  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14104e8e0_lockBase2) == 0xC5A0, "Struct_14104e8e0_lockBase2 layout");
-}
 
 namespace {
 // Struct_14104c2f0_info: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1194,7 +1178,7 @@ long long bhkWorld::RemoveBatchedConstraints() {
         if (ctx) {
             ahkpWorld* owner = ((bhkSerializable*)self)->GetWorld2();  // src: GUESS (low)
             if (owner) {
-                Struct_14104e8e0_lockBase* lockBase = (Struct_14104e8e0_lockBase*)owner->userData;  // src: GUESS (low)
+                bhkWorld* lockBase = (bhkWorld*)owner->userData;  // src: GUESS (low)
                 if (lockBase && bUseWorldLock_HAVOK)
                     BSReadWriteLock_LockForWrite(&lockBase->worldLock);  // BSReadWriteLock::LockForWrite
             }
@@ -1215,7 +1199,7 @@ long long bhkWorld::RemoveBatchedConstraints() {
             result = (long long)crt_memset(self->pendingConstraintsAndRemovals, 0, (unsigned long long)count << 3);
             self->pendingConstraintCount = 0;
             if (owner) {
-                Struct_14104e8e0_lockBase2* lockBase2 = (Struct_14104e8e0_lockBase2*)owner->userData;  // src: GUESS (low)
+                bhkWorld* lockBase2 = (bhkWorld*)owner->userData;  // src: GUESS (low)
                 if (lockBase2 && bUseWorldLock_HAVOK)
                     result = (long long)(BSReadWriteLock_UnlockForWrite(&lockBase2->worldLock), 0);  // BSReadWriteLock::UnlockForWrite
             }

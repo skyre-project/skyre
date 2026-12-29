@@ -40,14 +40,7 @@ struct Struct_14089fa20_ptr_tls6a0 {
 };
 static_assert(sizeof(Struct_14089fa20_ptr_tls6a0) == 0x160, "Struct_14089fa20_ptr_tls6a0 layout");
 }
-namespace {
-// Struct_14089fa20_linked: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14089fa20_linked {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
-};
-static_assert(sizeof(Struct_14089fa20_linked) == 0x14, "Struct_14089fa20_linked layout");
-}
+// TESObjectREFR in sub_14089fa20: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_14089fa20_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14089fa20_o {
@@ -272,9 +265,9 @@ void CombatBehaviorFleeThroughDoor::Enter() {
                     if ((ref->formFlags & 0x820) || ((char*)ref) == excluded) continue;
                     int* lh = (int*)TESObjectREFR_GetTeleport((char*)ref);  // src: GUESS (low) linked handle
                     unsigned lhc = *lh;
-                    Struct_14089fa20_linked* linked = 0;  // src: GUESS (medium) linked reference
+                    TESObjectREFR* linked = 0;  // src: GUESS (medium) linked reference
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&lhc, (char**)&linked);
-                    if (linked && (char*)linked != excluded && !(linked->unk10 & 0x820)) {
+                    if (linked && (char*)linked != excluded && !(linked->formFlags & 0x820)) {
                         bool ok = true;  // src: GUESS (medium) same encounter zone
                         if (*bEncounterZoneTargetRestrict_Combat) {
                             BGSEncounterZone* zl = TESObjectREFR_GetEncounterZone((char*)linked);

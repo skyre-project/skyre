@@ -3,17 +3,11 @@
 #include "types/hkMemoryRouter.h"
 #include "types/hkReferencedObject.h"
 #include "types/hkPlatformObjectWriter.h"
+#include "types/hkPlatformObjectWriter__Cache.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140cb9ff0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140cb9ff0_v11 {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140cb9ff0_v11) == 0xA, "Struct_140cb9ff0_v11 layout");
-}
+// hkPlatformObjectWriter::Cache in sub_140cb9ff0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140cb9ff0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -63,8 +57,8 @@ extern "C" hkPlatformObjectWriter* sub_140cb9ff0(hkPlatformObjectWriter* a1, int
     } else {
         hkMemoryRouter* tls2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* mm2 = tls2->heap;
-        Struct_140cb9ff0_v11* v11 = (Struct_140cb9ff0_v11*)(char*)mm2->blockAlloc(0x40);
-        v11->unk08 = 0x40;
+        hkPlatformObjectWriter__Cache* v11 = (hkPlatformObjectWriter__Cache*)(char*)mm2->blockAlloc(0x40);
+        v11->memSizeAndFlags = 0x40;
         *(char**)&a1->cache = hkPlatformObjectWriter_Cache_ctor((char*)v11);
     }
     return a1;

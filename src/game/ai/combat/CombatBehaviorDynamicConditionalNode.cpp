@@ -71,8 +71,6 @@ struct Struct_140870ce0_target {
 };
 static_assert(sizeof(Struct_140870ce0_target) == 0x150, "Struct_140870ce0_target layout");
 }
-namespace {
-}
 extern "C" unsigned int _tls_index;
 extern "C" void CombatBehaviorThread_Abort(void* self);  // 140873160
 namespace {
@@ -83,27 +81,8 @@ struct Struct_140870dd0_tls6a0 {
 };
 static_assert(sizeof(Struct_140870dd0_tls6a0) == 0x154, "Struct_140870dd0_tls6a0 layout");
 }
-namespace {
-struct Struct_140870dd0_v1;
-}
-namespace {
-// Struct_140870dd0_a1: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorDynamicConditionalNode by the code it comes from or goes to, field names from there)
-struct Struct_140870dd0_a1 {
-    Struct_140870dd0_v1* childThread;  // 00
-};
-static_assert(sizeof(Struct_140870dd0_a1) == 0x8, "Struct_140870dd0_a1 layout");
-}
-namespace {
-// Struct_140870dd0_v1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of CombatBehaviorThread, field names from there)
-struct Struct_140870dd0_v1 {
-    unsigned char _pad_0[0x138];
-    void* currentNode;  // 138
-};
-static_assert(sizeof(Struct_140870dd0_v1) == 0x140, "Struct_140870dd0_v1 layout");
-}
+// CombatBehaviorThread in sub_140870dd0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" __declspec(thread) char* tls6a0;
-namespace {
-}
 namespace {
 // Struct_140870e80_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140870e80_threadBlock {
@@ -226,8 +205,8 @@ void CombatBehaviorDynamicConditionalNode::Update() {
 // sub_140870dd0: updates or resets TLS-cached state at +0x6a0 depending on object field +0x138
 void CombatBehaviorDynamicConditionalNode::Abort() {
     SKD_FN(140870dd0);
-    Struct_140870dd0_a1* node = (Struct_140870dd0_a1*)this;
-    Struct_140870dd0_v1* unk00 = node->childThread;
+    CombatBehaviorDynamicConditionalNode* node = this;
+    CombatBehaviorThread* unk00 = (CombatBehaviorThread*)node->childThread;
     if (unk00->currentNode == nullptr) {
         CombatBehaviorThread_Ascend(tls6a0);
     } else {

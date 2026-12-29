@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "types/hkMemoryRouter.h"
+#include "types/hkDataClassDict.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -52,14 +53,7 @@ struct Struct_140c5bd50_v39 {
 static_assert(sizeof(Struct_140c5bd50_v39) == 0x1E, "Struct_140c5bd50_v39 layout");
 }
 
-namespace {
-// Struct_140c5bd50_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c5bd50_v5 {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140c5bd50_v5) == 0xA, "Struct_140c5bd50_v5 layout");
-}
+// hkDataClassDict in sub_140c5bd50: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140c5bd50_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -142,8 +136,8 @@ extern "C" int GetDataObjectType(unsigned int a, unsigned int b, void* c, unsign
 extern "C" hkDataClassImpl* sub_140c5bd50(hkDataWorldDict* self, hkClass* klass /* name src: FO4_PDB */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* alloc = tls->heap;
-    Struct_140c5bd50_v5* classMemory = (Struct_140c5bd50_v5*)alloc->blockAlloc(0x60);
-    classMemory->unk08 = 0x60;
+    hkDataClassDict* classMemory = (hkDataClassDict*)alloc->blockAlloc(0x60);
+    classMemory->memSize = 0x60;
     unsigned int classVersion = hkClass_getDescribedVersion((char*)klass);
     void* v7 = (void*)hkClass_getName((char*)klass);
     Struct_140c5bd50_v8* dataClassDict = (Struct_140c5bd50_v8*)hkDataClassDict_ctor(classMemory, self, v7, classVersion);

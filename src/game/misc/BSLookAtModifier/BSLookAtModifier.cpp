@@ -113,15 +113,6 @@ struct Struct_140bb9d90_thresholdSrc {
 static_assert(sizeof(Struct_140bb9d90_thresholdSrc) == 0x38, "Struct_140bb9d90_thresholdSrc layout");
 }
 
-namespace {
-// Struct_140bba060_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bba060_record {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_140bba060_record) == 0x10, "Struct_140bba060_record layout");
-}
 
 namespace {
 // Struct_140bba060_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -557,8 +548,8 @@ long long BSLookAtModifier::CreateThreadLocalRecord() {
     // Thread-local allocator, stored at TLS block +0x58.
     hkMemoryAllocator* allocator = tlsBlock->heap;  // src: GUESS (low)
     // Vtable slot 1 allocates the 0xE0-byte record.
-    Struct_140bba060_record* record = (Struct_140bba060_record*)allocator->blockAlloc(0xE0u);  // src: GUESS (low)
-    record->unk08 = 0xE0;
+    BSLookAtModifier* record = (BSLookAtModifier*)allocator->blockAlloc(0xE0u);  // src: GUESS (low)
+    record->memSizeAndFlags = 0xE0;
     return BSLookAtModifier_ctor_ba2e0(record, (long long)this);
 }
 

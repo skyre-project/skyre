@@ -7,23 +7,12 @@
 #include "public_slots.h"
 #include "types/Struct_140e51400.h"
 #include "types/Struct_140e52460.h"
+#include "types/GFxTextDocView.h"
 #include <stdint.h>
 #include "skd_ints.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
-namespace {
-// Struct_140e52460_d: the part of an object this function uses; src: SHAPE (a view, passed to methods of GFxTextDocView, field names from there)
-struct Struct_140e52460_d {
-    unsigned char _pad_0[0x10];
-    char* pDocument;  // 10
-    unsigned char _pad_18[0x58];
-    unsigned int LineBuffer_Geom_FirstVisibleLinePos;  // 70
-    unsigned char _pad_74[0x152];
-    unsigned char Flags;  // 1C6
-    unsigned char _pad_1C7[0x1];
-};
-static_assert(sizeof(Struct_140e52460_d) == 0x1C8, "Struct_140e52460_d layout");
-}
+// GFxTextDocView in sub_140e52460: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 // Opaque_140e52460_keyMap: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e52460_keyMap;
@@ -188,7 +177,7 @@ extern "C" unsigned int sub_140e52460(Struct_140e52460* self, unsigned int key /
             if (0.0f > hx)
                 hx = *(float*)&buf.a;
             unsigned int bottom = GFxTextDocView_GetBottomVScroll((char*)self->unk10);  // src: GUESS (medium)
-            Struct_140e52460_d* d = (Struct_140e52460_d*)self->unk10;  // src: GUESS (medium)
+            GFxTextDocView* d = (GFxTextDocView*)self->unk10;  // src: GUESS (medium)
             ln = line + 1 + (bottom - d->LineBuffer_Geom_FirstVisibleLinePos);
             if (ln < GFxTextDocView_GetLinesCount((char*)d)) {
                 r = GFxTextDocView_GetCursorPosInLine((char*)self->unk10, ln, hx);
@@ -216,7 +205,7 @@ extern "C" unsigned int sub_140e52460(Struct_140e52460* self, unsigned int key /
             goto move;
         }
         case 12: {  // first visible line
-            Struct_140e52460_d* d = (Struct_140e52460_d*)self->unk10;  // src: GUESS (medium)
+            GFxTextDocView* d = (GFxTextDocView*)self->unk10;  // src: GUESS (medium)
             r = GFxTextDocView_GetLineOffset((char*)d, d->LineBuffer_Geom_FirstVisibleLinePos);
             goto moveTo;
         }
@@ -261,7 +250,7 @@ extern "C" unsigned int sub_140e52460(Struct_140e52460* self, unsigned int key /
         case 18: {  // enter
             if (self->unk88 & 1)
                 goto move;
-            Struct_140e52460_d* d = (Struct_140e52460_d*)self->unk10;  // src: GUESS (medium)
+            GFxTextDocView* d = (GFxTextDocView*)self->unk10;  // src: GUESS (medium)
             if (!(d->Flags & 4))
                 goto move;
             fl &= 0xffbf;

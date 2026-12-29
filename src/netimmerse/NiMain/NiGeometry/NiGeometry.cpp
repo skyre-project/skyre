@@ -31,6 +31,7 @@
 #include "types/BSEffectShaderMaterial.h"
 #include "types/BSLODTriShape.h"
 #include "types/BSEffectShaderProperty.h"
+#include "types/NiTriShapeData.h"
 
 namespace {
 // Struct_140f0b850_newModel: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -296,24 +297,7 @@ struct Opaque_14101b070_modelData;
 struct Opaque_14101b070_skinCheck;
 // Opaque_14101b070_vertexBuf2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14101b070_vertexBuf2;
-namespace {
-// Struct_14101b070_srcData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14101b070_srcData {
-    unsigned char _pad_0[0x10];
-    unsigned short unk10;  // 10
-    unsigned char _pad_12[0x4];
-    unsigned short unk16;  // 16
-    unsigned char _pad_18[0x10];
-    long long unk28;                    // 28
-    long long unk30;                    // 30
-    long long unk38;                    // 38
-    long long unk40;                    // 40
-    unsigned char _pad_48[0x20];
-    unsigned short unk68;  // 68
-    unsigned char _pad_6A[0x6];
-};
-static_assert(sizeof(Struct_14101b070_srcData) == 0x70, "Struct_14101b070_srcData layout");
-}
+// NiTriShapeData in sub_14101b070: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_14101b070_node_unk120: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_14101b070_node::unk120; class not known)
 struct Struct_14101b070_node_unk120 {
@@ -1169,9 +1153,9 @@ BSTriShape* NiGeometry::BuildRenderGeometry(char isSubIndex /* src: GUESS (low) 
         }
     } else {
         Opaque_14101b070_skinCheck* skinCheck = (Opaque_14101b070_skinCheck*)((VFn1)vslot((char*)node, SlotOf(NiObject, AsSegmentedTriShape)))((char*)node);  // src: GUESS (low) (vt[10] test); class: GUESS (confidence: medium) (read, not recorded)
-        Struct_14101b070_srcData* srcData = (Struct_14101b070_srcData*)node->unk120;  // src: GUESS (low)
+        NiTriShapeData* srcData = (NiTriShapeData*)node->unk120;  // src: GUESS (low)
         if (skinCheck) {
-            unsigned vertexCount = srcData->unk10;  // src: GUESS (low)
+            unsigned vertexCount = srcData->vertices;  // src: GUESS (low)
             const Opaque_141018210_srcData* vertexBuf = (Opaque_141018210_srcData*)NiTriShapeData_GetTriList((char*)srcData);  // src: GUESS (low)
             unsigned flagArg = 1;  // src: GUESS (low)
             if (!node->unk149)
@@ -1193,18 +1177,18 @@ BSTriShape* NiGeometry::BuildRenderGeometry(char isSubIndex /* src: GUESS (low) 
             }
             BSSubIndexTriShape_ResetSegmentTable((char*)outGeom);  // src: GUESS (low)
         } else {
-            unsigned vertexCount2 = srcData->unk10;  // src: GUESS (low)
+            unsigned vertexCount2 = srcData->vertices;  // src: GUESS (low)
             const Opaque_14101b070_vertexBuf2* vertexBuf2 = (Opaque_14101b070_vertexBuf2*)NiTriShapeData_GetTriList((char*)srcData);  // src: GUESS (low)
-            Struct_14101b070_srcData* skinSrc = (Struct_14101b070_srcData*)node->unk120;  // src: GUESS (low)
+            NiTriShapeData* skinSrc = (NiTriShapeData*)node->unk120;  // src: GUESS (low)
             if (isSubIndex) {
-                outGeom = (Struct_14101b070_outGeom*)BSTriShape_CreateFromVertexData(1, skinSrc->unk68, vertexBuf2, vertexCount2, vertexData,  // src: GUESS (low)
+                outGeom = (Struct_14101b070_outGeom*)BSTriShape_CreateFromVertexData(1, skinSrc->triangles, vertexBuf2, vertexCount2, vertexData,  // src: GUESS (low)
                                                                                      indexData, 0, triData, partEnd, partEnd2, extraData, 0, 0, 0, 0, 0);
                 BSDynamicTriShape* subData = (BSDynamicTriShape*)(((VFn1)vslot((char*)outGeom, SlotOf(NiObject, AsDynamicTriShape)))((char*)outGeom));  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                 BSDynamicTriShape_LockDynamicDataForRead(subData);
                 BSDynamicTriShape_UpdateDynamicPositions(subData, vertexData, 0);
                 BSDynamicTriShape_Unlock(subData);
             } else {
-                outGeom = (Struct_14101b070_outGeom*)BSTriShape_Create(skinSrc->unk68, vertexBuf2, vertexCount2, vertexData,  // src: GUESS (low)
+                outGeom = (Struct_14101b070_outGeom*)BSTriShape_Create(skinSrc->triangles, vertexBuf2, vertexCount2, vertexData,  // src: GUESS (low)
                                                                        indexData, 0, triData, partEnd, partEnd2, extraData, 0, 0, 0, 0, 0);
             }
         }

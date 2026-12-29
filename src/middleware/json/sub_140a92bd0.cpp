@@ -6,15 +6,8 @@
 #include <intrin.h>
 #include <string.h>
 #include "global_names.h"  // global names
+#include "types/Json__StyledWriter.h"
 
-namespace {
-// Struct_140a92bd0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140a92bd0_a1 {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140a92bd0_a1) == 0x28, "Struct_140a92bd0_a1 layout");
-}
 
 namespace {
 // Struct_140a92bd0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -82,7 +75,7 @@ __forceinline void initEmpty(Str& s) {
 }
 }
 
-extern "C" void* sub_140a92bd0(Struct_140a92bd0_a1* writer /* src: GUESS (medium) */, Struct_140a92bd0_a2* object /* src: GUESS (low) */) {
+extern "C" void* sub_140a92bd0(Json__StyledWriter* writer /* src: GUESS (medium) */, Struct_140a92bd0_a2* object /* src: GUESS (low) */) {
     try {
         Struct_140a92bd0_result* result = (Struct_140a92bd0_result*)object->unk10;
         unsigned long long position = -1;

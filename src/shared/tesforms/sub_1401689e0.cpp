@@ -18,10 +18,10 @@ struct BSExtraData;
 struct MemoryManager;
 
 namespace {
-// Struct_1401689e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
+// Struct_1401689e0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of ExtraDataList, field names from there)
 struct Struct_1401689e0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1401689e0_self) == 0x20, "Struct_1401689e0_self layout");
 }
@@ -42,7 +42,7 @@ struct TagScope {
 extern "C" void* sub_1401689e0(Struct_1401689e0_self* self, bool setFlag /* src: GUESS (medium) */) {
     // Temporarily tags the thread-local slot for the duration of the call; restored on exit.
     TagScope tag((int*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x768), 0x61);  // src: GUESS (medium) (scope guard restores old value)
-    char* lock = (char*)&self->unk18;  // src: GUESS (medium) (self+0x18 passed to lock/unlock)
+    char* lock = (char*)&self->_lock;  // src: GUESS (medium) (self+0x18 passed to lock/unlock)
     BSReadWriteLock_LockForWrite(lock);
     BSExtraData* resultExtra = BaseExtraList_GetExtraByType(self, 0x52);  // src: GUESS (low) (returned to caller)
     ExtraActivateRef* activateRef = (ExtraActivateRef*)resultExtra;  // src: GUESS (medium) (ExtraActivateRef entry)

@@ -179,8 +179,6 @@ struct Obj34 {
 
 }
 namespace {
-}
-namespace {
 // Struct_1404d8cc0_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d8cc0_m {
     void* unk00;                        // 00
@@ -189,14 +187,7 @@ struct Struct_1404d8cc0_m {
 };
 static_assert(sizeof(Struct_1404d8cc0_m) == 0x10, "Struct_1404d8cc0_m layout");
 }
-namespace {
-// Struct_1404d8cc0_nextMesh: a record only this function uses, as far as it is known; src: SHAPE (used as BSNavmesh by the code it comes from or goes to, field names from there)
-struct Struct_1404d8cc0_nextMesh {
-    unsigned char _pad_0[0x8];
-    int _refCount;  // 08
-};
-static_assert(sizeof(Struct_1404d8cc0_nextMesh) == 0xC, "Struct_1404d8cc0_nextMesh layout");
-}
+// BSNavmesh in sub_1404d8cc0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1404d8cc0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404d8cc0_data_el {
@@ -740,7 +731,7 @@ unsigned int Pathing::GetCoverPoints(float** requestHolder /* src: GUESS (low) *
         float one = kFloat_1_copy10;
         float third = kFloat_0p333333;
         while (true) {
-            Struct_1404d8cc0_nextMesh* nextMesh = (Struct_1404d8cc0_nextMesh*)((char**)meshArr.data)[meshIdx];
+            BSNavmesh* nextMesh = (BSNavmesh*)((char**)meshArr.data)[meshIdx];
             if ((char*)nextMesh != (char*)curMesh) {
                 BSNavmesh* oldMesh = curMesh;
                 curMesh = (BSNavmesh*)nextMesh;

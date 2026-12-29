@@ -12,6 +12,7 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 #include "types/hkbNode.h"
+#include "types/hkbGeneratorSyncInfo.h"
 #include "array_element.h"
 
 namespace {
@@ -76,18 +77,7 @@ struct Struct_140b01e50_item {
 static_assert(sizeof(Struct_140b01e50_item) == 0x50, "Struct_140b01e50_item layout");
 }
 
-namespace {
-// Struct_140b01e50_outSync_2: the part of an object this function uses; src: SHAPE (a view, used as hkbGeneratorSyncInfo by the code it comes from or goes to, field names from there)
-struct Struct_140b01e50_outSync_2 {
-    unsigned char _pad_0[0x40];
-    float baseFrequency;                        // 40
-    float localTime;                        // 44
-    unsigned char _pad_48[0x6];
-    char isMirrored;                         // 4E
-    char isAdditive;                         // 4F
-};
-static_assert(sizeof(Struct_140b01e50_outSync_2) == 0x50, "Struct_140b01e50_outSync_2 layout");
-}
+// hkbGeneratorSyncInfo in sub_140b01e50: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140b02f20_internalStateOut: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -572,9 +562,9 @@ void hkbBlenderGenerator::updateSync(__int64* a2, char* a3) {
                         Struct_140b01e50_item* item = (Struct_140b01e50_item*)resolveChildSync(r15, childWrap);
                         if (((Struct_140b01e50_data_el*)this->childrenInternalStates.data)[idx0].unk01 != 0 &&
                             item->unk40 != 0.0f &&
-                            ((Struct_140b01e50_outSync_2*)outSync)->baseFrequency != 0.0f) {
+                            ((hkbGeneratorSyncInfo*)outSync)->baseFrequency != 0.0f) {
                             Req req;
-                            hkbGeneratorSyncInfo_findActiveInterval(outSync, ((Struct_140b01e50_outSync_2*)outSync)->localTime, &req);
+                            hkbGeneratorSyncInfo_findActiveInterval(outSync, ((hkbGeneratorSyncInfo*)outSync)->localTime, &req);
                             float outVal;
                             if (!hkbGeneratorSyncInfo_getLocalTimeFromSyncPosition((char*)item, &req, &outVal)) {
                                 unsigned long long hnd = ((Struct_140b01e50_idx0*)(((char**)this->children.data)[idx0]))->unk30;
@@ -616,7 +606,7 @@ void hkbBlenderGenerator::updateSync(__int64* a2, char* a3) {
             char* childWrap = ((char**)this->children.data)[forcedIdx];
             char* item = resolveChildSync(r15, childWrap);
             hkString_memCpy((char*)outSync, item, (char*)0x50);
-            ((Struct_140b01e50_outSync_2*)outSync)->isMirrored = 0;
+            ((hkbGeneratorSyncInfo*)outSync)->isMirrored = 0;
         }
         if (numChildren > 0) {
             unsigned int curIdx = 0;
@@ -640,7 +630,7 @@ void hkbBlenderGenerator::updateSync(__int64* a2, char* a3) {
     if (activeSyncCount == this->numActiveChildren || flag9D) {
         flag9D = true;
     }
-    ((Struct_140b01e50_outSync_2*)outSync)->isAdditive = flag9D;
+    ((hkbGeneratorSyncInfo*)outSync)->isAdditive = flag9D;
 
     Struct_140b01e50_mon* monEnd = (Struct_140b01e50_mon*)TlsGetValue((*(unsigned int*)&hkMonitorStream_m_instance));
     Struct_140b01e50_monEndCur* monEndCur = (Struct_140b01e50_monEndCur*)monEnd->unk08;

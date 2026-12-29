@@ -159,19 +159,6 @@ struct Struct_140e3ea10_para {
 };
 static_assert(sizeof(Struct_140e3ea10_para) == 0x28, "Struct_140e3ea10_para layout");
 }
-namespace {
-// Struct_140e3ea10_styledText: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of GFxStyledText at the same offsets
-struct Struct_140e3ea10_styledText {
-    unsigned char _pad_0[0x18];
-    unsigned char Paragraphs[0x8];           // 18  src: SHAPE (embedded object: address only)
-    long long Paragraphs_Size;                    // 20
-    unsigned char _pad_28[0x18];
-    unsigned char RTFlags;  // 40
-    unsigned char _pad_41[0x7];
-};
-static_assert(sizeof(Struct_140e3ea10_styledText) == 0x48, "Struct_140e3ea10_styledText layout");
-}
 typedef uint64_t u64;
 extern "C" char DAT_143275ae0[];
 extern "C" void** GString_ctor_fc6f0(void** a1, void* a2);  // 140cfc6f0
@@ -431,12 +418,12 @@ extern "C" void* crt_memmove(void* d, const void* s, size_t n);  // 1415a97f2
 // 0x200-byte formatter pool); the one-argument formatters are bound inline as retail does.
 void** GFxStyledText::GetHtml(void** outStr /* src: GUESS (medium) */) {
     SKD_FN(140e3ea10);
-    Struct_140e3ea10_styledText* styledText /* src: GUESS (medium) */ = (Struct_140e3ea10_styledText*)this;
+    GFxStyledText* styledText /* src: GUESS (medium) */ = this;
     unsigned alpha = 0;
     char sb[0x30];
     GStringBuffer_ctor_fcaa0(sb, GlobalHeap());
     Struct_140e3ea10_list* list = (Struct_140e3ea10_list*)&styledText->Paragraphs;
-    long long last = styledText->Paragraphs_Size;
+    long long last = (long long)styledText->Paragraphs_Size;
     s64 counter = 0;
     long long idx = 0;
 

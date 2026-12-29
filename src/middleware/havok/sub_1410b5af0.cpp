@@ -4,6 +4,7 @@
 #include "types/hkBallAndSocketConstraintCinfo.h"
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
+#include "types/hkpBallAndSocketConstraintData.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -39,14 +40,7 @@ struct Struct_1410b5af0_a3 {
 static_assert(sizeof(Struct_1410b5af0_a3) == 0x6C, "Struct_1410b5af0_a3 layout");
 }
 
-namespace {
-// Struct_1410b5af0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410b5af0_p {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_1410b5af0_p) == 0xA, "Struct_1410b5af0_p layout");
-}
+// hkpBallAndSocketConstraintData in sub_1410b5af0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned long DAT_14325a844;
@@ -72,8 +66,8 @@ extern "C" void sub_1410b5af0(hkBallAndSocketConstraintCinfo* self /* src: GUESS
     if (!oldData) {
         hkMemoryRouter* t = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* o = t->heap;
-        Struct_1410b5af0_p* p = (Struct_1410b5af0_p*)o->blockAlloc(0x70);
-        p->unk08 = 0x70;
+        hkpBallAndSocketConstraintData* p = (hkpBallAndSocketConstraintData*)o->blockAlloc(0x70);
+        p->memSizeAndFlags = 0x70;
         socketConstraintData = (Struct_1410b5af0_v4*)hkpBallAndSocketConstraintData_ctor((char*)p);
     }
     __m128 v11 = _mm_loadu_ps((float*)&unk08->unk30);

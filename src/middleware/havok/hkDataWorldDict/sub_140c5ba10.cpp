@@ -7,6 +7,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "types/hkMemoryRouter.h"
+#include "types/hkDataClassDict.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -28,14 +29,7 @@ struct Struct_140c5ba10_v9 {
 static_assert(sizeof(Struct_140c5ba10_v9) == 0x10, "Struct_140c5ba10_v9 layout");
 }
 
-namespace {
-// Struct_140c5ba10_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c5ba10_obj {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140c5ba10_obj) == 0xA, "Struct_140c5ba10_obj layout");
-}
+// hkDataClassDict in sub_140c5ba10: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140c5ba10_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -101,8 +95,8 @@ extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, v
 extern "C" hkDataClassImpl* /* src: LE_MAP */ sub_140c5ba10(hkDataWorldDict* a1, Struct_140c5ba10_a2* cinfo /* name src: FO4_PDB */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* alloc = tls->heap;
-    Struct_140c5ba10_obj* obj = (Struct_140c5ba10_obj*)alloc->blockAlloc(0x60);
-    obj->unk08 = 0x60;
+    hkDataClassDict* obj = (hkDataClassDict*)alloc->blockAlloc(0x60);
+    obj->memSize = 0x60;
     Struct_140c5ba10_v8* v8 = (Struct_140c5ba10_v8*)hkDataClassDict_ctor(obj, a1, cinfo->unk00, cinfo->unk08);
     void* v7 = cinfo->unk10;
     if (v7) {

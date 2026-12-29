@@ -8,21 +8,6 @@
 #include <new>
 #include "global_names.h"  // global names
 struct MemoryManager;
-namespace {
-// Struct_141085680_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141085680_self {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned short unk18;               // 18
-    unsigned char _pad_1A[0x6];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    unsigned char _pad_30[0x8];
-    void* unk38;  // 38
-};
-static_assert(sizeof(Struct_141085680_self) == 0x40, "Struct_141085680_self layout");
-}
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -92,7 +77,7 @@ static __forceinline void StreamRead(Stream* s, void* dst, uint32_t bytes, const
 // sub_141085680: deserializes geometry/partition data arrays from a NiStream (alloc tag 0x35)
 void hkPackedNiTriStripsData::LoadBinary_141085680(NiStream* streamOwner) {
     SKD_FN(141085680);
-    Struct_141085680_self* self = (Struct_141085680_self*)this;
+    hkPackedNiTriStripsData* self = this;
     TagScope tag(0x35);
 
     Stream* s = (Stream*)streamOwner->iStr;

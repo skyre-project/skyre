@@ -2,6 +2,7 @@
 // sub_141351b60: unescapes string from token, populates record at *(self+0x23028)+0x98, and invokes vfuncs +0x28/+0x30
 #include <stdint.h>
 #include <stddef.h>
+#include "bnet_request.h"
 
 namespace {
 // Struct_141351b60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -12,16 +13,7 @@ struct Struct_141351b60_a1 {
 static_assert(sizeof(Struct_141351b60_a1) == 0x23030, "Struct_141351b60_a1 layout");
 }
 
-namespace {
-// Struct_141351b60_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
-struct Struct_141351b60_a2 {
-    unsigned char _pad_0[0xC];
-    int status;                          // 0C
-    int code;                          // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_141351b60_a2) == 0x18, "Struct_141351b60_a2 layout");
-}
+// HttpResponse in sub_141351b60: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_141351b60_span: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -98,7 +90,7 @@ struct Item {
 
 }  // namespace
 
-extern "C" __int64 sub_141351b60(Struct_141351b60_a1* client /* src: GUESS (medium) */, Struct_141351b60_a2* reply /* src: GUESS (medium) */) {
+extern "C" __int64 sub_141351b60(Struct_141351b60_a1* client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     long long out[3];
     Struct_141351b60_span* span = (Struct_141351b60_span*)bnet_HttpResponse_GetErrorMessage(reply, out);
 

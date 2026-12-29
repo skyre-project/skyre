@@ -75,14 +75,7 @@ struct Struct_140eb5600_arc {
 };
 static_assert(sizeof(Struct_140eb5600_arc) == 0x1B2, "Struct_140eb5600_arc layout");
 }
-namespace {
-// Struct_140eb5600_cached: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of Archive, field names from there)
-struct Struct_140eb5600_cached {
-    unsigned char _pad_0[0x1B0];
-    unsigned short archiveType;  // 1B0
-};
-static_assert(sizeof(Struct_140eb5600_cached) == 0x1B2, "Struct_140eb5600_cached layout");
-}
+// Archive in sub_140eb5600: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" {
 char* ArchiveManager_TrimFileName(char*);
 unsigned short ArchiveManager_GetArchiveTypeFromFileExtension_b7230(void*);
@@ -303,7 +296,7 @@ char* ArchiveManager::GetArchiveForFile(char* path /* src: GUESS (high) */, unsi
         BSHash_MakeDirAndFile(fullPath, &nameKey, &nameHash);
 
         Holder cur(ArchiveManager_spLastArchive);
-        Struct_140eb5600_cached* cached = (Struct_140eb5600_cached*)cur.p;  // src: GUESS (medium) (last-used archive)
+        Archive* cached = (Archive*)cur.p;  // src: GUESS (medium) (last-used archive)
         unsigned long long fileIndex;  // src: GUESS (low) (index within archive)
         unsigned long long tmp[11];
         if (cached && ((unsigned short)mask & cached->archiveType) &&

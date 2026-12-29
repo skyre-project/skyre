@@ -90,14 +90,6 @@ struct Struct_1407a3fd0_sub70 {
 static_assert(sizeof(Struct_1407a3fd0_sub70) == 0x1C, "Struct_1407a3fd0_sub70 layout");
 }
 
-namespace {
-// Struct_1407a49b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1407a49b0_self {
-    unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407a49b0_self) == 0x18, "Struct_1407a49b0_self layout");
-}
 
 namespace {
 // Struct_1407a3fd0_steerSrc_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -831,8 +823,8 @@ void MovementHandlerAgentPlayerControls::LoadGame(PathingStreamLoadGame* agent /
 // sub_1407a49b0: lock at this+0x10 (acquire), store flag byte at +0x2c, release lock.
 void MovementHandlerAgentPlayerControls::SetFreezeDirectionOnLargeDelta(char flag /* src: GUESS (medium) */) {
     SKD_FN(1407a49b0);
-    Struct_1407a49b0_self* self /* src: GUESS (high) */ = (Struct_1407a49b0_self*)this;
-    char* lock = (char*)&self->unk10;  // src: GUESS (medium) BSReadWriteLock at +0x10
+    MovementHandlerAgentPlayerControls* self /* src: GUESS (high) */ = this;
+    char* lock = (char*)&self->movementState;  // src: GUESS (medium) BSReadWriteLock at +0x10
     try {
         BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
         ((char*)self)[0x2c] = flag;

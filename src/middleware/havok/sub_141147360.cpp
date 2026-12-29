@@ -1,6 +1,7 @@
 // name: hkgpMesh::createTriangle  // src: HAVOK_SDK (matching code by its callees, constants and strings (score 1.000))
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/Struct_141152400.h"
+#include "types/hkgpMesh.h"
 
 namespace {
 // Struct_141147360_v8_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -15,14 +16,6 @@ struct Struct_141147360_v8_2 {
 static_assert(sizeof(Struct_141147360_v8_2) == 0x38, "Struct_141147360_v8_2 layout");
 }
 
-namespace {
-// Struct_141147360_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141147360_a1 {
-    unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141147360_a1) == 0x30, "Struct_141147360_a1 layout");
-}
 
 namespace {
 // Struct_141147360_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -72,7 +65,7 @@ extern "C" void hkgpMesh_setPlane_401f0(void* a, void* b, void* c, void* d, void
 extern "C" void* crt_memset(void* p, int c, unsigned __int64 n);  // 1415a97f8
 
 // Builds a 0x58-byte record via sub_1411520d0 from a scratch buffer, fills its fields, then calls sub_1411401f0.
-extern "C" void* sub_141147360(Struct_141147360_a1* self, Struct_141147360_a2* a2, Struct_141147360_a3* a3, Struct_141147360_a4* vertexC /* src: GUESS (medium) */) {
+extern "C" void* sub_141147360(hkgpMesh* self, Struct_141147360_a2* a2, Struct_141147360_a3* a3, Struct_141147360_a4* vertexC /* src: GUESS (medium) */) {
     char buffer[112];
     crt_memset(buffer, 0, 0x70);
     Struct_141152400* result = hkgpAbstractMeshDefinitions_List_allocate_520d0(&self->unk28, buffer);

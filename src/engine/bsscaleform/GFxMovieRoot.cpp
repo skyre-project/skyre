@@ -15,6 +15,7 @@
 #include "global_names.h"  // global names
 #include "public_slots.h"
 #include "types/GFxStateBag.h"
+#include "types/GFxSprite.h"
 struct GASObject;
 namespace {
 // Struct_140d43350_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -267,12 +268,7 @@ struct Struct_140d48a00_owner {
 };
 static_assert(sizeof(Struct_140d48a00_owner) == 0x60, "Struct_140d48a00_owner layout");
 
-// Struct_140d48a00_record: the part of the pointed-to record this function reads; src: SHAPE (unk<offset>, used as GFxSprite by the code it comes from or goes to, field names from there)
-struct Struct_140d48a00_record {
-    unsigned char _pad_0[0x148];
-    unsigned int PlayStatePriv;  // 148  // src: SHAPE (32-bit value returned when the record exists)
-};
-static_assert(sizeof(Struct_140d48a00_record) == 0x14C, "Struct_140d48a00_record layout");
+// GFxSprite in sub_140d48a00: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 }
 namespace {
 // Struct_140d4fb10_unk140: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -302,25 +298,13 @@ static_assert(sizeof(Struct_140d52400_unk00) == 0x200, "Struct_140d52400_unk00 l
 struct Opaque_140d52400_next;
 namespace {
 // Struct_140d52400_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
+// field names: those of GFxASCharacter at the same offsets
 struct Struct_140d52400_node {
     Struct_140d52400_unk00* unk00;  // 00
     unsigned char _pad_8[0xA8];
-    unsigned long long unkB0;  // B0
+    unsigned long long pPlayNext;  // B0
 };
 static_assert(sizeof(Struct_140d52400_node) == 0xB8, "Struct_140d52400_node layout");
-}
-namespace {
-// Struct_140d52400_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d52400_base {
-    unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
-    unsigned char _pad_25E4[0x34];
-    unsigned long long unk2618;         // 2618
-    unsigned long long unk2620;         // 2620
-    unsigned char _pad_2628[0x538];
-    Struct_140d52400_node* unk2B60;  // 2B60
-};
-static_assert(sizeof(Struct_140d52400_base) == 0x2B68, "Struct_140d52400_base layout");
 }
 
 // sub_140d43350  name: GFxMovieRoot::AddVarLoadQueueEntry  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.683, 4 matched callees agree; declared void GFxMovieRoot::AddVarLoadQueueEntry(GASLoadVarsObject *,char const *,GFxLoadQueueEntry::LoadMethod))
@@ -687,7 +671,7 @@ int64_t GFxMovieRoot::GetLevelMovie(int key /* src: GUESS (high) */) {
 unsigned int GFxMovieRoot::GetPlayState() {
     SKD_FN(140d48a00);
     Struct_140d48a00_owner* owner /* src: GUESS (high) */ = (Struct_140d48a00_owner*)this;
-    Struct_140d48a00_record* record = (Struct_140d48a00_record*)owner->pLevel0Movie;
+    GFxSprite* record = (GFxSprite*)owner->pLevel0Movie;
     if (record)
         return record->PlayStatePriv;
     return 1;
@@ -713,9 +697,9 @@ long long GFxMovieRoot::DispatchRecordToChild() {
 // sub_140d52400  name: GFxMovieRoot::SetPause  // src: SCALEFORM_SDK (slot 40 of GFxMovieRoot's vtable 141a2ade8 in the GFx 3.3.94 library)
 long long GFxMovieRoot::SetPause(unsigned char enable /* src: GUESS (medium) */) {
     SKD_FN(140d52400);
-    Struct_140d52400_base* self /* src: GUESS (high) */ = (Struct_140d52400_base*)this;
-    Struct_140d52400_base* base = self;  // src: GUESS (medium)
-    unsigned int flags = base->unk25E0;  // src: GUESS (medium)
+    GFxMovieRoot* self /* src: GUESS (high) */ = this;
+    GFxMovieRoot* base = self;  // src: GUESS (medium)
+    unsigned int flags = base->Flags;  // src: GUESS (medium)
     unsigned long long result = flags >> 0x14;  // src: GUESS (low) (flag bit 20 shifted down; returned on early exit)
     unsigned int newFlags;  // src: GUESS (medium)
     if ((flags & 0x100000) != 0) {
@@ -727,18 +711,18 @@ long long GFxMovieRoot::SetPause(unsigned char enable /* src: GUESS (medium) */)
             return result;
         newFlags = flags | 0x100000;
     }
-    base->unk25E0 = newFlags;
+    base->Flags = newFlags;
     unsigned long long ticks = ((unsigned long long (*)())GTimer_GetTicks)();  // src: GUESS (medium)
     result = 0x624DD2F1A9FBE77ULL * ticks;
     u64 ms = ticks / 0x3E8;  // src: GUESS (low)
     if (enable)
-        base->unk2620 = ms;
+        base->PauseTickMs = ms;
     else
-        base->unk2618 += ms - base->unk2620;
-    Struct_140d52400_node* node = base->unk2B60;  // src: GUESS (low) (head of notify list)
+        base->StartTickMs += ms - base->PauseTickMs;
+    Struct_140d52400_node* node = (Struct_140d52400_node*)base->pPlayListHead;  // src: GUESS (low) (head of notify list)
     if (node) {
         do {
-            Opaque_140d52400_next* next = (Opaque_140d52400_next*)node->unkB0;  // src: GUESS (low) (list link)
+            Opaque_140d52400_next* next = (Opaque_140d52400_next*)node->pPlayNext;  // src: GUESS (low) (list link)
             result = (*(long long (**)(void*, unsigned int))(node->unk00)->unk1F8)(node, enable);
             node = (Struct_140d52400_node*)next;
         } while (node);

@@ -52,16 +52,7 @@ extern "C" void* NiStream_GetObjectFromLinkID(NiStream* stream /* src: GUESS (me
 extern "C" char DAT_14331c4a8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void NiTStringTemplateMap_NiTPointerMap_NiPointer_dtor(void** self);  // 140f7ddb0
-namespace {
-}
-namespace {
-// Struct_140f7dc10_refHandle: a record only this function uses, as far as it is known; src: SHAPE (used as NiSequence by the code it comes from or goes to, field names from there)
-struct Struct_140f7dc10_refHandle {
-    unsigned char _pad_0[0x10];
-    void* pcName;  // 10
-};
-static_assert(sizeof(Struct_140f7dc10_refHandle) == 0x18, "Struct_140f7dc10_refHandle layout");
-}
+// NiSequence in sub_140f7dc10: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 // Opaque_140f7dc10_inner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f7dc10_inner;
 // Opaque_140f7d930_table: an object the code only passes on; src: SHAPE (class not known)
@@ -244,7 +235,7 @@ char NiKeyframeManager::Add(NiSequence* refObj /* src: FO4_PDB */ /* src: GUESS 
     SKD_FN(140f7dc10);
     NiKeyframeManager* self /* src: GUESS (medium) */ = this;
     Opaque_140f7dc10_inner* inner = (Opaque_140f7dc10_inner*)refObj->pcName;  // src: GUESS (medium)
-    Struct_140f7dc10_refHandle* refHandle = (Struct_140f7dc10_refHandle*)refObj;  // src: GUESS (low)
+    NiSequence* refHandle = (NiSequence*)refObj;  // src: GUESS (low)
     // Take a reference on refObj before handing it to the map.
     _InterlockedIncrement((volatile long*)&refObj->_refCount);
     ((long long (*)(void* self, void* obj, void* ref))NiTStringTemplateMap_NiTPointerMap_NiPointer_SetAt)(&self->map, inner, &refHandle);

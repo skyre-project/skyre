@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "types/GVClass_141a2c670.h"
 #include "types/GFxValue.h"
+#include "types/GASEnvironment.h"
 
 namespace {
 // Struct_140d52b30_sOwner: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -28,14 +29,7 @@ struct Struct_140d52b30_arrObj {
 static_assert(sizeof(Struct_140d52b30_arrObj) == 0x7C, "Struct_140d52b30_arrObj layout");
 }
 
-namespace {
-// Struct_140d52b30_env: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASEnvironment, field names from there)
-struct Struct_140d52b30_env {
-    unsigned char _pad_0[0xF0];
-    char* StringContext_pContext;  // F0
-};
-static_assert(sizeof(Struct_140d52b30_env) == 0xF8, "Struct_140d52b30_env layout");
-}
+// GASEnvironment in sub_140d52b30: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140d52b30_obj16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -94,7 +88,7 @@ extern "C" bool sub_140d52b30(GFxMovieRoot* a1, int a2, char* a3, unsigned int a
     if (!v9)
         return false;
 
-    Struct_140d52b30_env* env = (Struct_140d52b30_env*)((char* (*)(char*))v9->vtbl->vf1C)((char*)v9);
+    GASEnvironment* env = (GASEnvironment*)((char* (*)(char*))v9->vtbl->vf1C)((char*)v9);
     Struct_140d52b30_strMgrOwner* strMgrOwner = (Struct_140d52b30_strMgrOwner*)env->StringContext_pContext;
     Obj* strNode = (Obj*)GASStringManager_CreateStringNode_09c80(strMgrOwner->unk4F8, a3);
 

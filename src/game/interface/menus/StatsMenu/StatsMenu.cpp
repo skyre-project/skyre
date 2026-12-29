@@ -47,13 +47,7 @@
 #include "skd_ints.h"
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
-namespace {
-// Struct_StatsMenu_msg: the fields this code uses; src: SHAPE (used as UIMessage by the code it comes from or goes to, field names from there)
-struct Struct_StatsMenu_msg {
-    unsigned char _pad_0[0x10];
-    char* data;  // 10
-};
-}
+// UIMessage: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_releaseRef_a0_4: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -1903,7 +1897,7 @@ unsigned StatsMenu::ProcessMessage_140976a50(UIMessage* msg) {
     case 6:
         return onScaleformEvent((char*)this, (char*)msg);
     case 7:
-        if (((Struct_140976a50_x10*)(((Struct_StatsMenu_msg*)msg)->data))->unk18 == g_pUserEvents->quickStats.data)
+        if (((Struct_140976a50_x10*)(((UIMessage*)msg)->data))->unk18 == g_pUserEvents->quickStats.data)
             requestClose((char*)this);
         return 0;
     case 0xc: {

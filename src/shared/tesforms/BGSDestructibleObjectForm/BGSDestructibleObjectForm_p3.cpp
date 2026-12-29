@@ -39,6 +39,7 @@
 #include "ni_point_copy.h"
 #include "types/Struct_1401d3420.h"
 #include "types/TESBoundObject.h"
+#include "types/DestructibleObjectData.h"
 
 namespace {
 // Struct_p_p_13: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -370,8 +371,6 @@ struct Struct_1401d5ec0_outEntry {
 static_assert(sizeof(Struct_1401d5ec0_outEntry) == 0x8, "Struct_1401d5ec0_outEntry layout");
 }
 namespace {
-}
-namespace {
 // Struct_1401d5ec0_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of DestructibleObjectData at the same offsets
 struct Struct_1401d5ec0_entries {
@@ -393,21 +392,12 @@ struct Struct_1401d5ec0_entry {
 };
 static_assert(sizeof(Struct_1401d5ec0_entry) == 0x10, "Struct_1401d5ec0_entry layout");
 }
-namespace {
-// Struct_1401d63b0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401d63b0_record {
-    unsigned char _pad_0[0x4];
-    char unk04;  // 04
-    unsigned char _pad_5[0x3];
-    long long stagesArray;  // 08  // src: FO4_PDB (confidence: medium) (DestructibleObjectData::pStagesArray)
-};
-static_assert(sizeof(Struct_1401d63b0_record) == 0x10, "Struct_1401d63b0_record layout");
-}
+// DestructibleObjectData in sub_1401d63b0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1401d63b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d63b0_node {
     unsigned char _pad_0[0x8];
-    Struct_1401d63b0_record* data;  // 08  // src: FO4_PDB (confidence: medium) (BGSDestructibleObjectForm::pData)
+    DestructibleObjectData* data;  // 08  // src: FO4_PDB (confidence: medium) (BGSDestructibleObjectForm::pData)
 };
 static_assert(sizeof(Struct_1401d63b0_node) == 0x10, "Struct_1401d63b0_node layout");
 }
@@ -985,14 +975,14 @@ float BGSDestructibleObjectForm::CalculateDangerousExplosionTerminalTime(unsigne
 long long BGSDestructibleObjectForm::ClearStages() {
     SKD_FN(1401d63b0);
     Struct_1401d63b0_node* node /* src: GUESS (medium) */ = (Struct_1401d63b0_node*)this;
-    Struct_1401d63b0_record* record;  // src: GUESS (low) node->link target, cleared and returned
+    DestructibleObjectData* record;  // src: GUESS (low) node->link target, cleared and returned
     long long allocation;  // src: GUESS (medium) payload pointer passed to MM free
     try {
         record = node->data;
         if (record) {
             // clear the record's flag byte before releasing its payload
-            record->unk04 = 0;
-            allocation = node->data->stagesArray;  // src: GUESS (confidence: low) (read off the code: member Struct_1401d63b0_record)
+            record->numStages = 0;
+            allocation = (long long)node->data->stagesArray;  // src: GUESS (confidence: low) (read off the code: member DestructibleObjectData)
             // one-time init of the memory manager guard before freeing
             if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));

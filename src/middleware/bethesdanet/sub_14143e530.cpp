@@ -2,6 +2,7 @@
 // sub_14143e530: takes the error message of an HTTP response as it stands in the JSON text, undoes its escapes
 // into a 512-byte fixed string, stores code, sub-code and text in self's error record and reports it through slots 5 and 6.
 #include <cstddef>
+#include "bnet_request.h"
 
 namespace {
 // a fixed-capacity string: a header word, length and 0x200 inline characters; src: SHAPE (unk<offset>)
@@ -37,14 +38,7 @@ static_assert(offsetof(Struct_14143e530_errorRecord, message) == 0xA0, "message"
 static_assert(offsetof(Struct_14143e530_errorRecord, unk2B0) == 0x2B0, "unk2B0");
 
 // the HTTP response; src: SHAPE (unk<offset>)
-// field names: those of HttpResponse at the same offsets
-struct Struct_14143e530_response {
-    unsigned char _pad_0[0xC];
-    unsigned int status;                 // 0C  // src: GUESS (confidence: medium) (error code)
-    unsigned int code;                 // 10
-};
-static_assert(sizeof(Struct_14143e530_response) == 0x14, "Struct_14143e530_response layout");
-static_assert(offsetof(Struct_14143e530_response, code) == 0x10, "unk10");
+// HttpResponse in sub_14143e530: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 // the JSON text view sub_1413e07b0 fills; src: SHAPE (unk<offset>)
 struct Struct_14143e530_jsonText {
@@ -63,7 +57,7 @@ struct Struct_14143e530_self {
 static_assert(offsetof(Struct_14143e530_self, unk23028) == 0x23028, "unk23028");
 }
 
-extern "C" const Struct_14143e530_jsonText* bnet_HttpResponse_GetErrorMessage(Struct_14143e530_response* response, Struct_14143e530_jsonText* result);  // 1413e07b0: bnet::HttpResponse::GetErrorMessage  // src: FO4_PDB
+extern "C" const Struct_14143e530_jsonText* bnet_HttpResponse_GetErrorMessage(HttpResponse* response, Struct_14143e530_jsonText* result);  // 1413e07b0: bnet::HttpResponse::GetErrorMessage  // src: FO4_PDB
 extern "C" long long UnescapeJsonUnicode_Append_49ca0(const char* src, long long len, Struct_14143e530_fixedString* out);  // 141349ca0: decodes a \uXXXX escape into out, returns the characters used
 extern "C" int crt_memcpy_s_3ed10(void* to, size_t room, const void* from, size_t size);  // 14143ed10: memcpy_s
 extern "C" void FixedString_Append_8baf0(Struct_14143e530_fixedString* self, const void* src, unsigned long long n);  // 14128baf0: Append
@@ -80,7 +74,7 @@ static __forceinline void AppendChar(Struct_14143e530_fixedString& s, const char
 }
 }
 
-extern "C" void sub_14143e530(Struct_14143e530_self* self /* src: GUESS (high) */, Struct_14143e530_response* response /* src: GUESS (high) */) {
+extern "C" void sub_14143e530(Struct_14143e530_self* self /* src: GUESS (high) */, HttpResponse* response /* src: GUESS (high) */) {
     Struct_14143e530_jsonText json;
     const Struct_14143e530_jsonText* text = bnet_HttpResponse_GetErrorMessage(response, &json);
 

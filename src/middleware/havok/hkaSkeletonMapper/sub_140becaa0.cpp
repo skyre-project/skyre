@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "types/hkaSkeleton.h"
+#include "types/hkLifoAllocator.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -68,18 +69,7 @@ struct Struct_140becaa0_cur {
 static_assert(sizeof(Struct_140becaa0_cur) == 0x18, "Struct_140becaa0_cur layout");
 }
 
-namespace {
-// Struct_140becaa0_lifo: the part of an object this function uses; src: SHAPE (a view, passed to methods of hkLifoAllocator, field names from there)
-struct Struct_140becaa0_lifo {
-    unsigned char _pad_0[0x10];
-    int slabSize;  // 10
-    unsigned char _pad_14[0x4];
-    char* cur;                        // 18
-    char* end;                        // 20
-    char* firstNonLifoEnd;                        // 28
-};
-static_assert(sizeof(Struct_140becaa0_lifo) == 0x30, "Struct_140becaa0_lifo layout");
-}
+// hkLifoAllocator in sub_140becaa0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140becaa0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -245,9 +235,9 @@ extern "C" void sub_140becaa0(hkaSkeletonMapper* a1, QsT* poseA, QsT* poseBLocal
             chain.initCap = n;
             short* p = nullptr;
             if (n) {
-                Struct_140becaa0_lifo* lifo = (Struct_140becaa0_lifo*)Tls(hkMemoryRouter_s_memoryRouter);
+                hkLifoAllocator* lifo = (hkLifoAllocator*)Tls(hkMemoryRouter_s_memoryRouter);
                 int aligned = (n * 2 + 0x7F) & ~0x7F;
-                char* cur = lifo->cur;
+                char* cur = (char*)lifo->cur;
                 char* next = cur + aligned;
                 if (aligned > lifo->slabSize || next > lifo->end) {
                     p = (short*)hkLifoAllocator_allocateFromNewSlab(lifo, aligned);
@@ -292,7 +282,7 @@ extern "C" void sub_140becaa0(hkaSkeletonMapper* a1, QsT* poseA, QsT* poseBLocal
                 chain.size = 0;
             {
                 int aligned = (chain.initCap * 2 + 0x7F) & ~0x7F;
-                Struct_140becaa0_lifo* lifo = (Struct_140becaa0_lifo*)Tls(hkMemoryRouter_s_memoryRouter);
+                hkLifoAllocator* lifo = (hkLifoAllocator*)Tls(hkMemoryRouter_s_memoryRouter);
                 int sz = (aligned + 0xF) & ~0xF;
                 char* o = (char*)chain.origData;
                 if (aligned > lifo->slabSize || o + sz != lifo->cur || lifo->firstNonLifoEnd == o)

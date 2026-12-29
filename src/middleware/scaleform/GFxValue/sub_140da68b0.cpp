@@ -2,6 +2,7 @@
 // sub_140da68b0: Scaleform GASRectangleProto::Intersection (Rectangle.intersection)
 #include <stdint.h>
 #include <stddef.h>
+#include "types/GASFnCall.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
@@ -31,20 +32,7 @@ struct Struct_140da68b0_v3 {
 static_assert(sizeof(Struct_140da68b0_v3) == 0x14, "Struct_140da68b0_v3 layout");
 }
 
-namespace {
-// Struct_140da68b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of GASFnCall at the same offsets
-struct Struct_140da68b0_a1 {
-    unsigned char _pad_0[0x8];
-    void* Result;                        // 08
-    void* ThisPtr;                        // 10
-    unsigned char _pad_18[0x18];
-    Struct_140da68b0_env* Env;        // 30
-    int NArgs;                          // 38
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140da68b0_a1) == 0x40, "Struct_140da68b0_a1 layout");
-}
+// GASFnCall in sub_140da68b0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 struct Val;
 
@@ -76,7 +64,7 @@ struct RectD {
 };
 }
 
-extern "C" void sub_140da68b0(Struct_140da68b0_a1* a1) {
+extern "C" void sub_140da68b0(GASFnCall* a1) {
     RectD r1 = {0.0, 0.0, 0.0, 0.0};
     if (!GASFnCall_CheckThisPtr((void**)a1, 0x11)) {
         GASFnCall_ThisPtrError((char*)a1, "Rectangle", 0, 0);
@@ -146,7 +134,7 @@ extern "C" void sub_140da68b0(Struct_140da68b0_a1* a1) {
         }
     }
 
-    Struct_140da68b0_env* env = a1->Env;
+    Struct_140da68b0_env* env = (Struct_140da68b0_env*)a1->Env;
     char* heap = env->unkF0->unk520;
     void** mem = (*(void** (**)(char*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x68, 0);
     if (mem) {

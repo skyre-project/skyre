@@ -195,16 +195,6 @@ extern "C" void TESBoundObject_dtor_79110(void** a);  // 140279110
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void TESContainer_dtor_e0000(void** self);  // 1401e0000
-namespace {
-// Struct_140281450_base: the part of an object this function uses; src: SHAPE (a view, used as TESObjectCONT by the code it comes from or goes to, field names from there)
-struct Struct_140281450_base {
-    unsigned char _pad_0[0xA0];
-    void* __vftable_BGSDestructibleObjectForm_;  // A0
-    unsigned char _pad_A8[0x8];
-    void* __vftable_BGSOpenCloseForm_;  // B0
-};
-static_assert(sizeof(Struct_140281450_base) == 0xB8, "Struct_140281450_base layout");
-}
 struct Actor;
 struct TESKey;
 struct Opaque_140281b00_unusedArg;
@@ -576,9 +566,9 @@ TESObjectCONT* TESObjectCONT::Destruct() {
     *(void**)&static_cast<TESFullName&>(*base) = TESObjectCONT_vftable_TESFullName;
     *(void**)&static_cast<TESModelTextureSwap&>(*base) = TESObjectCONT_vftable_TESModelTextureSwap;
     *(void**)&static_cast<TESWeightForm&>(*base) = TESObjectCONT_vftable_TESWeightForm;
-    void** subobj = &((Struct_140281450_base*)base)->__vftable_BGSDestructibleObjectForm_;  // src: GUESS (low) sub-object at +0xa0
+    void** subobj = &((TESObjectCONT*)base)->__vftable_BGSDestructibleObjectForm_;  // src: GUESS (low) sub-object at +0xa0
     *subobj = TESObjectCONT_vftable_BGSDestructibleObjectForm;
-    ((Struct_140281450_base*)base)->__vftable_BGSOpenCloseForm_ = BGSOpenCloseForm_vftable;
+    ((TESObjectCONT*)base)->__vftable_BGSOpenCloseForm_ = BGSOpenCloseForm_vftable;
     BGSDestructibleObjectForm_dtor_d26f0(subobj);
     ((void (*)(void** member /* src: GUESS (low) */))BaseFormComponent_dtor_f3720)((void**)&static_cast<TESWeightForm&>(*base));  // src: GUESS (low)
     BGSModelMaterialSwap_dtor((void**)&static_cast<TESModelTextureSwap&>(*base));  // src: GUESS (low)

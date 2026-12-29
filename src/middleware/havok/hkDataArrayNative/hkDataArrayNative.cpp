@@ -26,28 +26,6 @@ struct Struct_140c65160_a1 {
 };
 static_assert(sizeof(Struct_140c65160_a1) == 0x30, "Struct_140c65160_a1 layout");
 }
-namespace {
-// Struct_140c65220_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c65220_a1 {
-    unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
-    unsigned char _pad_20[0x4];
-    int unk24;                          // 24
-    int unk28;                          // 28
-    unsigned char _pad_2C[0x4];
-};
-static_assert(sizeof(Struct_140c65220_a1) == 0x30, "Struct_140c65220_a1 layout");
-}
-namespace {
-// Struct_140c652c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c652c0_self {
-    unsigned char _pad_0[0x18];
-    void* unk18;  // 18
-    unsigned char _pad_20[0x4];
-    int unk24;  // 24
-};
-static_assert(sizeof(Struct_140c652c0_self) == 0x28, "Struct_140c652c0_self layout");
-}
 
 // sub_140c64da0  name: hkDataArrayNative::asInt  // src: LE_MAP (?asInt@hkDataArrayNative@@UBEHH@Z, matched by vtable slot 0x11 of hkDataArrayNative)
 // sub_140c64da0: reads an integer element at index a2 from a typed buffer descriptor
@@ -101,7 +79,7 @@ float hkDataArrayNative::asReal_140c65160(int a2) {
 // sub_140c65220: strided element pointer lookup by type code (+0x28 == 0x1D or 0x21)
 uint64_t hkDataArrayNative::asString_140c65220(int index /* src: GUESS (low) */) {
     SKD_FN(140c65220);
-    const Struct_140c65220_a1* object /* src: GUESS (low) */ = (const Struct_140c65220_a1*)this;
+    const hkDataArrayNative* object /* src: GUESS (low) */ = (const hkDataArrayNative*)this;
     int type = object->unk28;
     if (type == 0x1D)
         return *(const uint64_t*)((const char* const)object->unk18 + (const int)object->unk24 * index);
@@ -114,6 +92,6 @@ uint64_t hkDataArrayNative::asString_140c65220(int index /* src: GUESS (low) */)
 // sub_140c652c0: returns base (+0x18) + index * stride (+0x24)
 char* hkDataArrayNative::asVec_140c652c0(int index) {
     SKD_FN(140c652c0);
-    Struct_140c652c0_self* self = (Struct_140c652c0_self*)this;
+    hkDataArrayNative* self = this;
     return (char*)self->unk18 + self->unk24 * index;
 }

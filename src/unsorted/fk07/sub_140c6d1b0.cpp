@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "types/hkDataClass.h"
 
 namespace {
 // Struct_140c6d1b0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -46,13 +47,7 @@ struct Opaque_140c6d1b0_parentWrap;
 // Opaque_140c6d1b0_sc: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140c6d1b0_sc;
 
-namespace {
-// Struct_140c6d1b0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkDataClass, field names from there)
-struct Struct_140c6d1b0_a2 {
-    void* impl;  // 00
-};
-static_assert(sizeof(Struct_140c6d1b0_a2) == 0x8, "Struct_140c6d1b0_a2 layout");
-}
+// hkDataClass in sub_140c6d1b0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 struct Tab140ab5b10;
 
@@ -92,7 +87,7 @@ struct HkArrayTemp {
 };
 }
 
-extern "C" __int64 sub_140c6d1b0(char* writerState /* src: GUESS (low) */, Struct_140c6d1b0_a2* classDesc /* src: GUESS (low) */) {
+extern "C" __int64 sub_140c6d1b0(char* writerState /* src: GUESS (low) */, hkDataClass* classDesc /* src: GUESS (low) */) {
     if (!classDesc->impl)
         return 0;
 
@@ -101,7 +96,7 @@ extern "C" __int64 sub_140c6d1b0(char* writerState /* src: GUESS (low) */, Struc
     if ((int)found < 0) {
         Opaque_140c6d1b0_parentWrap* parentWrap = 0;
         Opaque_140c6d1b0_pParent* pParent = (Opaque_140c6d1b0_pParent*)hkDataClass_getParent((char**)classDesc, (char*)&parentWrap);
-        int parentIdx = sub_140c6d1b0(writerState, (Struct_140c6d1b0_a2*)pParent);
+        int parentIdx = sub_140c6d1b0(writerState, (hkDataClass*)pParent);
         hkDataClass_dtor(&parentWrap);
 
         char* name1 = hkDataClass_getName((char*)classDesc);
@@ -192,7 +187,7 @@ extern "C" __int64 sub_140c6d1b0(char* writerState /* src: GUESS (low) */, Struc
                     if (sc) {
                         char* subWrap = 0;
                         hkDataClass_ctor((char*)&subWrap, (char*)sc);
-                        sub_140c6d1b0(writerState, (Struct_140c6d1b0_a2*)(&subWrap));
+                        sub_140c6d1b0(writerState, (hkDataClass*)(&subWrap));
                         hkDataClass_dtor(&subWrap);
                     }
                     ++i;

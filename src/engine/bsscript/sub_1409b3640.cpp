@@ -2,17 +2,11 @@
 // Refcounted object swap under a TLS-tagged scope with a spin-lock handoff (sub_1409b3640).
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include <windows.h>
 #include <intrin.h>
 
-namespace {
-// Struct_1409b3640_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409b3640_self {
-    unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1409b3640_self) == 0xA8, "Struct_1409b3640_self layout");
-}
+// SkyrimScript::FragmentSystem in sub_1409b3640: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1409b3640_lockWord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -93,11 +87,11 @@ struct TagScope {
 };
 }
 
-extern "C" unsigned sub_1409b3640(Struct_1409b3640_self* self /* src: GUESS (medium) */, unsigned kind /* src: GUESS (low) */, Opaque_1409b3640_srcA* srcA /* src: GUESS (low) */, Opaque_1409b3640_srcB* srcB /* src: GUESS (low) */) {
+extern "C" unsigned sub_1409b3640(clib::SkyrimScript__FragmentSystem* self /* src: GUESS (medium) */, unsigned kind /* src: GUESS (low) */, Opaque_1409b3640_srcA* srcA /* src: GUESS (low) */, Opaque_1409b3640_srcB* srcB /* src: GUESS (low) */) {
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     unsigned* tagSlot = &tls[g_tls_index]->allocTag;  // src: GUESS (medium)
     TagScope tag(tagSlot);
-    Struct_1409b3640_lockWord* lockWord = (Struct_1409b3640_lockWord*)&self->unkA0;  // src: GUESS (medium)
+    Struct_1409b3640_lockWord* lockWord = (Struct_1409b3640_lockWord*)&self->unk0A0;  // src: GUESS (medium)
     // BSRecursiveLock::Lock on the object's lock word
     BSRecursiveLock_Lock((unsigned*)lockWord, 0);
     void* args[3];  // src: GUESS (low)
@@ -120,7 +114,7 @@ extern "C" unsigned sub_1409b3640(Struct_1409b3640_self* self /* src: GUESS (med
     if ((volatile long*)newObjCur != &oldObj->unk00) {
         if (newObjCur) {
             _InterlockedIncrement((volatile long*)newObjCur);
-            lockWord = (Struct_1409b3640_lockWord*)&self->unkA0;
+            lockWord = (Struct_1409b3640_lockWord*)&self->unk0A0;
         }
         *(volatile long**)&holder->unk08 = (volatile long*)newObjCur;
         if (oldObj) {
@@ -130,7 +124,7 @@ extern "C" unsigned sub_1409b3640(Struct_1409b3640_self* self /* src: GUESS (med
                 BSFixedString_Release((clib::BSFixedString*)&oldObj->unk08);
                 operator_delete_sized((void*)oldObj, 0x18);
             }
-            lockWord = (Struct_1409b3640_lockWord*)&self->unkA0;
+            lockWord = (Struct_1409b3640_lockWord*)&self->unk0A0;
         }
     }
     // ReleaseRefCountedObject on the holder's acquired reference

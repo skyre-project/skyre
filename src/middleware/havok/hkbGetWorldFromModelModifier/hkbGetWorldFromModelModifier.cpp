@@ -20,15 +20,6 @@ struct Struct_140b107e0_p2_2 {
 static_assert(sizeof(Struct_140b107e0_p2_2) == 0x18, "Struct_140b107e0_p2_2 layout");
 }
 namespace {
-// Struct_140b107e0_a1: a record only this function uses, as far as it is known; src: SHAPE (used as hkbGetWorldFromModelModifier by the code it comes from or goes to, field names from there)
-struct Struct_140b107e0_a1 {
-    unsigned char _pad_0[0x50];
-    unsigned char translationOut[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char rotationOut[0x8];           // 60  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b107e0_a1) == 0x68, "Struct_140b107e0_a1 layout");
-}
-namespace {
 // Struct_140b107e0_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b107e0_p2 {
     unsigned char _pad_0[0x14];
@@ -51,7 +42,7 @@ static_assert(sizeof(Struct_140b107e0_a3) == 0x8, "Struct_140b107e0_a3 layout");
 // Copies two 16-byte aligned vectors from a relative offset in *a3 to a1 + 0x50 and a1 + 0x60.
 void hkbGetWorldFromModelModifier::modify_140b107e0(void* context, void* output__p) {
     SKD_FN(140b107e0);
-    Struct_140b107e0_a1* self = (Struct_140b107e0_a1*)this;
+    hkbGetWorldFromModelModifier* self = this;
     Struct_140b107e0_a3* output = (Struct_140b107e0_a3*)output__p;
     (void)context;
     Struct_140b107e0_p1_2* p1 = (Struct_140b107e0_p1_2*)output->unk00;

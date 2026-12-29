@@ -132,19 +132,6 @@ struct Rec28 {
 }
 #pragma pack(pop)
 // sub_14024b470: compares two records (tag byte, 3 floats at +0x10/+0x14/+0x18, data ptr at +8); returns true if they differ.
-namespace {
-// Struct_14024b470_recB: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14024b470_recB {
-    unsigned char unk00;  // 00
-    unsigned char _pad_1[0x7];
-    void* unk08;                        // 08
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_14024b470_recB) == 0x20, "Struct_14024b470_recB layout");
-}
 extern "C" int crt_memcmp(const void* a, const void* b, unsigned long long n);  // 1415a9804
 // Opaque_14024b4e0_chainHead: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14024b4e0_chainHead;
@@ -498,15 +485,6 @@ static_assert(sizeof(Struct_14024c2d0_base) == 0x128, "Struct_14024c2d0_base lay
 // sub_14024b0d0 -- default-initialise a 0x1c-byte record: byte@0 = 0, qword@8 = 0, then the
 // three floats at +0x10/+0x14/+0x18 are copied from the global defaults (DAT_14331c458/5c/60).
 // Returns the record.
-namespace {
-// Struct_14024b0d0_self_2: the part of an object this function uses; src: SHAPE (a view, used as RagDollData by the code it comes from or goes to, field names from there)
-struct Struct_14024b0d0_self_2 {
-    unsigned char _pad_0[0x10];
-    float bip01Rot;                        // 10
-    float bip01RotY;                        // 14
-};
-static_assert(sizeof(Struct_14024b0d0_self_2) == 0x18, "Struct_14024b0d0_self_2 layout");
-}
 extern "C" float DAT_14331c45c;
 
 // sub_14024b110  name: RagDollData::~RagDollData  // src: FO4_PDB (??1RagDollData@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 11.5)
@@ -613,12 +591,12 @@ void RagDollData::Copy(Struct_14024b340* src /* src: GUESS (medium) */) {
 // sub_14024b470: compares two records (tag byte, 3 floats at +0x10/+0x14/+0x18, data ptr at +8); returns true if they differ.
 bool RagDollData::Compare(void* recB__p) {
     SKD_FN(14024b470);
-    Struct_14024b470_recB* recA /* src: GUESS (medium) */ = (Struct_14024b470_recB*)this;
-    Struct_14024b470_recB* recB /* src: GUESS (medium) */ = (Struct_14024b470_recB*)recB__p;
+    RagDollData* recA /* src: GUESS (medium) */ = this;
+    RagDollData* recB /* src: GUESS (medium) */ = (RagDollData*)recB__p;
     bool differs = true;  // src: GUESS (medium)
     if (recB) {
-        unsigned char tag = recA->unk00;  // src: GUESS (medium)
-        if (tag == recB->unk00 && recB->unk10 == recA->unk10 && recB->unk14 == recA->unk14 && recB->unk18 == recA->unk18 && (!tag || crt_memcmp(recA->unk08, recB->unk08, 0x1CULL * tag) == 0)) {
+        unsigned char tag = recA->boneCount;  // src: GUESS (medium)
+        if (tag == recB->boneCount && recB->bip01Rot == recA->bip01Rot && recB->bip01RotY == recA->bip01RotY && recB->bip01RotZ == recA->bip01RotZ && (!tag || crt_memcmp(recA->boneArray, recB->boneArray, 0x1CULL * tag) == 0)) {
             differs = false;
         }
     }
@@ -1006,13 +984,13 @@ void RagDollData::UpdateRagDollDataFromBip01Node(TESObjectREFR* apRef /* name sr
 // Returns the record.
 void* RagDollData::Construct_14024b0d0() {
     SKD_FN(14024b0d0);
-    RagDollData* self = (RagDollData*)this;
+    RagDollData* self = this;
     (*(long long*)&self->bip01Rot) = 0;
     (*(int*)&self->bip01RotZ) = 0;
     *(char*)self = 0;
     (*(long long*)&self->boneArray) = 0;
-    ((Struct_14024b0d0_self_2*)self)->bip01Rot = (*(float*)&NiPoint3_ZERO);
-    ((Struct_14024b0d0_self_2*)self)->bip01RotY = g_HighProcessData_ctor_float;
+    ((RagDollData*)self)->bip01Rot = (*(float*)&NiPoint3_ZERO);
+    ((RagDollData*)self)->bip01RotY = g_HighProcessData_ctor_float;
     *(float*)&(*(int*)&self->bip01RotZ) = (*(float*)&g_HighProcessData_ctor_float_2);
     return self;
 }

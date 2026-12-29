@@ -113,14 +113,6 @@ struct Struct_141619db0_parentCont {
 static_assert(sizeof(Struct_141619db0_parentCont) == 0x68, "Struct_141619db0_parentCont layout");
 }
 namespace {
-// Struct_141619db0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141619db0_owner {
-    unsigned char _pad_0[0xD0];
-    Struct_141619db0_parentCont* unkD0;  // D0
-};
-static_assert(sizeof(Struct_141619db0_owner) == 0xD8, "Struct_141619db0_owner layout");
-}
-namespace {
 // Struct_141619db0_imageCtrl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141619db0_imageCtrl {
     void* unk00;  // 00
@@ -467,7 +459,7 @@ unsigned long long UI_ScrollingList::UpdateItems() {
 // sub_141619db0: constructs a UI button/image scroll control, binds sub_141619d00, and attaches it to the parent container
 void UI_ScrollingList::CreateListEntry() {
     SKD_FN(141619db0);
-    Struct_141619db0_owner* owner /* src: GUESS (medium) */ = (Struct_141619db0_owner*)this;
+    UI_ScrollingList* owner /* src: GUESS (medium) */ = this;
     UI_Button3* ctrl = (UI_Button3*)((new ObjA8()));  // src: GUESS (medium) (ObjA8 ctor then bound to parent)
     Struct_141619db0_imageCtrl* imageCtrl = (Struct_141619db0_imageCtrl*)(new ObjB8());  // src: GUESS (medium) (ObjB8 vtbl set in ctor)
 
@@ -522,10 +514,10 @@ void UI_ScrollingList::CreateListEntry() {
 
     UI_Button3_SetHighlighted(ctrl, 0);
 
-    Struct_141619db0_parentCont* parentCont = owner->unkD0;  // src: GUESS (medium) (parent container of owner)
+    Struct_141619db0_parentCont* parentCont = (Struct_141619db0_parentCont*)owner->unkD0;  // src: GUESS (medium) (parent container of owner)
     if (parentCont->unk58 == parentCont->unk60) {
         UI_Button3_SetHighlighted(ctrl, 1);
-        parentCont = owner->unkD0;
+        parentCont = (Struct_141619db0_parentCont*)owner->unkD0;
     }
 
     ctrl->vf9(parentCont);

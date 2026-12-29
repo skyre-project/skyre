@@ -7,14 +7,7 @@
 #include "types/hkArrayStreamWriter.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140ab7840_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ab7840_v6 {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140ab7840_v6) == 0xA, "Struct_140ab7840_v6 layout");
-}
+// hkArrayStreamWriter in sub_140ab7840: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" hkArrayStreamWriter* hkArrayStreamWriter_ctor(void*, void*, int);  // 140aaf460
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
@@ -28,8 +21,8 @@ extern "C" hkOArchive* sub_140ab7840(hkOArchive* self, Opaque_140ab7840_a2* a2, 
     self->byteSwap = a3;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    Struct_140ab7840_v6* v6 = (Struct_140ab7840_v6*)obj->blockAlloc(0x20);
-    v6->unk08 = 0x20;
+    hkArrayStreamWriter* v6 = (hkArrayStreamWriter*)obj->blockAlloc(0x20);
+    v6->memSizeAndFlags = 0x20;
     self->writer = hkArrayStreamWriter_ctor(v6, a2, 1);
     return self;
 }

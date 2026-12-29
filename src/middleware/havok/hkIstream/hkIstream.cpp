@@ -8,14 +8,7 @@
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140c59da0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c59da0_v7 {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140c59da0_v7) == 0xA, "Struct_140c59da0_v7 layout");
-}
+// hkMemoryStreamReader in sub_140c59da0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140c59e30_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -54,8 +47,8 @@ void* hkIstream::ctor_59da0(void* a2, unsigned int a3) {
     *(void**)this = vtbl_141a171a8;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mgr = tls->heap;
-    Struct_140c59da0_v7* v7 = (Struct_140c59da0_v7*)mgr->blockAlloc(0x28);
-    v7->unk08 = 0x28;
+    hkMemoryStreamReader* v7 = (hkMemoryStreamReader*)mgr->blockAlloc(0x28);
+    v7->memSizeAndFlags = 0x28;
     hkMemoryStreamReader* r = hkMemoryStreamReader_ctor(v7, a2, a3, 2);
     this->streamReader = r;
     return this;

@@ -3,6 +3,7 @@
 // sub_140bcedb0: updates animation/pose state, swaps buffers, and dispatches pose callbacks
 #include "types/bhkSerializable.h"
 #include "types/hkbNode.h"
+#include "types/hkbBehaviorGraph.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -61,14 +62,7 @@ struct Struct_140bcedb0_p110 {
 static_assert(sizeof(Struct_140bcedb0_p110) == 0x48, "Struct_140bcedb0_p110 layout");
 }
 
-namespace {
-// Struct_140bcedb0_v208: a record only this function uses, as far as it is known; src: SHAPE (used as hkbBehaviorGraph by the code it comes from or goes to, field names from there)
-struct Struct_140bcedb0_v208 {
-    unsigned char _pad_0[0x12C];
-    char isActive;  // 12C
-};
-static_assert(sizeof(Struct_140bcedb0_v208) == 0x12D, "Struct_140bcedb0_v208 layout");
-}
+// hkbBehaviorGraph in sub_140bcedb0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140bcedb0_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -122,7 +116,7 @@ struct Struct_140bcedb0_a1 {
     float unk1E8;                       // 1E8
     float unk1EC;                       // 1EC
     unsigned char _pad_1F0[0x18];
-    Struct_140bcedb0_v208* unk208;  // 208
+    hkbBehaviorGraph* unk208;  // 208
     unsigned char _pad_210[0x8];
     Struct_140bcedb0_v17* unk218;       // 218
     void* unk220;                       // 220
@@ -228,7 +222,7 @@ extern "C" void sub_140bcedb0(Struct_140bcedb0_a1* self /* src: GUESS (medium) *
     if (!unk110 || !unk110->unk20)
         return;
 
-    Struct_140bcedb0_v208* unk208 = self->unk208;
+    hkbBehaviorGraph* unk208 = self->unk208;
     if (!unk208 || !unk208->isActive)
         return;
 

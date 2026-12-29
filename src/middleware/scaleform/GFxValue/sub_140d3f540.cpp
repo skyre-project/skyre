@@ -2,16 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d3f540: tears down a linked list of nodes at a1->0x98, releasing refcounted members and calling the vtable slot 0x60 on each node.
 #include "types/GMemoryHeap.h"
+#include "types/GFxMovieRoot.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140d3f540_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GFxMovieRoot, field names from there)
-struct Struct_140d3f540_a1 {
-    unsigned char _pad_0[0x98];
-    char* Viewport_ScissorWidth;  // 98
-};
-static_assert(sizeof(Struct_140d3f540_a1) == 0xA0, "Struct_140d3f540_a1 layout");
-}
 
 namespace {
 // Struct_140d3f540_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -56,7 +49,7 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GRefCountNTSImpl_Release(char* self);  // 140cf3270
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long sub_140d3f540(Struct_140d3f540_a1* self) {
+extern "C" long long sub_140d3f540(GFxMovieRoot* self) {
     struct L {
         int a;
         char* b;

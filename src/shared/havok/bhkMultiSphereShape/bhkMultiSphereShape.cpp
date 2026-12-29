@@ -15,6 +15,7 @@
 #include "types/ScrapHeap.h"
 #include "types/NiStream.h"
 #include "types/NiObject.h"
+#include "types/hkpMultiSphereShape.h"
 #include <stddef.h>
 #include <xmmintrin.h>
 #include <string.h>
@@ -63,15 +64,7 @@ struct Struct_1410b08c0_record {
 static_assert(sizeof(Struct_1410b08c0_record) == 0x18, "Struct_1410b08c0_record layout");
 }
 
-namespace {
-// Struct_1410b0aa0_shapeMem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410b0aa0_shapeMem {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_1410b0aa0_shapeMem) == 0x10, "Struct_1410b0aa0_shapeMem layout");
-}
+// hkpMultiSphereShape in sub_1410b0aa0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1410b0830_buffer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -389,8 +382,8 @@ void bhkMultiSphereShape::Init_1410b0aa0(char* initInfo /* src: GUESS (low) (+0x
     TagScope_1410b0aa0 scope(0x35);  // src: GUESS (medium) (RAII restore of allocation tag)
     hkMemoryRouter* threadData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) (TLS block lookup)
     hkMemoryAllocator* allocator = threadData->heap;  // src: GUESS (medium) (allocator slot in TLS block)
-    Struct_1410b0aa0_shapeMem* shapeMem = (Struct_1410b0aa0_shapeMem*)allocator->blockAlloc(0xB0);  // src: GUESS (low)
-    shapeMem->unk08 = 0xB0;
+    hkpMultiSphereShape* shapeMem = (hkpMultiSphereShape*)allocator->blockAlloc(0xB0);  // src: GUESS (low)
+    shapeMem->memSizeAndFlags = 0xB0;
     RefObj* refObj = (RefObj*)hkpMultiSphereShape_ctor(shapeMem, ((Struct_1410b0aa0_initInfo*)initInfo)->unk08, ((Struct_1410b0aa0_initInfo*)initInfo)->unk10);  // src: GUESS (low)
     this->SetReferencedObject((hkReferencedObject*)refObj);
     hkReferencedObject_RemoveReference(refObj);

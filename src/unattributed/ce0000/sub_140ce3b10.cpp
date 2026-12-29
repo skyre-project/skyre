@@ -1,6 +1,7 @@
 // name: ResizeSentinelBuffer  // src: GUESS (confidence: low) (sets count byte at +0x38, lazily allocates 4*count dwords filled with 0x3C83126F sentinel)
 // Sets byte at +0x38 to a2 (with allocation of 4*a2 dwords filled with 0x3C83126F on first use); returns result.
 #include "types/MemoryManager.h"
+#include "types/BSTimer.h"
 #include <intrin.h>
 #include "skd_ints.h"
 
@@ -22,18 +23,7 @@ struct Struct_140ce3b10_byteOff2 {
 };
 }
 
-namespace {
-// Struct_140ce3b10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of BSTimer at the same offsets
-struct Struct_140ce3b10_self {
-    unsigned long long highPrecisionInitTime;  // 00
-    unsigned char _pad_8[0x30];
-    char unk38;                         // 38
-    char unk39;                         // 39
-    unsigned char _pad_3A[0x6];
-};
-static_assert(sizeof(Struct_140ce3b10_self) == 0x40, "Struct_140ce3b10_self layout");
-}
+// BSTimer in sub_140ce3b10: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 #include <stdint.h>
@@ -42,7 +32,7 @@ struct MemoryManager;
 extern "C" unsigned long long BSTimer_dtor(char* self /* src: GUESS (medium) */);  // 140ce3e00
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
-extern "C" unsigned long long sub_140ce3b10(Struct_140ce3b10_self* self /* src: GUESS (medium) */, int newCount /* src: GUESS (low) */) {
+extern "C" unsigned long long sub_140ce3b10(BSTimer* self /* src: GUESS (medium) */, int newCount /* src: GUESS (low) */) {
     unsigned long long ret = (unsigned char)self->unk38;  // src: GUESS (low) (return value holder)
     if ((int)ret != newCount) {
         ret = (unsigned)(newCount - 3);

@@ -301,14 +301,6 @@ struct Struct_1402a1b90_node {
 };
 static_assert(sizeof(Struct_1402a1b90_node) == 0x18, "Struct_1402a1b90_node layout");
 }
-namespace {
-// Struct_1402a25e0_owner: a record only this function uses, as far as it is known; src: SHAPE (used as ExteriorCellLoader by the code it comes from or goes to, field names from there)
-struct Struct_1402a25e0_owner {
-    unsigned char _pad_0[0x8];
-    unsigned char queuedCellMap[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1402a25e0_owner) == 0x10, "Struct_1402a25e0_owner layout");
-}
 extern "C" __declspec(thread) char flag_tls5e8;
 // 140ce3520
 namespace {
@@ -417,7 +409,7 @@ void ExteriorCellLoader::QueueCellLoad(TESWorldSpace* worldSpace /* src: GUESS (
 // sub_1402a16c0: init table header at a1 (count=32 slots, 0x18-byte entries, zeroed), returns a1
 char* ExteriorCellLoader::Construct() {
     SKD_FN(1402a16c0);
-    ExteriorCellLoader* table /* src: GUESS (medium) */ = (ExteriorCellLoader*)this;
+    ExteriorCellLoader* table /* src: GUESS (medium) */ = this;
     BSReadWriteLock_ctor(table);  // src: GUESS (low)
     unsigned int capacity = 1;  // src: GUESS (medium) slot count, doubled up to 32
     int shiftsLeft = 0x1f;  // src: GUESS (medium) loop guard
@@ -651,7 +643,7 @@ long long ExteriorCellLoader::RemoveCell(int mode /* src: GUESS (low) */) {
 // sub_1402a19f0: lock table, probe hash bucket chain for key (a2+0x14), unlock, return found flag.
 char ExteriorCellLoader::CellIsQueued_1402a19f0(void* entry__p) {
     SKD_FN(1402a19f0);
-    ExteriorCellLoader* table /* src: GUESS (medium) */ = (ExteriorCellLoader*)this;
+    ExteriorCellLoader* table /* src: GUESS (medium) */ = this;
     Struct_1402a19f0_entry* entry /* src: GUESS (medium) */ = (Struct_1402a19f0_entry*)entry__p;
     if (!entry)
         return 0;
@@ -765,7 +757,7 @@ void ExteriorCellLoader::QueueCellLoad_1402a1b90(TESForm* cell /* src: GUESS (me
 // sub_1402a25e0: packs two 16-bit args and queries/inserts at a1+8 under lock a1 if TLS+0x5E8 is clear
 void ExteriorCellLoader::UpdateRequestKey(int16_t hiPart /* src: GUESS (low) */, uint16_t loPart /* src: GUESS (low) */) {
     SKD_FN(1402a25e0);
-    Struct_1402a25e0_owner* owner /* src: GUESS (medium) */ = (Struct_1402a25e0_owner*)this;
+    ExteriorCellLoader* owner /* src: GUESS (medium) */ = this;
     if (!flag_tls5e8) {
         LockGuard_1402a25e0 guard(((char*)owner));  // src: GUESS (low) RAII lock holder for owner
         int key = ((int)hiPart << 16) | (int)loPart;  // src: GUESS (medium) packed 32-bit key

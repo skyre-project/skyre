@@ -3,6 +3,7 @@
 #include "types/_nested.h"
 #include "skd_ints.h"
 #include "types/hkpEntity.h"
+#include "types/hkpWorld.h"
 
 namespace {
 // Struct_141050500_group: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -15,26 +16,18 @@ struct Struct_141050500_group {
 static_assert(sizeof(Struct_141050500_group) == 0x70, "Struct_141050500_group layout");
 }
 
-namespace {
-// Struct_141050500_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141050500_manager {
-    unsigned char _pad_0[0xF8];
-    int unkF8;  // F8
-    unsigned char _pad_FC[0x4];
-};
-static_assert(sizeof(Struct_141050500_manager) == 0x100, "Struct_141050500_manager layout");
-}
+// hkpWorld in sub_141050500: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" void hkpWorld_updateCollisionFilterOnEntity(hkpWorld* self, hkpEntity* obj, int p3, int p4);  // 140b56fd0
 extern "C" void hkpWorldAgentUtil_removeAgentAndItsToiEvents(void* self);  // 140b7eff0
 
 extern "C" char* sub_141050500(char* self /* src: GUESS (medium) */, clib::BSTArray<void>* list /* src: GUESS (medium) */) {
-    Struct_141050500_manager* manager = (Struct_141050500_manager*)(*(char* (**)(char*))(*(char**)self + 0x138))(self);  // src: GUESS (low)
+    hkpWorld* manager = (hkpWorld*)(*(char* (**)(char*))(*(char**)self + 0x138))(self);  // src: GUESS (low)
     int groupIdx = 0;  // src: GUESS (medium)
-    Struct_141050500_manager* target = manager;  // src: GUESS (medium)
+    hkpWorld* target = manager;  // src: GUESS (medium)
     // Counter at +0xF8 brackets the whole iteration.
-    ++manager->unkF8;
+    ++manager->criticalOperationsLockCount;
     if ((int)list->capacity <= 0) {
-        --manager->unkF8;
+        --manager->criticalOperationsLockCount;
     } else {
         s64 groupOffset = 0;  // src: GUESS (medium)
         do {
@@ -55,7 +48,7 @@ extern "C" char* sub_141050500(char* self /* src: GUESS (medium) */, clib::BSTAr
             ++groupIdx;
             groupOffset += 8;
         } while (groupIdx < (int)list->capacity);
-        --target->unkF8;
+        --target->criticalOperationsLockCount;
     }
     return (char*)manager;  // src: GUESS (low)
 }

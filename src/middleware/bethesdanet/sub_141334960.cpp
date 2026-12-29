@@ -1,15 +1,8 @@
 #include "global_names.h"
+#include "types/BSAsyncRequest.h"
 // name: BSPlatform::BSAsyncRequest::BSAsyncRequest_141334960  // src: GUESS (confidence: high) (sets up the base, sets the vtable and takes the function over)
 // locals: src: GUESS (confidence: medium) (named from their use)
 
-namespace {
-// Struct_141334960_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141334960_self {
-    unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_141334960_self) == 0x50, "Struct_141334960_self layout");
-}
 
 namespace {
 // Struct_141334960_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -32,7 +25,7 @@ extern "C" void** BSAsyncRequestBase_ctor(void** self, void*);  // 1412b1fc0
 extern "C" char DAT_141ad1848[];
 
 // BSAsyncRequest move-ctor: base ctor, vtable, steal/relocate source's pending handle at +0x38.
-extern "C" void** sub_141334960(Struct_141334960_self* self, void* a2, Struct_141334960_src* src) {
+extern "C" void** sub_141334960(BSAsyncRequest* self, void* a2, Struct_141334960_src* src) {
     try {
         BSAsyncRequestBase_ctor((void**)self, a2);
         *(void**)self = BSPlatform_BSAsyncRequest_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSPlatform_BSU;

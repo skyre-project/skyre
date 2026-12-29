@@ -357,8 +357,6 @@ struct Struct_1402b24d0_cellObj {
 };
 static_assert(sizeof(Struct_1402b24d0_cellObj) == 0x49C0, "Struct_1402b24d0_cellObj layout");
 }
-namespace {
-}
 extern "C" char* sub_1402b5ed0(char* self /* src: GUESS (medium) */);
 extern "C" long long NiPointerRelease_b5fc0(void** self /* src: GUESS (medium) */);  // 1402b5fc0
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
@@ -489,14 +487,7 @@ struct Struct_1402aedd0_self {
 };
 static_assert(sizeof(Struct_1402aedd0_self) == 0x38, "Struct_1402aedd0_self layout");
 }
-namespace {
-// Struct_1402b06c0_entryTable: a record only this function uses, as far as it is known; src: SHAPE (used as LandTextureLayerData by the code it comes from or goes to, field names from there)
-struct Struct_1402b06c0_entryTable {
-    unsigned char _pad_0[0x49C0];
-    float baseHeight;  // 49C0
-};
-static_assert(sizeof(Struct_1402b06c0_entryTable) == 0x49C4, "Struct_1402b06c0_entryTable layout");
-}
+// LandTextureLayerData in sub_1402b06c0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1402b06c0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402b06c0_owner {
@@ -506,8 +497,6 @@ struct Struct_1402b06c0_owner {
     void* unk128;  // 128
 };
 static_assert(sizeof(Struct_1402b06c0_owner) == 0x130, "Struct_1402b06c0_owner layout");
-}
-namespace {
 }
 extern "C" char DAT_1431dee78[];
 extern "C" void TESObjectLAND_LoadedLandData_InitSDM(void);
@@ -530,14 +519,6 @@ struct Struct_1402b3740_quadNode {
     float unk74;                        // 74
 };
 static_assert(sizeof(Struct_1402b3740_quadNode) == 0x78, "Struct_1402b3740_quadNode layout");
-}
-namespace {
-// Struct_1402b3740_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1402b3740_self {
-    unsigned char _pad_0[0x40];
-    void* loadedData;  // 40  // src: FO4_PDB (confidence: medium) (TESObjectLAND::pLoadedData)
-};
-static_assert(sizeof(Struct_1402b3740_self) == 0x48, "Struct_1402b3740_self layout");
 }
 namespace {
 struct RefObj {
@@ -1537,7 +1518,7 @@ float TESObjectLAND::GetMinBlockHeight(int index /* src: GUESS (high) */) {
     unsigned flt_max_bits = 0x7F7FFFFF;  // src: GUESS (high)
     float minValue = *(float*)&flt_max_bits;  // src: GUESS (medium)
     do {
-        Struct_1402b06c0_entryTable* entryTable = (Struct_1402b06c0_entryTable*)self->loadedData;  // src: GUESS (medium)
+        LandTextureLayerData* entryTable = (LandTextureLayerData*)self->loadedData;  // src: GUESS (medium)
         float value;  // src: GUESS (medium)
         if (entryTable) {
             value = *(float*)((char*)entryTable + 4 * (i + 0x121 * idx) + 0x20) + entryTable->baseHeight;
@@ -1622,7 +1603,7 @@ unsigned int TESObjectLAND::FindFreeLayerSlot(uint8_t quadrant /* src: GUESS (me
 // Updates and returns the quadrant NiNode for TESObjectLAND.
 void* TESObjectLAND::MakeLandTriStrips(uint8_t quad /* src: GUESS (medium) quadrant index 0-3 */) {
     SKD_FN(1402b3740);
-    Struct_1402b3740_self* self = (Struct_1402b3740_self*)this;
+    TESObjectLAND* self = this;
     TagScope_1402b3740 scope(0x6Cu);  // src: GUESS (medium) TLS alloc tag guard for the refresh
     unsigned int quadIndex = 0;  // src: GUESS (high) loop counter over 4 quadrants
     size_t nodeOffset = 0x4860;  // src: GUESS (high) offset of quad node array in land data

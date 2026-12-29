@@ -16,21 +16,10 @@ static_assert(sizeof(DataBlock) == 0x18, "DataBlock layout");
 
 const unsigned kMaxStreams = 32;  // src: GUESS (high) (the sizes of the two local arrays)
 }
-namespace {
-// Struct_140f1d330_lhs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140f1d330_lhs {
-    unsigned int unk00;  // 00
-    unsigned char _pad_4[0x4];
-    unsigned long long unk08;  // 08
-};
-static_assert(sizeof(Struct_140f1d330_lhs) == 0x10, "Struct_140f1d330_lhs layout");
-}
 extern "C" int crt_memcmp(const void* a, const void* b, unsigned int n);
 // sub_140f1d380: conditional release of owned pointer at +8, then zero the object header fields; returns 0.
 // Opaque_140f1d380_owned: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f1d380_owned;
-namespace {
-}
 extern "C" void crt_NiFree(const char* owned_obj /* src: GUESS (low) */);
 
 // sub_140f1cba0  name: NiAdditionalGeometryData::NiAGDDataBlock::LoadBinary  // src: LE_MAP (?LoadBinary@NiAGDDataBlock@NiAdditionalGeometryData@@QAEXAAVNiStream@@PAVNiAGDDataStream@2@IG@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -64,14 +53,14 @@ void NiAdditionalGeometryData__NiAGDDataBlock::LoadBinary(NiStream* stream /* sr
 // sub_140f1d330  name: NiAdditionalGeometryData::NiAGDDataBlock::IsEqual  // src: FO4_PDB (NiAdditionalGeometryData::NiAGDDataBlock::IsEqual, Diaphora partial match (Local affinity, ratio 0.722), agrees with candidate rank 1)
 bool NiAdditionalGeometryData__NiAGDDataBlock::IsEqual(void* pkOther__p) {
     SKD_FN(140f1d330);
-    const Struct_140f1d330_lhs* lhs /* src: GUESS (medium) */ = (const Struct_140f1d330_lhs*)this;
-    const Struct_140f1d330_lhs* pkOther /* name src: FO4_PDB */ = (const Struct_140f1d330_lhs*)pkOther__p;
-    unsigned int size = (const unsigned int)lhs->unk00;  // src: GUESS (medium)
-    if (size != (const unsigned int)pkOther->unk00)
+    const NiAdditionalGeometryData__NiAGDDataBlock* lhs /* src: GUESS (medium) */ = (const NiAdditionalGeometryData__NiAGDDataBlock*)this;
+    const NiAdditionalGeometryData__NiAGDDataBlock* pkOther /* name src: FO4_PDB */ = (const NiAdditionalGeometryData__NiAGDDataBlock*)pkOther__p;
+    unsigned int size = (const unsigned int)lhs->dataBlockSize;  // src: GUESS (medium)
+    if (size != (const unsigned int)pkOther->dataBlockSize)
         return false;
     // memcmp-style helper returns nonzero on mismatch
-    if (crt_memcmp((const void* const)lhs->unk08,
-                   (const void* const)pkOther->unk08, size))
+    if (crt_memcmp((const void* const)lhs->pucDataBlock,
+                   (const void* const)pkOther->pucDataBlock, size))
         return false;
     return true;
 }

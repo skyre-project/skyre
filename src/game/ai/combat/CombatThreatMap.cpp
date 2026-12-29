@@ -130,8 +130,6 @@ struct Struct_140864490_p {
 };
 static_assert(sizeof(Struct_140864490_p) == 0x14, "Struct_140864490_p layout");
 }
-namespace {
-}
 extern "C" void BSCRC32_CRC_4Bytes(void*, unsigned long long);  // 140ce2570
 extern "C" bool BSTHashMap_Pop_65270(void*, void*, unsigned int, void*, void*);  // 140865270
 // 140865270
@@ -323,14 +321,7 @@ struct RefRel {
     }
 };
 }
-namespace {
-// Struct_140864fc0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140864fc0_rec {
-    unsigned char _pad_0[0x8];
-    int unk08;  // 08
-};
-static_assert(sizeof(Struct_140864fc0_rec) == 0xC, "Struct_140864fc0_rec layout");
-}
+// CombatThreat in sub_140864fc0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_140864fc0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140864fc0_node {
@@ -340,8 +331,6 @@ struct Struct_140864fc0_node {
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_140864fc0_node) == 0x18, "Struct_140864fc0_node layout");
-}
-namespace {
 }
 extern "C" void CombatThreat_InitFromReference(CombatThreat* threat, void* key, float a, float b, float c);  // 140863620
 struct CombatThreat;
@@ -747,10 +736,10 @@ void CombatThreatMap::AddThreat_140864fc0(int* key /* src: GUESS (medium) */, fl
             Struct_140864fc0_node* node = &((Struct_140864fc0_node*)buckets)[((unsigned)bucket_hash & (this->threatMap.capacity - 1))];  // src: GUESS (medium)
             for (bool at_sentinel = node->unk10 == 0; !at_sentinel; at_sentinel = (char*)node == (char*)this->threatMap.sentinel) {  // src: GUESS (low)
                 if (node->unk00 == key_hash) {
-                    Struct_140864fc0_rec* rec = (Struct_140864fc0_rec*)node->unk08;  // src: GUESS (medium)
+                    CombatThreat* rec = (CombatThreat*)node->unk08;  // src: GUESS (medium)
                     if (rec) {
                         found_threat = (CombatThreat*)rec;
-                        _InterlockedIncrement((volatile long*)&rec->unk08);
+                        _InterlockedIncrement((volatile long*)&rec->_refCount);
                         held_ref = (char*)rec;
                     }
                     found_threat->InitFromReference((Struct_140863620*)key, adj_time, weight, extra);

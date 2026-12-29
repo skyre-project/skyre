@@ -2,17 +2,10 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d88200: emit a type-5 "onData" record into the buffer at a2 (cursor +0x10), then finalize and return the cursor.
 #include "types/GASEnvironment.h"
+#include "types/GASLoadVarsObject.h"
 #include <windows.h>
 #include <stddef.h>
 
-namespace {
-// Struct_140d88200_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GASLoadVarsObject, field names from there)
-struct Struct_140d88200_a1 {
-    unsigned char _pad_0[0x20];
-    unsigned char __vftable_GASObjectInterface[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140d88200_a1) == 0x28, "Struct_140d88200_a1 layout");
-}
 
 namespace {
 // Struct_140d88200_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -70,7 +63,7 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASAsBroadcaster_BroadcastMessage(char* self, char* p, void* out, unsigned r9, int stk);  // 140db8f50
 
-extern "C" char* sub_140d88200(Struct_140d88200_a1* self, GASEnvironment* environment, char** a3) {
+extern "C" char* sub_140d88200(GASLoadVarsObject* self, GASEnvironment* environment, char** a3) {
     *(long long*)(void**)&environment->Stack += 0x20;
     Struct_140d88200_v4* unk10 = (Struct_140d88200_v4*)(void*)environment->Stack;
     if ((unsigned long long)unk10 >= environment->Stack_pPageEnd) {

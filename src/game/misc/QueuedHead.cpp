@@ -129,31 +129,10 @@ extern "C" char* DAT_14219dee8;
 extern "C" void BSResource_EntryDB_QueueReleasedEntry(char* base, char* val, unsigned int param3);  // 14019d710
 extern "C" void** QueuedFile_dtor_c79a0(QueuedFile* a1) throw(...);  // 140fc79a0
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
-namespace {
-}
 extern "C" char DAT_14331f570[];
 struct BSFadeNode;
 struct TESNPC;
-namespace {
-struct Struct_140198080_current;
-}
-namespace {
-// Struct_140198080_current: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140198080_current {
-    unsigned char _pad_0[0x15C];
-    unsigned int unk15C;  // 15C
-};
-static_assert(sizeof(Struct_140198080_current) == 0x160, "Struct_140198080_current layout");
-}
-namespace {
-// Struct_140198080_holder: a record only this function uses, as far as it is known; src: SHAPE (used as QueuedHead by the code it comes from or goes to, field names from there)
-struct Struct_140198080_holder {
-    unsigned char _pad_0[0x40];
-    Struct_140198080_current* faceGenNiNode;    // 40
-    unsigned char faceGenGeomEntry[0x8];           // 48  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140198080_holder) == 0x50, "Struct_140198080_holder layout");
-}
+// BSFaceGenNiNode in sub_140198080: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 extern "C" void TESNPC_AttachHead(TESNPC* a1, void* a2, void* a3);  // 1403c3cb0
 extern "C" void Actor_CallCurrentProcess_96ba0(void* a, void* aw2);  // 140696ba0
 extern "C" void BSShaderProperty_SetFadeNodeRecurse(void* p1, BSFadeNode* p2);  // 1414e7f80
@@ -326,7 +305,7 @@ QueuedHead* QueuedHead::DeletingDtor(unsigned int flags) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 void QueuedHead::DoOnChildrenFinished() {
     SKD_FN(140198250);
-    QueuedHead* a = (QueuedHead*)this;
+    QueuedHead* a = this;
     unsigned int currentState = a->taskState;
     if (currentState != 0) {
         return;
@@ -341,16 +320,16 @@ void QueuedHead::DoOnChildrenFinished() {
 // sub_140198080: initializes field +0x40/+0x48 from source object a2 under TLS alloc tag 0x51.
 void QueuedHead::Attach(TESObjectREFR* src /* src: GUESS (medium) */) {
     SKD_FN(140198080);
-    Struct_140198080_holder* holder /* src: GUESS (low) */ = (Struct_140198080_holder*)this;
+    QueuedHead* holder /* src: GUESS (low) */ = this;
     TagScope_140198080 tag(0x51);  // src: GUESS (low)
     TESActorBase* objectRef = (TESActorBase*)(*(char**)&src->data.objectReference);  // src: GUESS (medium)
     TESNPC_AttachHead((TESNPC*)objectRef, src, &holder->faceGenNiNode);
     NiAVObject* node3D = src->Get3D1(false);  // src: GUESS (medium)
     BSShaderProperty_SetFadeNodeRecurse(holder->faceGenNiNode, (BSFadeNode*)node3D);
-    Struct_140198080_current* current = holder->faceGenNiNode;  // src: GUESS (low)
+    BSFaceGenNiNode* current = holder->faceGenNiNode;  // src: GUESS (low)
     if (current) {
         unsigned outVal;  // src: GUESS (low)
-        current->unk15C = *((Actor*)src)->GetActorHandle(&outVal);
+        current->refHandle = *((Actor*)src)->GetActorHandle(&outVal);
     }
     unsigned char bit = objectRef->actorData.actorBaseFlags >> 5;  // src: GUESS (low)
     if ((bit & 1) == 0) {

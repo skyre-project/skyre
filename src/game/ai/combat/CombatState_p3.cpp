@@ -4,32 +4,10 @@
 #include "types/CombatState.h"
 #include "types/Actor.h"
 #include "types/NiRefObject.h"
+#include "types/CombatInventory.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-namespace {
-// Struct_140856df0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of CombatState at the same offsets
-struct Struct_140856df0_self {
-    unsigned char _pad_0[0x28];
-    float unk28;  // 28
-    unsigned char _pad_2C[0x6C];
-    void* combatController;  // 98
-};
-static_assert(sizeof(Struct_140856df0_self) == 0xA0, "Struct_140856df0_self layout");
-}
-namespace {
-// Struct_140856df0_st: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of CombatInventory at the same offsets
-struct Struct_140856df0_st {
-    unsigned char _pad_0[0x1A8];
-    float actorExtents;  // 1A8
-    unsigned char _pad_1AC[0x10];
-    float maximumOptimalOffensiveRange;                       // 1BC
-    float minimumRange;                       // 1C0
-    unsigned char _pad_1C4[0x4];
-};
-static_assert(sizeof(Struct_140856df0_st) == 0x1C8, "Struct_140856df0_st layout");
-}
+// CombatInventory in sub_140856df0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_140856df0_ctl_unk18: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140856df0_ctl::unk18; class not known)
 struct Struct_140856df0_ctl_unk18 {
@@ -89,10 +67,10 @@ __forceinline void ReleaseRef(char* refPtr /* src: GUESS (medium) */) {  // NiPo
 // Written 2026-11-12 from the retail binary (was a PHASE1 stub returning 0).
 unsigned int CombatState::CheckShouldHide() {
     SKD_FN(140856df0);
-    Struct_140856df0_self* self /* src: GUESS (high) */ = (Struct_140856df0_self*)this;
+    CombatState* self /* src: GUESS (high) */ = this;
     bool result = false;  // src: GUESS (medium) condition result
     Struct_140856df0_ctl* ctl = (Struct_140856df0_ctl*)self->combatController;  // src: GUESS (medium) combat controller
-    Struct_140856df0_st* st = (Struct_140856df0_st*)ctl->inventory;  // src: GUESS (medium) controller state
+    CombatInventory* st = (CombatInventory*)ctl->inventory;  // src: GUESS (medium) controller state
     unsigned epsBits = 0x38d1b717u;  // 0.0001f
     if (st->actorExtents + st->maximumOptimalOffensiveRange > st->minimumRange + *(float*)&epsBits) return (unsigned int)(bool)(false);
     if (*(unsigned*)g_CombatState_CheckShouldHide_int & ctl->blackboard->unk40) return (unsigned int)(bool)(true);

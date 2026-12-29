@@ -4,14 +4,6 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
-namespace {
-// Struct_140cc7630_a1: a record only this function uses, as far as it is known; src: SHAPE (used as hkxMeshSection by the code it comes from or goes to, field names from there)
-struct Struct_140cc7630_a1 {
-    unsigned char _pad_0[0x10];
-    void* vertexBuffer;  // 10
-};
-static_assert(sizeof(Struct_140cc7630_a1) == 0x18, "Struct_140cc7630_a1 layout");
-}
 struct ArrData;
 extern "C" void* DAT_1420bce08;
 extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);
@@ -61,7 +53,7 @@ __forceinline DeclElem* findDecl(VertexBuffer* vb, uint16_t usage, int targetIdx
 // sub_140cc7630: appends vertex position elements (usage=1, index=0) from an hkxVertexBuffer to an hkArray<hkVector4>
 void hkxMeshSection::collectVertexPositions(void* a2__p) {
     SKD_FN(140cc7630);
-    Struct_140cc7630_a1* a1 = (Struct_140cc7630_a1*)this;
+    hkxMeshSection* a1 = this;
     ArrData* a2 = (ArrData*)a2__p;
     VertexBuffer* vb = (VertexBuffer*)a1->vertexBuffer;
     if (!vb) {

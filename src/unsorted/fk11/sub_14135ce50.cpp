@@ -2,6 +2,7 @@
 // Reconstructs sub_14135ce50 (unescapes a token string into a 512-byte buffer and updates lexer/parser error state).
 #include <stdint.h>
 #include <stddef.h>
+#include "bnet_request.h"
 
 namespace {
 // Struct_14135ce50_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -23,16 +24,7 @@ struct Struct_14135ce50_dst {
 static_assert(sizeof(Struct_14135ce50_dst) == 0xA0, "Struct_14135ce50_dst layout");
 }
 
-namespace {
-// Struct_14135ce50_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
-struct Struct_14135ce50_a2 {
-    unsigned char _pad_0[0xC];
-    int status;                          // 0C
-    int code;                          // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_14135ce50_a2) == 0x18, "Struct_14135ce50_a2 layout");
-}
+// HttpResponse in sub_14135ce50: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_14135ce50_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -79,7 +71,7 @@ struct TokenRecord {
 
 }  // namespace
 
-extern "C" __int64 sub_14135ce50(void** client /* src: GUESS (medium) */, Struct_14135ce50_a2* reply /* src: GUESS (medium) */) {
+extern "C" __int64 sub_14135ce50(void** client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     long long span[3];
     Struct_14135ce50_s* s = (Struct_14135ce50_s*)bnet_HttpResponse_GetErrorMessage(reply, span);
 

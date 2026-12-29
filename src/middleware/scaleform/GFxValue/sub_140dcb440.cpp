@@ -2,6 +2,8 @@
 // sub_140dcb440: checks that the this object is a SharedObject, then flushes the shared object behind it using a visitor made from the holder's interface. Returns the result of the release, or 0 or the stored value when there is nothing to flush.
 #include <cstddef>
 #include "global_names.h"
+#include "types/GASFnCall.h"
+#include "types/GASSharedObject.h"
 
 extern "C" bool GASFnCall_CheckThisPtr(void* self, int id);  // 140d0c840
 extern "C" long long GASFnCall_ThisPtrError(void* self, const char* name, unsigned long long flags, void* extra);  // 140d0dd80
@@ -13,28 +15,9 @@ extern "C" void GASSharedObject_Flush(void* shared, void* holder, void* visitor)
 extern "C" const char DAT_141a2d658;  // the text "SharedObject"
 
 namespace {
-// Struct_140dcb440_call: the this object of the call and the fields this function reads; src: SHAPE (a view, no class identity)
-// field names: those of GASFnCall at the same offsets
-struct Struct_140dcb440_call {
-    unsigned char _pad_0[0x10];
-    unsigned char* ThisPtr;  // 10  // src: GUESS (medium) (0x20 past the start of the SharedObject)
-    unsigned char _pad_18[0x18];
-    void* Env;  // 30  // src: GUESS (medium) (the holder passed to sub_140d27d70)
-};
-static_assert(sizeof(Struct_140dcb440_call) == 0x38, "Struct_140dcb440_call layout");
-static_assert(offsetof(Struct_140dcb440_call, ThisPtr) == 0x10, "Struct_140dcb440_call.unk10");
-static_assert(offsetof(Struct_140dcb440_call, Env) == 0x30, "Struct_140dcb440_call.unk30");
+// GASFnCall in sub_140dcb440: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
-// Struct_140dcb440_shared: the SharedObject core and the two fields its visitor is built from; src: SHAPE (a view, no class identity)
-// field names: those of GASSharedObject at the same offsets
-struct Struct_140dcb440_shared {
-    unsigned char _pad_0[0x68];
-    void* Name;                        // 68  // src: GUESS (low) (address of this field is passed on)
-    void* LocalPath;                        // 70  // src: GUESS (low) (address of this field is passed on)
-};
-static_assert(sizeof(Struct_140dcb440_shared) == 0x78, "Struct_140dcb440_shared layout");
-static_assert(offsetof(Struct_140dcb440_shared, Name) == 0x68, "Struct_140dcb440_shared.unk68");
-static_assert(offsetof(Struct_140dcb440_shared, LocalPath) == 0x70, "Struct_140dcb440_shared.unk70");
+// GASSharedObject in sub_140dcb440: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 __forceinline void** VTable(void* object) {
     return *(void***)object;
@@ -51,13 +34,13 @@ __forceinline void* QueryInterface(void* iface, unsigned int id) {
 }
 }  // namespace
 
-extern "C" long long sub_140dcb440(Struct_140dcb440_call* self /* src: GUESS (high) */) {
+extern "C" long long sub_140dcb440(GASFnCall* self /* src: GUESS (high) */) {
     if (!GASFnCall_CheckThisPtr(self, 0x2C))
         return GASFnCall_ThisPtrError(self, &str_SharedObject, 0, nullptr);
 
-    unsigned char* core = self->ThisPtr;
-    Struct_140dcb440_shared* shared =
-        core ? reinterpret_cast<Struct_140dcb440_shared*>(core - 0x20) : nullptr;
+    unsigned char* core = (unsigned char*)self->ThisPtr;
+    GASSharedObject* shared =
+        core ? reinterpret_cast<GASSharedObject*>(core - 0x20) : nullptr;
     if (!shared)
         return reinterpret_cast<long long>(core);
 

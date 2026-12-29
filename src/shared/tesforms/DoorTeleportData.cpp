@@ -78,8 +78,6 @@ static_assert(sizeof(Struct_140191ce0_self) == 0x20, "Struct_140191ce0_self layo
 }
 struct TESFile;
 struct TESForm;
-namespace {
-}
 extern "C" __declspec(dllimport) int __cdecl _finite(double);
 extern "C" __declspec(dllimport) int __cdecl _isnan(double);
 extern "C" int DAT_14219e55c;
@@ -94,16 +92,6 @@ extern "C" void TESForm_AddCompileIndex(TESForm* hdr, TESFile* ctx);  // 1401e6d
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 // sub_140191fe0: records {int, six floats, byte} differ
 // Leaf without unwind data (no row in layout.csv), written from the retail asm (2026-11-25); it was a trap stub.
-namespace {
-// Struct_140191fe0_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140191fe0_a {
-    int unk00;  // 00
-    unsigned char _pad_4[0x18];
-    char unk1C;  // 1C
-    unsigned char _pad_1D[0x3];
-};
-static_assert(sizeof(Struct_140191fe0_a) == 0x20, "Struct_140191fe0_a layout");
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 // 14017ebe0
 namespace {
@@ -291,8 +279,8 @@ char DoorTeleportData::InitItem(TESObjectREFR* formName /* src: GUESS (low) */) 
 // Leaf without unwind data (no row in layout.csv), written from the retail asm (2026-11-25); it was a trap stub.
 bool DoorTeleportData::Compare(void* b__p) {
     SKD_FN(140191fe0);
-    const Struct_140191fe0_a* a = (const Struct_140191fe0_a*)this;
-    const Struct_140191fe0_a* b = (const Struct_140191fe0_a*)b__p;
+    const DoorTeleportData* a = (const DoorTeleportData*)this;
+    const DoorTeleportData* b = (const DoorTeleportData*)b__p;
     if ((const int)a->unk00 != (const int)b->unk00)
         return true;
     for (int off = 4; off <= 0x18; off += 4) {

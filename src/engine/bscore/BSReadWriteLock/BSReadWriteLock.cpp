@@ -1,6 +1,7 @@
 // BSReadWriteLock: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/BSReadWriteLock.h
 #include "types/BSReadWriteLock.h"
+#include "types/_nested.h"
 #include <intrin.h>
 #include <windows.h>
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
@@ -13,30 +14,6 @@ static __forceinline bool CAS(volatile long* p /* src: GUESS (medium) */, long& 
     expected = prev;
     return false;
 }
-}
-namespace {
-// Struct_140ce3360_lock: a record only this function uses, as far as it is known; src: SHAPE (used as BSReadWriteLock by the code it comes from or goes to, field names from there)
-struct Struct_140ce3360_lock {
-    unsigned int _writerThread;                 // 00
-    int _lock;                          // 04
-};
-static_assert(sizeof(Struct_140ce3360_lock) == 0x8, "Struct_140ce3360_lock layout");
-}
-namespace {
-// Struct_140ce3450_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ce3450_lock {
-    int unk00;                          // 00
-    int unk04;                          // 04
-};
-static_assert(sizeof(Struct_140ce3450_lock) == 0x8, "Struct_140ce3450_lock layout");
-}
-namespace {
-// Struct_140ce34c0_lock: a record only this function uses, as far as it is known; src: SHAPE (used as BSReadWriteLock by the code it comes from or goes to, field names from there)
-struct Struct_140ce34c0_lock {
-    unsigned int writerThread;          // 00  // src: FO4_PDB (confidence: medium) (BSReadWriteLock::uiWriterThread)
-    int _lock;                          // 04
-};
-static_assert(sizeof(Struct_140ce34c0_lock) == 0x8, "Struct_140ce34c0_lock layout");
 }
 namespace {
 // Struct_140ce3510_p: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -119,7 +96,7 @@ void BSReadWriteLock::LockForWrite() {
 // sub_140ce3360  name: BSReadWriteLock::LockForReadAndWrite  // src: FO4_PDB (BSReadWriteLock::LockForReadAndWrite, obj order: same position between paired neighbours, sim 0.97)
 unsigned long BSReadWriteLock::LockForReadAndWrite() {
     SKD_FN(140ce3360);
-    Struct_140ce3360_lock* lock /* src: GUESS (medium) */ = (Struct_140ce3360_lock*)this;
+    clib::BSReadWriteLock* lock /* src: GUESS (medium) */ = (clib::BSReadWriteLock*)this;
     unsigned long lastValue = GetCurrentThreadId();  // src: GUESS (low)
     if ((unsigned long)lock->_writerThread == lastValue) {
         // Same owning thread already holds the lock: just bump the recursion count.
@@ -176,22 +153,22 @@ unsigned int BSReadWriteLock::StartWriteLock() {
 // sub_140ce3450: recursive-owner try-acquire on a lock (owner tid at +0, count at +4); returns success.
 bool BSReadWriteLock::TryLockForRead() {
     SKD_FN(140ce3450);
-    Struct_140ce3450_lock* lock /* src: GUESS (medium) */ = (Struct_140ce3450_lock*)this;
-    Struct_140ce3450_lock* lockBase = lock;  // src: GUESS (medium)
+    clib::BSReadWriteLock* lock /* src: GUESS (medium) */ = (clib::BSReadWriteLock*)this;
+    clib::BSReadWriteLock* lockBase = lock;  // src: GUESS (medium)
     long expected;  // src: GUESS (medium)
     long observed;  // src: GUESS (medium)
     // Recursive case: the calling thread already owns the lock, so just bump the count.
-    if ((long)lockBase->unk00 == (long)GetCurrentThreadId()) {
-        _InterlockedIncrement((volatile long*)&lockBase->unk04);
+    if ((long)lockBase->_writerThread == (long)GetCurrentThreadId()) {
+        _InterlockedIncrement((volatile long*)&lockBase->_lock);
         return true;
     }
-    expected = (long)lockBase->unk04 & 0xFFFFFFF;  // src: GUESS (medium)
-    observed = _InterlockedCompareExchange((volatile long*)&lockBase->unk04, expected + 1, expected);
+    expected = (long)lockBase->_lock & 0xFFFFFFF;  // src: GUESS (medium)
+    observed = _InterlockedCompareExchange((volatile long*)&lockBase->_lock, expected + 1, expected);
     while (observed >= 0) {
         if (observed == expected)
             break;
         expected = observed & 0xFFFFFFF;
-        observed = _InterlockedCompareExchange((volatile long*)&lockBase->unk04, expected + 1, expected);
+        observed = _InterlockedCompareExchange((volatile long*)&lockBase->_lock, expected + 1, expected);
     }
     return observed >= 0;
 }
@@ -202,9 +179,9 @@ bool BSReadWriteLock::TryLockForRead() {
 // 0 -> 0x80000001 and, on success, record the owner and fence. Never blocks.
 bool BSReadWriteLock::TryLockForWrite() {
     SKD_FN(140ce34c0);
-    Struct_140ce34c0_lock* lock /* src: GUESS (high) */ = (Struct_140ce34c0_lock*)this;
+    clib::BSReadWriteLock* lock /* src: GUESS (high) */ = (clib::BSReadWriteLock*)this;
     unsigned long tid = GetCurrentThreadId();  // src: GUESS (high)
-    if (lock->writerThread == tid) {
+    if (lock->_writerThread == tid) {
         // Owner re-entry: only the recursion count changes.
         _InterlockedIncrement((volatile long*)&lock->_lock);
         return true;
@@ -212,7 +189,7 @@ bool BSReadWriteLock::TryLockForWrite() {
     bool ok = _InterlockedCompareExchange((volatile long*)&lock->_lock, 0x80000001, 0) == 0;  // src: GUESS (high)
     if (ok) {
         // Publish the owner only after winning the CAS, then fence.
-        lock->writerThread = tid;
+        lock->_writerThread = tid;
         _mm_mfence();
     }
     return ok;

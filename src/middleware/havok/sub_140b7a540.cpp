@@ -30,14 +30,7 @@ struct Struct_140b7a540_c {
 static_assert(sizeof(Struct_140b7a540_c) == 0x38, "Struct_140b7a540_c layout");
 }
 
-namespace {
-// Struct_140b7a540_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b7a540_mem {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140b7a540_mem) == 0xA, "Struct_140b7a540_mem layout");
-}
+// hkpPhysicsSystem in sub_140b7a540: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned long DAT_14325a844;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -89,8 +82,8 @@ __forceinline void FreeTemp(PtrArray* a) {
 extern "C" Struct_140b5b4a0* sub_140b7a540(hkpPhysicsSystem* self) {
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void** heap = (void**)router->heap;
-    Struct_140b7a540_mem* mem = (Struct_140b7a540_mem*)((hkMemoryAllocator*)heap)->blockAlloc(0x68);
-    mem->unk08 = 0x68;
+    hkpPhysicsSystem* mem = (hkpPhysicsSystem*)((hkMemoryAllocator*)heap)->blockAlloc(0x68);
+    mem->memSizeAndFlags = 0x68;
     Struct_140b5b4a0* dst = (Struct_140b5b4a0*)hkpPhysicsSystem_ctor(mem);
     hkStringPtr_assign_a7820(((Struct_140b7a540_dst*)dst)->unk50, &self->name);
     dst->unk58 = self->userData;

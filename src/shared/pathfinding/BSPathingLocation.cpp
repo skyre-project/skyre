@@ -33,6 +33,7 @@
 #include "types/PathingStreamLoadGame.h"
 #include "types/Struct_1411b8320.h"
 #include "types/PathingStreamSaveGame.h"
+#include "types/BSNavmeshInfo.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -229,15 +230,7 @@ struct Struct_1411b6b80_oldTarget {
 };
 static_assert(sizeof(Struct_1411b6b80_oldTarget) == 0x10, "Struct_1411b6b80_oldTarget layout");
 }
-namespace {
-// Struct_1411b70d0_item: the part of an object this function uses; src: SHAPE (a view, passed to methods of BSNavmeshInfo, field names from there)
-struct Struct_1411b70d0_item {
-    unsigned char _pad_0[0x20];
-    unsigned short connectedDoorCount;               // 20
-    unsigned short adjacentMeshCount;               // 22
-};
-static_assert(sizeof(Struct_1411b70d0_item) == 0x24, "Struct_1411b70d0_item layout");
-}
+// BSNavmeshInfo in sub_1411b70d0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" unsigned short BSNavmesh_FindTriangleForLocation(char* a1, char* a2, long long a3, float* a4);  // 1411e3050
 extern "C" bool BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b75a0(char* loc, void* ctx);  // 1411b75a0
 extern "C" void* BSNavmeshBounds_ctor(void* a1);  // 1411ebd20
@@ -897,7 +890,7 @@ unsigned char BSPathingLocation::ResolveNavMeshInfo(FindTriangleForLocationFilte
         return result;
     do {
         float prevMinDistSq = minDistSq;  // src: GUESS (medium)
-        Struct_1411b70d0_item* item = (Struct_1411b70d0_item*)((char**)holder->data)[i];
+        BSNavmeshInfo* item = (BSNavmeshInfo*)((char**)holder->data)[i];
         char bounds[0x30];  // src: GUESS (medium)
         BSNavmeshBounds_ctor(bounds);
         if (BSNavmeshInfo_GetBounds(item, bounds)) {

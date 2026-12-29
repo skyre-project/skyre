@@ -337,19 +337,12 @@ static_assert(sizeof(Struct_1406fd960_p) == 0x3B0, "Struct_1406fd960_p layout");
 struct Opaque_1406fe110_p3;
 // Opaque_1406fe110_p4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406fe110_p4;
-namespace {
-// Struct_1406fe110_self_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1406fe110_self::unk10; used as HighProcessData by the code it comes from or goes to, field names from there)
-struct Struct_1406fe110_self_unk10 {
-    unsigned char _pad_0[0x138];
-    unsigned long long fadeTrigger;  // 138
-};
-static_assert(sizeof(Struct_1406fe110_self_unk10) == 0x140, "Struct_1406fe110_self_unk10 layout");
-}
+// HighProcessData in sub_1406fe110: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1406fe110_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406fe110_self {
     unsigned char _pad_0[0x10];
-    Struct_1406fe110_self_unk10* unk10;  // 10
+    HighProcessData* unk10;  // 10
 };
 static_assert(sizeof(Struct_1406fe110_self) == 0x18, "Struct_1406fe110_self layout");
 }
@@ -512,22 +505,7 @@ struct Struct_140721370_sourceObj {
 };
 static_assert(sizeof(Struct_140721370_sourceObj) == 0xC8, "Struct_140721370_sourceObj layout");
 }
-namespace {
-// Struct_140721370_holder_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140721370_holder::unk08; used as MiddleHighProcessData by the code it comes from or goes to, field names from there)
-struct Struct_140721370_holder_unk08 {
-    unsigned char _pad_0[0x148];
-    unsigned long long weaponNode;  // 148
-};
-static_assert(sizeof(Struct_140721370_holder_unk08) == 0x150, "Struct_140721370_holder_unk08 layout");
-}
-namespace {
-// Struct_140721370_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140721370_holder {
-    unsigned char _pad_0[0x8];
-    Struct_140721370_holder_unk08* unk08;  // 08
-};
-static_assert(sizeof(Struct_140721370_holder) == 0x10, "Struct_140721370_holder layout");
-}
+// MiddleHighProcessData in sub_140721370: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 struct Obj;
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" bool RemoveScabbard_237f0(void* node);  // 1402237f0
@@ -580,14 +558,6 @@ struct Struct_140724430_form {
 static_assert(sizeof(Struct_140724430_form) == 0x1A0, "Struct_140724430_form layout");
 }
 extern "C" float DAT_14207b160;
-namespace {
-// Struct_140726ee0_obj: a record only this function uses, as far as it is known; src: SHAPE (used as AIProcess by the code it comes from or goes to, field names from there)
-struct Struct_140726ee0_obj {
-    unsigned char _pad_0[0x8];
-    void* middleHigh;  // 08
-};
-static_assert(sizeof(Struct_140726ee0_obj) == 0x10, "Struct_140726ee0_obj layout");
-}
 namespace {
 // Struct_140726ee0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of MiddleHighProcessData at the same offsets
@@ -1094,10 +1064,10 @@ void AIProcess::ClearCurrentIdleAnimationData() {
 // sub_140721370: dispatch on a2/a3 via vtable or sub_140fddac0, store result at node+0x148, then release it.
 void AIProcess::StoreBonePointers(void* sourceObj__p, NiAVObject* keyObj /* src: GUESS (low) */) {
     SKD_FN(140721370);
-    Struct_140721370_holder* self /* src: GUESS (medium) */ = (Struct_140721370_holder*)this;
+    AIProcess* self /* src: GUESS (medium) */ = this;
     Struct_140721370_sourceObj* sourceObj /* src: GUESS (low) */ = (Struct_140721370_sourceObj*)sourceObj__p;
-    Struct_140721370_holder* holder = self;  // src: GUESS (medium) holds the node pointer at +0x8
-    if (holder->unk08) {
+    AIProcess* holder = self;  // src: GUESS (medium) holds the node pointer at +0x8
+    if (holder->middleHigh) {
         unsigned long long result;  // src: GUESS (medium) value stored into node+0x148
         if (sourceObj) {
             void* vtblObj = sourceObj->unkC0;  // src: GUESS (low)
@@ -1109,9 +1079,9 @@ void AIProcess::StoreBonePointers(void* sourceObj__p, NiAVObject* keyObj /* src:
             FixedStrings* strings = FixedStrings_GetSingleton();  // src: GUESS (high) FixedStrings singleton
             result = BSUtilities_GetObjectByName((Obj*)keyObj, &strings->weapon, true);
         }
-        holder->unk08->weaponNode = result;
+        holder->middleHigh->weaponNode = (NiAVObject*)result;
     LABEL_7:
-        RemoveScabbard_237f0((long long*)holder->unk08->weaponNode);
+        RemoveScabbard_237f0((long long*)holder->middleHigh->weaponNode);
     }
 }
 
@@ -1194,7 +1164,7 @@ uint8_t AIProcess::IsChildFlagSet() {
 // sub_140726ee0: clear entries equal to a2 in obj->+8->+0x100 table under lock; release owner lock if held by this thread.
 void AIProcess::InvalidateCommandedActorEffect(ReanimateEffect* target /* src: GUESS (medium) */) {
     SKD_FN(140726ee0);
-    Struct_140726ee0_obj* obj /* src: GUESS (medium) */ = (Struct_140726ee0_obj*)this;
+    AIProcess* obj /* src: GUESS (medium) */ = this;
     if (obj->middleHigh) {
         // BSRecursiveLock::Lock on the owner's lock word
         ((void (*)(void* lock, unsigned int spins))BSRecursiveLock_Lock)(&CommandedActorDataSpinLock, 0);

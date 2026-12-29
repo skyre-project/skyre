@@ -2,6 +2,7 @@
 // sub_141416c60: takes the error message of a failed response as JSON text, removes the JSON escapes (\uXXXX goes to the decoder, which appends to the same text),
 // stores the two response codes and the message in the object at self+0x23028, then calls virtual slots 5 and 6 with the codes.
 #include <cstddef>
+#include "bnet_request.h"
 
 namespace {
 
@@ -13,15 +14,7 @@ struct Struct_141416c60_json {
 };
 static_assert(sizeof(Struct_141416c60_json) == 0x18, "Struct_141416c60_json layout");
 
-// Struct_141416c60_response: the response fields this function reads; src: SHAPE (unk<offset>)
-// field names: those of HttpResponse at the same offsets
-struct Struct_141416c60_response {
-    unsigned char _pad_0[0xC];
-    unsigned int status;                 // 0C
-    unsigned int code;                 // 10
-};
-static_assert(offsetof(Struct_141416c60_response, status) == 0xC, "unk0C");
-static_assert(offsetof(Struct_141416c60_response, code) == 0x10, "unk10");
+// HttpResponse in sub_141416c60: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 // Struct_141416c60_text: a fixed 0x200-character text as sub_14128baf0 appends to; src: SHAPE (unk<offset>)
 struct Struct_141416c60_text {
@@ -60,7 +53,7 @@ static_assert(sizeof(Struct_141416c60_self) == 0x23030, "Struct_141416c60_self l
 
 }  // namespace
 
-extern "C" const Struct_141416c60_json* bnet_HttpResponse_GetErrorMessage(Struct_141416c60_response* response, Struct_141416c60_json* result);  // 1413e07b0
+extern "C" const Struct_141416c60_json* bnet_HttpResponse_GetErrorMessage(HttpResponse* response, Struct_141416c60_json* result);  // 1413e07b0
 extern "C" long long UnescapeJsonUnicode_Append_49ca0(const char* src, long long len, char* buf);  // 141349ca0
 extern "C" int crt_memcpy_s_17520(void* to, size_t room, const void* from, size_t size);  // 141417520
 extern "C" void FixedString_Append_8baf0(Struct_141416c60_text* self, const char* text, unsigned long long length);  // 14128baf0
@@ -99,7 +92,7 @@ typedef void (*ReportErrorFn)(Struct_141416c60_self* self, void* error);
 
 }  // namespace
 
-extern "C" void sub_141416c60(Struct_141416c60_self* self /* src: GUESS (high) */, Struct_141416c60_response* response /* src: GUESS (high) */) {
+extern "C" void sub_141416c60(Struct_141416c60_self* self /* src: GUESS (high) */, HttpResponse* response /* src: GUESS (high) */) {
     Struct_141416c60_json json;
     const Struct_141416c60_json* source = bnet_HttpResponse_GetErrorMessage(response, &json);
 

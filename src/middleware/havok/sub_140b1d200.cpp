@@ -2,19 +2,10 @@
 // sub_140b1d200: TLS-keyed 0x10-byte allocation into *a1, returns a1
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
+#include "types/hkbMessageLog.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140b1d200_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of hkbMessageLog at the same offsets
-struct Struct_140b1d200_a1 {
-    void* messages;                        // 00
-    unsigned int maxMessages;                 // 08
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_140b1d200_a1) == 0x10, "Struct_140b1d200_a1 layout");
-}
 
 namespace {
 // Struct_140b1d200_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -29,7 +20,7 @@ static_assert(sizeof(Struct_140b1d200_v) == 0x10, "Struct_140b1d200_v layout");
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" char* sub_140b1d200(Struct_140b1d200_a1* a1) {
+extern "C" char* sub_140b1d200(hkbMessageLog* a1) {
     a1->maxMessages = 0x7FFFFFFF;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;

@@ -45,6 +45,7 @@
 #include "types/bhkUtilFunctions.h"
 #include "types/RefrInteraction.h"
 #include "types/TESActorBase.h"
+#include "types/AIProcess.h"
 
 namespace {
 // Struct_releaseRefObj_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -177,14 +178,7 @@ struct Struct_1406a9e50_b_2 {
 static_assert(sizeof(Struct_1406a9e50_b_2) == 0x60, "Struct_1406a9e50_b_2 layout");
 }
 
-namespace {
-// Struct_1406a9e50_ai: the part of an object this function uses; src: SHAPE (a view, passed to methods of AIProcess, field names from there)
-struct Struct_1406a9e50_ai {
-    unsigned char _pad_0[0x137];
-    unsigned char processLevel;  // 137
-};
-static_assert(sizeof(Struct_1406a9e50_ai) == 0x138, "Struct_1406a9e50_ai layout");
-}
+// AIProcess in sub_1406a9e50: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1406a9e50_DAT_1420a8fe8: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -896,7 +890,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
 
     if (AI((char*)self)) {
         AIProcess_ClearAllHeadTrackTargets(AI((char*)self));
-        Struct_1406a9e50_ai* ai = (Struct_1406a9e50_ai*)AI((char*)self);
+        AIProcess* ai = (AIProcess*)AI((char*)self);
         if (ai && !ai->processLevel) {
             if ((char*)self == *(char**)TESObjectREFR_pPlayerRefr || !*(int*)Main_iSceneIsComplex) {
                 AIProcess_QueueDeathDialogue(AI((char*)self), (char*)self);
@@ -945,7 +939,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
                 knock = true;
             } else {
                 knock = false;
-                Struct_1406a9e50_ai* ai = (Struct_1406a9e50_ai*)AI((char*)self);
+                AIProcess* ai = (AIProcess*)AI((char*)self);
                 unsigned tmp;
                 if (root3D && ai && !ai->processLevel && *AIProcess_GetCommandingActor((char*)ai, &tmp) == 0 &&
                     ((Struct_1406a9e50_pCombatManager*)(*(char**)pCombatManager))->unk5C <= *(unsigned*)iMaxHiPerfCombatCount_Combat) {
@@ -1021,7 +1015,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
             ((VoidFn)((const Actor_vtbl*)(vt((char*)self)))->DetachCharController)((char*)self);  // class: RECORDED (receiver seen in the original game)
         }
 
-        Struct_1406a9e50_ai* ai = (Struct_1406a9e50_ai*)AI((char*)self);
+        AIProcess* ai = (AIProcess*)AI((char*)self);
         if (!ai || ai->processLevel || !root3D) {
             self->DoDeathStuff();
             self->boolBits |= 0x800u;

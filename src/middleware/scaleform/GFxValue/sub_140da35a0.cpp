@@ -44,15 +44,7 @@ struct Struct_140da35a0_old {
 static_assert(sizeof(Struct_140da35a0_old) == 0x18, "Struct_140da35a0_old layout");
 }
 
-namespace {
-// Struct_140da35a0_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140da35a0_v6 {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x18];
-    void* unk20;  // 20
-};
-static_assert(sizeof(Struct_140da35a0_v6) == 0x28, "Struct_140da35a0_v6 layout");
-}
+// GASCFunctionObject in sub_140da35a0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140da35a0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -123,11 +115,11 @@ extern "C" long long* sub_140da35a0(Struct_140da35a0_a1* a1, long long* object /
     void* heap1 = (void*)object[0xA4];
     stringContext.ctx = object;
     stringContext.flag = 8;
-    Struct_140da35a0_v6* v6 = (Struct_140da35a0_v6*)(*(AllocFn*)(*(char**)heap1 + 0x50))(heap1, 0x70, 0);
+    GASCFunctionObject* v6 = (GASCFunctionObject*)(*(AllocFn*)(*(char**)heap1 + 0x50))(heap1, 0x70, 0);
     if (v6) {
         GASCFunctionObject_ctor_16080((void**)v6, (void**)&stringContext, (void*)&GASMatrixCtorFunction_GlobalCtor);
-        v6->unk00 = DAT_141a310d8;
-        v6->unk20 = DAT_141a31160;
+        v6->__vftable = DAT_141a310d8;
+        v6->objectInterfaceVtable = DAT_141a31160;
     } else {
         v6 = nullptr;
     }

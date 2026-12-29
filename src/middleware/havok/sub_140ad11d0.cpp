@@ -2,6 +2,7 @@
 // sub_140ad11d0: iterate map at self+0xF0, release entries with refcount==1, and remove their keys
 #include <stdint.h>
 #include "global_names.h"  // global names
+#include "types/hkReferencedObject.h"
 
 namespace {
 // Struct_140ad11d0_tls: the part of an object this function uses; src: SHAPE (a view, passed to methods of hkLifoAllocator, field names from there)
@@ -16,14 +17,7 @@ struct Struct_140ad11d0_tls {
 static_assert(sizeof(Struct_140ad11d0_tls) == 0x30, "Struct_140ad11d0_tls layout");
 }
 
-namespace {
-// Struct_140ad11d0_val: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkReferencedObject, field names from there)
-struct Struct_140ad11d0_val {
-    unsigned char _pad_0[0xA];
-    unsigned short referenceCount;  // 0A
-};
-static_assert(sizeof(Struct_140ad11d0_val) == 0xC, "Struct_140ad11d0_val layout");
-}
+// hkReferencedObject in sub_140ad11d0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140ad11d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -123,7 +117,7 @@ extern "C" void sub_140ad11d0(Struct_140ad11d0_self* self) {
             Map* curMap = (Map*)self->stateListenerTemplateToCloneMap;
             MapEntry* entry = &curMap->elem[curIdx];
             uint64_t key = entry->key;
-            Struct_140ad11d0_val* val = (Struct_140ad11d0_val*)entry->val;
+            hkReferencedObject* val = (hkReferencedObject*)entry->val;
             if (val->referenceCount == 1) {
                 hkReferencedObject_RemoveReference(val);
                 int curSize = arr.size;

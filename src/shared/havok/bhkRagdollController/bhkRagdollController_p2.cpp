@@ -153,15 +153,7 @@ struct Struct_141076180_target {
 static_assert(sizeof(Struct_141076180_target) == 0x438, "Struct_141076180_target layout");
 }
 
-namespace {
-// Struct_141076280_mapperA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141076280_mapperA {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;               // 08
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_141076280_mapperA) == 0x10, "Struct_141076280_mapperA layout");
-}
+// hkaSkeletonMapper in sub_141076280: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 
 namespace {
@@ -856,8 +848,6 @@ struct Struct_141072b50_list {
 static_assert(sizeof(Struct_141072b50_list) == 0x30, "Struct_141072b50_list layout");
 }
 namespace {
-}
-namespace {
 // Struct_1410747e0_link2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410747e0_link2 {
     unsigned char _pad_0[0x28];
@@ -904,14 +894,6 @@ struct Struct_14106d290_d {
     char* unk30;                        // 30
 };
 static_assert(sizeof(Struct_14106d290_d) == 0x38, "Struct_14106d290_d layout");
-}
-namespace {
-// Struct_14106d290_node: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14106d290_node {
-    unsigned char _pad_0[0x160];
-    unsigned char unk160;               // 160
-};
-static_assert(sizeof(Struct_14106d290_node) == 0x161, "Struct_14106d290_node layout");
 }
 namespace {
 // Struct_14106d290_firstElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1648,14 +1630,14 @@ rtti_done:
 
                 void*** tls1 = (void***)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                 void** heap1 = tls1[0xB];
-                Struct_141076280_mapperA* mapperA = (Struct_141076280_mapperA*)(*(char* (**)(void*, int))((char*)*heap1 + 8))(heap1, 0x90);
-                mapperA->unk08 = 0x90;
+                hkaSkeletonMapper* mapperA = (hkaSkeletonMapper*)(*(char* (**)(void*, int))((char*)*heap1 + 8))(heap1, 0x90);
+                mapperA->memSizeAndFlags = 0x90;
                 *(void**)((char*)*shareDataPtr + 0x20) = hkaSkeletonMapper_ctor((char*)mapperA, mapDataA);
 
                 void*** tls2 = (void***)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                 void** heap2 = tls2[0xB];
-                Struct_141076280_mapperA* mapperB = (Struct_141076280_mapperA*)(*(char* (**)(void*, int))((char*)*heap2 + 8))(heap2, 0x90);
-                mapperB->unk08 = 0x90;
+                hkaSkeletonMapper* mapperB = (hkaSkeletonMapper*)(*(char* (**)(void*, int))((char*)*heap2 + 8))(heap2, 0x90);
+                mapperB->memSizeAndFlags = 0x90;
                 *(void**)((char*)*shareDataPtr + 0x28) = hkaSkeletonMapper_ctor((char*)mapperB, mapDataB);
 
                 hkaSkeletonMapperData_dtor(mapDataB);
@@ -2283,7 +2265,7 @@ void bhkRagdollController::UpdateConstraintsWorld_14106d290(bool enable /* src: 
             Struct_14106d290_d* d = (Struct_14106d290_d*)*(char**)&self->unk50;
             intptr_t idx = *(int*)(d->unk30 + i * 4);
             if ((int)idx >= 0) {
-                Struct_14106d290_node* node = (Struct_14106d290_node*)*(char**)(d->unk10 + idx * 8);
+                bhkRagdollController* node = (bhkRagdollController*)*(char**)(d->unk10 + idx * 8);
                 if (node) {
                     uint32_t tmp = node->unk160;
                     if (IsDynamicMotionType(&tmp)) {

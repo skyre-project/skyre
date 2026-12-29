@@ -82,14 +82,7 @@ struct Struct_140519350_unk08 {
 static_assert(sizeof(Struct_140519350_unk08) == 0xF8, "Struct_140519350_unk08 layout");
 }
 
-namespace {
-// Struct_140519350_bodyA: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BGSTerrainChunk, field names from there)
-struct Struct_140519350_bodyA {
-    unsigned char _pad_0[0x21];
-    unsigned char attached;  // 21
-};
-static_assert(sizeof(Struct_140519350_bodyA) == 0x22, "Struct_140519350_bodyA layout");
-}
+// BGSTerrainChunk in sub_140519350: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140519350_bodyB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -182,15 +175,7 @@ static_assert(sizeof(Struct_140517da0_unk00) == 0x24, "Struct_140517da0_unk00 la
 namespace {
 struct Struct_140517da0_childSibling;
 }
-namespace {
-// Struct_140517da0_childBlock: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BGSTerrainChunk, field names from there)
-struct Struct_140517da0_childBlock {
-    unsigned char _pad_0[0x8];
-    Struct_140517da0_childSibling* landMesh;  // 08
-    void* waterNode;                           // 10
-};
-static_assert(sizeof(Struct_140517da0_childBlock) == 0x18, "Struct_140517da0_childBlock layout");
-}
+// BGSTerrainChunk in sub_140517da0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_140517da0_childSibling: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140517da0_childSibling {
@@ -248,12 +233,6 @@ struct TagScope_140518070 {
     __forceinline TagScope_140518070(unsigned tag) : p(&core1_tlsAllocTag), old(*p) { *p = tag; }
     __forceinline ~TagScope_140518070() { *p = old; }
 };
-}
-namespace {
-}
-namespace {
-}
-namespace {
 }
 extern "C" void BGSDistantTreeBlock_Detach_Thunk(char* obj);  // 14050b540
 extern "C" void BSResourceDeferredQueue_Flush(char* self, unsigned char flag);  // 14050e550
@@ -691,27 +670,13 @@ static_assert(sizeof(Struct_140518d40_entry) == 0x18, "Struct_140518d40_entry la
 }
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned char TES_IsCellLoaded(long long, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
-namespace {
-// Struct_140519970_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140519970_data {
-    unsigned char _pad_0[0x38];
-    unsigned char cullData[0x8];        // 38  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BGSTerrainManager::CullData)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140519970_data) == 0x58, "Struct_140519970_data layout");
-}
-namespace {
-}
+// BGSTerrainManager in sub_140519970: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 extern "C" bool BGSTerrainNode_CheckBoxOnPositiveSideOfLine(void*, void*, void*, void*);  // 14051a070
 struct TESWorldSpace;
 struct TES;
 // Opaque_140519cf0_probe: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140519cf0_probe;
 struct TESObjectCELL;
-namespace {
-}
 namespace {
 // Struct_140519e30_v12_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140519e30_v12::unk00; class not known)
 struct Struct_140519e30_v12_unk00 {
@@ -744,8 +709,6 @@ extern "C" unsigned long long TESObjectCELL_GetVisibilityData(TESObjectCELL* p);
 extern "C" unsigned char BitArray_TestRecordBit(void* a, void* b);  // 14051cfc0
 // Opaque_14051a070_packedDir: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14051a070_packedDir;
-namespace {
-}
 
 // sub_140519350  name: BGSTerrainNode::SetMapMode  // src: LE_MAP (?SetMapMode@BGSTerrainNode@@QAEXXZ, matched by call graph: the one unmatched caller of a matched callee)
 // Recursive update of object state flags/slots and its four 0x50-byte child records.
@@ -757,7 +720,7 @@ long long BGSTerrainNode::Update() {
         Struct_140519350* linkA = (Struct_140519350*)this->chunkHandle.unk00;  // src: GUESS (medium)
         if (linkA) {
             if (((linkA->unk0C & 0x70000000u) + 0xD0000000u & 0xEFFFFFFFu) == 0) {
-                Struct_140519350_bodyA* bodyA = (Struct_140519350_bodyA*)((Struct_140519350_unk00*)this->chunkHandle.unk00)->unk28;  // src: GUESS (medium)
+                BGSTerrainChunk* bodyA = (BGSTerrainChunk*)((Struct_140519350_unk00*)this->chunkHandle.unk00)->unk28;  // src: GUESS (medium)
                 if (bodyA->attached)
                     BGSTerrainChunk_Hide((char*)bodyA);
             }
@@ -998,12 +961,12 @@ bool BGSTerrainNode::UpdateTerrain(float* aViewPosition /* name src: FO4_PDB */,
     }
 
     if ((unsigned char)(nodeFlags >> 2) & 1) {
-        Struct_140517da0_childBlock* childBlock = (Struct_140517da0_childBlock*)((Struct_140517da0_unk08*)self->chunkHandle)->unk28;  // src: GUESS (low)
+        BGSTerrainChunk* childBlock = (BGSTerrainChunk*)((Struct_140517da0_unk08*)self->chunkHandle)->unk28;  // src: GUESS (low)
         NiNode* childHead = (NiNode*)childBlock->waterNode;  // src: GUESS (low)
         if (childHead && lodLevel == ((Struct_140517da0_unk00*)self->manager)->unk20) {
             BGSTerrainNode_UpdateWaterVisibility(self, childHead);
         }
-        Struct_140517da0_childSibling* childSibling = childBlock->landMesh;  // src: GUESS (low)
+        Struct_140517da0_childSibling* childSibling = (Struct_140517da0_childSibling*)childBlock->landMesh;  // src: GUESS (low)
         if (abNodeVisibleStrict) {
             if (!childSibling || (childSibling->unkF4 & 1) != 0) {
                 BGSTerrainChunk_Show((char*)childBlock);
@@ -2065,7 +2028,7 @@ unsigned long long BGSTerrainNode::UpdateWaterVisibility(NiNode* node /* src: GU
 bool BGSTerrainNode::CheckNodeIntersectsViewFrustum2D() {
     SKD_FN(140519970);
     BGSTerrainNode* self /* src: GUESS (low) */ = this;
-    Struct_140519970_data* data = (Struct_140519970_data*)self->manager;  // pointer loaded from offset 0 of self (src: GUESS (low))
+    BGSTerrainManager* data = (BGSTerrainManager*)self->manager;  // pointer loaded from offset 0 of self (src: GUESS (low))
     float corners[8];  // src: GUESS (low)
     float extent = (float)(int)(((self->nodeState) >> 0x15 & 0x3fc) << 12);  // src: GUESS (medium)
     float y = (int)self->baseCellY << 12;  // src: GUESS (medium)
@@ -2079,8 +2042,8 @@ bool BGSTerrainNode::CheckNodeIntersectsViewFrustum2D() {
     corners[7] = y + extent;
     corners[4] = x + extent;
     corners[6] = x + extent;
-    if (BGSTerrainNode_CheckBoxOnPositiveSideOfLine(self, &data->unk48, &data->cullData, corners)) return false;  // src: GUESS (low)
-    if (BGSTerrainNode_CheckBoxOnPositiveSideOfLine(self, &data->unk40, &data->cullData, corners)) return false;  // src: GUESS (low)
+    if (BGSTerrainNode_CheckBoxOnPositiveSideOfLine(self, &data->unk48, &data->unk38, corners)) return false;  // src: GUESS (low)
+    if (BGSTerrainNode_CheckBoxOnPositiveSideOfLine(self, &data->unk40, &data->unk38, corners)) return false;  // src: GUESS (low)
     if (BGSTerrainNode_CheckBoxOnPositiveSideOfLine(self, &data->unk50, &data->unk40, corners)) return false;  // src: GUESS (low)
     if (BGSTerrainNode_CheckBoxOnPositiveSideOfLine(self, &data->unk48, &data->unk50, corners)) return false;  // src: GUESS (low)
     return true;

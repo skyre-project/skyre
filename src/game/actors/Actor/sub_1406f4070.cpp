@@ -4,25 +4,11 @@
 #include "types/TESObjectREFR.h"
 #include "types/MemoryManager.h"
 #include "types/Actor.h"
+#include "types/AIProcess.h"
+#include "types/HighProcessData.h"
 
-namespace {
-// Struct_1406f4070_holder_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1406f4070_holder::unk10; used as HighProcessData by the code it comes from or goes to, field names from there)
-struct Struct_1406f4070_holder_unk10 {
-    unsigned char _pad_0[0x208];
-    long long avoidAreas;  // 208
-};
-static_assert(sizeof(Struct_1406f4070_holder_unk10) == 0x210, "Struct_1406f4070_holder_unk10 layout");
-}
+// HighProcessData in sub_1406f4070: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
-namespace {
-// Struct_1406f4070_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of AIProcess at the same offsets
-struct Struct_1406f4070_holder {
-    unsigned char _pad_0[0x10];
-    Struct_1406f4070_holder_unk10* high;  // 10
-};
-static_assert(sizeof(Struct_1406f4070_holder) == 0x18, "Struct_1406f4070_holder layout");
-}
 
 namespace {
 // Struct_1406f4070_alloc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -69,7 +55,7 @@ extern "C" unsigned char Actor_InitiateAvoidPackage(Actor* a, TESObjectREFR* b, 
 
 typedef char (*fn_1406a6980_t)(void*);
 
-extern "C" void sub_1406f4070(Struct_1406f4070_holder* holder /* src: GUESS (low) */, Actor* actor /* src: GUESS (medium) */, int* pos /* src: GUESS (medium) */, float valueA /* src: GUESS (low) */, float maxDist /* src: GUESS (low) */, TESObjectREFR* target /* src: GUESS (low) */) {
+extern "C" void sub_1406f4070(AIProcess* holder /* src: GUESS (low) */, Actor* actor /* src: GUESS (medium) */, int* pos /* src: GUESS (medium) */, float valueA /* src: GUESS (low) */, float maxDist /* src: GUESS (low) */, TESObjectREFR* target /* src: GUESS (low) */) {
     if (holder->high) {
         if (*(int*)MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
@@ -100,7 +86,7 @@ extern "C" void sub_1406f4070(Struct_1406f4070_holder* holder /* src: GUESS (low
         rec->unk28 = target;
         TESObjectREFR_SetTargeted(target, true);
         // link the new record at the head of holder->0x10->0x208 list
-        rec->unk30 = holder->high->avoidAreas;
+        rec->unk30 = (long long)holder->high->avoidAreas;
         *(char**)&holder->high->avoidAreas = (char*)rec;
         unsigned fltMaxBits = 0x7F7FFFFF;  // src: GUESS (medium)
         float fltMax = *(float*)&fltMaxBits;  // src: GUESS (medium)

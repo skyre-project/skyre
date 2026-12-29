@@ -7,15 +7,9 @@
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
 #include "types/hkaSkeleton.h"
+#include "types/hkpEntity.h"
 
-namespace {
-// Struct_140bf4310_node: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpEntity, field names from there)
-struct Struct_140bf4310_node {
-    unsigned char _pad_0[0x150];
-    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140bf4310_node) == 0x158, "Struct_140bf4310_node layout");
-}
+// hkpEntity in sub_140bf4310: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" char DAT_1419ba520[];
 extern "C" char DAT_1419ba670[];
@@ -38,9 +32,9 @@ extern "C" void sub_140bf4310(hkaRagdollInstance* a1, clib::hkQsTransformf* a2, 
     __m128* c = (__m128*)&a2->rotation;
     for (long long i = 0; i < n; ++i, c += 3) {
         long long idx = ((int*)a1->boneToRigidBodyMap.data)[i];
-        Struct_140bf4310_node* node = 0;
+        hkpEntity* node = 0;
         if ((int)idx >= 0)
-            node = (Struct_140bf4310_node*)((char**)a1->rigidBodies.data)[idx];
+            node = (hkpEntity*)((char**)a1->rigidBodies.data)[idx];
         if (!node) continue;
 
         __m128 q = parent[1];

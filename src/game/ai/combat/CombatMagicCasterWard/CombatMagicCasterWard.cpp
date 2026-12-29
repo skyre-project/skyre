@@ -36,14 +36,7 @@ struct Struct_HandleHold_p {
 };
 }
 
-namespace {
-// Struct_1408343c0_state: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408343c0_state {
-    unsigned char _pad_0[0x5];
-    signed char unk05;  // 05
-};
-static_assert(sizeof(Struct_1408343c0_state) == 0x6, "Struct_1408343c0_state layout");
-}
+// CombatState in sub_1408343c0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140834660_items_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -184,7 +177,7 @@ char CombatMagicCasterWard::CheckStartCast_1408343c0(CombatController* apCombatC
         return 0;
     float gateValue = this->inventoryItem->tacticalDuration;  // src: GUESS (low)
     if (gateValue > *(float*)fCombatMagicDefaultLongDuration)
-        return ((Struct_1408343c0_state*)apCombatController->state)->unk05;
+        return ((CombatState*)apCombatController->state)->unk05;
     return (gateValue > *(float*)fCombatMagicDefaultShortDuration) ? CombatState_CheckTargetEngaged(apCombatController->state) : this->CheckForHostileTarget((char*)apCombatController, 0) || CombatMagicCasterWard_CheckForIncomingProjectile(this, (char*)apCombatController);
 }
 

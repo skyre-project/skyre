@@ -112,6 +112,7 @@
 #include "types/CombatFormulas.h"
 #include "types/ItemChange.h"
 #include "types/BGSSaveLoadGame.h"
+#include "types/hkpEntity.h"
 
 namespace {
 // Struct_RefGuard_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -695,14 +696,7 @@ struct Struct_140754110_lastOwner {
 static_assert(sizeof(Struct_140754110_lastOwner) == 0x438, "Struct_140754110_lastOwner layout");
 }
 
-namespace {
-// Struct_140754110_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140754110_v13 {
-    unsigned char _pad_0[0x10];
-    Struct_140754110_lastOwner* unk10;  // 10
-};
-static_assert(sizeof(Struct_140754110_v13) == 0x18, "Struct_140754110_v13 layout");
-}
+// hkpEntity in sub_140754110: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140754bb0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -786,7 +780,7 @@ namespace {
 // Struct_140754110_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140754110_v12 {
     unsigned char _pad_0[0x30];
-    Struct_140754110_v13* unk30;  // 30
+    hkpEntity* unk30;  // 30
 };
 static_assert(sizeof(Struct_140754110_v12) == 0x38, "Struct_140754110_v12 layout");
 }
@@ -3600,14 +3594,14 @@ unsigned PlayerCharacter::DestroyMouseSprings() {
                 ((bhkAction*)actionSlots[i])->RemoveFromCurrentWorld();  // class: GUESS (confidence: medium) (read, not recorded)
                 long long* entrySlots = Elems(this, springArray);
                 Struct_140754110_v12* entryOwner = (Struct_140754110_v12*)((Struct_140754110_i*)entrySlots[i])->unk10;
-                Struct_140754110_v13* entity;
+                hkpEntity* entity;
                 if (entryOwner)
                     entity = entryOwner->unk30;
                 else
-                    entity = (Struct_140754110_v13*)lastOwner;
+                    entity = (hkpEntity*)lastOwner;
                 if (entity) {
                     Guard guard;  // src: GUESS (medium)
-                    lastOwner = entity->unk10;
+                    lastOwner = (Struct_140754110_lastOwner*)entity->world;
                     guard.p = (long long)lastOwner;
                     guard.st = 1;
                     if (lastOwner) {

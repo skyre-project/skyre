@@ -6,14 +6,7 @@
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140b03cf0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b03cf0_v3 {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140b03cf0_v3) == 0xA, "Struct_140b03cf0_v3 layout");
-}
+// hkbModifierGenerator in sub_140b03cf0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* hkbModifierGenerator_ctor_03b30(void* a, void* b);  // 140b03b30
@@ -21,7 +14,7 @@ extern "C" void* hkbModifierGenerator_ctor_03b30(void* a, void* b);  // 140b03b3
 extern "C" void* sub_140b03cf0(hkbModifierGenerator* a1) {
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* rcx = Value->heap;
-    Struct_140b03cf0_v3* v3 = (Struct_140b03cf0_v3*)rcx->blockAlloc(0x58);
-    v3->unk08 = 0x58;
+    hkbModifierGenerator* v3 = (hkbModifierGenerator*)rcx->blockAlloc(0x58);
+    v3->memSizeAndFlags = 0x58;
     return hkbModifierGenerator_ctor_03b30(v3, a1);
 }

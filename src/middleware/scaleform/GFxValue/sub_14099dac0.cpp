@@ -4,6 +4,7 @@
 #include "types/TESObjectREFR.h"
 #include "types/PlayerCharacter.h"
 #include "types/MapMenu.h"
+#include "types/_nested.h"
 #include <intrin.h>
 #include <math.h>
 #include <stddef.h>
@@ -70,18 +71,7 @@ struct Struct_14099dac0_player {
 static_assert(sizeof(Struct_14099dac0_player) == 0x640, "Struct_14099dac0_player layout");
 }
 
-namespace {
-// Struct_14099dac0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of MapMenuMarker at the same offsets
-struct Struct_14099dac0_entry {
-    unsigned char _pad_0[0x8];
-    unsigned int ref;  // 08
-    unsigned char _pad_C[0xC];
-    unsigned int type;                 // 18
-    unsigned int door;                 // 1C
-};
-static_assert(sizeof(Struct_14099dac0_entry) == 0x20, "Struct_14099dac0_entry layout");
-}
+// MapMenuMarker in sub_14099dac0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 struct VObj;
 struct Provider;
@@ -216,7 +206,7 @@ extern "C" void sub_14099dac0(MapMenu* a1) {
             char** markersBase = (char**)&a1->mapMarkers;
             float off270 = DAT_141985d68;
             do {
-                Struct_14099dac0_entry* entry = (Struct_14099dac0_entry*)&((Struct_14099dac0_markersBase_el*)(*markersBase))[(size_t)i];
+                clib::MapMenuMarker* entry = (clib::MapMenuMarker*)&((Struct_14099dac0_markersBase_el*)(*markersBase))[(size_t)i];
                 unsigned handle = entry->ref;
                 TESObjectREFR* ref = nullptr;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&ref);

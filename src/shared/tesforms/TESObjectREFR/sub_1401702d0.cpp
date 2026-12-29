@@ -1,19 +1,13 @@
 // name: TESObjectREFR::ProcessLockedResult  // src: GUESS (confidence: low) (write-locks self+0x18, calls sub_14017e840 and conditionally sub_14017fa30 on result, then unlocks)
 // sub_1401702d0: TLS-tagged scope around lock at +0x18, optional sub_14017e840 result processing, unlock.
 #include "types/ExtraEditorID.h"
+#include "types/ExtraDataList.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct BSExtraData;
 
-namespace {
-// Struct_1401702d0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of ExtraDataList, field names from there)
-struct Struct_1401702d0_self {
-    unsigned char _pad_0[0x18];
-    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1401702d0_self) == 0x20, "Struct_1401702d0_self layout");
-}
+// ExtraDataList in sub_1401702d0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141b58020[];
@@ -40,7 +34,7 @@ struct TagScope {
 }
 
 // self stays char*: the lock sits at +0x18, which is not a TESObjectREFR member of matching type
-extern "C" void sub_1401702d0(Struct_1401702d0_self* self /* src: GUESS (medium) */) {
+extern "C" void sub_1401702d0(ExtraDataList* self /* src: GUESS (medium) */) {
     TagScope tag(0x61);  // src: GUESS (low) scoped TLS tag for the locked section
     char* lock = (char*)&self->_lock;  // src: GUESS (medium) lock at +0x18 per file comment
     BSReadWriteLock_LockForWrite(lock);

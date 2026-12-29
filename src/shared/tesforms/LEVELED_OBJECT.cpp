@@ -7,16 +7,6 @@
 #include "global_names.h"  // global names
 // sub_1401ea700 -- ctor: null +0, the dword 0x10001 at +8, null +0x10; returns self.
 // retail runs it before the main menu. From the bytes.
-namespace {
-}
-namespace {
-// Struct_1401e8790_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1401e8790_self {
-    unsigned char _pad_0[0x10];
-    void* unk10;  // 10
-};
-static_assert(sizeof(Struct_1401e8790_self) == 0x18, "Struct_1401e8790_self layout");
-}
 extern "C" void operator_delete_sized(void*, unsigned long long);
 extern "C" unsigned int DAT_14369a278;
 
@@ -35,7 +25,7 @@ char* LEVELED_OBJECT::Construct_1401ea700() {
 // sub_1401e8790  name: LEVELED_OBJECT::~LEVELED_OBJECT  // src: LE_MAP (matched by hand, confidence: medium: body, callers; LEVELED_OBJECT::~LEVELED_OBJECT: deletes the item extra at 10; the array destructor calls it for each entry of 0x18 bytes of a leveled list)
 __int64 LEVELED_OBJECT::Destruct_1401e8790() {
     SKD_FN(1401e8790);
-    Struct_1401e8790_self* self /* src: GUESS (medium) */ = (Struct_1401e8790_self*)this;
+    LEVELED_OBJECT* self /* src: GUESS (medium) */ = this;
     typedef __int64 (*Fn)(void*, int);
     unsigned tlsSlot = g_tls_index;  // src: GUESS (medium) TLS index for this thread's block
     ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + tlsSlot);  // src: GUESS (medium) per-thread storage block

@@ -1,6 +1,7 @@
 // name: GFxDisplayList::MoveDisplayObject  // src: SCALEFORM_SDK (declared in GFxDlist.h; finds the character at a depth and gives it new matrix, colour transform, ratio and clip depth)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include <intrin.h>
+#include "types/GFxDisplayList.h"
 
 namespace {
 // Struct_140d3b010_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -34,15 +35,6 @@ struct Struct_140d3b010_v7 {
 static_assert(sizeof(Struct_140d3b010_v7) == 0x98, "Struct_140d3b010_v7 layout");
 }
 
-namespace {
-// Struct_140d3b010_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of GFxDisplayList at the same offsets
-struct Struct_140d3b010_a1 {
-    void* DisplayObjectArray;                        // 00
-    long long DisplayObjectArray_Size;                    // 08
-};
-static_assert(sizeof(Struct_140d3b010_a1) == 0x10, "Struct_140d3b010_a1 layout");
-}
 
 namespace {
 // Struct_140d3b010_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -69,7 +61,7 @@ static_assert(sizeof(Struct_140d3b010_v5) == 0x60, "Struct_140d3b010_v5 layout")
 
 extern "C" void* GArray_GFxFilterDesc_ctor(void* out, void* src);  // 140d301c0
 
-extern "C" void sub_140d3b010(Struct_140d3b010_a1* self, Struct_140d3b010_v5* position) {
+extern "C" void sub_140d3b010(GFxDisplayList* self, Struct_140d3b010_v5* position) {
     long long savedTransform[5];
     long long unk08 = self->DisplayObjectArray_Size;
     unsigned long long insertIndex = 0;

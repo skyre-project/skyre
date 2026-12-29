@@ -56,6 +56,7 @@
 #include <windows.h>
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/TESWeather.h"
+#include "types/InventoryEntryData.h"
 
 namespace {
 // Struct_DtorRelease_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -187,16 +188,7 @@ struct Struct_140669920_y {
 };
 static_assert(sizeof(Struct_140669920_y) == 0x30, "Struct_140669920_y layout");
 }
-namespace {
-// Struct_140669920_body: the part of an object this function uses; src: SHAPE (a view, passed to methods of bhkCharacterController, field names from there)
-struct Struct_140669920_body {
-    unsigned char _pad_0[0x218];
-    unsigned int flags;  // 218
-    unsigned char _pad_21C[0x24];
-    unsigned int fallStartHeight;  // 240
-};
-static_assert(sizeof(Struct_140669920_body) == 0x244, "Struct_140669920_body layout");
-}
+// bhkCharacterController in sub_140669920: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_140669920_x: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140669920_x {
@@ -225,14 +217,7 @@ struct Struct_140669920_slot {
 };
 static_assert(sizeof(Struct_140669920_slot) == 0x20, "Struct_140669920_slot layout");
 }
-namespace {
-// Struct_140669920_node: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140669920_node {
-    unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
-};
-static_assert(sizeof(Struct_140669920_node) == 0xC, "Struct_140669920_node layout");
-}
+// bhkWorld in sub_140669920: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_140669920_g: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140669920_g {
@@ -255,14 +240,7 @@ struct Struct_140669920_mat {
 };
 static_assert(sizeof(Struct_140669920_mat) == 0x80, "Struct_140669920_mat layout");
 }
-namespace {
-// Struct_140669920_entry: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of InventoryEntryData, field names from there)
-struct Struct_140669920_entry {
-    unsigned char _pad_0[0x8];
-    void* extraLists;  // 08
-};
-static_assert(sizeof(Struct_140669920_entry) == 0x10, "Struct_140669920_entry layout");
-}
+// InventoryEntryData in sub_140669920: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_140669920_queue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140669920_queue {
@@ -1000,7 +978,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             if (cur)
                 AIProcess_SetCurrentWeapon(actor->unkF8, 0, false, 0);
             Opaque_140669920_mem2* mem2 = (Opaque_140669920_mem2*)MemoryManager_Allocate_0b9f0(0x18);
-            Struct_140669920_entry* entry = (Struct_140669920_entry*)(mem2 ? InventoryEntryData_ctor(mem2, item, 1) : 0);
+            InventoryEntryData* entry = (InventoryEntryData*)(mem2 ? InventoryEntryData_ctor(mem2, item, 1) : 0);
             Struct_140228200* list = (Struct_140228200*)entry->extraLists;
             if (xlist) {
                 if (list->unk00) {
@@ -1364,7 +1342,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
     }
     case 0x34: {
         Struct_140669920_ref* ref = (Struct_140669920_ref*)(*(char**)&a1->_refCount);
-        Struct_140669920_body* body = (Struct_140669920_body*)Actor_GetCharController((char*)ref);
+        bhkCharacterController* body = (bhkCharacterController*)Actor_GetCharController((char*)ref);
         if (body) {
             float k = *(float*)kFloat_0p0142875;
             float v[4];
@@ -1560,9 +1538,9 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
     }
     case 0x48: {
         char* ref = (*(char**)&a1->_refCount);
-        Struct_140669920_node* node = (Struct_140669920_node*)(*(char**)&a1->lifetime);
+        bhkWorld* node = (bhkWorld*)(*(char**)&a1->lifetime);
         if (ref) {
-            if (!node || node->unk08 > 1) {
+            if (!node || node->_refCount > 1) {
                 struct {
                     char* node;
                     unsigned char found;

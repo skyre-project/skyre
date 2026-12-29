@@ -164,8 +164,6 @@ struct Struct_140ce5a50_a1 {
 static_assert(sizeof(Struct_140ce5a50_a1) == 0x298, "Struct_140ce5a50_a1 layout");
 }
 namespace {
-}
-namespace {
 // Struct_140ce5c10_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ce5c10_self {
     unsigned char _pad_0[0x38];
@@ -379,22 +377,6 @@ struct Struct_140ce7100_prevBlock {
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_140ce7100_prevBlock) == 0x18, "Struct_140ce7100_prevBlock layout");
-}
-namespace {
-// Struct_140ce7100_store: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of CompactingStore::Store at the same offsets
-struct Struct_140ce7100_store {
-    unsigned char _pad_0[0x10];
-    unsigned long long allocBase;  // 10  // src: FO4_PDB (confidence: high) (CompactingStore::Store::pAllocBase)
-    unsigned char _pad_18[0x8];
-    unsigned long long allocEnd;        // 20  // src: FO4_PDB (confidence: high) (CompactingStore::Store::pAllocEnd)
-    unsigned long long storeEnd;        // 28  // src: FO4_PDB (confidence: medium) (CompactingStore::Store::pStoreEnd)
-    unsigned char _pad_30[0x228];
-    unsigned long long storeBlockMin;  // 258
-    unsigned char _pad_260[0x28];
-    unsigned long long free;  // 288  // src: FO4_PDB (confidence: medium) (CompactingStore::Store::uiFree)
-};
-static_assert(sizeof(Struct_140ce7100_store) == 0x290, "Struct_140ce7100_store layout");
 }
 extern "C" char DAT_141a222b8[];
 extern "C" void BSprintf(const char*, unsigned long long, unsigned long long, unsigned long long);  // 14062e600
@@ -1534,14 +1516,14 @@ bool CompactingStore__Store::QNextBlockIsValid(unsigned int* apBlock /* name src
 // sub_140ce7100  name: CompactingStore::Store::ValidateBlocks  // src: FO4_PDB (CompactingStore::Store::ValidateBlocks, Diaphora partial match (Local affinity, ratio 0.747), agrees with candidate rank 1)
 void CompactingStore__Store::ValidateBlocks() {
     SKD_FN(140ce7100);
-    Struct_140ce7100_store* store /* src: GUESS (low) */ = (Struct_140ce7100_store*)this;
+    CompactingStore__Store* store /* src: GUESS (low) */ = this;
     Struct_140ce7100_prevBlock* block = (Struct_140ce7100_prevBlock*)store->allocBase;  // src: GUESS (medium)
     Struct_140ce7100_prevBlock* prevBlock = 0;  // src: GUESS (medium)
     unsigned long long limit = store->allocEnd;  // src: GUESS (medium)
     unsigned long long stride;  // src: GUESS (medium)
     while ((unsigned long long)block < limit) {
         unsigned long long blockHeader = block->unk00;  // src: GUESS (medium)
-        unsigned long long lowBound = store->allocBase;  // src: GUESS (medium)
+        unsigned long long lowBound = (unsigned long long)store->allocBase;  // src: GUESS (medium)
         if ((blockHeader & 1) != 0) {
             // odd header: in-use block, its link must point back at this block
             if ((unsigned long long)block >= lowBound) {

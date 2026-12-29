@@ -443,8 +443,6 @@ struct Struct_1406f13b0_player {
 };
 static_assert(sizeof(Struct_1406f13b0_player) == 0xBE9, "Struct_1406f13b0_player layout");
 }
-namespace {
-}
 extern "C" void* TESObjectREFR_GetTeleport(char* a);  // 140301090
 extern "C" void* TESObjectREFR_GetLinkedDoorTeleportPosition(char* s);  // 1403010a0
 extern "C" bool Actor_IsPathingComplete(Actor* self);  // 1406a6940
@@ -479,8 +477,6 @@ struct ActionInput;
 struct BGSDefaultObjectManager;
 struct BGSKeyword;
 struct TESActionData;
-namespace {
-}
 namespace {
 // Struct_1406f31a0_idList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406f31a0_idList {
@@ -772,8 +768,6 @@ struct Struct_140700eb0_state {
 };
 static_assert(sizeof(Struct_140700eb0_state) == 0xD8, "Struct_140700eb0_state layout");
 }
-namespace {
-}
 extern "C" float NiPoint3_GetZAngleFromVector(void* v);  // 140edbdc0
 extern "C" float NiPoint3_GetUnclampedZAngleFromVector(void* p);  // 140edbe70
 extern "C" float DAT_1420b6fb0;
@@ -832,14 +826,7 @@ struct Struct_1407029e0_collideNode {
 };
 static_assert(sizeof(Struct_1407029e0_collideNode) == 0x28, "Struct_1407029e0_collideNode layout");
 }
-namespace {
-// Struct_1407029e0_shapeBounds: a record only this function uses, as far as it is known; src: SHAPE (used as HighProcessData by the code it comes from or goes to, field names from there)
-struct Struct_1407029e0_shapeBounds {
-    unsigned char _pad_0[0x30];
-    unsigned char lastSpokenToArray[0x8];           // 30  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1407029e0_shapeBounds) == 0x38, "Struct_1407029e0_shapeBounds layout");
-}
+// HighProcessData in sub_1407029e0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1407029e0_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407029e0_actor {
@@ -885,16 +872,6 @@ struct Struct_1407029e0_bodyShape {
     Struct_1407029e0_bodyShape_unk10* unk10; // 10
 };
 static_assert(sizeof(Struct_1407029e0_bodyShape) == 0x18, "Struct_1407029e0_bodyShape layout");
-}
-namespace {
-// Struct_1407029e0_curPhantom: a record only this function uses, as far as it is known; src: SHAPE (used as HighProcessData by the code it comes from or goes to, field names from there)
-struct Struct_1407029e0_curPhantom {
-    unsigned char _pad_0[0x1E8];
-    Struct_1407029e0_bodyShape* phantom; // 1E8
-    float iniDetectDoorsForPathingTime;                       // 1F0
-    unsigned char _pad_1F4[0x4];
-};
-static_assert(sizeof(Struct_1407029e0_curPhantom) == 0x1F8, "Struct_1407029e0_curPhantom layout");
 }
 namespace {
 // Struct_1407029e0_phantom: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -2973,7 +2950,7 @@ void AIProcess::DetectDoorsForPathing(void* actor__p) {
         if (bodyCollidable && *(char**)bodyCollidable) {
             bodyShape = (Struct_1407029e0_bodyShape*)*(char**)(*(char**)bodyCollidable + 0x10);
         }
-        Struct_1407029e0_shapeBounds* shapeBounds = (Struct_1407029e0_shapeBounds*)bodyShape->unk10;  // src: GUESS (low)
+        HighProcessData* shapeBounds = (HighProcessData*)bodyShape->unk10;  // src: GUESS (low)
         const __m128* boundsVec = shapeBounds ? (const __m128*)&shapeBounds->lastSpokenToArray : &kVec4_Zero_copy2;  // src: GUESS (low)
 
         __m128 boundsRaw = _mm_loadu_ps((const float*)boundsVec);  // src: GUESS (low)
@@ -3027,7 +3004,7 @@ void AIProcess::DetectDoorsForPathing(void* actor__p) {
         float outMat[16];  // src: GUESS (medium)
         NiTransform_times((float*)&actorXf, outMat, (float*)&targetXf);
 
-        Struct_1407029e0_curPhantom* curPhantom = (Struct_1407029e0_curPhantom*)self->unk10;  // src: GUESS (medium)
+        HighProcessData* curPhantom = (HighProcessData*)self->unk10;  // src: GUESS (medium)
         HkTransform hkMat;  // src: GUESS (medium)
         hkMat.m[0] = outMat[0];
         hkMat.m[1] = outMat[3];

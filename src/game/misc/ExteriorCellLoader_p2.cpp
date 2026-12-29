@@ -41,14 +41,7 @@ struct BusyScope {
     ~BusyScope() { *p = 0; }
 };
 }
-namespace {
-// Struct_1402a2210_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1402a2210_newRef {
-    unsigned char _pad_0[0x8];
-    int unk08;  // 08
-};
-static_assert(sizeof(Struct_1402a2210_newRef) == 0xC, "Struct_1402a2210_newRef layout");
-}
+// QueuedPromoteReferencesTask in sub_1402a2210: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1402a2210_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a2210_oldRef {
@@ -62,7 +55,7 @@ namespace {
 // Struct_1402a2210_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402a2210_cur {
     unsigned char _pad_0[0x8];
-    Struct_1402a2210_newRef* unk08;     // 08
+    QueuedPromoteReferencesTask* unk08;     // 08
     char* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1402a2210_cur) == 0x18, "Struct_1402a2210_cur layout");
@@ -193,11 +186,11 @@ void ExteriorCellLoader::RefreshGridRefs() {
     busyFlag->unk00 = 1;  // mark this thread busy for the duration of the walk
     while (iter.cur != entriesEnd) {
         if (iter.cur) {
-            Struct_1402a2210_newRef* newRef = ((Struct_1402a2210_cur*)iter.cur)->unk08;  // src: GUESS (medium) ref from entry
+            QueuedPromoteReferencesTask* newRef = ((Struct_1402a2210_cur*)iter.cur)->unk08;  // src: GUESS (medium) ref from entry
             if ((char*)heldRef != (char*)newRef) {
                 Struct_1402a2210_oldRef* oldRef = (Struct_1402a2210_oldRef*)heldRef;  // src: GUESS (low)
                 heldRef = (QueuedPromoteReferencesTask*)((Struct_1402a2210_cur*)iter.cur)->unk08;
-                if (newRef) _InterlockedIncrement((volatile long*)&newRef->unk08);
+                if (newRef) _InterlockedIncrement((volatile long*)&newRef->refCount);
                 entryRef = (QueuedPromoteReferencesTask*)newRef;
                 if (oldRef) {
                     if (_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)

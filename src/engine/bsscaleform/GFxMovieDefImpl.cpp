@@ -4,14 +4,7 @@
 #include "types/GFxMovieDefImpl.h"
 #include <windows.h>
 #include "skd_ints.h"
-namespace {
-// Struct_140d7f050_owner: a record only this function uses, as far as it is known; src: SHAPE (used as GFxMovieDefImpl::BindTaskData by the code it comes from or goes to, field names from there)
-struct Struct_140d7f050_owner {
-    unsigned char _pad_0[0x98];
-    unsigned char ImportSourceLock[0x8];  // 98  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140d7f050_owner) == 0xA0, "Struct_140d7f050_owner layout");
-}
+// GFxMovieDefImpl::BindTaskData in sub_140d7f050: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 // Opaque_140d7f050_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d7f050_target;
 
@@ -20,7 +13,7 @@ struct Opaque_140d7f050_target;
 bool GFxMovieDefImpl::DoesDirectlyImport(void* target__p) {
     SKD_FN(140d7f050);
     Opaque_140d7f050_target* target /* src: GUESS (medium) */ = (Opaque_140d7f050_target*)target__p;
-    Struct_140d7f050_owner* owner = (Struct_140d7f050_owner*)this->pBindData;  // src: GUESS (medium) owner object whose cs/array we lock
+    GFxMovieDefImpl__BindTaskData* owner = (GFxMovieDefImpl__BindTaskData*)this->pBindData;  // src: GUESS (medium) owner object whose cs/array we lock
     EnterCriticalSection((LPCRITICAL_SECTION)&owner->ImportSourceLock);
     GFxMovieDefImpl__BindTaskData* obj = this->pBindData;  // src: GUESS (low) reloaded owner, used for the array
     unsigned long long count = (unsigned long long)obj->ImportSourceMovies_Size;  // src: GUESS (medium) element count

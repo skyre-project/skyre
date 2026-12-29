@@ -1,5 +1,6 @@
 // name: GFxResourceWeakLib::~GFxResourceWeakLib  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.682; declared GFxResourceWeakLib::~GFxResourceWeakLib(void))
 #include "types/GMemoryHeap.h"
+#include "types/GFxResourceWeakLib.h"
 #include <intrin.h>
 // Recursive-CS-guarded table teardown: sets vptr, clears slot states, frees table via MM vfunc, deletes CS, then tail-calls base dtor sub_140cf3100.
 #include <windows.h>
@@ -72,14 +73,6 @@ struct Struct_140d06cf0_tbl {
 static_assert(sizeof(Struct_140d06cf0_tbl) == 0x10, "Struct_140d06cf0_tbl layout");
 }
 
-namespace {
-// Struct_140d06cf0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d06cf0_a1 {
-    unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140d06cf0_a1) == 0x20, "Struct_140d06cf0_a1 layout");
-}
 
 namespace {
 // Struct_140d06cf0_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -106,7 +99,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void GLock_dtor(LPCRITICAL_SECTION cs);  // 140d6eb90: DeleteCriticalSection thunk (jmp [iat])
 
-extern "C" void sub_140d06cf0(Struct_140d06cf0_a1* a1) {
+extern "C" void sub_140d06cf0(GFxResourceWeakLib* a1) {
     Struct_140d06cf0_self* self = (Struct_140d06cf0_self*)a1;
     *(void**)a1 = GFxResourceWeakLib_vftable;
     EnterCriticalSection((LPCRITICAL_SECTION)&self->unk18);

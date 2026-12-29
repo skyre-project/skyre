@@ -8,6 +8,7 @@
 // the three per-vertex values at chunk+0x30 or, without those, sub_1410cf3f0's result for the triangle.
 #include "types/hkNiTriStripsShape.h"
 #include "types/hkNormalTriangleShape.h"
+#include "types/NiTriStripsData.h"
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
 
@@ -34,19 +35,7 @@ struct Struct_1410844a0_buf {
 static_assert(sizeof(Struct_1410844a0_buf) == 0x78, "Struct_1410844a0_buf layout");
 }
 
-namespace {
-// Struct_1410844a0_chunk: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of NiTriStripsData, field names from there)
-struct Struct_1410844a0_chunk {
-    unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-    unsigned char _pad_38[0x38];
-    unsigned short strips;  // 70
-    unsigned char _pad_72[0x6];
-    void* pusStripLengths;  // 78
-};
-static_assert(sizeof(Struct_1410844a0_chunk) == 0x80, "Struct_1410844a0_chunk layout");
-}
+// NiTriStripsData in sub_1410844a0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" char vtbl_141a83bf0[];  // hkNormalTriangleShape
 extern "C" const float DAT_1417fde5c;  // vertex dequantisation scale
@@ -62,7 +51,7 @@ __forceinline void vertex(char* dst, const float* v, float c, __m128 scale) {
 }
 
 extern "C" hkNormalTriangleShape* sub_1410844a0(hkNiTriStripsShape* self, unsigned key, hkNormalTriangleShape* buf) {
-    Struct_1410844a0_chunk* chunk = (Struct_1410844a0_chunk*)((Struct_1410844a0_unk90_el*)(char*)self->unk90)[(key >> 20)].unk00;
+    NiTriStripsData* chunk = (NiTriStripsData*)((Struct_1410844a0_unk90_el*)(char*)self->unk90)[(key >> 20)].unk00;
     unsigned short strips = chunk->strips;
     unsigned idx = key & 0xfffff;
     unsigned short* ib = NiTriStripsData_GetStripLists((char*)chunk);
@@ -80,8 +69,8 @@ extern "C" hkNormalTriangleShape* sub_1410844a0(hkNiTriStripsShape* self, unsign
     unsigned short i2 = t[2];
     if (i0 == i2 || i1 == i2)
         return 0;
-    const float* verts = (const float*)chunk->unk28;
-    const float* extra = (const float*)chunk->unk30;
+    const float* verts = (const float*)chunk->vertex;
+    const float* extra = (const float*)chunk->normal;
     if (buf) {
         buf->radius = self->unk80;
         _mm_storeu_ps((float*)((Struct_1410844a0_buf*)buf)->unk60, _mm_setzero_ps());

@@ -38,15 +38,6 @@ struct Opaque_140bb6ee0_a3;
 // Opaque_140bb6ee0_a4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bb6ee0_a4;
 
-namespace {
-// Struct_140bb6c50_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140bb6c50_block {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_140bb6c50_block) == 0x10, "Struct_140bb6c50_block layout");
-}
 
 namespace {
 // Struct_140bb6c50_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -135,7 +126,7 @@ extern "C" char DAT_1419de6c8[];
 // sub_140bb6b50  name: BSDistTriggerModifier::BSDistTriggerModifier  // src: LE_MAP (??0BSDistTriggerModifier@@QAE@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.4, 2.3 above the next one)
 BSDistTriggerModifier* BSDistTriggerModifier::Construct_140bb6b50() {
     SKD_FN(140bb6b50);
-    BSDistTriggerModifier* self /* src: GUESS (high) */ = (BSDistTriggerModifier*)this;
+    BSDistTriggerModifier* self /* src: GUESS (high) */ = this;
     *(uint32_t*)&this->memSizeAndFlags = 0x1ffff;
     this->variableBindingSet = 0;
     this->cachedBindables.data = 0;
@@ -181,8 +172,8 @@ void* BSDistTriggerModifier::Clone() {
     SKD_FN(140bb6c50);
     hkMemoryRouter* tlsData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) per-thread data block
     hkMemoryAllocator* allocator = tlsData->heap;  // src: GUESS (medium) allocator held in TLS
-    Struct_140bb6c50_block* block = (Struct_140bb6c50_block*)allocator->blockAlloc(0x80);  // src: GUESS (medium) freshly allocated 0x80-byte block
-    block->unk08 = 0x80;  // tag the block with its size
+    BSDistTriggerModifier* block = (BSDistTriggerModifier*)allocator->blockAlloc(0x80);  // src: GUESS (medium) freshly allocated 0x80-byte block
+    block->memSizeAndFlags = 0x80;  // tag the block with its size
     return BSDistTriggerModifier_ctor_b6e50(block, this);
 }
 

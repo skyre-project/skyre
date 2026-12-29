@@ -21,13 +21,6 @@ struct Struct_14063a790_payloadHeader {
 };
 static_assert(sizeof(Struct_14063a790_payloadHeader) == 0x8, "Struct_14063a790_payloadHeader layout");
 }
-namespace {
-// Struct_14063a790_srcPtr: a record only this function uses, as far as it is known; src: SHAPE (used as BGSUnloadedFormBuffer by the code it comes from or goes to, field names from there)
-struct Struct_14063a790_srcPtr {
-    Struct_14063a790_payloadHeader* bufferBuffer;  // 00
-};
-static_assert(sizeof(Struct_14063a790_srcPtr) == 0x8, "Struct_14063a790_srcPtr layout");
-}
 extern "C" void BGSNumericIDIndex_SetNumericID(void* d, unsigned int v);
 extern "C" unsigned int LoadGameSizeFromBuffer(const void* src, void* outVal, int mode);
 extern "C" void SaveGameSizeToFile(void* stream, int val, int mode);
@@ -53,8 +46,6 @@ struct Stream {
 }
 // Opaque_14063a8b0_srcPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14063a8b0_srcPtr;
-namespace {
-}
 typedef unsigned long long u64;
 extern "C" char* DAT_143223e18;
 extern "C" MemoryManager DAT_14369a810;
@@ -116,8 +107,6 @@ struct Struct_14063b0a0_hdr;
 }
 // Opaque_14063b0a0_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14063b0a0_data;
-namespace {
-}
 extern "C" unsigned int sub_1406141a0(void* a);
 extern "C" unsigned int sub_1406141c0(void* a);
 extern "C" void BGSSaveLoadFormInfo_SetFormType(void* self, unsigned int type);
@@ -126,27 +115,14 @@ extern "C" void* crt_memcpy(void* d, const void* s, unsigned long long n);
 namespace {
 struct Struct_14063b260_data;
 }
-namespace {
-}
 // sub_14063b2a0: read two varint-like values from *a1 via sub_140614380; return the nonzero second value, else the first.
 namespace {
 struct Struct_14063b2a0_header;
 }
-namespace {
-}
 // sub_14063b320: returns 2 * sub_1406141c0(**a1 >> 6) + 9
-namespace {
-}
 extern "C" void BGSSaveLoadUtilities_DecompressBuffer(void* a1, int a2, void* a3, int a4);
 namespace {
 struct Struct_14063ad10_p;
-}
-namespace {
-// Struct_14063ad10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14063ad10_a1 {
-    Struct_14063ad10_p* buffer;  // 00  // src: FO4_PDB (confidence: high) (BGSUnloadedFormBuffer::Buffer)
-};
-static_assert(sizeof(Struct_14063ad10_a1) == 0x8, "Struct_14063ad10_a1 layout");
 }
 typedef uint64_t u64;
 struct MemoryManager;
@@ -179,9 +155,9 @@ __forceinline void MMFree(void* p) noexcept {
 // Writes a 9-byte record header, two variable-length integers, and raw payload data to a stream.
 void BGSUnloadedFormBuffer::Save(void* stream__p, unsigned int numericId /* src: GUESS (medium) */, int extraValue /* src: GUESS (low) */) {
     SKD_FN(14063a790);
-    Struct_14063a790_srcPtr* srcPtr /* src: GUESS (medium) */ = (Struct_14063a790_srcPtr*)this;
+    BGSUnloadedFormBuffer* srcPtr /* src: GUESS (medium) */ = this;
     Stream* stream /* src: GUESS (high) */ = (Stream*)stream__p;
-    Struct_14063a790_payloadHeader* payloadHeader = srcPtr->bufferBuffer;  // src: GUESS (medium)
+    Struct_14063a790_payloadHeader* payloadHeader = (Struct_14063a790_payloadHeader*)srcPtr->bufferBuffer;  // src: GUESS (medium)
     Header9 recordHeader;  // src: GUESS (medium)
     recordHeader.f0 = 0;
     recordHeader.f2 = 0;
@@ -408,10 +384,10 @@ unsigned int BGSUnloadedFormBuffer::CopyData(void* dst /* src: GUESS (medium) */
 // Decompiled function sub_14063ad10 (SkyrimSE.exe 1.7.104.0)
 void BGSUnloadedFormBuffer::FillLoadFormBuffer(BGSLoadFormBuffer* loadState /* src: GUESS (medium) */) {
     SKD_FN(14063ad10);
-    Struct_14063ad10_a1* source = (Struct_14063ad10_a1*)this;
+    BGSUnloadedFormBuffer* source = this;
     TagScope outerTag(0x5B);
 
-    unsigned char* p = (unsigned char*)source->buffer;
+    unsigned char* p = (unsigned char*)source->bufferBuffer;
     loadState->version = p[1];
     unsigned int shift = *p >> 6;
     p += 2;
@@ -449,6 +425,6 @@ void BGSUnloadedFormBuffer::FillLoadFormBuffer(BGSLoadFormBuffer* loadState /* s
         BGSSaveLoadUtilities_DecompressBuffer(p, compSize, loadState->buffer, uncompSize);
     }
 
-    MMFree(source->buffer);
-    source->buffer = nullptr;
+    MMFree(source->bufferBuffer);
+    source->bufferBuffer = nullptr;
 }

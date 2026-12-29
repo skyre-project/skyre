@@ -5,14 +5,6 @@
 #include "types/hkpSampledHeightFieldShape.h"
 
 namespace {
-// Struct_140b4a4d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140b4a4d0_a1 {
-    unsigned char _pad_0[0x10];
-    void* unk10;  // 10
-};
-static_assert(sizeof(Struct_140b4a4d0_a1) == 0x18, "Struct_140b4a4d0_a1 layout");
-}
-namespace {
 // Struct_140b4a4d0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b4a4d0_p {
     unsigned char _pad_0[0x20];
@@ -34,11 +26,11 @@ hkpSampledHeightFieldShape* hkpTriSampledHeightFieldCollection::GetHeightfield()
 // sub_140b4a4d0: advances packed (x, y, parity) grid-triangle index within bounds at *(this+0x10)
 uint32_t hkpTriSampledHeightFieldCollection::getNextKey_140b4a4d0(uint32_t key /* src: GUESS (medium) */) {
     SKD_FN(140b4a4d0);
-    Struct_140b4a4d0_a1* collection = (Struct_140b4a4d0_a1*)this;
+    hkpTriSampledHeightFieldCollection* collection = this;
     if ((key & 1) == 0)
         return key | 1;
 
-    Struct_140b4a4d0_p* p = (Struct_140b4a4d0_p*)collection->unk10;
+    Struct_140b4a4d0_p* p = (Struct_140b4a4d0_p*)collection->userData;
     uint32_t y = key >> 16;
     uint32_t x = ((key >> 1) & 0x7FFF) + 1;
 

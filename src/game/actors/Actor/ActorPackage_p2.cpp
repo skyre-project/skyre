@@ -5,24 +5,17 @@
 #include "task_msg_ref28_spin_guard.h"
 #include "types/ActorPackageData.h"
 #include "types/PackageProcedureNodeState.h"
-namespace {
-// Struct_1406e01d0_self: the fields this code uses; src: SHAPE (1 accesses, passed to methods of ActorPackage, field names from there)
-struct Struct_1406e01d0_self {
-    unsigned char _pad_0[0x10];
-    void** data;                       // 10
-};
-static_assert(sizeof(Struct_1406e01d0_self) == 0x18, "Struct_1406e01d0_self layout");
-}
+#include "types/_nested.h"
 extern "C" void ActorPackage_SetPackageData(char* self, void** n);
 #define EHCALL(x) try { x; } catch (...) { throw; }
 
 // sub_1406e01d0  name: ActorPackage::ResetAndReleaseHeldObject  // src: GUESS (confidence: low) (calls a reset helper, then virtual slot +0x20 on the object at +0x10 if non-null)
 void ActorPackage::ResetAndReleaseHeldObject() {
     SKD_FN(1406e01d0);
-    Struct_1406e01d0_self* self /* src: GUESS (medium) */ = (Struct_1406e01d0_self*)this;
+    clib::ActorPackage* self /* src: GUESS (medium) */ = (clib::ActorPackage*)this;
   EHCALL(ActorPackage_SetPackageData((char*)self, 0));
   // Object at +0x10 is the held item; its slot +0x20 is the release hook.
-  void** heldObject = self->data;  // src: GUESS (low)
+  void** heldObject = (void**)self->data;  // src: GUESS (low)
   if (heldObject) EHCALL(((void (*)(void*))(*(const ActorPackageData_vtbl**)heldObject)->ClearProcedureExecState)(heldObject));  // class: GUESS (confidence: medium) (read, not recorded)
 }
 

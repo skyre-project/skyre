@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 #include "types/TESObjectREFR.h"
+#include "types/CombatState.h"
 
 namespace {
 // Struct_relref_a0_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -22,14 +23,7 @@ struct Struct_relref_a0_2 {
 struct Actor;
 struct MagicItem;
 struct TESObjectREFR;
-namespace {
-// Struct_1408341b0_state: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408341b0_state {
-    unsigned char _pad_0[0x5];
-    unsigned char unk05;  // 05
-};
-static_assert(sizeof(Struct_1408341b0_state) == 0x6, "Struct_1408341b0_state layout");
-}
+// CombatState in sub_1408341b0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 // Opaque_1408341b0_lateRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408341b0_lateRef;
 extern "C" float Actor_GetActorValuePercentage(Actor* p, unsigned int n);  // 140679a00
@@ -113,7 +107,7 @@ unsigned char CombatMagicCasterWard::CheckShouldEquip(CombatController* apCombat
             if (CombatUtilities_IsInAttackRange(weaponObj, (TESObjectREFR*)targetObj, fCombatMagicWardAttackRangeDistance)) {
                 float x = apMagicItem->tacticalDuration;  // src: GUESS (medium) (float compared against two thresholds)
                 if (x > fCombatMagicDefaultLongDuration) {
-                    result = ((Struct_1408341b0_state*)apCombatController->state)->unk05;
+                    result = ((CombatState*)apCombatController->state)->unk05;
                 } else if (x > fCombatMagicDefaultShortDuration) {
                     result = CombatState_CheckTargetEngaged(apCombatController->state);
                 } else {

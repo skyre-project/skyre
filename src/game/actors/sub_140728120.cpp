@@ -3,6 +3,8 @@
 #include "types/BGSPerk.h"
 #include "types/MemoryManager.h"
 #include "types/BGSPerkEntry.h"
+#include "types/AIProcess.h"
+#include "types/MiddleHighProcessData.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct BGSPerkEntry;
@@ -26,24 +28,8 @@ struct Struct_140728120_bucket {
 static_assert(sizeof(Struct_140728120_bucket) == 0x18, "Struct_140728120_bucket layout");
 }
 
-namespace {
-// Struct_140728120_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140728120_state {
-    unsigned char _pad_0[0x288];
-    void* unk288;  // 288
-};
-static_assert(sizeof(Struct_140728120_state) == 0x290, "Struct_140728120_state layout");
-}
+// MiddleHighProcessData in sub_140728120: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
-namespace {
-// Struct_140728120_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of AIProcess at the same offsets
-struct Struct_140728120_mgr {
-    unsigned char _pad_0[0x8];
-    Struct_140728120_state* middleHigh;  // 08
-};
-static_assert(sizeof(Struct_140728120_mgr) == 0x10, "Struct_140728120_mgr layout");
-}
 
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -77,13 +63,13 @@ struct Bucket {
 };
 }  // namespace
 
-extern "C" void sub_140728120(Struct_140728120_mgr* mgr /* src: GUESS (low) */, BGSPerkEntry* entry /* src: GUESS (medium) */) {
-    Struct_140728120_state* state = mgr->middleHigh;  // src: GUESS (medium) manager sub-state at +0x8
+extern "C" void sub_140728120(AIProcess* mgr /* src: GUESS (low) */, BGSPerkEntry* entry /* src: GUESS (medium) */) {
+    MiddleHighProcessData* state = mgr->middleHigh;  // src: GUESS (medium) manager sub-state at +0x8
     if (!state)
         return;
 
     int lo = 0;  // src: GUESS (medium) binary-search lower bound
-    if (!state->unk288) {
+    if (!state->perkData) {
         Opaque_140728120_mem* mem = (Opaque_140728120_mem*)Bucket::operator new[](0x8A0);  // src: GUESS (medium) bucket table allocation
         if (mem) {
             EHVectorConstructorIterator(mem, 0x18, 0x5C, (void(__cdecl*)(void*))sub_140734cc0, (void(__cdecl*)(void*))BSTArray_dtor_34db0);
@@ -91,7 +77,7 @@ extern "C" void sub_140728120(Struct_140728120_mgr* mgr /* src: GUESS (low) */, 
             mem = nullptr;
         }
         state = mgr->middleHigh;
-        state->unk288 = mem;
+        state->perkData = (AIPerkData*)mem;
     }
 
     if (!entry)
@@ -106,7 +92,7 @@ extern "C" void sub_140728120(Struct_140728120_mgr* mgr /* src: GUESS (low) */, 
         return;
 
     state = mgr->middleHigh;
-    Struct_140728120_bucket* bucket = &((Struct_140728120_bucket*)state->unk288)[bucketIdx];  // src: GUESS (medium) 24-byte bucket record
+    Struct_140728120_bucket* bucket = &((Struct_140728120_bucket*)state->perkData)[bucketIdx];  // src: GUESS (medium) 24-byte bucket record
     unsigned idx = 0xFFFFFFFFu;  // src: GUESS (medium) insert position, -1 = not found
     int count = bucket->unk10;  // src: GUESS (medium) element count
     if (count) {

@@ -6,6 +6,7 @@
 #include "mem_tag_high_counted_ref_rwlock.h"
 #include <intrin.h>
 #include "types/CombatArea.h"
+#include "types/CombatInventory.h"
 #include "global_names.h"  // global names
 namespace {
 // Struct_140561a40_Rel_out: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -15,14 +16,7 @@ struct Struct_140561a40_Rel_out {
 };
 static_assert(sizeof(Struct_140561a40_Rel_out) == 0x28, "Struct_140561a40_Rel_out layout");
 }
-namespace {
-// Struct_140561a40_inventory: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140561a40_inventory {
-    unsigned char _pad_0[0x1C4];
-    char unk1C4;  // 1C4
-};
-static_assert(sizeof(Struct_140561a40_inventory) == 0x1C5, "Struct_140561a40_inventory layout");
-}
+// CombatInventory in sub_140561a40: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_140561a40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140561a40_self {
@@ -154,7 +148,7 @@ void CombatController::UpdateCurrentCombatStyle() {
     long long newRef = Actor_GetCombatStyle(resolved);  // src: GUESS (medium)
     *(long long*)&this->combatStyle = newRef;
     // mark owner dirty when the ref actually changed
-    if (oldRef != 0 && oldRef != newRef) ((Struct_140561a40_inventory*)this->inventory)->unk1C4 = 1;
+    if (oldRef != 0 && oldRef != newRef) ((CombatInventory*)this->inventory)->unk1C4 = 1;
 }
 
 // sub_1405629f0  name: CombatController::GetAimLocation  // src: LE_MAP (?GetAimLocation@CombatController@@QBE_NPAXAAVNiPoint3@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

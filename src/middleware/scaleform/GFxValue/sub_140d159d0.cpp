@@ -1,4 +1,5 @@
 #include "types/GRefCountCollector_323.h"
+#include "types/GASFunctionRefBase.h"
 
 namespace {
 // Struct_Release_x58_c: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -40,15 +41,6 @@ struct Struct_Release_x58_b {
 };
 }
 
-namespace {
-// Struct_140d159d0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of GASFunctionRefBase at the same offsets
-struct Struct_140d159d0_p {
-    void* Function;                        // 00
-    void* LocalFrame;                        // 08
-};
-static_assert(sizeof(Struct_140d159d0_p) == 0x10, "Struct_140d159d0_p layout");
-}
 extern "C" void GRefCountCollector_323_RemoveFromRoots(void*, void*);  // 140cf6f90
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(void*);  // 140cf6c80
 namespace {
@@ -72,7 +64,7 @@ __forceinline void Release(char* o, char* pool) {
     }
 }
 }
-extern "C" void sub_140d159d0(Struct_140d159d0_p* p, char* pool) {
+extern "C" void sub_140d159d0(GASFunctionRefBase* p, char* pool) {
     char* a = (char*)p->Function;
     if (a) Release(a, pool);
     char* b = (char*)p->LocalFrame;

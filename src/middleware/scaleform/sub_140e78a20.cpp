@@ -3,6 +3,7 @@
 #include "types/GFxScale9GridInfo.h"
 #include "types/GMemoryHeap.h"
 #include "types/GFxMorphCharacterDef.h"
+#include "types/GFxMorphCharacterDef__Path.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
@@ -25,14 +26,7 @@ struct Struct_140e78a20_obj_2 {
 static_assert(sizeof(Struct_140e78a20_obj_2) == 0x70, "Struct_140e78a20_obj_2 layout");
 }
 
-namespace {
-// Struct_140e78a20_elem: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxMorphCharacterDef::Path, field names from there)
-struct Struct_140e78a20_elem {
-    unsigned char _pad_0[0x30];
-    unsigned char NewShape;  // 30
-};
-static_assert(sizeof(Struct_140e78a20_elem) == 0x31, "Struct_140e78a20_elem layout");
-}
+// GFxMorphCharacterDef::Path in sub_140e78a20: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140e78a20_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -171,7 +165,7 @@ extern "C" unsigned int sub_140e78a20(GFxMorphCharacterDef* a1, float* a2, bool 
                     uint32_t i = 0;
                     uint64_t idx = 0;
                     do {
-                        Struct_140e78a20_elem* elem = (Struct_140e78a20_elem*)((Struct_140e78a20_unk160_el*)a1->Paths)[idx].unk00;
+                        GFxMorphCharacterDef__Path* elem = (GFxMorphCharacterDef__Path*)((Struct_140e78a20_unk160_el*)a1->Paths)[idx].unk00;
                         if (elem->NewShape != 0) {
                             if (v8)
                                 GFxShapeBase_ApplyScale9Grid((char*)&obj->unk10, v8);

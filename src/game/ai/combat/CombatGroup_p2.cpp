@@ -45,6 +45,7 @@
 #include "types/NiObject.h"
 #include "types/ScriptEventSourceHolder.h"
 #include "types/HighProcessData.h"
+#include "types/CombatState.h"
 
 namespace {
 // Struct_ObjRef_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -468,14 +469,6 @@ struct Struct_140818870_unk20_el {
     unsigned char _pad_4[0x8];
 };
 static_assert(sizeof(Struct_140818870_unk20_el) == 0xC, "Struct_140818870_unk20_el layout");
-}
-namespace {
-// Struct_140818870_self: the part of an object this function uses; src: SHAPE (a view, used as CombatGroup by the code it comes from or goes to, field names from there)
-struct Struct_140818870_self {
-    unsigned char _pad_0[0x160];
-    unsigned int lock;  // 160
-};
-static_assert(sizeof(Struct_140818870_self) == 0x164, "Struct_140818870_self layout");
 }
 struct IAllocatorFunctor;
 extern "C" char vtbl_1417e16e8[];
@@ -1626,14 +1619,6 @@ struct Frame {
 };
 }
 namespace {
-// Struct_14081ea50_self_2: the part of an object this function uses; src: SHAPE (a view, used as CombatGroup by the code it comes from or goes to, field names from there)
-struct Struct_14081ea50_self_2 {
-    unsigned char _pad_0[0x160];
-    unsigned int lock;  // 160
-};
-static_assert(sizeof(Struct_14081ea50_self_2) == 0x164, "Struct_14081ea50_self_2 layout");
-}
-namespace {
 struct UnlockGuard {
     unsigned* p;
     ~UnlockGuard() {
@@ -1710,15 +1695,7 @@ struct RefGuard_14081eec0 {
 
 }
 extern "C" Struct_14081f450* CombatGroup_GetCombatSearchDoor(char* self, TESObjectREFR* ref);  // 14081f240
-namespace {
-// Struct_14081f4d0_unk08: the part of an object this function uses; src: SHAPE (a view, used as CombatState by the code it comes from or goes to, field names from there)
-struct Struct_14081f4d0_unk08 {
-    unsigned char _pad_0[0x74];
-    float confidenceModifier;                        // 74
-    float continuousDamageTaken;                        // 78
-};
-static_assert(sizeof(Struct_14081f4d0_unk08) == 0x7C, "Struct_14081f4d0_unk08 layout");
-}
+// CombatState in sub_14081f4d0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_14081f4d0_proc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14081f4d0_proc {
@@ -2402,11 +2379,11 @@ bool CombatGroup::AddTarget(TESObjectREFR* target) {
     if (!target) return false;
     {
         // read-side check: already present or blocked means no insert
-        ReadGuard rg((unsigned*)&((Struct_140818870_self*)((Struct_140818d90*)this))->lock);  // src: GUESS (medium)
+        ReadGuard rg((unsigned*)&((CombatGroup*)((Struct_140818d90*)this))->lock);  // src: GUESS (medium)
         if (CombatGroup_IsTarget_18c50(((Struct_140818d90*)this), (Character*)target)) return true;
         if (!CombatGroup_CanAddTarget(((Struct_140818d90*)this), (Actor*)target) || CombatGroup_FindRecordByKey(((Struct_140818d90*)this), (Actor*)target)) return false;
     }
-    WriteGuard wg((volatile unsigned long*)&((Struct_140818870_self*)((Struct_140818d90*)this))->lock);  // src: GUESS (medium)
+    WriteGuard wg((volatile unsigned long*)&((CombatGroup*)((Struct_140818d90*)this))->lock);  // src: GUESS (medium)
     CombatTarget t;  // src: GUESS (low) scratch template for the new entry
     float now = fCombatStealthPointMax - kFloat_1_copy10;  // src: GUESS (low) timestamp for the entry
     float x = NiPoint3_ZERO;  // src: GUESS (low) initial point x
@@ -3886,7 +3863,7 @@ Struct_1408c78c0* CombatGroup::FindSearchLocation(Actor* other /* src: GUESS (me
     CombatController* combatArea = other->combatController;  // src: GUESS (medium) (passed as obj to IsPositionInCombatArea)
     Struct_1408c78c0* best = 0;  // src: GUESS (medium)
     float bestScore = (float)(unsigned int)minScore;  // src: GUESS (medium)
-    unsigned* lock = &((Struct_14081ea50_self_2*)self)->lock;  // src: GUESS (high)
+    unsigned* lock = &((CombatGroup*)self)->lock;  // src: GUESS (high)
     UnlockGuard g;
     g.p = lock;
     BSReadWriteLock_LockForRead(lock);
@@ -4040,8 +4017,8 @@ void CombatGroup::UpdateCombatStrength() {
                         Struct_14081f4d0_proc* proc = (Struct_14081f4d0_proc*)actor->combatController;
                         if (proc) {
                             unsigned char res = CombatController_IsFleeing((char*)proc);
-                            entry->unk04 = ((Struct_14081f4d0_unk08*)proc->unk08)->continuousDamageTaken;
-                            entry->unk08 = ((Struct_14081f4d0_unk08*)proc->unk08)->confidenceModifier;
+                            entry->unk04 = ((CombatState*)proc->unk08)->continuousDamageTaken;
+                            entry->unk08 = ((CombatState*)proc->unk08)->confidenceModifier;
                             if (res) {
                                 skipAdd = true;
                             }
@@ -4093,7 +4070,7 @@ void CombatGroup::UpdateCombatStrength() {
                     } else {
                         Struct_14081f4d0_proc* proc = (Struct_14081f4d0_proc*)actor->combatController;
                         if (proc) {
-                            val = ((Struct_14081f4d0_unk08*)proc->unk08)->confidenceModifier;
+                            val = ((CombatState*)proc->unk08)->confidenceModifier;
                         } else {
                             val = actor->CalculateCombatStrength(defArg);
                         }
@@ -4187,7 +4164,7 @@ float CombatGroup::GetMemberCombatStrength(Actor* target /* src: GUESS (medium) 
 // (a3, a4; the caller sub_140853970 passes 0, 0), the later ones whatever the previous call left -- 0 is passed.
 void CombatGroup::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */, void* errR8 /* src: GUESS (low) */, void* errR9 /* src: GUESS (low) */) {
     SKD_FN(14081fac0);
-    CombatGroup* self /* src: GUESS (high) */ = (CombatGroup*)this;
+    CombatGroup* self /* src: GUESS (high) */ = this;
     char* arr1 = (char*)&self->targetArray;  // src: GUESS (medium)
     unsigned targetCount = ArraySize(arr1);  // src: GUESS (medium)
     buf->SaveVariableSizedValue(targetCount, errR8, errR9);
@@ -4314,7 +4291,7 @@ void CombatGroup::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */, void*
 // sub_1408201b0: deserializes combat/threat state arrays, form handles, timers, and optional sub-object from stream
 void CombatGroup::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408201b0);
-    CombatGroup* self /* src: GUESS (medium) */ = (CombatGroup*)this;
+    CombatGroup* self /* src: GUESS (medium) */ = this;
     unsigned int count1 = stream->ReadVarCount();
     ArrayResizeToCount(&self->targetArray, count1);
     if (count1 != 0) {

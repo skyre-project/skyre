@@ -104,15 +104,7 @@ struct Struct_141091f80_srcObj {
 static_assert(sizeof(Struct_141091f80_srcObj) == 0x50, "Struct_141091f80_srcObj layout");
 }
 
-namespace {
-// Struct_141092200_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141092200_block {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_141092200_block) == 0x10, "Struct_141092200_block layout");
-}
+// hkpConstraintInstance in sub_141092200: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_141092200_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -497,8 +489,8 @@ void bhkConstraint::CloneFrom(char* src /* src: GUESS (low) */) {
     TagScope tag(0x32);
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) thread-local base
     void** allocator = (void**)tls->heap;  // src: GUESS (medium) tls stack allocator
-    Struct_141092200_block* block = (Struct_141092200_block*)(char*)((hkMemoryAllocator*)allocator)->blockAlloc(0x70);  // src: GUESS (medium) new 0x70-byte instance; class: RECORDED (receiver seen in the original game)
-    block->unk08 = 0x70;
+    hkpConstraintInstance* block = (hkpConstraintInstance*)(char*)((hkMemoryAllocator*)allocator)->blockAlloc(0x70);  // src: GUESS (medium) new 0x70-byte instance; class: RECORDED (receiver seen in the original game)
+    block->memSizeAndFlags = 0x70;
     char* dataSlot = src ? src + 0x18 : (char*)0x20;  // src: GUESS (medium) source +0x18 (data)
     hkpConstraintData* data = *(hkpConstraintData**)dataSlot;  // src: GUESS (medium) source data
     char* ownerSlot = src ? src + 0x10 : (char*)0x18;  // src: GUESS (medium) source +0x10 (owner)

@@ -1,20 +1,10 @@
 // name: GFxResourceLib::GFxResourceLib  // src: GUESS (confidence: high) (constructor: allocates and sets up the GFxResourceWeakLib with its lock and the heap "_ResourceLib_Images")
 // Ctor for a refcounted resource-loader wrapper: allocs 0x50 helper, inits its CS, loads "_ResourceLib_Images" via MM vfunc +0x20.
 #include "types/GMemoryHeap.h"
+#include "types/GFxResourceLib.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140d06990_self_2: the part of an object this function uses; src: SHAPE (a view, the class is GFxResourceLib, field names from there)
-struct Struct_140d06990_self_2 {
-    unsigned char _pad_0[0x8];
-    unsigned int RefCount;  // 08
-    unsigned char _pad_C[0x4];
-    void* pWeakLib;                        // 10
-    void* PinSet;                        // 18
-};
-static_assert(sizeof(Struct_140d06990_self_2) == 0x20, "Struct_140d06990_self_2 layout");
-}
 
 namespace {
 // Struct_140d06990_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -51,7 +41,7 @@ extern "C" char DAT_141a27a18[];
 extern "C" char DAT_141a27a38[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140d06990(Struct_140d06990_self_2* self, bool a2) {
+extern "C" void* sub_140d06990(GFxResourceLib* self, bool a2) {
     *(void* volatile*)self = GRefCountImplCore_vftable;
     self->RefCount = 1;
     *(void**)self = GFxResourceLib_vftable;
@@ -87,7 +77,7 @@ extern "C" void* sub_140d06990(Struct_140d06990_self_2* self, bool a2) {
         if (old)
             (*(void (**)(void*))(*(char**)old + 0x40))(old);
         v4->unk48 = img;
-        self->pWeakLib = v4;
+        self->pWeakLib = (GFxResourceWeakLib*)v4;
     } else {
         self->pWeakLib = 0;
     }

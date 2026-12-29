@@ -12,6 +12,7 @@
 #include "types/Struct_1405573c0.h"
 #include "types/TweenMenuCameraState.h"
 #include "types/MemoryManager.h"
+#include "types/FurnitureCameraState.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
@@ -77,14 +78,7 @@ struct Struct_1408f95b0_newState {
 static_assert(sizeof(Struct_1408f95b0_newState) == 0x29, "Struct_1408f95b0_newState layout");
 }
 
-namespace {
-// Struct_1408f95b0_camState5: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408f95b0_camState5 {
-    unsigned char _pad_0[0x3C];
-    unsigned char unk3C;  // 3C
-};
-static_assert(sizeof(Struct_1408f95b0_camState5) == 0x3D, "Struct_1408f95b0_camState5 layout");
-}
+// FurnitureCameraState in sub_1408f95b0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1408f9910_activeState: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -143,7 +137,7 @@ extern "C" float DAT_1420ba420;
 void PlayerCamera::StartFurnitureMode(TESFurniture* source /* src: GUESS (medium) */) {
     SKD_FN(1408f95b0);
     if (!this->IsInFurnitureMode() && this->currentState != this->cameraStates[8]) {
-        Struct_1408f95b0_camState5* camState5 = (Struct_1408f95b0_camState5*)this->cameraStates[5];  // src: GUESS (medium)
+        FurnitureCameraState* camState5 = (FurnitureCameraState*)this->cameraStates[5];  // src: GUESS (medium)
         if (source->workBenchData.benchType) {
             // source flag set: push the vanity-style state and clear auto vanity
             Struct_1408f95b0_newState* newState = (Struct_1408f95b0_newState*)this->PushState(9);  // src: GUESS (medium)

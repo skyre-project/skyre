@@ -5,16 +5,10 @@
 #include "types/Struct_140da1da0.h"
 #include "types/Struct_140d5f5e0.h"
 #include "types/GASFnCall.h"
+#include "types/GASPointObject.h"
 #include <stdint.h>
 
-namespace {
-// Struct_140da1da0_ptObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140da1da0_ptObj {
-    unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140da1da0_ptObj) == 0x28, "Struct_140da1da0_ptObj layout");
-}
+// GASPointObject in sub_140da1da0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140da1da0_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -109,7 +103,7 @@ extern "C" void sub_140da1da0(GASFnCall* call /* src: GUESS (medium) */) {
         return;
 
     char* firstSlot = GASFnCall_Arg((char*)call, 0);
-    Struct_140da1da0_ptObj* ptObj = (Struct_140da1da0_ptObj*)GASValue_ToObject(firstSlot, (char*)call->Env);
+    GASPointObject* ptObj = (GASPointObject*)GASValue_ToObject(firstSlot, (char*)call->Env);
     if (!ptObj)
         return;
 

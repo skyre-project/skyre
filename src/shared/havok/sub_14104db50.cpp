@@ -2,6 +2,7 @@
 // Looks up a 0x2c-offset flag word via a2's keys, updates it through sub_141047b20, then calls sub_141047ba0.
 #include "types/HavokCollidableRecord.h"
 #include "types/bhkRefObject.h"
+#include "types/bhkNiCollisionObject.h"
 
 namespace {
 // Struct_14104db50_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -21,14 +22,6 @@ struct Struct_14104db50_flagsBase {
 static_assert(sizeof(Struct_14104db50_flagsBase) == 0x30, "Struct_14104db50_flagsBase layout");
 }
 
-namespace {
-// Struct_14104db50_owner: a record only this function uses, as far as it is known; src: SHAPE (the class is bhkNiCollisionObject, field names from there)
-struct Struct_14104db50_owner {
-    unsigned char _pad_0[0x20];
-    void* body;  // 20
-};
-static_assert(sizeof(Struct_14104db50_owner) == 0x28, "Struct_14104db50_owner layout");
-}
 
 namespace {
 // Struct_14104db50_query: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -44,7 +37,7 @@ static_assert(sizeof(Struct_14104db50_query) == 0x20, "Struct_14104db50_query la
 extern "C" HavokCollidableRecord* bhkWorldObject_GetCollidable(bhkRefObject* self);  // 141047b20
 extern "C" void bhkWorldObject_UpdateCFilter(void* self);  // 141047ba0
 
-extern "C" int sub_14104db50(Struct_14104db50_owner* owner /* src: GUESS (low) */, Struct_14104db50_query* query /* src: GUESS (low) */) {
+extern "C" int sub_14104db50(bhkNiCollisionObject* owner /* src: GUESS (low) */, Struct_14104db50_query* query /* src: GUESS (low) */) {
     bhkRefObject* refObj = (bhkRefObject*)owner->body;  // src: GUESS (medium)
     unsigned flags = 0;  // src: GUESS (medium)
     unsigned filter = query->unk10;  // src: GUESS (low)

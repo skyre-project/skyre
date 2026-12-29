@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "types/GASCFunctionObject.h"
+#include "types/GASObject.h"
 
 namespace {
 // Struct_140de4490_v12_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -82,14 +83,7 @@ struct Struct_140de4490_c1 {
 static_assert(sizeof(Struct_140de4490_c1) == 0x14, "Struct_140de4490_c1 layout");
 }
 
-namespace {
-// Struct_140de4490_old30: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140de4490_old30 {
-    unsigned char _pad_0[0x10];
-    int unk10;  // 10
-};
-static_assert(sizeof(Struct_140de4490_old30) == 0x14, "Struct_140de4490_old30 layout");
-}
+// GASObject in sub_140de4490: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140de4490_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -126,7 +120,7 @@ struct Struct_140de4490_v12 {
     unsigned char _pad_14[0xC];
     void* unk20;  // 20
     unsigned char _pad_28[0x8];
-    Struct_140de4490_old30* unk30;  // 30
+    GASObject* unk30;  // 30
     unsigned char _pad_38[0x38];
     unsigned int unk70;                 // 70
     unsigned int unk74;                 // 74
@@ -268,11 +262,11 @@ extern "C" GASFunctionRef* sub_140de4490(GASFunctionRef* a1, Struct_140dddd70* a
         if (v13) {
             v13->unk10 = (v13->unk10 + 1) & 0x8FFFFFFF;
         }
-        Struct_140de4490_old30* old30 = v12->unk30;
+        GASObject* old30 = v12->unk30;
         if (old30) {
-            int rc = old30->unk10;
+            int rc = old30->RefCount;
             if ((rc & 0x3FFFFFF) != 0) {
-                old30->unk10 = rc - 1;
+                old30->RefCount = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)old30);
             }
         }

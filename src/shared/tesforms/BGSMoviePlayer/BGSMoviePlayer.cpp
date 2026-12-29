@@ -162,14 +162,6 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" BGSMoviePlayer* DAT_1433508d0;
 extern "C" Main* DAT_143230530;
 struct MemoryManager;
-namespace {
-// Struct_1406444f0_moviePlayer: the part of an object this function uses; src: SHAPE (a view, used as BGSMoviePlayer by the code it comes from or goes to, field names from there)
-struct Struct_1406444f0_moviePlayer {
-    unsigned char _pad_0[0x58];
-    void* __vftable_BSTEventSink_;  // 58
-};
-static_assert(sizeof(Struct_1406444f0_moviePlayer) == 0x60, "Struct_1406444f0_moviePlayer layout");
-}
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
@@ -345,7 +337,7 @@ long long BGSMoviePlayer::CreateInstance() {
         *(void**)&moviePlayer->lock.owningThread = 0;  // src: GUESS (confidence: medium) (read off the code: member BGSMoviePlayer)
         moviePlayer->notifying = 0;
         *(void**)moviePlayer = BGSMoviePlayer_vftable;
-        ((Struct_1406444f0_moviePlayer*)moviePlayer)->__vftable_BSTEventSink_ = BGSMoviePlayer_vftable_BSTEventSink;
+        ((BGSMoviePlayer*)moviePlayer)->__vftable_BSTEventSink_ = BGSMoviePlayer_vftable_BSTEventSink;
         moviePlayer->unkB8 = 0;
         bool useAltPath = false;  // src: GUESS (low) flag from bits 0 and 5 of the audio manager field 0x16C
         if (*(unsigned char*)&((Struct_1406444f0_BSAudioManager_GetSingleton_ca610*)(BSAudioManager_GetSingleton_ca610()))->unk16C & 1) {
@@ -355,7 +347,7 @@ long long BGSMoviePlayer::CreateInstance() {
             }
         }
         ((void (*)(void* a, void* b))sub_1411b24e0)(moviePlayer, (char*)(unsigned long long)useAltPath);
-        result = ((long long (*)(void* a, char* b))BSTEventSource_RegisterSink_44f40)(g_Main_ctor_ptr, (char*)&((Struct_1406444f0_moviePlayer*)moviePlayer)->__vftable_BSTEventSink_);
+        result = ((long long (*)(void* a, char* b))BSTEventSource_RegisterSink_44f40)(g_Main_ctor_ptr, (char*)&((BGSMoviePlayer*)moviePlayer)->__vftable_BSTEventSink_);
     }
     pMoviePlayer = moviePlayer;
     return result;

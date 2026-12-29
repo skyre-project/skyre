@@ -23,6 +23,7 @@
 #include "array_element.h"
 #include "types/CombatArea.h"
 #include "types/CombatAreaStandard.h"
+#include "types/CombatGroup.h"
 #include "placeholder_slots.h"
 extern "C" bool CombatGroup_IsTarget_18c50(char* self, void* key);  // 140818c50
 extern "C" void CombatPathRequest_CombatPathingRequestAdapter_SaveGame(void* self, BGSSaveGameBuffer*);  // 1408ddef0
@@ -160,14 +161,7 @@ struct Opaque_140560f60_a3;
 struct Opaque_140560f60_a4;
 extern "C" void sub_140856190(char* a1, TESObjectREFR* a2, ...);
 extern "C" void CombatState_TargetChanged(void*);  // 1408564d0
-namespace {
-// Struct_140561310_p: the part of an object this function uses; src: SHAPE (a view, used as CombatGroup by the code it comes from or goes to, field names from there)
-struct Struct_140561310_p {
-    unsigned char _pad_0[0xD8];
-    unsigned int searchCount;  // D8
-};
-static_assert(sizeof(Struct_140561310_p) == 0xDC, "Struct_140561310_p layout");
-}
+// CombatGroup in sub_140561310: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 extern "C" bool Character_IsMeleeAttackState(void* a);  // 1406cb9d0
 extern "C" bool Actor_IsAttackState6(void* a);  // 1406cba10
 // 1406cba10
@@ -228,13 +222,7 @@ __forceinline HandleOrPtr GetRef2(char* a1) {
 }
 
 }
-namespace {
-// Struct_CombatController_combatGroup: the fields this code uses; src: SHAPE (1 accesses, used as CombatGroup by the code it comes from or goes to, field names from there)
-struct Struct_CombatController_combatGroup {
-    unsigned char _pad_0[0xD8];
-    unsigned int searchCount;  // D8
-};
-}
+// CombatGroup: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_CombatController_inventory: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_CombatController_inventory {
@@ -514,7 +502,7 @@ Struct_140560f80* CombatController::TargetChanged() {
 // sub_140561310: returns true if *a1 is non-null and *(unsigned*)(*a1 + 0xD8) > 0
 bool CombatController::IsSearching() {
     SKD_FN(140561310);
-    Struct_140561310_p* p = (Struct_140561310_p*)this->combatGroup;
+    CombatGroup* p = (CombatGroup*)this->combatGroup;
     if (p)
         return p->searchCount > 0;
     return false;
@@ -648,7 +636,7 @@ void CombatController::SetCombatTarget(Actor* newRef /* src: GUESS (medium) */) 
             CombatGroup_IncrementAttackerCount((char*)(this->combatGroup), newRef);
         } else {
             if (((bool (*)(char*, void*))(*(Actor_vtbl**)curOther)->IsDead)((char*)curOther, nullptr) &&
-                ((Struct_CombatController_combatGroup*)this->combatGroup)->searchCount <= 0) {
+                ((CombatGroup*)this->combatGroup)->searchCount <= 0) {
                 CombatDialogueManager_StartDialogue_16f90(pCombatDialogueManager, this, 5, 0x3D, 0);
 
                 unsigned int targetOut;  // src: GUESS (low) out-param for curOther handle

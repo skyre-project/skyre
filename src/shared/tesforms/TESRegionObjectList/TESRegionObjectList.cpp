@@ -65,14 +65,6 @@ struct Struct_140258810_slot {
 static_assert(sizeof(Struct_140258810_slot) == 0x10, "Struct_140258810_slot layout");
 }
 namespace {
-// Struct_140258c00_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140258c00_list {
-    unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140258c00_list) == 0x10, "Struct_140258c00_list layout");
-}
-namespace {
 // Struct_140258c00_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140258c00_unk00 {
     unsigned char _pad_0[0x10];
@@ -84,7 +76,7 @@ namespace {
 // Struct_140258c00_unk00_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140258c00_unk00_2 {
     unsigned char _pad_0[0x40];
-    Struct_140258c00_list* unk40;  // 40
+    TESRegionObjectList* unk40;  // 40
 };
 static_assert(sizeof(Struct_140258c00_unk00_2) == 0x48, "Struct_140258c00_unk00_2 layout");
 }
@@ -96,7 +88,7 @@ struct Struct_140258c00_cursor {
 };
 static_assert(sizeof(Struct_140258c00_cursor) == 0x10, "Struct_140258c00_cursor layout");
 }
-extern "C" char TESRegionObjectList_IsInListTOL(Struct_140258c00_list* list /* src: GUESS (medium) */, TESRegionGrassObject* target /* src: GUESS (medium) */, unsigned char skipFilter /* src: GUESS (low) */, unsigned char useFilter /* src: GUESS (low) */);
+extern "C" char TESRegionObjectList_IsInListTOL(TESRegionObjectList* list /* src: GUESS (medium) */, TESRegionGrassObject* target /* src: GUESS (medium) */, unsigned char skipFilter /* src: GUESS (low) */, unsigned char useFilter /* src: GUESS (low) */);
 extern "C" void* RTDynamicCast_a97da(void* obj, long edx, void* from, void* to, int flag);  // 1415a97da
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420e2358[];
@@ -342,10 +334,10 @@ char TESRegionObjectList::Add(void* item /* src: GUESS (medium) */) {
 // sub_140258c00: recursive search of a node list rooted at a1+8 for value a2, descending via node+0x40 under a3/a4 filters.
 char TESRegionObjectList::IsInListTOL(TESRegionGrassObject* target /* src: GUESS (low) */, unsigned char skipFilter /* src: GUESS (low) */, unsigned char useFilter /* src: GUESS (low) */) {
     SKD_FN(140258c00);
-    Struct_140258c00_list* list /* src: GUESS (low) */ = (Struct_140258c00_list*)this;
+    TESRegionObjectList* list /* src: GUESS (low) */ = this;
     if (!target)
         return 0;
-    Struct_140258c00_cursor* slot = (Struct_140258c00_cursor*)&list->unk08;  // src: GUESS (medium) list head at +8
+    Struct_140258c00_cursor* slot = (Struct_140258c00_cursor*)&list->item;  // src: GUESS (medium) list head at +8
     if (slot) {
         do {
             if (slot->unk00 == target)
@@ -355,7 +347,7 @@ char TESRegionObjectList::IsInListTOL(TESRegionGrassObject* target /* src: GUESS
     }
     if (!skipFilter && !useFilter)
         return 0;
-    Struct_140258c00_cursor* cursor = (Struct_140258c00_cursor*)&list->unk08;  // src: GUESS (medium) second walk from list head
+    Struct_140258c00_cursor* cursor = (Struct_140258c00_cursor*)&list->item;  // src: GUESS (medium) second walk from list head
     if (!list)
         cursor = nullptr;
     if (!cursor)

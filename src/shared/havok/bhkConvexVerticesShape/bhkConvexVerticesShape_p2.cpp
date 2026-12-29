@@ -5,6 +5,7 @@
 #include "types/hkReferencedObject.h"
 #include "types/bhkRefObject.h"
 #include "types/bhkConvexVerticesShape.h"
+#include "types/hkpConvexVerticesShape.h"
 #include <windows.h>
 #include <intrin.h>
 #include "global_names.h"  // global names
@@ -21,15 +22,7 @@ struct Struct_1410af440_shapeInfo {
 static_assert(sizeof(Struct_1410af440_shapeInfo) == 0x18, "Struct_1410af440_shapeInfo layout");
 }
 
-namespace {
-// Struct_1410af440_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1410af440_block {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-    unsigned char _pad_A[0x6];
-};
-static_assert(sizeof(Struct_1410af440_block) == 0x10, "Struct_1410af440_block layout");
-}
+// hkpConvexVerticesShape in sub_1410af440: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 struct RefObj;
 extern "C" long long hkpConvexVerticesShape_ctor_3a870(void* p /* src: GUESS (low) */, void* info /* src: GUESS (low) */, void* ext /* src: GUESS (low) */, float scale /* src: GUESS (low) */);  // 140c3a870
 extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj /* src: GUESS (low) */);  // 140aa2770
@@ -80,8 +73,8 @@ bhkConvexVerticesShape* bhkConvexVerticesShape::Construct_1410af440(char* shapeI
         info.b = 0x10;
         info.p = ((Struct_1410af440_shapeInfo*)shapeInfo)->unk08;
         void* allocator = *(void**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium) memory manager
-        Struct_1410af440_block* block = (Struct_1410af440_block*)(*(void* (**)(void*, unsigned))(*(char**)allocator + 8))(allocator, 0x90);  // src: GUESS (medium) allocated 0x90-byte block
-        block->unk08 = 0x90;
+        hkpConvexVerticesShape* block = (hkpConvexVerticesShape*)(*(void* (**)(void*, unsigned))(*(char**)allocator + 8))(allocator, 0x90);  // src: GUESS (medium) allocated 0x90-byte block
+        block->memSizeAndFlags = 0x90;
         hkReferencedObject* shape = (hkReferencedObject*)hkpConvexVerticesShape_ctor_3a870(block, &info, shapeInfo + 0x18, ((Struct_1410af440_shapeInfo*)shapeInfo)->unk04);  // src: GUESS (medium) new shape object
         this->SetReferencedObject(shape);
         hkReferencedObject_RemoveReference(shape);

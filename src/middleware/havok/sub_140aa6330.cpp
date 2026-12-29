@@ -6,16 +6,10 @@
 #include "types/hkBufferedStreamWriter.h"
 #include <windows.h>
 #include "types/hkMemoryAllocator.h"
+#include "types/hkStdioStreamWriter.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140aa6330_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140aa6330_v4 {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140aa6330_v4) == 0xA, "Struct_140aa6330_v4 layout");
-}
+// hkStdioStreamWriter in sub_140aa6330: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* (*DAT_1420bcee8)(void*, void*);
@@ -43,8 +37,8 @@ extern "C" hkStreamWriter* /* src: LE_MAP */ sub_140aa6330(hkNativeFileSystem* a
 
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
-    Struct_140aa6330_v4* v4 = (Struct_140aa6330_v4*)mm->blockAlloc(0x20);
-    v4->unk08 = 0x20;
+    hkStdioStreamWriter* v4 = (hkStdioStreamWriter*)mm->blockAlloc(0x20);
+    v4->memSizeAndFlags = 0x20;
 
     void* v5 = hkNativeFileSystem_s_havokToPlatformConvert(a2, &b);
     void* v6 = hkStdioStreamWriter_ctor(v4, v5);

@@ -1,17 +1,10 @@
+#include "bnet_request.h"
 // name: bnet::Account::DeviceAuthRequest::StoreErrorMessage  // src: GUESS (confidence: medium) (unescape a JSON string field into a fixed 512-byte buffer, then publish it)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1413b8d30: unescape a JSON string field into a fixed 512-byte buffer, then publish it (and the two ints from
 // the source record) into the record at a1+0x23028 and dispatch through the owner's vtable (+0x28 / +0x30).
 
-namespace {
-// Struct_1413b8d30_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
-struct Struct_1413b8d30_a2 {
-    unsigned char _pad_0[0xC];
-    int status;                          // 0C
-    int code;                          // 10
-};
-static_assert(sizeof(Struct_1413b8d30_a2) == 0x14, "Struct_1413b8d30_a2 layout");
-}
+// HttpResponse in sub_1413b8d30: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1413b8d30_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -48,7 +41,7 @@ struct Rec {
 };
 }
 
-extern "C" long long sub_1413b8d30(char** a1, Struct_1413b8d30_a2* object /* src: GUESS (low) */) {
+extern "C" long long sub_1413b8d30(char** a1, HttpResponse* object /* src: GUESS (low) */) {
     char tmp[24];
     char outc[8];
     Rec A;

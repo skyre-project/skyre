@@ -87,8 +87,6 @@ struct Struct_1408aa950_subctx {
 static_assert(sizeof(Struct_1408aa950_subctx) == 0x1B0, "Struct_1408aa950_subctx layout");
 }
 namespace {
-}
-namespace {
 // Struct_1408aa950_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408aa950_ctx {
     unsigned char _pad_0[0x28];
@@ -251,8 +249,6 @@ struct Struct_1408aae50_settings {
 static_assert(sizeof(Struct_1408aae50_settings) == 0x1A8, "Struct_1408aae50_settings layout");
 }
 namespace {
-}
-namespace {
 // Struct_1408aae50_refCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408aae50_refCtx {
     unsigned char _pad_0[0x10];
@@ -308,29 +304,10 @@ __forceinline void ReleaseObj(char* p) {
 
 }
 struct BGSSaveGameBuffer;
-namespace {
-// Struct_1408ab1d0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorGroundAttack by the code it comes from or goes to, field names from there)
-struct Struct_1408ab1d0_self {
-    void* path;                        // 00
-    void* disableActionController;                        // 08
-    unsigned char waitTimer[0x8];       // 10  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatBehaviorGroundAttack::WaitTimer)
-};
-static_assert(sizeof(Struct_1408ab1d0_self) == 0x18, "Struct_1408ab1d0_self layout");
-}
 struct VObj;
 extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140736e90
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 struct BGSLoadGameBuffer;
-namespace {
-// Struct_1408ab220_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of CombatBehaviorGroundAttack at the same offsets
-struct Struct_1408ab220_self {
-    void* path;                        // 00
-    void* disableActionController;                        // 08
-    float unk10;                        // 10
-};
-static_assert(sizeof(Struct_1408ab220_self) == 0x18, "Struct_1408ab220_self layout");
-}
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
@@ -640,7 +617,7 @@ void CombatBehaviorGroundAttack::Update() {
 // sub_1408ab1d0: calls sub_140854fa0 on two object pointers from a1, then tail-calls sub_140736e90 on a1+0x10.
 void CombatBehaviorGroundAttack::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408ab1d0);
-    Struct_1408ab1d0_self* self /* src: GUESS (medium) */ = (Struct_1408ab1d0_self*)this;
+    CombatBehaviorGroundAttack* self /* src: GUESS (medium) */ = this;
     // Visit the two object pointers stored at offsets 0 and 8 first (SaveObjectReference per the known-name list).
     CombatObject_Save(stream, self->path);
     CombatObject_Save(stream, self->disableActionController);
@@ -651,7 +628,7 @@ void CombatBehaviorGroundAttack::SaveGame(BGSSaveGameBuffer* stream /* src: GUES
 // sub_1408ab220  name: CombatBehaviorGroundAttack::LoadGame  // src: FO4_PDB (order: between 1408ab1d0 and 1408ab2d0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 140, here 155)
 void CombatBehaviorGroundAttack::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408ab220);
-    Struct_1408ab220_self* self /* src: GUESS (medium) */ = (Struct_1408ab220_self*)this;
+    CombatBehaviorGroundAttack* self /* src: GUESS (medium) */ = this;
     CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium) (result of sub_140855090)
     NiRefObject* oldRef = (NiRefObject*)self->path;  // src: GUESS (medium) (slot at +0 before overwrite)
     if (self->path != (void*)newRef) {
@@ -670,5 +647,5 @@ void CombatBehaviorGroundAttack::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
         if (oldRef2 && _InterlockedExchangeAdd((volatile long*)&oldRef2->_refCount, -1) == 1)  // release old object
             oldRef2->DeleteThis();
     }
-    AITimer_LoadGame(&self->unk10, stream);
+    AITimer_LoadGame(&self->waitTimer, stream);
 }

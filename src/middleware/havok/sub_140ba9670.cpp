@@ -1,6 +1,7 @@
 // name: hkpSaveContactPointsUtil_SaveAgentsOfEntities  // src: GUESS (confidence: medium) (goes through the agents of n bodies and adds each once to the physics system; both saveContactPoints forms belong to it)
 #include "types/hkMemoryAllocator.h"
 #include "types/hkMemoryRouter.h"
+#include "types/hkpSerializedAgentNnEntry.h"
 #include <windows.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -40,14 +41,7 @@ struct Struct_140ba9670_first_elem {
 static_assert(sizeof(Struct_140ba9670_first_elem) == 0x18, "Struct_140ba9670_first_elem layout");
 }
 
-namespace {
-// Struct_140ba9670_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140ba9670_mem {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140ba9670_mem) == 0xA, "Struct_140ba9670_mem layout");
-}
+// hkpSerializedAgentNnEntry in sub_140ba9670: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 struct RefObj;
@@ -117,8 +111,8 @@ extern "C" void sub_140ba9670(Opaque_140ba9670_a1* a1, char** a2, int a3, Opaque
                     if (idx > map.cap_mask) {
                         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                         hkMemoryAllocator* alloc = tls->heap;
-                        Struct_140ba9670_mem* mem = (Struct_140ba9670_mem*)alloc->blockAlloc(0x170);
-                        mem->unk08 = 0x170;
+                        hkpSerializedAgentNnEntry* mem = (hkpSerializedAgentNnEntry*)alloc->blockAlloc(0x170);
+                        mem->memSizeAndFlags = 0x170;
                         RefObj* obj = hkpSerializedAgentNnEntry_ctor(mem);
                         if (!hkpSaveContactPointsUtil_serializeCollisionEntry(a1, *(unsigned long long*)(base + offset), ctx_10->unkC8, obj)) {
                             hkpPhysicsSystemWithContacts_addContact(a4, (char*)obj);

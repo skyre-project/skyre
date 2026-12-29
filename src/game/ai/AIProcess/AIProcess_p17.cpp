@@ -206,14 +206,7 @@ struct Struct_1406edb80_targetRef {
 static_assert(sizeof(Struct_1406edb80_targetRef) == 0x48, "Struct_1406edb80_targetRef layout");
 }
 
-namespace {
-// Struct_1406eddf0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1406eddf0_p {
-    unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
-};
-static_assert(sizeof(Struct_1406eddf0_p) == 0x1B, "Struct_1406eddf0_p layout");
-}
+// TESObjectREFR in sub_1406eddf0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1406f5b00_params: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -2122,7 +2115,7 @@ void AIProcess::ProcessAlarm_Low(Actor* actorArg /* src: GUESS (medium) */) {
     RefPtr_1406eddf0 target;  // src: GUESS (high)
     BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&target.p);
     if (target.p) {
-        Struct_1406eddf0_chr* chr = (Struct_1406eddf0_chr*)(((Struct_1406eddf0_p*)target.p)->unk1A == 0x3e ? target.p : 0);  // src: GUESS (medium)
+        Struct_1406eddf0_chr* chr = (Struct_1406eddf0_chr*)(((TESObjectREFR*)target.p)->formType == 0x3e ? target.p : 0);  // src: GUESS (medium)
         if (chr && chr->unkF8->unk13A != 0) {
             actor->StopAlarmOnActor();
             return;
@@ -3683,10 +3676,10 @@ void AIProcess::ProcessAlarm_High(Actor* actor) {
     }
 
     unsigned speakerHandle = MenuTopicManager_pInstance->speaker;  // src: GUESS (medium)
-    Struct_1406eddf0_p* speaker = nullptr;  // rbp-0x39  // src: GUESS (medium)
+    TESObjectREFR* speaker = nullptr;  // rbp-0x39  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&speakerHandle, (char**)&speaker);
     if (speaker) {
-        Struct_140711780_sa* sa = (Struct_140711780_sa*)(speaker->unk1A == 0x3E ? (char*)speaker : nullptr);  // src: GUESS (medium)
+        Struct_140711780_sa* sa = (Struct_140711780_sa*)(speaker->formType == 0x3E ? (char*)speaker : nullptr);  // src: GUESS (medium)
         if ((*(unsigned char*)&MenuTopicManager_pInstance->menuOpen) && sa && ((sa->unkE8 >> 0x1E) & 1)) {
             if (char* hi = (char*)this->high)  // src: GUESS (medium)
                 HighProcessData_SetHeadtrackTarget(hi, 0, g_pPlayer);
@@ -3720,8 +3713,8 @@ void AIProcess::ProcessAlarm_High(Actor* actor) {
                 BSPointerHandleManagerInterface_GetSmartPointer_676c0(&alarmSourceHandle, &other);
                 const unsigned kind = e->unk04;  // src: GUESS (medium)
                 if (kind <= 1 && other == g_pPlayer) {
-                    Struct_1406eddf0_p* loc = (Struct_1406eddf0_p*)(e->unk40);  // src: GUESS (medium)
-                    TESFaction* locForm = (TESFaction*)((loc && loc->unk1A == 0xB) ? (char*)loc : nullptr);  // src: GUESS (medium)
+                    TESObjectREFR* loc = (TESObjectREFR*)(e->unk40);  // src: GUESS (medium)
+                    TESFaction* locForm = (TESFaction*)((loc && loc->formType == 0xB) ? (char*)loc : nullptr);  // src: GUESS (medium)
                     if (kind == 1) {
                         playerNear = true;
                     } else {
@@ -4237,11 +4230,11 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
     if (AIProcess_GetCurrentActionComplete((char*)this)) {
         if (this->itemBeingUsed)
             return;
-        Struct_1406eddf0_p* f = (Struct_1406eddf0_p*)PackageTargetForm((char*)pkg);
+        TESObjectREFR* f = (TESObjectREFR*)PackageTargetForm((char*)pkg);
         if (!f)
             return;
-        f = (Struct_1406eddf0_p*)ResolveTarget((char*)f);
-        if (((unsigned char)(f->unk1A - 0x1E) & 0xEF) == 0)
+        f = (TESObjectREFR*)ResolveTarget((char*)f);
+        if (((unsigned char)(f->formType - 0x1E) & 0xEF) == 0)
             this->itemBeingUsed = f;
         return;
     }
@@ -4289,10 +4282,10 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
                 ((void (*)(void* p))BSTArrayBase_dtor_e0ca0)(ctx.obj40);
             }
             if (!this->objects.next && !this->objects.item) {
-                Struct_1406eddf0_p* f = (Struct_1406eddf0_p*)PackageTargetForm((char*)pkg);
+                TESObjectREFR* f = (TESObjectREFR*)PackageTargetForm((char*)pkg);
                 if (f) {
-                    f = (Struct_1406eddf0_p*)ResolveTarget((char*)f);
-                    if (((unsigned char)(f->unk1A - 0x1E) & 0xEF) == 0) {
+                    f = (TESObjectREFR*)ResolveTarget((char*)f);
+                    if (((unsigned char)(f->formType - 0x1E) & 0xEF) == 0) {
                         this->itemBeingUsed = f;
                         goto done;
                     }
@@ -4305,10 +4298,10 @@ void AIProcess::ProcessEat_High(Actor* actor /* src: GUESS (high) (a2, actor the
             *(char**)&this->acquireObject = (char*)slot;
             slot->unk10 = 1;
             HighProcessData_RemoveNodeByKey(&this->objects, (s64*)&this->acquireObject, nullptr, nullptr);
-            Struct_1406eddf0_p* ref = nullptr;
+            TESObjectREFR* ref = nullptr;
             BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)this->acquireObject, (Struct_14017be10*)&ref);
             if (ref && ((Struct_1407135d0_acquireObject*)this->acquireObject)->type == 3) {
-                char* asRef = (ref->unk1A == 0x3E) ? (char*)ref : nullptr;
+                char* asRef = (ref->formType == 0x3E) ? (char*)ref : nullptr;
                 if (asRef) {
                     unsigned h = *(unsigned*)this->acquireObject;
                     this->SetTarget(actor, &h);
@@ -4746,13 +4739,13 @@ void AIProcess::ProcessAcquire_High(TESObjectREFR* actor) {
         if (t == 5) {
             WaitAndMove((char*)this, (char*)actor);
         } else if (t == 6) {
-            Struct_1406eddf0_p* tgt = nullptr;
+            TESObjectREFR* tgt = nullptr;
             BSPointerHandleManagerInterface_GetSmartPointer(&this->target, (Struct_14017be10*)&tgt);
             if (tgt) {
                 if (((IsDeadFn)(*(void***)tgt)[0x4c8 / 8])((char*)tgt, false)) {
                     this->ProcessActivate_High((Actor*)actor, false);
                 } else {
-                    Actor* ta = (Actor*)(tgt->unk1A == 0x3e ? (char*)tgt : nullptr);
+                    Actor* ta = (Actor*)(tgt->formType == 0x3e ? (char*)tgt : nullptr);
                     AIProcess_EnterCombat(this, (Actor*)actor, ta, 0);
                 }
             }

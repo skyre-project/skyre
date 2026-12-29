@@ -101,18 +101,6 @@ extern "C" void hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDur
 extern "C" void hkbBehaviorGraph_setActiveGeneratorLocalTime(char* a, char* b, float c);  // 140acdfe0
 extern "C" long long hkbTransitionEffect_getSelfTransitionMode(void* a, long long b, long long c);  // 140b00220
 // sub_140b1cff0: checks whether timer at +0x78 > 0, (+0x7c - +0x78) <= 0, and state byte at +0x88 == 3.
-namespace {
-// Struct_140b1cff0_self: a record only this function uses, as far as it is known; src: SHAPE (used as hkbGeneratorTransitionEffect by the code it comes from or goes to, field names from there)
-struct Struct_140b1cff0_self {
-    unsigned char _pad_0[0x78];
-    float timeInTransition;                        // 78
-    float duration;                        // 7C
-    unsigned char _pad_80[0x8];
-    unsigned char toGeneratorState;  // 88
-    unsigned char _pad_89[0x7];
-};
-static_assert(sizeof(Struct_140b1cff0_self) == 0x90, "Struct_140b1cff0_self layout");
-}
 
 // sub_140b1cae0  name: hkbGeneratorTransitionEffect::getChildren  // src: LE_MAP (?getChildren@hkbGeneratorTransitionEffect@@UAEXHAAUChildrenInfo@hkbNode@@@Z, matched by vtable slot 0x9 of hkbGeneratorTransitionEffect)
 // sub_140b1cae0: populates an output array of 16-byte entries from object state at a1
@@ -303,7 +291,7 @@ long long hkbGeneratorTransitionEffect::updateInternal(long long a2) {
 // sub_140b1cff0: checks whether timer at +0x78 > 0, (+0x7c - +0x78) <= 0, and state byte at +0x88 == 3.
 bool hkbGeneratorTransitionEffect::isDone_140b1cff0() {
     SKD_FN(140b1cff0);
-    const Struct_140b1cff0_self* self = (const Struct_140b1cff0_self*)this;
+    const hkbGeneratorTransitionEffect* self = (const hkbGeneratorTransitionEffect*)this;
     float v1 = self->timeInTransition;
     if (v1 > 0.0f && (*(const float*)((const char*)self + 0x7C) - v1) <= 0.0f && (const unsigned char)self->toGeneratorState == 3) {
         return true;

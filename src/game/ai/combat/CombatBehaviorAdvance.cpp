@@ -18,6 +18,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatProjectileAimController.h"
 #include "types/BGSSaveGameBuffer.h"
+#include "types/CombatBehaviorContextCloseMovement.h"
 
 namespace {
 // Struct_140882fb0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -37,13 +38,7 @@ struct Struct_140882fb0_tlsCtx {
     Struct_140882fb0_p158* unk158;      // 158
 };
 }
-namespace {
-// Struct_140882fb0_target: the part of an object this function uses; src: SHAPE (a view, passed to methods of CombatBehaviorContextCloseMovement, field names from there)
-struct Struct_140882fb0_target {
-    unsigned char _pad_0[0x8];
-    void* targetLocation;  // 08
-};
-}
+// CombatBehaviorContextCloseMovement in sub_140882fb0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_140882fb0_pathData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140882fb0_pathData {
@@ -191,7 +186,7 @@ void CombatBehaviorAdvance::Update() {
             RefObj* newRef = guard.p;  // src: GUESS (medium) refcounted handle to store in TLS slot
             Struct_140882fb0_tlsCtx* tlsCtx = (Struct_140882fb0_tlsCtx*)core5_tls6a0;  // src: GUESS (medium) TLS context
             SlicePtr slice = *(SlicePtr*)tlsCtx->unk128;  // src: GUESS (medium) scatter slice
-            Struct_140882fb0_target* target = (Struct_140882fb0_target*)(slice.base ? (*slice.base + slice.offset) : nullptr);  // src: GUESS (medium) slot address
+            CombatBehaviorContextCloseMovement* target = (CombatBehaviorContextCloseMovement*)(slice.base ? (*slice.base + slice.offset) : nullptr);  // src: GUESS (medium) slot address
             CombatTargetLocation* oldRef = (CombatTargetLocation*)target->targetLocation;  // src: GUESS (medium) previous handle in slot [retyped vcall CombatTargetLocation: GUESS (confidence: medium), read off the code]
             if (oldRef != (CombatTargetLocation*)newRef) {
                 if (newRef) {

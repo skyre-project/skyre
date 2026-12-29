@@ -16,6 +16,7 @@
 #include "types/GASFnCall.h"
 #include <string.h>
 #include "types/GMemoryHeap.h"
+#include "types/GFxCharacter.h"
 #include "global_names.h"  // global names
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
@@ -52,14 +53,7 @@ struct Struct_140dc4680_unkF0 {
 static_assert(sizeof(Struct_140dc4680_unkF0) == 0x528, "Struct_140dc4680_unkF0 layout");
 }
 
-namespace {
-// Struct_140dc4680_e: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxCharacter, field names from there)
-struct Struct_140dc4680_e {
-    unsigned char _pad_0[0x8];
-    int RefCount;  // 08
-};
-static_assert(sizeof(Struct_140dc4680_e) == 0xC, "Struct_140dc4680_e layout");
-}
+// GFxCharacter in sub_140dc4680: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140dc4680_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -348,10 +342,10 @@ extern "C" void sub_140dc4680(GASFnCall* fn) {
             const float none = kFloat_1p175494em38;
             float cur = none;
             do {
-                Struct_140dc4680_e* e = (Struct_140dc4680_e*)to.data[i];
+                GFxCharacter* e = (GFxCharacter*)to.data[i];
                 if (e) {
                     e->RefCount = e->RefCount + 1;
-                    e = (Struct_140dc4680_e*)to.data[i];
+                    e = (GFxCharacter*)to.data[i];
                 }
                 if ((st.f28 != 0 || (*(bool (**)(char*))(*(char**)e + 0x1a8))((char*)e))
                     // vfunc +0x188 (sub_140d35f30 / sub_140d94c60) takes the controller index as a 32-bit value

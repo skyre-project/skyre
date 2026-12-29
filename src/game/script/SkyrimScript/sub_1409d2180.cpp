@@ -5,6 +5,7 @@
 #include "types/ScriptBoundObjectRef.h"
 #include "types/TESForm.h"
 #include "types/MemoryManager.h"
+#include "types/BSScript__ObjectTypeInfo.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct BSScript__Object;
@@ -28,14 +29,7 @@ struct Struct_1409d2180_vm {
 static_assert(sizeof(Struct_1409d2180_vm) == 0x8, "Struct_1409d2180_vm layout");
 }
 
-namespace {
-// Struct_1409d2180_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_1409d2180_resolved {
-    unsigned char _pad_0[0x8];
-    long long unk08;  // 08
-};
-static_assert(sizeof(Struct_1409d2180_resolved) == 0x10, "Struct_1409d2180_resolved layout");
-}
+// BSScript::ObjectTypeInfo in sub_1409d2180: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -62,9 +56,9 @@ extern "C" long long* sub_1409d2180(long long* ret /* src: GUESS (medium) */,
         ret[1] = 0;
         if (!binding)
             return ret;  // src: GUESS (low)
-        Struct_1409d2180_resolved* tempRef = 0;  // src: GUESS (low)
+        BSScript__ObjectTypeInfo* tempRef = 0;  // src: GUESS (low)
         char found = (char)VF(vm, 0x50)((long long)vm, 0, &tempRef);  // src: GUESS (medium)
-        Struct_1409d2180_resolved* tempRefOwned = tempRef;  // src: GUESS (low)
+        BSScript__ObjectTypeInfo* tempRefOwned = tempRef;  // src: GUESS (low)
         Struct_1409d2180_resolved_2* resolved;  // src: GUESS (medium)
         if (found) {
             if (tempRef)

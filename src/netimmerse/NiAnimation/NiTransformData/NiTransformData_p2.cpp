@@ -132,24 +132,7 @@ struct Obj {
 }
 // Opaque_140f70e90_buf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f70e90_buf;
-namespace {
-// Struct_140f70e90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of NiTransformData at the same offsets
-struct Struct_140f70e90_self {
-    unsigned char _pad_0[0x12];
-    unsigned short numPosKeys;  // 12
-    unsigned char _pad_14[0x8];
-    int posType;  // 1C
-    unsigned char _pad_20[0x5];
-    unsigned char posSize;  // 25
-    unsigned char _pad_26[0xA];
-    void* posKeys;  // 30
-};
-static_assert(sizeof(Struct_140f70e90_self) == 0x38, "Struct_140f70e90_self layout");
-}
 struct Opaque_140f70f70_ptr;
-namespace {
-}
 
 // sub_140f70c60  name: NiTransformData::~NiTransformData  // src: EXE (RTTI NiTransformData; destructor stores vtbl_141a560e8)
 // NiTransformData::~NiTransformData body (sub_140f70c60): releases members, resets vptr, decrements global refcount.
@@ -399,7 +382,7 @@ void* NiTransformData::Create() {
 // sub_140f70e90: sets buffer pointer, size, type, and looked-up byte field on an object
 void NiTransformData::SetPosAnim(void* buf__p, uint32_t len, int32_t idx) {
     SKD_FN(140f70e90);
-    Struct_140f70e90_self* self = (Struct_140f70e90_self*)this;
+    NiTransformData* self = this;
     Opaque_140f70e90_buf* buf = (Opaque_140f70e90_buf*)buf__p;
     if (buf && len) {
         self->posKeys = buf;

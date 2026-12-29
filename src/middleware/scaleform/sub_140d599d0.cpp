@@ -1,20 +1,9 @@
 // name: GFxASCharacter::ModifyOptimizedPlayList  // src: GUESS (confidence: medium) (puts the character into the list of those to advance or takes it out, by what it needs now)
 // sub_140d599d0: flag-gated dispatch to sub_140d62d50 / sub_140d310b0 / sub_140d36b00
 #include <stdint.h>
+#include "types/GFxSprite.h"
 
-namespace {
-// Struct_140d599d0_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxSprite, field names from there)
-struct Struct_140d599d0_a1 {
-    unsigned char _pad_0[0xE8];
-    unsigned int unkE8;  // E8
-    unsigned char _pad_EC[0x2C];
-    char* pRoot;  // 118
-    unsigned char _pad_120[0x28];
-    unsigned int PlayStatePriv;  // 148
-    unsigned char _pad_14C[0x4];
-};
-static_assert(sizeof(Struct_140d599d0_a1) == 0x150, "Struct_140d599d0_a1 layout");
-}
+// GFxSprite in sub_140d599d0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140d599d0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -37,7 +26,7 @@ struct Ctx {
 };
 }
 
-extern "C" __declspec(safebuffers) char sub_140d599d0(Struct_140d599d0_a1* a1, void* a2) {
+extern "C" __declspec(safebuffers) char sub_140d599d0(GFxSprite* a1, void* a2) {
     unsigned e = a1->unkE8;
     unsigned char v5 = (e >> 19) & 1;
     unsigned char v6 = 0;

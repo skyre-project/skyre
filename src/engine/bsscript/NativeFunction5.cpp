@@ -7,6 +7,7 @@
 #include "types/NativeFunction5.h"
 #include <stdint.h>
 #include "types/SkyrimScript__HandlePolicy.h"
+#include "types/BSScript__Variable.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -18,14 +19,7 @@ struct Struct_140a2dba0_frame {
 static_assert(sizeof(Struct_140a2dba0_frame) == 0x3C, "Struct_140a2dba0_frame layout");
 }
 
-namespace {
-// Struct_140a2dba0_var1: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140a2dba0_var1 {
-    unsigned char _pad_0[0x8];
-    float unk08;  // 08
-};
-static_assert(sizeof(Struct_140a2dba0_var1) == 0xC, "Struct_140a2dba0_var1 layout");
-}
+// BSScript::Variable in sub_140a2dba0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 // Opaque_140a2dba0_arg0: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a2dba0_arg0;
@@ -369,9 +363,9 @@ bool NativeFunction5::MarshallAndDispatch_StaticFunctionTag(void* ctx /* src: GU
     float firstFloat;  // src: GUESS (medium)
     float fourthFloat = 0.0f;  // src: GUESS (medium)
     if (count > 1) {
-        Struct_140a2dba0_var1* var1 = (Struct_140a2dba0_var1*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)1, baseOffset);  // src: GUESS (medium)
+        BSScript__Variable* var1 = (BSScript__Variable*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)1, baseOffset);  // src: GUESS (medium)
         if (GetVarType_140a2dba0((unsigned*)var1) == 4)
-            firstFloat = var1->unk08;
+            firstFloat = var1->value;
         else
             firstFloat = 0.0f;
         count = ((Struct_140a2dba0_frame*)frame)->unk38;
@@ -381,9 +375,9 @@ bool NativeFunction5::MarshallAndDispatch_StaticFunctionTag(void* ctx /* src: GU
 
     float secondFloat;  // src: GUESS (medium)
     if (count > 2) {
-        Struct_140a2dba0_var1* var2 = (Struct_140a2dba0_var1*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)2, baseOffset);  // src: GUESS (medium)
+        BSScript__Variable* var2 = (BSScript__Variable*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)2, baseOffset);  // src: GUESS (medium)
         if (GetVarType_140a2dba0((unsigned*)var2) == 4)
-            secondFloat = var2->unk08;
+            secondFloat = var2->value;
         else
             secondFloat = 0.0f;
         count = ((Struct_140a2dba0_frame*)frame)->unk38;
@@ -393,9 +387,9 @@ bool NativeFunction5::MarshallAndDispatch_StaticFunctionTag(void* ctx /* src: GU
 
     float thirdFloat;  // src: GUESS (medium)
     if (count > 3) {
-        Struct_140a2dba0_var1* var3 = (Struct_140a2dba0_var1*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)3, baseOffset);  // src: GUESS (medium)
+        BSScript__Variable* var3 = (BSScript__Variable*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)3, baseOffset);  // src: GUESS (medium)
         if (GetVarType_140a2dba0((unsigned*)var3) == 4)
-            thirdFloat = var3->unk08;
+            thirdFloat = var3->value;
         else
             thirdFloat = 0.0f;
         count = ((Struct_140a2dba0_frame*)frame)->unk38;
@@ -404,9 +398,9 @@ bool NativeFunction5::MarshallAndDispatch_StaticFunctionTag(void* ctx /* src: GU
     }
 
     if (count > 4) {
-        Struct_140a2dba0_var1* var4 = (Struct_140a2dba0_var1*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)4, baseOffset);  // src: GUESS (medium)
+        BSScript__Variable* var4 = (BSScript__Variable*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)4, baseOffset);  // src: GUESS (medium)
         if (GetVarType_140a2dba0((unsigned*)var4) == 4)
-            fourthFloat = var4->unk08;
+            fourthFloat = var4->value;
     }
 
     typedef void* (*CallbackFn)(void*, unsigned, void*, void*, float, float, float, float);
@@ -457,9 +451,9 @@ bool NativeFunction5::MarshallAndDispatch(void* unusedArg /* src: GUESS (low) */
     float firstFloat;  // src: GUESS (low)
     float fourthFloat = 0.0f;  // src: GUESS (low)
     if (count > 1) {
-        Struct_140a2dba0_var1* argVar = (Struct_140a2dba0_var1*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)1, baseOffset);  // src: GUESS (medium)
+        BSScript__Variable* argVar = (BSScript__Variable*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)1, baseOffset);  // src: GUESS (medium)
         if (GetVarType_140a2ded0((unsigned*)argVar) == 4)
-            firstFloat = argVar->unk08;
+            firstFloat = argVar->value;
         else
             firstFloat = 0.0f;
         count = ((Struct_140a2dba0_frame*)frame)->unk38;
@@ -469,9 +463,9 @@ bool NativeFunction5::MarshallAndDispatch(void* unusedArg /* src: GUESS (low) */
 
     float secondFloat;  // src: GUESS (low)
     if (count > 2) {
-        Struct_140a2dba0_var1* argVar = (Struct_140a2dba0_var1*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)2, baseOffset);  // src: GUESS (medium)
+        BSScript__Variable* argVar = (BSScript__Variable*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)2, baseOffset);  // src: GUESS (medium)
         if (GetVarType_140a2ded0((unsigned*)argVar) == 4)
-            secondFloat = argVar->unk08;
+            secondFloat = argVar->value;
         else
             secondFloat = 0.0f;
         count = ((Struct_140a2dba0_frame*)frame)->unk38;
@@ -481,9 +475,9 @@ bool NativeFunction5::MarshallAndDispatch(void* unusedArg /* src: GUESS (low) */
 
     float thirdFloat;  // src: GUESS (low)
     if (count > 3) {
-        Struct_140a2dba0_var1* argVar = (Struct_140a2dba0_var1*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)3, baseOffset);  // src: GUESS (medium)
+        BSScript__Variable* argVar = (BSScript__Variable*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)3, baseOffset);  // src: GUESS (medium)
         if (GetVarType_140a2ded0((unsigned*)argVar) == 4)
-            thirdFloat = argVar->unk08;
+            thirdFloat = argVar->value;
         else
             thirdFloat = 0.0f;
         count = ((Struct_140a2dba0_frame*)frame)->unk38;
@@ -492,9 +486,9 @@ bool NativeFunction5::MarshallAndDispatch(void* unusedArg /* src: GUESS (low) */
     }
 
     if (count > 4) {
-        Struct_140a2dba0_var1* argVar = (Struct_140a2dba0_var1*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)4, baseOffset);  // src: GUESS (medium)
+        BSScript__Variable* argVar = (BSScript__Variable*)((BSScript__Stack*)*frame)->GetStackFrameVariable(frame, (void*)4, baseOffset);  // src: GUESS (medium)
         if (GetVarType_140a2ded0((unsigned*)argVar) == 4)
-            fourthFloat = argVar->unk08;
+            fourthFloat = argVar->value;
     }
 
     typedef void* (*CallbackFn)(void*, unsigned, void*, void*, float, float, float, float);

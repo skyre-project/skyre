@@ -5,6 +5,7 @@
 #include "types/Struct_140cf4d20.h"
 #include "types/Struct_140d12200.h"
 #include "types/GASEnvironment.h"
+#include "types/GASArrayObject.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct GMemoryHeap;
@@ -39,17 +40,7 @@ struct Struct_140d69610_emptyStr {
 static_assert(sizeof(Struct_140d69610_emptyStr) == 0x14, "Struct_140d69610_emptyStr layout");
 }
 
-namespace {
-// Struct_140d69610_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d69610_arr {
-    unsigned char _pad_0[0x68];
-    long long unk68;  // 68
-    unsigned char _pad_70[0x20];
-    int unk90;  // 90
-    unsigned char _pad_94[0x4];
-};
-static_assert(sizeof(Struct_140d69610_arr) == 0x98, "Struct_140d69610_arr layout");
-}
+// GASArrayObject in sub_140d69610: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140d69610_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -96,11 +87,11 @@ extern "C" void sub_140d69610(GASFnCall* call /* src: GUESS (medium) */) {
     }
 
     char* pThis = (char*)call->ThisPtr;
-    Struct_140d69610_arr* arr = (Struct_140d69610_arr*)(pThis ? (pThis - 0x20) : nullptr);
+    GASArrayObject* arr = (GASArrayObject*)(pThis ? (pThis - 0x20) : nullptr);
 
     int depth = ++arr->unk90;
     if (depth >= 255) {
-        __int64 logPtr = arr->unk68;
+        __int64 logPtr = (long long)arr->unk68;
         GFxLogBase_GFxLog_LogScriptError(logPtr + 0x18, "256 levels of recursion is reached\n");
 
         Struct_140d0cd70* res = (Struct_140d0cd70*)call->Result;  // src: GUESS (confidence: low) (read off the code: res -> Struct_140d0cd70)

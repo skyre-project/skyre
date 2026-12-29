@@ -225,14 +225,7 @@ struct TagScope_1401e9d60 {
     ~TagScope_1401e9d60() { *p = old; }
 };
 }
-namespace {
-// Struct_1401e8880_subObj: the part of an object this function uses; src: SHAPE (a view, used as TESGlobal by the code it comes from or goes to, field names from there)
-struct Struct_1401e8880_subObj {
-    unsigned char _pad_0[0x34];
-    float value;  // 34
-};
-static_assert(sizeof(Struct_1401e8880_subObj) == 0x38, "Struct_1401e8880_subObj layout");
-}
+// TESGlobal in sub_1401e8880: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 #pragma optimize("t", on)
 // Opaque_1401e97f0_newArray: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401e97f0_newArray;
@@ -240,8 +233,6 @@ struct Opaque_1401e97f0_newArray;
 struct Opaque_1401e97f0_oldArray;
 // Opaque_1401e97f0_value: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401e97f0_value;
-namespace {
-}
 struct MemoryManager;
 namespace {
 struct MMGuard {
@@ -871,7 +862,7 @@ TESGlobal* TESLeveledList::ResolveEntries(TESLevCharacter* loadCtx /* src: GUESS
 // sub_1401e8880: returns truncated float from sub-object +0x34 or fallback byte at +0x10
 int TESLeveledList::GetChanceNone_1401e8880() {
     SKD_FN(1401e8880);
-    const Struct_1401e8880_subObj* subObj = (Struct_1401e8880_subObj*)this->chanceGlobal;  // src: GUESS (medium)
+    const TESGlobal* subObj = (TESGlobal*)this->chanceGlobal;  // src: GUESS (medium)
     if (subObj)
         return subObj->value;
     return (const uint8_t)this->chanceNone;

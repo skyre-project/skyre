@@ -2,6 +2,7 @@
 // sub_140b49e00: like sub_140b49a00 but writes up to a4 triangle ids into the plain buffer a3 and returns
 // how many were written (0 when a non-flat field lies entirely above/below the padded box).
 #include "types/hkpTriSampledHeightFieldBvTreeShape.h"
+#include "types/hkpTriSampledHeightFieldCollection.h"
 #include <intrin.h>
 
 namespace {
@@ -12,14 +13,7 @@ struct Struct_140b4a520_a0 {
 };
 }
 
-namespace {
-// Struct_140b49e00_shape0: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of hkpTriSampledHeightFieldCollection, field names from there)
-struct Struct_140b49e00_shape0 {
-    unsigned char _pad_0[0x50];
-    unsigned char triangleExtrusion[0x8];  // 50  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140b49e00_shape0) == 0x58, "Struct_140b49e00_shape0 layout");
-}
+// hkpTriSampledHeightFieldCollection in sub_140b49e00: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" unsigned char* hkpTriSampledHeightFieldBvTreeShape_getExtentsForQueryAabb(unsigned char* a1, __m128* a2, char* a3, unsigned int* a4, unsigned int* a5, unsigned int* a6, unsigned int* a7);  // 140b4a220
 extern "C" unsigned long long hkpTriSampledHeightFieldCollection_GetHeightfield(char* a);  // 140b4a980
@@ -32,7 +26,7 @@ inline float heightAt(char* shape, unsigned int x, unsigned int y) {
 }
 
 extern "C" unsigned long long sub_140b49e00(hkpTriSampledHeightFieldBvTreeShape* a1, __m128* a2, int* a3, int a4) {
-    Struct_140b49e00_shape0* shape0 = (Struct_140b49e00_shape0*)a1->childContainer.childShape;
+    hkpTriSampledHeightFieldCollection* shape0 = (hkpTriSampledHeightFieldCollection*)a1->childContainer.childShape;
     long long limit = a4;
     __m128 box[2];
     unsigned int xmin, xmax, ymin, ymax;

@@ -59,8 +59,6 @@ struct Struct_140882580_unk158 {
 };
 static_assert(sizeof(Struct_140882580_unk158) == 0x28, "Struct_140882580_unk158 layout");
 }
-namespace {
-}
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" bool CombatTargetLocation_CheckAngle(char* a1, float* a2, float* a3, float a4);  // 140858be0
 extern "C" float DAT_1420a2410;
@@ -91,8 +89,6 @@ struct RefGuard {
 }
 struct NiPoint3;
 struct TESObjectREFR;
-namespace {
-}
 namespace {
 // Struct_140882730_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140882730_unk158 {
@@ -141,14 +137,6 @@ struct RefPair {
 extern "C" __declspec(thread) char* unk_tls6a0;
 extern "C" float DAT_1420a1f48;
 extern "C" bool CombatInventory_CanChangeEquipment(void* a1);  // 140825400
-namespace {
-// Struct_140882990_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatBehaviorContextCloseMovement by the code it comes from or goes to, field names from there)
-struct Struct_140882990_self {
-    unsigned char _pad_0[0x8];
-    unsigned char targetLocation[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140882990_self) == 0x10, "Struct_140882990_self layout");
-}
 namespace {
 struct RefObj {
     void** vtbl;
@@ -326,7 +314,7 @@ unsigned int CombatBehaviorContextCloseMovement::CheckShouldFallbackToRanged() {
 // sub_140882990: smart-pointer assignment at this+0x8 for BSIntrusiveRefCounted-style object
 void CombatBehaviorContextCloseMovement::SetTargetLocation(void* rhs__p) {
     SKD_FN(140882990);
-    Struct_140882990_self* self = (Struct_140882990_self*)this;
+    CombatBehaviorContextCloseMovement* self = this;
     RefObj* rhs = (RefObj*)rhs__p;
     RefObj** slot = (RefObj**)&self->targetLocation;
     RefObj* old = *slot;

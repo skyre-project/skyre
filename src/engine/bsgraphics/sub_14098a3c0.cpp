@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "types/ImageSpaceManager.h"
+#include "types/BSRenderPass.h"
 #include "global_names.h"  // global names
 struct BSRenderPass;
 struct BSShader;
@@ -24,14 +25,7 @@ struct Struct_14098a3c0_ctx_2 {
 static_assert(sizeof(Struct_14098a3c0_ctx_2) == 0x20, "Struct_14098a3c0_ctx_2 layout");
 }
 
-namespace {
-// Struct_14098a3c0_ctx: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSRenderPass, field names from there)
-struct Struct_14098a3c0_ctx {
-    unsigned char _pad_0[0x18];
-    unsigned int passEnum;  // 18
-};
-static_assert(sizeof(Struct_14098a3c0_ctx) == 0x1C, "Struct_14098a3c0_ctx layout");
-}
+// BSRenderPass in sub_14098a3c0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 struct BSUtilityShader;
 
 namespace {
@@ -154,7 +148,7 @@ extern "C" float sub_14098a3c0() {
             SpinLockGuard guard((BSSpinLock*)BSGraphics_GetThreadRenderContext());  // src: GUESS (medium)  // held for the submit block
 
             BSTriShape* r8_val = (BSTriShape*)(*(void**)&ImageSpaceManager_pInstance->screenTriShape);  // src: GUESS (low)  // value passed as third arg
-            Struct_14098a3c0_ctx* ctx = (Struct_14098a3c0_ctx*)BSShader_MakeRenderPass((BSShader*)BSUtilityShader_pInstance, 0, r8_val, (flag | 0x2002) + 0x2B, 1, &item);  // src: GUESS (medium)  // render pass object
+            BSRenderPass* ctx = (BSRenderPass*)BSShader_MakeRenderPass((BSShader*)BSUtilityShader_pInstance, 0, r8_val, (flag | 0x2002) + 0x2B, 1, &item);  // src: GUESS (medium)  // render pass object
             *(uint16_t*)((Struct_14098a3c0_ctx_2*)ctx)->unk1D = 0xFF;
 
             uint32_t idx = item->unk520;  // src: GUESS (medium)  // index into table

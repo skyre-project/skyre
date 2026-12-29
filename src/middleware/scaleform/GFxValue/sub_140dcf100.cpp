@@ -1,6 +1,7 @@
 // name: GASTextSnapshotProto::GetSelected  // src: GUESS (confidence: medium) (the closest library function by code (stage gap, score 0.708))
 // sub_140dcf100: ActionScript TextSnapshot range query method
 #include <stdint.h>
+#include "types/GASFnCall.h"
 
 namespace {
 // Struct_140dcf100_rsi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -11,20 +12,7 @@ struct Struct_140dcf100_rsi {
 static_assert(sizeof(Struct_140dcf100_rsi) == 0x50, "Struct_140dcf100_rsi layout");
 }
 
-namespace {
-// Struct_140dcf100_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of GASFnCall at the same offsets
-struct Struct_140dcf100_a1 {
-    unsigned char _pad_0[0x8];
-    void* Result;                        // 08
-    void* ThisPtr;                        // 10
-    unsigned char _pad_18[0x18];
-    void* Env;                        // 30
-    int NArgs;                          // 38
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140dcf100_a1) == 0x40, "Struct_140dcf100_a1 layout");
-}
+// GASFnCall in sub_140dcf100: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 struct Val;
 
@@ -36,7 +24,7 @@ extern "C" unsigned int sub_140e09260(unsigned long long* a1);
 extern "C" unsigned char sub_140e099b0(unsigned long long* a1, unsigned long long a2, unsigned long long a3);
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 
-extern "C" void sub_140dcf100(Struct_140dcf100_a1* a1) {
+extern "C" void sub_140dcf100(GASFnCall* a1) {
     if (!GASFnCall_CheckThisPtr((void**)a1, 0x2B)) {
         GASFnCall_ThisPtrError((char*)a1, "TextSnapshot", 0, 0);
         return;

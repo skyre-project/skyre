@@ -1,6 +1,7 @@
 // name: GAS_GlobalParseInt  // src: GUESS (confidence: medium) (ActionScript parseInt: reads a text as a whole number in the given or detected base)
 // sub_140d18990: Scaleform ActionScript parseInt implementation
 #include <stdint.h>
+#include "types/GASFnCall.h"
 
 namespace {
 // Struct_140d18990_retVal: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -11,18 +12,7 @@ struct Struct_140d18990_retVal {
 static_assert(sizeof(Struct_140d18990_retVal) == 0x10, "Struct_140d18990_retVal layout");
 }
 
-namespace {
-// Struct_140d18990_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASFnCall, field names from there)
-struct Struct_140d18990_a1 {
-    unsigned char _pad_0[0x8];
-    void* Result;  // 08
-    unsigned char _pad_10[0x20];
-    void* Env;                        // 30
-    int NArgs;                          // 38
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140d18990_a1) == 0x40, "Struct_140d18990_a1 layout");
-}
+// GASFnCall in sub_140d18990: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 struct Obj {
@@ -52,7 +42,7 @@ extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long c
 extern "C" char GASValue_SetNumber(unsigned char* a1, double a2);  // 140d2e430
 extern "C" long crt_strtol(const char* str, char** endptr, int base);  // 1415a998a
 
-extern "C" void sub_140d18990(Struct_140d18990_a1* a1) {
+extern "C" void sub_140d18990(GASFnCall* a1) {
     if (a1->NArgs < 1)
         return;
 

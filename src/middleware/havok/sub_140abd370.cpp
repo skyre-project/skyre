@@ -3,16 +3,9 @@
 // sub_140abd370: writes "Alloc: [type@]" + " Size: <n>\n" to stream a3, then dumps a1+4 with the size field.
 #include <windows.h>
 #include "types/Struct_140aaf000.h"
+#include "types/hkTrackerSnapshot.h"
 #include "global_names.h"
 
-namespace {
-// Struct_140abd370_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is hkTrackerSnapshot, field names from there)
-struct Struct_140abd370_a1 {
-    unsigned char _pad_0[0x20];
-    unsigned char callTree[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140abd370_a1) == 0x28, "Struct_140abd370_a1 layout");
-}
 
 namespace {
 // Struct_140abd370_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -41,7 +34,7 @@ namespace {
 typedef void* (*Emit)(char*, const char*);
 }
 
-extern "C" void sub_140abd370(Struct_140abd370_a1* self, Struct_140abd370_a2* alloc, char* stream) {
+extern "C" void sub_140abd370(hkTrackerSnapshot* self, Struct_140abd370_a2* alloc, char* stream) {
     Emit w = (Emit)hkOstream_write_char_const;
     // splitlocal_fix: retail stack record rsp+0x20..0x2c {v11 +0x0, v12 +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v11[0x0 + 0x10];

@@ -5,6 +5,7 @@
 #include "types/hkpPhantomCallbackShape.h"
 #include "types/hkpSimpleConstraintContactMgr.h"
 #include "types/hkpPhantomAgent.h"
+#include "types/hkpBvAgent.h"
 #include <windows.h>
 #include "global_names.h"  // global names
 
@@ -44,14 +45,7 @@ struct Struct_140c810a0_v16 {
 static_assert(sizeof(Struct_140c810a0_v16) == 0x20, "Struct_140c810a0_v16 layout");
 }
 
-namespace {
-// Struct_140c810a0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c810a0_v9 {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140c810a0_v9) == 0xA, "Struct_140c810a0_v9 layout");
-}
+// hkpBvAgent in sub_140c810a0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140c810a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -68,8 +62,8 @@ extern "C" char* hkpBvAgent_ctor_81030(void* a, void* b, void* c, void* d);  // 
 
 extern "C" hkpPhantomAgent* sub_140c810a0(Struct_140c810a0_a1* a1, Struct_140c810a0_a1* a2, void* a3, hkpSimpleConstraintContactMgr* a4) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Struct_140c810a0_v9* v9 = (Struct_140c810a0_v9*)value->heap->blockAlloc(0x40);
-    v9->unk08 = 0x40;
+    hkpBvAgent* v9 = (hkpBvAgent*)value->heap->blockAlloc(0x40);
+    v9->memSizeAndFlags = 0x40;
     hkpPhantomAgent* v10 = (hkpPhantomAgent*)hkpBvAgent_ctor_81030(v9, a1, a2, a4);
     if (v10->bodyTypeA == 0x1e) {
         Struct_140c810a0_v11* v11 = (Struct_140c810a0_v11*)a2->unk18;

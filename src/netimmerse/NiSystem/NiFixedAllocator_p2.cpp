@@ -42,33 +42,13 @@ static_assert(sizeof(Struct_140eb04b0_data_el) == 0x10, "Struct_140eb04b0_data_e
 struct Opaque_140eacb50_memory;
 // Opaque_140eb04b0_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140eb04b0_src;
-namespace {
-// Struct_140eb04b0_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140eb04b0_vec {
-    unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-};
-static_assert(sizeof(Struct_140eb04b0_vec) == 0x28, "Struct_140eb04b0_vec layout");
-}
 // sub_140eb0530: if (n > cap) { data = realloc(data, n*16); cap = n; } (16-byte elements, 64-bit fields)
-namespace {
-// Struct_140eb0530_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140eb0530_arr {
-    unsigned char _pad_0[0x10];
-    void* unk10;  // 10
-    unsigned char _pad_18[0x8];
-    unsigned long long unk20;  // 20
-};
-static_assert(sizeof(Struct_140eb0530_arr) == 0x28, "Struct_140eb0530_arr layout");
-}
 
 // sub_140eb07d0  name: NiFixedAllocator::Allocate  // src: LE_MAP (?Allocate@NiFixedAllocator@@QAEPAXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Lock-guarded pool slot acquire: returns next free byte slot from block list, growing it as needed.
 void* NiFixedAllocator::Allocate() {
     SKD_FN(140eb07d0);
-    NiFixedAllocator* pool /* src: GUESS (medium) */ = (NiFixedAllocator*)this;
+    NiFixedAllocator* pool /* src: GUESS (medium) */ = this;
     EnterCriticalSection((long long*)pool + 0x10);
     Struct_140eb07d0_freeList* head = (Struct_140eb07d0_freeList*)(*(long long*)&pool->allocChunk);  // src: GUESS (medium)
     SlotCell* result = 0;  // src: GUESS (medium)
@@ -148,19 +128,19 @@ void* NiFixedAllocator::Allocate() {
 // sub_140eb04b0  name: NiFixedAllocator::Push_Back  // src: FO4_PDB (order: between 140eb0360 and 140eb0520; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 114, here 104)
 void* NiFixedAllocator::Push_Back(void* src__p) {
     SKD_FN(140eb04b0);
-    Struct_140eb04b0_vec* self /* src: GUESS (medium) */ = (Struct_140eb04b0_vec*)this;
+    NiFixedAllocator* self /* src: GUESS (medium) */ = this;
     const Opaque_140eb04b0_src* src /* src: GUESS (medium) */ = (const Opaque_140eb04b0_src*)src__p;
-    Struct_140eb04b0_vec* vec = self;  // src: GUESS (medium)
-    unsigned long long oldSize = vec->unk18;  // src: GUESS (medium) (size field, also index of new element)
+    NiFixedAllocator* vec = self;  // src: GUESS (medium)
+    unsigned long long oldSize = vec->stNumChunks;  // src: GUESS (medium) (size field, also index of new element)
     unsigned long long newCount = oldSize + 1;  // src: GUESS (medium)
     // grow capacity when the new element does not fit
-    if (newCount > vec->unk20) {
-        vec->unk10 = ((void* (*)(void*, unsigned long long))crt_NiExternalRealloc)(vec->unk10, newCount << 4);
-        vec->unk20 = newCount;
+    if (newCount > vec->stMaxNumChunks) {
+        vec->chunks = ((void* (*)(void*, unsigned long long))crt_NiExternalRealloc)(vec->chunks, newCount << 4);
+        vec->stMaxNumChunks = newCount;
     }
-    Opaque_140eacb50_memory* data = (Opaque_140eacb50_memory*)vec->unk10;  // src: GUESS (medium)
+    Opaque_140eacb50_memory* data = (Opaque_140eacb50_memory*)vec->chunks;  // src: GUESS (medium)
     _mm_storeu_ps((float*)((Struct_140eb04b0_data_el*)data)[oldSize].unk00, _mm_loadu_ps((const float*)src));
-    ++vec->unk18;
+    ++vec->stNumChunks;
     return data;  // src: GUESS (low)
 }
 
@@ -168,11 +148,11 @@ void* NiFixedAllocator::Push_Back(void* src__p) {
 // sub_140eb0530: if (n > cap) { data = realloc(data, n*16); cap = n; } (16-byte elements, 64-bit fields)
 void NiFixedAllocator::Reserve(size_t n) {
     SKD_FN(140eb0530);
-    Struct_140eb0530_arr* self = (Struct_140eb0530_arr*)this;
-    Struct_140eb0530_arr* arr = self;  // src: GUESS (low) array-like object; +0x10 data, +0x20 capacity
+    NiFixedAllocator* self = this;
+    NiFixedAllocator* arr = self;  // src: GUESS (low) array-like object; +0x10 data, +0x20 capacity
     // Only reallocate when the requested count exceeds the current capacity.
-    if (n > arr->unk20) {
-        arr->unk10 = crt_NiExternalRealloc(arr->unk10, n * 16);
-        arr->unk20 = n;
+    if (n > arr->stMaxNumChunks) {
+        arr->chunks = crt_NiExternalRealloc(arr->chunks, n * 16);
+        arr->stMaxNumChunks = n;
     }
 }

@@ -8,6 +8,7 @@
 #include "types/Struct_1410db0c0.h"
 #include "types/Struct_1410d4ee0.h"
 #include "types/Struct_140b61e10.h"
+#include "types/hkLifoAllocator.h"
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -58,14 +59,7 @@ struct Struct_14110a1b0_unk20 {
 static_assert(sizeof(Struct_14110a1b0_unk20) == 0x30, "Struct_14110a1b0_unk20 layout");
 }
 
-namespace {
-// Struct_14110a1b0_tls: the part of an object this function uses; src: SHAPE (a view, passed to methods of hkLifoAllocator, field names from there)
-struct Struct_14110a1b0_tls {
-    unsigned char _pad_0[0x10];
-    int slabSize;  // 10
-};
-static_assert(sizeof(Struct_14110a1b0_tls) == 0x14, "Struct_14110a1b0_tls layout");
-}
+// hkLifoAllocator in sub_14110a1b0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_14110a1b0_v3: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -274,7 +268,7 @@ __forceinline void InitLifoArray(LifoArray& arr, int cap) {
         int alignedSize = (cap * 16 + 0x7F) & ~0x7F;
         uint64_t cur = tls[3];
         uint64_t next = cur + (int64_t)alignedSize;
-        if (alignedSize > ((Struct_14110a1b0_tls*)tls)->slabSize || next > tls[4]) {
+        if (alignedSize > ((hkLifoAllocator*)tls)->slabSize || next > tls[4]) {
             mem = (char**)hkLifoAllocator_allocateFromNewSlab((Lifo*)tls, alignedSize);
         } else {
             tls[3] = next;
@@ -296,7 +290,7 @@ __forceinline void DestroyLifoArray(LifoArray& arr) {
     int alignedSize = (arr.m_initialCapacity * 16 + 0x7F) & ~0x7F;
     uint64_t* tls = (uint64_t*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int alignedSize16 = (alignedSize + 0xF) & ~0xF;
-    if (alignedSize <= ((Struct_14110a1b0_tls*)tls)->slabSize &&
+    if (alignedSize <= ((hkLifoAllocator*)tls)->slabSize &&
         (uint64_t)((char*)localMem + (int64_t)alignedSize16) == tls[3] &&
         tls[5] != (uint64_t)localMem) {
         tls[3] = (uint64_t)localMem;
@@ -365,7 +359,7 @@ extern "C" unsigned int sub_14110a1b0(Struct_14110a1b0_a1* a1, hkJobQueue* a2, S
                 list = (Struct_14110a1b0_curNode*)list->unk08;
             } while (list);
 
-            Struct_14110a1b0_tls* tls = (Struct_14110a1b0_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+            hkLifoAllocator* tls = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             int allocBytes = (total * 32 + 0x7F) & ~0x7F;
             uint64_t buf = ((uint64_t*)tls)[3];
             uint64_t next = buf + (int64_t)allocBytes;

@@ -29,15 +29,6 @@ static_assert(sizeof(Struct_140c5ed20_level) == 0x50, "Struct_140c5ed20_level la
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
 namespace {
-// Struct_140c61a30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c61a30_a1 {
-    unsigned char _pad_0[0x20];
-    int unk20;  // 20
-    unsigned char _pad_24[0x4];
-};
-static_assert(sizeof(Struct_140c61a30_a1) == 0x28, "Struct_140c61a30_a1 layout");
-}
-namespace {
 // Struct_140c62ae0_unk10: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c62ae0_unk10 {
     unsigned char _pad_0[0x18];
@@ -130,7 +121,7 @@ unsigned int hkDataObjectDict::_hasMember(s64 key /* src: GUESS (medium) */) {
 // virtual: its callers may test eax). The value in al is unchanged.
 unsigned int hkDataObjectDict::isValid_140c61a30(int a2) {
     SKD_FN(140c61a30);
-    const Struct_140c61a30_a1* a1 = (const Struct_140c61a30_a1*)this;
+    const hkDataObjectDict* a1 = (const hkDataObjectDict*)this;
     return (unsigned int)(bool)(a2 < (const int)a1->unk20);
 }
 

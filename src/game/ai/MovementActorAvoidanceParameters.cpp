@@ -40,15 +40,6 @@ extern "C" unsigned int MovementAvoidancePriority_greater(MovementAgentActorAvoi
 struct IAllocatorFunctor;
 extern "C" char DAT_1418c03e8[];
 // Copies the base block via the small-array assign helper, then carries the +0x18 dword over separately.
-namespace {
-// Struct_141245210_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_141245210_dst {
-    unsigned char _pad_0[0x18];
-    unsigned int flags;  // 18  // src: FO4_PDB (confidence: medium) (MovementActorAvoidanceParameters::uiFlags)
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_141245210_dst) == 0x20, "Struct_141245210_dst layout");
-}
 extern "C" void BSTSmallArray_operator_assign(void* a1, void* a2);
 namespace {
 // Struct_1412450e0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -173,8 +164,8 @@ void MovementActorAvoidanceParameters::AddActor(int value /* src: GUESS (high) *
 // Copies the base block via the small-array assign helper, then carries the +0x18 dword over separately.
 unsigned int MovementActorAvoidanceParameters::CopyTo(void* dst__p) {
     SKD_FN(141245210);
-    Struct_141245210_dst* src /* src: GUESS (low) */ = (Struct_141245210_dst*)this;
-    Struct_141245210_dst* dst /* src: GUESS (low) */ = (Struct_141245210_dst*)dst__p;
+    clib::MovementActorAvoidanceParameters* src /* src: GUESS (low) */ = (clib::MovementActorAvoidanceParameters*)this;
+    clib::MovementActorAvoidanceParameters* dst /* src: GUESS (low) */ = (clib::MovementActorAvoidanceParameters*)dst__p;
     BSTSmallArray_operator_assign(src, dst);
     unsigned int value = src->flags;  // src: GUESS (medium) dword copied from src+0x18
     dst->flags = value;

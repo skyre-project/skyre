@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <new>
 #include "skd_ints.h"
+#include "bnet_request.h"
 
 namespace {
 // Struct_1413c5930_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -56,16 +57,7 @@ struct Struct_1413c5930_dst {
 static_assert(sizeof(Struct_1413c5930_dst) == 0xA0, "Struct_1413c5930_dst layout");
 }
 
-namespace {
-// Struct_1413c5930_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
-struct Struct_1413c5930_a2 {
-    unsigned char _pad_0[0xC];
-    int status;                          // 0C
-    int code;                          // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1413c5930_a2) == 0x18, "Struct_1413c5930_a2 layout");
-}
+// HttpResponse in sub_1413c5930: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1413c5930_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -131,7 +123,7 @@ struct TempEntry {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_1413c5930(Struct_1413c5930_a1* client /* src: GUESS (medium) */, Struct_1413c5930_a2* reply /* src: GUESS (medium) */) {
+extern "C" __int64 sub_1413c5930(Struct_1413c5930_a1* client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     long long view[2];
     Struct_1413c5930_v* v = (Struct_1413c5930_v*)bnet_HttpResponse_GetErrorMessage((char*)reply, view);
 

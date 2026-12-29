@@ -2,6 +2,7 @@
 // sub_140170ff0: copy or create extra data 0x5B on BaseExtraList
 #include "types/ExtraFactionChanges.h"
 #include "types/MemoryManager.h"
+#include "types/ExtraDataList.h"
 #include <stddef.h>
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
@@ -13,14 +14,7 @@ extern "C" long long* BaseExtraList_GetExtraByType(long long param_1, unsigned l
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140170ff0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of ExtraDataList, field names from there)
-struct Struct_140170ff0_self {
-    unsigned char _pad_0[0x18];
-    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140170ff0_self) == 0x20, "Struct_140170ff0_self layout");
-}
+// ExtraDataList in sub_140170ff0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140170ff0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -53,7 +47,7 @@ struct LockScope {
 };
 }  // namespace
 
-extern "C" void sub_140170ff0(Struct_140170ff0_self* self /* src: GUESS (high) */, Struct_140170ff0_src* src /* src: GUESS (high) */) {
+extern "C" void sub_140170ff0(ExtraDataList* self /* src: GUESS (high) */, Struct_140170ff0_src* src /* src: GUESS (high) */) {
     TagScope tag(0x61);  // src: GUESS (medium) allocation tag applied while this function runs
     LockScope lock((char*)&self->_lock);  // src: GUESS (medium) guards the list at +0x18
     ExtraFactionChanges* extra = (ExtraFactionChanges*)BaseExtraList_GetExtraByType((long long)self, 0x5B);  // src: GUESS (medium)

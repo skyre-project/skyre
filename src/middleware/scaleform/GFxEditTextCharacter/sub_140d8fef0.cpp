@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "types/GMemoryHeap.h"
+#include "types/GParagraph.h"
 #include "global_names.h"  // global names
 
 namespace {
@@ -28,14 +29,7 @@ struct Struct_140d8fef0_unk118 {
 static_assert(sizeof(Struct_140d8fef0_unk118) == 0x18, "Struct_140d8fef0_unk118 layout");
 }
 
-namespace {
-// Struct_140d8fef0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140d8fef0_entry {
-    unsigned char _pad_0[0x38];
-    long long unk38;  // 38
-};
-static_assert(sizeof(Struct_140d8fef0_entry) == 0x40, "Struct_140d8fef0_entry layout");
-}
+// GParagraph in sub_140d8fef0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
@@ -89,7 +83,7 @@ extern "C" void sub_140d8fef0(GFxEditTextCharacter* self /* src: GUESS (medium) 
 
     if (count) {
         for (unsigned int i = 0; i < count; ++i) {
-            Struct_140d8fef0_entry* entry = (Struct_140d8fef0_entry*)((i < *(uint32_t*)&entries->Paragraphs_Size)  // src: GUESS (low)
+            GParagraph* entry = (GParagraph*)((i < *(uint32_t*)&entries->Paragraphs_Size)  // src: GUESS (low)
                                                                           ? ((char**)entries->Paragraphs)[(unsigned long long)i]
                                                                           : nullptr);
 

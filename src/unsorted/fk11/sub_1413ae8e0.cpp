@@ -2,17 +2,9 @@
 // sub_1413ae8e0: unescapes a string from a2 into a 512-byte fixed string and stores it into a1's state
 #include <stdint.h>
 #include <stddef.h>
+#include "bnet_request.h"
 
-namespace {
-// Struct_1413ae8e0_a2: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of HttpResponse, field names from there)
-struct Struct_1413ae8e0_a2 {
-    unsigned char _pad_0[0xC];
-    int status;                          // 0C
-    int code;                          // 10
-    unsigned char _pad_14[0x4];
-};
-static_assert(sizeof(Struct_1413ae8e0_a2) == 0x18, "Struct_1413ae8e0_a2 layout");
-}
+// HttpResponse in sub_1413ae8e0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1413ae8e0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -98,7 +90,7 @@ struct PairRec {
 
 }  // namespace
 
-extern "C" __int64 sub_1413ae8e0(void** client /* src: GUESS (medium) */, Struct_1413ae8e0_a2* reply /* src: GUESS (medium) */) {
+extern "C" __int64 sub_1413ae8e0(void** client /* src: GUESS (medium) */, HttpResponse* reply /* src: GUESS (medium) */) {
     long long span[2];
     Struct_1413ae8e0_p* p = (Struct_1413ae8e0_p*)bnet_HttpResponse_GetErrorMessage(reply, span);
 

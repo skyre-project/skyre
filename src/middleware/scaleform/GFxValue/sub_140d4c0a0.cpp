@@ -7,6 +7,7 @@
 #include "types/Struct_140d3f930.h"
 #include "types/GFxMovieRoot.h"
 #include "types/GString__DataDesc.h"
+#include "types/GASLoadVarsObject.h"
 #include <stdint.h>
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
@@ -51,16 +52,7 @@ struct Struct_140d4c0a0_v18 {
 static_assert(sizeof(Struct_140d4c0a0_v18) == 0xA0, "Struct_140d4c0a0_v18 layout");
 }
 
-namespace {
-// Struct_140d4c0a0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of GASLoadVarsObject at the same offsets
-struct Struct_140d4c0a0_v9 {
-    unsigned char _pad_0[0x68];
-    double BytesLoadedCurrent;                       // 68
-    double BytesLoadedTotal;                       // 70
-};
-static_assert(sizeof(Struct_140d4c0a0_v9) == 0x78, "Struct_140d4c0a0_v9 layout");
-}
+// GASLoadVarsObject in sub_140d4c0a0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 struct Obj {
@@ -80,7 +72,7 @@ extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
 
 extern "C" void sub_140d4c0a0(GFxMovieRoot* self, Struct_140d3f930* pentry, GFxLoadStates* pls, GString* data, int fileLen) {
     if (GASValue_ToObject((char*)&pentry->unk50, nullptr)) {
-        Struct_140d4c0a0_v9* object = (Struct_140d4c0a0_v9*)GASValue_ToObject((char*)&pentry->unk50, nullptr);
+        GASLoadVarsObject* object = (GASLoadVarsObject*)GASValue_ToObject((char*)&pentry->unk50, nullptr);
         void* obj58 = self->pLevel0Movie;
         Struct_140d4c0a0_v10* environment = (Struct_140d4c0a0_v10*)((char* (*)(GFxSprite*))((GFxSprite*)obj58)->vtbl->vf1C)((GFxSprite*)obj58);
 

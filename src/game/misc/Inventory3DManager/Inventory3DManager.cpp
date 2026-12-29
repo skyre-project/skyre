@@ -70,8 +70,6 @@ struct Struct_14093ec80_table_el {
 };
 }
 
-namespace {
-}
 
 namespace {
 // Struct_14093f730_refCountedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -93,14 +91,7 @@ struct Struct_14093dae0_list_el {
 static_assert(sizeof(Struct_14093dae0_list_el) == 0x20, "Struct_14093dae0_list_el layout");
 }
 
-namespace {
-// Struct_14093dae0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14093dae0_item {
-    unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
-};
-static_assert(sizeof(Struct_14093dae0_item) == 0x10, "Struct_14093dae0_item layout");
-}
+// NewInventoryMenuItemLoadTask in sub_14093dae0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_14093e1c0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -119,8 +110,6 @@ struct UI3DSceneManager;
 // Opaque_14093d990_unusedArg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14093d990_unusedArg3;
 
-namespace {
-}
 
 namespace {
 // Struct_14093e1c0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -131,8 +120,6 @@ struct Struct_14093e1c0_entry {
 static_assert(sizeof(Struct_14093e1c0_entry) == 0xF8, "Struct_14093e1c0_entry layout");
 }
 
-namespace {
-}
 extern "C" void* MenuControls_RegisterHandler(void* a, char* b);  // 14095f4b0
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -377,7 +364,7 @@ void* Inventory3DManager::Begin3D(unsigned handle /* src: GUESS (medium) */) {
 // sub_14093dae0: post-update hook; conditional sub_140ee0930 call, then tail-call sub_1409899c0.
 long long Inventory3DManager::Render() {
     SKD_FN(14093dae0);
-    Struct_14093dae0_item* item = (Struct_14093dae0_item*)this->loadTask;  // src: GUESS (low)
+    NewInventoryMenuItemLoadTask* item = (NewInventoryMenuItemLoadTask*)this->loadTask;  // src: GUESS (low)
     if (item && item->unk0C == 5)
         this->FinishItemLoadTask();
     this->UpdateZoom();

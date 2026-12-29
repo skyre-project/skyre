@@ -14,17 +14,6 @@ struct Struct_1401a6fd0_cellSlot {
 };
 static_assert(sizeof(Struct_1401a6fd0_cellSlot) == 0x8, "Struct_1401a6fd0_cellSlot layout");
 }
-namespace {
-// Struct_1401a6fd0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-// field names: those of TES at the same offsets
-struct Struct_1401a6fd0_self {
-    unsigned char _pad_0[0x78];
-    void* gridCells;  // 78
-    unsigned char _pad_80[0x40];
-    void* interiorCell;  // C0
-};
-static_assert(sizeof(Struct_1401a6fd0_self) == 0xC8, "Struct_1401a6fd0_self layout");
-}
 typedef uint64_t u64;
 extern "C" uint32_t DAT_142079eb0;
 extern "C" unsigned long long GridCellArray_Get(GridCellArray* worldspace /* src: GUESS (low) */, void* gridX /* src: GUESS (low) */, void* gridY /* src: GUESS (low) */);
@@ -35,7 +24,7 @@ extern "C" void* TESObjectCELL_Pick(TESObjectCELL* self, void* arg);
 // sub_1401a6fd0: queries height/data from active or center cell, or falls back to sub_1401a7030
 u64 TES::Pick_1401a6fd0(float* pos /* src: GUESS (medium) */, char useCell /* src: GUESS (medium) */) {
     SKD_FN(1401a6fd0);
-    Struct_1401a6fd0_self* self /* src: GUESS (medium) */ = (Struct_1401a6fd0_self*)this;
+    TES* self /* src: GUESS (medium) */ = this;
     if (!useCell)
         return TES_PickNI((TESObjectCELL*)self, pos);
 

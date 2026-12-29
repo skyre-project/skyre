@@ -5,15 +5,9 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "global_names.h"
+#include "types/GFxASCharacter.h"
 
-namespace {
-// Struct_140cf8170_v4: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxASCharacter, field names from there)
-struct Struct_140cf8170_v4 {
-    unsigned char _pad_0[0x70];
-    void* pMatrix3D_1;  // 70
-};
-static_assert(sizeof(Struct_140cf8170_v4) == 0x78, "Struct_140cf8170_v4 layout");
-}
+// GFxASCharacter in sub_140cf8170: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 // 16 bytes kept at a 4/8-aligned offset by retail: __m128 & co would force 16-byte alignment and shift the
 // fields after them, so these hold the bytes and convert with unaligned loads / stores
@@ -78,7 +72,7 @@ static_assert(offsetof(TransformData, f50) == 0x50, "TransformData layout");
 }
 
 extern "C" bool sub_140cf8170(void** a1, void* a2, float* a3) {
-    Struct_140cf8170_v4* v4 = (Struct_140cf8170_v4*)GFxCharacterHandle_ResolveCharacter(a2, *a1);
+    GFxASCharacter* v4 = (GFxASCharacter*)GFxCharacterHandle_ResolveCharacter(a2, *a1);
     if (!v4 || !IsMatrix4x4Valid(a3))
         return false;
 

@@ -111,40 +111,7 @@ struct Rec {
 }
 extern "C" float crt_fmodf(float, float);  // 1415a988e
 // sub_140646a40: range/step accumulator over three float fields, calling sub_140223420 per step
-namespace {
-// Struct_140646a40_fields_unk18: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140646a40_fields::unk18; used as TESGlobal by the code it comes from or goes to, field names from there)
-struct Struct_140646a40_fields_unk18 {
-    unsigned char _pad_0[0x34];
-    float value;  // 34
-};
-static_assert(sizeof(Struct_140646a40_fields_unk18) == 0x38, "Struct_140646a40_fields_unk18 layout");
-}
-namespace {
-// Struct_140646a40_fields_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140646a40_fields::unk10; used as TESGlobal by the code it comes from or goes to, field names from there)
-struct Struct_140646a40_fields_unk10 {
-    unsigned char _pad_0[0x34];
-    float value;  // 34
-};
-static_assert(sizeof(Struct_140646a40_fields_unk10) == 0x38, "Struct_140646a40_fields_unk10 layout");
-}
-namespace {
-// Struct_140646a40_fields_unk08: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140646a40_fields::unk08; used as TESGlobal by the code it comes from or goes to, field names from there)
-struct Struct_140646a40_fields_unk08 {
-    unsigned char _pad_0[0x34];
-    float value;  // 34
-};
-static_assert(sizeof(Struct_140646a40_fields_unk08) == 0x38, "Struct_140646a40_fields_unk08 layout");
-}
-namespace {
-// Struct_140646a40_fields: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140646a40_fields {
-    unsigned char _pad_0[0x8];
-    Struct_140646a40_fields_unk08* unk08;  // 08
-    Struct_140646a40_fields_unk10* unk10;  // 10
-    Struct_140646a40_fields_unk18* unk18;  // 18
-};
-static_assert(sizeof(Struct_140646a40_fields) == 0x20, "Struct_140646a40_fields layout");
-}
+// TESGlobal in sub_140646a40: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_140646bb0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140646bb0_p {
@@ -395,16 +362,16 @@ float Calendar::GetMinutesFromDaysPassed(float dayFraction /* src: GUESS (medium
 // sub_140646a40: range/step accumulator over three float fields, calling sub_140223420 per step
 int Calendar::ComputeDaysbetween(int fromDay /* src: GUESS (low) */, int fromMonth /* src: GUESS (low) */, int fromYear /* src: GUESS (low) */) {
     SKD_FN(140646a40);
-    Struct_140646a40_fields* self /* src: GUESS (medium) */ = (Struct_140646a40_fields*)this;
-    Struct_140646a40_fields* fields = self;  // src: GUESS (medium)
+    Calendar* self /* src: GUESS (medium) */ = this;
+    Calendar* fields = self;  // src: GUESS (medium)
     int year = fromYear;  // src: GUESS (low)
     int month = fromMonth;  // src: GUESS (low)
     int day = fromDay;  // src: GUESS (low)
     if (!fromDay && !fromMonth && !fromYear)
         return 0;
-    float dayEnd = fields->unk18->value;  // src: GUESS (low)
-    float monthEnd = fields->unk10->value;  // src: GUESS (low)
-    float yearEnd = fields->unk08->value;  // src: GUESS (low)
+    float dayEnd = fields->gameDay->value;  // src: GUESS (low)
+    float monthEnd = fields->gameMonth->value;  // src: GUESS (low)
+    float yearEnd = fields->gameYear->value;  // src: GUESS (low)
     unsigned short daysInFromMonth = ((unsigned short (*)(int c))Date_GetDaysInMonth)((char)fromMonth);  // src: GUESS (medium)
     int yearEndInt = (int)yearEnd;  // src: GUESS (medium)
     if (!year)

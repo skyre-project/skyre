@@ -14,14 +14,6 @@
 #include "types/Struct_1405baa30.h"
 #include "types/MemoryManager.h"
 
-namespace {
-// Struct_1405da080_found: a record only this function uses, as far as it is known; src: SHAPE (used as PeakValueModifierEffect by the code it comes from or goes to, field names from there)
-struct Struct_1405da080_found {
-    unsigned char _pad_0[0x98];
-    unsigned char next[0x8];  // 98  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1405da080_found) == 0xA0, "Struct_1405da080_found layout");
-}
 
 namespace {
 // Struct_1405d9ec0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -169,7 +161,7 @@ void PeakValueModifierEffect::OnRemove() {
     if (!target)
         return;
 
-    Struct_1405da080_found* found = nullptr;  // src: GUESS (medium)
+    PeakValueModifierEffect* found = nullptr;  // src: GUESS (medium)
     Node* node = (Node*)target->GetActiveEffectList();  // src: GUESS (medium)
     while (node && node->item) {
         EffectSetting* base = (EffectSetting*)ActiveEffect_QEffectSetting(node->item);  // src: GUESS (low)
@@ -177,7 +169,7 @@ void PeakValueModifierEffect::OnRemove() {
             PeakValueModifierEffect* item = (PeakValueModifierEffect*)(node->item);  // src: GUESS (medium)
             if ((char*)item->next == (char*)this ||
                 (test_bit10(item->flags) && this->IsPeakValueMatch(item))) {
-                found = (Struct_1405da080_found*)item;
+                found = (PeakValueModifierEffect*)item;
             }
         }
         node = node->next;
@@ -188,7 +180,7 @@ void PeakValueModifierEffect::OnRemove() {
     // Walk the chain from the found predecessor and splice this out.
     while (found) {
         char** link = (char**)&found->next;  // src: GUESS (medium)
-        found = (Struct_1405da080_found*)*link;
+        found = (PeakValueModifierEffect*)*link;
         if ((char*)found == (char*)this) {
             *link = (char*)this->next;
             this->next = nullptr;

@@ -201,6 +201,7 @@
 #include "types/BGSPlayerMusicChanger.h"
 #include "types/BSMusicManager.h"
 #include "types/PlayerRegionState.h"
+#include "types/BGSReverbParameters.h"
 namespace {
 // Struct_1405e8840_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405e8840_entry {
@@ -330,14 +331,7 @@ struct Struct_1405e8e30_obj30 {
 };
 static_assert(sizeof(Struct_1405e8e30_obj30) == 0x28, "Struct_1405e8e30_obj30 layout");
 }
-namespace {
-// Struct_1405e8e30_obj40: a record only this function uses, as far as it is known; src: SHAPE (used as BGSReverbParameters by the code it comes from or goes to, field names from there)
-struct Struct_1405e8e30_obj40 {
-    unsigned char _pad_0[0x20];
-    unsigned char __vftable_BSIReverbType_[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1405e8e30_obj40) == 0x28, "Struct_1405e8e30_obj40 layout");
-}
+// BGSReverbParameters in sub_1405e8e30: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1405e8e30_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e8e30_DAT_14219e5c0 {
@@ -493,14 +487,7 @@ struct ScrapGuard {
     }
 };
 }
-namespace {
-// Struct_1405e9780_reverb: a record only this function uses, as far as it is known; src: SHAPE (used as BGSReverbParameters by the code it comes from or goes to, field names from there)
-struct Struct_1405e9780_reverb {
-    unsigned char _pad_0[0x20];
-    unsigned char __vftable_BSIReverbType_[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_1405e9780_reverb) == 0x28, "Struct_1405e9780_reverb layout");
-}
+// BGSReverbParameters in sub_1405e9780: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1405e9780_DAT_14219e5c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e9780_DAT_14219e5c0 {
@@ -754,7 +741,7 @@ void TESAudio::UpdateRegionSounds() {
                 unsigned short v = BSAudioUtil_ClampFadeTimeSeconds(fASFadeOutTime_Audio);
                 BSSoundHandle_FadeOutAndRelease(AmbientLoop, v);
             }
-            Struct_1405e8e30_obj40* obj40 = (Struct_1405e8e30_obj40*)weather->reverbType;
+            BGSReverbParameters* obj40 = (BGSReverbParameters*)weather->reverbType;
             if (obj40) {
                 unsigned short v = BSAudioUtil_ClampFadeTimeSeconds(fReverbTransitionTime_Audio);
                 unsigned long long m = BSAudioManager_GetSingleton_ca610();
@@ -1059,7 +1046,7 @@ void TESAudio::SetAcousticSpace(BGSAcousticSpace* self /* src: GUESS (high) */) 
             unsigned short fadeOutTime = ((unsigned int (*)(float x))BSAudioUtil_ClampFadeTimeSeconds)(fASFadeOutTime_Audio);  // src: GUESS (low)
             ((bool (*)(void* p, unsigned short v))BSSoundHandle_FadeOutAndRelease)(((char*)AmbientLoop), fadeOutTime);
         }
-        Struct_1405e9780_reverb* reverb = (Struct_1405e9780_reverb*)self->reverbType;  // src: GUESS (low)
+        BGSReverbParameters* reverb = (BGSReverbParameters*)self->reverbType;  // src: GUESS (low)
         if (reverb) {
             unsigned reverbParam = (unsigned short)((unsigned int (*)(float x))BSAudioUtil_ClampFadeTimeSeconds)(fReverbTransitionTime_Audio);  // src: GUESS (low)
             Opaque_1405e9780_audioMgr* audioMgr = (Opaque_1405e9780_audioMgr*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (high) (BSAudioManager::GetSingleton)

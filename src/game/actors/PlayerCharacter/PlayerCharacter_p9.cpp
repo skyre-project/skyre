@@ -84,6 +84,7 @@
 #include "ni_point_copy.h"
 #include "types/FootIKUtils.h"
 #include "types/ItemChange.h"
+#include "types/DoorTeleportData.h"
 #include "array_element.h"
 
 namespace {
@@ -1130,14 +1131,7 @@ struct ProcessLists;
 struct TES;
 // Opaque_14075a180_stateObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14075a180_stateObj;
-namespace {
-// Struct_14075a180_refData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_14075a180_refData {
-    unsigned int unk00;  // 00
-    unsigned char _pad_4[0x4];
-};
-static_assert(sizeof(Struct_14075a180_refData) == 0x8, "Struct_14075a180_refData layout");
-}
+// DoorTeleportData in sub_14075a180: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" char* DoorTeleportData_GetTeleportPosition(char* a);  // 140191880
 extern "C" char* DoorTeleportData_GetTeleportRotation(char* a);  // 140191890
 extern "C" TESForm* DoorTeleportData_GetTeleportCell(int* self);  // 1401918a0
@@ -3033,7 +3027,7 @@ char PlayerCharacter::GoToInteriorPrison() {
     if (subObj) {
         TESObjectREFR* subRef = subObj->crimeData.factionJailMarker;  // src: GUESS (low)
         if (subRef) {
-            Struct_14075a180_refData* refData = (Struct_14075a180_refData*)TESObjectREFR_GetTeleport((char*)subRef);  // src: GUESS (medium)
+            DoorTeleportData* refData = (DoorTeleportData*)TESObjectREFR_GetTeleport((char*)subRef);  // src: GUESS (medium)
             unsigned handle = refData->unk00;  // src: GUESS (medium)
             Struct_14075a180_smartPtr* smartPtr = 0;  // src: GUESS (low)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00:

@@ -1,17 +1,11 @@
 // name: TESObjectREFR::EnsureLockedComponentInit  // src: GUESS (confidence: low) (write-locks self+0x18, looks up keyed 0xAD entry, conditionally initializes it, then unlocks)
 // sub_140165fe0: sets TLS tag 0x61, runs lock/lookup/init sequence on a1+0x18 and a2, restores tag.
 #include "types/ExtraAttachRefChildren.h"
+#include "types/ExtraDataList.h"
 #include <stdint.h>
 struct BSExtraData;
 
-namespace {
-// Struct_140165fe0_self: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of ExtraDataList, field names from there)
-struct Struct_140165fe0_self {
-    unsigned char _pad_0[0x18];
-    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140165fe0_self) == 0x20, "Struct_140165fe0_self layout");
-}
+// ExtraDataList in sub_140165fe0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 // Opaque_14017f180_callbackArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14017f180_callbackArg;
 
@@ -33,7 +27,7 @@ struct TagScope {
 }
 
 // Runs under TLS tag 0x61; the lock lives at self+0x18 and the guarded lookup is keyed by 0xAD.
-extern "C" void sub_140165fe0(Struct_140165fe0_self* self /* src: GUESS (medium) */, int* flagPtr /* src: GUESS (low) */) {
+extern "C" void sub_140165fe0(ExtraDataList* self /* src: GUESS (medium) */, int* flagPtr /* src: GUESS (low) */) {
     TagScope tag(&core1_tlsAllocTag, 0x61);  // src: GUESS (medium)
     char* lock = (char*)&self->_lock;  // src: GUESS (medium)
     BSReadWriteLock_LockForWrite(lock);

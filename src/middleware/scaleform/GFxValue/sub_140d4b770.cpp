@@ -99,17 +99,7 @@ struct Struct_140d4b770_v20 {
 static_assert(sizeof(Struct_140d4b770_v20) == 0x38, "Struct_140d4b770_v20 layout");
 }
 
-namespace {
-// Struct_140d4b770_v25: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxASCharacter, field names from there)
-struct Struct_140d4b770_v25 {
-    unsigned char _pad_0[0x8];
-    int RefCount;  // 08
-    unsigned char _pad_C[0x18];
-    int Depth;                          // 24
-    int CreateFrame;                          // 28
-};
-static_assert(sizeof(Struct_140d4b770_v25) == 0x2C, "Struct_140d4b770_v25 layout");
-}
+// GFxASCharacter in sub_140d4b770: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140d4b770_v30: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -236,7 +226,7 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
             __int64 v66[2];
             GFxMovieDefImpl_GetCharacterCreateInfo(v24, v66, &rid);
             int newCharId = self->NewCharId;
-            Struct_140d4b770_v25* newCharacter = (Struct_140d4b770_v25*)(*(char* (**)(__int64, char*, int*, __int64))(*(char**)v66[0] + 0x48))(
+            GFxASCharacter* newCharacter = (GFxASCharacter*)(*(char* (**)(__int64, char*, int*, __int64))(*(char**)v66[0] + 0x48))(
                 v66[0], unk30, &newCharId, v66[1]);
 
             newCharacter->CreateFrame = self->pOldChar->CreateFrame;

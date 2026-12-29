@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "global_names.h"  // global names
+#include "types/TESQuestTarget.h"
 
 namespace {
 // Struct_14099a810_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -40,14 +41,7 @@ struct Struct_14099a810_elem {
 static_assert(sizeof(Struct_14099a810_elem) == 0x18, "Struct_14099a810_elem layout");
 }
 
-namespace {
-// Struct_14099a810_v5: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of TESQuestTarget, field names from there)
-struct Struct_14099a810_v5 {
-    unsigned char _pad_0[0x18];
-    unsigned char teleportPath[0x8];  // 18  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_14099a810_v5) == 0x20, "Struct_14099a810_v5 layout");
-}
+// TESQuestTarget in sub_14099a810: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_14099a810_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -162,7 +156,7 @@ extern "C" __int64 sub_14099a810(Struct_14099a810_a1* a1, Struct_14099a810_a2* a
     unsigned int i = 0;
     if (a1->unk18 > 0) {
         do {
-            Struct_14099a810_v5* v5 = (Struct_14099a810_v5*)((char**)(*(uintptr_t*)&result->unk10))[i];
+            TESQuestTarget* v5 = (TESQuestTarget*)((char**)(*(uintptr_t*)&result->unk10))[i];
             Struct_14099a810_arr0* arr0 = a2->unk00;
             unsigned int idx = 0xFFFFFFFF;
             unsigned int count0 = arr0->unk10;

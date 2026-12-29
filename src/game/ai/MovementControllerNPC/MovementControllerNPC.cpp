@@ -120,14 +120,6 @@ struct Struct_140795c60_oldValue {
 static_assert(sizeof(Struct_140795c60_oldValue) == 0x10, "Struct_140795c60_oldValue layout");
 }
 
-namespace {
-// Struct_140796550_subObj: the part of an object this function uses; src: SHAPE (a view, used as MovementControllerNPC by the code it comes from or goes to, field names from there)
-struct Struct_140796550_subObj {
-    unsigned char _pad_0[0x90];
-    char* actor;  // 90
-};
-static_assert(sizeof(Struct_140796550_subObj) == 0x98, "Struct_140796550_subObj layout");
-}
 
 namespace {
 // Struct_1407972f0_vftable: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1658,7 +1650,7 @@ void MovementControllerNPC::OnMoveToNotHigh() {
 // Dispatches a state-machine step on the object at a1 (a1-0x128 is the sub-object), with TLS tag scope.
 long long MovementControllerNPC::Unk_04_140796550() {
     SKD_FN(140796550);
-    MovementControllerNPC* subObj /* src: GUESS (low) */ = (MovementControllerNPC*)this;
+    MovementControllerNPC* subObj /* src: GUESS (low) */ = this;
     TagScope_140796550 ts;
     long long result = 0;
     if (((char*)&subObj->unk0A0)[1]) {
@@ -1669,7 +1661,7 @@ long long MovementControllerNPC::Unk_04_140796550() {
                 ctrl->movementType = 3;
         } else if (((char*)&subObj->unk098)[5]) {
             MovementControllerNPC* ctrl = (MovementControllerNPC*)((char*)subObj - 0x128);  // src: GUESS (medium)
-            if (((((Struct_140796550_unk90*)(((Struct_140796550_subObj*)subObj)->actor))->unk204) >> 1) & 1)
+            if (((((Struct_140796550_unk90*)(((MovementControllerNPC*)subObj)->actor))->unk204) >> 1) & 1)
                 result = MovementControllerNPC_DoSetMotionDrivenHorseControls(ctrl);
             else
                 result = MovementControllerNPC_DoSetMotionDrivenControls(ctrl);
@@ -1722,7 +1714,7 @@ long long MovementControllerNPC::Unk_04_140796550() {
 // Sets TLS scope tag (+0x768) to 0x50 around an optional call to sub_140798500, restoring the old value on exit.
 void* MovementControllerNPC::Unk_03_140796760() {
     SKD_FN(140796760);
-    MovementControllerNPC* self /* src: GUESS (medium) */ = (MovementControllerNPC*)this;
+    MovementControllerNPC* self /* src: GUESS (medium) */ = this;
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (high) TLS block pointer
     unsigned idx = g_tls_index;  // src: GUESS (medium) TLS slot index
     unsigned* slot = &tls[idx]->allocTag;  // src: GUESS (medium) scope tag slot
@@ -1745,7 +1737,7 @@ void* MovementControllerNPC::Unk_03_140796760() {
 // sub_1407967d0: sets TLS tag 0x50 for the scope, then conditionally calls sub_141214580 and stores a state code at this-0x128+0x1c0.
 void MovementControllerNPC::QCurrentState() {
     SKD_FN(1407967d0);
-    MovementControllerNPC* motionDriven /* src: GUESS (medium) */ = (MovementControllerNPC*)this;
+    MovementControllerNPC* motionDriven /* src: GUESS (medium) */ = this;
     TagScope_1407967d0 tagScope((unsigned*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768));  // src: GUESS (medium)
     MovementControllerNPC* self = (MovementControllerNPC*)((char*)motionDriven - 0x128);  // src: GUESS (high)
     if (((char*)&motionDriven->unk0A0)[1]) {

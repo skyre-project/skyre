@@ -28,6 +28,7 @@
 #include "types/CombatController.h"
 #include "types/MagicItem.h"
 #include "types/CombatInventoryItemMagicT.h"
+#include "types/CombatInventory.h"
 
 namespace {
 // Struct_ReleaseRef_a0_5: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -64,14 +65,7 @@ struct Opaque_14086afe0_params;
 extern "C" unsigned char CombatUtilities_IsActorUsingUnarmed(Actor* self);  // 140868da0
 extern "C" float CombatUtilities_CalculateItemMaxRange(Actor* a1, TESBoundObject* a2, Opaque_14086afe0_params* a3);
 extern "C" float CombatUtilities_GetAttackerTargetExtents(Actor* p1, Actor* p2);  // 1408669a0
-namespace {
-// Struct_140836f60_inventory: the fields this code uses; src: SHAPE (1 accesses, used as CombatInventory by the code it comes from or goes to, field names from there)
-struct Struct_140836f60_inventory {
-    unsigned char _pad_0[0x1B0];
-    float effectiveDistanceMin;  // 1B0
-};
-static_assert(sizeof(Struct_140836f60_inventory) == 0x1B4, "Struct_140836f60_inventory layout");
-}
+// CombatInventory in sub_140836f60: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 struct Actor;
 struct CombatInventoryItemMagicT;
 struct MagicItem;
@@ -310,7 +304,7 @@ bool CombatMagicCasterArmor::CheckShouldEquip(CombatController* apCombatControll
             float dist = CombatMagicCasterArmor_CalculatePhysicalAttackRange(secondary, primary);  // src: GUESS (low) distance-like value
             if (dist > 0.0f) {
                 float limit = apMagicItem->tacticalDuration;  // src: GUESS (low) float at (char*)((Struct_140836f60_other*)other)->unk38
-                result = (limit >= *(float*)fCombatMagicTacticalDuration) || ((*(float*)fCombatMagicArmorDistanceMin + dist) > ((Struct_140836f60_inventory*)apCombatController->inventory)->effectiveDistanceMin);
+                result = (limit >= *(float*)fCombatMagicTacticalDuration) || ((*(float*)fCombatMagicArmorDistanceMin + dist) > ((CombatInventory*)apCombatController->inventory)->effectiveDistanceMin);
             }
             if (secondaryRef)
                 ReleaseRef((char*)secondaryRef);

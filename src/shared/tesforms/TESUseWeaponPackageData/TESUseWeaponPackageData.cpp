@@ -46,14 +46,6 @@ extern "C" void PackageTarget_SaveGame(void* p, BGSSaveGameBuffer* s);  // 1404a
 typedef long long (*F00)(char*, const void*, unsigned, int);
 typedef void (*F0B)(char*, unsigned long long, int);
 extern "C" void PackageTarget_LoadGame(char* obj, BGSLoadGameBuffer* s);  // 1404a64c0
-namespace {
-// Struct_1404a1c40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_1404a1c40_self {
-    unsigned char _pad_0[0x8];
-    void* attackTarget;  // 08  // src: FO4_PDB (confidence: high) (TESUseWeaponPackageData::pAttackTarget)
-};
-static_assert(sizeof(Struct_1404a1c40_self) == 0x10, "Struct_1404a1c40_self layout");
-}
 struct Struct_1404a5840;
 
 // sub_1404a1870  name: TESUseWeaponPackageData::~TESUseWeaponPackageData  // src: FO4_PDB (TESUseWeaponPackageData::~TESUseWeaponPackageData, Diaphora partial match (Local affinity, ratio 0.730), agrees with candidate rank 1)
@@ -312,7 +304,7 @@ TESUseWeaponPackageData* TESUseWeaponPackageData::DeletingDtor(unsigned int flag
 // sub_1404a1c40: lazily allocate 0x18-byte record at [self+8] and forward, or free it when src is null.
 void* TESUseWeaponPackageData::SetAttackTarget(unsigned char* apTarg /* name src: FO4_PDB */) {
     SKD_FN(1404a1c40);
-    Struct_1404a1c40_self* self /* src: GUESS (medium) */ = (Struct_1404a1c40_self*)this;
+    TESUseWeaponPackageData* self /* src: GUESS (medium) */ = this;
     if (apTarg) {
         char* record = (char*)self->attackTarget;  // src: GUESS (medium) lazily created record
         if (!record) {
@@ -322,7 +314,7 @@ void* TESUseWeaponPackageData::SetAttackTarget(unsigned char* apTarg /* name src
             record = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
             if (record)
                 record = PackageTarget_ctor(record);
-            self->attackTarget = record;
+            self->attackTarget = (PackageTarget*)record;
         }
         return ((void* (*)(unsigned char*, unsigned char*))PackageTarget_Copy)((unsigned char*)record, apTarg);
     } else {

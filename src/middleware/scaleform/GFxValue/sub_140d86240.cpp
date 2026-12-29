@@ -2,16 +2,9 @@
 // sub_140d86240: append a 0x20-byte entry to a2's buffer, dispatch "onLoadStart" event via sub_140db8f50, then pop 0x20 and advance.
 #include "types/GASGlobalContext.h"
 #include "types/GASEnvironment.h"
+#include "types/GASMovieClipLoader.h"
 #include <stddef.h>
 
-namespace {
-// Struct_140d86240_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GASMovieClipLoader, field names from there)
-struct Struct_140d86240_a1 {
-    unsigned char _pad_0[0x20];
-    unsigned char __vftable_GASObjectInterface[0x8];  // 20  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140d86240_a1) == 0x28, "Struct_140d86240_a1 layout");
-}
 
 namespace {
 // Struct_140d86240_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -49,7 +42,7 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_ctor_0bc90(char* a, char* b);  // 140d0bc90
 extern "C" void GASAsBroadcaster_BroadcastMessage(char* self, char* p, void* ref, int one, int v7);  // 140db8f50
 
-extern "C" char* sub_140d86240(Struct_140d86240_a1* self, GASEnvironment* environment, char* a3) {
+extern "C" char* sub_140d86240(GASMovieClipLoader* self, GASEnvironment* environment, char* a3) {
     ScopeGuard g(((char*)environment));
     *(long long*)&environment->Stack += 0x20;
     char* stack = (char*)environment->Stack;

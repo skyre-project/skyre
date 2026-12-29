@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/SaveStorageWrapper.h"
+#include "types/BSScript__Object.h"
 #include "global_names.h"  // global names
 struct BSScript__IVMSaveLoadInterface;
 struct BSScript__IVirtualMachine;
@@ -20,14 +21,7 @@ struct Struct_1414ce020_self {
 static_assert(sizeof(Struct_1414ce020_self) == 0x28, "Struct_1414ce020_self layout");
 }
 
-namespace {
-// Struct_1414ce020_ref: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSScript::Object, field names from there)
-struct Struct_1414ce020_ref {
-    unsigned char _pad_0[0x8];
-    void* type;  // 08
-};
-static_assert(sizeof(Struct_1414ce020_ref) == 0x10, "Struct_1414ce020_ref layout");
-}
+// BSScript::Object in sub_1414ce020: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" int BSStorage_Write_unsigned_int64(void* self, unsigned long long a2);  // 141491d90
 extern "C" bool BSScript_Object_SaveObject(void* a, void* b, const BSScript__IVMSaveLoadInterface* c, const BSScript__IVirtualMachine* d);  // 14148e360
@@ -52,7 +46,7 @@ struct TagScope {
 };
 }
 
-extern "C" char sub_1414ce020(Struct_1414ce020_self* self /* src: GUESS (medium) */, Struct_1414ce020_ref* ref /* src: GUESS (medium) */) {
+extern "C" char sub_1414ce020(Struct_1414ce020_self* self /* src: GUESS (medium) */, BSScript__Object* ref /* src: GUESS (medium) */) {
     char written;  // src: GUESS (medium)
     if (ref) {
         void* handle = (*(void* (**)(void*))(*(char**)(self->unk10) + 0x40))(self->unk10);  // src: GUESS (low)

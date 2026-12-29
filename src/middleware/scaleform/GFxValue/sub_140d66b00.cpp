@@ -2,15 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d66b00: lazily create 0x70-byte record at a1+0x340, swap refcounted ptr at [rec], release old.
 #include <windows.h>
+#include "types/GFxMovieRoot.h"
 
-namespace {
-// Struct_140d66b00_unk118: the part of an object this function uses; src: SHAPE (a view, used as GFxMovieRoot by the code it comes from or goes to, field names from there)
-struct Struct_140d66b00_unk118 {
-    unsigned char _pad_0[0x38];
-    void* pHeap;  // 38
-};
-static_assert(sizeof(Struct_140d66b00_unk118) == 0x40, "Struct_140d66b00_unk118 layout");
-}
+// GFxMovieRoot in sub_140d66b00: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140d66b00_unk258: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -55,7 +49,7 @@ namespace {
 // field names: those of GFxSprite at the same offsets
 struct Struct_140d66b00_a1 {
     unsigned char _pad_0[0x118];
-    Struct_140d66b00_unk118* pRoot;  // 118
+    GFxMovieRoot* pRoot;  // 118
     unsigned char _pad_120[0x138];
     Struct_140d66b00_unk258* ASEnvironment_StringContext_pContext;  // 258
     unsigned char _pad_260[0xE0];

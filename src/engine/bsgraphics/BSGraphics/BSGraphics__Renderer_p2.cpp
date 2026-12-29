@@ -244,14 +244,6 @@ struct MemoryManager;
 struct Opaque_140feaf60_newBuf;
 // Opaque_14100bac0_buf2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14100bac0_buf2;
-namespace {
-// Struct_14100bac0_owner: a record only this function uses, as far as it is known; src: SHAPE (used as BSGraphics::Renderer by the code it comes from or goes to, field names from there)
-struct Struct_14100bac0_owner {
-    unsigned char _pad_0[0x48];
-    void* device;  // 48
-};
-static_assert(sizeof(Struct_14100bac0_owner) == 0x50, "Struct_14100bac0_owner layout");
-}
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
@@ -894,7 +886,7 @@ void BSGraphics__Renderer::CreateDepthStencilStates() {
 // sub_141008ba0: request a new client size (w,h) when it differs from the current one at +0x68/+0x6c.
 void BSGraphics__Renderer::RequestWindowResize(int w /* src: GUESS (high) */, int h /* src: GUESS (high) */) {
     SKD_FN(141008ba0);
-    BSGraphics__Renderer* self = (BSGraphics__Renderer*)this;
+    BSGraphics__Renderer* self = this;
     // Store the pending size only when it differs from the current size, under either flag condition.
     if ((!g_BSGraphics_Renderer_flag && (w != self->unk68 || h != self->unk6C)) || (!self->appFullScreen && (w != self->unk68 || h != self->unk6C))) {
         self->unk34 = 1;
@@ -923,7 +915,7 @@ void BSGraphics__Renderer::SetClearColor(float r /* src: GUESS (high) */, float 
 // Allocates a 0x30-byte record from the MM singleton, copies two buffers (a2 payload and a4 doubled-count), and dispatches through a1+0x48's vtable.
 SkinPartitionIndexBuffer* BSGraphics__Renderer::Create(Struct_14100bac0* srcData /* src: GUESS (medium) */, long long payload /* src: GUESS (low) */, const void* indexData /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(14100bac0);
-    Struct_14100bac0_owner* owner /* src: GUESS (low) */ = (Struct_14100bac0_owner*)this;
+    BSGraphics__Renderer* owner /* src: GUESS (low) */ = this;
     int* tlsTagSlot = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
     TagScope tagScope(tlsTagSlot, 0x1F);  // src: GUESS (medium)
 

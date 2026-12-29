@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "types/NiGeometryData.h"
 #include "types/MemoryManager.h"
+#include "types/_nested.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
 
@@ -29,15 +30,7 @@ struct Opaque_140f18700_lengths;
 // Opaque_140f19280_primary: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f19280_primary;
 
-namespace {
-// Struct_140f18e50_firstSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140f18e50_firstSub {
-    unsigned char _pad_0[0x18];
-    int unk18;  // 18
-    unsigned char _pad_1C[0x4];
-};
-static_assert(sizeof(Struct_140f18e50_firstSub) == 0x20, "Struct_140f18e50_firstSub layout");
-}
+// NiObjectGroup in sub_140f18e50: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140f18540_pool: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -333,12 +326,12 @@ void NiTriStripsData::Destruct() {
     SKD_FN(140f18e50);
     (*(void**)this) = NiTriStripsData_vftable;
     if (NiObject_GetGroup(this)) {
-        Struct_140f18e50_firstSub* firstSub = (Struct_140f18e50_firstSub*)NiObject_GetGroup(this);  // src: GUESS (low) sub-object returned by first lookup
+        clib::NiObjectGroup* firstSub = (clib::NiObjectGroup*)NiObject_GetGroup(this);  // src: GUESS (low) sub-object returned by first lookup
         if ((firstSub->unk18)-- == 1) {  // refcount at +0x18 drops to zero
             NiObjectGroup_dtor((char*)firstSub);
             operator_delete_sized(firstSub, 0x20);
         }
-        Struct_140f18e50_firstSub* secondSub = (Struct_140f18e50_firstSub*)NiObject_GetGroup(this);  // src: GUESS (low) sub-object from second lookup
+        clib::NiObjectGroup* secondSub = (clib::NiObjectGroup*)NiObject_GetGroup(this);  // src: GUESS (low) sub-object from second lookup
         if ((secondSub->unk18)-- == 1) {  // refcount at +0x18 drops to zero
             NiObjectGroup_dtor((char*)secondSub);
             operator_delete_sized(secondSub, 0x20);

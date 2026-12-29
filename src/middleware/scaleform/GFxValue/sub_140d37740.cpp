@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include <math.h>
 #include "types/Struct_140d0ac40.h"
+#include "types/GFxMovieRoot.h"
 #include "global_names.h"  // global names
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
@@ -61,18 +62,7 @@ struct Struct_140d37740_disp {
 static_assert(sizeof(Struct_140d37740_disp) == 0xF0, "Struct_140d37740_disp layout");
 }
 
-namespace {
-// Struct_140d37740_root: the part of an object this function uses; src: SHAPE (a view, passed to methods of GFxMovieRoot, field names from there)
-struct Struct_140d37740_root {
-    unsigned char _pad_0[0x38];
-    void* pHeap;  // 38
-    unsigned char _pad_40[0x25A0];
-    unsigned int Flags;  // 25E0
-    unsigned char _pad_25E4[0x584];
-    void* pPlayListOptHead;  // 2B68
-};
-static_assert(sizeof(Struct_140d37740_root) == 0x2B70, "Struct_140d37740_root layout");
-}
+// GFxMovieRoot in sub_140d37740: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140d37740_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -291,7 +281,7 @@ extern "C" char sub_140d37740(GFxASCharacter* a1, GASEnvironment* a2, GASString*
                     if (b)
                         cleared = set;
                     *(uint32_t*)&a1->unk50 = cleared;
-                    Struct_140d37740_root* root = (Struct_140d37740_root*)(*(char*(__fastcall**)(void*))(*(char**)disp + 0xA8))(disp);
+                    GFxMovieRoot* root = (GFxMovieRoot*)(*(char*(__fastcall**)(void*))(*(char**)disp + 0xA8))(disp);
                     uint8_t arg2 = (disp->unkE8 >> 19) & 1;
                     int res = (*(int(__fastcall**)(void*, uint8_t))(*(char**)disp + 0x248))(disp, arg2);
                     if (res == -1) {
@@ -311,11 +301,11 @@ extern "C" char sub_140d37740(GFxASCharacter* a1, GASEnvironment* a2, GASString*
                                     cur->unkC0 = disp;
                                 } else {
                                     disp->unkC0 = root->pPlayListOptHead;
-                                    root->pPlayListOptHead = disp;
+                                    root->pPlayListOptHead = (GFxASCharacter*)disp;
                                 }
                             } else {
                                 disp->unkC0 = root->pPlayListOptHead;
-                                root->pPlayListOptHead = disp;
+                                root->pPlayListOptHead = (GFxASCharacter*)disp;
                             }
                             disp->unkE8 |= 0x80000u;
                             root->Flags |= 0x400u;
@@ -410,7 +400,7 @@ extern "C" char sub_140d37740(GFxASCharacter* a1, GASEnvironment* a2, GASString*
                         }
                         GFxASCharacter_EnsureGeomDataCreated(disp);
                         if (!disp->unk70) {
-                            Struct_140d37740_root* root = (Struct_140d37740_root*)(*(char*(__fastcall**)(void*))(*(char**)disp + 0xA8))(disp);
+                            GFxMovieRoot* root = (GFxMovieRoot*)(*(char*(__fastcall**)(void*))(*(char**)disp + 0xA8))(disp);
                             void* heap = root->pHeap;
                             char* mem = (*(char*(__fastcall**)(void*, uint32_t, long long))(*(char**)heap + 0x50))(heap, 0x40, 0);
                             if (mem)
@@ -422,7 +412,7 @@ extern "C" char sub_140d37740(GFxASCharacter* a1, GASEnvironment* a2, GASString*
                         if (IsMatrix4x4Valid(mat.m)) {
                             Matrix3F* dst = (Matrix3F*)disp->unk70;
                             if (!dst) {
-                                Struct_140d37740_root* root = (Struct_140d37740_root*)(*(char*(__fastcall**)(void*))(*(char**)disp + 0xA8))(disp);
+                                GFxMovieRoot* root = (GFxMovieRoot*)(*(char*(__fastcall**)(void*))(*(char**)disp + 0xA8))(disp);
                                 void* heap = root->pHeap;
                                 char* mem = (*(char*(__fastcall**)(void*, uint32_t, long long))(*(char**)heap + 0x50))(heap, 0x40, 0);
                                 if (mem)

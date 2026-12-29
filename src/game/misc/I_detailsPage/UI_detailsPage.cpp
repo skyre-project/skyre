@@ -538,14 +538,7 @@ struct Struct_1415c7e60_description {
 };
 static_assert(sizeof(Struct_1415c7e60_description) == 0xF0, "Struct_1415c7e60_description layout");
 
-// Struct_1415c7e60_screenshots: ImageScroller with the members this function uses; src: SHAPE (unk<offset>)
-struct Struct_1415c7e60_screenshots {
-    unsigned char _pad_0[0x68];
-    int unk68;  // 68  how many pictures
-    unsigned char _pad_6C[0x24];
-    int unk90;  // 90  the one shown
-};
-static_assert(sizeof(Struct_1415c7e60_screenshots) == 0x94, "Struct_1415c7e60_screenshots layout");
+// DetailsPageEntry in sub_1415c7e60: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 // Struct_1415c7e60_history: the pages the player came through; src: SHAPE (no class identity)
 struct Struct_1415c7e60_history {
@@ -570,7 +563,7 @@ struct Struct_1415c7e60_page {
     unsigned char _pad_E8[0x18];
     Struct_1415c7e60_description* unk100;  // 100
     unsigned char _pad_108[0x88];
-    Struct_1415c7e60_screenshots* unk190;  // 190
+    DetailsPageEntry* unk190;  // 190
 };
 static_assert(sizeof(Struct_1415c7e60_page) == 0x198, "Struct_1415c7e60_page layout");
 
@@ -614,7 +607,7 @@ __forceinline void Accept(Struct_1415c7e60_page* page) {
         ((void (*)(Struct_1415c7e60_button* button))UI_Button3_Activate)(page->unkE0);
     } else if (page->unk88 == kFocus_Buttons) {
         if (page->unkD0 >= page->unkD4) {
-            ((void (*)(Struct_1415c7e60_screenshots* screenshots, bool compact))ImageScroller_SetCompact)(page->unk190, false);
+            ((void (*)(DetailsPageEntry* screenshots, bool compact))ImageScroller_SetCompact)(page->unk190, false);
             page->unk8C = page->unk88;
             page->unk88 = kFocus_Screenshots;
         } else {
@@ -653,8 +646,8 @@ __forceinline void FadeSecondButton(Struct_1415c7e60_page* page) {
 __forceinline void Cancel(Struct_1415c7e60_page* page) {
     if (page->unk88 == kFocus_Screenshots) {
         page->unk88 = page->unk8C;
-        ((void (*)(Struct_1415c7e60_screenshots* screenshots, bool compact))ImageScroller_SetCompact)(page->unk190, true);
-        ((void (*)(Struct_1415c7e60_screenshots* screenshots, bool focused))I_detailsPage_SetFocused)(page->unk190, true);
+        ((void (*)(DetailsPageEntry* screenshots, bool compact))ImageScroller_SetCompact)(page->unk190, true);
+        ((void (*)(DetailsPageEntry* screenshots, bool focused))I_detailsPage_SetFocused)(page->unk190, true);
     } else {
         FadeSecondButton(page);
         const Struct_1415c7e60_history* history = page->unk60;
@@ -688,7 +681,7 @@ __forceinline void Up(Struct_1415c7e60_page* page, bool withSound) {
     }
     page->unkD0 = page->unkD4 - 1;
     ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, page->unkD0), true);
-    ((void (*)(Struct_1415c7e60_screenshots* screenshots, bool focused))I_detailsPage_SetFocused)(page->unk190, false);
+    ((void (*)(DetailsPageEntry* screenshots, bool focused))I_detailsPage_SetFocused)(page->unk190, false);
 }
 
 // Below the last button are the screenshots.
@@ -699,7 +692,7 @@ __forceinline void Down(Struct_1415c7e60_page* page, int below) {
     if (below < count)
         ((void (*)(Struct_1415c7e60_button* button, bool chosen))UI_Button3_SetHighlighted)(Button(page, below), true);
     else
-        ((void (*)(Struct_1415c7e60_screenshots* screenshots, bool focused))I_detailsPage_SetFocused)(page->unk190, true);
+        ((void (*)(DetailsPageEntry* screenshots, bool focused))I_detailsPage_SetFocused)(page->unk190, true);
 }
 
 __forceinline void DownWithController(Struct_1415c7e60_page* page) {
@@ -742,18 +735,18 @@ __forceinline void DownWithKeys(Struct_1415c7e60_page* page) {
 }
 
 __forceinline void ShowScreenshot(Struct_1415c7e60_page* page, bool next) {
-    Struct_1415c7e60_screenshots* screenshots = page->unk190;
-    const int shown = screenshots->unk90;
+    DetailsPageEntry* screenshots = page->unk190;
+    const int shown = screenshots->state;
     int index;
     if (!next) {
         index = shown - 1 > 0 ? shown - 1 : 0;
     } else {
-        index = screenshots->unk68 - 1;
+        index = screenshots->flags - 1;
         if (shown + 1 < index)
             index = shown + 1;
     }
     if (index != shown)
-        ((void (*)(Struct_1415c7e60_screenshots* screenshots, int index))I_detailsPage_SetFocusedSlot)(screenshots, index);
+        ((void (*)(DetailsPageEntry* screenshots, int index))I_detailsPage_SetFocusedSlot)(screenshots, index);
 }
 
 __forceinline bool OnScreenshots(const Struct_1415c7e60_page* page) {

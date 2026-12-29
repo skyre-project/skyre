@@ -39,14 +39,7 @@ struct Struct_140ae7b20_mapObj {
 static_assert(sizeof(Struct_140ae7b20_mapObj) == 0x28, "Struct_140ae7b20_mapObj layout");
 }
 
-namespace {
-// Struct_140ae7b20_mem: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ae7b20_mem {
-    unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
-};
-static_assert(sizeof(Struct_140ae7b20_mem) == 0xA, "Struct_140ae7b20_mem layout");
-}
+// hkaDefaultAnimationControl in sub_140ae7b20: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140ae7b20_r0: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -202,8 +195,8 @@ extern "C" void* sub_140ae7b20(hkbClipGenerator* a1 /* src: LE_MAP */, hkbContex
 
     if (self_->userData == 8) {
         void** tlsMem = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Struct_140ae7b20_mem* mem = (Struct_140ae7b20_mem*)((hkMemoryAllocator*)(tlsMem[11]))->blockAlloc(0xC0);
-        mem->unk08 = 0xC0;
+        hkaDefaultAnimationControl* mem = (hkaDefaultAnimationControl*)((hkMemoryAllocator*)(tlsMem[11]))->blockAlloc(0xC0);
+        mem->memSizeAndFlags = 0xC0;
         long long* ctrl = hkaDefaultAnimationControl_ctor_f5ca0((long long*)mem, 0, 1, 2);
         RefObj* oldCtrl = (RefObj*)self_->animationControl;
         if (oldCtrl && (long long*)oldCtrl != ctrl) {
@@ -247,8 +240,8 @@ extern "C" void* sub_140ae7b20(hkbClipGenerator* a1 /* src: LE_MAP */, hkbContex
                 hkaAnimationControl_setAnimationBinding(existingCtrl, binding);
             } else {
                 void** tlsMem = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                Struct_140ae7b20_mem* mem = (Struct_140ae7b20_mem*)((hkMemoryAllocator*)(tlsMem[11]))->blockAlloc(0xC0);
-                mem->unk08 = 0xC0;
+                hkaDefaultAnimationControl* mem = (hkaDefaultAnimationControl*)((hkMemoryAllocator*)(tlsMem[11]))->blockAlloc(0xC0);
+                mem->memSizeAndFlags = 0xC0;
                 long long bArg = 0;
                 if (binding && binding->animation != nullptr) {
                     bArg = (long long)binding;
@@ -267,8 +260,8 @@ extern "C" void* sub_140ae7b20(hkbClipGenerator* a1 /* src: LE_MAP */, hkbContex
                     hkbClipTriggerArray* newTrig;
                     if (self_->triggers != nullptr) {
                         void** tlsMem = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                        Struct_140ae7b20_mem* mem = (Struct_140ae7b20_mem*)(char*)((hkMemoryAllocator*)(tlsMem[11]))->blockAlloc(0x20);
-                        mem->unk08 = 0x20;
+                        hkaDefaultAnimationControl* mem = (hkaDefaultAnimationControl*)(char*)((hkMemoryAllocator*)(tlsMem[11]))->blockAlloc(0x20);
+                        mem->memSizeAndFlags = 0x20;
                         newTrig = hkbClipTriggerArray_ctor((char*)mem, self_->triggers);
                         RefObj* oldT = (RefObj*)self_->triggers;
                         if (oldT && (char*)oldT != (char*)newTrig) {
@@ -423,8 +416,8 @@ extern "C" void* sub_140ae7b20(hkbClipGenerator* a1 /* src: LE_MAP */, hkbContex
                         void* res = hkbCharacterSetup_getRetargetingSkeletonMapper(s50, (void*)((uintptr_t)bind->originalSkeletonName._data & ~1ULL));
                         if (res) {
                             void** tlsMem = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                            Struct_140ae7b20_mem* mem = (Struct_140ae7b20_mem*)(char*)((hkMemoryAllocator*)(tlsMem[11]))->blockAlloc(0x48);
-                            mem->unk08 = 0x48;
+                            hkaDefaultAnimationControl* mem = (hkaDefaultAnimationControl*)(char*)((hkMemoryAllocator*)(tlsMem[11]))->blockAlloc(0x48);
+                            mem->memSizeAndFlags = 0x48;
                             *(char**)&self_->mapperData = hkaDefaultAnimationControlMapperData_ctor((char*)mem, (char*)res, (char*)bind);
                         }
                     }

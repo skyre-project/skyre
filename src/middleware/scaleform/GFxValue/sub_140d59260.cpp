@@ -1,18 +1,10 @@
 // name: GFx_SpriteMoveTo  // src: GUESS (confidence: medium) (ActionScript moveTo: gives a point in twips to the drawing through sub_140e070a0, as GFxSprite::MoveTo does)
 // sub_140d59260: validates object at a1 via sub_140d606c0, rescales two float params, then calls sub_140d35d50.
 #include "types/GFxSprite.h"
+#include "types/GASFnCall.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140d59260_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GASFnCall, field names from there)
-struct Struct_140d59260_a1 {
-    unsigned char _pad_0[0x30];
-    void* Env;                        // 30
-    int NArgs;                          // 38
-    unsigned char _pad_3C[0x4];
-};
-static_assert(sizeof(Struct_140d59260_a1) == 0x40, "Struct_140d59260_a1 layout");
-}
+// GASFnCall in sub_140d59260: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 struct Val;
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" unsigned int sub_140d35d50(char* a);
@@ -22,7 +14,7 @@ extern "C" void GFxSprite_AcquirePath(GFxSprite* self, int flag);  // 140d5b600
 extern "C" void GFxDrawingContext_MoveTo(void* p, float a, float b);  // 140e070a0
 extern "C" float DAT_141b5be8c;
 
-extern "C" long long sub_140d59260(Struct_140d59260_a1* a1) {
+extern "C" long long sub_140d59260(GASFnCall* a1) {
     char* result = (char*)GFx_SpriteGetTarget((char*)a1);
     GFxSprite* v3 = (GFxSprite*)result;
     if (result) {

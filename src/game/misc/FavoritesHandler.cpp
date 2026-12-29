@@ -53,15 +53,7 @@ struct Opaque_140961190_refKey;
 // Opaque_140962120_eventValue: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140962120_eventValue;
 
-namespace {
-// Struct_140961190_cfg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140961190_cfg {
-    unsigned char _pad_0[0x160];
-    unsigned int unk160;  // 160
-    unsigned char _pad_164[0x4];
-};
-static_assert(sizeof(Struct_140961190_cfg) == 0x168, "Struct_140961190_cfg layout");
-}
+// UI in sub_140961190: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_140961190_refData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -187,8 +179,8 @@ bool FavoritesHandler::TryProcessActivation(ButtonEvent* request__p /* src: GUES
     unsigned char stateCode = GetUserEventIndex(refKey);  // src: GUESS (low)
 
     PlayerCharacter* player = g_pPlayer;  // src: GUESS (high)
-    Struct_140961190_cfg* cfg = (Struct_140961190_cfg*)UI_pInstance;  // src: GUESS (medium)
-    if (cfg->unk160 == 0 &&
+    UI* cfg = (UI*)UI_pInstance;  // src: GUESS (medium)
+    if (cfg->numPausesGame == 0 &&
         (*(unsigned char*)&player->playerFlags.dragonRideTargetLocked & 4) != 0 &&
         stateCode <= 1 &&
         request->value != 0.0f &&
@@ -221,8 +213,8 @@ bool FavoritesHandler::TryProcessActivation(ButtonEvent* request__p /* src: GUES
         isRaceMatch = false;
     }
 
-    Struct_140961190_cfg* cfg2 = (Struct_140961190_cfg*)UI_pInstance;  // src: GUESS (medium)
-    if (cfg2->unk160 > 0 ||
+    UI* cfg2 = (UI*)UI_pInstance;  // src: GUESS (medium)
+    if (cfg2->numPausesGame > 0 ||
         inBadState ||
         hasActiveRef ||
         (beastFormFlag && !isRaceMatch) ||

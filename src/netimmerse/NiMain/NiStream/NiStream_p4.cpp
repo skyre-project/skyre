@@ -14,6 +14,7 @@
 #include "types/NiStream.h"
 #include "types/NiObject.h"
 #include "types/BSStream.h"
+#include "types/_nested.h"
 #include "skd_ints.h"
 #include "mem_alloc_tag_sized_delete_nif.h"
 #include <stddef.h>
@@ -241,13 +242,7 @@ extern "C" unsigned int NiBinaryStream_GetLine(NiBinaryStream* in, void* buf, un
 extern "C" bool GetGlobal_ae2c0();  // 140eae2c0
 extern "C" char* crt_strstr_a97e6(const char* hay, const char* needle);  // 1415a97e6
 extern "C" unsigned int NiBinaryStream_PutS(void* out, const void* text);  // 140eae250
-namespace {
-// Struct_140ee6670_strEntry: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of BSFixedString, field names from there)
-struct Struct_140ee6670_strEntry {
-    void* data;  // 00
-};
-static_assert(sizeof(Struct_140ee6670_strEntry) == 0x8, "Struct_140ee6670_strEntry layout");
-}
+// BSFixedString in sub_140ee6670: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" unsigned BSFixedString_length(void* fixedStr);  // 140eb1380
 extern "C" void NiStream_SaveRTTI(NiStreamData* s);  // 140ee7560
 extern "C" void NiStream_UpdateObjectGroups(NiStreamData* s);  // 140ee8110
@@ -899,7 +894,7 @@ bool NiStream::SaveStream_140ee6670() {
     wrSize = 4;
     Wr(out, &maxLen, 4, &wrSize);
     for (unsigned short j = 0; j < self->strCount; ++j) {  // src: GUESS (medium)
-        Struct_140ee6670_strEntry* strEntry = &((Struct_140ee6670_strEntry*)self->strData)[(unsigned)j];  // src: GUESS (medium)
+        clib::BSFixedString* strEntry = &((clib::BSFixedString*)self->strData)[(unsigned)j];  // src: GUESS (medium)
         wrSize = BSFixedString_length(strEntry);
         char* strChars = (char*)strEntry->data;  // src: GUESS (medium)
         out = self->out;

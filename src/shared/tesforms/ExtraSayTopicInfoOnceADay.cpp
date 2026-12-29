@@ -7,14 +7,7 @@
 #include "mem_tag_ref_rwlock_havok_alloc.h"
 #include "global_names.h"  // global names
 
-namespace {
-// Struct_140186d10_node: a record only this function uses, as far as it is known; src: SHAPE (used as SayTopicOnceADayNode by the code it comes from or goes to, field names from there)
-struct Struct_140186d10_node {
-    unsigned char _pad_0[0x8];
-    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140186d10_node) == 0x10, "Struct_140186d10_node layout");
-}
+// SayTopicOnceADayNode in sub_140186d10: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_14018fac0_iter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -120,9 +113,9 @@ void** ExtraSayTopicInfoOnceADay::Destruct() {
         }
         SayTopicOnceADayListNode* pairHead = (SayTopicOnceADayListNode*)extra[2];  // src: GUESS (medium) (list head reloaded for second pass)
         if (pairHead) {
-            for (Struct_140186d10_node* node = (Struct_140186d10_node*)pairHead->next; node; *(void**)& pairHead->next = node) {  // src: GUESS (low) (chain walk)
+            for (SayTopicOnceADayNode* node = (SayTopicOnceADayNode*)pairHead->next; node; *(void**)& pairHead->next = node) {  // src: GUESS (low) (chain walk)
                 void** nextSlot = (void**)&node->next;  // src: GUESS (low) (link field)
-                node = (Struct_140186d10_node*)*nextSlot;
+                node = (SayTopicOnceADayNode*)*nextSlot;
                 *nextSlot = 0;
                 SayTopicOnceADayNode* head = pairHead->next;  // src: GUESS (low) (detached node)
                 if (head)

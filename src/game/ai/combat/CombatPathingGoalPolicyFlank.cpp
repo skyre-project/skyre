@@ -30,8 +30,6 @@ struct Struct_14089c9f0_newPtr {
 };
 static_assert(sizeof(Struct_14089c9f0_newPtr) == 0xC, "Struct_14089c9f0_newPtr layout");
 }
-namespace {
-}
 extern "C" char* sub_140860ba0(BSTArrayAllocatorFunctor* a1, void* a2);
 extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
@@ -40,14 +38,6 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_143255124;
 extern "C" int DAT_143255120;
 struct BGSSaveGameBuffer;
-namespace {
-// Struct_140899d90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140899d90_self {
-    unsigned char _pad_0[0x30];
-    void* unk30;  // 30
-};
-static_assert(sizeof(Struct_140899d90_self) == 0x38, "Struct_140899d90_self layout");
-}
 struct VObj;
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 extern "C" void CombatPathingGoalPolicyFindTargetLocation_SaveGame(void* a, void* b);  // 14085d1f0
@@ -122,7 +112,7 @@ int CombatPathingGoalPolicyFlank::GetClassType() {
 // sub_140899d90: calls sub_14085d1f0(a,b), then tail-calls sub_140854fa0(b, a->field_30).
 void CombatPathingGoalPolicyFlank::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140899d90);
-    Struct_140899d90_self* self /* src: GUESS (medium) */ = (Struct_140899d90_self*)this;
+    CombatPathingGoalPolicyFlank* self /* src: GUESS (medium) */ = this;
     // Base save first, then the sub-object at +0x30 is saved through the same stream.
     CombatPathingGoalPolicyFindTargetLocation_SaveGame(self, stream);
     CombatObject_Save(stream, self->unk30);

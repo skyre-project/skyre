@@ -11,6 +11,7 @@
 #include "types/GFxMeshSet.h"
 #include "types/GFxDisplayContext.h"
 #include "types/GFxScale9GridInfo.h"
+#include "types/GFxShapeBase.h"
 #include "array_element.h"
 #include <math.h>
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
@@ -58,14 +59,6 @@ struct Struct_140e23da0_tbl_el {
 };
 }
 
-namespace {
-// Struct_140e23da0_a1: a record only this function uses, as far as it is known; src: SHAPE (the class is GFxShapeBase, field names from there)
-struct Struct_140e23da0_a1 {
-    void* __vftable;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-};
-static_assert(sizeof(Struct_140e23da0_a1) == 0x10, "Struct_140e23da0_a1 layout");
-}
 
 namespace {
 struct Struct_140e23da0_rsi;
@@ -167,7 +160,7 @@ void pushPt(char* r, float x, float y) {
 }
 }  // namespace
 
-extern "C" void sub_140e23da0(Struct_140e23da0_a1* self, GFxMeshSet* meshSet, float tolerance, GFxDisplayContext* renderInfo, GFxScale9GridInfo* scale9GridInfo, float maxStrokeExtent) {
+extern "C" void sub_140e23da0(GFxShapeBase* self, GFxMeshSet* meshSet, float tolerance, GFxDisplayContext* renderInfo, GFxScale9GridInfo* scale9GridInfo, float maxStrokeExtent) {
     Struct_140e23da0_rsi* rsi = (Struct_140e23da0_rsi*)renderInfo->pMeshCacheManager->pRenderGen;
     char* em = (char*)&rsi->unk10;
     Iter iter;

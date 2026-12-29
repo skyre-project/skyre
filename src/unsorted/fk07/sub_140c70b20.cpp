@@ -5,6 +5,7 @@
 #include <new>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "types/hkDataClass.h"
 
 namespace {
 // Struct_140c70b20_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -18,18 +19,12 @@ static_assert(sizeof(Struct_140c70b20_a1) == 0x44, "Struct_140c70b20_a1 layout")
 // Opaque_140c70b20_subNode: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140c70b20_subNode;
 
-namespace {
-// Struct_140c70b20_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
-struct Struct_140c70b20_a2 {
-    void* unk00;  // 00
-};
-static_assert(sizeof(Struct_140c70b20_a2) == 0x8, "Struct_140c70b20_a2 layout");
-}
+// hkDataClass in sub_140c70b20: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 
 struct ArrData {
-    Struct_140c70b20_a2* data;
+    hkDataClass* data;
     int size;
     int capacityAndFlags;
 };
@@ -79,7 +74,7 @@ __forceinline NodeHandle::~NodeHandle() {
 
 }  // namespace
 
-extern "C" void sub_140c70b20(char* writerState /* src: GUESS (low) */, Struct_140c70b20_a2* classDesc /* src: GUESS (low) */) {
+extern "C" void sub_140c70b20(char* writerState /* src: GUESS (low) */, hkDataClass* classDesc /* src: GUESS (low) */) {
     const char* name = hkDataClass_getName((char*)classDesc);
     int found = (int)(intptr_t)hkCachedHashMap_getWithDefault(writerState + 0x48, (void*)name, (void*)(intptr_t)-1);
     if (found == -1) {
@@ -92,7 +87,7 @@ extern "C" void sub_140c70b20(char* writerState /* src: GUESS (low) */, Struct_1
         if (hasParent) {
             NodeHandle tmp;
             char* parent = hkDataClass_getParent((char**)classDesc, (char*)&tmp);
-            sub_140c70b20(writerState, (Struct_140c70b20_a2*)parent);
+            sub_140c70b20(writerState, (hkDataClass*)parent);
         }
 
         intptr_t idx = ((Struct_140c70b20_a1*)writerState)->unk40;
@@ -103,9 +98,9 @@ extern "C" void sub_140c70b20(char* writerState /* src: GUESS (low) */, Struct_1
         if (mainArr->size == (mainArr->capacityAndFlags & 0x3FFFFFFF)) {
             hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, mainArr, 8);
         }
-        Struct_140c70b20_a2* slot = &mainArr->data[(intptr_t)mainArr->size];
+        hkDataClass* slot = &mainArr->data[(intptr_t)mainArr->size];
         if (slot) {
-            slot->unk00 = classDesc->unk00;
+            slot->impl = classDesc->impl;
         }
         mainArr->size++;
 
@@ -146,7 +141,7 @@ extern "C" void sub_140c70b20(char* writerState /* src: GUESS (low) */, Struct_1
                 if (subNode) {
                     NodeHandle subTmp;
                     hkDataClass_ctor((char*)&subTmp, (char*)subNode);
-                    sub_140c70b20(writerState, (Struct_140c70b20_a2*)(&subTmp));
+                    sub_140c70b20(writerState, (hkDataClass*)(&subTmp));
                     n = localArr.size;
                 }
                 ++i;

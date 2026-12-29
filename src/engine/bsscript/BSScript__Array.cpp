@@ -16,16 +16,6 @@
 #include "global_names.h"  // global names
 struct Variant;
 extern "C" void BSScript_Variable_Cleanup(void* v /* src: GUESS (low) */);  // 141491a00
-namespace {
-// Struct_14149bd30_a1_3: the part of an object this function uses; src: SHAPE (a view, used as BSScript::Array by the code it comes from or goes to, field names from there)
-struct Struct_14149bd30_a1_3 {
-    unsigned char _pad_0[0x10];
-    unsigned int elementCount;  // 10
-};
-static_assert(sizeof(Struct_14149bd30_a1_3) == 0x14, "Struct_14149bd30_a1_3 layout");
-}
-namespace {
-}
 // Opaque_14149bd30_tmp: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14149bd30_tmp;
 namespace {
@@ -114,13 +104,9 @@ struct ScrapPtr {
 
 }
 struct BSScript__IVMSaveLoadInterface;
-namespace {
-}
 extern "C" void BSScript_Variable_PreSave(void* p, BSScript__IVMSaveLoadInterface* a2);  // 141490ac0
 extern "C" void BSScript_Internal_WritableStringTable_AddToStringTableCI(void* p, void* q);  // 1414ab2b0
 struct BSStorage;
-namespace {
-}
 extern "C" bool BSScript_Variable_WriteVariable(void* elem, BSStorage* a2, const BSScript__IVMSaveLoadInterface* a3);  // 141490c60
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 struct BSScript__IVirtualMachine;
@@ -196,7 +182,7 @@ void BSScript__Array::CastToString(char* buffer /* src: GUESS (medium) */, unsig
 
         bool truncated = false;
         unsigned int i = 0;
-        if ((((Struct_14149bd30_a1_3*)array)->elementCount) > 0) {
+        if ((((BSScript__Array*)array)->elementCount) > 0) {
             do {
                 if (truncated)
                     break;
@@ -205,7 +191,7 @@ void BSScript__Array::CastToString(char* buffer /* src: GUESS (medium) */, unsig
 
                 size_t len = strlen((char*)tmp);
                 unsigned int extra = (i != 0 ? 2u : 0u) + (unsigned int)len;
-                unsigned int limit = (i == (((Struct_14149bd30_a1_3*)array)->elementCount) - 1) ? (rem - 2) : (rem - 7);
+                unsigned int limit = (i == (((BSScript__Array*)array)->elementCount) - 1) ? (rem - 2) : (rem - 7);
                 truncated = extra >= limit;
 
                 if (i != 0) {
@@ -227,7 +213,7 @@ void BSScript__Array::CastToString(char* buffer /* src: GUESS (medium) */, unsig
 
                 ++i;
                 dst += step;
-            } while (i < (((Struct_14149bd30_a1_3*)array)->elementCount));
+            } while (i < (((BSScript__Array*)array)->elementCount));
         }
 
         *(unsigned short*)dst = ']';

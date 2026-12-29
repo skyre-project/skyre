@@ -66,15 +66,7 @@ struct Struct_140d28d60_gFinal {
 static_assert(sizeof(Struct_140d28d60_gFinal) == 0x14, "Struct_140d28d60_gFinal layout");
 }
 
-namespace {
-// Struct_140d28d60_mem5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_140d28d60_mem5 {
-    void* unk00;  // 00
-    unsigned char _pad_8[0x18];
-    void* unk20;  // 20
-};
-static_assert(sizeof(Struct_140d28d60_mem5) == 0x28, "Struct_140d28d60_mem5 layout");
-}
+// GASCFunctionObject in sub_140d28d60: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 struct Obj;
 
@@ -364,11 +356,11 @@ extern "C" void sub_140d28d60(GASGlobalContext* a1, GFxMovieRoot* a2) {
     GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)((int64_t*)a1 + 0xA0), (int64_t*)a1 + 0xA0, (void**)&v210, HashInt(&v233));
 
     heap = (void**)a1->pHeap;
-    Struct_140d28d60_mem5* mem5 = (Struct_140d28d60_mem5*)(*(AllocFn*)((char*)*heap + 0x50))(heap, 0x70, 0);
+    GASCFunctionObject* mem5 = (GASCFunctionObject*)(*(AllocFn*)((char*)*heap + 0x50))(heap, 0x70, 0);
     if (mem5) {
         GASCFunctionObject_ctor_16080((void**)mem5, (void**)&v214, (void*)GASMovieClipCtorFunction_GlobalCtor);
-        mem5->unk00 = vtbl_141a28d58;
-        mem5->unk20 = vtbl_141a28de0;
+        mem5->__vftable = vtbl_141a28d58;
+        mem5->objectInterfaceVtable = vtbl_141a28de0;
     } else {
         mem5 = nullptr;
     }

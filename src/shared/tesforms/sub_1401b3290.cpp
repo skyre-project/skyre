@@ -1,6 +1,7 @@
 // name: TESWorldSpace::UnloadCachedCells  // src: GUESS (confidence: medium) (releases cached cell arrays at +0xc8/+0xd0, then calls BGSTerrainManager::UnloadAll, suggesting a wo)
 #include "skd_ints.h"
 #include "global_names.h"  // global names
+#include "types/TESObjectCELL.h"
 struct BGSTerrainManager;
 struct TESObjectCELL;
 struct TESDataHandler;
@@ -12,17 +13,7 @@ struct Opaque_1401b3290_cached;
 // Opaque_1401b3290_slot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401b3290_slot;
 
-namespace {
-// Struct_1401b3290_entry: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of TESObjectCELL, field names from there)
-struct Struct_1401b3290_entry {
-    unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
-    unsigned char _pad_14[0x30];
-    unsigned char cellState;  // 44
-    unsigned char _pad_45[0x3];
-};
-static_assert(sizeof(Struct_1401b3290_entry) == 0x48, "Struct_1401b3290_entry layout");
-}
+// TESObjectCELL in sub_1401b3290: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 namespace {
 // Struct_1401b3290_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -77,9 +68,9 @@ extern "C" void sub_1401b3290(Struct_1401b3290_node* node /* src: GUESS (medium)
     if (g_TES_index != 0) {
         do {
             unsigned long long byteOffset = index * 8;  // src: GUESS (medium)
-            Struct_1401b3290_entry* entry = (Struct_1401b3290_entry*)*(char**)(byteOffset + (char*)nodeBase->unkD0);  // src: GUESS (medium)
+            TESObjectCELL* entry = (TESObjectCELL*)*(char**)(byteOffset + (char*)nodeBase->unkD0);  // src: GUESS (medium)
             if (entry != 0 && (entry->cellState < 6 || 7 < entry->cellState) &&
-                ((entry->unk10 >> 0x15) & 1) == 0) {
+                ((entry->formFlags >> 0x15) & 1) == 0) {
                 char released = TESObjectCELL_IsReferenceListLocked(entry);  // src: GUESS (low)  // retail 0x1401b3330: rcx = the cell
                 if (released == 0) {
                     TESDataHandler_UnloadCell_bbc80(g_pTESDataHandler, (TESObjectCELL*)*(void**)(byteOffset + (char*)nodeBase->unkD0));

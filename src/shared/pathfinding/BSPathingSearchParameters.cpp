@@ -3,17 +3,7 @@
 #include "types/BSPathingSearchParameters.h"
 #include "types/PathingStreamSaveGame.h"
 #include "types/PathingStreamLoadGame.h"
-namespace {
-// Struct_141244c40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_141244c40_self {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
-    unsigned char _pad_C[0x4];
-};
-static_assert(sizeof(Struct_141244c40_self) == 0x10, "Struct_141244c40_self layout");
-}
+#include "types/_nested.h"
 namespace {
 // Struct_141244ca0_fields: a record only this function uses, as far as it is known; src: SHAPE (used as BSPathingSearchParameters by the code it comes from or goes to, field names from there)
 struct Struct_141244ca0_fields {
@@ -29,13 +19,13 @@ static_assert(sizeof(Struct_141244ca0_fields) == 0x10, "Struct_141244ca0_fields 
 // sub_141244c40: calls two float vfuncs (slot 1) and two uint16 vfuncs (slot 6) on a2 using fields of a1; tail-jumps the last.
 long long BSPathingSearchParameters::Write(PathingStreamSaveGame* arStream /* name src: FO4_PDB */) {
     SKD_FN(141244c40);
-    Struct_141244c40_self* request /* src: GUESS (medium) */ = (Struct_141244c40_self*)this;
-    Struct_141244c40_self* self = request;
-    float goalX = self->unk00;  // src: GUESS (low)
+    clib::BSPathingSearchParameters* request /* src: GUESS (medium) */ = (clib::BSPathingSearchParameters*)this;
+    clib::BSPathingSearchParameters* self = request;
+    float goalX = self->preferredCostFactor;  // src: GUESS (low)
     ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_1)(arStream, goalX);
-    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_1)(arStream, self->unk04);
-    ((void (*)(void*, unsigned short))(*(PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_6)(arStream, self->unk08);
-    return ((long long (*)(void*, unsigned short))(*(PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_6)(arStream, self->unk0A);
+    ((void (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_1)(arStream, self->tangentSmoothingFactor);
+    ((void (*)(void*, unsigned short))(*(PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_6)(arStream, self->retryCount);
+    return ((long long (*)(void*, unsigned short))(*(PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_6)(arStream, self->flags);
 }
 
 // sub_141244ca0  name: BSPathingSearchParameters::Read  // src: FO4_PDB (BSPathingSearchParameters::Read, exact hash of the masked bytes, unique on both sides)
