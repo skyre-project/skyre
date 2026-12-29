@@ -81,7 +81,7 @@ void NiCullingProcess::SetFrustum(void* src /* src: GUESS (medium) */) {
 
 // sub_140f048b0  name: NiCullingProcess::NiCullingProcess  // src: GUESS (confidence: high) (sets the vtable, the visible set and an empty frustum with its planes)
 // NiCullingProcess ctor: sets vtable, fields, inits sub-objects at +0x20/+0x3c/+0xac; returns this.
-NiCullingProcess* NiCullingProcess::sub_140f048b0(NiVisibleArray* visibleSet /* src: GUESS (medium) */, unsigned char useVirtualAppend /* src: GUESS (medium) */) {
+NiCullingProcess* NiCullingProcess::ctor(NiVisibleArray* visibleSet /* src: GUESS (medium) */, unsigned char useVirtualAppend /* src: GUESS (medium) */) {
     SKD_FN(140f048b0);
     u64 n;  // src: GUESS (low) loop count, reused as zero below
     u64 c;  // src: GUESS (low) loop counter for planes

@@ -47,8 +47,8 @@ struct BGSSaveGameBuffer {
     __forceinline void SaveDataEndian(const void* src, unsigned n) { SaveDataEndian(src, n, n <= 8 ? n : 4, 0); }
     SKD_METHOD BGSSaveGameBuffer* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_14063a250
     SKD_METHOD void SaveFormID(unsigned* handle /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */);     // sub_14064c5d0
-    SKD_METHOD long long sub_14078bf40(Opaque_14078bf40_container__p* container__p /* src: GUESS (low) */); // sub_14078bf40
-    SKD_METHOD void* sub_1407d9c60();                   // sub_1407d9c60
+    SKD_METHOD long long ConditionedSaveGameArray(Opaque_14078bf40_container__p* container__p /* src: GUESS (low) */); // sub_14078bf40
+    SKD_METHOD void* GlobalSaveGame();                   // sub_1407d9c60
     SKD_METHOD void* SaveData32(const void* src /* src: GUESS (medium) */); // sub_1408f3250
     SKD_METHOD long long Save(void* handler__p, int count /* src: GUESS (medium) */);          // sub_140639a20
     SKD_METHOD long long Load(NiBinaryStream* apFile /* name src: FO4_PDB */); // sub_140639990

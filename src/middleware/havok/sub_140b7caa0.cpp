@@ -26,7 +26,7 @@ extern "C" long long sub_140b7caa0(hkpBroadPhaseBorder* self) {
     if (world) {
         long long* phantomBatch = (long long*)&self->phantoms[0];
         long long remaining = 6;
-        world->sub_140b56780(phantomBatch, 6);
+        world->removePhantomBatch(phantomBatch, 6);
         do {
             hkpPhantom_removePhantomOverlapListener((void*)*phantomBatch, ((Struct_140b7caa0_self*)self)->unk18);
             hkReferencedObject_RemoveReference((RefObj*)*phantomBatch);

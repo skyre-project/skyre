@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_14089e220_slots) == 0x40, "Struct_14089e220_slots la
 
 extern "C" PathingStreamLoadGame* PathingStreamLoadGame_ctor(PathingStreamLoadGame* a, void* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void* a);  // 1407abb00
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 extern "C" long long CombatPathingGoalPolicyFindTargetLocation_LoadGame(void* a, BGSLoadGameBuffer* b);  // 14085d210
 extern "C" void* CombatPathingSearchPolicyFlank_LoadGame(void* a, BGSLoadGameBuffer* b);  // 14089b400
 
@@ -93,7 +93,7 @@ extern "C" void* sub_14089e220(Struct_14089e220_slots* slots /* src: GUESS (medi
             ((PolymorphicObject*)resolved)->DeletingDtor(1);
     }
     CombatPathingGoalPolicyFindTargetLocation_LoadGame((long long*)slots + 1, source);
-    newFx = sub_140855090(source);
+    newFx = ReadTaggedObject_55090(source);
     oldFx = (NiRefObject*)slots->unk38;
     if ((volatile long*)oldFx != (volatile long*)newFx) {
         if (newFx)

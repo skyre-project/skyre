@@ -388,12 +388,12 @@ struct SteerOut {
 }
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
-extern "C" void* sub_1407a3f10(void);
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" int crt_atexit(void (*func)(void));
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
-extern "C" void BSFixedString_Release_On_9dd40(void);
+extern "C" void* MovementHandlerAgentPlayerControls_GetAgentType_a3f10(void);  // 1407a3f10
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
+extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
+extern "C" void BSFixedString_Release_On_9dd40(void);  // 14179dd40
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14324fda0;
 extern "C" char DAT_14324fd98[];

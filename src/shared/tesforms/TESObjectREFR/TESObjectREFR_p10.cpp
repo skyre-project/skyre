@@ -429,7 +429,7 @@ struct Struct_1402eebe0_entry {
 static_assert(sizeof(Struct_1402eebe0_entry) == 0x10, "Struct_1402eebe0_entry layout");
 }
 extern "C" void* ExtraDataList_GetModelSwap(void* q);  // 14016fbd0
-extern "C" int sub_1403afeb0(void* o);
+extern "C" int TESActorBase_GetSex(void* o);  // 1403afeb0
 extern "C" void* TESBipedModelForm_GetFormAsBipedModel(void* o);  // 1401df590
 extern "C" void* TESBipedModelForm_GetWorldTESModel(TESBipedModelForm* o, unsigned int id);  // 1401df8d0
 extern "C" void* RTDynamicCast_a97da(void* p, long off, void* from, void* to, int cv);  // 1415a97da
@@ -1452,7 +1452,7 @@ TESModel* TESObjectREFR::GetTESModel() {
         if (obj->formType == FormType::kNPC) {
             char* npcTable = ((char*)((TESNPC*)obj)->race);  // src: GUESS (medium) (NPC +0x158 table)
             if (npcTable) {
-                int index = sub_1403afeb0(obj);  // src: GUESS (medium)
+                int index = TESActorBase_GetSex(obj);  // src: GUESS (medium)
                 Struct_1402eebe0_entry* entry = (Struct_1402eebe0_entry*)&((Struct_ExtraModelSwap_modelSwap_el*)npcTable)[((long long)index * 5 + 0x13)];  // src: GUESS (medium)
                 if (((int (*)(void* q))BSFixedString_length)(&entry->unk08) == 0)
                     entry = (Struct_1402eebe0_entry*)&((TESRace*)npcTable)->skeletonModels[0].__vftable;
@@ -1471,7 +1471,7 @@ TESModel* TESObjectREFR::GetTESModel() {
         return nullptr;
     TESForm* owner = this->GetOwner();  // src: GUESS (high) (GetOwner per known names)
     if (owner && owner->formType == FormType::kNPC)
-        id = sub_1403afeb0(owner);
+        id = TESActorBase_GetSex(owner);
     return (TESModel*)TESBipedModelForm_GetWorldTESModel(lookup, id);
 }
 

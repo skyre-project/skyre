@@ -152,7 +152,7 @@ static void WriteHandleRef(char* stream /* src: GUESS (medium) */, unsigned hand
     if (ref)
         ReleaseRef(ref);
 }
-extern "C" CombatProjectileAimController* sub_140855090(char* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(char* stream);  // 140855090
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s, void* dst, unsigned n, unsigned a4);  // 140637e70
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned want, unsigned elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned want, unsigned count, unsigned a4, unsigned a5, unsigned elemSize);  // 140ce0d50
@@ -220,10 +220,10 @@ struct ScrapArray {
     unsigned int cap;
     unsigned int pad;
 };
-extern "C" unsigned char CombatTargetLocationSearch_ReserveGoalLocation(CombatTargetLocationSearch* a1, unsigned int idx);
-extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);
-extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* count, void** alloc, char* data, unsigned cap, unsigned index, int elem);
-extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);
+extern "C" unsigned char CombatTargetLocationSearch_ReserveGoalLocation(CombatTargetLocationSearch* a1, unsigned int idx);  // 140859e80
+extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* count, void** alloc, char* data, unsigned cap, unsigned index, int elem);  // 140ce0ab0
+extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];
 namespace {
@@ -436,26 +436,26 @@ extern "C" float DAT_1420a2440;
 extern "C" float DAT_1420a2470;
 extern "C" char* DAT_1431df208;
 extern "C" char* DAT_143254a78;
-extern "C" float GetShortestAngleDifference(float a, float b);
-extern "C" float CombatTargetLocationSearch_CalculateActorWidth(float a, float b);
-extern "C" bool CombatTargetReservation_FindTargetReservations(__int64 a1, unsigned int* a2, unsigned int a3, OutputScrapArray* a4);
-extern "C" void CombatTargetReservation_GetUnreservedAngle(__int64 a1, unsigned int* a2, float a3, void* a4);
-extern "C" uint32_t sorted_uint32_lower_bound(UInt32Array* a1, const uint32_t* a2);
-extern "C" void AngleRange_Init(void* a1, float a2, float a3);
-extern "C" bool CombatNavmeshSearchT_ResolveMoveAlongSurface_NoResult(const float* a1, const Vec3* a2, RayCollector* a3);
-extern "C" bool CombatNavmeshSearch_HasReachableNavmeshPath(CombatPathBuilder* a1, long long a2, void* a3);
-extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
-extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);
-extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);
-extern "C" void BSReadWriteLock_UnlockForRead(void* p);
-extern "C" float NiPoint3_GetUnclampedZAngleFromVector(float* p);
-extern "C" void* BSPathingLocation_ctor_b65c0(void* a1);
+extern "C" float GetShortestAngleDifference(float a, float b);  // 1404728f0
+extern "C" float CombatTargetLocationSearch_CalculateActorWidth(float a, float b);  // 14085a0b0
+extern "C" bool CombatTargetReservation_FindTargetReservations(__int64 a1, unsigned int* a2, unsigned int a3, OutputScrapArray* a4);  // 14085aad0
+extern "C" void CombatTargetReservation_GetUnreservedAngle(__int64 a1, unsigned int* a2, float a3, void* a4);  // 14085b750
+extern "C" uint32_t sorted_uint32_lower_bound(UInt32Array* a1, const uint32_t* a2);  // 14085fef0
+extern "C" void AngleRange_Init(void* a1, float a2, float a3);  // 140860550
+extern "C" bool CombatNavmeshSearchT_ResolveMoveAlongSurface_NoResult(const float* a1, const Vec3* a2, RayCollector* a3);  // 1408693f0
+extern "C" bool CombatNavmeshSearch_HasReachableNavmeshPath(CombatPathBuilder* a1, long long a2, void* a3);  // 1408df670
+extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
+extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
+extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
+extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
+extern "C" float NiPoint3_GetUnclampedZAngleFromVector(float* p);  // 140edbe70
+extern "C" void* BSPathingLocation_ctor_b65c0(void* a1);  // 1411b65c0
 extern "C" char* sub_1411b66b0(char* out, char* src);
-extern "C" void BSPathingLocation_dtor_b6ab0(void* self);
-extern "C" bool BSPathingLocation_GetFastNavMeshTriLocation(unsigned* self, long long* out);
-extern "C" unsigned char BSPathingLocation_HasNavMeshData(char* a);
-extern "C" unsigned char BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);
-extern "C" __m128 sincosf_a8050(float x);
+extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
+extern "C" bool BSPathingLocation_GetFastNavMeshTriLocation(unsigned* self, long long* out);  // 1411b6fc0
+extern "C" unsigned char BSPathingLocation_HasNavMeshData(char* a);  // 1411b7080
+extern "C" unsigned char BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0
+extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 // 1415a8050
 namespace {
 
@@ -582,8 +582,8 @@ struct Struct_140859e80_vtbl {
 };
 static_assert(sizeof(Struct_140859e80_vtbl) == 0x10, "Struct_140859e80_vtbl layout");
 }
-extern "C" CombatTargetLocation* CombatTargetMap_ReserveTarget(void* a1, unsigned int a2, void* a3, const void* a4);
-extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);
+extern "C" CombatTargetLocation* CombatTargetMap_ReserveTarget(void* a1, unsigned int a2, void* a3, const void* a4);  // 14085c1a0
+extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 // 140199fa0
 namespace {
 struct RefObj {
@@ -634,9 +634,9 @@ struct LockGuard_140859e80 {
     }
 };
 }
-extern "C" unsigned int BSCRC32_Hash(const char* s);
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
+extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_143254b44;
 extern "C" unsigned DAT_143254b40;
@@ -748,7 +748,7 @@ void CombatTargetLocationSearch::Save(BGSSaveGameBuffer* stream /* src: GUESS (m
 // Written from the retail asm (combat3, 2026-11-22): ours skipped it as a stub when a mid-fight save was loaded.
 void CombatTargetLocationSearch::LoadGame_14085a3c0(BGSLoadGameBuffer* stream /* src: GUESS (high) */) {
     SKD_FN(14085a3c0);
-    this->targetLocationSearchResult = sub_140855090((char*)stream);
+    this->targetLocationSearchResult = ReadTaggedObject_55090((char*)stream);
 
     unsigned count = stream->ReadVarCount();  // src: GUESS (high)
     bool store = true;  // src: GUESS (high)

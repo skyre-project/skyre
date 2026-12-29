@@ -356,7 +356,7 @@ struct Struct_140274ae0_child {
 static_assert(sizeof(Struct_140274ae0_child) == 0x130, "Struct_140274ae0_child layout");
 }
 extern "C" char DAT_1433d49d8[];
-extern "C" void sub_140274ae0(LightAttachParentNode* node);
+extern "C" void TESObjectLIGH_StopParticlesRecursive(LightAttachParentNode* node);  // 140274ae0
 struct TESObjectREFR;
 struct TESBoundObject;
 namespace {
@@ -985,7 +985,7 @@ void TESObjectLIGH::StopParticlesRecursive(LightAttachParentNode* node /* src: G
                     }
                 }
             } else {
-                sub_140274ae0((LightAttachParentNode*)child);
+                TESObjectLIGH_StopParticlesRecursive((LightAttachParentNode*)child);
             }
         }
         index = (unsigned int)(index + 1);

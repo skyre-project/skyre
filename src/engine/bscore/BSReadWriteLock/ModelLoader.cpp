@@ -568,7 +568,7 @@ static __forceinline void releaseHandle(BSResourceEntry* obj, Struct_140197aa0_r
         v = got;
     }
 }
-extern "C" void sub_140197aa0(Struct_1401952c0* ctx, Struct_140197aa0_node* node);
+extern "C" void ModelLoader_LoadAddons(Struct_1401952c0* ctx, Struct_140197aa0_node* node);
 extern "C" void* crt_local_stdio_printf_options();  // 1401188a0
 extern "C" __declspec(dllimport) int __stdio_common_vsprintf_s(
     unsigned long long options,
@@ -1524,7 +1524,7 @@ void ModelLoader::LoadAddons(void* node__p) {
             if (child != 0) {
                 long long childNode = (long long)((NiObject*)child)->AsNode();  // src: GUESS (medium)
                 if (childNode != 0)
-                    sub_140197aa0(ctx, (Struct_140197aa0_node*)childNode);
+                    ModelLoader_LoadAddons(ctx, (Struct_140197aa0_node*)childNode);
             }
             ++childIdx;
         } while ((unsigned)childIdx < (unsigned short)node->unk122);

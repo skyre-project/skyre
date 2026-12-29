@@ -99,7 +99,7 @@ extern "C" void sub_140af2aa0(hkbStateMachine* self, char flags /* name src: FO4
             hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, arr, w, 0x10);
         }
         arr->unk08 = 1;
-        **(long long**)childrenInfo->unk00 = (long long)self->sub_140af8c70();
+        **(long long**)childrenInfo->unk00 = (long long)self->getCurrentActiveChild();
         *(char*)&((Struct_140af2aa0_unk00*)(*(char**)childrenInfo->unk00))->unk0A = 1;
         childrenInfo->unk0A = 1;
         return;

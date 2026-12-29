@@ -312,7 +312,7 @@ static_assert(sizeof(Struct_1407eaff0_entry) == 0x48, "Struct_1407eaff0_entry la
 }
 extern "C" char DAT_14331f190[];
 extern "C" char DAT_14331f1a0[];
-extern "C" float sub_1407eaff0(Struct_1407eaff0_self* self /* src: GUESS (high) */);
+extern "C" float FlameProjectile_FindFlameConeAngle(Struct_1407eaff0_self* self /* src: GUESS (high) */);
 struct Projectile;
 struct TESObjectREFR;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
@@ -672,7 +672,7 @@ L19:
     childIdx = 0;
     // Recurse into each child and keep the running maximum.
     do {
-        float childValue = sub_1407eaff0((Struct_1407eaff0_self*)(*(char**)((char*)childOwner->unk118 + 8 * childIdx)));  // src: GUESS (medium)
+        float childValue = FlameProjectile_FindFlameConeAngle((Struct_1407eaff0_self*)(*(char**)((char*)childOwner->unk118 + 8 * childIdx)));  // src: GUESS (medium)
         result = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(childValue), _mm_set_ss(maxValue)));
         childIdx++;
         maxValue = result;

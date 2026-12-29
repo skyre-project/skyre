@@ -173,7 +173,7 @@ struct BSScript__ObjectBindPolicy;
 extern "C" BSExtraData* BaseExtraList_GetComponentByTypeId(char* self, int id);  // 1401571c0
 extern "C" unsigned* ExtraDataList_GetContainerReferenceHandle(void* a, unsigned* out);  // 140164c80
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" bool sub_140188c70(ExtraPromotedRef* self, TESForm* item);
+extern "C" bool BSTArray_Contains_88c70(ExtraPromotedRef* self, TESForm* item);  // 140188c70
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" bool TESForm_IsCreated(char* a);  // 1401e6010
 struct BGSDynamicPersistenceManager;
@@ -715,7 +715,7 @@ void BGSDynamicPersistenceManager::CleanupUnusedReferences() {
                         if ((ref->formFlags & 0x820) != 0x820 ||
                             base->formType != 0x1B ||
                             cnt != 1 ||
-                            !sub_140188c70(extra, item)) {
+                            !BSTArray_Contains_88c70(extra, item)) {
                             continue;
                         }
                         arr2.push((char*)ref);

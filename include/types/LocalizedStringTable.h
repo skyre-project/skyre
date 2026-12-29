@@ -28,7 +28,7 @@ struct LocalizedStringTable {
     unsigned char _pad_34[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void sub_140211cf0(int key /* src: GUESS (low) */, char** outStr /* src: GUESS (medium) */); // sub_140211cf0
+    SKD_METHOD void ResolveID(int key /* src: GUESS (low) */, char** outStr /* src: GUESS (medium) */); // sub_140211cf0
     SKD_METHOD Struct_14020e730* Construct_14020e730(const char* name /* src: GUESS (high) */, const char* ext /* src: GUESS (high) */, unsigned char cache /* src: GUESS (high) */, int index /* src: GUESS (high) */); // sub_14020e730
 };
 

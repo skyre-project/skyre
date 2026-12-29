@@ -106,7 +106,7 @@ extern "C" void sub_140c592f0(hkPackfileWriter* self, unsigned long long object,
                     hkMapBase_insert_a6a60((Map*)&self->replacements, &hkContainerHeapAllocator_s_alloc, v23, object);
                     v10 = v23;
                 }
-                self->sub_140c59740(v10, (hkClass*)v24, object, a3, sectionTag);
+                self->addPendingWrite(v10, (hkClass*)v24, object, a3, sectionTag);
                 char writeSerializedFalse = self->startOptions.writeSerializedFalse;
                 int index = 0;
                 Collector col;

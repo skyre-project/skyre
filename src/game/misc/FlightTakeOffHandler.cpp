@@ -10,7 +10,7 @@ extern "C" void TaskQueueInterface_QueueActorSetFlyState(void* p1, Actor* p2, in
 extern "C" void* DAT_143242650;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141937e30[];
-extern "C" void sub_1406ae9c0(Actor* actor, int flag);  // 1406ae9c0
+extern "C" void Actor_SetFlyState(Actor* actor, int flag);  // 1406ae9c0
 
 // sub_1407cd5d0  name: FlightTakeOffHandler::executeHandler  // src: LE_MAP (?executeHandler@FlightTakeOffHandler@@MAE_NAAVActor@@ABVBSFixedStringCI@@@Z, matched by vtable slot 0x1 of FlightTakeOffHandler)
 // sub_1407cd5d0: dispatch on sub_1406e49e0(); call one of two helpers with a2 and 1, return 1.
@@ -21,7 +21,7 @@ char FlightTakeOffHandler::executeHandler(Actor* takeOffParam /* src: GUESS (low
         TaskQueueInterface_QueueActorSetFlyState(TaskQueueInterface_pInstance, takeOffParam, 1);
         return 1;
     }
-    sub_1406ae9c0(takeOffParam, 1);
+    Actor_SetFlyState(takeOffParam, 1);
     return 1;
 }
 

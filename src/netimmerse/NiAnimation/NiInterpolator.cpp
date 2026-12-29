@@ -12,7 +12,7 @@ extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
 extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 extern "C" char vtbl_1417fffb8[];
-extern "C" long long sub_140edc750(void*, void*, void*);
+extern "C" long long NiCloningProcess_AddCloneMapping(void*, void*, void*);  // 140edc750
 
 // sub_140f6cd10  name: NiInterpolator::GetSequenceInterpolator  // src: COMMONLIB (vtable slot 0x34: virtual NiInterpolator* GetSequenceInterpolator(float a_startTime, float a_endTime))
 BSGeometry* NiInterpolator::GetSequenceInterpolator(float startTime, float endTime) {
@@ -56,5 +56,5 @@ void NiInterpolator::Destruct_140f6cc00() {
 long long NiInterpolator::CopyMembers(void* b, void* c) {
     SKD_FN(140f6cba0);
     void* a = (void*)this;
-    return sub_140edc750(a, b, c);
+    return NiCloningProcess_AddCloneMapping(a, b, c);
 }

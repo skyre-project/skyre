@@ -580,7 +580,7 @@ extern "C" void BSAudioManager_GetSoundHandleByNumericID(void* mgr, void* h, uns
 extern "C" void BSSoundHandle_SetPosition_c99c0(void* h, float x, float y, float z);  // 140cc99c0
 extern "C" void BSSoundHandle_SetObjectToFollow(void* h, void* owner);  // 140cc9bb0
 extern "C" void BSSoundHandle_Play(void* h);  // 140cc95d0
-extern "C" void* sub_1403f2930(TESTopicInfo* p);
+extern "C" void* BSTHashMap_Find_f2930(TESTopicInfo* p);  // 1403f2930
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int id);  // 140154440
 extern "C" char* BSResource_PrepareName(char* buf, unsigned size, const char* a, const char* b);  // 140ecdeb0
 extern "C" void BSResource_ID_ctor(void* out, char* s);  // 140ed3e80
@@ -1071,7 +1071,7 @@ extern "C" float sub_140866b20(Actor* a1, void* obj);
 extern "C" float sub_140261290(const BGSExplosion* p);
 extern "C" TESForm* MagicItem_GetAVEffect(void* obj);  // 140150aa0
 extern "C" int TESShout_GetHighestVariation(void* obj);  // 140387e20
-extern "C" void sub_14086aca0(Actor* self, char* form, float* outFloor, float* outClamp, char* extraForm);
+extern "C" void CombatUtilities_CalculateItemRanges(Actor* self, char* form, float* outFloor, float* outClamp, char* extraForm);  // 14086aca0
 extern "C" void CombatPath_BuildRequest(long long* param_1, void* param_2, void* param_3, void* param_4);  // 1408da190
 extern "C" void CombatPath_SetSpeed_d95e0(void* self, int mode);  // 1408d95e0
 extern "C" char DAT_141969dd8[];
@@ -1512,7 +1512,7 @@ char TESObjectREFR::UpdateInDialogue(char* record__p /* src: GUESS (high) */) {
         handle2.state = 0;
         this->StopCurrentDialogue();
         char* fileName = (char*)record->unk18;  // src: GUESS (medium) sound file name
-        Struct_1402e6af0_node* node = (Struct_1402e6af0_node*)sub_1403f2930(topicInfo);  // src: GUESS (low) attachment node
+        Struct_1402e6af0_node* node = (Struct_1402e6af0_node*)BSTHashMap_Find_f2930(topicInfo);  // src: GUESS (low) attachment node
         if (fileName) {
             if (!node)
                 node = (Struct_1402e6af0_node*)BGSDefaultObjectManager_GetDefaultObject(0x93);
@@ -2427,7 +2427,7 @@ bool TESObjectREFR::IsTargetBehindDirection(float* target /* src: GUESS (medium)
 
 // sub_14086a950  name: CombatUtilities::IsActorMovingToward  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; CombatUtilities::IsActorMovingToward: true if the actor moves and its velocity points to the given position; the fallback and backoff behaviours ask for it)
 // Predicate: virtual vec query on a1, length^2 > 1e-8 and dot(a2 - a1[0x15..0x16], v) > 0.
-bool TESObjectREFR::sub_14086a950(float* target /* src: GUESS (low) */) {
+bool TESObjectREFR::IsActorMovingToward(float* target /* src: GUESS (low) */) {
     SKD_FN(14086a950);
     TESObjectREFR* self /* src: GUESS (medium) */ = this;
     if (!self)
@@ -2447,7 +2447,7 @@ bool TESObjectREFR::sub_14086a950(float* target /* src: GUESS (low) */) {
 // Combat AI: compute two scalar estimates for the object `form` (e.g. a weapon/projectile/spell form)
 // as seen from actor `actor`: *outFloor (a floor/priority value) and *outClamp (a clamped quantity), by form type
 // (byte +0x1A). Recurses into nested forms (type 0x29 child at +0x90, type 0x77 slot array at +0x68).
-void TESObjectREFR::sub_14086aca0(char* form /* src: GUESS (medium) */, float* outFloor /* src: GUESS (medium) */, float* outClamp /* src: GUESS (medium) */, TESAmmo* extraForm /* src: GUESS (medium) */) {
+void TESObjectREFR::CalculateItemRanges(char* form /* src: GUESS (medium) */, float* outFloor /* src: GUESS (medium) */, float* outClamp /* src: GUESS (medium) */, TESAmmo* extraForm /* src: GUESS (medium) */) {
     SKD_FN(14086aca0);
     Actor* self /* src: GUESS (medium) */ = (Actor*)this;
     *outFloor = 0.0f;
@@ -2491,7 +2491,7 @@ void TESObjectREFR::sub_14086aca0(char* form /* src: GUESS (medium) */, float* o
                 if ((char)k == 8) {
                     char* child = ((Struct_14086aca0_form*)form)->unk90;
                     if (child)
-                        ::sub_14086aca0(self, child, outFloor, outClamp, 0);
+                        ::CalculateItemRanges(self, child, outFloor, outClamp, 0);
                 }
                 break;
             }
@@ -2549,7 +2549,7 @@ void TESObjectREFR::sub_14086aca0(char* form /* src: GUESS (medium) */, float* o
         case 0x77: {
             int slot = TESShout_GetHighestVariation(form);
             char* child = ((Struct_14086aca0_form_el*)((Struct_14086aca0_form_h*)form)->unk68)[slot].unk00;
-            ::sub_14086aca0(self, child, outFloor, outClamp, 0);
+            ::CalculateItemRanges(self, child, outFloor, outClamp, 0);
             break;
         }
         default:

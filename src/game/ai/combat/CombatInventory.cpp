@@ -718,7 +718,7 @@ extern "C" char BSTScatterTable_Insert_2a650(char* a1, unsigned long long* a2, i
 extern "C" void ReleaseRefCountedRange_2bc40(char* self, unsigned int a2, unsigned int a3);  // 14082bc40
 extern "C" void NiTObjectArray_RemoveRange_2c510(char* a1, unsigned int a2, unsigned int a3);  // 14082c510
 extern "C" void BSTArray_SetSize_2c870(void* a1, unsigned int a2);  // 14082c870
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 extern "C" bool sub_140ce0cd0(void** arr, unsigned want, int elemSize);
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 // 140ce0d50
@@ -977,7 +977,7 @@ static_assert(sizeof(Struct_1408269a0_bucket) == 0x18, "Struct_1408269a0_bucket 
 extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
 extern "C" int sub_14082a100(void* pp, void* elem);
 extern "C" char DAT_1417e16e8[];
-extern "C" bool sub_1408269a0(char* self, volatile int* obj, BGSEquipSlot* node);
+extern "C" bool CombatInventory_AddItem_269a0(char* self, volatile int* obj, BGSEquipSlot* node);  // 1408269a0
 namespace {
 struct RefGuard_1408269a0 {
     volatile int* p;
@@ -1046,7 +1046,7 @@ struct RefRel {
     }
 };
 }
-extern "C" void sub_14086aca0(TESObjectREFR* a, TESForm* b, void* c, void* d, TESAmmo* e);
+extern "C" void CombatUtilities_CalculateItemRanges(TESObjectREFR* a, TESForm* b, void* c, void* d, TESAmmo* e);  // 14086aca0
 extern "C" float CombatInventoryItemRanged_CalculateScore_2d8b0(CombatController* a, TESObjectWEAP* b, TESAmmo* c, float f);  // 14082d8b0
 namespace {
 // RAII ref release: decrements the count at +0x28; when the low 10 bits reach zero, calls the object's slot 1.
@@ -2164,7 +2164,7 @@ void CombatInventory::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
         BSTArray_SetSize_2c870(arrPtr, count);
         for (unsigned int i = 0; i < count; ++i) {
             RefObj_140825900** items = *(RefObj_140825900***)arrPtr;
-            RefObj_140825900* newObj = (RefObj_140825900*)sub_140855090(apLoadGameBuffer);
+            RefObj_140825900* newObj = (RefObj_140825900*)ReadTaggedObject_55090(apLoadGameBuffer);
             RefObj_140825900* oldObj = items[i];
             if (oldObj != newObj) {
                 if (newObj) {
@@ -2235,7 +2235,7 @@ void CombatInventory::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
     if (want1 != 0) {
         for (unsigned int i = 0; i < want1; ++i) {
             Elem16* data = (Elem16*)arr1->data;
-            RefObj_140825900* newObj = (RefObj_140825900*)sub_140855090(apLoadGameBuffer);
+            RefObj_140825900* newObj = (RefObj_140825900*)ReadTaggedObject_55090(apLoadGameBuffer);
             RefObj_140825900* oldObj = data[i].obj;
             if (oldObj != newObj) {
                 if (newObj) {
@@ -2736,11 +2736,11 @@ bool CombatInventory::AddItem(volatile int* obj /* src: GUESS (medium) */, BGSEq
     _InterlockedIncrement((long volatile*)&((CombatInventoryItem*)ref)->_refCount);
     if (!(*(char*)&node->flags & 1) && node->parentSlots.size > 1u) {
         char** children = (char**)node->parentSlots.data;  // src: GUESS (medium) child node array
-        result = sub_1408269a0(self, ref, (BGSEquipSlot*)(children[0]));
+        result = CombatInventory_AddItem_269a0(self, ref, (BGSEquipSlot*)(children[0]));
         for (unsigned i = 1; i < node->parentSlots.size; ++i) {  // src: GUESS (high) child index
             BGSEquipSlot* child = (BGSEquipSlot*)(children[i]);  // src: GUESS (medium) child node
             Opaque_1408269a0_childRef* childRef = (Opaque_1408269a0_childRef*)((CombatInventoryItem*)ref)->Clone();  // src: GUESS (low) child ref
-            if (sub_1408269a0(self, (volatile int*)childRef, child))
+            if (CombatInventory_AddItem_269a0(self, (volatile int*)childRef, child))
                 result = true;
         }
         return result;
@@ -2942,7 +2942,7 @@ bool CombatInventory::AddRangedWeapon(TESObjectWEAP* target /* src: GUESS (low) 
         BGSEquipSlot* pipelineCtx = (BGSEquipSlot*)(((void* (*)(char*))BGSEquipType_GetEquipSlotForForm)((char*)target));  // src: GUESS (medium)
         if (CombatInventory_CheckSlot(handleSlot, pipelineCtx)) {
             float outX, outY;  // src: GUESS (low)
-            sub_14086aca0((TESObjectREFR*)refObj, target, &outX, &outY, ctx);
+            CombatUtilities_CalculateItemRanges((TESObjectREFR*)refObj, target, &outX, &outY, ctx);
             float score = CombatInventoryItemRanged_CalculateScore_2d8b0((CombatController*)handleSlot->combatController, target, ctx, outY);  // src: GUESS (medium)
             if (score > 0.0f) {
                 if (MemoryManager_Instance_uiinitFence != 2)
@@ -3198,7 +3198,7 @@ float* CombatInventory::CreateMagicInventoryItem(unsigned clipFlags /* src: GUES
         float effectiveValue = CombatMagicItemData_CalculateCost((CombatMagicItemData*)rec.head);  // src: GUESS (medium) (value from MagicItem::CalculateEffectiveValue)
         if (!(effectiveValue > 0.0f) || slot == 0xFFFFFFFFu || slot == 0x40u || slot == 0x52u || ((ActorValueOwner*)&helper->unkB8)->GetPermanentActorValue(slot) >= effectiveValue) {
             float w = rec.w;  // src: GUESS (low) (weight copied from the record)
-            sub_14086aca0((TESObjectREFR*)helper, owner, &outA, &outB, nullptr);
+            CombatUtilities_CalculateItemRanges((TESObjectREFR*)helper, owner, &outA, &outB, nullptr);
             float clipWeight = CombatInventoryItemMagic_CalculateScoreMult(*((char**)this), owner, clipFlags, outB);  // src: GUESS (medium) (per-clip weight)
             res = (float*)CombatMagicItemData_CreateMagicItem((CombatMagicItemData*)rec.head, clipFlags, outRec, w * clipWeight);
             ((CombatInventoryItemMagic*)res)->currentAV = effectiveValue;

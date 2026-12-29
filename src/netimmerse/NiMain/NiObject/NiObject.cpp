@@ -393,7 +393,7 @@ extern "C" int DAT_142079050;
 extern "C" int DAT_142079068;
 extern "C" unsigned int sub_1401eec60(NiAVObject* self, const unsigned char* enable);
 extern "C" unsigned int sub_140202650(unsigned long long, void*);
-extern "C" unsigned long long sub_140201d80(NiNode* self, unsigned long long ctx);
+extern "C" unsigned long long BSVisit_TraverseScenegraphAVObjects_DoAddDecal(NiNode* self, unsigned long long ctx);  // 140201d80
 extern "C" char sub_14021cd70(NiNode* self);
 extern "C" int BSVisit_TraverseScenegraphObjects_268a0(NiNode*, int (*visitor /* src: GUESS (medium) */)(void*));  // 1402268a0
 extern "C" unsigned int BSVisit_TraverseScenegraphObjects_5bfe0(NiNode*, unsigned int (*callback)(void*) /* src: GUESS (medium) */);  // 14025bfe0
@@ -401,7 +401,7 @@ extern "C" char DAT_143435be8[];
 extern "C" int sub_1402d04f0(NiAVObject*, uintptr_t** ctx /* src: GUESS (medium) */);
 extern "C" float DAT_14219e5f0;
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
-extern "C" void sub_1402d67d0(NiObject* obj);
+extern "C" void NiAVObject_UpdateTreeRecursive_d67d0(NiObject* obj);  // 1402d67d0
 namespace {
 struct TagScope_1402d67d0 {
     unsigned old;
@@ -421,8 +421,8 @@ struct Param {
 extern "C" unsigned int bhkClosestHit_SelectCandidate(unsigned long long arg /* src: GUESS (low) */, long long* node /* src: GUESS (medium) */);  // 1402f8960
 extern "C" unsigned long long sub_1402f77f0(long long* node, unsigned long long context);
 extern "C" char DAT_143327880[];
-extern "C" int sub_1402f78b0(BSFadeNode* self, char* flagPtr);
-extern "C" bool sub_140303bf0(NiNode* self);
+extern "C" int BSVisit_TraverseScenegraphNodes_CullAddonsFunctor(BSFadeNode* self, char* flagPtr);  // 1402f78b0
+extern "C" bool FindEmittanceProperty_03bf0(NiNode* self);  // 140303bf0
 extern "C" char DAT_1431e7650[];
 extern "C" void sub_140435b70(void* a, unsigned int idx, void* ptr);
 extern "C" unsigned int sub_1403cb040(NiAVObject* self, void* ctx);
@@ -460,7 +460,7 @@ struct Node1402fa190;
 struct ArrData;
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
-extern "C" void sub_141053330(NiAVObject* self, char* out);
+extern "C" void CollectHavokRefObjectsRecursive_53330(NiAVObject* self, char* out);  // 141053330
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 namespace {
 struct TagScope_14105c060 {
@@ -483,7 +483,7 @@ struct RefObj {
 }
 extern "C" uint32_t sub_14105c060(NiObject* node, __int64 userData);
 extern "C" long long sub_141069520(char* collector /* src: GUESS (low) */, NiAVObject* avObject /* src: GUESS (low) */);
-extern "C" unsigned int sub_141068b20(NiNode*, void* ctx /* src: GUESS (low) */);
+extern "C" unsigned int BSVisit_TraverseScenegraphNPCollision(NiNode*, void* ctx /* src: GUESS (low) */);  // 141068b20
 extern "C" void sub_14107b450(void* a, void* b, void* c, void* d);
 extern "C" char DAT_143337678[];
 extern "C" unsigned int sub_14107a030(char* root, char* ctx);
@@ -507,8 +507,8 @@ extern "C" __int64 sub_141517c10(NiNode* self, __int64 (*callback)(__int64));
 extern "C" char DAT_1433d4a10[];
 extern "C" unsigned long long sub_141518220(NiAVObject* self, float* limit);
 extern "C" unsigned RenderDebugGeo_Recursive(void* a, NiNode* b);  // 141521ad0
-extern "C" unsigned sub_141521890(BSFadeNode*, void* b);
-extern "C" unsigned int sub_141534900(BSFadeNode*, char** ctx /* src: GUESS (medium) */);
+extern "C" unsigned VisitNodeTreeRecursive_21890(BSFadeNode*, void* b);  // 141521890
+extern "C" unsigned int ApplyEffectShaderDataToNodeTree_34900(BSFadeNode*, char** ctx /* src: GUESS (medium) */);  // 141534900
 extern "C" unsigned BSLightingShaderProperty_AddToDebugTintTable(void*);  // 14151c2c0
 extern "C" void ApplyShaderParamsToSubtree(void*, void*);  // 140226630
 #pragma pack(push, 1)
@@ -601,7 +601,7 @@ unsigned int NiObject::SetGeometryStateRecursive(const unsigned char* enable /* 
 
 // sub_140201d80  name: BSVisit::TraverseScenegraphAVObjects<`anonymous namespace'::DoAddDecal>  // src: LE_MAP (??$TraverseScenegraphAVObjects@VDoAddDecal@?A0xaabce36c@@@BSVisit@@YA?AW4BSVisitControl@0@PAVNiAVObject@@AAVDoAddDecal@?A0xaabce36c@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140201d80 (SkyrimSE.exe 1.7.104.0): r = g(self, p2); if (r != 2) { n = vtbl[3](self)->+0x122 children at +0x118; r = max-propagate over children: if (cur==1) return; r = recurse(child, p2) }
-unsigned long long NiObject::sub_140201d80(unsigned long long ctx /* src: GUESS (low) */) {
+unsigned long long NiObject::TraverseScenegraphAVObjects(unsigned long long ctx /* src: GUESS (low) */) {
     SKD_FN(140201d80);
     NiNode* self = (NiNode*)this;
     typedef void* (*fn_t)(void*);
@@ -620,7 +620,7 @@ unsigned long long NiObject::sub_140201d80(unsigned long long ctx /* src: GUESS 
                 if ((int)curResult == 1) return curResult;
                 char* childArray = (char*)node->unk118;  // src: GUESS (medium) child pointer array
                 NiObject* childObj = (NiObject*)*(void***)(childArray + byteOff);  // src: GUESS (medium) current child
-                result = ::sub_140201d80((NiNode*)childObj, ctx);
+                result = ::TraverseScenegraphAVObjects((NiNode*)childObj, ctx);
                 unsigned int nextIdx = idx + 1;  // src: GUESS (low) next loop index
                 byteOff += 8;
                 curResult = result & 0xffffffffu;
@@ -781,7 +781,7 @@ int NiObject::sub_1402d04f0(uintptr_t** ctx /* src: GUESS (medium) */) {
 
 // sub_1402d67d0  name: NiAVObject_UpdateTreeRecursive  // src: GUESS (confidence: medium) (recurses over NiNode child array at +0x118 with count at +0x122, updates leaves via NiAVObject::Upda)
 // Recursive NiAVObject traversal updating leaf objects under TLS tag 0x42
-void NiObject::sub_1402d67d0() {
+void NiObject::NiAVObject_UpdateTreeRecursive() {
     SKD_FN(1402d67d0);
     TagScope_1402d67d0 scope(0x42);
     if (this) {
@@ -794,7 +794,7 @@ void NiObject::sub_1402d67d0() {
                 u64 remaining = childCount;  // src: GUESS (high)
                 do {
                     NiObject* child = (NiObject*)*(void**)((uintptr_t)niNode->children.data + childOffset);
-                    ::sub_1402d67d0(child);
+                    ::NiAVObject_UpdateTreeRecursive(child);
                     childOffset += 8;
                     --remaining;
                 } while (remaining);
@@ -851,7 +851,7 @@ unsigned long long NiObject::sub_1402f77f0(unsigned long long context /* src: GU
 // sub_1402f78b0  name: BSVisit::TraverseScenegraphNodes<CullAddonsFunctor>  // src: LE_MAP (??$TraverseScenegraphNodes@VCullAddonsFunctor@@@BSVisit@@YA?AW4BSVisitControl@0@PAVNiAVObject@@AAVCullAddonsFunctor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1402f78b0 -- recursive tree walk: r = vtbl[3](p1); if r's vtbl[2] chain contains sentinel DAT_143327880, set or
 // clear bit0 of r->+0xf4 from *p2 and return 0; otherwise OR the children's results (stop early on 1).
-int NiObject::sub_1402f78b0(char* flagPtr /* src: GUESS (medium) */) {
+int NiObject::TraverseScenegraphNodes(char* flagPtr /* src: GUESS (medium) */) {
     SKD_FN(1402f78b0);
     BSFadeNode* self /* src: GUESS (medium) */ = (BSFadeNode*)this;
     if (!self)
@@ -881,14 +881,14 @@ int NiObject::sub_1402f78b0(char* flagPtr /* src: GUESS (medium) */) {
             return 1;  // early out once a child reports success
         BSFadeNode* kid = (BSFadeNode*)((char**)target->unk118)[(size_t)idx];  // src: GUESS (medium) child array at +0x118
         if (kid)
-            result = ::sub_1402f78b0(kid, flagPtr);
+            result = ::TraverseScenegraphNodes(kid, flagPtr);
     }
     return result;
 }
 
 // sub_140303bf0  name: FindEmittanceProperty  // src: LE_MAP (?FindEmittanceProperty@@YA_NPAVNiAVObject@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140303bf0 -- recursive: true if node (vcall 0x38) has data with flag 0x20000000 at +0x128->+0x38, else any child (vcall 0x18 -> children u16 @+0x122, array @+0x118) satisfies it.
-bool NiObject::sub_140303bf0() {
+bool NiObject::FindEmittanceProperty() {
     SKD_FN(140303bf0);
     if (this) {
         Struct_140303bf0_target* target = (Struct_140303bf0_target*)(char*)this->AsGeometry();  // src: GUESS (medium) (vcall 0x38 result)
@@ -905,7 +905,7 @@ bool NiObject::sub_140303bf0() {
             if (childCount != 0) {
                 long long byteOff = 0;  // src: GUESS (medium) (byte offset into child array)
                 do {
-                    if (::sub_140303bf0((NiNode*)(*(void***)(byteOff + (long long)parent->children.data)))) return true;
+                    if (::FindEmittanceProperty((NiNode*)(*(void***)(byteOff + (long long)parent->children.data)))) return true;
                     idx++;
                     byteOff += 8;
                 } while (idx < childCount);
@@ -994,7 +994,7 @@ unsigned long long NiObject::ScanNodeHierarchy(unsigned long long arg /* src: GU
 // sub_140404e40  name: TESHavokUtilities::AddVelocity  // src: LE_MAP (?AddVelocity@TESHavokUtilities@@YAXPAVNiAVObject@@ABVNiPoint3@@_N@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.5, 3.1 above the next one)
 // sub_140404e40 -- scale a 3-vector by 0.0142875f into a stack vec4 {x,y,z,0} and forward: sub_140404d20(a, &vec4, flag).
 // The 3rd argument (r8b) is passed through UNCHANGED to sub_140404d20 (retail never touches r8) -- callers set it.
-long long NiObject::sub_140404e40(float* pos /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */) {
+long long NiObject::AddVelocity(float* pos /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */) {
     SKD_FN(140404e40);
     BSFadeNode* self /* src: GUESS (low) */ = (BSFadeNode*)this;
     float scaled[4];  // src: GUESS (medium)
@@ -1359,7 +1359,7 @@ long long NiObject::CollectGeometryPasses(void* out /* src: GUESS (low) */, unsi
 }
 
 // sub_141053330  name: CollectHavokRefObjectsRecursive  // src: GUESS (confidence: medium) (walks node children recursively, appends each collision's hkReferencedObject into a growable out arr)
-void NiObject::sub_141053330(char* out__p /* src: GUESS (low) */) {
+void NiObject::CollectHavokRefObjectsRecursive(char* out__p /* src: GUESS (low) */) {
     clib::BSTArray<void>* out = (clib::BSTArray<void>*)out__p;
     SKD_FN(141053330);
     NiAVObject* self /* src: GUESS (medium) */ = (NiAVObject*)this;
@@ -1385,7 +1385,7 @@ void NiObject::sub_141053330(char* out__p /* src: GUESS (low) */) {
             if (node->children.freeIdx) {
                 do {
                     char** children = (char**)node->children.data;  // src: GUESS (medium)
-                    ::sub_141053330((NiAVObject*)(children[i]), (char*)out);  // src: GUESS (low)
+                    ::CollectHavokRefObjectsRecursive((NiAVObject*)(children[i]), (char*)out);  // src: GUESS (low)
                     i = i + 1;
                 } while (i < node->children.freeIdx);
             }
@@ -1454,7 +1454,7 @@ uint32_t NiObject::sub_14105c060(__int64 userData /* src: GUESS (low) */) {
 // sub_141068b20  name: BSVisit::TraverseScenegraphNPCollision<`anonymous namespace'::FindCharacterWorldObjFunctor>  // src: FO4_PDB (BSVisit::TraverseScenegraphNPCollision<`anonymous namespace'::FindCharacterWorldObjFunctor>, confidence: medium; stands at the same place in 1 paired function; 4 neighbours of the same source file paired; size 0.89; callees same 0, other 0)
 // sub_141068b20: cloned from sub_1410aaf10 (same instruction shape; address references re-pointed by shapeclone.py)
 // Recursive walk over a node's child array (+0x118, count at +0x122); returns status code.
-unsigned int NiObject::sub_141068b20(void* ctx /* src: GUESS (low) */) {
+unsigned int NiObject::TraverseScenegraphNPCollision(void* ctx /* src: GUESS (low) */) {
     SKD_FN(141068b20);
     NiNode* self /* src: GUESS (medium) */ = (NiNode*)this;
     unsigned int visited = 0;  // src: GUESS (low)
@@ -1470,7 +1470,7 @@ unsigned int NiObject::sub_141068b20(void* ctx /* src: GUESS (low) */) {
                 unsigned int childStatus;  // src: GUESS (medium)
                 size_t childOffset = 0;  // src: GUESS (medium)
                 while (status != 1) {
-                    childStatus = ::sub_141068b20((NiNode*)(*(void**)((char*)target->children.data + childOffset)), ctx);  // src: GUESS (low)
+                    childStatus = ::TraverseScenegraphNPCollision((NiNode*)(*(void**)((char*)target->children.data + childOffset)), ctx);  // src: GUESS (low)
                     ++visited;
                     childOffset += 8;
                     status = childStatus;
@@ -1782,7 +1782,7 @@ unsigned long long NiObject::UpdateFadeRecursive(float* limit /* src: GUESS (med
 }
 
 // sub_141521890  name: VisitNodeTreeRecursive  // src: GUESS (confidence: medium) (Recursive walk over node children via vtable AsNode, visitor callback returns status 2 skips, 1 stop)
-unsigned NiObject::sub_141521890(void* ctx /* src: GUESS (medium) */) {
+unsigned NiObject::VisitNodeTreeRecursive(void* ctx /* src: GUESS (medium) */) {
     SKD_FN(141521890);
     BSFadeNode* self /* src: GUESS (medium) */ = (BSFadeNode*)this;
     unsigned childIdx = 0;  // src: GUESS (medium) loop counter over children
@@ -1804,7 +1804,7 @@ unsigned NiObject::sub_141521890(void* ctx /* src: GUESS (medium) */) {
             char* childArray = (char*)node->children.data;  // src: GUESS (medium)
             BSFadeNode* child = (BSFadeNode*)*(void**)(childArray + byteOffset);  // src: GUESS (medium)
             if (child)
-                status = ::sub_141521890(child, ctx);  // src: GUESS (low)
+                status = ::VisitNodeTreeRecursive(child, ctx);  // src: GUESS (low)
             ++childIdx;
             byteOffset += 8;
         } while (childIdx < childCount);
@@ -1814,7 +1814,7 @@ unsigned NiObject::sub_141521890(void* ctx /* src: GUESS (medium) */) {
 }
 
 // sub_141534900  name: ApplyEffectShaderDataToNodeTree  // src: GUESS (confidence: medium) (recursive child walk; applies UV transform and flags to a shape's shader property 0x1b0 on match)
-unsigned int NiObject::sub_141534900(char** ctx /* src: GUESS (medium) */) {
+unsigned int NiObject::ApplyEffectShaderDataToNodeTree(char** ctx /* src: GUESS (medium) */) {
     SKD_FN(141534900);
     unsigned int matched = 0;  // src: GUESS (medium) return value: 1 once a match was applied
     if (!this)
@@ -1866,7 +1866,7 @@ unsigned int NiObject::sub_141534900(char** ctx /* src: GUESS (medium) */) {
             return matched;  // src: GUESS (low)
         unsigned long long offset = 0;  // src: GUESS (low)
         while (matched != 1) {
-            unsigned int childResult = ::sub_141534900((BSFadeNode*)(*(char**)((char*)container->children.data + offset)), ctx);  // src: GUESS (medium)
+            unsigned int childResult = ::ApplyEffectShaderDataToNodeTree((BSFadeNode*)(*(char**)((char*)container->children.data + offset)), ctx);  // src: GUESS (medium)
             ++index;
             offset += 8;
             matched = childResult;

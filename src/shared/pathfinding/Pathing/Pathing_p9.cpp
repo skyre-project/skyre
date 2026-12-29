@@ -397,7 +397,7 @@ struct Path {
 // Returns the visitor's result byte (initialised to 1, cleared by the visitor when something blocks the sphere).
 // self (rcx) is not read. radius arrives in xmm2 and is forwarded in xmm2 to the query.
 // Known names for the callees (comment only): sub_1411c43f0 = ProcessRefsInSphere, sub_1411c6ff0 = CompareEntryBit9.
-bool Pathing::sub_1411be080(char* centreRef /* src: GUESS (medium) (points at the three float centre coordinates) */, float radius /* src: GUESS (high) (xmm2, forwarded to the query) */) {
+bool Pathing::CheckSphere(char* centreRef /* src: GUESS (medium) (points at the three float centre coordinates) */, float radius /* src: GUESS (high) (xmm2, forwarded to the query) */) {
     SKD_FN(1411be080);
     const float* centre = (const float*)centreRef;  // src: GUESS (high) (passed as the centre argument to the query)
     CheckSphereVisitor visitor;  // src: GUESS (high) (the visitor object handed to sub_1411c43f0)

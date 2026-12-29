@@ -354,19 +354,19 @@ char CommandEffect::Finish_1405c4d80() {
     return status;  // src: GUESS (low)
 }
 
-extern "C" void sub_1405bcbc0(void* effect) throw(...);  // ActiveEffect::ClearTarget
-extern "C" void sub_1405bccd0(void* effect) throw(...);  // ActiveEffect's destructor
+extern "C" void ActiveEffect_ClearTarget(void* effect) throw(...);  // 1405bcbc0: ActiveEffect::ClearTarget
+extern "C" void ActiveEffect_dtor_bccd0(void* effect) throw(...);  // 1405bccd0: ActiveEffect's destructor
 namespace {
 // the ActiveEffect part of a CommandEffect as the destructor sees it; src: SHAPE
 struct ActiveEffectPart {
     void* vtbl;
-    ~ActiveEffectPart() { sub_1405bccd0(this); }
+    ~ActiveEffectPart() { ActiveEffect_dtor_bccd0(this); }
     static void operator delete(void* p, size_t size) { operator_delete_sized(p, (unsigned int)size); }
 };
 struct CommandEffectPart : ActiveEffectPart {
     ~CommandEffectPart() {
         vtbl = CommandEffect_vftable;
-        sub_1405bcbc0(this);
+        ActiveEffect_ClearTarget(this);
     }
 };
 }

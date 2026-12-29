@@ -165,7 +165,7 @@ long long BSScript_Object_PreSave(void* a1, void* a2);
 void BSScript_Stack_PreSave(char* a1, void* a2, void* a3);
 void sub_1414bbf00(char* a1, float a2);
 void BSScript_Array_PreSave(void* a1, void* a2);
-long long sub_1414dd760(char* a1, char* a2);
+long long BSScript_Internal_IFuncCallQuery_PreSave(char* a1, char* a2);
 unsigned sub_1414c3330(char* a1, void** a2);
 }
 
@@ -362,7 +362,7 @@ extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS
     for (Struct_1414bdee0_k* k = (Struct_1414bdee0_k*)self->unk8238; k; k = (Struct_1414bdee0_k*)k->unk18) {
         BSScript__Internal__IFuncCallQuery* unk10 = (BSScript__Internal__IFuncCallQuery*)(k->unk10);
         if (unk10)
-            sub_1414dd760((char*)unk10, (char*)ctx.p0);
+            BSScript_Internal_IFuncCallQuery_PreSave((char*)unk10, (char*)ctx.p0);
     }
     _mm_mfence();
     _InterlockedCompareExchange(&self->unk8228, 0, 1);
@@ -374,7 +374,7 @@ extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS
         for (; (unsigned long long)unk8248 != m; ++unk8248) {
             BSScript__Internal__IFuncCallQuery* unk10 = (BSScript__Internal__IFuncCallQuery*)(unk8248->unk10);
             if (unk10)
-                sub_1414dd760((char*)unk10, (char*)ctx.p0);
+                BSScript_Internal_IFuncCallQuery_PreSave((char*)unk10, (char*)ctx.p0);
         }
     }
     if (unk200) {
@@ -393,7 +393,7 @@ extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS
         for (; (unsigned long long)unk00 != n; ++unk00) {
             BSScript__Internal__IFuncCallQuery* unk08 = (BSScript__Internal__IFuncCallQuery*)(unk00->unk08);
             if (unk08)
-                sub_1414dd760((char*)unk08, (char*)v40);
+                BSScript_Internal_IFuncCallQuery_PreSave((char*)unk08, (char*)v40);
         }
     }
     sub_1414c3330((char*)self->unk92F8, (void**)&ctx);
@@ -405,7 +405,7 @@ extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS
         for (; (unsigned long long)unk00 != ii; ++unk00) {
             BSScript__Internal__IFuncCallQuery* unk08 = (BSScript__Internal__IFuncCallQuery*)(unk00->unk08);
             if (unk08)
-                result = sub_1414dd760((char*)unk08, (char*)v40);
+                result = BSScript_Internal_IFuncCallQuery_PreSave((char*)unk08, (char*)v40);
         }
     }
     if (unk92F0) {

@@ -364,7 +364,7 @@ extern "C" void sub_140af5a90(hkbStateMachine* self, Opaque_140af5a90_p2* p2, in
                     ofs += 6;
                 } while (i < A.size);
             }
-            int pick = self->sub_140af9070(ids, A.size, (char*)p2);
+            int pick = self->getRandomState(ids, A.size, (char*)p2);
             if ((unsigned)p10->size == (p10->cap & 0x3fffffff)) hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, p10, 0x10);
             initSlot((unsigned short*)&((Struct_140af5a90_data_el_b*)p10->data)[(long long)p10->size]);
             Struct_140af5a90_slot* slot = (Struct_140af5a90_slot*)&((Struct_140af5a90_data_el_b*)p10->data)[(long long)p10->size];

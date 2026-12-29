@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_1408ec400_oldObj) == 0x10, "Struct_1408ec400_oldObj 
 }
 
 extern "C" void CombatPath_Queue(CombatPath* self);  // 1408d8fd0
-extern "C" void sub_1408d8c20(CombatPath* self);  // CombatPath::Destruct
+extern "C" void CombatPath_dtor_d8c20(CombatPath* self);  // 1408d8c20: CombatPath::Destruct
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct Struct_1408dc9d0;
 extern "C" void* DAT_143254a80;
@@ -146,7 +146,7 @@ struct Guard_1408ec510 {
 // the base part: CombatPath's destructor finishes the object
 struct DtorBase_1408ec510 {
     ~DtorBase_1408ec510() {
-        sub_1408d8c20((CombatPath*)this);  // CombatPath::Destruct
+        CombatPath_dtor_d8c20((CombatPath*)this);  // CombatPath::Destruct
     }
 };
 // calls Stop on the object when its scope ends

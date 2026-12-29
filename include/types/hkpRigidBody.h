@@ -55,12 +55,12 @@ struct hkpRigidBody : public hkpEntity {
     // flat union member was: const hkpRigidBody_vtbl* vtbl;                // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char* sub_140b4c880(char* info);         // sub_140b4c880
-    SKD_METHOD long long sub_140b4cff0(float* a2);      // sub_140b4cff0
-    SKD_METHOD void sub_140b4d080(float* a2);           // sub_140b4d080
-    SKD_METHOD void* sub_140b4d110(float* a2);          // sub_140b4d110
-    SKD_METHOD long long sub_140b4d1a0(void* a2, void* a3); // sub_140b4d1a0
-    SKD_METHOD __int64 sub_140b4d260(float* v);         // sub_140b4d260
+    SKD_METHOD char* ctor(char* info);         // sub_140b4c880
+    SKD_METHOD long long setLinearVelocityAsCriticalOperation(float* a2);      // sub_140b4cff0
+    SKD_METHOD void setAngularVelocityAsCriticalOperation(float* a2);           // sub_140b4d080
+    SKD_METHOD void* applyLinearImpulseAsCriticalOperation(float* a2);          // sub_140b4d110
+    SKD_METHOD long long applyPointImpulseAsCriticalOperation(void* a2, void* a3); // sub_140b4d1a0
+    SKD_METHOD __int64 applyAngularImpulseAsCriticalOperation(float* v);         // sub_140b4d260
     SKD_METHOD NiCollisionObject* Actor_GetHavokRigidBody(); // sub_1403fca90
     SKD_METHOD hkpMotion* getStoredDynamicMotion();     // sub_140b4d460
 };

@@ -68,7 +68,7 @@ struct NodeRefs : Mid {
 
 // sub_140f93010  name: NiStepPosKey::CreateFromStream  // src: FO4_PDB (?CreateFromStream@NiStepPosKey@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.4, 4.7 above the next one)
 // Allocates a count-prefixed array of 16-byte elements, constructs them, and calls sub_140f6fcc0 on each.
-unsigned long long* BSStream::sub_140f93010(unsigned int count /* src: GUESS (medium) */) {
+unsigned long long* BSStream::CreateFromStream(unsigned int count /* src: GUESS (medium) */) {
     SKD_FN(140f93010);
     u64 elementCount = count;  // src: GUESS (medium)
     u64 remaining = count;  // src: GUESS (medium)

@@ -176,7 +176,7 @@ struct BGSLoadGameBuffer;
 namespace {
 }
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_1408d42a0  name: CombatBehaviorWaitBehindCover::Enter  // src: LE_MAP (?Enter@CombatBehaviorWaitBehindCover@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Reconstructs sub_1408d42a0 (SkyrimSE.exe 1.7.104.0)
@@ -312,7 +312,7 @@ void* CombatBehaviorWaitBehindCover::LoadGame(BGSLoadGameBuffer* stream /* src: 
     CombatBehaviorWaitBehindCover* owner /* src: GUESS (medium) */ = this;
     CombatBehaviorWaitBehindCover* self = owner;  // src: GUESS (medium)
     AITimer_LoadGame(&self->waitTimer.startTime, stream);
-    CombatProjectileAimController* newSourceA = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newSourceA = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile long* oldA = (volatile long*)self->path;  // src: GUESS (medium)
     if ((void*)oldA != (void*)newSourceA) {
         if (newSourceA)
@@ -322,7 +322,7 @@ void* CombatBehaviorWaitBehindCover::LoadGame(BGSLoadGameBuffer* stream /* src: 
         if (oldA && _InterlockedExchangeAdd(oldA + 2, -1) == 1)
             ((NiRefObject*)oldA)->DeleteThis();
     }
-    CombatProjectileAimController* newSourceB = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newSourceB = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile long* oldB = (volatile long*)self->aimController;  // src: GUESS (medium)
     if (self->aimController != (void*)newSourceB) {
         if (newSourceB)

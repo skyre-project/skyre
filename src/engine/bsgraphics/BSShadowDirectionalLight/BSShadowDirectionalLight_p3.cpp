@@ -57,7 +57,7 @@ struct PlaneSet {
 // takes it; otherwise the dot against the current direction is compared with the snap threshold DAT_1420d9528
 // (small change: keep current; medium: start a blend; large: jump). While blending it advances the factor by
 // DAT_1420d68dc / max(DAT_1420d94a0, 1e-6), writes the lerped, normalised direction back to `dir`.
-void BSShadowDirectionalLight::sub_141581730(float* dir /* src: GUESS (high) */, int oldMoving /* src: GUESS (medium) */) {
+void BSShadowDirectionalLight::BSShadowDirectionalLight_BlendSunDirection(float* dir /* src: GUESS (high) */, int oldMoving /* src: GUESS (medium) */) {
     SKD_FN(141581730);
     const float one = *(float*)kFloat_1_copy10;  // src: GUESS (medium)
     if (!(one > F((char*)this, 0x5b0))) {

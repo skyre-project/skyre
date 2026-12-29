@@ -165,7 +165,7 @@ __forceinline bool IsZero(float value) { return !(value < 0.0f) && !(value > 0.0
 }
 
 // sub_140580b90  name: MarketplaceMenu::InputHandler::CanProcess  // src: GUESS (confidence: high) (by vtable slot: slot 0x1 of MenuEventHandler; 15 of 15 other sourced functions in this slot have the name)
-bool MarketplaceMenu__InputHandler::sub_140580b90() {
+bool MarketplaceMenu__InputHandler::CanProcess_80b90() {
     SKD_FN(140580b90);
     return !UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->console);
 }

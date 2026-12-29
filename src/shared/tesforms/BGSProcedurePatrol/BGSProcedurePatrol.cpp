@@ -498,7 +498,7 @@ extern "C" float Actor_GetCurrentSpeed(char* a1);  // 140685d70
 extern "C" PathingLockData* PathingLockData_ctor_e2480(char* self, unsigned* idp, unsigned char flag);  // 1404e2480
 extern "C" void* Pathing_MakePathingLocation_d71a0(char* self, char* out, Actor* key);  // 1404d71a0
 extern "C" void* Pathing_MakePathingLocation(char* a, char* b, char* c);  // 1404d7280
-extern "C" float sub_1404d9a50(char* unused, char* start, char* goal, float cost, char* cb, unsigned flags);
+extern "C" float Pathing_BuildTeleportDoorPath(char* unused, char* start, char* goal, float cost, char* cb, unsigned flags);  // 1404d9a50
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" void PathingLockData_dtor(char* s);  // 1404e2550
 extern "C" void Actor_ClearPath(Actor* self);  // 1406a61f0
@@ -1391,7 +1391,7 @@ float BGSProcedurePatrol::TravelingToNextRefLow(char** a2 /* src: GUESS (low) */
                     PathingLockData_ctor_e2480(lock, ((Actor*)actor)->GetActorHandle(&idbuf), 1);
                     Pathing_MakePathingLocation_d71a0(Pathing_pInstance, startPos, actor);
                     Pathing_MakePathingLocation(Pathing_pInstance, goalPos, (char*)target);
-                    dist = sub_1404d9a50(Pathing_pInstance, startPos, goalPos, 4096.0f, lock, 0);
+                    dist = Pathing_BuildTeleportDoorPath(Pathing_pInstance, startPos, goalPos, 4096.0f, lock, 0);
                     BSPathingLocation_dtor_b6ab0(goalPos);
                     BSPathingLocation_dtor_b6ab0(startPos);
                     PathingLockData_dtor(lock);

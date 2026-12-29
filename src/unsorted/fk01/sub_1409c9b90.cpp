@@ -20,7 +20,7 @@ struct Stream;
 
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
 extern "C" int ScatterTable_Serialize(void* a1, void* a2);  // 1409c9940
-extern "C" bool sub_1409cf9b0(BSStorage* a1, unsigned int a2);
+extern "C" bool GameScript_WriteFormIDToSave(BSStorage* a1, unsigned int a2);  // 1409cf9b0
 
 struct StreamBuf {
     char pad0[0x10];
@@ -122,7 +122,7 @@ extern "C" unsigned int sub_1409c9b90(Table* a1, Visitor* a2) {
             uint8_t ok = a2->ok;
             bool step1;
             if (a2->mode) {
-                step1 = ok && sub_1409cf9b0((BSStorage*)a2->stream, key);
+                step1 = ok && GameScript_WriteFormIDToSave((BSStorage*)a2->stream, key);
             } else {
                 step1 = ok && WriteU32(a2->stream, v24, key);
             }

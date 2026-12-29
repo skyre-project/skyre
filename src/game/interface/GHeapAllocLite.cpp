@@ -175,7 +175,7 @@ struct Struct_1411b1a00_cur {
 };
 static_assert(sizeof(Struct_1411b1a00_cur) == 0x50, "Struct_1411b1a00_cur layout");
 }
-extern "C" long long sub_1411b1a00(Struct_1411b16a0* ctx /* src: GUESS (low) */, Struct_1411b1a00_node* node /* src: GUESS (medium) */, Struct_1411b1a00_state* state /* src: GUESS (medium) */, void* visitor /* src: GUESS (medium) */, int flags /* src: GUESS (low) */);
+extern "C" long long GHeapAllocLite_TraverseSceneGraph(Struct_1411b16a0* ctx /* src: GUESS (low) */, Struct_1411b1a00_node* node /* src: GUESS (medium) */, Struct_1411b1a00_state* state /* src: GUESS (medium) */, void* visitor /* src: GUESS (medium) */, int flags /* src: GUESS (low) */);
 namespace {
 struct Struct_1411b1ab0_chainNode;
 }
@@ -663,7 +663,7 @@ long long GHeapAllocLite::TraverseSceneGraph(void* node__p, void* state__p, void
         Struct_1411b1a00_cur* head = (Struct_1411b1a00_cur*)node;  // src: GUESS (medium)
         do {
             // Recurse into the first-child list before handling this level's siblings.
-            sub_1411b1a00(ctx, (Struct_1411b1a00_node*)(head->unk18), state, visitor, flags);  // src: GUESS (low)
+            GHeapAllocLite_TraverseSceneGraph(ctx, (Struct_1411b1a00_node*)(head->unk18), state, visitor, flags);  // src: GUESS (low)
             Struct_1411b1a00_cur* cur = head;  // src: GUESS (medium)
             do {
                 state->unk30 = cur->unk40->unk28;

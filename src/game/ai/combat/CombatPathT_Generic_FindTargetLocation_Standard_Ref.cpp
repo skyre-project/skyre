@@ -127,7 +127,7 @@ extern "C" void CombatPathingSearchPolicyStandard_SaveGame(char* a, void* b);  /
 extern "C" long long CombatPathT_Save(char* a, BGSSaveGameBuffer* b);  // 1408dbf70
 extern "C" char* PathingStreamLoadGame_ctor(char* a, char* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void** a);  // 1407abb00
-extern "C" CombatProjectileAimController* sub_140855090(void* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(void* stream);  // 140855090
 extern "C" void CombatPathingSearchPolicyStandard_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408e45b0
 extern "C" void CombatPathDestinationRef_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408dbfe0
 extern "C" void CombatPath_Queue(CombatPath* self);  // 1408d8fd0
@@ -218,7 +218,7 @@ long long CombatPathT_Generic_FindTargetLocation_Standard_Ref::LoadGame_14085e6f
         if (tmpRef && _InterlockedExchangeAdd((volatile long*)(tmpRef + 8), -1) == 1)
             ((PolymorphicObject*)tmpRef)->DeletingDtor(1);
     }
-    CombatProjectileAimController* newRef60 = sub_140855090(src);  // src: GUESS (medium)
+    CombatProjectileAimController* newRef60 = ReadTaggedObject_55090(src);  // src: GUESS (medium)
     NiRefObject* oldRef60 = (NiRefObject*)*(char**)&this->unk60;  // src: GUESS (medium)
     if ((char*)oldRef60 != (char*)newRef60) {
         if (newRef60) _InterlockedIncrement((volatile long*)&newRef60->_refCount);

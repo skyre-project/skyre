@@ -69,7 +69,7 @@ namespace {
 }
 extern "C" TESForm* BGSWorldLocation_LoadGame(void* a, BGSLoadGameBuffer* b);  // 1402a10c0
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" void sub_140637e70(BGSLoadGameBuffer* stream, void* dst, unsigned int n, unsigned int count);  // 140637e70
+extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* stream, void* dst, unsigned int n, unsigned int count);  // 140637e70
 namespace {
 // Struct_1408dc040_state_v: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408dc040_state_v {
@@ -141,11 +141,11 @@ static_assert(sizeof(Struct_1408dbda0_self) == 0x24, "Struct_1408dbda0_self layo
 }
 struct Pathing;
 extern "C" Pathing* DAT_1431df208;
-extern "C" void* Pathing_MakePathingLocation_d7630(void* ctx, void* buf, float* pos);
-extern "C" void* BSPathingLocation_assign(void* self, const void* src);
-extern "C" void BSPathingLocation_dtor_b6ab0(void* p);
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);
-extern "C" void BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(BSPathingRequest* self, int v);
+extern "C" void* Pathing_MakePathingLocation_d7630(void* ctx, void* buf, float* pos);  // 1404d7630
+extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
+extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
+extern "C" void BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(BSPathingRequest* self, int v);  // 1411cbef0
 // 1411cbef0
 namespace {
 struct Tmp {
@@ -224,7 +224,7 @@ void CombatPathDestinationRef::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS 
     CombatPathDestinationRef* self /* src: GUESS (medium) */ = this;
     stream->LoadFormID_14017a940((unsigned*)self);
     BGSWorldLocation_LoadGame(&self->destination, stream);
-    sub_140637e70(stream, &self->destinationRadius, 4, 4);  // reads 4 bytes from stream into self+0x20
+    BGSLoadGameBuffer_LoadDataEndian(stream, &self->destinationRadius, 4, 4);  // reads 4 bytes from stream into self+0x20
     AITimer_LoadGame(&self->updateRefTimer.startTime, stream);
 }
 

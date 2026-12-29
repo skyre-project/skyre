@@ -241,7 +241,7 @@ extern "C" long long TESIdleForm_VisitIdleTree_ba220(char* self, long long* args
 struct NiAVObject;
 extern "C" void* BSFixedString_ctor_b0f90(void*, const char*);  // 140eb0f90
 extern "C" char* BSFixedString_MoveAssign(void*, void*);  // 140eb1250
-extern "C" char sub_140549600(const NiAVObject*, void*, void*);
+extern "C" char AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(const NiAVObject*, void*, void*);  // 140549600
 extern "C" unsigned short SplitPathAtLastSeparator(void*, void*, void*);  // 140ec0f70
 extern "C" bool SplitPathExtension(const char*, void*, void*);  // 140ec10e0
 extern "C" void* BSString_Append_bacf0(void*, const char*);  // 1403bacf0
@@ -770,7 +770,7 @@ void TESIdleManager::GetBehaviorGraphNameFromModelAnd3D(const char* path /* src:
             // Relative path: first resolve it against the base directory.
             FS scratch;  // src: GUESS (medium)
             scratch.p = 0;
-            sub_140549600((const NiAVObject*)baseDir, (void*)path, &scratch);
+            AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D((const NiAVObject*)baseDir, (void*)path, &scratch);
             SplitPathAtLastSeparator((void*)scratch.p, &normalizedPath, &resolvedPath);
         } else {
             SplitPathAtLastSeparator((void*)path, &normalizedPath, &resolvedPath);

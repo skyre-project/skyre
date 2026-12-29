@@ -1233,7 +1233,7 @@ long long hkp3AxisSweep::sub_140c10f90(unsigned int a2) {
 // sub_140c11660  name: hkp3AxisSweep::setBitsBasedOnXInterval  // src: LE_MAP (?setBitsBasedOnXInterval@hkp3AxisSweep@@IBEXHHABVhkpBpNode@1@GPAI@Z, matched by call graph: the one unmatched callee of a matched caller)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Clears a 16-byte-aligned bit-mask block and toggles bits for a 0x18-stride record graph (bit-set update).
-unsigned long long hkp3AxisSweep::sub_140c11660(int a2, int a3, char* object /* src: GUESS (low) */, unsigned short a5, unsigned int* a6) {
+unsigned long long hkp3AxisSweep::setBitsBasedOnXInterval(int a2, int a3, char* object /* src: GUESS (low) */, unsigned short a5, unsigned int* a6) {
     SKD_FN(140c11660);
     unsigned long long unk0A = ((Struct_140c11660_a4*)object)->unk0A;
     int remaining = a2 >> 7;

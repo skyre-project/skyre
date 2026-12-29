@@ -63,7 +63,7 @@ static_assert(sizeof(Struct_141066a90_detachedOwner) == 0x18, "Struct_141066a90_
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
 extern "C" unsigned long long* hkpWorldObject_GetProperty_47d80(void* out, hkpWorldObject* self, int key);  // 141047d80
-extern "C" unsigned int sub_141068b20(NiObject* self, void* arr);
+extern "C" unsigned int BSVisit_TraverseScenegraphNPCollision(NiObject* self, void* arr);  // 141068b20
 extern "C" void hkRefCountedArray_ReleaseEntries(void* arr);  // 141068dc0
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
@@ -100,7 +100,7 @@ extern "C" void sub_141066a90(BSFadeNode* self /* src: GUESS (medium) */, Opaque
     allocArgs[1] = arrData;
     BSTArrayBase_SetAllocSize(&rec.count, allocArgs, cap, 0xFu, 8);
     allocArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-    sub_141068b20(self, arrData);
+    BSVisit_TraverseScenegraphNPCollision(self, arrData);
     if (rec.heap) {
         hkpWorldObject* ownerNode = (hkpWorldObject*)(rec.heap)->unk10;  // src: GUESS (medium)
         if (ownerNode) {

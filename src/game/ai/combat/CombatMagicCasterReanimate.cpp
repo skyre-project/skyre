@@ -85,7 +85,7 @@ struct RelGuard {
 }
 extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" CombatProjectileAimController* sub_140855090(void* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(void* stream);  // 140855090
 extern "C" void* RTDynamicCast_a97da(void* obj, long, void* from, void* to, int);  // 1415a97da
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420df628[];
@@ -308,7 +308,7 @@ void CombatMagicCasterReanimate::SaveGame(BGSSaveGameBuffer* buf) {
 void CombatMagicCasterReanimate::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(140837c90);
     this->CombatMagicCaster::LoadGame(buf);
-    CombatProjectileAimController* newAimController = sub_140855090(buf);  // src: GUESS (medium)
+    CombatProjectileAimController* newAimController = ReadTaggedObject_55090(buf);  // src: GUESS (medium)
     CombatProjectileAimController* oldAimController = this->aimController;  // src: GUESS (medium)
     if (((volatile long*)oldAimController) != (volatile long*)newAimController) {
         if (newAimController)

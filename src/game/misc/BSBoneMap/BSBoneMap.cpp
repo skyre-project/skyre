@@ -172,7 +172,7 @@ struct Struct_140ff3ea0_ctx {
 static_assert(sizeof(Struct_140ff3ea0_ctx) == 0x8, "Struct_140ff3ea0_ctx layout");
 }
 extern "C" char NiDefaultAVObjectPalette_Insert(void* a, void* b, void* c, void* d);  // 140f004d0
-extern "C" int sub_140ff3ea0(BSBoneMap* node, Struct_140ff3ea0_ctx* ctx);
+extern "C" int BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(BSBoneMap* node, Struct_140ff3ea0_ctx* ctx);
 extern "C" unsigned char HashMap_lookup_by_64_bit_key_CRC32_hashed_bucket_chain(void*, void*, void*);  // 140ff4050
 
 namespace {
@@ -466,7 +466,7 @@ int BSBoneMap::AddTreeToPalette(void* ctx__p) {
     for (unsigned idx = 0; idx < childCount; ++idx) {  // src: GUESS (high)
         if (visitResult == 1)
             return 1;
-        visitResult = sub_140ff3ea0(((BSBoneMap**)*(char**)&children->children.data)[idx], ctx);  // src: GUESS (low)
+        visitResult = BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(((BSBoneMap**)*(char**)&children->children.data)[idx], ctx);  // src: GUESS (low)
     }
     return visitResult;  // src: GUESS (low)
 }

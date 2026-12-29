@@ -439,7 +439,7 @@ namespace {
 struct Node;
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" void sub_1403e7bd0(TESRace* a1, void* a2);
+extern "C" void TESRace_StripFacegenTextures(TESRace* a1, void* a2);  // 1403e7bd0
 extern "C" volatile signed __int32** NiPointer_BipedAnim_MorphNode_assign(volatile signed __int32** a1, volatile signed __int32* a2);  // 1403eb6b0
 namespace {
 struct Node_1403e7930;
@@ -1185,7 +1185,7 @@ struct Struct_1403e6b80_slot {
 };
 static_assert(sizeof(Struct_1403e6b80_slot) == 0x4B0, "Struct_1403e6b80_slot layout");
 }
-extern "C" long long BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Remove(void* list, int idx, int flag);
+extern "C" long long BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Remove(void* list, int idx, int flag);  // 140391110
 namespace {
 // Struct_1403e8300_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403e8300_a1 {
@@ -1873,7 +1873,7 @@ void TESRace::LoadArmorAddonMorphNodes(int slotIndex /* src: GUESS (medium) */) 
                 Node_1403e7930* nd = new Node_1403e7930();  // src: GUESS (medium)
                 NiPointer_BipedAnim_MorphNode_assign(morph0Slot, (volatile signed __int32*)nd);
             }
-            ::sub_1403e7bd0(this, node0.p);
+            ::StripFacegenTextures(this, node0.p);
             void* target = (void*)*morph0Slot;  // src: GUESS (medium)
             (*(void (**)(void*, RefObj_1403e7930*, bool))(*(char**)target + 0x1A8))(target, node0.p, true);
         }
@@ -1884,7 +1884,7 @@ void TESRace::LoadArmorAddonMorphNodes(int slotIndex /* src: GUESS (medium) */) 
                 Node_1403e7930* nd = new Node_1403e7930();  // src: GUESS (medium)
                 NiPointer_BipedAnim_MorphNode_assign(morph1Slot, (volatile signed __int32*)nd);
             }
-            ::sub_1403e7bd0(this, node1.p);
+            ::StripFacegenTextures(this, node1.p);
             void* target = (void*)*morph1Slot;  // src: GUESS (medium)
             (*(void (**)(void*, RefObj_1403e7930*, bool))(*(char**)target + 0x1A8))(target, node1.p, true);
         }
@@ -1893,7 +1893,7 @@ void TESRace::LoadArmorAddonMorphNodes(int slotIndex /* src: GUESS (medium) */) 
 
 // sub_1403e7bd0  name: TESRace::StripFacegenTextures  // src: LE_MAP (?StripFacegenTextures@TESRace@@QAEXPAVNiAVObject@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1403e7bd0: recursive visitor over child list (vfunc+0x18) or leaf node (vfunc+0x38, type check vs DAT_1433d49d8, flag-gated vfunc+0x48 call)
-void TESRace::sub_1403e7bd0(void* node /* src: GUESS (medium) */) {
+void TESRace::StripFacegenTextures(void* node /* src: GUESS (medium) */) {
     SKD_FN(1403e7bd0);
     if (!node)
         return;
@@ -1902,7 +1902,7 @@ void TESRace::sub_1403e7bd0(void* node /* src: GUESS (medium) */) {
         unsigned index = 0;  // src: GUESS (high)
         if (container->unk122) {
             do {
-                ((void (*)(TESRace*, void* node /* src: GUESS (medium) */))::sub_1403e7bd0)(this, *(void**)((char*)container->unk118 + 8 * index));
+                ((void (*)(TESRace*, void* node /* src: GUESS (medium) */))::StripFacegenTextures)(this, *(void**)((char*)container->unk118 + 8 * index));
                 index = index + 1;
             } while (index < container->unk122);
         }

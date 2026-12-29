@@ -45,7 +45,7 @@ struct InstalledContent : public BSTSingletonSDM, public BSTEventSink {
     SKD_METHOD InstalledContent* DeletingDtor(unsigned int flags /* src: GUESS (medium) (bit 0 selects delete of the 0x58 block) */);       // sub_14060ae60
     SKD_METHOD void UpdateItemEntries();                // sub_140607f40
     SKD_METHOD unsigned char HasEntry(char* rec /* src: GUESS (low) */); // sub_1406081b0
-    SKD_METHOD void* sub_140608580(const char* name /* src: GUESS (low) */, const char* value /* src: GUESS (low) */); // sub_140608580
+    SKD_METHOD void* BSPlatform_AddNameValueEntry(const char* name /* src: GUESS (low) */, const char* value /* src: GUESS (low) */); // sub_140608580
     SKD_METHOD unsigned int AddEntry(void* inputs__p, void* srcRec__p, char* extra /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */, char flag /* src: GUESS (low) */); // sub_140608d30
     SKD_METHOD unsigned int ProcessModChange(void* a2 /* src: GUESS (medium) */, bool a3 /* src: GUESS (medium) */); // sub_1406092d0
     SKD_METHOD __int64 FindEntry(char* key /* src: GUESS (medium) */); // sub_140609e40

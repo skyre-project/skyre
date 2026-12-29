@@ -26,10 +26,10 @@ struct Struct_140e37b00_ptrBase {
 };
 }
 
-extern "C" long long sub_140e34980(Struct_140e34760* a1);
+extern "C" long long GHashSetBase_Clear_34980(Struct_140e34760* a1);  // 140e34980
 extern "C" float crt_logf(float x);  // 1415a993c
 extern "C" void BSScatterTable_Insert_341e0(void** out, void* a2, void* a3, unsigned long long a4);  // 140e341e0
-extern "C" long long sub_140e346b0(void** p);
+extern "C" long long GHashSetBase_dtor_346b0(void** p);  // 140e346b0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140e37b00(Struct_140e34760* entryTable /* src: GUESS (medium) */, void* allocCtx /* src: GUESS (low) */, unsigned long long newCount /* src: GUESS (medium) */) {
@@ -37,7 +37,7 @@ extern "C" long long sub_140e37b00(Struct_140e34760* entryTable /* src: GUESS (m
     void* newArr;  // src: GUESS (medium)
     int allocFlags;  // src: GUESS (medium)
     if (!newCount)
-        return sub_140e34980(entryTable);
+        return GHashSetBase_Clear_34980(entryTable);
     if (newCount >= 8) {
         float logArg = (float)(long long)(newCount - 1);  // src: GUESS (low)
         if ((long long)(newCount - 1) < 0)
@@ -81,5 +81,5 @@ extern "C" long long sub_140e37b00(Struct_140e34760* entryTable /* src: GUESS (m
     }
     *(long long*)&entryTable->unk00 = (long long)newArr;
     newArr = 0;
-    return sub_140e346b0(&newArr);
+    return GHashSetBase_dtor_346b0(&newArr);
 }

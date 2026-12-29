@@ -27,8 +27,8 @@ struct Struct_140eb40b0_list {
 };
 static_assert(sizeof(Struct_140eb40b0_list) == 0x10, "Struct_140eb40b0_list layout");
 }
-extern "C" void operator_delete_sized(void* block, unsigned long long size);
-extern "C" void* sub_140eb40b0(Struct_140eb40b0_list* list, char flags);
+extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
+extern "C" void* BSSimpleList_char_const_ptr64_dtor(Struct_140eb40b0_list* list, char flags);
 
 // sub_140506bb0  name: BSSimpleList::BSSimpleList  // src: GUESS (confidence: medium) (zeroes count, nulls head, sets tail to &head; list-head constructor returning this)
 // sub_140506bb0 -- intrusive singly-linked list ctor: dword count = 0, sentinel node at +8 (next = null), tail pointer
@@ -55,7 +55,7 @@ void* BSSimpleList::Destruct_140eb40b0(char flags /* src: GUESS (low) */) {
             *nextLink = 0;
             Struct_140eb3600* head = (Struct_140eb3600*)list->unk08;  // src: GUESS (medium)
             if (head)
-                sub_140eb40b0((Struct_140eb40b0_list*)head, 1);
+                BSSimpleList_char_const_ptr64_dtor((Struct_140eb40b0_list*)head, 1);
             list->unk08 = node;
         }
         list->unk00 = 0;

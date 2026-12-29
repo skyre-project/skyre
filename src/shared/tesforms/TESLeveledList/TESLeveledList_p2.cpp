@@ -264,7 +264,7 @@ struct Struct_1401e98e0_data {
 static_assert(sizeof(Struct_1401e98e0_data) == 0x18, "Struct_1401e98e0_data layout");
 }
 extern "C" bool ContainerItemExtra_IsDefault(const void*);  // 140155ef0
-extern "C" bool sub_140155ea0(ContainerEntryRecord*, const ContainerEntryRecord*);
+extern "C" bool ContainerItemExtra_Compare(ContainerEntryRecord*, const ContainerEntryRecord*);  // 140155ea0
 extern "C" char* ContainerItemExtra_ctor(void*);  // 140155d10
 extern "C" void ContainerItemExtra_Copy(void*, void*);  // 140155ed0
 // 140ce0a20
@@ -396,7 +396,7 @@ __forceinline void mm_free(void* p) {
     MemoryManager_Instance_cbuffer.Deallocate(p, 0);
 }
 }
-extern "C" void sub_1401e9ff0();
+extern "C" void TESLeveledList_RemoveAllScriptAddedLeveledObjects();  // 1401e9ff0
 
 // sub_1401e8a60  name: TESLeveledList::AddLeveledObject  // src: FO4_PDB (order: between 1401e88f0 and 1401e90f0; position, no other candidate close, 1 direct neighbour paired; FO4 size 663, here 684)
 // sub_1401e8a60: insert a 24-byte keyed record (value a4, ids a2/a3, extra a5) into the sorted record array of a1
@@ -920,7 +920,7 @@ void TESLeveledList::AddCalcedObject(void* self__p, TESBoundObject* form /* src:
         // same form; extra lists must agree (both empty when no extra was passed)
         if (*(void**)(off + d) == form &&
             ((!extra && ContainerItemExtra_IsDefault(d + 0x10 + off)) ||
-             !sub_140155ea0((ContainerEntryRecord*)((char*)((Struct_1401e98e0_data*)self->data)->unk10 + off), extra))) {
+             !ContainerItemExtra_Compare((ContainerEntryRecord*)((char*)((Struct_1401e98e0_data*)self->data)->unk10 + off), extra))) {
             ((Struct_1401e98e0_data_b*)((char*)self->data + off))->unk08 += count;
             found = true;
             i = self->size;
@@ -1049,7 +1049,7 @@ void TESLeveledList::Revert(char* b) {
     char* a = (char*)this;
     unsigned int t1 = *(unsigned int*)(b + 0x44);
     if ((int)(t1) < (int)(0x0u)) {
-        ((void (*)(void*))sub_1401e9ff0)(a);
+        ((void (*)(void*))TESLeveledList_RemoveAllScriptAddedLeveledObjects)(a);
         return;
     }
     return;

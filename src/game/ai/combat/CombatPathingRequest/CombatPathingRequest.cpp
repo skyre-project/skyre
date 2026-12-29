@@ -44,7 +44,7 @@ extern "C" void PathingStreamLoadGame_dtor(void** a);  // 1407abb00
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" long long RTDynamicCast_a97da(void* p, long off, void* from, void* to, int isRef);  // 1415a97da
 extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
-extern "C" CombatProjectileAimController* sub_140855090(void* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(void* stream);  // 140855090
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420df628[];
 extern "C" unsigned DAT_14219e55c;
@@ -214,7 +214,7 @@ void CombatPathingRequest::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name 
     (*(void (**)(void*, void*))(*(char**)g.v + 0x70))(g.v, &this->updatingPath);
     CombatProjectileAimController* held = 0;  // src: GUESS (low)
     CombatProjectileAimController* heldCopy = 0;  // src: GUESS (low)
-    CombatProjectileAimController* acquired = sub_140855090(apLoadGameBuffer);  // src: GUESS (low)
+    CombatProjectileAimController* acquired = ReadTaggedObject_55090(apLoadGameBuffer);  // src: GUESS (low)
     if (acquired) {
         _InterlockedIncrement((volatile long*)(&acquired->_refCount));
         held = acquired;

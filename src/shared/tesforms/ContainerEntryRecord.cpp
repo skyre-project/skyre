@@ -5,7 +5,7 @@
 
 // sub_140155ea0  name: ContainerItemExtra::Compare  // src: FO4_PDB (order: between 140155dd0 and 140155ef0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 40, here 38)
 // sub_140155ea0: compares two 24-byte records for inequality at offsets 0x0, 0x8, and 0x10
-bool ContainerEntryRecord::sub_140155ea0(const ContainerEntryRecord* rhs /* src: GUESS (medium) */) {
+bool ContainerEntryRecord::Compare(const ContainerEntryRecord* rhs /* src: GUESS (medium) */) {
     SKD_FN(140155ea0);
     // A null rhs counts as unequal.
     if (!rhs)

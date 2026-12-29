@@ -26,7 +26,7 @@ extern "C" uint32_t DAT_14369aff0;
 extern "C" float DAT_141b5bde0;
 
 extern "C" void* __cdecl crt_memmove(void* dst, const void* src, unsigned long long size);  // 1415a97f2
-extern "C" long long sub_14160aa90(char* a1, float a2);
+extern "C" long long UpdateChildren_0aa90(char* a1, float a2);  // 14160aa90
 
 namespace {
 
@@ -167,7 +167,7 @@ extern "C" void sub_1415efe80(void* a1, float a2) {
                 (*(void(__fastcall**)(char*, uint32_t))(*(char**)item + 0x00))((char*)item, 1);
             } else {
                 auto fn = *(long long(__fastcall**)(char*, float))(*(char**)item + 0x18);
-                if (fn == &sub_14160aa90) {
+                if (fn == &UpdateChildren_0aa90) {
                     uintptr_t subCount = ((void**)item->unk40 - (void**)item->unk38);
                     for (uintptr_t j = 0; j < subCount; ++j) {
                         Opaque_1415efe80_child* child = (Opaque_1415efe80_child*)((void**)item->unk38)[j];

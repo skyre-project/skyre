@@ -25,7 +25,7 @@ extern "C" void* hkOstream_write_char_const(char* self, const char* a2);
 extern "C" void* DAT_14325a898;
 
 // sub_140c40d80  name: hkpEaseConstraintsAction::hkpEaseConstraintsAction  // src: EXE (RTTI hkpEaseConstraintsAction; stores its vtable into this last (constructor), in no vtable slot)
-void* hkpEaseConstraintsAction::sub_140c40d80(void* object /* src: GUESS (low) */, void* entities) {
+void* hkpEaseConstraintsAction::ctor(void* object /* src: GUESS (low) */, void* entities) {
     SKD_FN(140c40d80);
     void* collectionFilter;
     hkpArrayAction_ctor(this, object, entities);

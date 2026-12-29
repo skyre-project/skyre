@@ -118,7 +118,7 @@ static_assert(sizeof(Struct_140d10950_v19) == 0x28, "Struct_140d10950_v19 layout
 }
 
 struct Obj;
-extern "C" void sub_140d14ee0(void* a, __int64 b, __int64 c);
+extern "C" void GHashSetBase_setRawCapacity(void* a, __int64 b, __int64 c);  // 140d14ee0
 extern "C" __int64 GHashNode_GASString_GASMember_GASStringHashFunctor_assign(void* a, Struct_140d11ae0* b);
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
@@ -135,7 +135,7 @@ extern "C" __int64 sub_140d10950(long long* object /* src: GUESS (low) */, __int
     } else {
         newCapacity = 8;
     }
-    sub_140d14ee0(object, a2, newCapacity);
+    GHashSetBase_setRawCapacity(object, a2, newCapacity);
 L6:
     Struct_140d10950_t* tb = (Struct_140d10950_t*)*object;
     unsigned __int64 slotIndex = (unsigned __int64)hashValue & tb->unk08;

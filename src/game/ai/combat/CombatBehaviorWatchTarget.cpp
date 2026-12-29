@@ -41,18 +41,18 @@ struct Struct_1408bb120_tlsData {
 };
 static_assert(sizeof(Struct_1408bb120_tlsData) == 0x160, "Struct_1408bb120_tlsData layout");
 }
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" float DAT_14324430c;
 struct BGSSaveGameBuffer;
 struct VObj;
-extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);
-extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);
+extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
+extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140736e90
 struct BGSLoadGameBuffer;
-extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_1408bb120  name: CombatBehaviorWatchTarget::CombatBehaviorWatchTarget  // src: FO4_PDB (order: between 1408bb0c0 and 1408bb690; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 224, here 275)
 // sub_1408bb120: zero out-ptr, acquire a refcounted 0x50-byte object from MM, retarget a1 (ptr slot, +8 float = dword global, +0xC float = a2).
@@ -96,7 +96,7 @@ void CombatBehaviorWatchTarget::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS
 // sub_1408bb2c0  name: CombatBehaviorWatchTarget::LoadGame  // src: FO4_PDB (order: between 1408bb0c0 and 1408bb690; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 79, here 92)
 void CombatBehaviorWatchTarget::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408bb2c0);
-    CombatProjectileAimController* newObj = sub_140855090(stream);  // src: GUESS (medium) (result of ReadTaggedObject is the new refcounted object)
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium) (result of ReadTaggedObject is the new refcounted object)
     NiRefObject* oldObj = (NiRefObject*)this->aimController;  // src: GUESS (medium) (previous pointer at +0, released below)
     if (this->aimController != (void*)newObj) {
         if (newObj)

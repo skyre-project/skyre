@@ -25,17 +25,17 @@ struct Opaque_1402c28f0_from;
 struct Opaque_1402c28f0_s;
 // Opaque_1402c28f0_x: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402c28f0_x;
-extern "C" void BSRecursiveLock_Lock(void*, int);  // BSSpinLock::Lock
-extern "C" int BuildTeleportDoorsA_call(void*, void*);  // visit table entry
-extern "C" float TESObjectREFR_GetDistanceFromPoint(void*, void*);  // distance to point
-extern "C" void* TESObjectREFR_GetTeleport(void*);
-extern "C" void* DoorTeleportData_GetTeleportPosition(void*);
-extern "C" void* DoorTeleportData_GetTeleportCell(void*);
-extern "C" void TESWorldSpace_EnumReferencesCloseToPoint(void*, void*, float, void*, float, void*, void*);
-extern "C" void BSTArrayBase_ctor(void*);  // BSTArrayBase ctor
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // BSTArrayBase dtor
-extern "C" void BSScrapArrayAllocator_Deallocate(void*);  // scrap allocator free
-extern "C" void operator_delete_sized(void*, unsigned long long);
+extern "C" void BSRecursiveLock_Lock(void*, int);  // 1401b4d80: BSSpinLock::Lock
+extern "C" int BuildTeleportDoorsA_call(void*, void*);  // 1402d3190: visit table entry
+extern "C" float TESObjectREFR_GetDistanceFromPoint(void*, void*);  // 1402f40a0: distance to point
+extern "C" void* TESObjectREFR_GetTeleport(void*);  // 140301090
+extern "C" void* DoorTeleportData_GetTeleportPosition(void*);  // 140191880
+extern "C" void* DoorTeleportData_GetTeleportCell(void*);  // 1401918a0
+extern "C" void TESWorldSpace_EnumReferencesCloseToPoint(void*, void*, float, void*, float, void*, void*);  // 140312810
+extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970: BSTArrayBase ctor
+extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0: BSTArrayBase dtor
+extern "C" void BSScrapArrayAllocator_Deallocate(void*);  // 140ce11f0: scrap allocator free
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void dtor_141748cb0();
 extern "C" int __cdecl atexit(void(__cdecl*)(void));
 extern "C" void __cdecl _Init_thread_header(int*);
@@ -176,7 +176,7 @@ __forceinline OptGuard::~OptGuard() {
     }
 }
 }
-extern "C" bool sub_1402c28f0(QNode* node, Opaque_1402c28f0_from* from, float maxDist, Opaque_1401ba750_arg4* to, float maxDist2, Opaque_1402c28f0_cb* cb, TESObjectREFR* ctx);
+extern "C" bool TESObjectCELL_EnumReferencesCloseToPointFromInterior(QNode* node, Opaque_1402c28f0_from* from, float maxDist, Opaque_1401ba750_arg4* to, float maxDist2, Opaque_1402c28f0_cb* cb, TESObjectREFR* ctx);
 
 // sub_1402c28f0  name: TESObjectCELL::EnumReferencesCloseToPointFromInterior  // src: FO4_PDB (order: between 1402c1230 and 1402c2e60; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1158, here 1384)
 // sub_1402c28f0 -- recursive spatial query over a node hierarchy: under the node's spin
@@ -280,7 +280,7 @@ bool TESObjectCELL::EnumReferencesCloseToPointFromInterior(void* node__p, void* 
                     }
                     Opaque_1402c28f0_x* x = (Opaque_1402c28f0_x*)TESObjectREFR_GetTeleport(c);
                     Opaque_1402c28f0_s* s = (Opaque_1402c28f0_s*)DoorTeleportData_GetTeleportPosition(x);
-                    if (!sub_1402c28f0((QNode*)DoorTeleportData_GetTeleportCell(x), (Opaque_1402c28f0_from*)s, d, to, fmax, cb, ctx)) stop = true;
+                    if (!TESObjectCELL_EnumReferencesCloseToPointFromInterior((QNode*)DoorTeleportData_GetTeleportCell(x), (Opaque_1402c28f0_from*)s, d, to, fmax, cb, ctx)) stop = true;
                 }
                 if (c) {
                     void** sub = &((Struct_1402c28f0_c*)c)->unk20;

@@ -50,8 +50,8 @@ struct BSScript__Internal__CodeTasklet : public BSScript__Internal__IFuncCallQue
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSScript__Internal__CodeTasklet* CodeTasklet(void* stack /* src: GUESS (medium) */, void* vm /* src: GUESS (medium) */, SkyrimScript__Logger* errorLogger /* src: GUESS (medium) */); // sub_1414ce5e0
     SKD_METHOD void RunOpcodes();                       // sub_1414ce660
-    SKD_METHOD char sub_1414cf2f0(BSMemStorage* stream /* src: GUESS (medium) */); // sub_1414cf2f0
-    SKD_METHOD unsigned char sub_1414cf440(unsigned* recordKind /* src: GUESS (high) */, char** outRef /* src: GUESS (medium) */, char* outName /* src: GUESS (low) */, void* outVariant /* src: GUESS (medium) */, char* elemArray /* src: GUESS (medium) */); // sub_1414cf440
+    SKD_METHOD char SaveTasklet(BSMemStorage* stream /* src: GUESS (medium) */); // sub_1414cf2f0
+    SKD_METHOD unsigned char GetFunctionCallInfo_cf440(unsigned* recordKind /* src: GUESS (high) */, char** outRef /* src: GUESS (medium) */, char* outName /* src: GUESS (low) */, void* outVariant /* src: GUESS (medium) */, char* elemArray /* src: GUESS (medium) */); // sub_1414cf440
     SKD_METHOD unsigned long long ExecuteNextOpcode(unsigned long long* bitStream /* src: GUESS (medium) */); // sub_1414cfb10
     SKD_METHOD void OpCompareEq(long long* frame /* src: GUESS (low) */); // sub_1414d1e60
     SKD_METHOD void OpCompareLT(void* insn /* src: GUESS (high) */); // sub_1414d2110

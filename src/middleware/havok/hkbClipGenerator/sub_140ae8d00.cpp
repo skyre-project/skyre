@@ -128,7 +128,7 @@ extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* a2, Struct_140
     a3->unk4D = (self->mode == 1);
 
     if (self->userData != 8) {
-        float speed = self->sub_140aea5c0();
+        float speed = self->computeSpeed();
         if (speed != 0.0f) {
             float absSpeed = fabsf(speed);
             float duration = hkbClipGenerator_getDurationLocalTime(self);

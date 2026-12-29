@@ -68,9 +68,9 @@ namespace {
 }
 extern "C" char DAT_1420b3328[];
 extern "C" char* DAT_1431eeb80;
-extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
-extern "C" unsigned int NiBinaryStream_PutS(void* a1, char* a2);
-extern "C" void sub_140509820(char* base, char* val, unsigned int param3);
+extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
+extern "C" unsigned int NiBinaryStream_PutS(void* a1, char* a2);  // 140eae250
+extern "C" void BSResource_EntryQueue_Push(char* base, char* val, unsigned int param3);  // 140509820
 namespace {
 struct NodeGuard {
     char* p;  // src: GUESS (medium)
@@ -101,7 +101,7 @@ struct EntryGuard {
                     cur = _InterlockedCompareExchange((volatile long*)(p + 0xC), 0x40000000, 0x30000001);
                     if (cur == 0x30000001) {
                         char* base = mgr + 0x1F8;  // src: GUESS (medium)
-                        sub_140509820(base, p, *(unsigned int*)(base + 0x30) + 1);
+                        BSResource_EntryQueue_Push(base, p, *(unsigned int*)(base + 0x30) + 1);
                         break;
                     }
                 } else {

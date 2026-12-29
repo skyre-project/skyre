@@ -7,7 +7,7 @@ struct Rec;
 extern "C" void GASObject_dtor(char* self);  // 140d116d0
 extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
 extern "C" void crt_global_delete();  // 141177a80
-extern "C" void sub_140d854c0(char* p);
+extern "C" void GHashSetBase_dtor_854c0(char* p);  // 140d854c0
 extern "C" char DAT_141a2e488[];
 extern "C" char DAT_141a2e4f8[];
 extern "C" char DAT_141a2e5a0[];
@@ -19,7 +19,7 @@ extern "C" GVClass_141a2e488* sub_140d855b0(GVClass_141a2e488* self, unsigned ch
     self->objectInterfaceVtable = DAT_141a2e4f8;
     self->unk70 = DAT_141a2e5a0;
     GASPrototypeBase_dtor((Rec*)&self->unk70);
-    sub_140d854c0((char*)&self->unk68);
+    GHashSetBase_dtor_854c0((char*)&self->unk68);
     GASObject_dtor((char*)self);
     if (flags & 1) {
         if (!(flags & 4)) {

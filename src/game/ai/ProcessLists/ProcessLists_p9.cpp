@@ -1205,7 +1205,7 @@ extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* lock);  // 140ce3510
 extern "C" char* ExtraDataList_GetFollowerExtra(char* a /* src: GUESS (low) */);  // 140162d00
 extern "C" char* Actor_GetCurrentPackageTarget(Actor* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */);  // 14067f580
-extern "C" void sub_140782c90(ProcessLists* root /* src: GUESS (medium) */, PlayerCharacter* parent /* src: GUESS (medium) */, char* handles /* src: GUESS (medium) */);
+extern "C" void ProcessLists_BuildFollowerListRecursive(ProcessLists* root /* src: GUESS (medium) */, PlayerCharacter* parent /* src: GUESS (medium) */, char* handles /* src: GUESS (medium) */);  // 140782c90
 namespace {
 struct Functor { void* vtbl; void* array; };
 
@@ -1357,7 +1357,7 @@ extern "C" void AIProcess_CalculateLightValue(void* a1, Actor* a2, bool a3);  //
 extern "C" void AIProcess_ResolveEquipmentQueue(void* a1, Actor* a2);  // 140720d90
 extern "C" char Actor_UpdateQueuedScenegraph(Actor* a1);  // 14067e300
 extern "C" char ShadowSceneNode_UpdateObjectLighting(char* s, NiAVObject* p, char flag);  // 14150e780
-extern "C" char sub_140784240(unsigned* a1, char a2);
+extern "C" char ProcessLists_UpdateActorAnimScenegraph(unsigned* a1, char a2);  // 140784240
 extern "C" float DAT_143275608;
 extern "C" Main* DAT_143230530;
 extern "C" char* DAT_1420d68b0;
@@ -3053,7 +3053,7 @@ void ProcessLists::BuildFollowerListRecursive(PlayerCharacter* parent /* src: GU
                 if (addUnique(handles, id)) {
                     char* obj = 0;  // src: GUESS (medium)
                     ((bool (*)(void* handle, void* out))sub_14018ff80)(&id, &obj);
-                    sub_140782c90(this, (PlayerCharacter*)obj, handles);  // src: GUESS (low)
+                    ProcessLists_BuildFollowerListRecursive(this, (PlayerCharacter*)obj, handles);  // src: GUESS (low)
                     if (obj) release(obj);
                 }
             }
@@ -3072,7 +3072,7 @@ void ProcessLists::BuildFollowerListRecursive(PlayerCharacter* parent /* src: GU
             if (((TESPackage* (*)(Actor* a /* src: GUESS (low) */))Actor_GetCurrentPackage_a15c0)((Actor*)obj) &&
                 (*(unsigned char*)(((char*)((TESPackage* (*)(Actor* a /* src: GUESS (low) */))Actor_GetCurrentPackage_a15c0)((Actor*)obj)) + 0x24) == 2 || *(unsigned char*)(((char*)((TESPackage* (*)(Actor* a /* src: GUESS (low) */))Actor_GetCurrentPackage_a15c0)((Actor*)obj)) + 0x24) == 7) &&
                 owner == (char*)parent) {
-                if (addUnique(handles, id)) sub_140782c90(this, (PlayerCharacter*)obj, handles);  // src: GUESS (low)
+                if (addUnique(handles, id)) ProcessLists_BuildFollowerListRecursive(this, (PlayerCharacter*)obj, handles);  // src: GUESS (low)
             }
             if (owner) release(owner);
             release(obj);
@@ -3230,7 +3230,7 @@ char ProcessLists::UpdateActorAnimScenegraph(unsigned* handle /* src: GUESS (hig
                         unsigned linked; // src: GUESS (medium) linked handle, recursed on
                         Actor_GetMountHandle(actor, &linked);
                         if (linked != BSUntypedPointerHandle_16_10_hNull)
-                            sub_140784240(&linked, 1);
+                            ProcessLists_UpdateActorAnimScenegraph(&linked, 1);
                     }
                 }
                 NiAVObject* hiProcess = actor->Get3D2(); // src: GUESS (medium) high-process object

@@ -54,7 +54,7 @@ extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned lon
 extern "C" void** NiRefObject_dtor_54f30(NiRefObject* self);  // 140854f30
 struct VObj;
 extern "C" void CombatObject_Save(void* stream, VObj* obj);  // 140854fa0
-extern "C" CombatProjectileAimController* sub_140855090(void* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(void* stream);  // 140855090
 extern "C" void operator_delete_sized();  // 1415a743c
 namespace {
 struct LockRel {
@@ -86,9 +86,9 @@ static_assert(sizeof(Struct_14085a770_targetLocationSearch) == 0x18, "Struct_140
 extern "C" char vtbl_1417fffb8[];
 extern "C" char vtbl_141954728[];
 extern "C" volatile long DAT_14331c620;
-extern "C" unsigned int BSCRC32_Hash(const char* s);
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
+extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_143254b4c;
 extern "C" unsigned DAT_143254b48;
@@ -137,7 +137,7 @@ void CombatTargetLocationSearchResult::SaveGame(BGSSaveGameBuffer* stream) {
 // sub_14085a9d0: swap two refcounted pointers at a1+0x10/+0x18 from sub_140855090(a2), releasing old values.
 long long CombatTargetLocationSearchResult::LoadBinary(BGSLoadGameBuffer* stream /* src: FO4_PDB */ /* src: GUESS (medium) */) {
     SKD_FN(14085a9d0);
-    CombatProjectileAimController* newRef10 = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newRef10 = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     CombatObject* oldRef10 = this->targetLocationSearch;  // src: GUESS (medium)
     if (((volatile long*)oldRef10) != (volatile long*)newRef10) {
         // Take a reference on the new object before dropping the old one.
@@ -147,7 +147,7 @@ long long CombatTargetLocationSearchResult::LoadBinary(BGSLoadGameBuffer* stream
         if (oldRef10 && _InterlockedExchangeAdd((volatile long*)oldRef10 + 2, -1) == 1)
             oldRef10->DeleteThis();
     }
-    CombatProjectileAimController* newRef18 = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newRef18 = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile CombatProjectileAimController* oldRef18 = this->targetLocation;  // src: GUESS (medium)
     if ((volatile long*)oldRef18 != (volatile long*)newRef18) {
         // Same swap as above for the second slot.

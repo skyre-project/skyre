@@ -80,7 +80,7 @@ extern "C" void* sub_140c8ca70(void* bodyA, void* bodyB, Struct_140c8ca70_a3* in
     }
     streamAgent->memSizeAndFlags = 0x68;
     shapeCollectionAgent = streamAgent;
-    streamAgent->sub_140c8e460((void**)bodyB, (char*)bodyA, (char**)input, (char*)heldManager);
+    streamAgent->ctor((void**)bodyB, (char*)bodyA, (char**)input, (char*)heldManager);
     allocName = DAT_141a1a088;
 LABEL_11:
     *(void**)shapeCollectionAgent = allocName;

@@ -282,7 +282,7 @@ struct Struct_1406b3360_list {
 extern "C" float sub_1406874a0(long long);
 extern "C" float sub_1408669a0(Actor* p1, Actor* p2);
 extern "C" bool sub_14086b1b0(char* p);
-extern "C" void sub_14086aca0(Actor* self, char* obj, int* pi, float* pf, void* extra);
+extern "C" void CombatUtilities_CalculateItemRanges(Actor* self, char* obj, int* pi, float* pf, void* extra);  // 14086aca0
 namespace {
 // Struct_140866220_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140866220_holder {
@@ -294,7 +294,7 @@ static_assert(sizeof(Struct_140866220_holder) == 0x10, "Struct_140866220_holder 
 }
 extern "C" void* DAT_1421a0598;
 extern "C" char DAT_143254bc0[];
-extern "C" void* bhkWorld_GetGravity(void*);
+extern "C" void* bhkWorld_GetGravity(void*);  // 141049b50
 
 // sub_140866260  name: CombatUtilities::GetFacingTarget  // src: LE_MAP (order: between 140865ce0 and 140866880, callees or strings agree)
 // static
@@ -541,7 +541,7 @@ float CombatUtilities::CalculateAttackRange(Actor* self_14086b240, Actor* a2 /* 
                 if (sub_14086b1b0((char*)candidate)) {
                     outInt = 0;
                     outFloat = 0.0f;
-                    ::sub_14086aca0(self, (char*)candidate, &outInt, &outFloat, (void*)0);
+                    ::CalculateItemRanges(self, (char*)candidate, &outInt, &outFloat, (void*)0);
                     if (!(result > outFloat))
                         result = outFloat;
                 }

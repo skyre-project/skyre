@@ -280,7 +280,7 @@ BSScript__Internal__IFuncCallQuery* BSScript__Internal__IFuncCallQuery::Destruct
 }
 
 // sub_1414dd760  name: BSScript::Internal::IFuncCallQuery::PreSave  // src: FO4_PDB (?PreSave@IFuncCallQuery@Internal@BSScript@@QEBAXAEAVIVMSaveLoadInterface@3@@Z, matched within its source file (tools: small pool), confidence: medium: score 19.0, gap 15.1)
-__int64 BSScript__Internal__IFuncCallQuery::sub_1414dd760(char* obj /* src: GUESS (low) */) {
+__int64 BSScript__Internal__IFuncCallQuery::PreSave(char* obj /* src: GUESS (low) */) {
     SKD_FN(1414dd760);
     int entryCount = 0;  // src: GUESS (medium)
     volatile Struct_1414dd760_refCounted* refCounted = 0;  // src: GUESS (medium)

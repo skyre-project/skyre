@@ -154,7 +154,7 @@ struct ScrapArray {
 }
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" bool sub_141223fe0(void* a, void* b);
+extern "C" bool FindAgentByType_23fe0(void* a, void* b);  // 141223fe0
 extern "C" bool BSTArray_BSFixedString_BSScrapArrayAllocator_SetSize(BSPathingStreamSimpleBufferRead* a, ScrapArray* out);  // 1412242e0
 #define CALL(x) do { try { x; } catch (...) { throw; } } while (0)
 extern "C" char DAT_1417e16e8[];
@@ -255,7 +255,7 @@ void MovementHandlerArbiter::Init(BSPathingStreamSimpleBufferRead* query /* src:
         if (i < limit) {
             unsigned long long byteOff = 8ull * i;  // src: GUESS (medium)
             while (matchIdx == 0xFFFFFFFFu) {
-                if (sub_141223fe0(*(void**)(byteOff + *(unsigned long long*)&this->agentsA), &((unsigned long long*)scrapData)[i]))
+                if (FindAgentByType_23fe0(*(void**)(byteOff + *(unsigned long long*)&this->agentsA), &((unsigned long long*)scrapData)[i]))
                     matchIdx = j;
                 ++j;
                 byteOff += 8;

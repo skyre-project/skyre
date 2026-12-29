@@ -216,7 +216,7 @@ extern "C" float DAT_1420a1d38;
 extern "C" float DAT_1420a1d68;
 extern "C" float DAT_1420a1d80;
 extern "C" float CombatUtilities_CalculateAnticipatedDistanceSquared(char* a1, char* a2, float t);  // 14086a530
-extern "C" bool sub_14086a950(float* a1, float* a2);
+extern "C" bool CombatUtilities_IsActorMovingToward(float* a1, float* a2);  // 14086a950
 extern "C" bool CombatUtilities_CheckMovementAngle(float* a1, float* a2, float* a3, float a4);  // 14086b740
 extern "C" bool CombatBehavior_CheckTargetChanged();  // 14086d700
 extern "C" void CombatPath_Update(char* s);  // 1408d8da0
@@ -286,7 +286,7 @@ __forceinline void release_ref_obj(RefObj** slot) {
 }
 struct BGSLoadGameBuffer;
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 struct BGSSaveGameBuffer;
 namespace {
 // Struct_140884280_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -300,8 +300,8 @@ struct Struct_140884280_self {
 static_assert(sizeof(Struct_140884280_self) == 0x18, "Struct_140884280_self layout");
 }
 struct VObj;
-extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream /* src: GUESS (medium) */);
-extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream /* src: GUESS (medium) */, void* obj /* src: GUESS (low) */);
+extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream /* src: GUESS (medium) */);  // 140736e90
+extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream /* src: GUESS (medium) */, void* obj /* src: GUESS (low) */);  // 140854fa0
 
 // sub_140883b10  name: CombatBehaviorFallback::Enter  // src: FO4_PDB (order: between 1408832b0 and 140884280; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 922, here 793)
 // sub_140883b10: evaluates actor/target distance, sight cones, and navmesh reachability to initiate a movement/action controller
@@ -530,7 +530,7 @@ void CombatBehaviorFallback::Update() {
             float thresh = sub->unk19C + fCombatFallbackDistanceMax;  // src: GUESS (low)
             float dist = CombatUtilities_CalculateAnticipatedDistanceSquared((char*)ptr1, (char*)ptr2, fCombatAnticipateTime);  // src: GUESS (low)
             if (dist > (thresh * thresh) ||
-                sub_14086a950((float*)ptr1, &ptr2->data.location.x) ||
+                CombatUtilities_IsActorMovingToward((float*)ptr1, &ptr2->data.location.x) ||
                 !CombatUtilities_CheckMovementAngle(&ptr1->data.location.x, buf.data, &ptr2->data.location.x, fCombatFallbackMaxAngle * kFloat_0p01745329)) {
                 release_ref_obj((RefObj**)self);
                 float val = fCombatFallbackWaitTimeMin;  // src: GUESS (low)
@@ -552,7 +552,7 @@ __int64 CombatBehaviorFallback::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS
     CombatBehaviorFallback* self = obj;
     AITimer_LoadGame(&self->checkPathTimer.startTime, stream);
     AITimer_LoadGame(&self->waitTimer.startTime, stream);
-    CombatProjectileAimController* newPtr = sub_140855090(stream);  // src: GUESS (medium) [retyped newPtr -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
+    CombatProjectileAimController* newPtr = ReadTaggedObject_55090(stream);  // src: GUESS (medium) [retyped newPtr -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
     volatile long* oldObj = (volatile long*)self->path;  // src: GUESS (medium)
     if ((long long)self->path != (__int64)newPtr) {
         if (newPtr)

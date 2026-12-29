@@ -45,7 +45,7 @@ struct HandleGuard {
     }
 };
 }
-extern "C" char sub_1409cf9b0(SaveStorageWrapper* target /* src: GUESS (low) */, unsigned int id /* src: GUESS (low) */);
+extern "C" char GameScript_WriteFormIDToSave(SaveStorageWrapper* target /* src: GUESS (low) */, unsigned int id /* src: GUESS (low) */);  // 1409cf9b0
 extern "C" char sub_1409d1ad0(void* target /* src: GUESS (low) */, int* field /* src: GUESS (low) */);
 extern "C" char SkyrimScript_ReadFormIDFromSave(BSMemStorage* a, unsigned* out);  // 1409cfa00
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
@@ -120,14 +120,14 @@ unsigned long long* SkyrimScript___A0xbceaf3ce__ScrollCastFunctor::Cast(unsigned
 // sub_140a31d10  name: SkyrimScript::`anonymous namespace'::ScrollCastFunctor::Save  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of SkyrimScript::DelayFunctor; the LE vtables of the classes with this slot have it there)
 // sub_140a31d10: chained validity check on (a1, a2); returns true if all four checks pass
 // Callees per known names: sub_1409b2680 = DelayFunctor::Save, sub_1409cf9b0 = WriteNumericIDRecord, sub_1409d1ad0 = IsHandleNumericIDAbsent
-bool SkyrimScript___A0xbceaf3ce__ScrollCastFunctor::sub_140a31d10(SaveStorageWrapper* target /* src: GUESS (low) */) {
+bool SkyrimScript___A0xbceaf3ce__ScrollCastFunctor::Save(SaveStorageWrapper* target /* src: GUESS (low) */) {
     SKD_FN(140a31d10);
     char baseValid = ((SkyrimScript__DelayFunctor*)this)->Save(target);  // src: GUESS (medium) (first check, result gates the rest)
     TESForm* child = (TESForm*)this->scrollItem;  // src: GUESS (medium) (pointer at +0x10 of owner)
     unsigned int childId = 0;  // src: GUESS (medium) (value read from child at +0x14, zero if no child)
     if (child)
         childId = child->formID;
-    return baseValid && sub_1409cf9b0(target, childId) && sub_1409d1ad0(target, (int*)&this->casterHandle[0]) && sub_1409d1ad0(target, (int*)&this->targetHandle[0]);
+    return baseValid && GameScript_WriteFormIDToSave(target, childId) && sub_1409d1ad0(target, (int*)&this->casterHandle[0]) && sub_1409d1ad0(target, (int*)&this->targetHandle[0]);
 }
 
 // sub_140a31d90  name: SkyrimScript::`anonymous namespace'::ScrollCastFunctor::Load  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of SkyrimScript::DelayFunctor; the LE vtables of the classes with this slot have it there)

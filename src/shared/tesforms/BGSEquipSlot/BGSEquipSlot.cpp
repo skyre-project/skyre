@@ -91,7 +91,7 @@ struct TagScope_14038f7d0 {
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int k);  // 140154440
 extern "C" char BGSEquipSlot_CheckForSlotConflict(void* p, void* k);  // 14038f910
 #pragma optimize("t", on)
-extern "C" bool sub_14038f9c0(BGSEquipSlot* node, BGSEquipSlot* target);
+extern "C" bool BGSEquipSlot_UsesSlot(BGSEquipSlot* node, BGSEquipSlot* target);  // 14038f9c0
 extern "C" void BSTArrayBase_dtor_e0ca0(...);  // 140ce0ca0
 // 1415a743c
 namespace {
@@ -308,7 +308,7 @@ bool BGSEquipSlot::UsesSlot(BGSEquipSlot* target /* src: GUESS (medium) */) {
         unsigned i = 0;
         for (;;) {
             if (i >= n) break;
-            r = sub_14038f9c0(this->parentSlots.items[i], target);
+            r = BGSEquipSlot_UsesSlot(this->parentSlots.items[i], target);
             ++i;
             if (r) break;
         }

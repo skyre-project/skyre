@@ -39,7 +39,7 @@ struct BSIStateManagerModifier__BSIStateManagerStateListener : public hkbStateLi
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSIStateManagerModifier__BSIStateManagerStateListener* Destruct_140bafbb0(char flags /* src: GUESS (medium) */); // sub_140bafbb0
     SKD_METHOD BSIStateManagerModifier__BSIStateManagerStateListener* AddRefAndReturnSelf(); // sub_140bb2ce0
-    SKD_METHOD long long sub_140bb2d00(long long* arContext /* name src: FO4_PDB */, long long arStateMachine /* name src: FO4_PDB */); // sub_140bb2d00
+    SKD_METHOD long long onEnterImplementation_b2d00(long long* arContext /* name src: FO4_PDB */, long long arStateMachine /* name src: FO4_PDB */); // sub_140bb2d00
 };
 
 static_assert(sizeof(BSIStateManagerModifier__BSIStateManagerStateListener) == 0x18, "BSIStateManagerModifier__BSIStateManagerStateListener layout");

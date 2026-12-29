@@ -442,7 +442,7 @@ float* AIProcess_GetDeathForceDirection(char* ai);
 // libm sincosf: x in xmm0 -> {sin, cos}; the audit sees xmm2 read (scratch), passed as 0.
 __m128 sincosf_a8050(float x, float x1, float x2);
 void NiPoint3_Unitize(float* p);
-long long sub_140404e40(char* obj, float* v, bool flag);
+long long TESHavokUtilities_AddVelocity(char* obj, float* v, bool flag);
 void ExtraDataList_RemovePlayerCrimeListExtra(char* list, char* self, long long p3, long long p4);
 void AIProcess_FinishCurrentShout(char* ai, char flag, char b);
 void AIProcess_SetHigh_BreathTimer(char* ai, float f);
@@ -1156,7 +1156,7 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
         imp[0] = x * s;
         imp[1] = y * s;
         imp[2] = z * s;
-        sub_140404e40((char*)root3D, imp, false);
+        TESHavokUtilities_AddVelocity((char*)root3D, imp, false);
         ((VoidIntFn)((const Actor_vtbl*)(vt((char*)self)))->AddChange)((char*)self, 4);
     }
     }

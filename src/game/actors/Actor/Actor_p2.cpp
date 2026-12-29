@@ -1316,7 +1316,7 @@ extern "C" void AIProcess_ClearLipAnim(AIProcess* self, Actor* other);  // 1406f
 extern "C" void AIProcess_SetSoundHandle(char* self, int b, int* c);  // 1406f6bd0
 extern "C" void sub_1406fe910(char* a, float b);
 extern "C" unsigned char AIProcess_QRunningPackageIdle(char* a);  // 14071fe00
-extern "C" void* sub_140727440(char* a);
+extern "C" void* AIProcess_GetHeadNode(char* a);  // 140727440
 extern "C" bool PlayerCamera_QFreeRotationMode(TESCamera* self);  // 1408f8ff0
 extern "C" bool BSSoundHandle_PlayAfter(int* self, unsigned delay);  // 140cc9610
 extern "C" void BSSoundHandle_SetSoundCategory(int* p, long long q, unsigned short s);  // 140cc9790
@@ -1887,7 +1887,7 @@ extern "C" int DAT_1432432c8;
 extern "C" unsigned char DAT_1420b6bc8;
 extern "C" int BGSEquipType_GetEquipTypeID(char* p);  // 1401d74a0
 extern "C" float TESObjectREFR_GetScale(TESObjectREFR* self);  // 1402e6f30
-extern "C" int sub_1403afeb0(void* p);
+extern "C" int TESActorBase_GetSex(void* p);  // 1403afeb0
 extern "C" unsigned long long AIProcess_GetEquippedLeftHand(char* a);  // 1406eb4a0
 extern "C" unsigned long long AIProcess_GetEquippedRightHand(char* a);  // 1406eb4b0
 extern "C" bool BShkbAnimationGraph_SetGraphVariableBool_d3040(char* self, long long* key, unsigned char val);  // 140bd3040
@@ -3819,7 +3819,7 @@ float Actor::SpeakSoundFunction(char* soundPath /* src: GUESS (low) */, int* sou
         if ((char*)self == (char*)(*(void**)&TESObjectREFR_pPlayerRefr) || !this->currentProcess) {
             nodeForSound = this->Get3D2();
         } else {
-            nodeForSound = (NiAVObject*)sub_140727440((char*)this->currentProcess);
+            nodeForSound = (NiAVObject*)AIProcess_GetHeadNode((char*)this->currentProcess);
         }
         BSSoundHandle_SetObjectToFollow(soundHandle, (NiNode*)nodeForSound);
 
@@ -5494,7 +5494,7 @@ bool Actor::InitializeAnimationGraphVariables(char** graphHandle /* src: GUESS (
         BShkbAnimationGraph_SetGraphVariableInt_d31d0(*graphHandle, (long long*)&s9->iRightHandType, w2);
     }
 
-    int fileCheckResult = sub_1403afeb0(self_->sourceFiles.array);  // src: GUESS (low) result of file check
+    int fileCheckResult = TESActorBase_GetSex(self_->sourceFiles.array);  // src: GUESS (low) result of file check
     TESActorBase* sourceArray = (TESActorBase*)self_->sourceFiles.array;  // src: GUESS (low) source file array
     int flag = fileCheckResult;  // 1: female
     if (sourceArray && ((sourceArray->actorData.actorBaseFlags >> 19) & 1)) {

@@ -31,7 +31,7 @@ struct Struct_1415e6ae0_child {
 static_assert(sizeof(Struct_1415e6ae0_child) == 0x68, "Struct_1415e6ae0_child layout");
 }
 extern "C" char vtbl_141b5a398[];
-extern "C" __int64 sub_1415e7470(char* a1, void* a2);
+extern "C" __int64 RemovePointerFromArray_e7470(char* a1, void* a2);  // 1415e7470
 extern "C" void operator_delete_sized(void* p, unsigned long long bytes);  // 1415a743c
 
 extern "C" void sub_1415e6ae0(UI_bottomBar* self) {
@@ -49,7 +49,7 @@ extern "C" void sub_1415e6ae0(UI_bottomBar* self) {
                         char** payload = (char**)node->unk00;  // src: GUESS (medium) detached payload object
                         if (payload) {
                             void* detachFn = ((void**)child->unk00)[0x68 / 8];  // src: GUESS (medium) vtable slot 0x68
-                            if (detachFn == (void*)sub_1415e7470) {
+                            if (detachFn == (void*)RemovePointerFromArray_e7470) {
                                 char** itemEnd = (char**)child->unk40;  // src: GUESS (medium) end of item vector
                                 for (char** itemPos = (char**)child->unk38; itemPos != itemEnd; ++itemPos) {  // src: GUESS (medium) item vector cursor
                                     if ((char**)*itemPos == payload) {

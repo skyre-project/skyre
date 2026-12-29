@@ -70,7 +70,7 @@ extern "C" float DAT_141b5bdc4;
 extern "C" unsigned char DAT_1420d663c;
 extern "C" float DAT_141b5be28;
 extern "C" int BSStorage_PrepareStreamBuffer(struct Stream* s, unsigned long long n);  // 1402fec00
-extern "C" char sub_1409cf9b0(void* a2, unsigned int n);
+extern "C" char GameScript_WriteFormIDToSave(void* a2, unsigned int n);  // 1409cf9b0
 extern "C" unsigned char SkyrimScript_ReadFormIDFromSave(BSMemStorage* a, void* b);  // 1409cfa00
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" void SkyrimScript_DelayFunctor_dtor_b2650(void** a);  // 1409b2650
@@ -129,10 +129,10 @@ done:
 
 // sub_140a42900  name: SkyrimScript::`anonymous namespace'::EnableFunctor::Save  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 7 of 13 other sourced functions in this slot have the name)
 // sub_140a42900: validate a1 against a2 via callees, then write a1's byte into a2's stream buffer or call a2's vfunc slot 0x28.
-char SkyrimScript___A0xa72c052e__EnableFunctor::sub_140a42900(BSMemStorage* writer /* src: GUESS (low) */) {
+char SkyrimScript___A0xa72c052e__EnableFunctor::Save(BSMemStorage* writer /* src: GUESS (low) */) {
     SKD_FN(140a42900);
     unsigned char byteValue;  // src: GUESS (medium)
-    if (((SkyrimScript__DelayFunctor*)this)->Save(writer) && sub_1409cf9b0(writer, this->referenceFormID)) {
+    if (((SkyrimScript__DelayFunctor*)this)->Save(writer) && GameScript_WriteFormIDToSave(writer, this->referenceFormID)) {
         byteValue = this->flags;
         // Writer has no direct buffer (or buffer is null): go through the vfunc slot 0x28.
         // The byte at writer+0x18 is read raw: the header's unk18 is a uint64_t, not a char.
@@ -151,7 +151,7 @@ char SkyrimScript___A0xa72c052e__EnableFunctor::sub_140a42900(BSMemStorage* writ
 }
 
 // sub_140a429b0  name: SkyrimScript::`anonymous namespace'::EnableFunctor::Load  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 6 of 14 other sourced functions in this slot have the name)
-unsigned int SkyrimScript___A0xa72c052e__EnableFunctor::sub_140a429b0(BSMemStorage* stream /* src: GUESS (medium) */, unsigned int mode /* src: GUESS (low) */) {
+unsigned int SkyrimScript___A0xa72c052e__EnableFunctor::Load(BSMemStorage* stream /* src: GUESS (medium) */, unsigned int mode /* src: GUESS (low) */) {
     SKD_FN(140a429b0);
     unsigned char outByte;  // src: GUESS (medium)
     unsigned char okFlag;  // src: GUESS (medium)

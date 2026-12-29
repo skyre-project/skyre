@@ -18,7 +18,7 @@ BSTextureDB___A0x4306a7dc__NiTextureDBForwarded* BSTextureDB___A0x4306a7dc__NiTe
 
 // sub_140fd7dd0  name: BSTextureDB::`anonymous namespace'::NiTextureDBForwarded::Demand  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of ITextureDB; the LE vtable of the class has the same number of slots and this function there)
 // sub_140fd7dd0: forwards to sub_140fd39a0 with a zeroed trailing byte argument.
-int BSTextureDB___A0x4306a7dc__NiTextureDBForwarded::sub_140fd7dd0(char* target /* src: GUESS (low) */, long long* source /* src: GUESS (low) */, unsigned char flags /* src: GUESS (low) */, char mode /* src: GUESS (low) */, unsigned int count /* src: GUESS (low) */, unsigned char extra /* src: GUESS (low) */) {
+int BSTextureDB___A0x4306a7dc__NiTextureDBForwarded::Demand(char* target /* src: GUESS (low) */, long long* source /* src: GUESS (low) */, unsigned char flags /* src: GUESS (low) */, char mode /* src: GUESS (low) */, unsigned int count /* src: GUESS (low) */, unsigned char extra /* src: GUESS (low) */) {
     SKD_FN(140fd7dd0);
     char trailing = 0;  // src: GUESS (medium) zero passed as the last argument
     return BSTextureDB_Demand(target, source, flags, mode, count, extra, trailing);

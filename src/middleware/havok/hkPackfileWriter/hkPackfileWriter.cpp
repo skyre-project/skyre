@@ -144,7 +144,7 @@ void hkPackfileWriter::setSectionForClass(char* k /* name src: FO4_PDB */, char*
 
 // sub_140c59740  name: hkPackfileWriter::addPendingWrite  // src: FO4_PDB (hkPackfileWriter::addPendingWrite, tufill sim 0.70)
 // sub_140c59740: append 40-byte entry to array at +0x10 and update counters at +0xD0/+0xD4
-void hkPackfileWriter::sub_140c59740(uint64_t pointer /* name src: FO4_PDB */, hkClass* klass /* src: FO4_PDB */ /* name src: FO4_PDB */, unsigned long long pointerIn /* name src: FO4_PDB */, char* klassIn /* name src: FO4_PDB */, void* sectionTag /* name src: FO4_PDB */) {
+void hkPackfileWriter::addPendingWrite(uint64_t pointer /* name src: FO4_PDB */, hkClass* klass /* src: FO4_PDB */ /* name src: FO4_PDB */, unsigned long long pointerIn /* name src: FO4_PDB */, char* klassIn /* name src: FO4_PDB */, void* sectionTag /* name src: FO4_PDB */) {
     SKD_FN(140c59740);
     Entry40 item;
     item.f0 = pointer;

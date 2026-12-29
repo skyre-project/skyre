@@ -20,7 +20,7 @@ struct Struct_1408c8a30_self {
 static_assert(sizeof(Struct_1408c8a30_self) == 0x10, "Struct_1408c8a30_self layout");
 }
 // sub_1408c8a30: update refcounted form ptr at +0, float at +0xC, dword id at +8 (RTTI-checked)
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);  // 14017e640
@@ -31,7 +31,7 @@ extern "C" unsigned int DAT_14219e55c;
 
 extern "C" unsigned int sub_1408c8a30(Struct_1408c8a30_self* holder /* src: GUESS (medium) */, BGSLoadGameBuffer* src /* src: GUESS (medium) */) {
     Struct_1408c8a30_self* self = holder;
-    CombatProjectileAimController* newPtr = sub_140855090(src);  // src: GUESS (medium) new refcounted ptr from stream
+    CombatProjectileAimController* newPtr = ReadTaggedObject_55090(src);  // src: GUESS (medium) new refcounted ptr from stream
     NiRefObject* oldPtr = (NiRefObject*)self->unk00;  // src: GUESS (medium) previously held ptr
     if (self->unk00 != (void*)newPtr) {
         if (newPtr)

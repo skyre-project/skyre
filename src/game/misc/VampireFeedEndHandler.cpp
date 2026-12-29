@@ -28,7 +28,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_1407cf4a0  name: VampireFeedEndHandler::executeHandler  // src: GUESS (confidence: high) (by vtable slot: slot 0x1 of IHandlerFunctor<Actor,BSFixedStringCI>; 87 of 87 other sourced functions in this slot have the name)
 // sub_1407cf4a0: if sub_1406a15c0(a2) yields object with type 0x1B and a2->+0xF8 is non-null, call sub_1406f1280 and sub_1406e96b0 on it (flag 1); always returns 1.
-char VampireFeedEndHandler::sub_1407cf4a0(Struct_1407cf4a0* ref /* src: GUESS (medium) */) {
+char VampireFeedEndHandler::executeHandler_cf4a0(Struct_1407cf4a0* ref /* src: GUESS (medium) */) {
     SKD_FN(1407cf4a0);
     Struct_1407cf4a0_lookup* lookup = (Struct_1407cf4a0_lookup*)Actor_GetCurrentPackage_a15c0((Actor*)ref);  // src: GUESS (medium)
     Struct_1407cf4a0_lookup* obj = lookup;  // src: GUESS (medium)

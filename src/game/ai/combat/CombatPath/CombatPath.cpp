@@ -592,7 +592,7 @@ extern "C" unsigned DAT_14219e55c;
 extern "C" void CombatObject_LoadGame(void*, void*);  // 140854f90
 extern "C" uint32_t* BSPointerHandleManager_GetHandle(uint32_t* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" void AITimer_LoadGame(void*, BGSLoadGameBuffer*);  // 140736f20
-extern "C" char* sub_140855090(void*);
+extern "C" char* ReadTaggedObject_55090(void*);  // 140855090
 struct Self;
 struct T;
 struct Rec;
@@ -861,7 +861,7 @@ struct Struct_1408d95e0_a2 {
     float unk08;  // 08
 };
 }
-extern "C" void CombatPath_SetNormalizedSpeed(void* a1, float a2);
+extern "C" void CombatPath_SetNormalizedSpeed(void* a1, float a2);  // 1408d96b0
 
 // sub_14085e100  name: CombatPath::~CombatPath  // src: COMMONLIB (vtable slot 0x0: ~CombatPath() override)
 // sub_14085e100: calls sub_1408d8c20(a1); if (a2 & 1) sub_1415a743c(a1, 0x38); returns a1.
@@ -1213,7 +1213,7 @@ void CombatPath::LoadGame(BGSLoadGameBuffer* buf) {
     ((void (*)(BGSLoadGameBuffer*, void*, int, int))BGSLoadGameBuffer_LoadDataEndian)(buf, &this->speed, 4, 4);
     AITimer_LoadGame(&this->waitTimer, buf);
     AITimer_LoadGame(&this->retryTimer, buf);
-    CombatProjectileAimController* newPtr = (CombatProjectileAimController*)sub_140855090(buf);  // src: GUESS (low) ref-counted object read from buffer
+    CombatProjectileAimController* newPtr = (CombatProjectileAimController*)ReadTaggedObject_55090(buf);  // src: GUESS (low) ref-counted object read from buffer
     CombatProjectileAimController* oldPtr = this->pathController;  // src: GUESS (medium) previously held ref-counted object
     if ((char*)oldPtr != (char*)newPtr) {
         if (newPtr) _InterlockedIncrement((volatile long*)&newPtr->_refCount);

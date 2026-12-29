@@ -17,7 +17,7 @@ extern "C" hkpShapeCollectionAgent* sub_140c8e6e0(Opaque_140c8e6e0_a1* a1, Opaqu
     hkMemoryAllocator* mm = tls->heap;
     hkpShapeCollectionAgent* mem = (hkpShapeCollectionAgent*)mm->blockAlloc(0x68);
     mem->memSizeAndFlags = 0x68;
-    mem->sub_140c8e460((void**)a2, (char*)a1, (char**)a3, (char*)a4);
+    mem->ctor((void**)a2, (char*)a1, (char**)a3, (char*)a4);
     *(void**)mem = DAT_141a1a088;
     return mem;
 }

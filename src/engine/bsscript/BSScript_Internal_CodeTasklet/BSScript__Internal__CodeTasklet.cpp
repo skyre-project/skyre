@@ -1228,7 +1228,7 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
 
 // sub_1414cf2f0  name: BSScript::Internal::CodeTasklet::SaveTasklet  // src: LE_MAP (?SaveTasklet@CodeTasklet@Internal@BSScript@@QAE_NAAVBSStorage@@@Z, LE matcher tufill candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // sub_1414cf2f0: write the byte at this+0x28 to a stream, through the stream's buffer when it has one.
-char BSScript__Internal__CodeTasklet::sub_1414cf2f0(BSMemStorage* stream /* src: GUESS (medium) */) {
+char BSScript__Internal__CodeTasklet::SaveTasklet(BSMemStorage* stream /* src: GUESS (medium) */) {
     SKD_FN(1414cf2f0);
     char value = ((char*)this)[0x28];  // src: GUESS (medium)
     typedef int (*WriteFn)(void*, unsigned long long, void*);
@@ -1269,7 +1269,7 @@ char BSScript__Internal__CodeTasklet::sub_1414cf2f0(BSMemStorage* stream /* src:
 //   0x1d -> *a2 = 3   (token pair, count fixed at 1, skips the cursor realign)
 // Packed token objects are {u32 type; ptr/str at +4}; types 1 and 2 own a BSFixedString at +4.
 // Runs the element-array part under alloc tag 0x17.  Returns success.
-unsigned char BSScript__Internal__CodeTasklet::sub_1414cf440(unsigned* recordKind /* src: GUESS (high) */, char** outRef /* src: GUESS (medium) */, char* outName /* src: GUESS (low) */, void* outVariant /* src: GUESS (medium) */, char* elemArray /* src: GUESS (medium) */) {
+unsigned char BSScript__Internal__CodeTasklet::GetFunctionCallInfo_cf440(unsigned* recordKind /* src: GUESS (high) */, char** outRef /* src: GUESS (medium) */, char* outName /* src: GUESS (low) */, void* outVariant /* src: GUESS (medium) */, char* elemArray /* src: GUESS (medium) */) {
     SKD_FN(1414cf440);
     unsigned char result = 0;
     unsigned cursorIdx = ((Struct_1414cf440_topFrame*)this->topFrame)->unk20;  // src: GUESS (low)

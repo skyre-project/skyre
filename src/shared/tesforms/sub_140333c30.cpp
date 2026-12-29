@@ -13,7 +13,7 @@ struct TESNPC;
 struct Opaque_140333c30_unused;
 
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
-extern "C" int sub_1403afeb0(TESNPC* p);
+extern "C" int TESActorBase_GetSex(TESNPC* p);  // 1403afeb0
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void* DAT_1431dfb70;
 extern "C" unsigned int DAT_14369a278;
@@ -26,7 +26,7 @@ extern "C" char sub_140333c30(TESObjectREFR* self, int sex /* src: GUESS (medium
     if (player) {
         actorBase = (TESNPC*)player->data.objectReference;
         // 0x2B = NPC_ form type; only NPC bases are compared by sex
-        if (actorBase->formType == 0x2B && actorBase && sub_1403afeb0(actorBase) == sex)
+        if (actorBase->formType == 0x2B && actorBase && TESActorBase_GetSex(actorBase) == sex)
             *((unsigned long long*)isSex) = 0x3FF0000000000000ULL;
     }
     // TLS debug flag gates the log line

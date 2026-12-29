@@ -11,8 +11,8 @@ struct Struct_140240480_node {
 };
 static_assert(sizeof(Struct_140240480_node) == 0x10, "Struct_140240480_node layout");
 }
-extern "C" void operator_delete_sized(void*, unsigned long long);
-extern "C" void* sub_140240480(char* self, unsigned flags);
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
+extern "C" void* InventoryChanges_EntryList_dtor(char* self, unsigned flags);  // 140240480
 
 // sub_140240480  name: InventoryChanges::EntryList::~EntryList  // src: GUESS (confidence: medium) (scalar deleting dtor flags&1 frees 0x10 bytes; walks and recursively deletes a next-linked chain, ca)
 // sub_140240480 -- singly-linked node (next at +8) scalar deleting dtor: iteratively detaches the chain, recursively destroying each
@@ -28,7 +28,7 @@ void* InventoryChanges__EntryList::Destruct_140240480(unsigned flags) {
         *nextLink = 0;
         if (self_->owner) {
             try {
-                sub_140240480(((char*)self_->owner), 1);
+                InventoryChanges_EntryList_dtor(((char*)self_->owner), 1);
             } catch (...) { throw; }
         }
         (*(char**)&self_->owner) = (char*)node;

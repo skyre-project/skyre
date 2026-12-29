@@ -8,8 +8,8 @@
 #include "types/BGSSaveGameBuffer.h"
 namespace {
 }
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
-extern "C" void* AITimeStamp_LoadGame(float* p, BGSLoadGameBuffer* a2);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
+extern "C" void* AITimeStamp_LoadGame(float* p, BGSLoadGameBuffer* a2);  // 140736ff0
 struct BGSSaveGameBuffer;
 namespace {
 // Struct_140823950_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -20,15 +20,15 @@ struct Struct_140823950_self {
 static_assert(sizeof(Struct_140823950_self) == 0x10, "Struct_140823950_self layout");
 }
 struct VObj;
-extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);
-extern "C" void* AITimeStamp_SaveGame(float* p, BGSSaveGameBuffer* q);
+extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
+extern "C" void* AITimeStamp_SaveGame(float* p, BGSSaveGameBuffer* q);  // 140736f90
 
 // sub_140823990  name: CombatEquippedItem::LoadGame  // src: FO4_PDB (CombatEquippedItem::LoadGame, Diaphora partial match (Local affinity, ratio 0.851), agrees with candidate rank 1)
 // Swap refcounted pointer at *slot with sub_140855090(stream) result, then tail-call sub_140736ff0(slot+8, stream).
 void* CombatEquippedItem::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(140823990);
     CombatEquippedItem* slot /* src: GUESS (medium) */ = this;
-    CombatProjectileAimController* newObj = sub_140855090(apLoadGameBuffer);  // src: GUESS (medium) resolved object to store
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(apLoadGameBuffer);  // src: GUESS (medium) resolved object to store
     NiRefObject* oldObj = (NiRefObject*)slot->item;  // src: GUESS (medium) previously held object
     if (slot->item != (void*)newObj) {
         if (newObj)

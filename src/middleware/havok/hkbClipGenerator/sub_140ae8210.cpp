@@ -139,13 +139,13 @@ extern "C" void sub_140ae8210(hkbClipGenerator* a1 /* src: LE_MAP */, Struct_140
         }
     }
 
-    self_->sub_140aeb5c0();
+    self_->checkAtEnd();
 
     unsigned int v32;
     float v33;
     char v35;
     float v36;
-    self_->sub_140aea1b0(a3, &v33, &v36, &v32, (bool*)&v35);
+    self_->computeBeginAndEndLocalTime(a3, &v33, &v36, &v32, (bool*)&v35);
 
     if (*(char*)&self_->atEnd == 0) {
         float t = v36;
@@ -156,7 +156,7 @@ extern "C" void sub_140ae8210(hkbClipGenerator* a1 /* src: LE_MAP */, Struct_140
 
     float t0 = v33;
     __m128 v34[3];
-    self_->sub_140aea3c0((char*)a2, t0, v36, v32, (char*)v34);
+    self_->computeExtractedMotion((char*)a2, t0, v36, v32, (char*)v34);
 
     __m128 m0 = v34[0];
     __m128 m1 = v34[1];
@@ -171,7 +171,7 @@ extern "C" void sub_140ae8210(hkbClipGenerator* a1 /* src: LE_MAP */, Struct_140
         if (!ctx) {
             ctx = ((Struct_140ae8210_unk00*)a2->unk00)->unk80;
         }
-        self_->sub_140ae9b60(t0, v36, v32, (long long)ctx, (long long)a2);
+        self_->processCyclicTriggers(t0, v36, v32, (long long)ctx, (long long)a2);
         if (v32 & 1) {
             if ((char)self_->mode == 2) {
                 goto done;
@@ -188,7 +188,7 @@ extern "C" void sub_140ae8210(hkbClipGenerator* a1 /* src: LE_MAP */, Struct_140
             ctx = ((Struct_140ae8210_unk00*)a2->unk00)->unk80;
         }
         float curTime = self_->time;
-        self_->sub_140ae9d30(curTime, curTime + delta, ctx, (char**)a2);
+        self_->processAcyclicTriggers(curTime, curTime + delta, ctx, (char**)a2);
         self_->time = delta + self_->time;
 
         if (self_->echos.size > 0) {

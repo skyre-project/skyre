@@ -120,18 +120,18 @@ struct NiObject : public NiRefObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned int SetGeometryStateRecursive(const unsigned char* enable /* src: GUESS (low) */); // sub_1401eec60
-    SKD_METHOD unsigned long long sub_140201d80(unsigned long long ctx /* src: GUESS (low) */); // sub_140201d80
+    SKD_METHOD unsigned long long TraverseScenegraphAVObjects(unsigned long long ctx /* src: GUESS (low) */); // sub_140201d80
     SKD_METHOD char HasCollisionObjectRecursive();      // sub_14021cd70
     SKD_METHOD int TraverseScenegraphObjects(int (*visitor /* src: GUESS (medium) */)(void*)); // sub_1402268a0
     SKD_METHOD unsigned int TraverseScenegraphObjects_14025bfe0(unsigned int (*callback)(void*) /* src: GUESS (medium) */); // sub_14025bfe0
     SKD_METHOD int sub_1402d04f0(uintptr_t** ctx /* src: GUESS (medium) */); // sub_1402d04f0
-    SKD_METHOD void sub_1402d67d0();                    // sub_1402d67d0
+    SKD_METHOD void NiAVObject_UpdateTreeRecursive();                    // sub_1402d67d0
     SKD_METHOD unsigned long long sub_1402f77f0(unsigned long long context /* src: GUESS (low) */); // sub_1402f77f0
-    SKD_METHOD int sub_1402f78b0(char* flagPtr /* src: GUESS (medium) */); // sub_1402f78b0
-    SKD_METHOD bool sub_140303bf0();                    // sub_140303bf0
+    SKD_METHOD int TraverseScenegraphNodes(char* flagPtr /* src: GUESS (medium) */); // sub_1402f78b0
+    SKD_METHOD bool FindEmittanceProperty();                    // sub_140303bf0
     SKD_METHOD unsigned int sub_1403cb040(void* ctx /* src: GUESS (low) */); // sub_1403cb040
     SKD_METHOD unsigned long long ScanNodeHierarchy(unsigned long long arg /* src: GUESS (low) */); // sub_140403e60
-    SKD_METHOD long long sub_140404e40(float* pos /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */); // sub_140404e40
+    SKD_METHOD long long AddVelocity(float* pos /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */); // sub_140404e40
     SKD_METHOD void ApplyVelocityToCollisionTree(float* p2 /* src: GUESS (medium) (source offset vector) */, unsigned char flag /* src: GUESS (medium) (skip node offset when nonzero) */); // sub_140404ea0
     SKD_METHOD unsigned long long sub_14043d930(char* flag /* src: GUESS (medium) */); // sub_14043d930
     SKD_METHOD uint32_t SetAlphaRecursive(float* alpha /* src: GUESS (high) */); // sub_1404b48f0
@@ -142,9 +142,9 @@ struct NiObject : public NiRefObject {
     SKD_METHOD unsigned char GetByteValue();            // sub_140fde7a0
     SKD_METHOD unsigned int sub_140fdf350(unsigned char* flag /* src: GUESS (medium) */); // sub_140fdf350
     SKD_METHOD long long CollectGeometryPasses(void* out /* src: GUESS (low) */, unsigned int* index /* src: GUESS (low) */); // sub_14101a9e0
-    SKD_METHOD void sub_141053330(char* out__p /* src: GUESS (low) */); // sub_141053330
+    SKD_METHOD void CollectHavokRefObjectsRecursive(char* out__p /* src: GUESS (low) */); // sub_141053330
     SKD_METHOD uint32_t sub_14105c060(__int64 userData /* src: GUESS (low) */); // sub_14105c060
-    SKD_METHOD unsigned int sub_141068b20(void* ctx /* src: GUESS (low) */); // sub_141068b20
+    SKD_METHOD unsigned int TraverseScenegraphNPCollision(void* ctx /* src: GUESS (low) */); // sub_141068b20
     SKD_METHOD unsigned int ProcessNodeTree(char* ctx /* src: GUESS (low) */); // sub_14107a030
     SKD_METHOD unsigned SetShaderPropertyValueRecursive(long long* value /* src: GUESS (high) */); // sub_1414ed030
     SKD_METHOD int CallWithArgs(long long arg0 /* src: GUESS (low) */, long long arg1 /* src: GUESS (low) */, long long arg2 /* src: GUESS (low) */); // sub_141516ee0
@@ -153,8 +153,8 @@ struct NiObject : public NiRefObject {
     SKD_METHOD __int64 sub_141517c10(__int64 (*callback)(__int64) /* src: GUESS (medium) */); // sub_141517c10
     SKD_METHOD unsigned int sub_141517ec0(void* state /* src: GUESS (medium) */); // sub_141517ec0
     SKD_METHOD unsigned long long UpdateFadeRecursive(float* limit /* src: GUESS (medium) */); // sub_141518220
-    SKD_METHOD unsigned sub_141521890(void* ctx /* src: GUESS (medium) */); // sub_141521890
-    SKD_METHOD unsigned int sub_141534900(char** ctx /* src: GUESS (medium) */); // sub_141534900
+    SKD_METHOD unsigned VisitNodeTreeRecursive(void* ctx /* src: GUESS (medium) */); // sub_141521890
+    SKD_METHOD unsigned int ApplyEffectShaderDataToNodeTree(char** ctx /* src: GUESS (medium) */); // sub_141534900
     SKD_METHOD void RegisterUniqueKey();                // sub_140223c60
     SKD_METHOD unsigned char ApplyAxisRotationToNode(float* axis /* src: GUESS (low) */, float* rotMatrix /* src: GUESS (low) */, float angleDeg /* src: GUESS (medium) */); // sub_141533d80
     SKD_METHOD NiObject* Clone();                       // sub_140edc850

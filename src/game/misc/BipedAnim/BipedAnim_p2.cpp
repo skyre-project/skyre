@@ -323,7 +323,7 @@ struct IntrusiveSelfPtr {
 
 }
 extern "C" unsigned int TESObjectARMA_GetTextureCount(char* a, char* b);  // 14027d200
-extern "C" int sub_1403afeb0(void* a);
+extern "C" int TESActorBase_GetSex(void* a);  // 1403afeb0
 extern "C" unsigned char PlayerCharacter_Is1stPersonBiped(char* a, char* b);  // 140748cf0
 extern "C" char* DAT_143230778;
 namespace {
@@ -1025,7 +1025,7 @@ struct BoneHit {
     int idx;
 };
 }
-extern "C" void sub_14021c210(Struct_14021c210_self* self, Struct_14021c210_geom* geom, void** skinner, bool checkNames);
+extern "C" void BipedAnim_AttachToSkeleton(Struct_14021c210_self* self, Struct_14021c210_geom* geom, void** skinner, bool checkNames);
 // Returns a1->[0x128] if a1 passes its +0x38 check and that object's +0x10 vcall returns &DAT_1433d49d8; else null.
 namespace {
 // Struct_14021cba0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -1093,7 +1093,7 @@ struct BSDismemberSkinInstance;
 extern "C" char DAT_14331d760[];
 extern "C" BSDismemberSkinInstance* NiDynamicCast(void* table /* src: GUESS (low) */, void* o /* src: GUESS (low) */);  // 1402163f0
 extern "C" void BipedAnim_HideShowSkinParts(void* ctx /* src: GUESS (low) */, void* zero /* src: GUESS (low) */, BSDismemberSkinInstance* key /* src: GUESS (low) */, int p3 /* src: GUESS (low) */, char p4 /* src: GUESS (low) */);  // 14021dae0
-extern "C" void sub_14021da00(BipedAnim* visitCtx, long long* nodeArg, unsigned int flags, unsigned char mode);
+extern "C" void BipedAnim_HideShowBufferedSkin(BipedAnim* visitCtx, long long* nodeArg, unsigned int flags, unsigned char mode);  // 14021da00
 namespace {
 // Struct_14021dae0_slots_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14021dae0_slots_el {
@@ -1167,7 +1167,7 @@ static __forceinline unsigned short BipedNumber(unsigned short bodyPart) {
         return bodyPart - 200;
     return bodyPart;
 }
-extern "C" void sub_14021df20(BipedAnim* biped, NiAVObject* object, unsigned int slot);
+extern "C" void BipedAnim_HideHeadTri(BipedAnim* biped, NiAVObject* object, unsigned int slot);  // 14021df20
 namespace {
 // Struct_14021e080_MakeGraph_form: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14021e080_MakeGraph_form {
@@ -1360,7 +1360,7 @@ struct Struct_14021e4d0_entry {
 static_assert(sizeof(Struct_14021e4d0_entry) == 0x38, "Struct_14021e4d0_entry layout");
 }
 extern "C" bool BSModelDB_GetCached(const char*, void*);  // 140fc93d0
-extern "C" unsigned char sub_140549600(void*, void*, void*, void*);
+extern "C" unsigned char AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(void*, void*, void*, void*);  // 140549600
 namespace {
 struct RelPtr {
     char* o;
@@ -1588,7 +1588,7 @@ void BipedAnim::SetBipedPart(TESObjectARMO* itemA /* src: GUESS (low) */, TESObj
             hasOverride = PlayerCharacter_Is1stPersonBiped(g_pPlayer, (char*)&sp.p) != 0;
         }
         Struct_140218ae0_actorBase* actorBase = (Struct_140218ae0_actorBase*)container->data.objectReference;  // src: GUESS (medium)
-        intptr_t baseKey = sub_1403afeb0(actorBase);  // src: GUESS (medium)
+        intptr_t baseKey = TESActorBase_GetSex(actorBase);  // src: GUESS (medium)
         unsigned int slotIndex = 0;  // src: GUESS (high)
         intptr_t baseKeyCopy = baseKey;  // src: GUESS (medium)
         BGSBipedObjectForm* slotMask = &static_cast<BGSBipedObjectForm&>(*itemA);  // src: GUESS (medium)
@@ -1616,7 +1616,7 @@ void BipedAnim::SetBipedPart(TESObjectARMO* itemA /* src: GUESS (low) */, TESObj
                             } while (remaining);
                         }
                     } else if (!*slotEntry || *(unsigned char*)(baseKey + (intptr_t)(&itemB->data)) >
-                                                  ((Struct_140218ae0_actorBase_b*)((char*)(sub_1403afeb0(actorBase)) + (intptr_t)*slotEntry))->unk40) {
+                                                  ((Struct_140218ae0_actorBase_b*)((char*)(TESActorBase_GetSex(actorBase)) + (intptr_t)*slotEntry))->unk40) {
                         if (!(bSkipRemovePart)) {
                             this->RemovePart((long long*)&((Struct_140218ae0_objects_el*)(&this->objects[0]))[(intptr_t)(int)slotIndex], 1, 0);
                         }
@@ -1634,7 +1634,7 @@ void BipedAnim::SetBipedPart(TESObjectARMO* itemA /* src: GUESS (low) */, TESObj
                 (!hasOverride || ((BGSBipedObjectForm*)&((Struct_140218ae0_unk158*)actorBase->unk158)->unk60[0])->FillsBipedSlot(slot2))) {
                 TESForm* prevForm = (TESForm*)entryPtr[-1];  // src: GUESS (medium)
                 if (!prevForm || prevForm->formType != 0x66 ||
-                    ((Struct_140218ae0_actorBase_c*)((char*)(sub_1403afeb0(actorBase)) + (intptr_t)*entryPtr))->unk40 <=
+                    ((Struct_140218ae0_actorBase_c*)((char*)(TESActorBase_GetSex(actorBase)) + (intptr_t)*entryPtr))->unk40 <=
                         *(unsigned char*)(baseKeyCopy + (intptr_t)(&itemB->data))) {
                     char* formAtSlot = *entryPtr;  // src: GUESS (medium)
                     if (!formAtSlot || formAtSlot == ((char*)itemB) ||
@@ -1710,7 +1710,7 @@ void BipedAnim::QueueBipedParts(unsigned int flags /* src: GUESS (low) queue fla
                     }
 
                     if (bUseBodyMorphs_General && slot[1]) {
-                        int skeletonIdx = sub_1403afeb0(skeleton);  // src: GUESS (low)
+                        int skeletonIdx = TESActorBase_GetSex(skeleton);  // src: GUESS (low)
                         if ((unsigned char)slot[1][skeletonIdx + 0x42] > 1u) {
                             TESModel* texRef = (TESModel*)slot[2];  // src: GUESS (low) texture source
                             const char* texPath = texRef->GetModel();  // src: GUESS (medium) texture path
@@ -2447,7 +2447,7 @@ void BipedAnim::AttachToSkeleton(void* self__p, void* geom__p, void** skinner /*
         flag = checkNames;
         if (vc<void*, 0x38>(child)) {
         recurse:
-            sub_14021c210(self, (Struct_14021c210_geom*)child, skinner, flag);
+            BipedAnim_AttachToSkeleton(self, (Struct_14021c210_geom*)child, skinner, flag);
             continue;
         }
         if (!warned && sub && child->unk124) {
@@ -2537,7 +2537,7 @@ void BipedAnim::HideShowBufferedSkin(long long* nodeArg /* src: GUESS (medium) *
         unsigned long long index = 0;  // src: GUESS (high)
         if (childInfo->children.freeIdx != 0) {
             do {
-                sub_14021da00(this, ((long long**)childInfo->children.data)[index],
+                BipedAnim_HideShowBufferedSkin(this, ((long long**)childInfo->children.data)[index],
                               flags, mode);
                 index = (unsigned int)(index + 1);
             } while (index < childInfo->children.freeIdx);
@@ -2658,7 +2658,7 @@ void BipedAnim::HideHeadTri(NiAVObject* object, unsigned int slot) {
         return;
     if (NiNode* node = object->AsNode()) {
         for (unsigned int i = 0; i < node->children.freeIdx; ++i)
-            sub_14021df20(this, node->children.data[i], slot);
+            BipedAnim_HideHeadTri(this, node->children.data[i], slot);
         return;
     }
     if (!object->AsTriShape())
@@ -2729,6 +2729,6 @@ unsigned char BipedAnim::RetrieveProjectForBipedSlot(int index /* src: GUESS (me
     Struct_14021e4d0_owner* owner2 = entry->unk20;  // src: GUESS (medium)
     if (owner2 && index == 0x26) target = (Opaque_14021e4d0_target*)(void*)((TESModel*)owner2)->GetModel();
     // TryGetGraphProjectPath (sub_140549600) dispatches the resolved handler
-    result = sub_140549600(handler.o, target, ctx, extra);
+    result = AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(handler.o, target, ctx, extra);
     return result;
 }

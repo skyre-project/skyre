@@ -64,17 +64,17 @@ static_assert(sizeof(Struct_140d2f370_v17) == 0x10, "Struct_140d2f370_v17 layout
 
 struct Obj;
 
-extern "C" long long sub_140d1eaa0(void* self);
+extern "C" long long GHashSetBase_Clear_1eaa0(void* self);  // 140d1eaa0
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" long long sub_140d1c910(void* p);
+extern "C" long long GHashSetBase_dtor_1c910(void* p);  // 140d1c910
 extern "C" void GHashSetBase_GHashNode_GASString_GPtr_GASObject_add(void** out, void* a, void* b, unsigned long long);  // 140d1af70
 extern "C" float crt_logf(float);  // 1415a993c
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140d2f370(Struct_140d1e7a0* self /* src: GUESS (medium) */, void* a2, unsigned long long a3) {
     if (!a3)
-        return sub_140d1eaa0(self);
+        return GHashSetBase_Clear_1eaa0(self);
     unsigned long long remaining;
     if (a3 >= 8) {
         long long t = a3 - 1;
@@ -125,5 +125,5 @@ extern "C" long long sub_140d2f370(Struct_140d1e7a0* self /* src: GUESS (medium)
     }
     *(long long*)&self->unk00 = (long long)object;
     object = nullptr;
-    return sub_140d1c910(&object);
+    return GHashSetBase_dtor_1c910(&object);
 }

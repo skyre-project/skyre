@@ -328,7 +328,7 @@ extern "C" void TESObjectREFR_MoveRefToNewSpace(long long* param_1, long long* p
 extern "C" unsigned char TESObjectREFR_IsAnOwner(long long p1, long long* p2, char p3, unsigned char p4);  // 140300cf0
 extern "C" void* Pathing_MakePathingLocation_d71a0(Self* self, T* out, Actor* key);  // 1404d71a0
 extern "C" void* Pathing_MakePathingLocation(void* a, void* b, TESObjectREFR* c);  // 1404d7280
-extern "C" float sub_1404d9a50(void* self, void* a2, void* a3, float a4, void* a5, unsigned int a6);
+extern "C" float Pathing_BuildTeleportDoorPath(void* self, void* a2, void* a3, float a4, void* a5, unsigned int a6);  // 1404d9a50
 extern "C" PathingLockData* PathingLockData_ctor_e2480(char* self, unsigned* idp, unsigned char flag);  // 1404e2480
 extern "C" void PathingLockData_dtor(char** s);  // 1404e2550
 extern "C" TESGlobal* Calendar_Update(long long a1, float a2);  // 140645d60
@@ -1724,7 +1724,7 @@ void PlayerCharacter::FastTravel(TESObjectREFR* apRef /* name src: FO4_PDB */, b
     char pathB[48];  // src: GUESS (low)
     void* pathAObj = Pathing_MakePathingLocation(Pathing_pInstance, pathA, apRef);  // src: GUESS (low)
     void* pathBObj = Pathing_MakePathingLocation_d71a0(Pathing_pInstance, pathB, g_pPlayer);  // src: GUESS (low)
-    float pathLen = sub_1404d9a50(Pathing_pInstance, pathBObj, pathAObj, 0.0f, pathScope.data, 0);  // src: GUESS (medium)
+    float pathLen = Pathing_BuildTeleportDoorPath(Pathing_pInstance, pathBObj, pathAObj, 0.0f, pathScope.data, 0);  // src: GUESS (medium)
     BSPathingLocation_dtor_b6ab0(pathB);
     BSPathingLocation_dtor_b6ab0(pathA);
 

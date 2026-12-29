@@ -196,7 +196,7 @@ extern "C" char* sub_1411b66b0(char* out, char* src);
 extern "C" void BSPathingLocation_dtor_b6ab0(char* self);  // 1411b6ab0
 extern "C" float SumAvoidanceShapeWeights(char* self, char* ref);  // 1411fe8a0
 extern "C" bool NavMesh_IsSphereClear(char* self, char* ref, float f);  // 1411be010
-extern "C" bool sub_1411be080(char* self, char* ref, float f);
+extern "C" bool CheckSphere_be080(char* self, char* ref, float f);  // 1411be080
 extern "C" bool sub_14075d8a0(char* self, char* ref, float* pos);
 namespace {
 struct Buf {
@@ -374,7 +374,7 @@ unsigned int NavMeshSearchFitSphere::IsGoalNode(char* apNode /* name src: FO4_PD
             unsigned int flags = ((Struct_1404eb2d0_table_el*)table)[(size_t)index].unk0C;  // src: GUESS (low)
             // bit 9 of the table entry rejects the hit; otherwise CheckSphere decides
             if (((flags >> 9) & 1) != 0 ||
-                !sub_1411be080(BSPathing_pInstance, (char*)pos.v, this->sphereRadius)) {
+                !CheckSphere_be080(BSPathing_pInstance, (char*)pos.v, this->sphereRadius)) {
                 passes = false;
                 goto done;
             }

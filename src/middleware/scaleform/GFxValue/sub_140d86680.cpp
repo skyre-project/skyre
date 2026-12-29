@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_140d86680_slot) == 0x10, "Struct_140d86680_slot layo
 extern "C" unsigned long long GString_BernsteinHashFunctionCIS(const void* p, unsigned long long len, unsigned int seed);  // 140cfe240
 extern "C" unsigned long long GStringLH_CopyConstructHelper(unsigned long long* out, unsigned long long* src);  // 140cfe4b0
 extern "C" void GString_assign_fd1f0(unsigned long long* self, unsigned long long* src);  // 140cfd1f0
-extern "C" long long sub_140d854c0(long long* a1);
+extern "C" long long GHashSetBase_dtor_854c0(long long* a1);  // 140d854c0
 extern "C" void BSTHashMap_CheckAndGrow_857b0(unsigned long long** tbl, unsigned long long a2);  // 140d857b0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
@@ -156,7 +156,7 @@ extern "C" long long sub_140d86680(unsigned long long* a1, unsigned long long a2
         }
         *a1 = (unsigned long long)v35;
         v35 = 0;
-        return sub_140d854c0((long long*)&v35);
+        return GHashSetBase_dtor_854c0((long long*)&v35);
     }
     long long result = *a1;
     if (result) {

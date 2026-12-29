@@ -88,7 +88,7 @@ unsigned int BGSLoadGameBuffer::LoadFormID_140442b40(unsigned int* outValue /* s
 
 // sub_14053d3b0  name: `anonymous namespace'::LoadQuestArrayHelper  // src: FO4_PDB (?LoadQuestArrayHelper@?A0x875da9bc@@YAXPEAVBGSLoadGameBuffer@@AEAV?$BSTArray@PEAVTESQuest@@VBSTArrayHeapAllocator@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 21.1, gap 9.6)
 // sub_14053d3b0: read a count, grow BSTArray at a2 if needed, then dynamic-cast each looked-up form to TESQuest and store it.
-void BGSLoadGameBuffer::sub_14053d3b0(clib::BSTArray<void>* formArray /* src: GUESS (medium) */) {
+void BGSLoadGameBuffer::LoadQuestArrayHelper(clib::BSTArray<void>* formArray /* src: GUESS (medium) */) {
     SKD_FN(14053d3b0);
     AllocFunctor allocator;  // src: GUESS (medium) reused for each BSTArray grow call
     unsigned count = 0;  // src: GUESS (high) read from the load buffer as a 4-byte count

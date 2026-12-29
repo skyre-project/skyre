@@ -156,8 +156,8 @@ extern "C" ConvexVerticesShape* crt_shrinkConvexVerticesShape(ConvexVerticesShap
 extern "C" void hkpInertiaTensorComputer_computeShapeVolumeMassProperties(Shape* shape, float mass, MassProperties* out);  // 140bada50: the shape's mass properties
 extern "C" __m128 hkpShapeShrinker_GetConvexCentre(ConvexVerticesShape* shrunk, ConvexVerticesShape* original, __m128* centerOfMass);  // 1410c4630: how far the faces moved
 extern "C" clib::hkArrayOf<__m128>* hkpConvexVerticesShape_GetPlaneEquationsAddress(ConvexVerticesShape* self);  // 140c3ac90: hkpConvexVerticesShape::getPlaneEquations
-extern "C" void sub_140c3aca0(ConvexVerticesShape* self, const clib::hkArrayOf<__m128>* planes);  // hkpConvexVerticesShape::setPlaneEquations
-extern "C" void sub_140c3abd0(ConvexVerticesShape* self, clib::hkArrayOf<__m128>* vertices);  // hkpConvexVerticesShape::getOriginalVertices
+extern "C" void hkpConvexVerticesShape_setPlaneEquations(ConvexVerticesShape* self, const clib::hkArrayOf<__m128>* planes);  // 140c3aca0: hkpConvexVerticesShape::setPlaneEquations
+extern "C" void hkpConvexVerticesShape_getOriginalVertices(ConvexVerticesShape* self, clib::hkArrayOf<__m128>* vertices);  // 140c3abd0: hkpConvexVerticesShape::getOriginalVertices
 extern "C" void sub_1410c4340(const ConvexVerticesConnectivity* connectivity, const clib::hkArrayOf<__m128>* vertices, float radius,
                               clib::hkArrayOf<__m128>* planesOut);  // the plane equations of the faces
 extern "C" void* hkpConvexTransformShapeBase_ctor(void* self, int type, float radius, Shape* child, int referencePolicy);  // 140b37830: hkpConvexTransformShapeBase::hkpConvexTransformShapeBase
@@ -249,17 +249,17 @@ extern "C" Shape* sub_1410c4be0(Shape* shape /* src: HAVOK_SDK */, clib::hkArray
             shrunkVertices.data = nullptr;
             shrunkVertices.size = 0;
             shrunkVertices.capacityAndFlags = havok::kArrayDontFree;
-            sub_140c3abd0(shrunk, &shrunkVertices);
+            hkpConvexVerticesShape_getOriginalVertices(shrunk, &shrunkVertices);
             clib::hkArrayOf<__m128> shrunkPlanes;
             shrunkPlanes.data = nullptr;
             shrunkPlanes.size = 0;
             shrunkPlanes.capacityAndFlags = havok::kArrayDontFree;
             sub_1410c4340(shrunk->connectivity, &shrunkVertices, shrunk->radius, &shrunkPlanes);
-            sub_140c3aca0(shrunk, &shrunkPlanes);
+            hkpConvexVerticesShape_setPlaneEquations(shrunk, &shrunkPlanes);
             havok::FreeArray<16>(shrunkPlanes);
             havok::FreeArray<16>(shrunkVertices);
         } else {
-            sub_140c3aca0(shrunk, planes);
+            hkpConvexVerticesShape_setPlaneEquations(shrunk, planes);
         }
         result = shrunk;
         break;

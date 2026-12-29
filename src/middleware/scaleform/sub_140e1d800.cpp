@@ -10,7 +10,7 @@ extern "C" char DAT_141a3e410[];
 extern "C" void GFxLogBase_LogParse_634c0(void*, void*, ...);  // 140d634c0
 extern "C" void GFxStream_PopulateBuffer1(char* a);  // 140d78530
 extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 140d78540
-extern "C" uint16_t* sub_140e17770(long long* a1, long long a2, uint16_t** a3, unsigned long long a4);
+extern "C" uint16_t* GHashSetBase_add_17770(long long* a1, long long a2, uint16_t** a3, unsigned long long a4);  // 140e17770
 
 namespace {
 struct PtrPair {
@@ -49,7 +49,7 @@ extern "C" uint16_t* sub_140e1d800(GFxFontData* self, Struct_140d271d0* object /
                 uint16_t wideCode = ((unsigned char*)object->unk60)[unk4C] | (((unsigned char*)object->unk60)[unk4C + 1] << 8);
                 object->unk4C = unk4C + 2;
                 charCode = wideCode;
-                result = sub_140e17770((long long*)&self->CodeTable, (long long)&self->CodeTable, &ptrPair.first, wideCode);
+                result = GHashSetBase_add_17770((long long*)&self->CodeTable, (long long)&self->CodeTable, &ptrPair.first, wideCode);
                 ++index;
             } while (index < unk38);
         }
@@ -68,7 +68,7 @@ extern "C" uint16_t* sub_140e1d800(GFxFontData* self, Struct_140d271d0* object /
             unsigned long long narrowCode = ((unsigned char*)object->unk60)[unk4C];
             object->unk4C = unk4C + 1;
             charCode = narrowCode;
-            result = sub_140e17770((long long*)&self->CodeTable, (long long)&self->CodeTable, &ptrPair.first, narrowCode);
+            result = GHashSetBase_add_17770((long long*)&self->CodeTable, (long long)&self->CodeTable, &ptrPair.first, narrowCode);
             ++index;
         } while (index < unk38);
     }

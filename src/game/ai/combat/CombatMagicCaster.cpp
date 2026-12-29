@@ -52,7 +52,7 @@ struct VObj;
 extern "C" void CombatObject_SaveGame();  // 140854f80
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, VObj* obj);  // 140854fa0
 extern "C" void CombatObject_LoadGame();  // 140854f90
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 extern "C" bool EffectSetting_IsTrue_Conditions(char* owner, long long a2, long long src);  // 14014b890
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" char sub_1405d3e30(void* a1, void* a2);
@@ -296,7 +296,7 @@ void CombatMagicCaster::LoadGame(BGSLoadGameBuffer* buf) {
     Opaque_1408335f0_cachedResult* cachedResult;  // src: GUESS (medium)
 
     CombatObject_LoadGame();
-    newObj = sub_140855090(buf);
+    newObj = ReadTaggedObject_55090(buf);
     prevObj = this->inventoryItem;
     if ((volatile long*)prevObj != (volatile long*)newObj) {
         if (newObj)

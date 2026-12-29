@@ -48,7 +48,7 @@ static_assert(offsetof(StyledText, paragraphs) == 0x18 && offsetof(StyledText, f
 
 extern "C" size_t StyledText_GetTextLength(StyledText* self);  // 140e40800: GetLength
 extern "C" gfx::Paragraph* Scaleform_Render_Text_StyledText_AppendNewParagraph(StyledText* self, const gfx::ParagraphFormat* format);  // 140e3c150: AppendNewParagraph
-extern "C" gfx::Paragraph* sub_140e42840(StyledText* self, ParagraphIterator* at, const gfx::ParagraphFormat* format);  // InsertNewParagraph
+extern "C" gfx::Paragraph* GFxStyledText_InsertNewParagraph_42840(StyledText* self, ParagraphIterator* at, const gfx::ParagraphFormat* format);  // 140e42840: InsertNewParagraph
 // Of gfx::Paragraph:
 extern "C" void GFxTextParagraph_SetFormat_45450(gfx::Paragraph* self, gfx::TextAllocator* allocator, const gfx::ParagraphFormat* format);  // 140e45450: SetFormat
 extern "C" void StyledText_InsertStyledRange(gfx::Paragraph* self, gfx::TextAllocator* allocator, const gfx::Paragraph* source, size_t sourceStart,
@@ -124,7 +124,7 @@ static __forceinline void InsertLineAndSplit(StyledText* self, const ParagraphIt
     gfx::Paragraph* paragraph = at.Get();
     ParagraphIterator next = at;
     ++next;
-    gfx::Paragraph* added = sub_140e42840(self, &next, paragraphFormat);
+    gfx::Paragraph* added = GFxStyledText_InsertNewParagraph_42840(self, &next, paragraphFormat);
     ShareFormat(added, paragraph->format);
     StyledText_InsertStyledRange(added, self->allocator, paragraph, position, 0, paragraph->length - position);
     const size_t movedLength = paragraph->length - position;

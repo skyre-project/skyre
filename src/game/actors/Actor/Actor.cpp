@@ -2777,7 +2777,7 @@ extern "C" void* ExtraDataList_GetRagDollData(void* self);  // 140164e80
 extern "C" char* ExtraDataList_GetSavedHavokData(void* list);  // 1401700c0
 extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* self);  // 1402ebce0
 extern "C" void RagdollFurnitureListener_AddListenerToScene(void* p1, BSFadeNode* p2);  // 140403db0
-extern "C" long long sub_140404e40(NiObject* self, float* pos, bool flag);
+extern "C" long long TESHavokUtilities_AddVelocity(NiObject* self, float* pos, bool flag);  // 140404e40
 extern "C" void sub_14066cea0(bhkRefObject* a, int v);
 extern "C" void Actor_RagdollInstant(Actor* self, void* actionData);  // 140671dc0
 extern "C" char Actor_ShouldBeRagdolled(Actor* self);  // 140687c20
@@ -4368,7 +4368,7 @@ struct CloneProc {
   }
 };
 }
-extern "C" int sub_1403afeb0(TESNPC* self);
+extern "C" int TESActorBase_GetSex(TESNPC* self);  // 1403afeb0
 extern "C" bool TESRace_HasDecapitateArmor(TESRace* self, int index);  // 1403e7cb0
 extern "C" char TaskQueueInterface_QueueRefTask_68a90(void* g, void* self);  // 140668a90
 extern "C" __declspec(dllimport) int _strnicmp(const char*, const char*, size_t);
@@ -4678,7 +4678,7 @@ inline void dropPending(char* a1) {
 extern "C" void BSAudioManager_GetSoundHandleByNumericID(void* g, void* rec, unsigned a, unsigned flags);  // 140ccb0e0
 extern "C" char DAT_1420cc2f0[];
 extern "C" void AIProcess_SetSoundHandle(void*, int, void*);  // 1406f6bd0
-extern "C" NiAVObject* sub_140727440(AIProcess* self);
+extern "C" NiAVObject* AIProcess_GetHeadNode(AIProcess* self);  // 140727440
 extern "C" char* sub_140727460(void* p);
 extern "C" float Actor_GetSneakHeight(Actor* self, bool a);  // 140685b30
 extern "C" float Actor_GetEyeLevel(Actor* self);  // 140687450
@@ -5241,7 +5241,7 @@ extern "C" void sub_1406f6670(char* a, char* b);
 extern "C" char* VATS_GetFirstQueuedCommand(char* self);  // 140806d70
 extern "C" float sub_140866600(Actor* a, char* b, char flag, char* c);
 extern "C" void HUDMenu_FlashMeter(int a);  // 14098dbe0
-extern "C" float sub_14041ec50(void* p1, char* obj, void* p3);
+extern "C" float CombatFormulas_CalcWeaponDamagePerSecond(void* p1, char* obj, void* p3);  // 14041ec50
 extern "C" float CombatUtilities_CalculateItemDPS(TESObjectREFR* self, void* p2, char*);  // 14086b020
 extern "C" float CombatInventory_CalculateMaximumDPS(void* p1);  // 140824a00
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
@@ -5527,7 +5527,7 @@ extern "C" ListNode DAT_143244cc0;
 struct Self;
 struct T;
 extern "C" void* Pathing_MakePathingLocation(void* a, void* b, TESObjectREFR* c);  // 1404d7280
-extern "C" __m128 sub_1404d9a50(void* a, void* b, void* c, float d, void* e, int f);
+extern "C" __m128 Pathing_BuildTeleportDoorPath(void* a, void* b, void* c, float d, void* e, int f);  // 1404d9a50
 namespace {
 struct Guard48 {
     char d[48];
@@ -5748,7 +5748,7 @@ extern "C" float DAT_1420a5cf0;
 extern "C" float DAT_1420a5d08;
 extern "C" void sub_14086d570(AIProcess* self, unsigned int* flags);
 extern "C" bool sub_14086b1b0(char* p);
-extern "C" void sub_14086aca0(Actor* self, char* obj, int* pi, float* pf, void* extra);
+extern "C" void CombatUtilities_CalculateItemRanges(Actor* self, char* obj, int* pi, float* pf, void* extra);  // 14086aca0
 extern "C" void CombatPath_BuildRequest(char* self);  // 1408da190
 extern "C" void CombatPath_SetSpeed_d95e0(Struct_1408ae960* a1, int a2);  // 1408d95e0
 extern "C" char vtbl_1419549c8[];
@@ -6160,7 +6160,7 @@ unsigned char Actor::sub_1403b9a20(Struct_1403b9a20* list /* src: GUESS (medium)
 
 // sub_14041cd90  name: AiFormulas::GetActorDetectedTarget  // src: LE_MAP (?GetActorDetectedTarget@AiFormulas@@SAHPAVActor@@0MMW4RACE_SIZE@@HHMHH_NM22M222H22HAAM33@Z, matched within its source file (tools: small pool), confidence: medium: score 12.2, gap 6.5)
 // sub_14041cd90: float-heavy stat/damage calc; writes three float out-params and returns clamped int result.
-int Actor::sub_14041cd90(Actor* defender /* src: GUESS (low) */, float attackerVal /* src: GUESS (low) */, float defenderVal /* src: GUESS (low) */, int skillTier /* src: GUESS (low) */, int hitCount /* src: GUESS (low) */, int baseValue /* src: GUESS (low) */, float threshold /* src: GUESS (low) */, int scalar /* src: GUESS (low) */, int levelPct /* src: GUESS (low) */, char noBonus /* src: GUESS (low) */, float weight /* src: GUESS (low) */, unsigned char rankA /* src: GUESS (low) */, unsigned char armorRank /* src: GUESS (low) */, float rawMult /* src: GUESS (low) */, unsigned char flagV /* src: GUESS (low) */, unsigned char isStaggered /* src: GUESS (low) */, int count /* src: GUESS (low) */, int bonusCount /* src: GUESS (low) */, char isPower /* src: GUESS (low) */, unsigned char enchantLevel /* src: GUESS (low) */, int kind /* src: GUESS (low) */, float* outDamage /* src: GUESS (low) */, float* outCost /* src: GUESS (low) */, float* outBonus /* src: GUESS (low) */) {
+int Actor::GetActorDetectedTarget(Actor* defender /* src: GUESS (low) */, float attackerVal /* src: GUESS (low) */, float defenderVal /* src: GUESS (low) */, int skillTier /* src: GUESS (low) */, int hitCount /* src: GUESS (low) */, int baseValue /* src: GUESS (low) */, float threshold /* src: GUESS (low) */, int scalar /* src: GUESS (low) */, int levelPct /* src: GUESS (low) */, char noBonus /* src: GUESS (low) */, float weight /* src: GUESS (low) */, unsigned char rankA /* src: GUESS (low) */, unsigned char armorRank /* src: GUESS (low) */, float rawMult /* src: GUESS (low) */, unsigned char flagV /* src: GUESS (low) */, unsigned char isStaggered /* src: GUESS (low) */, int count /* src: GUESS (low) */, int bonusCount /* src: GUESS (low) */, char isPower /* src: GUESS (low) */, unsigned char enchantLevel /* src: GUESS (low) */, int kind /* src: GUESS (low) */, float* outDamage /* src: GUESS (low) */, float* outCost /* src: GUESS (low) */, float* outBonus /* src: GUESS (low) */) {
     SKD_FN(14041cd90);
     float defenderOut /* src: GUESS (low) */ = defenderVal;
     float attackerScaled /* src: GUESS (low) */ = attackerVal;
@@ -6303,7 +6303,7 @@ void Actor::DispelWornItemEnchantments() {
 
 // sub_1405d5af0  name: PreloadWornItemEnchants  // src: GUESS (confidence: medium) (fetches inventory changes for a ref, then runs VisitWornItems with a preload visitor vtable)
 // sub_1405d5af0: calls sub_14022b2c0(a1); if non-null, visits it via sub_140237300 with the PreloadWornItemEnchantsVisitor vtable.
-__int64 Actor::sub_1405d5af0() {
+__int64 Actor::PreloadWornItemEnchants() {
     SKD_FN(1405d5af0);
     Opaque_1405d5af0_visitor* visitor;  // src: GUESS (medium) (PreloadWornItemEnchantsVisitor vtable, from header comment)
     InventoryChanges* invChanges;  // src: GUESS (medium) (passed as InventoryChanges this to VisitWornItems)
@@ -6570,7 +6570,7 @@ char Actor::InitCharacterPhysics() {
 
     if (v45 && !*(void**)ExtraDataList_GetSavedHavokData(&this->extraList) && !ExtraDataList_GetRagDollData(&this->extraList)) {
         Vec3 v72 = { 0.0f, 0.0f, kFloat_Neg1 };
-        sub_140404e40(v43, &v72.x, true);
+        TESHavokUtilities_AddVelocity(v43, &v72.x, true);
     }
 
     char v81 = 0;
@@ -8083,7 +8083,7 @@ void Actor::KillDying() {
             vel[0] = (g_BSCubeMapCamera_SetFace_float_4 * rotX + NiPoint3_UNIT_Y * rotY) * fDeathForceForceMin;
             vel[1] = (g_BSCubeMapCamera_SetFace_float_4 * rotY - NiPoint3_UNIT_Y * rotX) * fDeathForceForceMin;
             vel[2] = g_BSCubeMapCamera_SetFace_float_5 * fDeathForceForceMin;
-            sub_140404e40(root3D, vel, 0);
+            TESHavokUtilities_AddVelocity(root3D, vel, 0);
             this->AddChange(4);
         }
     }
@@ -11227,10 +11227,10 @@ char Actor::Decapitate() {
     SKD_FN(140697c50);
     char result = this->IsLimbGone(1);
     if (!result) {
-        int v3 = sub_1403afeb0((TESNPC*)this->data.objectReference);
+        int v3 = TESActorBase_GetSex((TESNPC*)this->data.objectReference);
         result = TESRace_HasDecapitateArmor(this->race, v3);
         if (result) {
-            int v4 = sub_1403afeb0((TESNPC*)this->data.objectReference);
+            int v4 = TESActorBase_GetSex((TESNPC*)this->data.objectReference);
             ((void (*)(void*, void*, int, int, bool, bool, bool))(*(const Actor_vtbl**)this)->AddWornItem)(
                 this,
                 *(void**)((char*)this->race + (long long)v4 * 8 + 0x270),
@@ -11275,9 +11275,9 @@ void Actor::ClearDismemberedLimbs() {
             const Struct_140698880_name* name = (Struct_140698880_name*)*(const char**)&child->name.data;
             if (name && _strnicmp((const char*)name, "DismemberedLimb", 15) == 0) {
                 int idx = atoi((const char*)&name->unk0F);
-                int idx1 = sub_1403afeb0((TESNPC*)self_->data.objectReference);
+                int idx1 = TESActorBase_GetSex((TESNPC*)self_->data.objectReference);
                 if (TESRace_HasDecapitateArmor(self_->race, idx1)) {
-                    int idx2 = sub_1403afeb0((TESNPC*)self_->data.objectReference);
+                    int idx2 = TESActorBase_GetSex((TESNPC*)self_->data.objectReference);
                     TESForm* arg2 = (TESForm*)*(char**)((char*)self_->race + 8LL * idx2 + 0x270);
                     self_->RemoveActorWornItem(arg2, 1, nullptr, false);
                 }
@@ -12609,13 +12609,13 @@ unsigned* Actor::CalculateLOSLocation(unsigned* outPos /* src: GUESS (high) */, 
   float height;  // src: GUESS (medium)
   switch (attachMode) {
     case 1:
-      if ((this->currentProcess) && (node = sub_140727440(this->currentProcess)) != 0) COPYR(node)
+      if ((this->currentProcess) && (node = AIProcess_GetHeadNode(this->currentProcess)) != 0) COPYR(node)
       if (this->IsTargetable()) height = Actor_GetSneakHeight(this, true);  // src: GUESS (low)
       else height = Actor_GetEyeLevel(this);  // src: GUESS (low)
       ((Struct_1406a30c0_outPos*)outPos)->unk08 = height + ((Struct_1406a30c0_outPos*)outPos)->unk08;
       return outPos;  // src: GUESS (low)
     case 2: {
-      if ((this->currentProcess) && (node = sub_140727440(this->currentProcess)) != 0) COPYR(node)
+      if ((this->currentProcess) && (node = AIProcess_GetHeadNode(this->currentProcess)) != 0) COPYR(node)
       bool scaled = this->IsTargetable();  // src: GUESS (low)
       height = Actor_GetHeight(this);  // src: GUESS (low)
       if (scaled) height = height * 0.57f;
@@ -12830,7 +12830,7 @@ bool Actor::ComputePathLookAtPoint(float minValue /* src: GUESS (medium) */, flo
             float baseZ;  // src: GUESS (medium)
             AIProcess* proc = this->currentProcess;  // src: GUESS (medium)
             NiAVObject* procData;  // src: GUESS (low)
-            if (proc && (procData = sub_140727440(proc)) != 0) {
+            if (proc && (procData = AIProcess_GetHeadNode(proc)) != 0) {
                 baseZ = procData->world.translate.z;
             } else {
                 float heightOffset;  // src: GUESS (low)
@@ -14448,7 +14448,7 @@ char Actor::PopulateGraphProjectsToLoad(BSFadeNode* arg2 /* src: GUESS (low) */,
         raceTable = (char*)this->race;
     if (!raceTable)
         return 0;
-    int slotIndex = sub_1403afeb0(objectRef);  // src: GUESS (low)
+    int slotIndex = TESActorBase_GetSex(objectRef);  // src: GUESS (low)
     TESActorBase* flagsRef = (TESActorBase*)this->data.objectReference;  // src: GUESS (medium)
     // Flag bit 0x80000 on the reference inverts the lookup index.
     if (flagsRef && (flagsRef->actorData.actorBaseFlags & 0x80000))
@@ -15534,7 +15534,7 @@ float Actor::CalculateCachedDPS() {
     SKD_FN(1406cc570);
     AIProcess* v1 = this->currentProcess;
     if (!v1)
-        return ::sub_14041ec50(&static_cast<ActorValueOwner&>(*this), 0, 0);
+        return ::CalcWeaponDamagePerSecond(&static_cast<ActorValueOwner&>(*this), 0, 0);
     void** v3 = (void**)&v1->equippedForms;
     float v4 = 0.0f;
     if (v3 == 0)
@@ -15558,7 +15558,7 @@ L6:
     if (v4 > 0.0f)
         goto L8;
 L7:
-    v4 = ::sub_14041ec50(&static_cast<ActorValueOwner&>(*this), 0, 0);
+    v4 = ::CalcWeaponDamagePerSecond(&static_cast<ActorValueOwner&>(*this), 0, 0);
 L8:
     {
         CombatController* v9 = this->combatController;
@@ -16934,7 +16934,7 @@ float Actor::GetCachedPathCost(TESObjectREFR* keyB /* src: GUESS (low) */) {
     void* lookupHandle = Pathing_MakePathingLocation(Pathing_pInstance, &lookupGuard, keyB);  // src: GUESS (medium)
     Guard48 resolveGuard;  // src: GUESS (medium) // stack scratch object, cleaned up at scope exit
     void* resolved = Pathing_MakePathingLocation_d71a0(Pathing_pInstance, &resolveGuard, this);  // src: GUESS (medium)
-    float value = sub_1404d9a50(Pathing_pInstance, resolved, lookupHandle, 0.0f, 0, 0).m128_f32[0];  // src: GUESS (low)
+    float value = Pathing_BuildTeleportDoorPath(Pathing_pInstance, resolved, lookupHandle, 0.0f, 0, 0).m128_f32[0];  // src: GUESS (low)
     return value;  // src: GUESS (low)
 }
 
@@ -17597,7 +17597,7 @@ bool Actor::SendAnimationEvent(char* dispatchArg /* src: GUESS (low) */, int* ev
 // from a4 (+0x88 .. +0xB3; the last 8 bytes are an UNALIGNED qword copy a4+0x24 -> obj+0xAC), then
 // sub_1408da190(obj) and sub_1408d95e0(obj, a5).
 // Retail builds the goal as a by-value temporary first (one extra AddRef / Release of a2+0x20 around the ctor).
-CombatPath* Actor::sub_1408875c0(Struct_1408875c0* goalSrc /* src: GUESS (medium) */, char* posSrc /* src: GUESS (low) */, char* policySrc /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */) {
+CombatPath* Actor::CreateFindTargetLocationCombatPath(Struct_1408875c0* goalSrc /* src: GUESS (medium) */, char* posSrc /* src: GUESS (low) */, char* policySrc /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */) {
     SKD_FN(1408875c0);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -17932,7 +17932,7 @@ void* Actor::CreateCombatPath(TESObjectREFR* ref /* src: GUESS (medium) */, unsi
 
 // sub_1408eda70  name: CombatPathUtilities::CreateLandingPath  // src: LE_MAP (?CreateLandingPath@CombatPathUtilities@@SAPAVCombatPath@@PAVActor@@ABVBGSWorldLocation@@MMW4LANDING_TYPE@@W4SPEED@2@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1408eda70: builds a CombatPathT<CombatPathRequestLanding,...> object (0x70 bytes) from a combat-path request; returns it or null.
-void* Actor::sub_1408eda70(float* pos /* src: GUESS (medium) */, float speedA /* src: GUESS (low) */, float speedB /* src: GUESS (low) */, int flagA /* src: GUESS (low) */, int flagB /* src: GUESS (low) */) {
+void* Actor::CreateLandingPath(float* pos /* src: GUESS (medium) */, float speedA /* src: GUESS (low) */, float speedB /* src: GUESS (low) */, int flagA /* src: GUESS (low) */, int flagB /* src: GUESS (low) */) {
     SKD_FN(1408eda70);
     float posX = *(float*)((char*)pos + 0x0);  // src: GUESS (medium)
     float posY = *(float*)((char*)pos + 0x4);  // src: GUESS (medium)
@@ -17974,7 +17974,7 @@ void* Actor::sub_1408eda70(float* pos /* src: GUESS (medium) */, float speedA /*
 
 // sub_1408f2370  name: CombatAIFormulas::CalcHoverTime  // src: LE_MAP (matched by hand, confidence: medium: body, callers; CombatAIFormulas::CalcHoverTime: draws a time up to the one that hoverTimeMult of the combat style gives; the hovering of dragons waits that long)
 // sub_1408f2370: fetch self+0x88 via sub_1406c8000, call sub_1408f1b70 with two constants, tail-call sub_1401d6e40.
-float Actor::sub_1408f2370() {
+float Actor::CalcHoverTime() {
     SKD_FN(1408f2370);
     TESCombatStyle* obj = (TESCombatStyle*)this->GetCombatStyle();  // src: GUESS (medium) sub_1406c8000 returns the sub-object
     float r = CombatAIFormulas_Interpolate_ByFactor(obj->flightData.hoverTimeMult, fCombatHoverTimeMin, fCombatHoverTimeMax);  // src: GUESS (low)

@@ -194,7 +194,7 @@ struct Functor {
     void* owner;
 };
 }
-extern "C" unsigned sub_1402f7610(char* node, char* out);
+extern "C" unsigned BSVisit_TraverseScenegraphAVObjects_CurrentPlaneCollector(char* node, char* out);  // 1402f7610
 extern "C" char DAT_1431df440[];
 extern "C" char DAT_14332e2b0[];
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
@@ -335,9 +335,9 @@ extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void IAnimationGraphManagerHolder_SetGraphVariableNiPoint3();  // 1405535c0
 extern "C" void IMovementState_GetDirectionVector(void* a, void* b, int c);  // 1411d5f80
 struct NiExtraData;
-extern "C" bool BSFixedString_IsEmpty(const char*);
-extern "C" char* NiExtraData_GetName(NiExtraData*);
-extern "C" void* NiExtraData_SetName(NiExtraData*, void*);
+extern "C" bool BSFixedString_IsEmpty(const char*);  // 140eb1270
+extern "C" char* NiExtraData_GetName(NiExtraData*);  // 140ef9b40
+extern "C" void* NiExtraData_SetName(NiExtraData*, void*);  // 140ef9b50
 namespace {
 // Struct_140eead40_namePtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eead40_namePtr {
@@ -345,8 +345,8 @@ struct Struct_140eead40_namePtr {
 };
 static_assert(sizeof(Struct_140eead40_namePtr) == 0x8, "Struct_140eead40_namePtr layout");
 }
-extern "C" void SafeSprintf(char*, unsigned long long, const char*, unsigned int);
-extern "C" unsigned long long NiObjectNET_InsertExtraData(NiObjectNET*, long long*);
+extern "C" void SafeSprintf(char*, unsigned long long, const char*, unsigned int);  // 140eebce0
+extern "C" unsigned long long NiObjectNET_InsertExtraData(NiObjectNET*, long long*);  // 140eeb530
 namespace {
 struct RefObject {
     void (**vtbl)(RefObject*);
@@ -376,7 +376,7 @@ unsigned int NiObjectNET::GetExtraDataFlags() {
 // ({data @0, capacity @8, size @0x10}) via sub_140ce0a20 with retail's heap allocator functor {vtbl_1417e16e8, out} and stop
 // (returns 0); otherwise recurse over the children of node->vfunc[3]() (array @+0x118, count word @+0x122), stopping early
 // when a child returns 1. Returns the last child result (or 0).
-unsigned NiObjectNET::sub_1402f7610(char* out__p /* src: GUESS (medium) */) {
+unsigned NiObjectNET::TraverseScenegraphAVObjects(char* out__p /* src: GUESS (medium) */) {
     clib::BSTArray<void>* out = (clib::BSTArray<void>*)out__p;
     SKD_FN(1402f7610);
     if (!this) return 0;
@@ -397,7 +397,7 @@ unsigned NiObjectNET::sub_1402f7610(char* out__p /* src: GUESS (medium) */) {
             unsigned long long off = 0;  // src: GUESS (low) -- byte offset into child array
             unsigned i = 0;  // src: GUESS (medium) -- children visited
             while (st != 1) {
-                st = ::sub_1402f7610(*(char**)(off + (char*)v->children.data), (char*)out);
+                st = ::TraverseScenegraphAVObjects(*(char**)(off + (char*)v->children.data), (char*)out);
                 ++i;
                 off += 8;
                 if (i >= n) return st;
@@ -422,7 +422,7 @@ int NiObjectNET::RemoveControllerByType() {
 
 // sub_140549600  name: AnimationSystemUtils::RetrieveBehaviorGraphDataFrom3D  // src: FO4_PDB (AnimationSystemUtils::RetrieveBehaviorGraphDataFrom3D, exact hash of the masked bytes, unique on both sides)
 // sub_140549600 -- look up the record for table DAT_14332e2b0 in a; if found copy its +0x18 member into c.
-char NiObjectNET::sub_140549600(void* unused /* src: GUESS (low) */, clib::BSFixedString* dest /* src: GUESS (medium) */) {
+char NiObjectNET::RetrieveBehaviorGraphDataFrom3D(void* unused /* src: GUESS (low) */, clib::BSFixedString* dest /* src: GUESS (medium) */) {
     SKD_FN(140549600);
     NiNode* self /* src: GUESS (low) */ = (NiNode*)this;
     Struct_140549600_record* record = (Struct_140549600_record*)self->GetExtraData((long long*)BSBehaviorGraphExtraData_TagS);  // src: GUESS (medium) record found in table

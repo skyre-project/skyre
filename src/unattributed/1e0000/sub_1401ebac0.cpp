@@ -15,7 +15,7 @@ struct TESFile;
 extern "C" void TESFile_GetChunkData(TESFile* file, void* dst);  // 1401cdf30
 extern "C" bool BSResource_FindResourceEntry(void* triple, unsigned long long* out);  // 140fd3d90
 extern "C" void BSScrapArray_ReserveAdditional_eb9a0(void* arr, int n);  // 1401eb9a0
-extern "C" bool sub_1401eba40(TESFile* file, void* dst, unsigned count);
+extern "C" bool ReadTripleWordArray_eba40(TESFile* file, void* dst, unsigned count);  // 1401eba40
 
 extern "C" void sub_1401ebac0(ScrapArr* resolved /* src: GUESS (medium) */, ScrapArr* values /* src: GUESS (medium) */, TESFile* file /* src: GUESS (medium) */) {
     if (!file) return;
@@ -77,7 +77,7 @@ extern "C" void sub_1401ebac0(ScrapArr* resolved /* src: GUESS (medium) */, Scra
         unsigned long long total = file->actualChunkSize;  // src: GUESS (medium)
         unsigned n = total / 12;  // src: GUESS (medium) (size / 12-byte triples)
         ScrapBuf buf((unsigned)total);
-        sub_1401eba40(file, buf.p, n);
+        ReadTripleWordArray_eba40(file, buf.p, n);
         BSScrapArray_ReserveAdditional_eb9a0(resolved, n);
         if (n) {
             char* e = buf.p;  // src: GUESS (medium)

@@ -55,7 +55,7 @@ struct Struct_141067bd0_v9 {
 static_assert(sizeof(Struct_141067bd0_v9) == 0x30, "Struct_141067bd0_v9 layout");
 }
 
-extern "C" long long* sub_140b54b70(long long param_1, long long* param_2, unsigned int param_3);
+extern "C" long long* hkpWorld_addEntity(long long param_1, long long* param_2, unsigned int param_3);  // 140b54b70
 extern "C" unsigned char* hkpWorld_RemoveEntity(char* s, unsigned char* out, char* o);  // 140b54d10
 extern "C" char* hkpWorld_AddPhantom(char* self, char* ent);  // 140b56040
 extern "C" void hkpWorld_RemovePhantom(char* self, char* ent);  // 140b56640
@@ -110,7 +110,7 @@ extern "C" uint8_t sub_141067bd0(char* a1, bhkRefObject* refObject, char* a3) {
                     hkpWorld_RemoveEntity(unk10, &outByte, entity);
                     typedef void(__fastcall * VFunc18)(char*, char*);
                     (*(VFunc18*)(*(char**)entity + 0x18))(entity, (char*)refObject->referencedObject);
-                    sub_140b54b70((long long)unk10, (long long*)entity, 1);
+                    hkpWorld_addEntity((long long)unk10, (long long*)entity, 1);
                 }
             } else if (kind == 2) {
                 char* v13 = (char*)unk20 + (int8_t)unk20->unk20;

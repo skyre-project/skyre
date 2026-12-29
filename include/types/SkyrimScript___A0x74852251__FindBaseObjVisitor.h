@@ -19,7 +19,7 @@ struct SkyrimScript___A0x74852251__FindBaseObjVisitor {
     unsigned char _pad_12[0x6];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD unsigned int sub_1409babb0(char* list__p /* src: GUESS (medium) */); // sub_1409babb0
+    SKD_METHOD unsigned int Visit(char* list__p /* src: GUESS (medium) */); // sub_1409babb0
     SKD_METHOD SkyrimScript___A0x74852251__FindBaseObjVisitor* Destruct_1409bb4c0(char deleteFlags /* src: GUESS (medium) */); // sub_1409bb4c0
 };
 

@@ -84,7 +84,7 @@ struct UI_Text : public UI_element {
     SKD_METHOD long long* Reset();                      // sub_1415f4cd0
     SKD_METHOD UI_Text* Construct(void* arg /* src: GUESS (low) */);           // sub_1415f4b00
     SKD_METHOD void Destruct_1415f4d50() noexcept;      // sub_1415f4d50
-    SKD_METHOD float sub_1415f50e0();                   // sub_1415f50e0
+    SKD_METHOD float UIText_MeasureSelectedString();                   // sub_1415f50e0
     SKD_METHOD __int64 sub_1415f4800(float *quad /* src: GUESS (medium) */); // sub_1415f4800
     SKD_METHOD void MoveCenterTo_1415f4c20(float x /* src: GUESS (high) */, float y /* src: GUESS (high) */); // sub_1415f4c20
     SKD_METHOD void SetColor(int value /* src: GUESS (medium) */); // sub_1415f51f0

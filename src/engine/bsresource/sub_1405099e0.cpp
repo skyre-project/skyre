@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_1405099e0_self) == 0x130, "Struct_1405099e0_self lay
 
 extern "C" char DAT_1420b3328[];
 extern "C" bool ReturnTrue_04ac0(void* a, void* b);  // 140504ac0
-extern "C" void sub_140509820(void* q, void* node, unsigned int n);
+extern "C" void BSResource_EntryQueue_Push(void* q, void* node, unsigned int n);  // 140509820
 extern "C" void operator_delete_sized(void* p, unsigned long long sz);  // 1415a743c
 
 namespace {
@@ -120,7 +120,7 @@ extern "C" void sub_1405099e0(Struct_1405099e0_self* self, Struct_1405099e0_node
             (state != 3 || _InterlockedCompareExchange((volatile long*)&node->unk0C, 0x70000000, 0x40000000) != 0x40000000)) {
         fallback:
             // Could not retire now; defer the node to the retry queue.
-            sub_140509820(&self->unk128, node, depth + 1);
+            BSResource_EntryQueue_Push(&self->unk128, node, depth + 1);
         } else {
             Inner* in = (Inner*)node->unk28;
             if (in) delete in;

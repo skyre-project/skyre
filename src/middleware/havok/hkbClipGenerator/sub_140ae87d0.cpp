@@ -45,8 +45,8 @@ static __forceinline QsValue MotionOf(hkbClipGenerator* self, const hkbContext& 
     unsigned int numLoops;
     bool atEnd;
     clib::hkQsTransformf motion;
-    self->sub_140aea1b0(timeOffset, &localTime, &time, &numLoops, &atEnd);
-    self->sub_140aea3c0((char*)&context, localTime, time, numLoops, (char*)&motion);
+    self->computeBeginAndEndLocalTime(timeOffset, &localTime, &time, &numLoops, &atEnd);
+    self->computeExtractedMotion((char*)&context, localTime, time, numLoops, (char*)&motion);
     return havok::Load(motion);
 }
 

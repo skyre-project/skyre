@@ -37,7 +37,7 @@ extern "C" void BSNavmeshBounds_dtor(void* p);  // 1411ebd60: BSPathingLocation:
 extern "C" bool BSNavmeshInfo_GetBounds(void* a, void* b);  // 1411eaad0: ProcessOptionalChild
 extern "C" bool BSNavmeshInfo_GetNavMesh(void* self, void* out);  // 1411eaa10: BSTSmartPointer_AssignFromMember
 extern "C" bool BSNavmesh_GetBounds(BSNavmesh* a, void* b, void* c);  // 1411e22c0
-extern "C" bool sub_1411bc2c0(void* g, void* a, void* b, void* c, void* d);
+extern "C" bool BSPathing_DoAABBsOverlap(void* g, void* a, void* b, void* c, void* d);  // 1411bc2c0
 extern "C" bool sub_1404dd910(Struct_1404dd910_node* a, Opaque_1404dd910_ctxA* b, Opaque_1404dd910_ctxB* c, Opaque_1404dd910_ctxC* d);
 extern "C" void* DAT_1431ecc58;
 extern "C" void* DAT_1431ec8d8;
@@ -66,7 +66,7 @@ extern "C" bool sub_1404dd910(Struct_1404dd910_node* node /* src: GUESS (medium)
                 char& entryTail = o23.entryTail[0];  // src: GUESS (medium)
                 BSNavmeshBounds_ctor(entryBuf);
                 if (BSNavmeshInfo_GetBounds(child, entryBuf)) {
-                    if (sub_1411bc2c0(BSPathing_pInstance, entryBuf, &entryTail, ctxA, ctxB))
+                    if (BSPathing_DoAABBsOverlap(BSPathing_pInstance, entryBuf, &entryTail, ctxA, ctxB))
                         aggregate = aggregate && sub_1404dd910((Struct_1404dd910_node*)child, ctxA, ctxB, ctxC);  // src: GUESS (low)
                 } else {
                     BSNavmesh* resolved = 0;  // src: GUESS (low)
@@ -92,7 +92,7 @@ extern "C" bool sub_1404dd910(Struct_1404dd910_node* node /* src: GUESS (medium)
                         recC = 0;
                         recD = 0;
                         if (BSNavmesh_GetBounds(resolved, &recA, &recC)) {
-                            if (sub_1411bc2c0(BSPathing_pInstance, &recA, &recC, ctxA, ctxB))
+                            if (BSPathing_DoAABBsOverlap(BSPathing_pInstance, &recA, &recC, ctxA, ctxB))
                                 aggregate = aggregate && sub_1404dd910((Struct_1404dd910_node*)child, ctxA, ctxB, ctxC);  // src: GUESS (low)
                         }
                     }

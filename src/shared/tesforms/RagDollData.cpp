@@ -87,8 +87,8 @@ struct Struct_14024b180_out {
 static_assert(sizeof(Struct_14024b180_out) == 0x20, "Struct_14024b180_out layout");
 }
 struct MemoryManager;
-extern "C" void TESFile_ReadData(TESFile* s, void* buf, unsigned long long n);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void TESFile_ReadData(TESFile* s, void* buf, unsigned long long n);  // 1401cdd10
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 namespace {
 inline unsigned int e29b_bswap32(unsigned int v) {
     return (v >> 24) | ((v & 0xff0000u) >> 8) | ((v & 0xff00u) << 8) | (v << 24);
@@ -143,7 +143,7 @@ struct Struct_14024b470_recB {
 };
 static_assert(sizeof(Struct_14024b470_recB) == 0x20, "Struct_14024b470_recB layout");
 }
-extern "C" int crt_memcmp(const void* a, const void* b, unsigned long long n);
+extern "C" int crt_memcmp(const void* a, const void* b, unsigned long long n);  // 1415a9804
 // Opaque_14024b4e0_chainHead: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14024b4e0_chainHead;
 // Opaque_14024b4e0_resultObj: an object the code only passes on; src: SHAPE (class not known)
@@ -159,9 +159,9 @@ struct Struct_14024b4e0_rec {
 };
 static_assert(sizeof(Struct_14024b4e0_rec) == 0x128, "Struct_14024b4e0_rec layout");
 }
-extern "C" void RagDollData_CreateRagDollBoneArray(unsigned char* p1, void** p2);
-extern "C" unsigned char RagDollData_UpdateRagDollDataFromNode(void* p1, void* p, void* out, char flag);
-extern "C" char NiMatrix3_ToEulerAnglesXYZ(void* a, void* b, void* c, void* d);
+extern "C" void RagDollData_CreateRagDollBoneArray(unsigned char* p1, void** p2);  // 14024bca0
+extern "C" unsigned char RagDollData_UpdateRagDollDataFromNode(void* p1, void* p, void* out, char flag);  // 14024bdd0
+extern "C" char NiMatrix3_ToEulerAnglesXYZ(void* a, void* b, void* c, void* d);  // 140eddc30
 namespace {
 // Struct_14024b620_releaseObj_o: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14024b620_releaseObj_o {
@@ -197,14 +197,14 @@ static_assert(sizeof(Struct_14024b620_holder) == 0x128, "Struct_14024b620_holder
 struct M3 {
     float f[9];
 };
-extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* ref);
-extern "C" void NiMatrix3_FromEulerAnglesXYZ(M3* out, float x, float y, float z);
-extern "C" char RagDollData_UpdateNodeFromRagDollData(void* settings, void* node3d, int* outv);
-extern "C" void bhkNiCollisionObject_ResetSim(void* node, unsigned char flag);
-extern "C" void NiAVObject_Update(NiAVObject* node, void* arg);
-extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);
-extern "C" unsigned long long AnimationSystemUtils_SyncFromTargetFunctor_call(unsigned char* param_1, long long* param_2);
-extern "C" unsigned long long RagdollSystemUtils_ResetRagdollFunctor_call(unsigned char* param_1, long long* param_2);
+extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* ref);  // 1402ebce0
+extern "C" void NiMatrix3_FromEulerAnglesXYZ(M3* out, float x, float y, float z);  // 140ede280
+extern "C" char RagDollData_UpdateNodeFromRagDollData(void* settings, void* node3d, int* outv);  // 14024bfb0
+extern "C" void bhkNiCollisionObject_ResetSim(void* node, unsigned char flag);  // 14106b550
+extern "C" void NiAVObject_Update(NiAVObject* node, void* arg);  // 140ee0930
+extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
+extern "C" unsigned long long AnimationSystemUtils_SyncFromTargetFunctor_call(unsigned char* param_1, long long* param_2);  // 1405492f0
+extern "C" unsigned long long RagdollSystemUtils_ResetRagdollFunctor_call(unsigned char* param_1, long long* param_2);  // 140556080
 extern "C" int sub_140555f30(char* flag, long long** pobj);
 extern "C" void sub_14024c340(void* node, void* out);
 extern "C" void sub_14024c450(NiObject* obj, void* arg);
@@ -295,7 +295,7 @@ struct Struct_14024bbe0_self {
 };
 static_assert(sizeof(Struct_14024bbe0_self) == 0x128, "Struct_14024bbe0_self layout");
 }
-extern "C" unsigned char sub_14024bbe0(Struct_14024bbe0_self* self);
+extern "C" unsigned char RagDollData_CountRagDollBones(Struct_14024bbe0_self* self);
 namespace {
 // Struct_14024bdd0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14024bdd0_unk20 {
@@ -348,7 +348,7 @@ static_assert(sizeof(Struct_14024bdd0_baseForm) == 0x28, "Struct_14024bdd0_baseF
 }
 typedef long long (*VFq)(void*);
 typedef char (*VFc)(void*);
-extern "C" unsigned char sub_14024bdd0(Struct_14024b4e0* ctx, Struct_14024bdd0_node* node, unsigned* index, char mode);
+extern "C" unsigned char RagDollData_UpdateRagDollDataFromNode(Struct_14024b4e0* ctx, Struct_14024bdd0_node* node, unsigned* index, char mode);
 namespace {
 // Struct_14024bfb0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14024bfb0_inner {
@@ -423,7 +423,7 @@ struct UpdateData {
     uint32_t flags;
 };
 }
-extern "C" bool sub_14024bfb0(const uint8_t* table, BSFadeNode* nodeObj, uint32_t* index);
+extern "C" bool RagDollData_UpdateNodeFromRagDollData(const uint8_t* table, BSFadeNode* nodeObj, uint32_t* index);  // 14024bfb0
 namespace {
 // Struct_14024c1e0_DAT_14331c458: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14024c1e0_DAT_14331c458 {
@@ -772,7 +772,7 @@ unsigned char RagDollData::CountRagDollBones(void* self__p) {
                 Struct_14024bbe0_child* child = (Struct_14024bbe0_child*)*(void***)(byteOff + (char*)self->unk118);  // src: GUESS (medium)
                 if (child) {
                     Opaque_14024bbe0_childNode* childNode = (Opaque_14024bbe0_childNode*)((void* (*)(void*))(((void**)child->unk00))[0x18 / 8])(child);  // src: GUESS (low)
-                    if (childNode) count += sub_14024bbe0((Struct_14024bbe0_self*)childNode);  // src: GUESS (low)
+                    if (childNode) count += RagDollData_CountRagDollBones((Struct_14024bbe0_self*)childNode);  // src: GUESS (low)
                 }
                 byteOff += 8;
             } while (--remaining);
@@ -829,7 +829,7 @@ unsigned char RagDollData::UpdateRagDollDataFromNode(void* node__p, unsigned* in
                 if (child != 0) {
                     long long childNode = ((VFq)((long long*)(*child))[3])(child);  // src: GUESS (medium)
                     if (childNode != 0) {
-                        if (sub_14024bdd0(ctx, (Struct_14024bdd0_node*)childNode, index, mode) == 0) result = 0;
+                        if (RagDollData_UpdateRagDollDataFromNode(ctx, (Struct_14024bdd0_node*)childNode, index, mode) == 0) result = 0;
                     }
                 }
                 if ((unsigned)ctx->boneCount <= *index) return result;
@@ -921,7 +921,7 @@ bool RagDollData::UpdateNodeFromRagDollData(BSFadeNode* nodeObj /* src: GUESS (m
             if (child) {
                 BSFadeNode* childNode = (BSFadeNode*)child->AsNode();  // src: GUESS (medium)
                 if (childNode) {
-                    if (!sub_14024bfb0(table, childNode, index)) {
+                    if (!RagDollData_UpdateNodeFromRagDollData(table, childNode, index)) {
                         result = false;
                     }
                 }

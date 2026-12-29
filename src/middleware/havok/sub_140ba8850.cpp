@@ -18,5 +18,5 @@ extern "C" void hkpEntity_AddContactListener(char* self, void* v);  // 140b4aea0
 extern "C" long long* sub_140ba8850(hkpGunProjectile* self, hkpWorld* world) {
     if (self->flags & 4)
         hkpEntity_AddContactListener((char*)self->body, &static_cast<hkpContactListener&>(*self));
-    return world->sub_140b54b70((long long*)self->body, 1);
+    return world->addEntity((long long*)self->body, 1);
 }

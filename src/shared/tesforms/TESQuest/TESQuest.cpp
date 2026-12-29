@@ -673,7 +673,7 @@ extern "C" __declspec(dllimport) int _stricmp(const char* a, const char* b);
 extern "C" char DAT_141b58020[];
 extern "C" void* _alloca(size_t);
 extern "C" void TESForm_FinishLoadGame();  // 1401e5840
-extern "C" void sub_140204250(QueuedPromoteReferencesTask*);
+extern "C" void QueuedPromoteReferencesTask_QueueMe(QueuedPromoteReferencesTask*);  // 140204250
 extern "C" void TESForm_Revert(void* a1, void* a2);  // 1401e5850
 extern "C" void EmptyFunction_97b70(void* a1, void* a2);  // 140297b70
 extern "C" void EmptyFunction_14a40(void* a1, void* a2);  // 140314a40
@@ -998,7 +998,7 @@ __forceinline void Release(volatile long* handle /* src: GUESS (medium) refcount
 }
 }
 extern "C" char DAT_14209ce58[];
-extern "C" void* sub_1403daea0(TESQuest* a, unsigned int b, void* c);
+extern "C" void* TESQuest_GetTopicArray(TESQuest* a, unsigned int b, void* c);  // 1403daea0
 extern "C" void BSTScatterTable_u64_u64_InsertOrAssign_dd510(void* a, void* b, void* c, void* d);  // 1403dd510
 extern "C" void sub_1403ded00(void* self, int v);
 extern "C" char* DAT_14219e5c0;
@@ -1930,7 +1930,7 @@ void TESQuest::FinishLoadGame(BGSLoadFormBuffer* buf) {
     TESForm_FinishLoadGame();
     QueuedPromoteQuestTask* promoteTask = this->promoteTask;
     if (promoteTask)
-        sub_140204250(promoteTask);
+        QueuedPromoteReferencesTask_QueueMe(promoteTask);
 }
 
 // sub_1403d28a0  name: TESQuest::Revert  // src: COMMONLIB (vtable slot 0x12: void Revert(BGSLoadFormBuffer* a_buf) override)
@@ -2846,7 +2846,7 @@ void TESQuest::RemoveTypedListEntry(Struct_1403dab70* entry /* src: GUESS (mediu
     if (entry) {
         // entry type id at +0x32 indexes a table of 10-int rows
         int listKind = ((int*)g_BGSTopicSubtypeUnion_GetTopicInfo_pTopicSubtype)[entry->unk32 * 10];  // src: GUESS (medium)
-        Struct_14038ce30* list = (Struct_14038ce30*)::sub_1403daea0(this, listKind, entry->unk38);  // src: GUESS (medium)
+        Struct_14038ce30* list = (Struct_14038ce30*)::GetTopicArray(this, listKind, entry->unk38);  // src: GUESS (medium)
         Struct_14038ce30* listCopy = list;  // src: GUESS (medium)
         if (list) {
             unsigned int count = list->unk10;  // src: GUESS (medium)

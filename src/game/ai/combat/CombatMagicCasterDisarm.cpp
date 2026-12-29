@@ -32,7 +32,7 @@ extern "C" bool CombatMagicCaster_CheckTargetValid_33780(char* a1, long long a2,
 extern "C" bool CombatMagicCaster_CheckStartCast_339f0(char* a1, char* a2);  // 1408339f0
 extern "C" float sub_1408669a0(char* p1, char* p2);
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(void* a, void* b);  // 14086a730
-extern "C" void sub_14086aca0(char* a1, char* obj, float* out0, float* out1, char* extra);
+extern "C" void CombatUtilities_CalculateItemRanges(char* a1, char* obj, float* out0, float* out1, char* extra);  // 14086aca0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" float DAT_1420a2e00;
 extern "C" float DAT_14324430c;
@@ -212,7 +212,7 @@ found:
                 float combatRange0 = 0.0f;  // src: GUESS (low) (first out value of the range query)
                 float combatRange1 = 0.0f;  // src: GUESS (low) (second out value, the reach term)
                 TESObjectWEAP* targetObj = targetRef->GetCurrentWeapon(0);  // src: GUESS (medium) (weapon of the target)
-                sub_14086aca0((char*)targetRef, (char*)targetObj, &combatRange0, &combatRange1, nullptr);
+                CombatUtilities_CalculateItemRanges((char*)targetRef, (char*)targetObj, &combatRange0, &combatRange1, nullptr);
                 float baseReach = fCombatMagicDisarmDistance;  // src: GUESS (low) (base reach constant)
                 float combinedRadius = sub_1408669a0(otherRef, (char*)targetRef);  // src: GUESS (medium) (combined ref radius)
                 float thresholdSq = CombatUtilities_CalculateDistanceSquared_6a730(otherRef, targetRef);  // src: GUESS (medium) (squared distance compared against)

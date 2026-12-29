@@ -1909,7 +1909,7 @@ struct RefHolder {
 }
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" float sub_14041cd30(Actor* a1, Actor* a2, bool a3);
-extern "C" int sub_14041cd90(Actor* a1, Actor* a2, float a3, float a4, int a5, int a6, int a7, float a8, int a9, int a10, char a11, float a12, unsigned char a13, unsigned char a14, float a15, unsigned char a16, unsigned char a17, int a18, int a19, char a20, unsigned char a21, int a22, float* a23, float* a24, float* a25);
+extern "C" int AiFormulas_GetActorDetectedTarget(Actor* a1, Actor* a2, float a3, float a4, int a5, int a6, int a7, float a8, int a9, int a10, char a11, float a12, unsigned char a13, unsigned char a14, float a15, unsigned char a16, unsigned char a17, int a18, int a19, char a20, unsigned char a21, int a22, float* a23, float* a24, float* a25);  // 14041cd90
 extern "C" int sub_14041d230(Actor* a1, Actor* a2, float a3, int a4, float a5, int a6, int a7, char a8, int a9, int a10, int a11, int a12, char a13);
 extern "C" float ActorValueOwner_GetClampedActorValue(char* self, int idx);  // 140447180
 extern "C" float Actor_GetSneakHeight(Actor* self, bool flag);  // 140685b30
@@ -1920,7 +1920,7 @@ extern "C" float sub_1406bdda0(Actor* a1);
 extern "C" bool AIProcess_TestByte136Flag8(char* a);  // 1406ea000
 extern "C" char* sub_1406f2540(char* a);
 extern "C" float AIProcess_GetLightLevel(char* a);  // 1406ff470
-extern "C" char* sub_140727440(char* a);
+extern "C" char* AIProcess_GetHeadNode(char* a);  // 140727440
 extern "C" float DAT_1417ed6a0;
 extern "C" float DAT_141b5be64;
 extern "C" float DAT_141b5bf14;
@@ -2546,7 +2546,7 @@ struct ScrapArray;
 }
 extern "C" void* ExtraDataList_Add(char* self, void* arg);  // 14017e0e0
 extern "C" void sub_1401d1790(void* self, TESModel* obj, void* x);
-extern "C" unsigned int sub_1403afeb0(void* a1);
+extern "C" unsigned int TESActorBase_GetSex(void* a1);  // 1403afeb0
 extern "C" bool sub_140543db0(char* a1, char* a2, char* a3, char* a4, char* a5);
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
 extern "C" void AnimationSystemUtils_QueueAnimationsForProject_466d0(void* a1, void* a2, void* a3);  // 1405466d0
@@ -5928,7 +5928,7 @@ void Actor::CalculateDetectionFormula(Actor* target /* src: GUESS (high) */, int
         float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
         int av54 = static_cast<ActorValueOwner&>(*this).GetActorValue(0x54);
 
-        resultVal = ::sub_14041cd90(this, target, sneakSkill, a2Skill, soundLevel, bHasLOS, bInFront, dist, finalLight, av54, isBlind, moveWeight, bAefa0, b3ccaa0, av5C, b742a0, isState1C000, vfunc718, field11C, isInterior, diffTarget, idx, outScratch0, outScratch1, outScratch2);
+        resultVal = ::GetActorDetectedTarget(this, target, sneakSkill, a2Skill, soundLevel, bHasLOS, bInFront, dist, finalLight, av54, isBlind, moveWeight, bAefa0, b3ccaa0, av5C, b742a0, isState1C000, vfunc718, field11C, isInterior, diffTarget, idx, outScratch0, outScratch1, outScratch2);
 
         if (resultVal != 0) {
             if (resultVal >= 0)
@@ -6008,7 +6008,7 @@ void Actor::CalculateDetectionFormula(Actor* target /* src: GUESS (high) */, int
         float sz = this->data.location.z;
 
         AIProcess* p1 = this->currentProcess;
-        NiAVObject* node = (NiAVObject*)(p1 ? sub_140727440((char*)p1) : nullptr);
+        NiAVObject* node = (NiAVObject*)(p1 ? AIProcess_GetHeadNode((char*)p1) : nullptr);
         if (node) {
             sx = node->world.translate.x;
             sy = node->world.translate.y;
@@ -6998,7 +6998,7 @@ void Actor::PreloadRaceData(char* refr /* src: GUESS (medium) */) {
         BaseExtraList_RemoveExtra((char*)extraList, 0xB1);  // src: GUESS (low)
     }
 
-    unsigned int fileIdx = sub_1403afeb0(this->data.objectReference);  // src: GUESS (medium)
+    unsigned int fileIdx = TESActorBase_GetSex(this->data.objectReference);  // src: GUESS (medium)
 
     ExtraRaceDataObj* raceData = new ExtraRaceDataObj();  // src: GUESS (high)
 

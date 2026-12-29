@@ -41,7 +41,7 @@ struct Buf {
 };
 }
 
-extern "C" bool sub_140af50e0(hkbStateMachine* a1, unsigned int idx, int a3, unsigned int* out);
+extern "C" bool hkbStateMachine_isThereNextClosestStateId(hkbStateMachine* a1, unsigned int idx, int a3, unsigned int* out);  // 140af50e0
 extern "C" void hkbStateMachine_setState(hkbStateMachine* a1, unsigned int idx, void* a2, int z, bool f1, bool f2);  // 140af4600
 extern "C" void hkbStateMachine_findBestTransitions(hkbStateMachine* a1, void* rdx, int a3, int r9, int z5, bool f6, bool f7, void* p8, void* p9, void* p10);  // 140af5a90
 extern "C" void hkbStateMachine_requestTransitions(hkbStateMachine* a1, Struct_140c40020* a2, void* buf, int a3, bool f5, bool f6);  // 140af6700
@@ -51,10 +51,10 @@ extern "C" void sub_140af7a90(hkbStateMachine* self, Struct_140c40020* context, 
     unsigned int stateId;
     if (eventId != -1 && (self->transitionToNextHigherStateEventID == eventId || self->transitionToNextLowerStateEventID == eventId)) {
         if (self->states.size > 1) {
-            if (sub_140af50e0(self, self->currentStateID, eventId, &stateId))
+            if (hkbStateMachine_isThereNextClosestStateId(self, self->currentStateID, eventId, &stateId))
                 hkbStateMachine_setState(self, stateId, context, 0, true, false);
         }
-    } else if (self->sub_140af51f0((char*)((Struct_140af7a90_unk00*)context->unk00)->unk58)) {
+    } else if (self->canTransition((char*)((Struct_140af7a90_unk00*)context->unk00)->unk58)) {
         Struct_140af7a90_v6* unk08 = (Struct_140af7a90_v6*)context->unk08;
         Struct_140af7a90_v7* unk00 = (Struct_140af7a90_v7*)context->unk00;
         int currentStateID = self->currentStateID;

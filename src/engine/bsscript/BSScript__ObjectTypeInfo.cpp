@@ -188,7 +188,7 @@ struct Node {
     uint32_t flags;
 };
 }
-extern "C" bool sub_141492e00(BSScript__ObjectTypeInfo* node /* src: GUESS (medium) */, char** out /* src: GUESS (low) */, unsigned int index /* src: GUESS (medium) */);
+extern "C" bool BSScript_ObjectTypeInfo_GetNameForVariable(BSScript__ObjectTypeInfo* node /* src: GUESS (medium) */, char** out /* src: GUESS (low) */, unsigned int index /* src: GUESS (medium) */);  // 141492e00
 namespace {
 struct TagScope_141492e00 {
     unsigned* ptr;
@@ -343,10 +343,10 @@ struct Elem {
     int v;
 };
 }
-extern "C" int sub_141495940(BSScript__ObjectTypeInfo* ctx, Elem* entries, unsigned count);
+extern "C" int BSScript_ObjectTypeInfo_QuickSortEntries(BSScript__ObjectTypeInfo* ctx, Elem* entries, unsigned count);  // 141495940
 extern "C" void BSScript_SwapEntries(const void* a1, const void* a2);  // 141495340
 extern "C" void* sub_141496290(void* d, const void* s);
-extern "C" int sub_141495ad0(BSScript__ObjectTypeInfo* a1, const char** a2, unsigned int a3);
+extern "C" int BSScript_ObjectTypeInfo_QuickSortRecordsByName(BSScript__ObjectTypeInfo* a1, const char** a2, unsigned int a3);  // 141495ad0
 namespace {
 // Struct_141495e20_release_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141495e20_release_p {
@@ -379,7 +379,7 @@ __forceinline void release(Struct_141495e20_release_p* p) {
     if (p) refs::Release((refs::CountedObject*)p);
 }
 }
-extern "C" int sub_141495e20(BSScript__ObjectTypeInfo* ctx, void** entries, unsigned int count);
+extern "C" int BSScript_ObjectTypeInfo_ScriptClassLinker_QuickSortByName(BSScript__ObjectTypeInfo* ctx, void** entries, unsigned int count);  // 141495e20
 namespace {
 // Struct_141496600_unk30_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141496600_unk30_el {
@@ -779,7 +779,7 @@ bool BSScript__ObjectTypeInfo::GetNameForVariable(char** out /* src: GUESS (low)
 
     bool found = false;  // src: GUESS (high)
     if (index < baseCount) {
-        found = sub_141492e00(parentNode, out, index);  // src: GUESS (low)
+        found = BSScript_ObjectTypeInfo_GetNameForVariable(parentNode, out, index);  // src: GUESS (low)
     } else {
         uint32_t flags = node->linkedValid;  // src: GUESS (medium)
         unsigned int localCount = (flags >> 8) & 0x3FF;  // src: GUESS (medium)
@@ -1202,7 +1202,7 @@ int BSScript__ObjectTypeInfo::QuickSortEntries(void* entries__p, unsigned count 
         result = BSScript_Internal_SortEntry_Swap(entries, hi);
         unsigned leftCount = hi - entries;  // src: GUESS (medium)
         if (leftCount >= 2)
-            result = sub_141495940(this, entries, leftCount);
+            result = BSScript_ObjectTypeInfo_QuickSortEntries(this, entries, leftCount);
         unsigned rightCount = n - leftCount;  // src: GUESS (medium)
         if (rightCount <= 2)
             break;
@@ -1254,7 +1254,7 @@ int BSScript__ObjectTypeInfo::BSScript_ObjectTypeInfo_QuickSortRecordsByName(con
         BSScript_SwapEntries(records, hi);
         long long leftCount = ((char*)hi - (char*)records) / 0x48;  // src: GUESS (medium)
         if ((unsigned int)leftCount >= 2)
-            result = sub_141495ad0(this, records, leftCount);
+            result = BSScript_ObjectTypeInfo_QuickSortRecordsByName(this, records, leftCount);
         unsigned int rightCount = n - (unsigned int)leftCount;  // src: GUESS (medium)
         if (rightCount <= 2) break;
         n = rightCount - 1;
@@ -1318,7 +1318,7 @@ int BSScript__ObjectTypeInfo::BSScript_ObjectTypeInfo_ScriptClassLinker_QuickSor
     LABEL_8:
         result = SwapRefCountedPointers(entries, hi);
         unsigned int leftCount = hi - entries;  // src: GUESS (medium)
-        if (leftCount >= 2) result = sub_141495e20(this, entries, leftCount);
+        if (leftCount >= 2) result = BSScript_ObjectTypeInfo_ScriptClassLinker_QuickSortByName(this, entries, leftCount);
         unsigned int rightCount = range - leftCount;  // src: GUESS (medium)
         if (rightCount <= 2) break;
         range = rightCount - 1;

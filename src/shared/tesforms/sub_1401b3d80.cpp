@@ -85,7 +85,7 @@ static_assert(sizeof(Struct_1401b3d80_collector) == 0x20, "Struct_1401b3d80_coll
 }
 using namespace h11;
 
-extern "C" unsigned long long sub_141053330(Q root, Q out);
+extern "C" unsigned long long CollectHavokRefObjectsRecursive_53330(Q root, Q out);  // 141053330
 extern "C" char TESForm_TestFormFlags_e4950(Q ref);  // 1402e4950
 extern "C" unsigned long long hkArrayUtil_reserveMore(Q allocObj, Q arr, Q elemSize);  // 140aa3780
 extern "C" char IAnimationGraphManagerHolder_HasAnimationGraphManager(Q p);  // 140552eb0
@@ -124,7 +124,7 @@ extern "C" undefined8 sub_1401b3d80(Struct_1401b3d80_collector* collector /* src
         ulonglong off = 0;
         if (root != 0) {
             ScrapArr8 found;  // src: GUESS (medium)
-            sub_141053330(root_of(ref), &found);
+            CollectHavokRefObjectsRecursive_53330(root_of(ref), &found);
             int i = 0;  // src: GUESS (high)
             if (0 < found.size) {
                 do {

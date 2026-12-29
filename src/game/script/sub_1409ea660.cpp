@@ -44,7 +44,7 @@ struct Stream {
 };
 
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
-extern "C" bool sub_1409cf9b0(BSStorage* a1, unsigned int a2);
+extern "C" bool GameScript_WriteFormIDToSave(BSStorage* a1, unsigned int a2);  // 1409cf9b0
 
 namespace {
 struct Elem {
@@ -97,12 +97,12 @@ extern "C" bool sub_1409ea660(ArrayObj* array /* src: GUESS (medium) */, WriterC
             if (!ok)
                 goto fail;
 
-            if (!sub_1409cf9b0((BSStorage*)ctx->stream, (*cur)->field10))
+            if (!GameScript_WriteFormIDToSave((BSStorage*)ctx->stream, (*cur)->field10))
                 goto fail;
 
             Stream* s1 = ctx->stream;
             ctx->ok = true;
-            if (!sub_1409cf9b0((BSStorage*)s1, (*cur)->field14))
+            if (!GameScript_WriteFormIDToSave((BSStorage*)s1, (*cur)->field14))
                 goto fail;
 
             Stream* s2 = ctx->stream;

@@ -19,7 +19,7 @@ struct AllocFunctorH {
 // sub_14017e150  name: BSTArray_AddUniqueLocked  // src: GUESS (confidence: medium) (takes a global recursive spinlock, appends the item only if absent, then releases; caller is AddLarg)
 // sub_14017e150 -- acquire the global recursive spinlock (owner tid DAT_14219e580 / count
 // DAT_14219e584, Sleep backoff), add param_2 to the array at param_1 if absent, then release.
-unsigned long ExtraLargeRefOwnerCells::sub_14017e150(TESObjectCELL* item /* src: GUESS (medium) */) {
+unsigned long ExtraLargeRefOwnerCells::BSTArray_AddUniqueLocked(TESObjectCELL* item /* src: GUESS (medium) */) {
     SKD_FN(14017e150);
     try {
         DWORD tid = GetCurrentThreadId();  // src: GUESS (high)

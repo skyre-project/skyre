@@ -228,7 +228,7 @@ void bhkWorld::Add(hkpWorldObject* entity /* src: GUESS (medium) */) {
                             }
                         }
                     }
-                    world->sub_140b54b70((long long*)entity, islandFlag);
+                    world->addEntity((long long*)entity, islandFlag);
                 }
             }
         }

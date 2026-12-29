@@ -32,7 +32,7 @@ extern "C" hkaDefaultAnimationControl* sub_140ae90a0(hkbClipGenerator* a1, float
             p->localTime = d;
     }
 
-    float a = self->sub_140aea5c0();
+    float a = self->computeSpeed();
     float m6 = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(a), *(const __m128*)kMask_AllA));
     float t = m6 * f;
     float g = hkbClipGenerator_computeStartTime(self);

@@ -14,10 +14,10 @@ struct Struct_1408bcaf0_newObj {
 static_assert(sizeof(Struct_1408bcaf0_newObj) == 0x10, "Struct_1408bcaf0_newObj layout");
 }
 
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 extern "C" long long sub_1408bcaf0(volatile long** slot /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
-    long long newObj = (long long)sub_140855090(stream);  // src: GUESS (medium)
+    long long newObj = (long long)ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile long* oldObj = *slot;  // src: GUESS (medium)
     if (oldObj != (volatile long*)newObj) {
         // AddRef the new object before swapping it into the slot

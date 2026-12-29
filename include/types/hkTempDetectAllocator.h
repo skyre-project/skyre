@@ -59,8 +59,8 @@ struct hkTempDetectAllocator : public hkMemoryAllocator {
     void* outputFuncArg;                      // 98
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* sub_140c76fc0();                   // sub_140c76fc0
-    SKD_METHOD long long sub_140c77890(long long self /* src: GUESS (low) */, int size); // sub_140c77890
+    SKD_METHOD void* ctor();                   // sub_140c76fc0
+    SKD_METHOD long long internalFree(long long self /* src: GUESS (low) */, int size); // sub_140c77890
 };
 
 static_assert(sizeof(hkTempDetectAllocator) == 0xA0, "hkTempDetectAllocator layout");

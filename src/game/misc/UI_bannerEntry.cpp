@@ -25,7 +25,7 @@ struct Struct_1416264e0_item {
 static_assert(sizeof(Struct_1416264e0_item) == 0x68, "Struct_1416264e0_item layout");
 }
 extern "C" long long GFxDrawTextManager_EndDisplay(GFxDrawTextManager* a1);  // 141181bb0
-extern "C" float sub_1415f50e0(UI_Text* a1);
+extern "C" float UIText_MeasureSelectedString_f50e0(UI_Text* a1);  // 1415f50e0
 extern "C" char vtbl_141b5b998[];
 extern "C" char DAT_1420cce50[];
 extern "C" int DAT_14369acb0;
@@ -59,7 +59,7 @@ __forceinline void FlushRenderState() {
 }
 extern "C" char DAT_141b5bcc8[];
 extern "C" char DAT_141b5bb88[];
-extern "C" void operator_delete_sized(void*, unsigned long long);
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 struct MemoryManager;
 struct UI_element;
@@ -77,11 +77,11 @@ struct Str {
 };
 struct Text;
 }
-extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" Text* UI_Text_ctor_f4e80(Text* self, void* parent, Str src, void*, const float* rect);
-extern "C" UI_image* UI_image_ctor(UI_image* self, UI_element* parent /* src: GUESS (low) */);
-extern "C" UI_listEntry* UI_listEntry_ctor(void* self, UI_element* arg2 /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */);
+extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" Text* UI_Text_ctor_f4e80(Text* self, void* parent, Str src, void*, const float* rect);  // 1415f4e80
+extern "C" UI_image* UI_image_ctor(UI_image* self, UI_element* parent /* src: GUESS (low) */);  // 1415f5e30
+extern "C" UI_listEntry* UI_listEntry_ctor(void* self, UI_element* arg2 /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */);  // 141624e90
 extern "C" void dtor_141624f50(void* self);
 extern "C" void* vtbl_141b5bcc8[];
 extern "C" float DAT_141b5beb4;
@@ -273,7 +273,7 @@ void UI_bannerEntry::Render() {
     CallVFunc10(this->unkB8);
     CallVFunc10(this->unkC8);
     CallVFunc10(this->unkD0);
-    sub_1415f50e0(this->unk148);
+    UIText_MeasureSelectedString_f50e0(this->unk148);
     CallVFunc10(this->unk100);
     CallVFunc10(this->unkF0);
     CallVFunc10(this->unk170);

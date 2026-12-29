@@ -456,7 +456,7 @@ void NiNode::CompactChildren() noexcept {
 // children (count: 16-bit at +0x122, array at +0x118); a child named "Scb" is activated through
 // the node's vslot 0x3a (with the child index) and true is returned; a child whose name starts
 // with "FadeNode " is descended into (its vslot 3 result becomes the new node). False otherwise.
-bool NiNode::sub_1402237f0() {
+bool NiNode::RemoveScabbard() {
     SKD_FN(1402237f0);
     NiNode* node /* src: GUESS (high) */ = this;
     while (node) {

@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_140b04bb0_a3) == 0x90, "Struct_140b04bb0_a3 layout")
 extern "C" char* hkbBehaviorGraph_getNodeClone_ce660(char* a, char* b);  // 140ace660
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(char* a, char* b, int c);  // 140aa6960
 extern "C" __int64 hkbBehaviorGraph_setActiveGeneratorLocalTime(hkbBehaviorGraph* a, char* b, float c);  // 140acdfe0
-extern "C" __int64 sub_140b01e50(hkbBlenderGenerator* a, __int64* b, char* c);
+extern "C" __int64 hkbBlenderGenerator_updateSync(hkbBlenderGenerator* a, __int64* b, char* c);  // 140b01e50
 
 extern "C" __int64 sub_140b04bb0(hkbPoseMatchingGenerator* self, hkbContext* context /* src: LE_MAP */, Struct_140b04bb0_a3* object /* src: GUESS (low) */) {
     __int64 result;
@@ -64,7 +64,7 @@ extern "C" __int64 sub_140b04bb0(hkbPoseMatchingGenerator* self, hkbContext* con
     Struct_140b04bb0_a3* childContext;
 
     if ((char)self->mode == 1)
-        return sub_140b01e50(self, (__int64*)context, (char*)object);
+        return hkbBlenderGenerator_updateSync(self, (__int64*)context, (char*)object);
     if (object->unk89)
         object = &((Struct_140b04bb0_a3*)(*(char**)((hkbBehaviorGraph*)(*(char**)((long long)context->character + 0x58)))->activeNodes))[object->unk68];
     object->unk48 = 0x3F800000;

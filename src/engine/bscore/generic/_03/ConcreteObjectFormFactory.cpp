@@ -62,7 +62,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::DeletingDtor_TESObjectANIO
 
 // sub_1402b6720  name: ConcreteFormFactory<TESLandTexture,20>::~ConcreteFormFactory  // src: EXE (stores the vtables ConcreteFormFactory<TESLandTexture,20> -> IFormFactory into its object in this order (RTTI))
 // Scalar deleting dtor: ConcreteFormFactory<TESLandTexture,20> -> IFormFactory, optional sized free.
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::sub_1402b6720(unsigned char flags) {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::dtor(unsigned char flags) {
     SKD_FN(1402b6720);
     *(void**)this = ConcreteFormFactory_TESLandTexture_20_vftable;
     ConcreteFactoryUnregister<0x14>();
@@ -191,7 +191,7 @@ ConcreteObjectFormFactory* ConcreteObjectFormFactory::Destruct_1403914c0(char fl
 }
 
 // sub_140391ef0  name: ConcreteFormFactory<BGSKeyword,4>::~ConcreteFormFactory  // src: EXE (stores the vtables ConcreteFormFactory<BGSKeyword,4> -> IFormFactory into its object in this order (RTTI))
-ConcreteObjectFormFactory* ConcreteObjectFormFactory::sub_140391ef0(char flags /* src: GUESS (medium) */) {
+ConcreteObjectFormFactory* ConcreteObjectFormFactory::dtor_91ef0(char flags /* src: GUESS (medium) */) {
     SKD_FN(140391ef0);
     *(void**)this = ConcreteFormFactory_BGSKeyword_4_vftable;
     ConcreteFactoryUnregister<4>();

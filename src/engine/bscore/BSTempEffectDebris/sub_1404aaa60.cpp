@@ -62,7 +62,7 @@ extern "C" void sub_14020ade0(void*);
 extern "C" NiNode* TESObjectCELL_Get3D(TESObjectCELL*);  // 1402be360
 extern "C" void BSTempEffectDebris_InitHavok(BSTempEffectDebris*, Actor*);  // 1404aa630
 extern "C" void NiAVObject_Update(NiAVObject*, NiUpdateData*);  // 140ee0930
-extern "C" long long sub_140404e40(NiObject*, void*, bool);
+extern "C" long long TESHavokUtilities_AddVelocity(NiObject*, void*, bool);  // 140404e40
 extern "C" void sub_140404f90(void*, void*, unsigned char);
 extern "C" void ProcessLists_AddTempEffect(ProcessLists*, BSTempEffect*);  // 140784ad0
 extern "C" TES* DAT_1432303b8;
@@ -154,7 +154,7 @@ extern "C" void sub_1404aaa60(BSTempEffectDebris* self, Actor* a2 /* src: GUESS 
             flagPair[0] = fCellAppTime;
             flagPair[1] = 1;
             NiAVObject_Update((NiAVObject*)*debrisSlot, (NiUpdateData*)flagPair);
-            sub_140404e40((NiObject*)*debrisSlot, a5, true);
+            TESHavokUtilities_AddVelocity((NiObject*)*debrisSlot, a5, true);
             sub_140404f90(*debrisSlot, a6, true);
             ProcessLists_AddTempEffect(ProcessLists_pInstance, self);
             if ((*(char*)&self->useDebrisCounter)) {

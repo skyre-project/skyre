@@ -49,7 +49,7 @@ extern "C" int sub_140abac00(hkBsdSocket* a1, const char* a2, unsigned short a3)
             return 1;
         hkString_memCpy(&name.sa_data[2], *h->h_addr_list, (char*)(size_t)(unsigned)(int)h->h_length);
     }
-    if (a1->socket != 0xFFFFFFFFFFFFFFFFull || !a1->sub_140abb1f0()) {
+    if (a1->socket != 0xFFFFFFFFFFFFFFFFull || !a1->createSocket()) {
         if (connect(a1->socket, &name, 0x10) >= 0 || WSAGetLastError() == 0x2733)
             return 0;
         a1->close();

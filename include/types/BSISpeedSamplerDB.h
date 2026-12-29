@@ -30,7 +30,7 @@ struct BSISpeedSamplerDB {
     uint64_t speedSampleMapLock;              // 40  std::uint64_t  // src: GUESS (confidence: high) (spin lock taken around lookup and insert in that map)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void** sub_140bdd620();                  // sub_140bdd620
+    SKD_METHOD void** dtor();                  // sub_140bdd620
     SKD_METHOD BSISpeedSamplerDB* DeletingDtor(unsigned int flags);  // sub_140bdde30
 };
 

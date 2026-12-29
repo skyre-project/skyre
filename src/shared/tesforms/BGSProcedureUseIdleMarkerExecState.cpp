@@ -290,7 +290,7 @@ extern "C" bool sub_1406f12b0(void* a);
 extern "C" void AIProcess_SetIdleTimer(char* a, float b);  // 1406f5500
 extern "C" unsigned int sub_1406ff0e0(void* a);
 extern "C" TESForm* sub_1406ff3e0(void* a);
-extern "C" float* sub_140727440(AIProcess* a);
+extern "C" float* AIProcess_GetHeadNode(AIProcess* a);  // 140727440
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
@@ -677,7 +677,7 @@ void BGSProcedureUseIdleMarkerExecState::UpdateAtTarget(char*** actorHandle /* s
         return;
 
     if (sub_1406ff0e0(process /* src: GUESS (low) */) == 2 && (actor->boolBits >> 22) & 1) {
-        float* targetPos = sub_140727440(process);  // src: GUESS (low)
+        float* targetPos = AIProcess_GetHeadNode(process);  // src: GUESS (low)
         if (targetPos) {
             float delta[4];  // src: GUESS (low)
             float dz = furnitureRef->data.location.z - targetPos[0x2A];

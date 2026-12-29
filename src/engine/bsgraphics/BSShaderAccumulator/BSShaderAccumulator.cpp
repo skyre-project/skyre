@@ -400,11 +400,11 @@ struct NiAVObject;
 struct NiNode;
 struct NiUpdateData;
 struct Node;
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
-extern "C" void BSFixedString_Release(void* str);
-extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);
-extern "C" NiNode* NiNode_Ctor(NiNode* self, unsigned short n);
-extern "C" void* NiObjectNET_SetName(void*, void*);
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930
+extern "C" NiNode* NiNode_Ctor(NiNode* self, unsigned short n);  // 140ee1940
+extern "C" void* NiObjectNET_SetName(void*, void*);  // 140eeac80
 // 140eeac80
 namespace {
 struct TmpGuard {
@@ -426,11 +426,11 @@ struct Struct_1415215b0_next {
 };
 static_assert(sizeof(Struct_1415215b0_next) == 0x18, "Struct_1415215b0_next layout");
 }
-extern "C" long long BSBatchRenderer_EndPass(int);
-extern "C" BSSpinLockState* BSGraphics_GetThreadRenderContext(void*);
-extern "C" void* BSShader_MakeRenderPass(BSShader*, BSShaderProperty*, BSTriShape*, int, unsigned char, void*);
+extern "C" long long BSBatchRenderer_EndPass(int);  // 1415608d0
+extern "C" BSSpinLockState* BSGraphics_GetThreadRenderContext(void*);  // 141555990
+extern "C" void* BSShader_MakeRenderPass(BSShader*, BSShaderProperty*, BSTriShape*, int, unsigned char, void*);  // 141555820
 extern "C" long long sub_141560340(BSRenderPass*, unsigned int, unsigned char, unsigned int);
-extern "C" void BSRenderPass_ClearRenderPass(BSRenderPass*);
+extern "C" void BSRenderPass_ClearRenderPass(BSRenderPass*);  // 141555920
 struct NiObject;
 namespace {
 // Struct_14151e430_recursiveLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -440,8 +440,8 @@ struct Struct_14151e430_recursiveLock {
 };
 static_assert(sizeof(Struct_14151e430_recursiveLock) == 0x8, "Struct_14151e430_recursiveLock layout");
 }
-extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);
-extern "C" unsigned int sub_141521890(NiObject* a, void* b);
+extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
+extern "C" unsigned int VisitNodeTreeRecursive_21890(NiObject* a, void* b);  // 141521890
 namespace {
 struct LockArg {
     void* p;
@@ -1110,7 +1110,7 @@ unsigned int BSShaderAccumulator::ExecuteLockedCommand(BSFadeNode* target /* src
     LockArg lockArg;  // src: GUESS (medium) argument block passed to target
     lockArg.p = this;
     lockArg.b = flag;
-    unsigned int status = sub_141521890(target, &lockArg);  // src: GUESS (medium)
+    unsigned int status = VisitNodeTreeRecursive_21890(target, &lockArg);  // src: GUESS (medium)
     Struct_14151e430_recursiveLock* recursiveLock = (Struct_14151e430_recursiveLock*)guard.p;  // src: GUESS (medium) owner thread id at +0, recursion count at +4
     if (recursiveLock) {
         _mm_lfence();

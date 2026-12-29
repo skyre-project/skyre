@@ -220,7 +220,7 @@ struct Struct_1403b8b50_child {
 };
 static_assert(sizeof(Struct_1403b8b50_child) == 0x38, "Struct_1403b8b50_child layout");
 }
-extern "C" void sub_14024aee0();
+extern "C" void NiFormArray_GetFormAt();  // 14024aee0
 
 // sub_1403b6930  name: TESIdleForm::TESIdleForm  // src: GUESS (confidence: high) (sets vtable at offset 0, inits base and member fields, returns this)
 // TESIdleForm-style ctor: sets vtable, inits sub-objects and fields, releases a stack temp, returns this.
@@ -879,7 +879,7 @@ unsigned int TESIdleForm::GetChildByIndex() {
     char* a = (char*)this;
     char* t1 = *(char**)(a + 0x30);
     if ((unsigned long long)(unsigned long long)(t1) != 0) {
-        return ((unsigned int (*)(char*))sub_14024aee0)(t1);
+        return ((unsigned int (*)(char*))NiFormArray_GetFormAt)(t1);
     }
     return 0;
 }

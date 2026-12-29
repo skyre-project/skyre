@@ -67,7 +67,7 @@ extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* addr, unsigned 
 extern "C" void ScrapHeap_RemoveFreeBlock(void* self, long long* block);  // 140ce0040
 typedef unsigned long long u64;
 extern "C" void sub_140ce0230(void*, void*, void*);
-extern "C" void sub_140fdf4e0(ScrapHeap*, uint, longlong, uint*, longlong, uint, uint, float*, uint*, uint*);
+extern "C" void QuickHull2D_df4e0(ScrapHeap*, uint, longlong, uint*, longlong, uint, uint, float*, uint*, uint*);  // 140fdf4e0
 
 // sub_140cdfe20  name: ScrapHeap::Clean  // src: FO4_PDB (ScrapHeap::Clean, exact hash of the masked bytes, unique on both sides)
 // sub_140cdfe20 -- release the tail/committed-page slack of a heap region (VirtualFree MEM_DECOMMIT
@@ -168,7 +168,7 @@ __forceinline float SideOf(const Line& line, const IntPoint& point) {
 // sub_140fdf4e0  name: `anonymous namespace'::QuickHull2D  // src: FO4_PDB (?QuickHull2D@?A0x80a67fc5@@YAXPEAVScrapHeap@@IPEBV?$BSTPoint2@HV?$BSTPointDefaultOps@H@@@@AEAIPEAUQuickHullList@1@IIAEBV?$BSTPoint3@MV?$BSTPointDefaultOps@M@@@@2PEAI@Z, matched within its source file (tools: small pool), confidence: medium: score 12.0, gap 12.0)
 // One quickhull step for the hull edge edgeStart -> edgeEnd and the points outside it: the farthest point becomes a corner
 // between the two, and the points outside the two new edges are handled the same way.
-void ScrapHeap::sub_140fdf4e0(unsigned int param_2, long long points /* src: GUESS (low) */, unsigned int* hullCount /* src: GUESS (medium) */, long long hullLinks /* src: GUESS (medium) */, unsigned int edgeStart /* src: GUESS (low) */, unsigned int edgeEnd /* src: GUESS (low) */, float* line /* src: GUESS (medium) */, unsigned int* pointCount /* src: GUESS (medium) */, unsigned int* pointIdx /* src: GUESS (medium) */) {
+void ScrapHeap::QuickHull2D(unsigned int param_2, long long points /* src: GUESS (low) */, unsigned int* hullCount /* src: GUESS (medium) */, long long hullLinks /* src: GUESS (medium) */, unsigned int edgeStart /* src: GUESS (low) */, unsigned int edgeEnd /* src: GUESS (low) */, float* line /* src: GUESS (medium) */, unsigned int* pointCount /* src: GUESS (medium) */, unsigned int* pointIdx /* src: GUESS (medium) */) {
     SKD_FN(140fdf4e0);
     const IntPoint* allPoints = (const IntPoint*)points;
     HullCorner* corners = (HullCorner*)hullLinks;  // src: GUESS (high)
@@ -212,9 +212,9 @@ void ScrapHeap::sub_140fdf4e0(unsigned int param_2, long long points /* src: GUE
             outsideSecond[secondCount++] = point;
     }
     if (firstCount)
-        ::sub_140fdf4e0(this, param_2, points, hullCount, hullLinks, edgeStart, corner, &firstEdge.a, &firstCount, outsideFirst);
+        ::QuickHull2D(this, param_2, points, hullCount, hullLinks, edgeStart, corner, &firstEdge.a, &firstCount, outsideFirst);
     if (secondCount)
-        ::sub_140fdf4e0(this, param_2, points, hullCount, hullLinks, corner, edgeEnd, &secondEdge.a, &secondCount, outsideSecond);
+        ::QuickHull2D(this, param_2, points, hullCount, hullLinks, corner, edgeEnd, &secondEdge.a, &secondCount, outsideSecond);
     this->Deallocate((unsigned long long)outsideFirst);
     this->Deallocate((unsigned long long)outsideSecond);
 }

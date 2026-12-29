@@ -10,7 +10,7 @@ extern "C" __declspec(dllimport) void LeaveCriticalSection(void*);
 extern "C" void sub_140c776d0(hkTempDetectAllocator* self, long long a2, unsigned int numElem) {
     if (a2) {
         EnterCriticalSection(&self->lock);
-        self->sub_140c77890(a2, numElem);
+        self->internalFree(a2, numElem);
         hkMemoryAllocator* obj = self->child;
         obj->bufFree((void*)a2, numElem);
         LeaveCriticalSection(&self->lock);

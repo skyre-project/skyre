@@ -119,7 +119,7 @@ struct NiPoint3 {
 };
 
 }
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 namespace {
 // Struct_1408a9930_ctx_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408a9930_ctx::unk00; class not known)
 struct Struct_1408a9930_ctx_unk00 {
@@ -137,9 +137,9 @@ static_assert(sizeof(Struct_1408a9930_ctx) == 0x8, "Struct_1408a9930_ctx layout"
 }
 // Opaque_1408a9930_tlsBlock: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408a9930_tlsBlock;
-extern "C" void CombatBehaviorThread_Ascend(void* a);
-extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);
-extern "C" void CombatPath_Update(void* s);
+extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
+extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);  // 1408732d0
+extern "C" void CombatPath_Update(void* s);  // 1408d8da0
 extern "C" unsigned int DAT_14369a278;
 
 // sub_1408a9550  name: CombatBehaviorDiveBomb::Enter  // src: FO4_PDB (?Enter@CombatBehaviorDiveBomb@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 18.5, gap 14.6)
@@ -263,7 +263,7 @@ void CombatBehaviorDiveBomb::Enter() {
 __int64 CombatBehaviorDiveBomb::LoadGame(BGSLoadGameBuffer* source /* src: GUESS (low) */) {
     SKD_FN(1408a99e0);
     volatile long** slot /* src: GUESS (medium) */ = (volatile long**)this;
-    __int64 newObject = (__int64)sub_140855090(source);  // src: GUESS (medium)
+    __int64 newObject = (__int64)ReadTaggedObject_55090(source);  // src: GUESS (medium)
     volatile long* oldObject = *slot;  // src: GUESS (medium)
     if (oldObject != (volatile long*)newObject) {
         if (newObject)

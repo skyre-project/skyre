@@ -57,7 +57,7 @@ struct Xform {
 };
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" unsigned int sub_140f9fdc0(void*, void*, void*);
+extern "C" unsigned int NiPSysEmitter_CopyMembers(void*, void*, void*);  // 140f9fdc0
 
 // sub_140fc0310  name: NiPSysVolumeEmitter::LoadBinary  // src: FO4_PDB (NiPSysVolumeEmitter::LoadBinary, vttail_end sim 1.00)
 // sub_140fc0310: calls sub_140f9fe30((NiPSysEmitter*)a1, a2) then tail-calls sub_140ee50f0(a2)
@@ -233,5 +233,5 @@ void NiPSysVolumeEmitter::SetEmitterObj_140f9fa60(unsigned long long b) {
 unsigned int NiPSysVolumeEmitter::CopyMembers_140fc0300(void* b, void* c) {
     SKD_FN(140fc0300);
     void* a = (void*)this;
-    return sub_140f9fdc0(a, b, c);
+    return NiPSysEmitter_CopyMembers(a, b, c);
 }

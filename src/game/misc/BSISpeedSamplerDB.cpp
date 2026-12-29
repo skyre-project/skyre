@@ -80,7 +80,7 @@ extern "C" char DAT_141a080b0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_140bdd620  name: BSSpeedSamplerDBManager::~BSSpeedSamplerDBManager  // src: EXE (stores the vtables BSSpeedSamplerDBManager -> BSISpeedSamplerDB into its object in this order (RTTI))
-void** BSISpeedSamplerDB::sub_140bdd620() {
+void** BSISpeedSamplerDB::dtor() {
     SKD_FN(140bdd620);
     // Primary vtable set first, then the +0x18 member (BSTHashMap) is cleared.
     ((void**)this)[0] = BSSpeedSamplerDBManager_vftable;

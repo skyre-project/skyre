@@ -859,7 +859,7 @@ struct Struct_140786c50_child {
 static_assert(sizeof(Struct_140786c50_child) == 0x10, "Struct_140786c50_child layout");
 }
 extern "C" void BGSDecalManager_SaveAllDecals(void* mgr, BGSSaveGameBuffer* buf);  // 140200010
-extern "C" void sub_14078bf40(BGSSaveGameBuffer* buf, char* arr, __int64 a3, __int64 a4);
+extern "C" void ConditionedSaveGameArray_8bf40(BGSSaveGameBuffer* buf, char* arr, __int64 a3, __int64 a4);  // 14078bf40
 extern "C" void* DAT_1421a3df8;
 extern "C" unsigned int DAT_1420b2ea0;
 namespace {
@@ -2166,13 +2166,13 @@ void ProcessLists::SaveTempEffects(BGSSaveGameBuffer* buf /* src: GUESS (high) *
     buf->SaveDataEndian(&saveVersion, 4u);
 
     SpinLockGuard guard(reinterpret_cast<SpinLock*>((char*)&this->globalEffectsLock));  // src: GUESS (medium) (RAII lock over the array at +0xE8)
-    sub_14078bf40(buf, (char*)&this->globalTempEffects, 0, 0);
+    ConditionedSaveGameArray_8bf40(buf, (char*)&this->globalTempEffects, 0, 0);
 
     guard.Assign(reinterpret_cast<SpinLock*>((char*)&this->magicEffectsLock));
-    sub_14078bf40(buf, (char*)&this->magicEffects, 0, 0);
+    ConditionedSaveGameArray_8bf40(buf, (char*)&this->magicEffects, 0, 0);
 
     guard.Assign(reinterpret_cast<SpinLock*>((char*)&this->interfaceEffectsLock));
-    sub_14078bf40(buf, (char*)&this->interfaceEffects, 0, 0);
+    ConditionedSaveGameArray_8bf40(buf, (char*)&this->interfaceEffects, 0, 0);
 }
 
 // sub_140787750  name: ProcessLists::RevertTempEffects  // src: FO4_PDB (?RevertTempEffects@ProcessLists@@QEAAXPEAVBGSLoadGameBuffer@@@Z, matched within its source file (tools: small pool), confidence: medium: score 15.3, gap 9.2)

@@ -1193,7 +1193,7 @@ unsigned char Pathing::FindSafeStraightLinePathPoint(TESObjectREFR* startRef /* 
 
 // sub_1404d9a50  name: Pathing::BuildTeleportDoorPath  // src: FO4_PDB (?BuildTeleportDoorPath@Pathing@@QEAA_NAEBVBSPathingLocation@@0PEAVTeleportPath@@W4TELEPORT_DOOR_PATH_RESTRICTION@BSPathing@@MPEAVBSPathingLockData@@W4DOOR_LOCK_DISPOSITION@5@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.0, 3.5 above the next one)
 // sub_1404d9a50: computes pathing cost between start and goal points
-float Pathing::sub_1404d9a50(float* start /* src: GUESS (medium) */, float* goal /* src: GUESS (medium) */, float cost /* src: GUESS (medium) */, long long cb /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
+float Pathing::BuildTeleportDoorPath(float* start /* src: GUESS (medium) */, float* goal /* src: GUESS (medium) */, float cost /* src: GUESS (medium) */, long long cb /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */) {
     SKD_FN(1404d9a50);
     PathResult res;  // src: GUESS (medium)
     bool ok;  // src: GUESS (medium)

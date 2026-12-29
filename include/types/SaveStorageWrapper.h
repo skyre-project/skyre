@@ -46,7 +46,7 @@ struct SaveStorageWrapper : public BSStorage {
     SKD_METHOD SaveStorageWrapper* Construct(char* src /* src: GUESS (medium) */);           // sub_14063a310
     SKD_METHOD void Destruct();                         // sub_14063a450
     SKD_METHOD void* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_14063a700
-    SKD_METHOD bool sub_1409cf9b0(unsigned v /* src: GUESS (medium) */); // sub_1409cf9b0
+    SKD_METHOD bool WriteFormIDToSave(unsigned v /* src: GUESS (medium) */); // sub_1409cf9b0
     SKD_METHOD unsigned int GetPosition_14063a4d0();    // sub_14063a4d0
 };
 

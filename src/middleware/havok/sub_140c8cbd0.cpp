@@ -49,7 +49,7 @@ extern "C" char DAT_141a1ae20[];
 
 extern "C" void* hkpGskfAgent_ctor(void* self, void*, void*, void*);  // 140cc3720
 extern "C" void* hkpConvexListAgent_ctor(void* a1, long long* a2, long long* a3, long long* a4, void* a5);  // 140c8c8f0
-extern "C" void* sub_140c8e460(void* a1, void* a2, void* a3, void* a4, void* a5);
+extern "C" void* hkpShapeCollectionAgent_ctor(void* a1, void* a2, void* a3, void* a4, void* a5);  // 140c8e460
 
 extern "C" void* sub_140c8cbd0(void* bodyA, void* bodyB, Struct_140c8cbd0_a3* input, void* mgr) {
     if (mgr) {
@@ -70,7 +70,7 @@ extern "C" void* sub_140c8cbd0(void* bodyA, void* bodyB, Struct_140c8cbd0_a3* in
             char* mm = tls->unk58;
             Struct_140c8cbd0_v14* memory = (Struct_140c8cbd0_v14*)((hkMemoryAllocator*)mm)->blockAlloc(0x68);
             memory->unk08 = 0x68;
-            return sub_140c8e460(memory, bodyA, bodyB, input, mgr);
+            return hkpShapeCollectionAgent_ctor(memory, bodyA, bodyB, input, mgr);
         }
         if (typeMinusOne != 1)
             return 0;
@@ -86,6 +86,6 @@ extern "C" void* sub_140c8cbd0(void* bodyA, void* bodyB, Struct_140c8cbd0_a3* in
         char* mm = tls->unk58;
         Struct_140c8cbd0_v14* memory = (Struct_140c8cbd0_v14*)((hkMemoryAllocator*)mm)->blockAlloc(0x68);
         memory->unk08 = 0x68;
-        return sub_140c8e460(memory, bodyA, bodyB, input, 0);
+        return hkpShapeCollectionAgent_ctor(memory, bodyA, bodyB, input, 0);
     }
 }

@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_14051a3f0_srcSlot) == 0x8, "Struct_14051a3f0_srcSlot
 }
 
 extern "C" void BSResource_ReleaseEntryRef_14e00(QueuedTerrainDowngradeLink* p);  // 140514e00
-extern "C" void sub_140514ca0(void* base, void* val, unsigned int param3);
+extern "C" void BSResource_EntryQueue_Push_14ca0(void* base, void* val, unsigned int param3);  // 140514ca0
 extern "C" char* DAT_1431fd0e8;
 
 extern "C" void sub_14051a3f0(char** dst /* src: GUESS (medium) destination smart-pointer slot */, Struct_14051a3f0_srcSlot* srcSlot /* src: GUESS (high) */) {
@@ -59,5 +59,5 @@ extern "C" void sub_14051a3f0(char** dst /* src: GUESS (medium) destination smar
         }
         cur = _InterlockedCompareExchange((volatile long*)&p->unk0C, 0x40000000, 0x30000001);
     } while (cur != 0x30000001);
-    sub_140514ca0(&mgr->unk1F8, p, mgr->unk228 + 1);
+    BSResource_EntryQueue_Push_14ca0(&mgr->unk1F8, p, mgr->unk228 + 1);
 }

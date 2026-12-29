@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_14051c5b0_entry) == 0x48, "Struct_14051c5b0_entry la
 }
 extern "C" void BSResource_ReleaseEntry_09980(long long);  // 140509980
 extern "C" void BGSDistantObjectBlock_Attach(void*);  // 140505710
-extern "C" void sub_140509820(char* base, char* val, unsigned int param3);
+extern "C" void BSResource_EntryQueue_Push(char* base, char* val, unsigned int param3);  // 140509820
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1431eeb80[];
 extern "C" char DAT_1418e3018[];
@@ -118,7 +118,7 @@ BGSQueuedObjectInitialLoad* BGSQueuedObjectInitialLoad::DeletingDtor(unsigned in
                 if (current == expected) {
                     char* queue = (char*)&manager->unk1F8;
                     unsigned int order = *(unsigned int*)(queue + 0x30);
-                    sub_140509820(queue, (char*)refHolder, order + 1);
+                    BSResource_EntryQueue_Push(queue, (char*)refHolder, order + 1);
                     break;
                 }
                 done = false;

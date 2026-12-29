@@ -89,7 +89,7 @@ extern "C" unsigned long long StyledText_GetTextLength(void* text /* src: GUESS 
 extern "C" char* Scaleform_Render_Text_StyledText_AppendNewParagraph(GFxStyledText* self /* src: GUESS (low) */, void* reserved /* src: GUESS (low) */);  // 140e3c150
 extern "C" void StyledText_InsertStyledRange(char* dst /* src: GUESS (low) */, long long allocator /* src: GUESS (low) */, long long* text /* src: GUESS (low) */, long long skipFront /* src: GUESS (low) */, long long skipBack /* src: GUESS (low) */, unsigned long long length /* src: GUESS (low) */);  // 140e3d7a0
 extern "C" void GFxTextParagraph_SetFormat_45450(char* self /* src: GUESS (low) */, void* allocator /* src: GUESS (low) */, void* format /* src: GUESS (low) */);  // 140e45450
-extern "C" char* sub_140e42840(GFxStyledText* self /* src: GUESS (low) */, void** iter /* src: GUESS (low) */, void* format /* src: GUESS (low) */);
+extern "C" char* GFxStyledText_InsertNewParagraph_42840(GFxStyledText* self /* src: GUESS (low) */, void** iter /* src: GUESS (low) */, void* format /* src: GUESS (low) */);  // 140e42840
 extern "C" long long sub_140e426f0(GFxStyledText* self /* src: GUESS (low) */, long long* iter /* src: GUESS (low) */, char* para /* src: GUESS (low) */);
 extern "C" void GFxTextParagraph_Remove(char* para /* src: GUESS (low) */, unsigned long long from /* src: GUESS (low) */, unsigned long long to /* src: GUESS (low) */);  // 140e444c0
 extern "C" void GFxTextParagraph_AppendTermNull(unsigned long long* self /* src: GUESS (low) */, void* allocator /* src: GUESS (low) */, long long format /* src: GUESS (low) */);  // 140e3ca90
@@ -173,7 +173,7 @@ extern "C" unsigned long long sub_140e43140(GFxStyledText* self /* src: GUESS (h
         void* iter2[2] = {iter[0], iter[1]};  // rsp+0x40
         if (cur < arr->unk08)
             iter2[1] = (void*)(cur + 1);
-        Struct_140e43140_tail* tail = (Struct_140e43140_tail*)sub_140e42840(self, iter2, dst->unk18);  // src: GUESS (medium)
+        Struct_140e43140_tail* tail = (Struct_140e43140_tail*)GFxStyledText_InsertNewParagraph_42840(self, iter2, dst->unk18);  // src: GUESS (medium)
         StyledText_InsertStyledRange((char*)tail, (long long)self->pTextAllocator, (long long*)dst, offset, 0,
                                      dst->unk08 - offset);
         unsigned long long tailLen = dst->unk08 - offset;  // src: GUESS (medium)

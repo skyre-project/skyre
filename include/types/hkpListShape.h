@@ -55,7 +55,7 @@ struct hkpListShape : public hkpShapeCollection {
     uint32_t enabledChildren[8];              // 70
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long sub_140b401e0(void* a2__p, void* a3); // sub_140b401e0
+    SKD_METHOD long long recalcAabbExtents(void* a2__p, void* a3); // sub_140b401e0
 };
 
 static_assert(sizeof(hkpListShape) == 0x90, "hkpListShape layout");

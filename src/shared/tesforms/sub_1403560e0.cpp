@@ -64,7 +64,7 @@ extern "C" void TESObjectREFR_VoiceSoundFunction(TESObjectREFR* self, int* out, 
 extern "C" unsigned* TESObjectREFR_CreateReference(unsigned* out, unsigned char type, unsigned char flag);  // 1402e3780
 extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR* self, const float* pos);  // 1402f0ef0
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
-extern "C" long long sub_1403f2930(long long key);
+extern "C" long long BSTHashMap_Find_f2930(long long key);  // 1403f2930
 extern "C" void sub_1405ec640(char* self);
 extern "C" void sub_1405ec750(char* self);
 extern "C" void DialogueItem_RunResult(char* self, unsigned a, bool b);  // 1405ec7b0
@@ -204,7 +204,7 @@ extern "C" bool sub_1403560e0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             if (!slot) {
                 Struct_1403560e0_subObj* subObj = (Struct_1403560e0_subObj*)(*(long long*)&entry->info);
                 if (subObj && ((subObj->unk3C >> 13) & 1)) {
-                    slot = (TESForm*)sub_1403f2930((long long)subObj);
+                    slot = (TESForm*)BSTHashMap_Find_f2930((long long)subObj);
                 }
             }
         }
@@ -259,7 +259,7 @@ extern "C" bool sub_1403560e0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             target->SetSayToTopicInfo(entry);
             Struct_1403560e0_subObj* subObj = (Struct_1403560e0_subObj*)(*(long long*)&entry->info);
             if (subObj && ((subObj->unk3C >> 13) & 1)) {
-                res = sub_1403f2930((long long)subObj);
+                res = BSTHashMap_Find_f2930((long long)subObj);
             }
         }
         OutParam out;

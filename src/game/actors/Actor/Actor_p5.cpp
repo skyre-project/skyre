@@ -235,7 +235,7 @@ extern "C" char* TESObjectCELL_GetbhkWorld(char* cell);  // 1402be9b0
 extern "C" float Actor_GetEyeLevel(Actor* self);  // 140687450
 struct NiAVObject;
 extern "C" bhkCharacterController* AIProcess_GetCharController(AIProcess* self);  // 140722110
-extern "C" NiAVObject* sub_140727440(AIProcess* self);
+extern "C" NiAVObject* AIProcess_GetHeadNode(AIProcess* self);  // 140727440
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* ptr, int size);  // 140aa3430
 extern "C" float DAT_1417ed6a0;
 extern "C" float DAT_1417fde5c;
@@ -712,7 +712,7 @@ unsigned int Actor::CalculateLOS(Actor* target /* src: GUESS (high) */, float ma
 
         AIProcess* proc2 = this->currentProcess;
         NiAVObject* eyePos;  // src: GUESS (medium)
-        if (proc2 && (eyePos = sub_140727440(proc2)) != nullptr) {
+        if (proc2 && (eyePos = AIProcess_GetHeadNode(proc2)) != nullptr) {
             eyeZ = eyePos->world.translate.z;
             x = eyePos->world.translate.x;
             y = eyePos->world.translate.y;
@@ -859,7 +859,7 @@ void* Actor::CalculateLOS(float* dir /* src: GUESS (medium) */, float* hitPos /*
     AIProcess* process = this->currentProcess;  // src: GUESS (medium)
     float eyeZ;  // src: GUESS (low)
     if (process) {
-        NiAVObject* targetPos = sub_140727440(process);  // src: GUESS (low)
+        NiAVObject* targetPos = AIProcess_GetHeadNode(process);  // src: GUESS (low)
         if (targetPos) {
             posX = targetPos->world.translate.x;
             posY = targetPos->world.translate.y;

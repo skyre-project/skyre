@@ -37,13 +37,13 @@ struct ArrData {
 };
 }
 extern "C" void* DAT_1420bce00;
-extern "C" int hkArrayUtil_reserveMore(void* alloc, void* d, int elemSize);
-extern "C" int hkSerializeMultiMap_getFirstIndex_60ad0(void* a, void* b);
+extern "C" int hkArrayUtil_reserveMore(void* alloc, void* d, int elemSize);  // 140aa3780
+extern "C" int hkSerializeMultiMap_getFirstIndex_60ad0(void* a, void* b);  // 140c60ad0
 extern "C" int sub_140c60ae0(void* a, void* b);
 __forceinline void ArrData::sub_140aa3780_call(ArrData* d) {
     hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, d, 8);
 }
-extern "C" void sub_140c60fb0(hkDataWorldDict__ObjectTracker* object, Opaque_140c60fb0_a2* a2, unsigned int baseClass, ArrData* a4);
+extern "C" void hkDataWorldDict_ObjectTracker_getTrackedStructArrays(hkDataWorldDict__ObjectTracker* object, Opaque_140c60fb0_a2* a2, unsigned int baseClass, ArrData* a4);
 namespace {
 // Struct_140c61d60_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c61d60_p {
@@ -113,23 +113,23 @@ struct ArrData_140c61d60 {
     int pad1C;
 };
 }
-extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);
-extern "C" void hkLifoAllocator_slowBlockFree(Arena* self, char* ptr, int size);
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);
-extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);
-extern "C" void hkOstream_dtor_aeed0(void** self);
-extern "C" void* hkOstream_write_char_const(char* self, const char* a2);
-extern "C" void* hkOstream_write_int(char* self, unsigned arg);
-extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);
+extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
+extern "C" void hkLifoAllocator_slowBlockFree(Arena* self, char* ptr, int size);  // 140aa3430
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
+extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
+extern "C" void* hkOstream_write_char_const(char* self, const char* a2);  // 140aaf000
+extern "C" void* hkOstream_write_int(char* self, unsigned arg);  // 140aaf0d0
+extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
 extern "C" int sub_140c60af0(char* a, char* b);
-extern "C" long long hkSerializeMultiMap_removeKey_621a0(long long* a1, unsigned long long a2);
-extern "C" __int64 hkDataObjectDict_selfDestruct(char* a1);
+extern "C" long long hkSerializeMultiMap_removeKey_621a0(long long* a1, unsigned long long a2);  // 140c621a0
+extern "C" __int64 hkDataObjectDict_selfDestruct(char* a1);  // 140c62ae0
 extern "C" void** DAT_1420bce08;
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* DAT_14325a898;
-extern "C" void sub_140c61d60(hkDataWorldDict__ObjectTracker* a1, char* a2);
-extern "C" int hkSerializeMultiMap_removeByIndex_61a40(void* a, unsigned long long b, int c);
-extern "C" unsigned __int64 hkSerializeMultiMap_insert_61600(char* a, unsigned long long, __int64* c);
+extern "C" void hkDataWorldDict_ObjectTracker_removeClassContent(hkDataWorldDict__ObjectTracker* a1, char* a2);  // 140c61d60
+extern "C" int hkSerializeMultiMap_removeByIndex_61a40(void* a, unsigned long long b, int c);  // 140c61a40
+extern "C" unsigned __int64 hkSerializeMultiMap_insert_61600(char* a, unsigned long long, __int64* c);  // 140c61600
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c627c0: conditional table insert/replace of a2 and a3 with cross-linked record update, tail-calls sub_140ab5b10.
 namespace {
@@ -143,15 +143,15 @@ struct Struct_140c627c0_v8 {
 static_assert(sizeof(Struct_140c627c0_v8) == 0x18, "Struct_140c627c0_v8 layout");
 }
 struct Tab140ab5b10;
-extern "C" void* hkString_strDup_a5e80(void* self);
-extern "C" void hkCachedHashMap_insert_b5b10(void* t, const char* key, void* val);
-extern "C" int hkCachedHashMap_remove_b5d60(void* a, const char* b);
+extern "C" void* hkString_strDup_a5e80(void* self);  // 140aa5e80
+extern "C" void hkCachedHashMap_insert_b5b10(void* t, const char* key, void* val);  // 140ab5b10
+extern "C" int hkCachedHashMap_remove_b5d60(void* a, const char* b);  // 140ab5d60
 namespace {
 }
 // Opaque_140c628b0_v9: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140c628b0_v9;
-extern "C" int hkSerializeMultiMap_removeByIndex_61c00(void* a, unsigned long long b, int c);
-extern "C" void hkSerializeMultiMap_insert_61700(char* a, unsigned long long b, void* c);
+extern "C" int hkSerializeMultiMap_removeByIndex_61c00(void* a, unsigned long long b, int c);  // 140c61c00
+extern "C" void hkSerializeMultiMap_insert_61700(char* a, unsigned long long b, void* c);  // 140c61700
 
 // sub_140c60fb0  name: hkDataWorldDict::ObjectTracker::getTrackedStructArrays  // src: LE_MAP (?getTrackedStructArrays@ObjectTracker@hkDataWorldDict@@QAEXPAVhkDataClassDict@@HAAV?$hkArray@PAVhkDataArrayImpl@@UhkContainerTempAllocator@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140c60fb0: collects multimap values for key a2 into array a4, optionally recursing on sub-keys
@@ -173,7 +173,7 @@ void hkDataWorldDict__ObjectTracker::getTrackedStructArrays(void* a2__p, unsigne
         if (subIdx != -1) {
             Node* base = (Node*)object->subclasses;
             do {
-                sub_140c60fb0(object, (Opaque_140c60fb0_a2*)(base[subIdx].val), baseClass, a4);
+                hkDataWorldDict_ObjectTracker_getTrackedStructArrays(object, (Opaque_140c60fb0_a2*)(base[subIdx].val), baseClass, a4);
                 base = (Node*)object->subclasses;
                 subIdx = base[subIdx].next;
             } while (subIdx != -1);
@@ -198,7 +198,7 @@ void hkDataWorldDict__ObjectTracker::removeClassContent(char* a2) {
         do {
             char* table = (char*)a1->subclasses;
             intptr_t slot = (intptr_t)idx * 2;
-            sub_140c61d60(a1, *(char**)(table + slot * 8));
+            hkDataWorldDict_ObjectTracker_removeClassContent(a1, *(char**)(table + slot * 8));
             table = (char*)a1->subclasses;
             idx = *(int*)(table + slot * 8 + 8);
         } while (idx != -1);

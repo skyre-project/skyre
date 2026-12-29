@@ -59,7 +59,7 @@ extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140
 extern "C" void BSScript_ObjectTypeInfo_dtor(char* self);  // 141491e00
 extern "C" void BSScript_Array_dtor(long long a1);  // 14149bce0
 extern "C" bool BSScript_Internal_ReadableStringTable_ReadString(char* strtab, void* store, void* out);  // 1414aaa10
-extern "C" bool sub_1414bd670(char* a1, long long* a2, unsigned a3, volatile int** a4);
+extern "C" bool BSScript_Internal_VirtualMachine_CreateArrayImpl(char* a1, long long* a2, unsigned a3, volatile int** a4);  // 1414bd670
 extern "C" char HashMap_FindOrInsert_c5dd0(char* a1, unsigned long long* a2, volatile int** a3);  // 1414c5dd0
 extern "C" void ReleaseRefCountedObject_cc9e0(void* a1);  // 1414cc9e0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
@@ -249,7 +249,7 @@ extern "C" bool sub_1414bfab0(Struct_1414bfab0_vm* vm /* src: GUESS (medium) */,
                 }
             }
 
-            if ((unsigned char)typeVal != 0 && sub_1414bd670((char*)vm, &typeDesc, arrLen, &arr1.p) && arr1.p != nullptr) {
+            if ((unsigned char)typeVal != 0 && BSScript_Internal_VirtualMachine_CreateArrayImpl((char*)vm, &typeDesc, arrLen, &arr1.p) && arr1.p != nullptr) {
                 SpinLockGuard guard((unsigned*)&vm->unk9440);
                 unsigned int hash;
                 BSCRC32_CRC_8Bytes(&hash, handle);

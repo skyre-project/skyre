@@ -383,10 +383,10 @@ extern "C" void sub_1404cb000(char* a1);
 extern "C" void sub_1404cade0(char* a1);
 extern "C" void sub_1404cd200(char* a1);
 extern "C" void sub_1404cda60(char* a1);
-extern "C" void sub_1404cb4e0(char* a1);
+extern "C" void NavMeshObstacleManager_ProcessAllObstacles(char* a1);  // 1404cb4e0
 extern "C" unsigned long NavMeshObstacleManager_ProcessDeactivatedObstacles(char* a1);  // 1404cb340
 extern "C" void NavMeshObstacleManager_ProcessActivatedObstacles(char* a1);  // 1404cb130
-extern "C" void sub_1404cb660(NavMeshObstacleManager* a1);
+extern "C" void NavMeshObstacleManager_ProcessMovingReferences(NavMeshObstacleManager* a1);  // 1404cb660
 extern "C" void BSPathManager_RequestPause(__int64* a1);  // 1411f39b0
 namespace {
 struct TagScope_1404c9e50 {
@@ -1429,7 +1429,7 @@ long long NavMeshObstacleManager::ProcessRemovedReferences() {
 
 // sub_1404cb4e0  name: NavMeshObstacleManager::ProcessAllObstacles  // src: FO4_PDB (?ProcessAllObstacles@NavMeshObstacleManager@@AEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 23.6, gap 6.3)
 // sub_1404cb4e0: walks a1[0x38] entries (stride 0x18), swaps held refcounted object, calls sub_1404cdfb0 per element, releases.
-void NavMeshObstacleManager::sub_1404cb4e0() {
+void NavMeshObstacleManager::ProcessAllObstacles() {
     SKD_FN(1404cb4e0);
     HeldRef held;  // src: GUESS (medium) (holds the currently retained ref)
     held.p = 0;
@@ -1485,7 +1485,7 @@ void NavMeshObstacleManager::sub_1404cb4e0() {
 
 // sub_1404cb660  name: NavMeshObstacleManager::ProcessMovingReferences  // src: FO4_PDB (?ProcessMovingReferences@NavMeshObstacleManager@@AEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 12.4, gap 3.1)
 // Checks array entries at +0x70 for position/orientation drift and elapsed time, calling sub_1404cdfb0 when exceeded.
-void NavMeshObstacleManager::sub_1404cb660() {
+void NavMeshObstacleManager::ProcessMovingReferences() {
     SKD_FN(1404cb660);
     unsigned count = this->obstaclesUpdates.size;  // src: GUESS (medium)
     unsigned thresholdTime = (unsigned)(fObstacleUpdateDeltaWhenMoving_Pathfinding * kFloat_1000);  // src: GUESS (low)
@@ -1802,13 +1802,13 @@ void NavMeshObstacleManager::Update() {
         this->ProcessPendingNavmeshObstacles();
         sub_1404cda60((char*)this);
         if ((char)this->updateAllObstacles != 0) {
-            ::sub_1404cb4e0((char*)this);
+            ::ProcessAllObstacles((char*)this);
             this->updateAllObstacles = 0;
         } else {
             NavMeshObstacleManager_ProcessDeactivatedObstacles((char*)this);
             NavMeshObstacleManager_ProcessActivatedObstacles((char*)this);
         }
-        ::sub_1404cb660(this);
+        ::ProcessMovingReferences(this);
         unsigned int idA = ::sub_1404d4510((char*)this);  // src: GUESS (low)
         unsigned int idB = sub_1404d3f50((char*)this);  // src: GUESS (low)
         if (this->currentNavMeshTaskMap.capacity == this->currentNavMeshTaskMap.free) {
@@ -1863,8 +1863,8 @@ void NavMeshObstacleManager::ForceUpdateAllObstacles() {
     NavMeshObstacleManager_DeleteCurrentTasks(this);
     ((void (*)(NavMeshObstacleManager* a1))::sub_1404cb000)(this);
     ((void (*)(NavMeshObstacleManager* a1))::sub_1404cade0)(this);
-    ((void (*)(NavMeshObstacleManager* a1))::sub_1404cb4e0)(this);
-    ::sub_1404cb660(this);
+    ((void (*)(NavMeshObstacleManager* a1))::ProcessAllObstacles)(this);
+    ::ProcessMovingReferences(this);
     ((void (*)(NavMeshObstacleManager* a1))sub_1404cd200)(this);
     this->ProcessPendingNavmeshObstacles();
     ((void (*)(NavMeshObstacleManager* a1))sub_1404cda60)(this);

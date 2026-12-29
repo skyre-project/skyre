@@ -62,7 +62,7 @@ extern "C" int BSStorage_PrepareStreamBuffer(Stream* s, unsigned long long n);  
 extern "C" int BSStream_WriteUInt32(char* self, unsigned v);  // 1409b0ce0
 extern "C" long long ScatterTable_SerializeRecords(char* a1, char* a2);  // 1409c9ff0
 extern "C" bool ScatterTable_WriteEntries(Stream* a1, Arr* a2);  // 1409cf350
-extern "C" bool sub_1409cf9b0(void* a1, unsigned a2);
+extern "C" bool GameScript_WriteFormIDToSave(void* a1, unsigned a2);  // 1409cf9b0
 
 extern "C" int sub_1409c9940(clib::BSTScatterTableBody* self /* src: GUESS (medium) */, Struct_1409c9940_ctx* ctx /* src: GUESS (low) */) {
     uint32_t* table = (uint32_t*)self->entries;  // src: GUESS (medium)
@@ -97,7 +97,7 @@ extern "C" int sub_1409c9940(clib::BSTScatterTableBody* self /* src: GUESS (medi
             uint8_t stepOk = 0;  // src: GUESS (medium)
 
             if (ctx->unk01) {
-                if (status && sub_1409cf9b0(ctx->unk08, key)) {
+                if (status && GameScript_WriteFormIDToSave(ctx->unk08, key)) {
                     stepOk = 1;
                 }
             } else if (status) {

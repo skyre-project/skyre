@@ -409,7 +409,7 @@ struct RelGuard {
     }
 };
 }
-extern "C" unsigned char sub_1414b9750(BSScript__Internal__VirtualMachine* self, volatile long** srcSlot, void* ctxA, void** ctxB, volatile long** globalSlot, void** outFlag);
+extern "C" unsigned char BSScript_Internal_VirtualMachine_GetMethod(BSScript__Internal__VirtualMachine* self, volatile long** srcSlot, void* ctxA, void** ctxB, volatile long** globalSlot, void** outFlag);  // 1414b9750
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" unsigned sub_1414c8c10(char* a1, char* a2);
@@ -569,7 +569,7 @@ struct TagScope {
 
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void sub_1414caf90(BSScript__Internal__VirtualMachine* a1, void* obj);
+extern "C" void BSScript_Internal_VirtualMachine_PushTask(BSScript__Internal__VirtualMachine* a1, void* obj);  // 1414caf90
 extern "C" unsigned int DAT_14369a278;
 namespace {
 // RAII guard that sets the per-thread tag slot and restores it on exit.
@@ -1526,7 +1526,7 @@ struct LockGuard_1414caf90 {
 
 // sub_1414b9750  name: BSScript::Internal::VirtualMachine::GetMethod  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BSScript::Internal::VirtualMachine::GetMethod: looks for a function in the states of a type and its parents, else in the empty state; the calls of script methods start with it)
 // Weak/shared slot chain walk: swap *globalSlot to the first live link, recurse once on the global slot.
-unsigned char BSScript__Internal__VirtualMachine::sub_1414b9750(volatile long** srcSlot /* src: GUESS (medium) */, void* ctxA /* src: GUESS (low) */, void** ctxB /* src: GUESS (low) */, volatile long** globalSlot /* src: GUESS (medium) */, void** outFlag /* src: GUESS (low) */) {
+unsigned char BSScript__Internal__VirtualMachine::GetMethod(volatile long** srcSlot /* src: GUESS (medium) */, void* ctxA /* src: GUESS (low) */, void** ctxB /* src: GUESS (low) */, volatile long** globalSlot /* src: GUESS (medium) */, void** outFlag /* src: GUESS (low) */) {
     SKD_FN(1414b9750);
     volatile long* head;  // src: GUESS (medium)
     RelGuard guard;  // src: GUESS (medium)
@@ -1581,7 +1581,7 @@ unsigned char BSScript__Internal__VirtualMachine::sub_1414b9750(volatile long** 
     LABEL_21:
         // Global slot not yet swapped in: recurse once on the global default.
         if (*ctxB != sEmptyStateNameC_2)
-            finished = ::sub_1414b9750(this, srcSlot, ctxA, &sEmptyStateNameC_2, globalSlot, outFlag);  // src: GUESS (low)
+            finished = ::GetMethod(this, srcSlot, ctxA, &sEmptyStateNameC_2, globalSlot, outFlag);  // src: GUESS (low)
     }
     return finished;  // src: GUESS (low)
 }
@@ -1725,7 +1725,7 @@ char BSScript__Internal__VirtualMachine::GetOrCreateTasklet(char* holder /* src:
         }
         result->resumeReason = 2;
     }
-    ::sub_1414caf90(this, (void*)result);
+    ::PushTask(this, (void*)result);
     if (_InterlockedExchangeAdd((volatile long*)&result->_refCount, -1) == 1)
         ((PolymorphicObject*)owned)->DeletingDtor(1);
     return 1;
@@ -1848,7 +1848,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
             FuncPtr func;
             if (callType == 0) {
                 TypeInfoPtr ownerType;
-                if (::sub_1414b9750(this, &typeInfo.ptr, &funcName.data, (void**)(objPtr.ptr + 0x10), &ownerType.ptr, (void**)&func.ptr)) {
+                if (::GetMethod(this, &typeInfo.ptr, &funcName.data, (void**)(objPtr.ptr + 0x10), &ownerType.ptr, (void**)&func.ptr)) {
                     BSScript_Variable_FromObject_908f0((long long*)&selfVar, (long long*)&objPtr.ptr, (long long*)&ownerType.ptr);
                 } else {
                     crt_sprintf_s_18990(fmtBuf6, 0x400, "Method %s not found on %s. Aborting call and returning None", funcName.data, ((Struct_1414ba380_typeInfo_ptr*)typeInfo.ptr)->unk08);
@@ -2070,7 +2070,7 @@ bool BSScript__Internal__VirtualMachine::ResumeStackFrame(Struct_14149c7d0* fram
     }
     if (!defer) {
         tasklet->resumeReason = 3;
-        ::sub_1414caf90(this, tasklet);
+        ::PushTask(this, tasklet);
         return false;
     }
     return true;
@@ -2155,7 +2155,7 @@ void BSScript__Internal__VirtualMachine::UpdateStacks(float budgetScale /* src: 
                     BSScript__Internal__CodeTasklet* tasklet = (BSScript__Internal__CodeTasklet*)cur->owningTasklet;
                     if (tasklet) {
                         tasklet->resumeReason = 4;
-                        ::sub_1414caf90(this, tasklet);
+                        ::PushTask(this, tasklet);
                     } else {
                         char buf[1024];
                         BSScript_FormatError_9ab10((Struct_14149e920*)cur, "Unable to thaw stack (missing tasklet information)", 2, buf, 0x400);
@@ -2669,7 +2669,7 @@ void BSScript__Internal__VirtualMachine::SendOnInitEvent(ScriptBoundObjectRef** 
         objPtr = *src;
     }
 
-    if (::sub_1414b9750(this, &objRefGuard.p, &g_strOnInit, (void**)&(*(unsigned char(*)[8])((Struct_1414bd180_objPtr_2*)objPtr)->unk10), &scriptRefGuard.p, (void**)&scriptObj.p) &&
+    if (::GetMethod(this, &objRefGuard.p, &g_strOnInit, (void**)&(*(unsigned char(*)[8])((Struct_1414bd180_objPtr_2*)objPtr)->unk10), &scriptRefGuard.p, (void**)&scriptObj.p) &&
         scriptObj.p &&
         !((BSScript__IFunction*)scriptObj.p)->GetIsEmpty()) {
         // Tag slot is thread-local; saved and restored around the dispatch
@@ -2712,7 +2712,7 @@ void BSScript__Internal__VirtualMachine::SendOnInitEvent(ScriptBoundObjectRef** 
 
 // sub_1414bd670  name: BSScript::Internal::VirtualMachine::CreateArrayImpl  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; BSScript::Internal::VirtualMachine::CreateArrayImpl: makes an array of a type and a length and stores it in the smart pointer; CreateArray and LoadArrayTable call it)
 // sub_1414bd670: TLS-guarded refcounted slot update; allocates 16*(n+2) block, stores ref into BSTArray, returns bool.
-bool BSScript__Internal__VirtualMachine::sub_1414bd670(long long* src /* src: GUESS (low) */, unsigned count /* src: GUESS (low) */, volatile int** slot /* src: GUESS (medium) */) {
+bool BSScript__Internal__VirtualMachine::CreateArrayImpl(long long* src /* src: GUESS (low) */, unsigned count /* src: GUESS (low) */, volatile int** slot /* src: GUESS (medium) */) {
     SKD_FN(1414bd670);
     u64 count64 = count;  // src: GUESS (low)
     // TLS slot holding the per-thread tag value, restored on scope exit
@@ -4046,7 +4046,7 @@ bool BSScript__Internal__VirtualMachine::LoadUnbindQueue(BSMemStorage* stream /*
 
 // sub_1414caf90  name: BSScript::Internal::VirtualMachine::PushTask  // src: FO4_PDB (?PushTask@VirtualMachine@Internal@BSScript@@QEAAXPEAVCodeTasklet@23@@Z, matched within its source file (tools: small pool), confidence: medium: score 20.4, gap 13.2)
 // sub_1414caf90: under the per-object spin lock at +0x200, append a2 into the BSTArray at +0x8260 (via allocator functor)
-void BSScript__Internal__VirtualMachine::sub_1414caf90(BSScript__Internal__CodeTasklet* item /* src: GUESS (medium) */) {
+void BSScript__Internal__VirtualMachine::PushTask(BSScript__Internal__CodeTasklet* item /* src: GUESS (medium) */) {
     SKD_FN(1414caf90);
     LockGuard_1414caf90 lock((unsigned*)&this->funcQueueLock);  // src: GUESS (medium)
     Struct_1414caf90_arr* arr = (Struct_1414caf90_arr*)&this->vmTasks;  // src: GUESS (medium)

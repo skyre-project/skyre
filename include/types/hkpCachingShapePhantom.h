@@ -74,7 +74,7 @@ struct hkpCachingShapePhantom : public hkpShapePhantom {
     unsigned char _pad_1B1[0xF];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char* sub_140b66080(void* a2, char* a3, int flag); // sub_140b66080
+    SKD_METHOD char* ctor(void* a2, char* a3, int flag); // sub_140b66080
     SKD_METHOD void setPositionAndLinearCast_140b661d0(void* a2__p, void* a3__p, bhkCharacterPointCollector* a4, hkpCdPointCollector* a5 /* src: LE_MAP */); // sub_140b661d0
     SKD_METHOD bool* isOverlappingCollidableAdded_140b66bd0(bool* a2, unsigned long long a3); // sub_140b66bd0
 };

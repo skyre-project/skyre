@@ -176,7 +176,7 @@ struct TESRace : public TESForm, public TESFullName, public TESDescription, publ
     SKD_METHOD bool AddDefaultHeadPart(BGSMovementType* key /* src: GUESS (medium) */, Struct_1403e6390* out /* src: GUESS (medium) */); // sub_1403e6390
     SKD_METHOD void SetSlotData(int slot /* src: GUESS (high) */, Opaque_1403e6fc0_value* value /* src: GUESS (medium) */); // sub_1403e6fc0
     SKD_METHOD void LoadArmorAddonMorphNodes(int slotIndex /* src: GUESS (medium) */); // sub_1403e7930
-    SKD_METHOD void sub_1403e7bd0(void* node /* src: GUESS (medium) */); // sub_1403e7bd0
+    SKD_METHOD void StripFacegenTextures(void* node /* src: GUESS (medium) */); // sub_1403e7bd0
     SKD_METHOD long long LookupSlotHashValue(int slot /* src: GUESS (medium) */, unsigned int key /* src: GUESS (medium) */); // sub_1403e8b50
     SKD_METHOD TESRace* DeletingDtor(unsigned int a2);          // sub_1403eb840
     SKD_METHOD long long GetModel(int a2);                 // sub_1403e3650

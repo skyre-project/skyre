@@ -254,7 +254,7 @@ struct Struct_14085d210_oldObj {
 };
 static_assert(sizeof(Struct_14085d210_oldObj) == 0xC, "Struct_14085d210_oldObj layout");
 }
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
@@ -262,8 +262,8 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_143254b2c;
 extern "C" int DAT_143254b28;
 struct CombatTargetLocationSearch;
-extern "C" bool CombatTargetLocationSearch_FindGoal(CombatTargetLocationSearch* a1, const void* a2, void* a3);
-extern "C" void sub_140854fa0();
+extern "C" bool CombatTargetLocationSearch_FindGoal(CombatTargetLocationSearch* a1, const void* a2, void* a3);  // 140858f30
+extern "C" void CombatObject_Save();  // 140854fa0
 
 // sub_14085cce0  name: CombatPathingGoalPolicyFindTargetLocation::Setup  // src: LE_MAP (?Setup@CombatPathingGoalPolicyFindTargetLocation@@QAEXPAVCombatNavmeshSearch@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14085cce0: a fighter looks for a good place to attack from: begins the search on the navmesh. Only when the target is near enough and the way to it is
@@ -307,7 +307,7 @@ long long CombatPathingGoalPolicyFindTargetLocation::LoadGame(BGSLoadGameBuffer*
     SKD_FN(14085d210);
     Struct_14085d210* self = (Struct_14085d210*)this;
     Struct_14085d210* base = self;  // src: GUESS (low)
-    long long incomingObj = (long long)sub_140855090(stream);  // src: GUESS (medium)
+    long long incomingObj = (long long)ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile Struct_14085d210_oldObj* oldObj = (Struct_14085d210_oldObj*)base->unk20;  // src: GUESS (medium)
     if (&oldObj->unk00 != (volatile long*)incomingObj) {
         if (incomingObj)
@@ -365,6 +365,6 @@ void CombatPathingGoalPolicyFindTargetLocation::SaveGame(char* b) {
     SKD_FN(14085d1f0);
     char* a = (char*)this;
     char* t1 = *(char**)(a + 0x20);
-    ((void (*)(char*, char*))sub_140854fa0)(b, t1);
+    ((void (*)(char*, char*))CombatObject_Save)(b, t1);
     return;
 }

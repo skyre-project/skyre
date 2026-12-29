@@ -107,18 +107,18 @@ struct hkbBlendingTransitionEffect : public hkbTransitionEffect {
     unsigned char _pad_8A[0x6];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* sub_140b1b5d0();                   // sub_140b1b5d0
-    SKD_METHOD char* sub_140b1b630(hkbBlendingTransitionEffect* bte /* src: FO4_PDB */ /* name src: FO4_PDB */); // sub_140b1b630
-    SKD_METHOD char* sub_140b1b6b0(float duration, short flags, char endMode); // sub_140b1b6b0
-    SKD_METHOD __int64 sub_140b1b750(hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */); // sub_140b1b750
-    SKD_METHOD void sub_140b1b7f0(char a2, char* a3);   // sub_140b1b7f0
-    SKD_METHOD bool sub_140b1ba10();                    // sub_140b1ba10
-    SKD_METHOD bool sub_140b1ba40();                    // sub_140b1ba40
-    SKD_METHOD long long sub_140b1bff0(char** contextPointer, float timestep, char* generator); // sub_140b1bff0
-    SKD_METHOD unsigned int sub_140b1c200(hkbBehaviorGraph* behaviorGraph /* name src: FO4_PDB */); // sub_140b1c200
-    SKD_METHOD char* sub_140b1c330(hkbBehaviorGraph* behaviorGraph /* name src: FO4_PDB */); // sub_140b1c330
-    SKD_METHOD long long sub_140b1c4e0(char* internalStateOut /* name src: FO4_PDB */); // sub_140b1c4e0
-    SKD_METHOD __int64 sub_140b1c5e0(char* internalStateIn /* name src: FO4_PDB */); // sub_140b1c5e0
+    SKD_METHOD void* ctor();                   // sub_140b1b5d0
+    SKD_METHOD char* ctor_1b630(hkbBlendingTransitionEffect* bte /* src: FO4_PDB */ /* name src: FO4_PDB */); // sub_140b1b630
+    SKD_METHOD char* ctor_1b6b0(float duration, short flags, char endMode); // sub_140b1b6b0
+    SKD_METHOD __int64 Activate_1b750(hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */); // sub_140b1b750
+    SKD_METHOD void getChildren_1b7f0(char a2, char* a3);   // sub_140b1b7f0
+    SKD_METHOD bool canRecycleOutput_1ba10();                    // sub_140b1ba10
+    SKD_METHOD bool isDone_1ba40();                    // sub_140b1ba40
+    SKD_METHOD long long update(char** contextPointer, float timestep, char* generator); // sub_140b1bff0
+    SKD_METHOD unsigned int isSyncable_1c200(hkbBehaviorGraph* behaviorGraph /* name src: FO4_PDB */); // sub_140b1c200
+    SKD_METHOD char* getFromGeneratorSyncInfo_1c330(hkbBehaviorGraph* behaviorGraph /* name src: FO4_PDB */); // sub_140b1c330
+    SKD_METHOD long long getInternalState_1c4e0(char* internalStateOut /* name src: FO4_PDB */); // sub_140b1c4e0
+    SKD_METHOD __int64 setInternalState_1c5e0(char* internalStateIn /* name src: FO4_PDB */); // sub_140b1c5e0
 };
 
 static_assert(sizeof(hkbBlendingTransitionEffect) == 0x90, "hkbBlendingTransitionEffect layout");

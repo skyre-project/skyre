@@ -73,9 +73,9 @@ struct hkpCharacterProxy : public hkReferencedObject, public hkpEntityListener, 
     unsigned char _pad_E5[0xB];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void sub_140b9ffa0(char* self /* src: GUESS (low) */, void* a3__p, char* triggerInfo /* src: GUESS (medium) */, char* manifold /* src: GUESS (medium) */); // sub_140b9ffa0
+    SKD_METHOD void resolveContacts(char* self /* src: GUESS (low) */, void* a3__p, char* triggerInfo /* src: GUESS (medium) */, char* manifold /* src: GUESS (medium) */); // sub_140b9ffa0
     SKD_METHOD long long* EntityRemovedCallback(hkpWorldObject* a2, void* a3); // sub_140ba0bb0
-    SKD_METHOD void sub_140ba0ff0(uintptr_t* a2, int a3); // sub_140ba0ff0
+    SKD_METHOD void processTriggerVolumes(uintptr_t* a2, int a3); // sub_140ba0ff0
 };
 
 static_assert(sizeof(hkpCharacterProxy) == 0xF0, "hkpCharacterProxy layout");

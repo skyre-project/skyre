@@ -369,7 +369,7 @@ extern "C" void sub_140667a50(void* rcx, void* rdx);
 struct TESActorBaseData;
 struct TESFaction;
 extern "C" void TaskQueueInterface_QueueCellTransformChildTask(void* rcx, void* rdx, int r8);  // 1406676f0
-extern "C" void sub_1402d55d0(void* p);
+extern "C" void QueueParticleUpdate_d55d0(void* p);  // 1402d55d0
 extern "C" Main* DAT_143230530;
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" void* DAT_143242650;
@@ -1152,7 +1152,7 @@ char TESObjectCELL::UpdateHandleListRef(float deltaTime /* src: GUESS (medium) *
                         updFlags = updateData.flags;
                     }
                     if ((updFlags & 0x100) != 0) {
-                        sub_1402d55d0(ref);
+                        QueueParticleUpdate_d55d0(ref);
                         updFlags = updateData.flags;
                     }
                     if ((updFlags & 0x200) != 0)

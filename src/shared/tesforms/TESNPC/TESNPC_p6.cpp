@@ -370,7 +370,7 @@ struct ArrayHolder {
     uint32_t size;
 };
 }
-extern "C" void sub_140154440();
+extern "C" void BGSDefaultObjectManager_GetDefaultObject();  // 140154440
 
 // sub_1403c1e30  name: TESNPC::CopyFromTemplateForms  // src: COMMONLIB (vtable slot 0x4: void CopyFromTemplateForms(TESActorBase** a_templateForms) override)
 // sub_1403c1e30: TESNPC::CopyFromTemplateData (initializes actor base sub-blocks from template or default NPC)
@@ -646,5 +646,5 @@ char* TESNPC::GetDefaultPackList() {
     char* a = (char*)this;
     char* t1 = *(char**)(a + 0x228);
     if ((unsigned long long)(unsigned long long)(t1) != 0) { return t1;
-    } return ((char*(*)(unsigned long long))sub_140154440)((unsigned long long)((unsigned int)(unsigned long long)((t1 + 0x20))));
+    } return ((char*(*)(unsigned long long))BGSDefaultObjectManager_GetDefaultObject)((unsigned long long)((unsigned int)(unsigned long long)((t1 + 0x20))));
 }

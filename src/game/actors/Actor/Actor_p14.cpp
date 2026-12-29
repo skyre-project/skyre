@@ -535,7 +535,7 @@ extern "C" unsigned char sub_1401e0a10(InventoryChanges* self, long long key);
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
 extern "C" unsigned long long InventoryChanges_GetOwnerContainer(char* a);  // 1402310d0
 extern "C" long long* IntrusivePtr_Assign(long long* self, long long* p);  // 1402b60c0
-extern "C" int sub_1403afeb0(void* a1);
+extern "C" int TESActorBase_GetSex(void* a1);  // 1403afeb0
 extern "C" void sub_1406b7260(char* a1);
 extern "C" long long sub_1406b78f0(char* a1, char* a2);
 extern "C" QueuedFile* QueuedFile_ctor(char* self, unsigned char prio, void* arg);  // 140fc7900
@@ -1710,7 +1710,7 @@ void Actor::QueueWornItemModels() {
 
     AutoQueued aq(dropper->h);
     QueueCtx ctx;
-    int itemFlag = sub_1403afeb0(a1->data.objectReference);  // src: GUESS (low)
+    int itemFlag = TESActorBase_GetSex(a1->data.objectReference);  // src: GUESS (low)
     ctx.q = &aq;
     ctx.flag = itemFlag;
 

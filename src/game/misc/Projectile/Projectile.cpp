@@ -1633,7 +1633,7 @@ struct HitDataScope {
 };
 
 }
-extern "C" long long sub_140404e40(NiObject* self, float* pos, bool flag);
+extern "C" long long TESHavokUtilities_AddVelocity(NiObject* self, float* pos, bool flag);  // 140404e40
 extern "C" char bhkWorld_Enable(void* a1, unsigned char a2, char a3, char a4);  // 14104ccb0
 struct M3_1408018c0;
 extern "C" float* CombatUtilities_GetAngleToProjectedTarget(float* out, float* v, TESObjectREFR* obj, float p4, float p5, int p6);  // 140866ea0
@@ -3434,7 +3434,7 @@ char Projectile::AddInitialVelocity() {
                 scaled[0] = scaled[0] * scale;
                 scaled[1] = scaled[1] * scale;
                 scaled[2] = scaled[2] * scale;
-                sub_140404e40(target, scaled, 1);
+                TESHavokUtilities_AddVelocity(target, scaled, 1);
                 status = self->AddChange(4);
             }
         }
@@ -3813,7 +3813,7 @@ bool Projectile::Check3DLoaded() {
                 vel.x = vel.x * v32;
                 vel.y = vel.y * v32;
                 vel.z = vel.z * v32;
-                sub_140404e40(physNode, &vel.x, true);
+                TESHavokUtilities_AddVelocity(physNode, &vel.x, true);
                 this->AddChange(4);
             }
         }

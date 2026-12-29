@@ -21,10 +21,10 @@ struct Struct_14088e550_slot {
 };
 static_assert(sizeof(Struct_14088e550_slot) == 0x8, "Struct_14088e550_slot layout");
 }
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 extern "C" void* sub_14088e550(Struct_14088e550_slot* slot /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
-    CombatProjectileAimController* newObj = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile Struct_14088e550_oldObj* oldObj = (Struct_14088e550_oldObj*)slot->unk00;  // src: GUESS (medium)
     if (&oldObj->unk00 != (volatile long*)newObj) {
         if (newObj)

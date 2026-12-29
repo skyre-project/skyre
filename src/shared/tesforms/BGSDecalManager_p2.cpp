@@ -38,9 +38,9 @@ struct Struct_1401feba0_listBase {
 static_assert(sizeof(Struct_1401feba0_listBase) == 0x18, "Struct_1401feba0_listBase layout");
 }
 extern "C" unsigned int DAT_14369a278;
-extern "C" char* BSTArrayBase_ctor(void* a);
-extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);
-extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
+extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
+extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 // 140ce0cb0
 namespace {
 struct TagScope_1401feba0 {
@@ -64,7 +64,7 @@ static_assert(sizeof(Struct_1401fef30_src) == 0xC8, "Struct_1401fef30_src layout
 }
 struct NiObject;
 struct PlayerCharacter;
-extern "C" unsigned long long sub_140201d80(NiObject*, unsigned long long);
+extern "C" unsigned long long BSVisit_TraverseScenegraphAVObjects_DoAddDecal(NiObject*, unsigned long long);  // 140201d80
 extern "C" char DAT_1420792b8;
 extern "C" u8 DAT_1420792e8;
 extern "C" float DAT_142079318;
@@ -118,8 +118,8 @@ extern "C" unsigned char DAT_142079330;
 extern "C" unsigned char DAT_14219e5f6;
 struct BSTempEffectSimpleDecal;
 extern "C" const float DAT_142079288;
-extern "C" BSTempEffectSimpleDecal* BSTempEffectSimpleDecal_ctor_b0900(void* self, void* v7, float f, void* obj);
-extern "C" void BSTArray_InsertAddRef(void* self, BSTempEffectSimpleDecal* rec);
+extern "C" BSTempEffectSimpleDecal* BSTempEffectSimpleDecal_ctor_b0900(void* self, void* v7, float f, void* obj);  // 1404b0900
+extern "C" void BSTArray_InsertAddRef(void* self, BSTempEffectSimpleDecal* rec);  // 140201ba0
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 namespace {
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
@@ -156,7 +156,7 @@ struct SpinLock {
 struct Opaque_1401ff3d0_slotArr;
 // sub_1401ff7e0: lazy-init allocator lookup, create/fetch object, refcounted insert into a1's array.
 struct IAllocatorFunctor;
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 struct ProcessLists;
 // Opaque_140200700_updateArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140200700_updateArg;
@@ -168,12 +168,12 @@ struct NiNode;
 struct NiUpdateData;
 extern "C" long long BSTempEffectGeometryDecal_ctor_aaed0(void* m, void* a, float f, void* b, void* c, float* v24, float* v23,
                                                           float f4c, void* p58, int i0xb0);
-extern "C" NiNode* NiNode_Ctor(NiNode* m, unsigned short a);
-extern "C" long long FixedStrings_GetSingleton();
-extern "C" void* NiObjectNET_SetName(void* a, void* b);
-extern "C" void BGSDecalNode_AddDecal(BGSDecalNode* a, BSTempEffect* b);
-extern "C" void NiAVObject_Update(NiAVObject* a, NiUpdateData* b);
-extern "C" void ProcessLists_AddTempEffect(ProcessLists* a, BSTempEffect* b);
+extern "C" NiNode* NiNode_Ctor(NiNode* m, unsigned short a);  // 140ee1940
+extern "C" long long FixedStrings_GetSingleton();  // 1401544f0
+extern "C" void* NiObjectNET_SetName(void* a, void* b);  // 140eeac80
+extern "C" void BGSDecalNode_AddDecal(BGSDecalNode* a, BSTempEffect* b);  // 1402036e0
+extern "C" void NiAVObject_Update(NiAVObject* a, NiUpdateData* b);  // 140ee0930
+extern "C" void ProcessLists_AddTempEffect(ProcessLists* a, BSTempEffect* b);  // 140784ad0
 // 140784ad0
 namespace {
 struct MMAlloc_140200700 {
@@ -306,7 +306,7 @@ void BGSDecalManager::AddDecal(float* src /* src: GUESS (high) */, bool force /*
                     r.e = 0;
                     r.extra = extra;
                     r.flag = bForceAllDecals_Decals | (u8)force;
-                    sub_140201d80(target, (unsigned long long)&r);
+                    BSVisit_TraverseScenegraphAVObjects_DoAddDecal(target, (unsigned long long)&r);
                 }
             }
         }

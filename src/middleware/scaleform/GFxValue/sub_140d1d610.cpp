@@ -30,7 +30,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void crt_global_delete();  // 141177a80
-extern "C" void sub_140d1ca50(char* a);
+extern "C" void GHashSetBase_dtor_1ca50(char* a);  // 140d1ca50
 
 extern "C" GVClass_141a28cd0* sub_140d1d610(GVClass_141a28cd0* self, char flags) {
     *(void**)self = DAT_141a28cd0;
@@ -44,7 +44,7 @@ extern "C" GVClass_141a28cd0* sub_140d1d610(GVClass_141a28cd0* self, char flags)
             GRefCountBaseGC_323_ReleaseInternal((char*)p);
         }
     }
-    sub_140d1ca50((char*)((Struct_140d1d610_self*)self)->unk20);
+    GHashSetBase_dtor_1ca50((char*)((Struct_140d1d610_self*)self)->unk20);
     *(void**)self = DAT_141a27c18;
     if (flags & 1) {
         if (!(flags & 4)) {

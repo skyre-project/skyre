@@ -487,7 +487,7 @@ static_assert(sizeof(ScrapArray) == 0x20, "BSScrapArray");
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" void BSScript_Stack_Dtor(char* self);  // 14149e350
-extern "C" unsigned char sub_1414b9750(BSScript__Internal__VirtualMachine* a1, volatile long** a2, void* a3, void** a4, volatile long** a5, void** a6);
+extern "C" unsigned char BSScript_Internal_VirtualMachine_GetMethod(BSScript__Internal__VirtualMachine* a1, volatile long** a2, void* a3, void** a4, volatile long** a5, void** a6);  // 1414b9750
 extern "C" bool BSScript_Internal_VirtualMachine_QueueFunctionCall(char* a1, char* a2, char** a3);  // 1414b98f0
 extern "C" void BSScript_Internal_VirtualMachine_CreateStack_bcb20(char* a1, int a2, void* a3, void* a4);  // 1414bcb20
 extern "C" void BSScript_Internal_VirtualMachine_CleanUpStack(char* a1, char* a2);  // 1414bcf80
@@ -908,7 +908,7 @@ unsigned int BSScript__Internal__VirtualMachine::DispatchMethodCall(long long* s
         }
         TypeInfoPtr v29;
         FuncPtr v25;
-        unsigned char ok = ::sub_1414b9750(this, &v26.p, (void*)funcName, (void**)&boundObj->unk10, &v29.p, &v25.p);
+        unsigned char ok = ::GetMethod(this, &v26.p, (void*)funcName, (void**)&boundObj->unk10, &v29.p, &v25.p);
         void* f = v25.p;
         if (ok && f) {
             if (((BSScript__IFunction*)f)->GetIsEmpty()) {  // class: RECORDED (receiver seen in the original game)

@@ -4,13 +4,13 @@
 #include "types/hkIstream.h"
 extern "C" long long hkSerializeUtil_load_2ab70(long long, void*, long long, unsigned int);  // 140c2ab70
 extern "C" hkIstream* hkIstream_ctor_59d60(void*, long long);  // 140c59d60
-extern "C" void sub_140c59eb0(void*);
+extern "C" void hkIstream_dtor(void*);  // 140c59eb0
 
 struct Opaque_140c2aeb0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" long long sub_140c2aeb0(long long a1, Opaque_140c2aeb0_a2* errorDetails /* src: GUESS (medium) */, long long a3, unsigned int a4) {
     char buffer[40];
     hkIstream* istream = hkIstream_ctor_59d60(buffer, a1);
     long long result = hkSerializeUtil_load_2ab70((long long)istream->streamReader, errorDetails, a3, a4);
-    sub_140c59eb0(buffer);
+    hkIstream_dtor(buffer);
     return result;
 }

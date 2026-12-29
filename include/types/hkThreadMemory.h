@@ -61,7 +61,7 @@ struct hkThreadMemory : public hkMemoryAllocator {
     int32_t large_size_to_row_lut[8];         // 198
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* sub_1410e1130(void* memoryInstance /* name src: FO4_PDB */); // sub_1410e1130
+    SKD_METHOD void* ctor(void* memoryInstance /* name src: FO4_PDB */); // sub_1410e1130
     SKD_METHOD void getMemoryStatistics_1410e1280(long long* stats); // sub_1410e1280
     SKD_METHOD void* blockAlloc_1410e0de0(int size /* src: GUESS (high) */); // sub_1410e0de0
     SKD_METHOD void blockFree_1410e0e60(HkThreadFreeListNode* block /* src: GUESS (medium) */, int size); // sub_1410e0e60

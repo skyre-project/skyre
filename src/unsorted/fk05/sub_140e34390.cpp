@@ -7,7 +7,7 @@
 
 extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
 extern "C" unsigned long long GStringLH_CopyConstructHelper(void* out, void* src);  // 140cfe4b0
-extern "C" long long sub_140e37b00(void* a1, void* a2, unsigned long long a3);
+extern "C" long long GHashSetBase_setRawCapacity_37b00(void* a1, void* a2, unsigned long long a3);  // 140e37b00
 
 namespace {
 struct KeyData {
@@ -41,11 +41,11 @@ struct TableHeader {
 extern "C" void sub_140e34390(Struct_140e34760* a1, void* a2, PairArg* a3, u64 a4) {
     Struct_140e346b0* hdr = a1->unk00;
     if (!hdr) {
-        sub_140e37b00(a1, a2, 8);
+        GHashSetBase_setRawCapacity_37b00(a1, a2, 8);
     } else {
         uint64_t mask = hdr->unk08;
         if ((*(uint64_t*)hdr) * 5 > mask * 4 + 4) {
-            sub_140e37b00(a1, a2, mask * 2 + 2);
+            GHashSetBase_setRawCapacity_37b00(a1, a2, mask * 2 + 2);
         }
     }
 

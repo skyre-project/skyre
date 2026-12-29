@@ -46,42 +46,42 @@ struct Struct_1406ea970_self {
 };
 static_assert(sizeof(Struct_1406ea970_self) == 0x120, "Struct_1406ea970_self layout");
 }
-extern "C" unsigned* CreateRefHandle(unsigned int* outHandle /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */);
+extern "C" unsigned* CreateRefHandle(unsigned int* outHandle /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */);  // 14017e640
 extern "C" unsigned int DAT_14219e55c;
 struct TESDataHandler;
 extern "C" extern char* DAT_1421a05d0;  // calendar
 extern "C" extern TESDataHandler* DAT_14219ded8;
 extern "C" extern PlayerCharacter* DAT_143230778;  // PlayerCharacter
 extern "C" extern int* DAT_1420b7dc0[];
-extern "C" float Calendar_GetHour(void*);
-extern "C" bool Actor_IsAlarmed(void*);
-extern "C" bool TESPackage_GetUnlockDoorsAtEnd(void*);
-extern "C" bool TESPackage_GetUnlockDoorsAtStart(void*);
-extern "C" bool AIProcess_SetCurrentPackageFromSchedule(void*, void*);
-extern "C" void AIProcess_ClearTarget_MiddleHigh(void*);
-extern "C" void TESDataHandler_EnumReferencesCloseToPoint(void*, void*, void*, float, void*, float, void*, void*);
+extern "C" float Calendar_GetHour(void*);  // 140645fe0
+extern "C" bool Actor_IsAlarmed(void*);  // 140681d60
+extern "C" bool TESPackage_GetUnlockDoorsAtEnd(void*);  // 1404972e0
+extern "C" bool TESPackage_GetUnlockDoorsAtStart(void*);  // 1404972b0
+extern "C" bool AIProcess_SetCurrentPackageFromSchedule(void*, void*);  // 1406ebe40
+extern "C" void AIProcess_ClearTarget_MiddleHigh(void*);  // 140720580
+extern "C" void TESDataHandler_EnumReferencesCloseToPoint(void*, void*, void*, float, void*, float, void*, void*);  // 1401ba6c0
 extern "C" extern "C" char AIProcessUtils_UnLockDoorsatLocation(TESObjectREFR* a1, TESObjectREFR* a2);  // 1406e6530
-extern "C" int* Actor_GetCurrentTarget(void*, void*);
-extern "C" bool TESPackage_IsTargetAnActor(void*, void*);
-extern "C" char* TESPackage_GetEscortTargetForPackage(void*, void*, int);
-extern "C" void AIProcess_SetTarget_MiddleHigh(void*, void*, void*);
-extern "C" void Actor_UnlockLockDoorsProcedure(void*);
-extern "C" void Actor_UpdatePackageStartLocation(void*);
+extern "C" int* Actor_GetCurrentTarget(void*, void*);  // 14067f470
+extern "C" bool TESPackage_IsTargetAnActor(void*, void*);  // 14049d1f0
+extern "C" char* TESPackage_GetEscortTargetForPackage(void*, void*, int);  // 14049cc70
+extern "C" void AIProcess_SetTarget_MiddleHigh(void*, void*, void*);  // 140720440
+extern "C" void Actor_UnlockLockDoorsProcedure(void*);  // 14067f6f0
+extern "C" void Actor_UpdatePackageStartLocation(void*);  // 1406a2200
 extern "C" void sub_1406f71b0(void*, bool);
-extern "C" char* AIProcess_GetRunOncePackage(void*);
-extern "C" void AIProcess_ClearRunOncePackage(void*, void*);
-extern "C" void AIProcess_ClearCurrentDataforProcess(void*, void*);
-extern "C" void ClearIntrusiveListNodes(void*, long long, int);
-extern "C" void AIProcess_StartNewPackage(void*, void*, void*);
+extern "C" char* AIProcess_GetRunOncePackage(void*);  // 140721f50
+extern "C" void AIProcess_ClearRunOncePackage(void*, void*);  // 140722000
+extern "C" void AIProcess_ClearCurrentDataforProcess(void*, void*);  // 140726820
+extern "C" void ClearIntrusiveListNodes(void*, long long, int);  // 1406eff50
+extern "C" void AIProcess_StartNewPackage(void*, void*, void*);  // 1406fd3e0
 extern "C" extern "C" unsigned long long AIProcess_GetProcedureIndexRunning(char* self);  // 1406e9ab0
-extern "C" bool TESPackage_IsScriptPackage(void*);
-extern "C" bool TESPackage_GetIsCreated(void*);
-extern "C" bool TESPackage_GetOncePerDay(void*);
-extern "C" unsigned char Calendar_GetDay(void*);
-extern "C" void Actor_SetRunOnceExtraPackage(void*, void*, unsigned char);
-extern "C" void ActorPackage_Clear(void*, void*);
-extern "C" void AIProcess_SetCurrentPackage(void*, void*, void*);
-extern "C" float PackageSchedule_GetPackageStartTime(void*);
+extern "C" bool TESPackage_IsScriptPackage(void*);  // 1404973d0
+extern "C" bool TESPackage_GetIsCreated(void*);  // 140497360
+extern "C" bool TESPackage_GetOncePerDay(void*);  // 140497320
+extern "C" unsigned char Calendar_GetDay(void*);  // 140645fc0
+extern "C" void Actor_SetRunOnceExtraPackage(void*, void*, unsigned char);  // 14069fe70
+extern "C" void ActorPackage_Clear(void*, void*);  // 1406e0210
+extern "C" void AIProcess_SetCurrentPackage(void*, void*, void*);  // 1406e9970
+extern "C" float PackageSchedule_GetPackageStartTime(void*);  // 1404a56d0
 namespace next_package {
 
 // PACKAGE_DATA::packFlags; src: COMMONLIB (the names of the next two are GUESS (medium))
@@ -244,9 +244,9 @@ static_assert(sizeof(Struct_1406f12b0_ptr) == 0x458, "Struct_1406f12b0_ptr layou
 struct Actor;
 struct PlayerCharacter;
 extern "C" ProcessLists* DAT_14219e570;
-extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int);
-extern "C" void Actor_AttackAlarm_82e70(Actor*, Actor*, unsigned char);
-extern "C" void Actor_SetAngryAtPlayer(Actor*, unsigned char);
+extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int);  // 140154440
+extern "C" void Actor_AttackAlarm_82e70(Actor*, Actor*, unsigned char);  // 140682e70
+extern "C" void Actor_SetAngryAtPlayer(Actor*, unsigned char);  // 1406864b0
 extern "C" float DAT_14209ea68;
 namespace {
 struct Struct_1406f3b70_list;
@@ -312,9 +312,9 @@ struct Struct_1406f6560_owner {
 };
 static_assert(sizeof(Struct_1406f6560_owner) == 0x18, "Struct_1406f6560_owner layout");
 }
-extern "C" float Actor_IsPointDeepUnderWater(Actor* self, float thr, TESObjectCELL* p);
-extern "C" TESPackage* Actor_GetCurrentPackage_a15c0(Actor* a);
-extern "C" unsigned char Actor_Request360LOS(Actor* self, Actor* a, unsigned int b);
+extern "C" float Actor_IsPointDeepUnderWater(Actor* self, float thr, TESObjectCELL* p);  // 140685c30
+extern "C" TESPackage* Actor_GetCurrentPackage_a15c0(Actor* a);  // 1406a15c0
+extern "C" unsigned char Actor_Request360LOS(Actor* self, Actor* a, unsigned int b);  // 1406a2460
 extern "C" char* DAT_1431a5720;
 extern "C" char DAT_14331c458[];
 namespace {
@@ -458,9 +458,9 @@ struct Struct_140701cf0_record {
 };
 static_assert(sizeof(Struct_140701cf0_record) == 0x40, "Struct_140701cf0_record layout");
 }
-extern "C" int BGSEquipType_GetEquipTypeID(TESForm* p);
-extern "C" unsigned long long AIProcess_GetEquippedLeftHand(AIProcess* a);
-extern "C" unsigned long long AIProcess_GetEquippedRightHand(AIProcess* a);
+extern "C" int BGSEquipType_GetEquipTypeID(TESForm* p);  // 1401d74a0
+extern "C" unsigned long long AIProcess_GetEquippedLeftHand(AIProcess* a);  // 1406eb4a0
+extern "C" unsigned long long AIProcess_GetEquippedRightHand(AIProcess* a);  // 1406eb4b0
 // 1406eb4b0
 namespace {
 __forceinline void release_lock(void* lockWord /* src: GUESS (medium) */) {
@@ -503,7 +503,7 @@ struct NiPtr {
     }
 };
 }
-extern "C" void ReturnObjectArrayToPool(void*, char);
+extern "C" void ReturnObjectArrayToPool(void*, char);  // 1406bd610
 namespace {
 // Struct_140721370_sourceObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140721370_sourceObj {
@@ -529,9 +529,9 @@ struct Struct_140721370_holder {
 static_assert(sizeof(Struct_140721370_holder) == 0x10, "Struct_140721370_holder layout");
 }
 struct Obj;
-extern "C" FixedStrings* FixedStrings_GetSingleton(void);
-extern "C" bool sub_1402237f0(void* node);
-extern "C" unsigned long long BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);
+extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
+extern "C" bool RemoveScabbard_237f0(void* node);  // 1402237f0
+extern "C" unsigned long long BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0
 struct BSFadeNode;
 struct TESObjectREFR;
 namespace {
@@ -543,7 +543,7 @@ struct Struct_140722da0_owner {
 static_assert(sizeof(Struct_140722da0_owner) == 0x10, "Struct_140722da0_owner layout");
 }
 extern "C" long long sub_14026eb30(BSFadeNode* obj, unsigned int idx);
-extern "C" unsigned char TESObjectREFR_IsFurniture_ffa60(TESObjectREFR* a);
+extern "C" unsigned char TESObjectREFR_IsFurniture_ffa60(TESObjectREFR* a);  // 1402ffa60
 namespace {
 // Struct_1407233b0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407233b0_inner {
@@ -1108,7 +1108,7 @@ void AIProcess::StoreBonePointers(void* sourceObj__p, NiAVObject* keyObj /* src:
         }
         holder->unk08->unk148 = result;
     LABEL_7:
-        sub_1402237f0((long long*)holder->unk08->unk148);
+        RemoveScabbard_237f0((long long*)holder->unk08->unk148);
     }
 }
 

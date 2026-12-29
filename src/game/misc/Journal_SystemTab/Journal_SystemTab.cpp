@@ -316,7 +316,7 @@ void Journal_SystemTab::Accept(FxDelegateHandler__CallbackProcessor* cbReg__p /*
 }
 
 // sub_1409a7b20  name: Journal_SystemTab::ProcessEvent  // src: GUESS (confidence: medium) (by vtable slot: slot 0x1 of BSTEventSink<BGSSaveLoadManagerEvent>; 1 of 1 other sourced functions in this slot have the name)
-BSEventNotifyControl Journal_SystemTab::sub_1409a7b20(unsigned char* eventType /* src: GUESS (medium) */) {
+BSEventNotifyControl Journal_SystemTab::ProcessEvent_a7b20(unsigned char* eventType /* src: GUESS (medium) */) {
     SKD_FN(1409a7b20);
     BSTEventSink* self /* src: GUESS (low) */ = (BSTEventSink*)this;
     if (*eventType == 3)

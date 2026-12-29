@@ -521,7 +521,7 @@ void bhkRefObject::UnregisterCollisionListener() {
 
 // sub_140405c30  name: TESHavokUtilities::IsNonSelfDamagingThrownObject  // src: FO4_PDB (order: between 140405b00 and 140405c60; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 37, here 41)
 // sub_140405c30: null-checked bool probe on a1->+0x10 with id 0x4cb2f via sub_141047ea0
-bool bhkRefObject::sub_140405c30() {
+bool bhkRefObject::IsNonSelfDamagingThrownObject() {
     SKD_FN(140405c30);
     return this && ((hkpWorldObject*)this->referencedObject)->hasProperty(0x4cb2f);
 }

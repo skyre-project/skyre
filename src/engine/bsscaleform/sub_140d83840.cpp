@@ -58,7 +58,7 @@ static_assert(sizeof(Struct_140d83840_table) == 0x10, "Struct_140d83840_table la
 // the key bytes), releasing the old table.
 extern "C" float crt_logf(float x);  // 1415a993c: logf
 extern "C" long long GHashSetBase_CheckExpand_7e930(void* table, long long a2);  // 140d7e930
-extern "C" long long sub_140d7bcc0(void* holder);
+extern "C" long long GHashSetBase_dtor_7bcc0(void* holder);  // 140d7bcc0
 extern "C" unsigned long long GStringLH_CopyConstructHelper(void* dst, void* src);  // 140cfe4b0
 extern "C" void GString_assign_fd1f0(void* dst, void* src);  // 140cfd1f0
 
@@ -179,6 +179,6 @@ extern "C" long long sub_140d83840(long long* table_ref /* src: GUESS (medium) *
     }
     *table_ref = (long long)new_table;
     new_table = 0;
-    sub_140d7bcc0(&new_table);
+    GHashSetBase_dtor_7bcc0(&new_table);
     return 0;
 }

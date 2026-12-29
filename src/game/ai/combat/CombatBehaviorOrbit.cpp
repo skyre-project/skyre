@@ -159,7 +159,7 @@ struct RelGuard {
     }
 };
 }
-extern "C" CombatBehaviorTreeNodeObject* sub_1408aecd0();
+extern "C" CombatBehaviorTreeNodeObject* CombatBehaviorOrbit_Create();  // 1408aecd0
 struct CombatBehaviorTreeNode;
 struct MemoryManager;
 namespace {
@@ -185,8 +185,8 @@ struct Struct_1408aa8a0_self {
 static_assert(sizeof(Struct_1408aa8a0_self) == 0x10, "Struct_1408aa8a0_self layout");
 }
 struct VObj;
-extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);
-extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);
+extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140736e90
+extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 struct BGSLoadGameBuffer;
 namespace {
 // Struct_1408aa8e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -197,8 +197,8 @@ struct Struct_1408aa8e0_self {
 };
 static_assert(sizeof(Struct_1408aa8e0_self) == 0x10, "Struct_1408aa8e0_self layout");
 }
-extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 namespace {
 struct RcObj {
     void** vt;
@@ -348,7 +348,7 @@ void CombatBehaviorOrbit::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medi
 void CombatBehaviorOrbit::LoadGame(BGSLoadGameBuffer* stream) {
     SKD_FN(1408aa8e0);
     Struct_1408aa8e0_self* self = (Struct_1408aa8e0_self*)this;
-    CombatProjectileAimController* newRef = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     RcObj* oldRef = (RcObj*)self->unk00;  // src: GUESS (medium)
     if (self->unk00 != (void*)newRef) {
         if (newRef)

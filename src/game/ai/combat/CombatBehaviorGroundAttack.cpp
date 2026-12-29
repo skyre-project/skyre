@@ -134,7 +134,7 @@ extern "C" void ProcessLists_CollectRefsAboveBoundRadius(void* a1, void* a2);  /
 extern "C" char* CombatDisableActionController_ctor(char* a1, char* a2);  // 1408bcb50
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" long long CombatPath_AddPathRecord(char* a1, unsigned* a2);  // 1408d9320
-extern "C" void* sub_1408eda70(void* a1, float* a2, float a3, float a4, int a5, int a6);
+extern "C" void* CombatPathUtilities_CreateLandingPath(void* a1, float* a2, float a3, float a4, int a5, int a6);  // 1408eda70
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
@@ -331,7 +331,7 @@ struct Struct_1408ab220_self {
 static_assert(sizeof(Struct_1408ab220_self) == 0x18, "Struct_1408ab220_self layout");
 }
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_1408aa950  name: CombatBehaviorGroundAttack::Enter  // src: FO4_PDB (order: between 1408aa8e0 and 1408ab1d0; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 1179, here 1267)
 // sub_1408aa950: initializes pathing/avoidance obstacle data and avoidance handler for an actor/command
@@ -405,7 +405,7 @@ void CombatBehaviorGroundAttack::Enter() {
         float pt[6];  // sub_1402f0b70 writes a qword at +0x10
         TESObjectREFR_GetWorldLocation(target, (unsigned*)pt);
         float vcall_res = actor->GetHeading(0);
-        Struct_1408aa950_newPath* newPath = (Struct_1408aa950_newPath*)sub_1408eda70(actor, pt, vcall_res, xmm6_val, 1, 3);  // src: GUESS (medium)
+        Struct_1408aa950_newPath* newPath = (Struct_1408aa950_newPath*)CombatPathUtilities_CreateLandingPath(actor, pt, vcall_res, xmm6_val, 1, 3);  // src: GUESS (medium)
 
         NiRefObject* oldPath = (NiRefObject*)this->path;  // src: GUESS (medium)
         if (((char*)oldPath) != (char*)newPath) {
@@ -650,7 +650,7 @@ void CombatBehaviorGroundAttack::SaveGame(BGSSaveGameBuffer* stream /* src: GUES
 void CombatBehaviorGroundAttack::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408ab220);
     Struct_1408ab220_self* self /* src: GUESS (medium) */ = (Struct_1408ab220_self*)this;
-    CombatProjectileAimController* newRef = sub_140855090(stream);  // src: GUESS (medium) (result of sub_140855090)
+    CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium) (result of sub_140855090)
     NiRefObject* oldRef = (NiRefObject*)self->unk00;  // src: GUESS (medium) (slot at +0 before overwrite)
     if (self->unk00 != (void*)newRef) {
         if (newRef)
@@ -659,7 +659,7 @@ void CombatBehaviorGroundAttack::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)  // release old object
             oldRef->DeleteThis();
     }
-    CombatProjectileAimController* newRef2 = sub_140855090(stream);  // src: GUESS (medium) (result of sub_140855090)
+    CombatProjectileAimController* newRef2 = ReadTaggedObject_55090(stream);  // src: GUESS (medium) (result of sub_140855090)
     NiRefObject* oldRef2 = (NiRefObject*)self->unk08;  // src: GUESS (medium) (slot at +8 before overwrite)
     if ((volatile long*)oldRef2 != (volatile long*)newRef2) {
         if (newRef2)

@@ -112,7 +112,7 @@ struct bhkCollisionObject : public bhkNiCollisionObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkCollisionObject* DeletingDtor(unsigned int a2);       // sub_1402f9300
-    SKD_METHOD void sub_1403f9650(bhkCollisionObject* ownerB /* src: GUESS (medium) */); // sub_1403f9650
+    SKD_METHOD void ConstrainCartToHorse(bhkCollisionObject* ownerB /* src: GUESS (medium) */); // sub_1403f9650
     SKD_METHOD void UpdateReferenceStatistics(void* counters__p); // sub_1402e2150
     SKD_METHOD bhkRigidBody* func();                    // sub_1402fa190
     SKD_METHOD unsigned long long SetCollisionGroup(char* info /* src: GUESS (low) */); // sub_14104daa0

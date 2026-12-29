@@ -75,8 +75,8 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" long long GHashSetBase_GHashNode_GASString_GASFunctionRef_Clear(long long* a1);  // 140d1eb50
-extern "C" long long sub_140d1eaa0(char** a1);
-extern "C" long long sub_140d1ebe0(long long* a1);
+extern "C" long long GHashSetBase_Clear_1eaa0(char** a1);  // 140d1eaa0
+extern "C" long long GHashSetBase_Clear_1ebe0(long long* a1);  // 140d1ebe0
 
 namespace {
 struct Val {
@@ -148,8 +148,8 @@ extern "C" long long sub_140d2c950(GVClass_141a28d10* a1, char a2) {
         a1->unk550 = 0;
     }
     GHashSetBase_GHashNode_GASString_GASFunctionRef_Clear((long long*)&a1->unk508);
-    sub_140d1eaa0((char**)&a1->unk510);
-    long long r = sub_140d1ebe0((long long*)&a1->unk500);
+    GHashSetBase_Clear_1eaa0((char**)&a1->unk510);
+    long long r = GHashSetBase_Clear_1ebe0((long long*)&a1->unk500);
     a1->unk518 = 0;
     return r;
 }

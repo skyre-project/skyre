@@ -93,7 +93,7 @@ void* bhkCharacterController_GetCurrentShape(void*);
 void hkpListShape_enableChild(void*, unsigned);
 void BitArray_ClearBit(void*, unsigned);
 void* hkpWorld_AddPhantom(void*, void*);
-void sub_140b54b70(void*, void*, unsigned);
+void hkpWorld_addEntity(void*, void*, unsigned);
 void hkpWorld_RemovePhantom(void*, void*);
 void hkpWorld_RemoveEntity(void*, void*, void*);
 void bhkWorld_LockForWrite(void*);
@@ -132,7 +132,7 @@ struct ObjGuard {
     ~ObjGuard() {
         if (a && b) {
             if (hasLink(b + 0x20))
-                sub_140b54b70(a, b, 1);
+                hkpWorld_addEntity(a, b, 1);
             else
                 hkpWorld_AddPhantom(a, b);
         }

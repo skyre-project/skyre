@@ -895,7 +895,7 @@ extern "C" unsigned int BSRandom_UnsignedInt(unsigned int* generator, unsigned i
 extern "C" void SendDialogueMenuUpdate();  // 14098e5a0
 extern "C" DialogueResponse* sub_1405edf10(DialogueSpeakerRecord* dialogue);
 extern "C" void MenuTopicManager_SpeakerShutMenu(MenuTopicManager* manager, TESForm* speaker, bool shutMenu);  // 1405f0ad0
-extern "C" void* sub_1403f2930(TESTopicInfo* info);
+extern "C" void* BSTHashMap_Find_f2930(TESTopicInfo* info);  // 1403f2930
 extern "C" TESTopic* TESPackage_GetDialogueTopic(const TESPackage* package);  // 140497680
 extern "C" ActorPackageData* ExtraDataList_GetActorPackageData(clib::ExtraDataList* extraList);  // 14016db10
 extern "C" TESTopicInfo* BGSTopicSubtypeUnion_GetTopicInfo(int* topicData, Actor* speaker, TESObjectREFR* listener, bool* result);  // 1403ae570
@@ -993,7 +993,7 @@ __forceinline void PlayVoiceSound(Actor* actor, const BGSSoundDescriptorForm* de
 // Starts the voice file. While it is still being loaded this is tried again each frame.
 __forceinline bool SpeakVoiceFile(Actor* actor, const DialogueResponse* response, TESTopicInfo* info) {
     const bool loadInBackground = bBackgroundLoadLipFiles_BackgroundLoad;
-    void* soundOutput = info ? sub_1403f2930(info) : nullptr;
+    void* soundOutput = info ? BSTHashMap_Find_f2930(info) : nullptr;
     clib::BSSoundHandle newSound;
     newSound.soundID = 0xFFFFFFFF;
     newSound.assumeSuccess = false;

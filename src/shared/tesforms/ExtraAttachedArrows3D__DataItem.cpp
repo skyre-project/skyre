@@ -20,8 +20,8 @@
 #include "global_names.h"  // global names
 #include "types/Struct_14018adb0.h"
 struct BSFadeNode;
-extern "C" void TaskQueueInterface_QueueNodeDetach(void* a, BSFadeNode* obj);
-extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();
+extern "C" void TaskQueueInterface_QueueNodeDetach(void* a, BSFadeNode* obj);  // 140667ad0
+extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void* DAT_143242650;
 namespace {
 extern "C" __declspec(thread) unsigned g_tlsTag768;
@@ -70,11 +70,11 @@ struct Struct_14018a9c0_record {
 };
 static_assert(sizeof(Struct_14018a9c0_record) == 0x18, "Struct_14018a9c0_record layout");
 }
-extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* w, const TESForm* v, int flag);
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* w, const void* buf, unsigned int n, int m, int flag);
-extern "C" void* BGSSaveGameBuffer_SaveData(BGSSaveGameBuffer* w, const void* buf, int n, int flag);
-extern "C" unsigned long long NiAVObject_GetCollisionObject(unsigned long long v);
-extern "C" long long sub_140223d10(BSFadeNode* obj, long long key, char a, char b, char c);
+extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* w, const TESForm* v, int flag);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* w, const void* buf, unsigned int n, int m, int flag);  // 140639f00
+extern "C" void* BGSSaveGameBuffer_SaveData(BGSSaveGameBuffer* w, const void* buf, int n, int flag);  // 140639f80
+extern "C" unsigned long long NiAVObject_GetCollisionObject(unsigned long long v);  // 140405a50
+extern "C" long long GetCollisionObjectIndexInSceneGraph_23d10(BSFadeNode* obj, long long key, char a, char b, char c);  // 140223d10
 extern "C" __declspec(dllimport) unsigned long GetTickCount(void);
 extern "C" void* DAT_1431df300;
 extern "C" PlayerCharacter* DAT_143230778;
@@ -94,9 +94,9 @@ extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dbda8[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" void* RTDynamicCast_a97da(void* p, long offset, void* from, void* to, int isRef);
+extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
+extern "C" void* RTDynamicCast_a97da(void* p, long offset, void* from, void* to, int isRef);  // 1415a97da
 extern "C" void sub_140cde520(char* mm, void* ptr, bool aligned);
 namespace {
 struct NiPoint3 {
@@ -109,7 +109,7 @@ struct NiMatrix3 {
 
 struct Node;
 }
-extern "C" NiNode* NiNode_Ctor(NiNode* self, unsigned short n);
+extern "C" NiNode* NiNode_Ctor(NiNode* self, unsigned short n);  // 140ee1940
 // 140ee1940
 namespace {
 struct Node {
@@ -289,7 +289,7 @@ void ExtraAttachedArrows3D__DataItem::SaveGame(BGSSaveGameBuffer* writer /* src:
         }
         if (record->unk00 != nullptr && handle != 0) {
             unsigned long long key = NiAVObject_GetCollisionObject(record->unk00->unk30);  // src: GUESS (medium)
-            int result = sub_140223d10((BSFadeNode*)handle, key, true, true, true);  // src: GUESS (medium)
+            int result = GetCollisionObjectIndexInSceneGraph_23d10((BSFadeNode*)handle, key, true, true, true);  // src: GUESS (medium)
             ok = (-1 < result);
             status = result;
         }
@@ -385,7 +385,7 @@ bool ExtraAttachedArrows3D__DataItem::GetTreeIndex(BSFadeNode* searchCtx /* src:
     if (!node || !searchCtx)
         return 0;
     long long collisionObj = (long long)((NiCollisionObject * (*)(NiAVObject * p1)) NiAVObject_GetCollisionObject)((NiAVObject*)(node->unk30));  // src: GUESS (medium)
-    int result = ((long long (*)(BSFadeNode* p1, long long, char p3, char p4, char p5))sub_140223d10)(searchCtx, collisionObj, true, true, true);  // src: GUESS (medium)
+    int result = ((long long (*)(BSFadeNode* p1, long long, char p3, char p4, char p5))GetCollisionObjectIndexInSceneGraph_23d10)(searchCtx, collisionObj, true, true, true);  // src: GUESS (medium)
     *outHandle = result;
     return result >= 0;
 }

@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1407f5b70_owner) == 0xA0, "Struct_1407f5b70_owner la
 }
 
 extern "C" NiLight* TESObjectLIGH_GenDynamic(TESObjectLIGH* param_1, TESObjectREFR* param_2, NiAVObject* param_3, unsigned char param_4, char param_5, char param_6);  // 140274390: TESObjectLIGH::GenDynamic
-extern "C" void sub_140404ff0(void* self);
+extern "C" void TESHavokUtilities_RemoveHavokFromSceneGraph(void* self);  // 140404ff0
 extern "C" void sub_1407f5dd0(ReferenceEffectLightAttachment* self, TESObjectREFR* obj);
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930: NiAVObject::Update
 extern "C" void NiTimeController_StartAnimations(void* p1);  // 140ef84e0: NiTimeController::StartAnimations
@@ -47,7 +47,7 @@ extern "C" float DAT_141900e18;
 extern "C" void sub_1407f5b70(ReferenceEffectLightAttachment* self /* src: GUESS (high) */, TESObjectREFR* obj /* src: GUESS (medium) */) {
     NiAVObject* ctrl = (NiAVObject*)self->attachNode;  // src: GUESS (medium)
     if (ctrl) {
-        sub_140404ff0(ctrl);
+        TESHavokUtilities_RemoveHavokFromSceneGraph(ctrl);
         sub_1407f5dd0(self, obj);
         if (appTimer_2 < fHitEffectThresholdMod_Combat) {
             NiNode* target = (NiNode*)self->attachNode;  // src: GUESS (low)

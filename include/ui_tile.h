@@ -8,7 +8,7 @@
 
 extern "C" void AnimatedFloat_Update(ui::Tween* tween, float seconds);  // 1415ed0f0: Tween::Update
 extern "C" void sub_1415f5aa0(UI_image* image, UIImageTextureSlot* picture);       // SetPicture, not inlined
-extern "C" float sub_1415f50e0(UI_Text* text);  // the width of the text
+extern "C" float UIText_MeasureSelectedString_f50e0(UI_Text* text);  // 1415f50e0: the width of the text
 extern "C" bool sub_1415e3a50(unsigned long long key);                             // whether a downloaded picture is there
 extern "C" UIImageTextureSlot* sub_1415e3c30(unsigned long long key);              // the picture, or one that stands in for it
 extern "C" ui::PictureRecord* DAT_14369aff8;                                       // a second list of the menu's own pictures: the icons

@@ -75,11 +75,11 @@ struct hkbManualSelectorGenerator : public hkbGenerator {
     unsigned char _pad_5A[0x6];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char* sub_140b032c0(hkbManualSelectorGenerator* gen /* name src: FO4_PDB */); // sub_140b032c0
-    SKD_METHOD unsigned char sub_140b034e0();           // sub_140b034e0
-    SKD_METHOD void* sub_140b03500(void* context /* src: GUESS (medium) */); // sub_140b03500
-    SKD_METHOD char sub_140b03710(void* a2);            // sub_140b03710
-    SKD_METHOD int sub_140b03820(char** contextPtr /* src: GUESS (medium) */, char* context); // sub_140b03820
+    SKD_METHOD char* ctor(hkbManualSelectorGenerator* gen /* name src: FO4_PDB */); // sub_140b032c0
+    SKD_METHOD unsigned char Activate_034e0();           // sub_140b034e0
+    SKD_METHOD void* Update_03500(void* context /* src: GUESS (medium) */); // sub_140b03500
+    SKD_METHOD char isValid_03710(void* a2);            // sub_140b03710
+    SKD_METHOD int UpdateSync_03820(char** contextPtr /* src: GUESS (medium) */, char* context); // sub_140b03820
 };
 
 static_assert(sizeof(hkbManualSelectorGenerator) == 0x60, "hkbManualSelectorGenerator layout");

@@ -151,7 +151,7 @@ struct NiNode : public NiAVObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void CompactChildren() noexcept;         // sub_14021fc10
-    SKD_METHOD bool sub_1402237f0();                    // sub_1402237f0
+    SKD_METHOD bool RemoveScabbard();                    // sub_1402237f0
     SKD_METHOD void* ProcessAddonNodeList();            // sub_14025bf70
     SKD_METHOD void UpdateSelectedDownwardPass(char* ctx /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */);           // sub_140ee2680
     SKD_METHOD void UpdateRigidDownwardPass(char* updateData /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */);           // sub_140ee2a40
@@ -163,7 +163,7 @@ struct NiNode : public NiAVObject {
     SKD_METHOD long long SetFadeState(char value /* src: GUESS (medium) */); // sub_141007a20
     SKD_METHOD void ConvertChildGeometryToBSGeometry(void* ctx /* src: GUESS (low) */, unsigned int cloneFlags /* src: GUESS (low) */, NiAVObjectPalette* link /* src: GUESS (medium) */, char mode /* src: GUESS (low) */); // sub_14101b9e0
     SKD_METHOD bool HasVisitedMatchingEntry(char visitFlag /* src: GUESS (low) */, char skipTargetCheck /* src: GUESS (medium) */); // sub_14104ce70
-    SKD_METHOD bool sub_1401ee0e0(char* map__p /* src: GUESS (medium) */, unsigned* cursor /* src: GUESS (medium) */); // sub_1401ee0e0
+    SKD_METHOD bool SwapTexturesRecurse(char* map__p /* src: GUESS (medium) */, unsigned* cursor /* src: GUESS (medium) */); // sub_1401ee0e0
     SKD_METHOD void* FindChildOfTypeRecursive();        // sub_1402757e0
     SKD_METHOD NiNode* Ctor(unsigned short n);          // sub_140ee1940
     SKD_METHOD void ParseNameForValue(void* child__p, bool firstAvail /* src: GUESS (high) */);       // sub_140ee1b00

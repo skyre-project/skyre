@@ -476,7 +476,7 @@ struct ExtraLitWaterRefs : MMObj {
 };
 extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
 extern "C" void* Destructible_QDestructibleObjects(void);  // 1401d6d50
-extern "C" bool sub_1401d6fb0(long long* self, int* key);  // 1401d6fb0
+extern "C" bool NiTMapBase_RemoveAt(long long* self, int* key);  // 1401d6fb0
 extern "C" int DAT_14219e55c;
 namespace {
 // Struct_1401d6010_fileArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -954,7 +954,7 @@ struct Opaque_1402fc9e0_ownerParam;
 struct BSStringPool__Entry;
 extern "C" bool BSString_Assign_9ebc0(char* dest /* src: GUESS (medium) */, const char* src /* src: GUESS (medium) */, unsigned int want /* src: GUESS (low) */);  // 14019ebc0
 extern "C" void TESObjectREFR_GetModel(TESObjectREFR* self);  // 1402eeb70
-extern "C" char sub_140549600(NiNode* key /* src: GUESS (low) */, void* altCtx /* src: GUESS (low) */, void* outCtx /* src: GUESS (low) */);
+extern "C" char AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(NiNode* key /* src: GUESS (low) */, void* altCtx /* src: GUESS (low) */, void* outCtx /* src: GUESS (low) */);  // 140549600
 namespace {
 struct Guard {
     char* ctx;  // src: GUESS (low)
@@ -2408,7 +2408,7 @@ unsigned char TESObjectREFR::GetAnimationGraphPath(NiNode* lookupKey /* src: GUE
     unsigned char found = 0;  // src: GUESS (medium)
     if (useAltLookup)
         altCtx = (Opaque_1402fc9e0_ownerParam*)((void* (*)(TESObjectREFR*))TESObjectREFR_GetModel)(this);
-    if (sub_140549600(lookupKey, altCtx, &g.ctx)) {
+    if (AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(lookupKey, altCtx, &g.ctx)) {
         found = 1;
         BSString_Assign_9ebc0(out, g.ctx, 0);
     }

@@ -168,7 +168,7 @@ struct TESPackage : public TESForm {
     static SKD_METHOD unsigned long long* CreatePackage(unsigned packType /* src: GUESS (medium) */, Actor* extra2 /* src: GUESS (low) */, BGSPackageDataLocation* extra3 /* src: GUESS (low) */, BGSPackageDataLocation* extra4 /* src: GUESS (low) */); // sub_140496a80
     SKD_METHOD bool QualifyAsCurrentPackage(Actor* actor /* src: GUESS (high) */); // sub_14049d800
     SKD_METHOD float GetPackageRadiusActorToLocation(TESObjectREFR* loadContext /* src: GUESS (low) */, char selectData /* src: GUESS (medium) */); // sub_14049e290
-    SKD_METHOD void* sub_1406e1000();                   // sub_1406e1000
+    SKD_METHOD void* CreateActorPackageData();                   // sub_1406e1000
     SKD_METHOD void SetPackageLocation(PackageLocation* p /* src: GUESS (medium) */); // sub_140497dd0
     SKD_METHOD void SetPackageTarget(Struct_1404a5840* target /* src: GUESS (low) */); // sub_1404982d0
     SKD_METHOD void SetPackageConditions(void** srcConditions /* src: GUESS (medium) */); // sub_1404983f0

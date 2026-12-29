@@ -58,7 +58,7 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-extern "C" long long sub_140f1ed40(void*, void*, void*);
+extern "C" long long NiAccumulator_CopyMembers(void*, void*, void*);  // 140f1ed40
 
 // sub_140f1e680  name: NiBackToFrontAccumulator::IsEqual  // src: COMMONLIB (vtable slot 0x1c: bool IsEqual(NiObject* a_object) override)
 bool NiBackToFrontAccumulator::IsEqual(NiObject* object) {
@@ -237,5 +237,5 @@ NiBackToFrontAccumulator* NiBackToFrontAccumulator::CreateObject() {
 long long NiBackToFrontAccumulator::CopyMembers(void* b, void* c) {
     SKD_FN(140f1e630);
     void* a = (void*)this;
-    return sub_140f1ed40(a, b, c);
+    return NiAccumulator_CopyMembers(a, b, c);
 }

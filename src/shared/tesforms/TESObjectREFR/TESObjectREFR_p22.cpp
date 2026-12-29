@@ -121,7 +121,7 @@ static_assert(sizeof(Struct_1402e57b0_obj) == 0x18, "Struct_1402e57b0_obj layout
 }
 extern "C" char DAT_143337888[];
 extern "C" char* sub_140b4b240(void* tagValue /* src: GUESS (low) */, void* out /* src: GUESS (low) */);
-extern "C" bool sub_1402e57b0(Struct_1402e57b0_node* node);
+extern "C" bool TESObjectREFR_IsHavokStillActive(Struct_1402e57b0_node* node);
 struct BGSAddonNode;
 struct NiAVObject;
 namespace {
@@ -146,7 +146,7 @@ extern "C" void BSParticleSystemManager_AddEmitter(BSParticleSystemManager*, uns
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" BSParticleSystemManager* DAT_14332e308;
 extern "C" char DAT_143327880[];
-extern "C" unsigned char sub_1402e5e10(NiNode* self);
+extern "C" unsigned char TESObjectREFR_AddMasterParticleAddonNodes(NiNode* self);  // 1402e5e10
 namespace {
 // Struct_1402e5f10_apNode: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402e5f10_apNode {
@@ -172,8 +172,8 @@ struct Struct_1402e5f10_entry {
 };
 static_assert(sizeof(Struct_1402e5f10_entry) == 0x8, "Struct_1402e5f10_entry layout");
 }
-extern "C" unsigned char sub_1402e5f10(NiNode* apNode);
-extern "C" void sub_1402f78b0(BSFadeNode* self, void* rec);
+extern "C" unsigned char TESObjectREFR_RemoveMasterParticleAddonNodes(NiNode* apNode);  // 1402e5f10
+extern "C" void BSVisit_TraverseScenegraphNodes_CullAddonsFunctor(BSFadeNode* self, void* rec);  // 1402f78b0
 struct BSFadeNode;
 struct TESObjectCELL;
 namespace {
@@ -459,7 +459,7 @@ extern "C" BSExtraData* ExtraDataList_Add(void*, BSExtraData*);  // 14017e0e0
 extern "C" BSExtraData* BaseExtraList_GetExtraByType(void*, unsigned long long);  // 14017e840
 extern "C" unsigned int* sub_1401824d0(ExtraReservedMarkers*, void*, int);
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void*, void*);  // 1402676c0
-extern "C" unsigned int* sub_1401820a0(void*, void*, int);
+extern "C" unsigned int* FindValidHandleByKey_820a0(void*, void*, int);  // 1401820a0
 extern "C" void ExtraUsedMarkers_SetMarkerUsed(void*, unsigned, void**, char);  // 140181f50
 extern "C" void ExtraReservedMarkers_SetMarkerReserved(ExtraReservedMarkers*, int, TESObjectREFR*, bool);  // 140182280
 // 140182280
@@ -610,17 +610,17 @@ struct Struct_1406cf420_self {
 static_assert(sizeof(Struct_1406cf420_self) == 0x100, "Struct_1406cf420_self layout");
 }
 extern "C" void sub_140727e90(void* a, void* b);
-extern "C" bool sub_140172d30(void*);
-extern "C" bool sub_140170940(void*, unsigned int);
+extern "C" bool ExtraDataList_HasQuestObjectAlias(void*);  // 140172d30
+extern "C" bool ExtraDataList_GetAction(void*, unsigned int);  // 140170940
 extern "C" unsigned long long ExtraDataList_GetActionRef(void*);  // 140170c20
 extern "C" char DAT_141b5be28[];
-extern "C" void sub_140277a80();
-extern "C" void* sub_140164480(void*);
-extern "C" void* sub_14016a610(void*);
-extern "C" unsigned long long sub_14016a4c0(void*);
+extern "C" void TESBoundObject_GetBoundSize();  // 140277a80
+extern "C" void* ExtraDataList_GetLock(void*);  // 140164480
+extern "C" void* ExtraDataList_GetMultiBoundRef(void*);  // 14016a610
+extern "C" unsigned long long ExtraDataList_GetEmittanceSource(void*);  // 14016a4c0
 extern "C" void* ExtraDataList_GetRandomTeleportMarker(void*);  // 140166e40
-extern "C" unsigned char sub_140165790(void*);
-extern "C" void* sub_140165910(void*);
+extern "C" unsigned char ExtraDataList_IsEnableStateInverse(void*);  // 140165790
+extern "C" void* ExtraDataList_GetEnableStateChildren(void*);  // 140165910
 
 // sub_1402e39d0  name: TESObjectREFR::GetSavedFormType  // src: COMMONLIB (vtable slot 0x15: FormType GetSavedFormType() const override)
 // sub_1402e39d0: map object at +0x40 form type and flags to enum ID
@@ -783,7 +783,7 @@ bool TESObjectREFR::IsHavokStillActive(void* node__p) {
         unsigned short cnt = container->unk122;  // src: GUESS (medium)
         for (unsigned int i = 0; i < cnt; i++) {  // src: GUESS (medium)
             Opaque_1402e57b0_child* child = (Opaque_1402e57b0_child*)((char**)container->unk118)[(size_t)i];  // src: GUESS (medium)
-            if (sub_1402e57b0((Struct_1402e57b0_node*)child))
+            if (TESObjectREFR_IsHavokStillActive((Struct_1402e57b0_node*)child))
                 return true;
         }
     }
@@ -820,7 +820,7 @@ unsigned char TESObjectREFR::AddMasterParticleAddonNodes(NiNode* self /* src: GU
             Struct_1402e5e10_child* child = (Struct_1402e5e10_child*)childArray[idx];  // src: GUESS (medium)
             if (child != 0) {
                 NiNode* entry = (NiNode*)((NiObject*)child)->AsNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
-                if (entry != 0) found |= sub_1402e5e10(entry);  // src: GUESS (low)
+                if (entry != 0) found |= TESObjectREFR_AddMasterParticleAddonNodes(entry);  // src: GUESS (low)
             }
             next = (unsigned int)idx + 1;
             idx = next;
@@ -868,7 +868,7 @@ void TESObjectREFR::CullAddonNodes(BSFadeNode* self, unsigned char value /* src:
     SKD_FN(1402e6480);
     unsigned char record[24];  // src: GUESS (medium) (per header comment: "record")
     record[0] = value;
-    sub_1402f78b0(self, record);
+    BSVisit_TraverseScenegraphNodes_CullAddonsFunctor(self, record);
 }
 
 // sub_1402e87e0  name: TESObjectREFR::DropAddOn3DReplacement  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; TESObjectREFR::DropAddOn3DReplacement: copies the transform of the model that an actor held onto the dropped reference's own and attaches it; called when things are dropped or disarmed)
@@ -1224,7 +1224,7 @@ bool TESObjectREFR::SetMarkerUsed(unsigned markerId /* src: GUESS (low) */, void
             if (!ok) goto L4e3;
         }
         {
-            void* mapping = sub_1401820a0(marker, &markersRef, markerId);  // src: GUESS (low)
+            void* mapping = FindValidHandleByKey_820a0(marker, &markersRef, markerId);  // src: GUESS (low)
             void** prevOwner = 0;  // src: GUESS (low) -- existing mapping target
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(mapping, &prevOwner);
             created = prevOwner;
@@ -1475,7 +1475,7 @@ void TESObjectREFR::SetItemOriginalReference(int* arg /* src: GUESS (low) */) {
 bool TESObjectREFR::GetQuestObject() {
     SKD_FN(1402e5a50);
     char* a = (char*)this;
-    return sub_140172d30(a + 0x70);
+    return ExtraDataList_HasQuestObjectAlias(a + 0x70);
 }
 
 // sub_1402e6600  name: TESObjectREFR::Is3DCritical  // src: FO4_PDB (TESObjectREFR::Is3DCritical; confidence: high; stands at the same place in 2 paired functions; size 1.0)
@@ -1490,7 +1490,7 @@ bool TESObjectREFR::Is3DCritical() {
 bool TESObjectREFR::GetAction(unsigned int b) {
     SKD_FN(1402e7a20);
     char* a = (char*)this;
-    return sub_140170940(a + 0x70, b);
+    return ExtraDataList_GetAction(a + 0x70, b);
 }
 
 // sub_1402e7b50  name: TESObjectREFR::GetActionRef  // src: FO4_PDB (TESObjectREFR::GetActionRef; confidence: medium; stands at the same place in 1 paired function; size 1.0)
@@ -1506,7 +1506,7 @@ float TESObjectREFR::GetModelBoundSize() {
     char* a = (char*)this;
     char* t1 = *(char**)(a + 0x40);
     if ((unsigned long long)(unsigned long long)(t1) != 0) {
-        return ((float (*)(char*))sub_140277a80)(t1);
+        return ((float (*)(char*))TESBoundObject_GetBoundSize)(t1);
     }
     float t2 = *(float*)(DAT_141b5be28);
     return t2;
@@ -1516,21 +1516,21 @@ float TESObjectREFR::GetModelBoundSize() {
 void* TESObjectREFR::GetMyLock() {
     SKD_FN(140301410);
     char* a = (char*)this;
-    return sub_140164480(a + 0x70);
+    return ExtraDataList_GetLock(a + 0x70);
 }
 
 // sub_140301da0  name: TESObjectREFR::GetMultiBoundRef  // src: FO4_PDB (TESObjectREFR::GetMultiBoundRef; confidence: medium; stands at the same place in 1 paired function; size 1.0)
 void* TESObjectREFR::GetMultiBoundRef() {
     SKD_FN(140301da0);
     char* a = (char*)this;
-    return sub_14016a610(a + 0x70);
+    return ExtraDataList_GetMultiBoundRef(a + 0x70);
 }
 
 // sub_140301ff0  name: TESObjectREFR::GetEmittanceSource  // src: FO4_PDB (TESObjectREFR::GetEmittanceSource; confidence: medium; stands at the same place in 1 paired function; size 1.0)
 unsigned long long TESObjectREFR::GetEmittanceSource() {
     SKD_FN(140301ff0);
     char* a = (char*)this;
-    return sub_14016a4c0(a + 0x70);
+    return ExtraDataList_GetEmittanceSource(a + 0x70);
 }
 
 // sub_140302030  name: TESObjectREFR::GetRandomTeleportMarker  // src: FO4_PDB (TESObjectREFR::GetRandomTeleportMarker; confidence: medium; stands at the same place in 1 paired function; size 1.0)
@@ -1544,14 +1544,14 @@ void* TESObjectREFR::GetRandomTeleportMarker() {
 unsigned char TESObjectREFR::GetEnableStateInverse() {
     SKD_FN(140302ff0);
     char* a = (char*)this;
-    return sub_140165790(a + 0x70);
+    return ExtraDataList_IsEnableStateInverse(a + 0x70);
 }
 
 // sub_1403033d0  name: TESObjectREFR::GetEnableStateChildList  // src: FO4_PDB (TESObjectREFR::GetEnableStateChildList; confidence: high; stands at the same place in 2 paired functions; size 1.0)
 void* TESObjectREFR::GetEnableStateChildList() {
     SKD_FN(1403033d0);
     char* a = (char*)this;
-    return sub_140165910(a + 0x70);
+    return ExtraDataList_GetEnableStateChildren(a + 0x70);
 }
 
 // sub_1402e4a30  name: TESObjectREFR::SetFlag80000  // src: GUESS (confidence: low) (sets or clears bit 0x80000 of dword at +0x10; caller is Reference::FinishAttach)

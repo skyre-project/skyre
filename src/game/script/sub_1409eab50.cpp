@@ -33,7 +33,7 @@ struct Struct_1409eab50_table {
 static_assert(sizeof(Struct_1409eab50_table) == 0x30, "Struct_1409eab50_table layout");
 }
 
-extern "C" bool sub_1409cf9b0(BSStorage* a, unsigned int b);
+extern "C" bool GameScript_WriteFormIDToSave(BSStorage* a, unsigned int b);  // 1409cf9b0
 
 extern "C" unsigned int sub_1409eab50(Struct_1409eab50_table* table /* src: GUESS (low) */, Struct_1409eab50_filter* filter /* src: GUESS (low) */) {
     char* entries = (char*)table->unk28;  // src: GUESS (medium) table entry array at +0x28
@@ -56,7 +56,7 @@ extern "C" unsigned int sub_1409eab50(Struct_1409eab50_table* table /* src: GUES
     }
     while ((char*)cur != end) {
         if (running != 1) break;
-        bool matches = filter->unk08 && sub_1409cf9b0((BSStorage*)filter->unk00, *(unsigned int*)cur);  // filter test on the current key (src: GUESS (low))
+        bool matches = filter->unk08 && GameScript_WriteFormIDToSave((BSStorage*)filter->unk00, *(unsigned int*)cur);  // filter test on the current key (src: GUESS (low))
         filter->unk08 = matches;
         running = matches;
         do ++cur;

@@ -172,7 +172,7 @@ unsigned BSResource___A0x5f811faa__LooseFileAsyncStream::BeginOpen() {
 // sub_140ed6330  name: BSResource::`anonymous namespace'::LooseFileAsyncStream::DoStartPacketAlignedBufferedRead  // src: FO4_PDB (order: between 140ed62b0 and 140ed7810; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 34, here 34)
 // BSResource LooseFile stream thunk: forwards to the 6-arg worker with the sub-object at +0x20,
 // the primary base (this-0x10) and the dword at +0x18 as trailing args.
-long long BSResource___A0x5f811faa__LooseFileAsyncStream::sub_140ed6330(size_t offset /* src: GUESS (low) */, size_t size /* src: GUESS (low) */, unsigned long long buffer /* src: GUESS (low) */) {
+long long BSResource___A0x5f811faa__LooseFileAsyncStream::DoStartPacketAlignedBufferedRead(size_t offset /* src: GUESS (low) */, size_t size /* src: GUESS (low) */, unsigned long long buffer /* src: GUESS (low) */) {
     SKD_FN(140ed6330);
     // Pass-through: the worker receives the same three arguments unchanged.
     return LooseFileStream_ReadCacheBlock(((char*)this) + 0x20, offset, size, buffer, ((char*)this) - 0x10, *(int*)&this->unk18.data);

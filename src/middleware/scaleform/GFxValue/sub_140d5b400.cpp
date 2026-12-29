@@ -26,7 +26,7 @@ static_assert(offsetof(SpriteDef, scale9Grid) == 0x50 && sizeof(SpriteDef) == 0x
 
 extern "C" char DAT_141a2bab8[], DAT_141a2b938[];  // vtables of GFxSpriteDef and of its base GFxResource
 extern "C" void GFxTimelineDef_Frame_DestroyTags(Frame* frame);  // 140e03140: GFxTimelineDef::Frame::DestroyTags
-extern "C" void sub_140d5aa30(void* hash);
+extern "C" void GHashSetBase_dtor_5aa30(void* hash);  // 140d5aa30
 
 extern "C" SpriteDef* sub_140d5b400(SpriteDef* self, unsigned flags) {
     self->vtbl = DAT_141a2bab8;
@@ -34,7 +34,7 @@ extern "C" SpriteDef* sub_140d5b400(SpriteDef* self, unsigned flags) {
         GFxTimelineDef_Frame_DestroyTags(&self->frames[i]);
     gfx::Free(self->scale9Grid);
     gfx::Free(self->frames);
-    sub_140d5aa30(self->namedFrames);
+    GHashSetBase_dtor_5aa30(self->namedFrames);
 
     self->vtbl = DAT_141a2b938;
     gfx::FinishDelete(self, flags, sizeof(SpriteDef));

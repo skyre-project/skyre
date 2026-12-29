@@ -78,7 +78,7 @@ extern "C" const char* DAT_1433d37b8;  // the empty string
 extern "C" int crt_sprintf_s_18990(char* buffer, size_t size, const char* format, ...);  // 140118990: sprintf_s
 extern "C" NamedState* BSScript_ObjectTypeInfo_FindLinkedState(ObjectTypeInfo* self, const char* name);  // 1414966d0: finds a state
 extern "C" Function** BSScript_ObjectTypeInfo_BinarySearch(ObjectTypeInfo* self, Function** functions, unsigned int count, const char* name);  // 141495500: finds a function
-extern "C" bool sub_141496bb0(Function* left, Function* right);  // same signature?
+extern "C" bool BSScript_SignaturesMatch(Function* left, Function* right);  // 141496bb0: same signature?
 extern "C" void sub_141496460(Function** target, Function* source);  // BSTSmartPointer::operator=
 
 struct ErrorLog {
@@ -95,7 +95,7 @@ struct ErrorLog {
 template <class... Arguments>
 static __forceinline bool Replace(Function** existing, Function* function, ErrorLog& log, const char* notFoundMessage,
                                   const char* mismatchMessage, Arguments... arguments) {
-    const bool fits = existing && sub_141496bb0(function, *existing);
+    const bool fits = existing && BSScript_SignaturesMatch(function, *existing);
     if (fits)
         sub_141496460(existing, function);
     else
@@ -146,7 +146,7 @@ static __forceinline void AddUnlinked(ObjectTypeInfo* self, Function* function, 
     for (UnlinkedFunction* other = self->unlinkedFunctions; other; other = other->next) {
         if (!IsSameFunction(other->function, function, name, stateName))
             continue;
-        if (sub_141496bb0(other->function, function))
+        if (BSScript_SignaturesMatch(other->function, function))
             log.Add(kWarning, "warning: Replacing native function %s on unlinked object %s.", *name, self->name);
         else
             log.Add(kWarning, "warning: Replacing native function %s on unlinked object %s, and the signature is changing.", *name, self->name);

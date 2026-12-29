@@ -31,7 +31,7 @@ extern "C" char DAT_1417e1408[];
 extern "C" unsigned long long Actor_GetActorBase(void* a);  // 14069dcd0
 extern "C" bool BipedAnim_IsFaceBonesObject(BipedAnim* self, int idx);  // 14021cb30
 extern "C" bool sub_14021cb60(BipedAnim* base, int idx);
-extern "C" int sub_1403afeb0(TESNPC* a1);
+extern "C" int TESActorBase_GetSex(TESNPC* a1);  // 1403afeb0
 extern "C" int BSModelDB_Request(const char* name, void* a, void* b, unsigned int c);  // 140fc8e80
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void NiPointer_Release_9adc0(void* a1);  // 14019adc0
@@ -84,7 +84,7 @@ extern "C" void sub_140971ca0(char a1 /* src: GUESS (medium) */) {
                 bool flagA = BipedAnim_IsFaceBonesObject(obj, slotIndex);  // src: GUESS (low) slot flag
                 bool flagB = sub_14021cb60(obj, slotIndex);  // src: GUESS (low) slot flag
                 if (((char*)slot - 8) != 0 && *(long long*)slot != 0 &&
-                    *(unsigned char*)((long long)sub_1403afeb0((TESNPC*)dataHandle) + *(long long*)slot + 0x42) > 1) {
+                    *(unsigned char*)((long long)TESActorBase_GetSex((TESNPC*)dataHandle) + *(long long*)slot + 0x42) > 1) {
                     TESModel* nameObj = (TESModel*)slot->unk08;  // src: GUESS (medium) object whose vfunc 0x20 gives the name
                     const char* name = nameObj->GetModel();  // src: GUESS (medium) resolved file name
                     u64 nameLen = -1;  // src: GUESS (high) strlen result

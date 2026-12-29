@@ -81,7 +81,7 @@ struct BGSAIWorldLocationInteriorCell : public BGSTypedItem {
     SKD_METHOD long long SaveGame(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */); // sub_1404493e0
     SKD_METHOD void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */); // sub_140449430
     SKD_METHOD BGSAIWorldLocationInteriorCell* DeletingDtor(unsigned int flags);       // sub_1404496f0
-    SKD_METHOD void sub_140447b30(BGSSaveGameBuffer* buffer /* src: GUESS (medium) */); // sub_140447b30
+    SKD_METHOD void SaveLocation(BGSSaveGameBuffer* buffer /* src: GUESS (medium) */); // sub_140447b30
     SKD_METHOD BGSAIWorldLocationPointRadius* Construct();           // sub_140449260
     static SKD_METHOD char* Allocate(TESObjectCELL* self); // sub_1404494c0
     SKD_METHOD float GetRefDistanceSqFrom(const TESObjectREFR* reference); // sub_140449350

@@ -33,10 +33,10 @@ struct hkIstream : public hkReferencedObject {
     hkStreamReader* streamReader;             // 10
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* sub_140c59d20(char* a2);           // sub_140c59d20
-    SKD_METHOD void* sub_140c59da0(void* a2, unsigned int a3); // sub_140c59da0
-    SKD_METHOD char* sub_140c59e30(char* a2);           // sub_140c59e30
-    SKD_METHOD void* sub_140c59eb0();                   // sub_140c59eb0
+    SKD_METHOD void* ctor(char* a2);           // sub_140c59d20
+    SKD_METHOD void* ctor_59da0(void* a2, unsigned int a3); // sub_140c59da0
+    SKD_METHOD char* ctor_59e30(char* a2);           // sub_140c59e30
+    SKD_METHOD void* dtor();                   // sub_140c59eb0
 };
 
 static_assert(sizeof(hkIstream) == 0x18, "hkIstream layout");

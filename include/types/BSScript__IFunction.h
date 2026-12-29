@@ -70,7 +70,7 @@ struct BSScript__IFunction : public BSIntrusiveRefCounted {
     uint32_t pad0C;                           // 0C  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bool sub_141496bb0(void** rhs /* src: GUESS (medium) */); // sub_141496bb0
+    SKD_METHOD bool SignaturesMatch(void** rhs /* src: GUESS (medium) */); // sub_141496bb0
     SKD_METHOD BSScript__IFunction* Destruct_1414aa3a0(char deleteFlags /* src: GUESS (medium) */); // sub_1414aa3a0
 };
 

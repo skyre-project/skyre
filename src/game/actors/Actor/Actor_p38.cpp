@@ -170,7 +170,7 @@ struct ObjF8 {
     SubObj50* sub50;
 };
 }
-extern "C" bool sub_1407231e0(void*);
+extern "C" bool AIProcess_IsRunningRunOnce(void*);  // 1407231e0
 extern "C" void sub_140701460(void*, void*);
 namespace {
 // Struct_14069c5f0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1012,7 +1012,7 @@ void Actor::SetCurrentProcessValue(float a2) {
 // sub_140696a40  name: Actor::IsRunningRunOnce  // src: FO4_PDB (Actor::IsRunningRunOnce, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 1.0; callees same 1, other 0)
 bool Actor::IsRunningRunOnce() {
     SKD_FN(140696a40);
-    return sub_1407231e0(this->currentProcess);
+    return AIProcess_IsRunningRunOnce(this->currentProcess);
 }
 
 // sub_140696ba0  name: Actor::CallCurrentProcess  // src: GUESS (confidence: medium) (passes on the field at that offset; nothing else happens)

@@ -156,14 +156,14 @@ struct NiAVObject : public NiObjectNET {
     SKD_METHOD unsigned RemoveDecals(void* arg);        // sub_14021e870
     SKD_METHOD void* FindMultiTargetControllerRecursive(); // sub_1402241a0
     SKD_METHOD unsigned long long UpdateEditorMarkerVisibility(void* context /* src: GUESS (low) */); // sub_140226790
-    SKD_METHOD int sub_1402d55d0();                     // sub_1402d55d0
+    SKD_METHOD int QueueParticleUpdate();                     // sub_1402d55d0
     SKD_METHOD void sub_1402f7090(NiAVObject* nodeRef /* src: GUESS (medium) */, float* outDelta /* src: GUESS (medium) */, char notify /* src: GUESS (medium) */); // sub_1402f7090
     SKD_METHOD unsigned long long FindCollisionObjectByLayer(unsigned int* query /* src: GUESS (low) */); // sub_1402f7700
-    SKD_METHOD void sub_140404ff0();                    // sub_140404ff0
+    SKD_METHOD void RemoveHavokFromSceneGraph();                    // sub_140404ff0
     SKD_METHOD char HasActiveCollisionInTree();         // sub_1404051e0
     SKD_METHOD bhkNiCollisionObject* GetCollisionObject(); // sub_140405a50
     SKD_METHOD int FindCollisionObject(void** out /* src: GUESS (medium) */); // sub_140665ae0
-    SKD_METHOD unsigned long long sub_1406b8be0(void* ctx /* src: GUESS (low) */); // sub_1406b8be0
+    SKD_METHOD unsigned long long ClearNodeFlagRecursive(void* ctx /* src: GUESS (low) */); // sub_1406b8be0
     SKD_METHOD unsigned int SetHavokBodyNamesRecursive(void* ctx /* src: GUESS (low) */); // sub_1406b8cb0
     SKD_METHOD void CopyMembers(NiAVObject* dst /* src: GUESS (high) */, void* ctx /* src: GUESS (medium) */);            // sub_140ee04d0
     SKD_METHOD void Destruct();                         // sub_140ee0890

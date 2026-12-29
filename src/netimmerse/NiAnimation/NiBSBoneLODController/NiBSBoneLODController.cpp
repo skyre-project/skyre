@@ -183,9 +183,9 @@ struct Struct_140fec380_entry {
 };
 static_assert(sizeof(Struct_140fec380_entry) == 0x10, "Struct_140fec380_entry layout");
 }
-extern "C" void sub_140fec380(NiBSBoneLODController* a1, Struct_140fec380* a2, Opaque_140fec380_boneLodTable* a3, Struct_140fec380_lodMap* a4);
-extern "C" char* crt_strstr_a97e6(const char* s, const char* sub);
-extern "C" int crt_strcmp(const char* a, const char* b);
+extern "C" void NiBSBoneLODController_CollectMarkedBones(NiBSBoneLODController* a1, Struct_140fec380* a2, Opaque_140fec380_boneLodTable* a3, Struct_140fec380_lodMap* a4);
+extern "C" char* crt_strstr_a97e6(const char* s, const char* sub);  // 1415a97e6
+extern "C" int crt_strcmp(const char* a, const char* b);  // 1415a990c
 struct MemoryManager;
 extern "C" __declspec(dllimport) char* strtok_s(char*, const char*, char**);
 extern "C" __declspec(dllimport) int strcpy_s(char*, unsigned long long, const char*);
@@ -624,7 +624,7 @@ void NiBSBoneLODController::CollectMarkedBones(Struct_140fec380* node /* src: GU
             Struct_140fec380* child = (Struct_140fec380*)(kids[childIdx]);  // src: GUESS (high)
             if (child) {
                 if ((*(long long (**)(char*))(*(char**)child + 0x18))((char*)child))
-                    sub_140fec380(ctxCopy, child, boneLodTable, lodMap);
+                    NiBSBoneLODController_CollectMarkedBones(ctxCopy, child, boneLodTable, lodMap);
             }
             ++childIdx;
         } while (childIdx < node->unk122);

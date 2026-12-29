@@ -204,7 +204,7 @@ extern "C" unsigned int BSBufferedStream_Write(void* obj, void* a2, unsigned lon
 
 // sub_140541e60  name: `anonymous namespace'::ReadClipGeneratorData  // src: LE_MAP (?ReadClipGeneratorData@?A0xdf7d7778@@YA_NAAVBSResourceNiBinaryStream@@AAV?$BSTArray@VBSFixedString@@VBSTArrayHeapAllocator@@@@AAV?$BSTHashMap@VBSFixedString@@V?$BSTSmartPointer@VClipGeneratorData@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTDefaultScatterTable@@@@AA_NH@Z, matched within its source file (tools: small pool), confidence: medium: score 14.6, gap 4.0)
 // sub_140541e60: parses animation/bone weight table records from a stream into a BSTArray and BSTScatterTable
-bool BSResourceNiBinaryStream::sub_140541e60(clib::BSTArray<void>* records /* src: GUESS (medium) */, char* owner /* src: GUESS (low) */, bool* outFlag /* src: GUESS (medium) */, int maxLines /* src: GUESS (low) */) {
+bool BSResourceNiBinaryStream::ReadClipGeneratorData(clib::BSTArray<void>* records /* src: GUESS (medium) */, char* owner /* src: GUESS (low) */, bool* outFlag /* src: GUESS (medium) */, int maxLines /* src: GUESS (low) */) {
     SKD_FN(140541e60);
     bool* flagPtr = outFlag;  // src: GUESS (medium)
     BSResourceNiBinaryStream* v7 = this;

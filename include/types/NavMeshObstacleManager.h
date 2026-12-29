@@ -89,8 +89,8 @@ struct NavMeshObstacleManager : public BSTSingletonSDM, public BSTEventSink {
     SKD_METHOD void ReallyAddObstaclesForReference(TESForm* form /* src: GUESS (high) */); // sub_1404cea00
     SKD_METHOD void ProcessNewReferences();             // sub_1404cade0
     SKD_METHOD long long ProcessRemovedReferences();    // sub_1404cb000
-    SKD_METHOD void sub_1404cb4e0();                    // sub_1404cb4e0
-    SKD_METHOD void sub_1404cb660();                    // sub_1404cb660
+    SKD_METHOD void ProcessAllObstacles();                    // sub_1404cb4e0
+    SKD_METHOD void ProcessMovingReferences();                    // sub_1404cb660
     SKD_METHOD long long ProcessClosedDoors_1404cd090(); // sub_1404cd090
     SKD_METHOD ObstacleTaskData* GetTaskForNavMesh(unsigned* keyPtr /* src: GUESS (medium) */); // sub_1404ce6f0
     SKD_METHOD void ReallyRemoveObstaclesForReference(unsigned key /* src: GUESS (medium) */); // sub_1404ceea0

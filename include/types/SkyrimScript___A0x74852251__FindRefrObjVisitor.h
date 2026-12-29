@@ -19,7 +19,7 @@ struct SkyrimScript___A0x74852251__FindRefrObjVisitor {
     unsigned char _pad_12[0x6];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD int sub_1409bac30(char* container__p /* src: GUESS (low) */); // sub_1409bac30
+    SKD_METHOD int Visit(char* container__p /* src: GUESS (low) */); // sub_1409bac30
     SKD_METHOD SkyrimScript___A0x74852251__FindRefrObjVisitor* Destruct_1409bb4f0(unsigned char flags /* src: GUESS (medium) */); // sub_1409bb4f0
 };
 

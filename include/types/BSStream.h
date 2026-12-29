@@ -72,7 +72,7 @@ struct BSStream : public NiStream {
     SKD_METHOD BSStream* DeletingDtor_14019be10(unsigned int flags);       // sub_14019be10
     SKD_METHOD unsigned int Save3_140fd16b0(const char* path); // sub_140fd16b0
     SKD_METHOD char LoadStream_140fd2050();             // sub_140fd2050
-    SKD_METHOD unsigned long long* sub_140f93010(unsigned int count /* src: GUESS (medium) */); // sub_140f93010
+    SKD_METHOD unsigned long long* CreateFromStream(unsigned int count /* src: GUESS (medium) */); // sub_140f93010
     SKD_METHOD unsigned int SaveStream_140fd2300();     // sub_140fd2300
     SKD_METHOD unsigned WriteWithEndianSwap(const void* src /* src: GUESS (medium) */, unsigned n /* src: GUESS (medium) */, unsigned* sizes /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */); // sub_140ebf880
     SKD_METHOD NiObject* FindObjectByName(char* name /* src: GUESS (medium) */); // sub_140fd2a70

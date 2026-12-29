@@ -478,7 +478,7 @@ void ActorKnowledge::AddDetectionListener(char* listener /* src: GUESS (high) */
 // sub_1407c3dc0  name: ActorKnowledge::RemoveDetectionListener  // src: LE_MAP (?RemoveDetectionListener@ActorKnowledge@@QAEXPAVDetectionListener@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1407c3dc0 -- BSTArray<NiPointer<T>>::Remove(obj): find obj, notify it (vfn 0x20 with the owner), release
 // the stored reference and compact the array, then decrement the element count.
-void ActorKnowledge::sub_1407c3dc0(long long* obj /* src: GUESS (medium) */) {
+void ActorKnowledge::RemoveDetectionListener(long long* obj /* src: GUESS (medium) */) {
     SKD_FN(1407c3dc0);
     unsigned idx = 0xffffffff;  // src: GUESS (medium) -- index of obj, 0xffffffff while not found
     unsigned long long i = 0;  // src: GUESS (medium) -- scan index over the array

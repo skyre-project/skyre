@@ -2,14 +2,14 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b049b0: validates pose-matching bone indices (rootBone/otherBone/anotherBone/pelvis) and reports errors via sub_140aa77f0.
 #include "types/hkbPoseMatchingGenerator.h"
-extern "C" char sub_140b01cd0(void* a1, void* a2);
+extern "C" char hkbBlenderGenerator_isValid(void* a1, void* a2);  // 140b01cd0
 extern "C" void* hkbVariableBindingSet_findBindingByMemberPath(void* self, const char* name);  // 140affa70
 extern "C" void* hkStringPtr_ctor_a77f0(void* self, void* a);  // 140aa77f0
 
 struct Opaque_140b049b0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" char sub_140b049b0(hkbPoseMatchingGenerator* self, Opaque_140b049b0_a2* character) {
     hkbPoseMatchingGenerator* p = self;
-    if (!sub_140b01cd0(self, character))
+    if (!hkbBlenderGenerator_isValid(self, character))
         return 0;
     void* bindingSet = *(void**)((char*)p + offsetof(hkbPoseMatchingGenerator, variableBindingSet));
     bool hasRootBone = p->rootBoneIndex >= 0 || (bindingSet && hkbVariableBindingSet_findBindingByMemberPath(bindingSet, "rootBoneIndex"));

@@ -169,7 +169,7 @@ void TESQuest::AddBranch(int tableIndex /* src: GUESS (low) */, BGSDialogueBranc
 }
 
 // sub_1403daea0  name: TESQuest::GetTopicArray  // src: FO4_PDB (?GetTopicArray@TESQuest@@QEAAPEAV?$BSTArray@PEAVTESTopic@@VBSTArrayHeapAllocator@@@@W4DIALOGUE_TYPE@@PEAVBGSDialogueBranch@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.0, 6.8 above the next one)
-Struct_14038ce30* TESQuest::sub_1403daea0(int index /* src: GUESS (medium) */, BGSDialogueBranch* key /* src: GUESS (medium) */) {
+Struct_14038ce30* TESQuest::GetTopicArray(int index /* src: GUESS (medium) */, BGSDialogueBranch* key /* src: GUESS (medium) */) {
     SKD_FN(1403daea0);
     if (index >= 2)
         return (Struct_14038ce30*)(&((unsigned long long*)this)[(index - 2 + 2LL * (index - 2) + 0x2F)]);

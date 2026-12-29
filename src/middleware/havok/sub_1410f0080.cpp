@@ -4,7 +4,7 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-extern "C" void sub_140c3abd0(void* a, void* out);
+extern "C" void hkpConvexVerticesShape_getOriginalVertices(void* a, void* out);  // 140c3abd0
 extern "C" float ComputePolyMeshVolume(void* rec, long long a2);  // 1410f0110
 extern "C" char DAT_1420bce08[];
 
@@ -22,7 +22,7 @@ extern "C" float sub_1410f0080(Opaque_1410f0080_a1* a1, long long a2) {
     v.p = 0;
     v.a = 0;
     v.b = 0x80000000u;
-    sub_140c3abd0(a1, &v);
+    hkpConvexVerticesShape_getOriginalVertices(a1, &v);
     float r = ComputePolyMeshVolume(&v, a2);
     v.a = 0;
     if (v.b >= 0) {

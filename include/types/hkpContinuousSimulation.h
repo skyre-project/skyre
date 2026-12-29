@@ -67,7 +67,7 @@ struct hkpContinuousSimulation : public hkpSimulation {
     // flat union member was: const hkpContinuousSimulation_vtbl* vtbl;     // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void sub_1410d63d0(char** a2, int a3, __int64 a4, void* a5__p); // sub_1410d63d0
+    SKD_METHOD void collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly_d63d0(char** a2, int a3, __int64 a4, void* a5__p); // sub_1410d63d0
     SKD_METHOD void calcContentStatistics_1410d6ca0(char* a2); // sub_1410d6ca0
     SKD_METHOD void warpTime_1410d4610(float warpDeltaTime); // sub_1410d4610
 };

@@ -72,7 +72,7 @@ struct StreamRef {
 // scope 9 a 0x40-byte stream is built from the MemoryManager (base ctor sub_140ec6990 from `src`,
 // CompressedArchiveStream vtable, LZ4 state +0x30 cleared, atomic OR of src->flags & 0xFF0) and published
 // into the smart-pointer slot `out` via sub_140eca460. A failed allocation publishes null.
-void BSResource__CompressedArchiveStream::sub_140ec7840(void* out /* src: GUESS (medium) */) {
+void BSResource__CompressedArchiveStream::DoClone_c7840(void* out /* src: GUESS (medium) */) {
     SKD_FN(140ec7840);
     TagScope tag(9);  // this: GUESS (medium) allocation-tag scope for the stream build
     CStream* s = new CStream((char*)this);  // this: GUESS (medium) newly built clone

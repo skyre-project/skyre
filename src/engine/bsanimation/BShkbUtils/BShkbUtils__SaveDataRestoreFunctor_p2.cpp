@@ -113,7 +113,7 @@ struct HStr {
 }
 extern "C" void hkbClipGenerator_SetLocalTime(void* a, float b);  // 140ae9b40
 extern "C" void BShkbUtils_BuildNodePath(void* a, void* b, void* c);  // 140c40b40
-extern "C" void sub_140aea1b0(void* self, float f, void* a, void* b, void* c, void* d);
+extern "C" void hkbClipGenerator_computeBeginAndEndLocalTime(void* self, float f, void* a, void* b, void* c, void* d);  // 140aea1b0
 extern "C" char DAT_141b58020[];
 namespace {
 struct StrG {
@@ -194,7 +194,7 @@ char BShkbUtils__SaveDataRestoreFunctor::sub_140c40660(char* ctx /* src: GUESS (
                 int argLo = 0;  // src: GUESS (low)
                 int argHi = 0;  // src: GUESS (low)
                 *(unsigned char*)&hash = 0;
-                sub_140aea1b0(record, 0.0f, &argLo, &argLo, &argHi, &hash);
+                hkbClipGenerator_computeBeginAndEndLocalTime(record, 0.0f, &argLo, &argLo, &argHi, &hash);
                 *(unsigned char*)&((Struct_140c40660_record*)record)->unk104 = *(unsigned char*)&hash;
             }
         }

@@ -45,11 +45,11 @@ struct ActorValueOwner {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD ActorValueOwner* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1403cbb40
-    SKD_METHOD float sub_14041ec50(TESObjectWEAP* owner__p /* src: GUESS (medium) */, TESAmmo* p3 /* src: GUESS (low) */); // sub_14041ec50
+    SKD_METHOD float CalcWeaponDamagePerSecond(TESObjectWEAP* owner__p /* src: GUESS (medium) */, TESAmmo* p3 /* src: GUESS (low) */); // sub_14041ec50
     SKD_METHOD float GetAttackScaleFactor(TESObjectWEAP* weapon /* src: GUESS (medium) */, char useAltAttr /* src: GUESS (low) */); // sub_14041ef20
     SKD_METHOD float ComputeAnimationSpeedMultiplier(char* actorB /* src: GUESS (low) */, TESObjectWEAP* actorC /* src: GUESS (low) */, float input /* src: GUESS (low) */); // sub_14041f5e0
     SKD_METHOD float CalculateScaledMagnitude(TESObjectWEAP* record /* src: GUESS (medium) */, int level /* src: GUESS (low) */); // sub_14041ff60
-    SKD_METHOD float sub_140420250(Struct_140420250* rec /* src: GUESS (medium) */, float value /* src: GUESS (medium) */); // sub_140420250
+    SKD_METHOD float CalcTargetedLimbDamage(Struct_140420250* rec /* src: GUESS (medium) */, float value /* src: GUESS (medium) */); // sub_140420250
     SKD_METHOD float GetClampedActorValue(int idx);     // sub_140447180
     SKD_METHOD float GetValue(void* valueInfo__p);      // sub_14041ecd0
     SKD_METHOD void SetActorValue_1403cd850();          // sub_1403cd850

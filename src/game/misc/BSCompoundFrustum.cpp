@@ -113,15 +113,15 @@ struct Struct_140ff7790_stateEntry {
 static_assert(sizeof(Struct_140ff7790_stateEntry) == 0x68, "Struct_140ff7790_stateEntry layout");
 }
 extern "C" void BSTArray_SetSize_f99b0(void*, int);  // 140ff99b0
-extern "C" char* BSTArrayHeapAllocator_ctor(void*);
-extern "C" char* BSTArrayBase_ctor(void*);
-extern "C" void BSTArrayHeapAllocator_dtor(void*) throw(...);
+extern "C" char* BSTArrayHeapAllocator_ctor(void*);  // 140ce0cb0
+extern "C" char* BSTArrayBase_ctor(void*);  // 140ce0970
+extern "C" void BSTArrayHeapAllocator_dtor(void*) throw(...);  // 140ce0f30
 extern "C" void sub_140ff98d0(void*);
 extern "C" void sub_140ff9870(void*);
-extern "C" void* NiPlane_ctor_f7430(void*);
-extern "C" bool BSTArrayHeapAllocator_Allocate(void*, unsigned int, int);
-extern "C" bool BSTArrayHeapAllocator_Reallocate(void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
-extern "C" void BSTArray_ConstructDefaultItems_f9930(void*, unsigned int, unsigned int);
+extern "C" void* NiPlane_ctor_f7430(void*);  // 140ef7430
+extern "C" bool BSTArrayHeapAllocator_Allocate(void*, unsigned int, int);  // 140ce0cd0
+extern "C" bool BSTArrayHeapAllocator_Reallocate(void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);  // 140ce0d50
+extern "C" void BSTArray_ConstructDefaultItems_f9930(void*, unsigned int, unsigned int);  // 140ff9930
 extern "C" float DAT_14331c458[3];
 namespace {
 struct HeapAlloc {
@@ -205,8 +205,8 @@ struct Obj {
     }
 };
 }
-extern "C" void BSTArrayHeapAllocator_Deallocate(void*) throw(...);
-extern "C" void BSTArrayBase_dtor_e0ca0(void*) throw(...);
+extern "C" void BSTArrayHeapAllocator_Deallocate(void*) throw(...);  // 140ce0ed0
+extern "C" void BSTArrayBase_dtor_e0ca0(void*) throw(...);  // 140ce0ca0
 // 140ce0f30
 namespace {
 struct Arr19 {
@@ -242,7 +242,7 @@ extern "C" volatile long DAT_14332fd80;
 extern "C" char DAT_14332e470;
 extern "C" unsigned DAT_1420cfb70;
 extern "C" char DAT_14332e480[];
-extern "C" void* BSCompoundFrustum_ctor(void*);
+extern "C" void* BSCompoundFrustum_ctor(void*);  // 140ff70f0
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 namespace {
 struct Obj_140ff7350 {
@@ -269,8 +269,8 @@ struct SG {
 };
 }
 struct BSCompoundFrustum;
-extern "C" void BSCompoundFrustum_dtor(BSCompoundFrustum*);
-extern "C" void operator_delete_sized(void*, unsigned long long);
+extern "C" void BSCompoundFrustum_dtor(BSCompoundFrustum*);  // 140ff72a0
+extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 // Test-and-set lock on DAT_14332fd80; yields via Sleep(0) while contended.
 static __forceinline void SpinLock() {
     if (_InterlockedCompareExchange(&BSCompoundFrustum_VerifyGroups_CacheLock, 1, 0) != 0) {
@@ -329,7 +329,7 @@ struct Struct_140ff74e0_srcObj {
 static_assert(sizeof(Struct_140ff74e0_srcObj) == 0xC8, "Struct_140ff74e0_srcObj layout");
 }
 extern "C" char* sub_140fe8200(char* a, char* b);
-extern "C" char BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize(char* s, unsigned n);
+extern "C" char BSTArray_NiFrustumPlanes_BSTArrayHeapAllocator_SetSize(char* s, unsigned n);  // 140ff9a30
 namespace {
 // Struct_140ff7720_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ff7720_a1 {
@@ -355,13 +355,13 @@ static_assert(sizeof(Struct_140ff7720_a1) == 0xC8, "Struct_140ff7720_a1 layout")
 }
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" char BSOcclusionPlane_WithinFrustum(BSOcclusionPlane* p2, void* entry, int z, void* dflt);
-extern "C" char BSOcclusionPlane_CompletelyWithinFrustum(BSOcclusionPlane* p2, void* entry);
-extern "C" bool sub_140ff7ae0(Struct_140ff79c0*, BSMultiBoundOBB* visitor /* src: GUESS (low) */);
+extern "C" char BSOcclusionPlane_WithinFrustum(BSOcclusionPlane* p2, void* entry, int z, void* dflt);  // 140fe8e60
+extern "C" char BSOcclusionPlane_CompletelyWithinFrustum(BSOcclusionPlane* p2, void* entry);  // 140fe93c0
+extern "C" bool BSCompoundFrustum_ProcessMultiBound(Struct_140ff79c0*, BSMultiBoundOBB* visitor /* src: GUESS (low) */);  // 140ff7ae0
 struct BSMultiBoundOBB;
 struct BSOcclusionPlane;
-extern "C" bool BSCompoundFrustum_ProcessPlane(BSCompoundFrustum* self, BSOcclusionPlane* p2);
-extern "C" bool BSCompoundFrustum_ProcessMultiBound(void* self, BSMultiBoundOBB* p2);
+extern "C" bool BSCompoundFrustum_ProcessPlane(BSCompoundFrustum* self, BSOcclusionPlane* p2);  // 140ff79c0
+extern "C" bool BSCompoundFrustum_ProcessMultiBound(void* self, BSMultiBoundOBB* p2);  // 140ff7ae0
 namespace {
 // Struct_140ff7c60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ff7c60_self {
@@ -379,7 +379,7 @@ struct Struct_140ff7c60_self {
 };
 static_assert(sizeof(Struct_140ff7c60_self) == 0xC8, "Struct_140ff7c60_self layout");
 }
-extern "C" float* NiCamera_ComputeFrustumPlanes(void*, const void*, const void*);
+extern "C" float* NiCamera_ComputeFrustumPlanes(void*, const void*, const void*);  // 140ef7710
 namespace {
 // Struct_140ff7d30_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff7d30_data_el {
@@ -411,8 +411,8 @@ struct Struct_140ff7df0_data_el {
 };
 static_assert(sizeof(Struct_140ff7df0_data_el) == 0x70, "Struct_140ff7df0_data_el layout");
 }
-extern "C" void* NiPlane_ctor_f74f0(void* param_1, void* param_2, void* param_3, void* param_4);
-extern "C" void BSOcclusionPlane_GetVertices(BSPortal* self, unsigned long long* out);
+extern "C" void* NiPlane_ctor_f74f0(void* param_1, void* param_2, void* param_3, void* param_4);  // 140ef74f0
+extern "C" void BSOcclusionPlane_GetVertices(BSPortal* self, unsigned long long* out);  // 140fe88c0
 namespace {
 // Struct_140ff7f50_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ff7f50_node {
@@ -424,9 +424,9 @@ struct Struct_140ff7f50_node {
 };
 static_assert(sizeof(Struct_140ff7f50_node) == 0x1A0, "Struct_140ff7f50_node layout");
 }
-extern "C" void BSOcclusionBox_UpdateVertices(void*);
-extern "C" unsigned char BSCompoundFrustum_AddOcclusionBox(PortalVisibilityContext*, void*);
-extern "C" void BSCompoundFrustum_AddOcclusionPlane_f8130(void*, void*);
+extern "C" void BSOcclusionBox_UpdateVertices(void*);  // 140fe6020
+extern "C" unsigned char BSCompoundFrustum_AddOcclusionBox(PortalVisibilityContext*, void*);  // 140ff86d0
+extern "C" void BSCompoundFrustum_AddOcclusionPlane_f8130(void*, void*);  // 140ff8130
 struct NiCamera;
 namespace {
 // Struct_140ff8010_param3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -447,8 +447,8 @@ struct Struct_140ff8010_target {
 };
 static_assert(sizeof(Struct_140ff8010_target) == 0x48, "Struct_140ff8010_target layout");
 }
-extern "C" char BSOcclusionPlane_WithinFrustumDistFirst(void*, void*, void*);
-extern "C" bool BSOcclusionBox_WithinFrustum(void*, NiCamera*, void*);
+extern "C" char BSOcclusionPlane_WithinFrustumDistFirst(void*, void*, void*);  // 140fe94e0
+extern "C" bool BSOcclusionBox_WithinFrustum(void*, NiCamera*, void*);  // 140fe6d90
 namespace {
 // Struct_140ff86d0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff86d0_data_el {
@@ -457,7 +457,7 @@ struct Struct_140ff86d0_data_el {
 };
 static_assert(sizeof(Struct_140ff86d0_data_el) == 0x70, "Struct_140ff86d0_data_el layout");
 }
-extern "C" unsigned char BSOcclusionBox_GetFrustumPlanes(BSOcclusionBox* seg, void* ctx, void* v0, void* v1);
+extern "C" unsigned char BSOcclusionBox_GetFrustumPlanes(BSOcclusionBox* seg, void* ctx, void* v0, void* v1);  // 140fe6d30
 namespace {
 // Struct_140ff8820_unk00_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff8820_unk00_el {
@@ -487,8 +487,8 @@ struct Rec3 {
     int tag, a, b;
 };  // 12-byte record; the 0x70-entry index of a tag-7/8 pair is the NEXT record's dword 0 (retail: mov eax,[rdx+rax*4] with rax = (i+1)*3), not +4
 }
-extern "C" bool BSOcclusionPlane_WithinFrustumFullTest(BSPortal* ctx, char* entry);
-extern "C" void BSCompoundFrustum_RemoveEmptyGroups(void* self);
+extern "C" bool BSOcclusionPlane_WithinFrustumFullTest(BSPortal* ctx, char* entry);  // 140fe9120
+extern "C" void BSCompoundFrustum_RemoveEmptyGroups(void* self);  // 140ff9280
 namespace {
 // Struct_140ff91e0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff91e0_src {
@@ -534,7 +534,7 @@ struct Rec3_140ff9280 {
 };
 }
 extern "C" extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void*, unsigned long long, unsigned long long);  // 140cddf40
-extern "C" void MemoryManager_AutoScrapBuffer_dtor(void*);
+extern "C" void MemoryManager_AutoScrapBuffer_dtor(void*);  // 140cddfd0
 namespace {
 struct Op {
     int op;

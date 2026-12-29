@@ -7,7 +7,7 @@
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
 
-extern "C" void sub_14024a510(void** self);
+extern "C" void MiscStatManager_VisitStats(void** self);  // 14024a510
 extern "C" long long ReleaseGFxValueArray(char* a1, long long a2);  // 140905220
 extern "C" unsigned long long GFxValueArray_PushBack(char* a1, char* a2);  // 140905790
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
@@ -62,6 +62,6 @@ extern "C" void sub_1409a39a0(FxDelegateArgs* self) {
     void* func[2];
     func[0] = &vtbl_141988808;
     func[1] = &args;
-    sub_14024a510(func);
+    MiscStatManager_VisitStats(func);
     FxDelegateArgs_Respond((long long)self, (long long*)&args);
 }

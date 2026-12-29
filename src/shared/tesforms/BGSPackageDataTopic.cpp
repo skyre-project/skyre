@@ -60,7 +60,7 @@ extern "C" int DAT_1431e91e8;
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1420b0f60;
 extern "C" char DAT_1418c6198[];
-extern "C" void* sub_1403ae570(void*, void*, void*, void*);
+extern "C" void* BGSTopicSubtypeUnion_GetTopicInfo(void*, void*, void*, void*);  // 1403ae570
 
 // sub_140454400  name: BGSPackageDataTopic::Copy  // src: LE_MAP (?Copy@BGSPackageDataTopic@@UAEXPBVIPackageData@@@Z, pair by vtable; the FO4 pair, by vtable, has the same name; CommonLib: BGSPackageDataTopic::Assign)
 // sub_140454400: if a2 is a BGSPackageDataTopic (via IPackageData), tail-call sub_1403ae7d0(this+0x10, cast+0x10); else return null.
@@ -195,5 +195,5 @@ void BGSPackageDataTopic::InitSDM() {
 void* BGSPackageDataTopic::GetTopicInfo(void* b, void* c, void* d) {
     SKD_FN(140454530);
     char* a = (char*)this;
-    return sub_1403ae570(a + 0x10, b, c, d);
+    return BGSTopicSubtypeUnion_GetTopicInfo(a + 0x10, b, c, d);
 }

@@ -128,7 +128,7 @@ __forceinline void Register2(unsigned* table2 /* src: GUESS (medium) */, TempEnt
 
 // sub_141216030  name: `anonymous namespace'::FindArbiterByNameFunctor  // src: FO4_PDB (`anonymous namespace'::FindArbiterByNameFunctor, exact hash of the masked bytes, unique on both sides)
 // sub_141216030: null-checked vfunc(+0x10) returns object; compare its qword with *a2.
-bool MovementArbiter::sub_141216030(unsigned long long* expected /* src: GUESS (medium) */) {
+bool MovementArbiter::FindArbiterByNameFunctor(unsigned long long* expected /* src: GUESS (medium) */) {
     SKD_FN(141216030);
     if (!this) return false;
     // vfunc slot 2 (+0x10) resolves the object whose first qword is compared

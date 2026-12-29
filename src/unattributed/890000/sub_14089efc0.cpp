@@ -22,10 +22,10 @@ struct Struct_14089efc0_oldObj {
 static_assert(sizeof(Struct_14089efc0_oldObj) == 0xC, "Struct_14089efc0_oldObj layout");
 }
 
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 extern "C" void* sub_14089efc0(Struct_14089efc0_refSlot* refSlot /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (high) */) {
-    CombatProjectileAimController* newObj = sub_140855090(stream);  // src: GUESS (medium) (result of stream getter)
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium) (result of stream getter)
     volatile Struct_14089efc0_oldObj* oldObj = (Struct_14089efc0_oldObj*)refSlot->unk00;  // src: GUESS (medium) (previous pointer held in slot)
     if ((void*)oldObj != (void*)newObj) {
         // Take a reference on the new object before dropping the old one.

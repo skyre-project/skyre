@@ -64,7 +64,7 @@ extern "C" long long NiRefObject_dtor_54f30(NiRefObject* self);  // 140854f30
 extern "C" char DAT_1419452a8[];
 struct VObj;
 extern "C" void CombatObject_Save(void* stream, VObj* obj);  // 140854fa0
-extern "C" CombatProjectileAimController* sub_140855090(void* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(void* stream);  // 140855090
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char vtbl_1417fffb8[];
 extern "C" char vtbl_1419452a8[];
@@ -72,9 +72,9 @@ extern "C" volatile long DAT_14331c620;
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_1432543b8;
 extern "C" unsigned int DAT_1432543b4;
-extern "C" unsigned int BSCRC32_Hash(const char* s);
-extern "C" void crt_Init_thread_footer(void* guard);
-extern "C" void crt_Init_thread_header(void* guard);
+extern "C" unsigned int BSCRC32_Hash(const char* s);  // 140854f50
+extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
+extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
 // sub_140814640  name: CombatCoverSearchResult::~CombatCoverSearchResult  // src: FO4_PDB (order: between 1408145f0 and 140814810; position, same number of functions between, no other candidate close, 2 direct neighbours paired; FO4 size 154, here 199)
 // Dtor-style cleanup: reset vtable, release recursive lock guard, drop two refcounts, tail-call base dtor.
@@ -119,7 +119,7 @@ void CombatCoverSearchResult::SaveGame(Opaque_140814810_stream* apSaveGameBuffer
 // sub_140814850  name: CombatCoverSearchResult::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 48 of 48 other sourced functions in this slot have the name)
 __int64 CombatCoverSearchResult::Load(BGSLoadGameBuffer* stream /* src: FO4_PDB */ /* src: GUESS (high) */) {
     SKD_FN(140814850);
-    CombatProjectileAimController* newRef = sub_140855090(stream);  // src: GUESS (medium) -- acquired ref for slot +0x10
+    CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium) -- acquired ref for slot +0x10
     CombatObject* oldRef = this->coverSearch;  // src: GUESS (medium) -- previous ref in slot +0x10
     if ((void*)oldRef != (void*)newRef) {
         if (newRef)
@@ -129,7 +129,7 @@ __int64 CombatCoverSearchResult::Load(BGSLoadGameBuffer* stream /* src: FO4_PDB 
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             ((NiRefObject*)oldRef)->DeleteThis();
     }
-    CombatProjectileAimController* newRef18 = sub_140855090(stream);  // src: GUESS (medium) -- acquired ref for slot +0x18 [retyped newRef18 -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
+    CombatProjectileAimController* newRef18 = ReadTaggedObject_55090(stream);  // src: GUESS (medium) -- acquired ref for slot +0x18 [retyped newRef18 -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
     volatile Struct_140814850_oldRef18* oldRef18 = (Struct_140814850_oldRef18*)this->coverLocation;  // src: GUESS (medium) -- previous ref in slot +0x18
     if ((__int64)oldRef18 != (__int64)newRef18) {
         if (newRef18)

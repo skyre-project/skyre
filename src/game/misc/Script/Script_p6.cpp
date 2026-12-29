@@ -212,7 +212,7 @@ struct Struct_140333790_refTarget {
 }
 extern "C" char DAT_1418373d8[];
 extern "C" double DAT_141b5be38;
-extern "C" int sub_1403afeb0(void* a);
+extern "C" int TESActorBase_GetSex(void* a);  // 1403afeb0
 extern "C" TESForm* ExtraDataList_GetLevCreaOriginalBase(void* self);  // 140169670
 extern "C" void* DAT_1431dfb50;
 extern "C" void* DAT_1431dfb48;
@@ -553,7 +553,7 @@ char Script::GetIsSexConditionFunction(TESObjectREFR* self, int sex /* src: GUES
     if (self) {
         TESBoundObject* baseForm = self->data.objectReference;  // src: GUESS (medium)
         // Result is 1.0 only when the base form is an NPC of the requested sex.
-        if (baseForm->formType == FormType::kNPC && baseForm && sub_1403afeb0(baseForm) == sex)
+        if (baseForm->formType == FormType::kNPC && baseForm && TESActorBase_GetSex(baseForm) == sex)
             *((unsigned long long*)outValue) = 0x3FF0000000000000ULL;
     }
     // Debug print is gated on a per-thread console flag; only logs when it is set.

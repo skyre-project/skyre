@@ -31,7 +31,7 @@ extern "C" int loadBinaryTagfileIntoWorld(void* a1, void* a2, int* a3, void* a4)
 extern "C" long long loadPackfile(void* a1, int* a2, int* a3, long long a4, int a5);  // 140c2c5e0
 extern "C" int loadXmlTagfileIntoWorld(void* a1, void* a2, int* a3, void* a4);  // 140c2ca20
 extern "C" void hkRefPtr_Release(char* a1);  // 140c5aa10
-extern "C" void* sub_140c5b8f0(void* a1, void* a2);
+extern "C" void* hkDataWorldDict_ctor(void* a1, void* a2);  // 140c5b8f0
 extern "C" void** hkDataWorldDict_dtor_5b960(void** a1);  // 140c5b960
 extern "C" char* hkDataWorldDict_getContents(char* a1, char* a2);  // 140c5b9e0
 extern "C" long long hkDataObjectUtil_toResourceWithRegistry(char* a1, long long a2);  // 140c65cd0
@@ -61,7 +61,7 @@ __forceinline long long loadWithScrap(LoadFn fn, long long* a1, int* a2, long lo
     hkPooledAllocator_ctor(v28);
     sub_140c76b50((char*)v28, v23, v23, (void**)v23, 0x4000, p, 0x4000);
     long long v17 = 0;
-    sub_140c5b8f0(v25, v28);
+    hkDataWorldDict_ctor(v25, v28);
     int r = fn(a1, v25, a2, (void*)v4);
     if (!r) {
         char* v19 = hkDataWorldDict_getContents((char*)v25, v30);

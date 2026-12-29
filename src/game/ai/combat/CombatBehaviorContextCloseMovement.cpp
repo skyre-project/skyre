@@ -156,7 +156,7 @@ struct RefObj {
 };
 }
 struct VObj;
-extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, VObj* obj);
+extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, VObj* obj);  // 140854fa0
 namespace {
 // Struct_140882a10_oldSecond: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140882a10_oldSecond {
@@ -166,7 +166,7 @@ struct Struct_140882a10_oldSecond {
 };
 static_assert(sizeof(Struct_140882a10_oldSecond) == 0xC, "Struct_140882a10_oldSecond layout");
 }
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_140882270  name: CombatBehaviorContextCloseMovement::Enter  // src: FO4_PDB (?Enter@CombatBehaviorContextCloseMovement@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 10.3, gap 5.9)
 void* CombatBehaviorContextCloseMovement::Enter() {
@@ -353,7 +353,7 @@ void CombatBehaviorContextCloseMovement::SaveGame(BGSSaveGameBuffer* stream /* s
 __int64 CombatBehaviorContextCloseMovement::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140882a10);
     volatile signed __int32** slots /* src: GUESS (medium) */ = (volatile signed __int32**)this;
-    CombatProjectileAimController* newFirst = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newFirst = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldFirst = (NiRefObject*)*slots;  // src: GUESS (medium)
     // Refcount lives at +8; release calls the vtable destructor slot when it drops to zero.
     if ((volatile signed __int32*)oldFirst != (volatile signed __int32*)newFirst) {
@@ -363,7 +363,7 @@ __int64 CombatBehaviorContextCloseMovement::LoadGame(BGSLoadGameBuffer* stream /
         if (oldFirst && _InterlockedExchangeAdd((volatile long*)&oldFirst->_refCount, 0xFFFFFFFF) == 1)
             oldFirst->DeleteThis();
     }
-    CombatProjectileAimController* newSecond = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newSecond = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile Struct_140882a10_oldSecond* oldSecond = (Struct_140882a10_oldSecond*)slots[1];  // src: GUESS (medium)
     if (&oldSecond->unk00 != (volatile signed __int32*)newSecond) {
         if (newSecond)

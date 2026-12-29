@@ -92,7 +92,7 @@ __forceinline bool WriteU32(Stream* s /* src: GUESS (medium) */, uint32_t val /*
 
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
 extern "C" unsigned char sub_1409c94f0(void* val8, void* okOut);  // src: GUESS (low)
-extern "C" bool sub_1409cf9b0(BSStorage* stream, unsigned int key);  // src: GUESS (low)
+extern "C" bool GameScript_WriteFormIDToSave(BSStorage* stream, unsigned int key);  // 1409cf9b0: src: GUESS (low)
 
 extern "C" unsigned int sub_1409c9710(Table* table /* src: GUESS (medium) */, Visitor* visitor /* src: GUESS (medium) */) {
     Entry* entries = table->entries;
@@ -126,7 +126,7 @@ extern "C" unsigned int sub_1409c9710(Table* table /* src: GUESS (medium) */, Vi
         bool ok = visitor->ok;
         bool step1;  // src: GUESS (medium)
         if (visitor->mode) {
-            step1 = ok && sub_1409cf9b0((BSStorage*)visitor->stream, key);
+            step1 = ok && GameScript_WriteFormIDToSave((BSStorage*)visitor->stream, key);
         } else {
             if (ok) {
                 Stream* s = visitor->stream;

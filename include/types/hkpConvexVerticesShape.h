@@ -67,12 +67,12 @@ struct hkpConvexVerticesShape : public hkpConvexShape {
     hkpConvexVerticesConnectivity* connectivity; // 88
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long sub_140c3abd0(char* verticesOut); // sub_140c3abd0
-    SKD_METHOD long long sub_140c3aca0(char* planes);   // sub_140c3aca0
-    SKD_METHOD void sub_140c3ad80(void* a2__p);         // sub_140c3ad80
+    SKD_METHOD long long getOriginalVertices(char* verticesOut); // sub_140c3abd0
+    SKD_METHOD long long setPlaneEquations(char* planes);   // sub_140c3aca0
+    SKD_METHOD void transformVerticesAndPlaneEquations(void* a2__p);         // sub_140c3ad80
     SKD_METHOD void Unk_11(void* a2__p);                // sub_140c3b380
-    SKD_METHOD void sub_140c3b990(char* a2, int a3, int a4); // sub_140c3b990
-    SKD_METHOD char* sub_1410ee650(void* a2__p, char* a3); // sub_1410ee650
+    SKD_METHOD void copyVertexData(char* a2, int a3, int a4); // sub_140c3b990
+    SKD_METHOD char* ctor(void* a2__p, char* a3); // sub_1410ee650
     SKD_METHOD hkpConvexVerticesShape* Construct_140c3a9a0(float radius); // sub_140c3a9a0
     SKD_METHOD void* getCollisionSpheresImpl_140c3b3a0(void* dst__p); // sub_140c3b3a0
     SKD_METHOD void sortPlanes();                       // sub_140c3bd50

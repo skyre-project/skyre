@@ -103,7 +103,7 @@ extern "C" float DAT_141b5bdc4;
 extern "C" M3 DAT_1420ced98;
 extern "C" UI3DSceneManager* DAT_143230a00;
 extern "C" i64 DAT_14332fe68;
-extern "C" bool sub_1402237f0(long long* node);
+extern "C" bool RemoveScabbard_237f0(long long* node);  // 1402237f0
 extern "C" __int64 Inventory3DManager_UnloadModel(Inventory3DManager* a1, __int64 a2);  // 14093eb20
 extern "C" void sub_14093f480(char* a1, __int64 a2, __int64 a3, void* a4, int a5, float a6);
 extern "C" void sub_14093f8d0(char* a1, unsigned int a2, unsigned int a3);
@@ -234,7 +234,7 @@ void Inventory3DManager::AddLoadedModel(TESForm* src /* src: GUESS (low) */, TES
     if (src->formType == 0x29) {
         NiAVObject* keyOwner = (NiAVObject*)*nodeSlot;  // src: GUESS (medium)
         Opaque_14093e720_keyNode* keyNode = (Opaque_14093e720_keyNode*)((long long* (*)(char*))(*(const NiAVObject_vtbl**)keyOwner)->AsNode)((char*)keyOwner);  // src: GUESS (low)
-        sub_1402237f0((long long*)keyNode);
+        RemoveScabbard_237f0((long long*)keyNode);
     }
 
     NiAVObject* nodeObj = (NiAVObject*)*nodeSlot;  // src: GUESS (medium)

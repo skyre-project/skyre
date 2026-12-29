@@ -239,7 +239,7 @@ struct ScrapArray {
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" unsigned char sub_140bc0560(void* a, ScrapArray* b);
+extern "C" unsigned char BSAnimationGraphManager_SetTargets(void* a, ScrapArray* b);  // 140bc0560
 extern "C" void BSAnimationGraphManager_Update(void* a, void* b);  // 140bc0680
 namespace {
 struct Obj {
@@ -348,10 +348,10 @@ struct ScrapArray_140553620;
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];
 extern "C" char DAT_141b58020[];
-extern "C" bool BSString_Assign_9ebc0(void* self, const char* src, unsigned int want);
-extern "C" bool IAnimationGraphManagerHolder_CreateAnimationGraphManager_537e0(void* self, void* src);
-extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
+extern "C" bool BSString_Assign_9ebc0(void* self, const char* src, unsigned int want);  // 14019ebc0
+extern "C" bool IAnimationGraphManagerHolder_CreateAnimationGraphManager_537e0(void* self, void* src);  // 1405537e0
+extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 // 140ce11f0
 namespace {
 
@@ -477,7 +477,7 @@ struct Struct_1405542a0_holder {
 };
 static_assert(sizeof(Struct_1405542a0_holder) == 0x110, "Struct_1405542a0_holder layout");
 }
-extern "C" char BShkbAnimationGraph_InitImpl(BShkbAnimationGraph*, const char*, unsigned char);
+extern "C" char BShkbAnimationGraph_InitImpl(BShkbAnimationGraph*, const char*, unsigned char);  // 140bcd240
 // Opaque_140555030_entries: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140555030_entries;
 namespace {
@@ -555,7 +555,7 @@ struct Struct_140554060_entry {
 };
 static_assert(sizeof(Struct_140554060_entry) == 0xA8, "Struct_140554060_entry layout");
 }
-extern "C" unsigned long long RagdollSystemUtils_SetPhysicsWorldFunctor_call(void* visitor, void* item);
+extern "C" unsigned long long RagdollSystemUtils_SetPhysicsWorldFunctor_call(void* visitor, void* item);  // 140556020
 extern "C" unsigned long _tls_index;
 namespace {
 template <class R, class... A>
@@ -742,7 +742,7 @@ unsigned char IAnimationGraphManagerHolder::TryApplyGraphVariable() {
     if (this->PopulateGraphNodesToTarget(&scrapArr)) {
         BSAnimationGraphManager* holder = 0;  // src: GUESS (medium)
         if (this->GetAnimationGraphManagerImpl(&holder)) {
-            result = sub_140bc0560(holder, &scrapArr);
+            result = BSAnimationGraphManager_SetTargets(holder, &scrapArr);
             if (result)
                 this->ModifyInitialAnimationState();
         }
@@ -1069,7 +1069,7 @@ unsigned char IAnimationGraphManagerHolder::SetAnimationGraphTargets(NiNode* val
     unsigned char result = 0;  // src: GUESS (medium)
     BSAnimationGraphManager* obj = 0;  // src: GUESS (medium) [retyped obj -> BSAnimationGraphManager: GUESS (confidence: medium), read off the code]
     if (self->GetAnimationGraphManagerImpl(&obj)) {
-        result = ((unsigned char (*)(BSAnimationGraphManager* a, void* b))sub_140bc0560)(obj, arrHeap);
+        result = ((unsigned char (*)(BSAnimationGraphManager* a, void* b))BSAnimationGraphManager_SetTargets)(obj, arrHeap);
         if (result)
             self->ModifyInitialAnimationState();
     }
@@ -1210,7 +1210,7 @@ unsigned char IAnimationGraphManagerHolder::SetAnimationGraphTargets_140553e10(v
     guard.p = 0;
     // getter fills a refcounted out-ref; guard releases it on scope exit
     if (((IAnimationGraphManagerHolder*)self)->GetAnimationGraphManagerImpl((void*)&guard.p)) {
-        result = ((unsigned char (*)(BSAnimationGraphManager* a, void* b))sub_140bc0560)((BSAnimationGraphManager*)guard.p, other);
+        result = ((unsigned char (*)(BSAnimationGraphManager* a, void* b))BSAnimationGraphManager_SetTargets)((BSAnimationGraphManager*)guard.p, other);
         if (result)
             ((IAnimationGraphManagerHolder*)self)->ModifyInitialAnimationState();
     }

@@ -305,7 +305,7 @@ inline void pushMorph(long long* h) {  // src: GUESS (medium)
     }
 }
 }
-extern "C" void sub_14096a860(BGSHeadPart* headPart /* src: GUESS (medium) */);
+extern "C" void RaceSexMenu_PrecacheHeadPartData(BGSHeadPart* headPart /* src: GUESS (medium) */);  // 14096a860
 extern "C" void sub_140972500(BGSHeadPart*, long long* ctx /* src: GUESS (low) */);
 #pragma optimize("t", on)
 
@@ -626,7 +626,7 @@ void BGSHeadPart::BroadcastToChildren(Struct_1403ca230* ctx /* src: GUESS (mediu
 // ("meshes\\" loader) onto the array DAT_1432584d0 (size DAT_1432584e0, cap DAT_1432584d8). A morph handle left
 // over at the end is released (BSResource entry refcount at +0xc, 0x30000001 -> 0x40000000 hands it to the
 // entry DB at DAT_1431e1180+0x1f8), then the model handle is released with sub_14019adc0.
-void BGSHeadPart::sub_14096a860() {
+void BGSHeadPart::PrecacheHeadPartData() {
     SKD_FN(14096a860);
     if (!this)
         return;
@@ -680,7 +680,7 @@ void BGSHeadPart::sub_140972500(long long* ctx /* src: GUESS (low) */) {
         if (child != childEnd) {
             do {
                 BGSHeadPart* childNode = (BGSHeadPart*)(*child);  // src: GUESS (medium)
-                ::sub_14096a860(childNode);
+                ::PrecacheHeadPartData(childNode);
                 // each child gets a fresh copy of the context value
                 long long childCtx = *ctx;  // src: GUESS (low)
                 ::sub_140972500(childNode, &childCtx);

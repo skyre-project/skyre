@@ -21,14 +21,14 @@ struct Struct_1408bb860_slot {
 };
 static_assert(sizeof(Struct_1408bb860_slot) == 0x8, "Struct_1408bb860_slot layout");
 }
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_1408bb860  name: CombatBehaviorDisableAim::LoadGame  // src: FO4_PDB (order: between 1408bb690 and 1408bb8c0; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 66, here 75)
 // Smart-pointer slot assign from sub_140855090(stream): AddRef new, Release old (vtbl+8 on zero).
 void* CombatBehaviorDisableAim::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408bb860);
     Struct_1408bb860_slot* slot /* src: GUESS (medium) */ = (Struct_1408bb860_slot*)this;
-    CombatProjectileAimController* newObj = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile Struct_1408bb860_oldObj* oldObj = (Struct_1408bb860_oldObj*)slot->unk00;  // src: GUESS (medium)
     if (&oldObj->unk00 != (volatile long*)newObj) {
         if (newObj)

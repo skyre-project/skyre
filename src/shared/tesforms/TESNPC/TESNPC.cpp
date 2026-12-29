@@ -588,7 +588,7 @@ extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417efb40[];
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void BGSAttackDataForm_SetAttackDataMap(char* self, void* next);  // 1401d1d50
-extern "C" int sub_1403afeb0(void* a1);
+extern "C" int TESActorBase_GetSex(void* a1);  // 1403afeb0
 extern "C" void TESNPC_CalculateBodyTintColor(TESNPC* self, float* out, char* effect, bool recompute, bool arg5);  // 1403bfe40
 extern "C" void sub_1403c39c0(long long param_1, void** param_2, void* param_3, void* param_4);
 extern "C" void sub_1403c5960(void* param_1, long long param_2, unsigned long long param_3, long long* param_4, unsigned* param_5);
@@ -1347,7 +1347,7 @@ char TESNPC::SwitchRace(char* a2) {
         pair_ctx.a = &scope.arr;
         pair_ctx.b = &Pair_val;
 
-        int idx = ::sub_1403afeb0(this);
+        int idx = ::GetSex(this);
         Struct_1403be3c0_v10* v10 = (Struct_1403be3c0_v10*)*(char**)(v2 + 8LL * idx + 0x4A8);
         if (v10) {
             Struct_1403be3c0_v12* v12 = v10->unkC0;
@@ -1387,7 +1387,7 @@ char TESNPC::SwitchRace(char* a2) {
             Struct_1403be3c0* v18 = (Struct_1403be3c0*)sub_14073f650((char*)&g_pPlayer->tintMasks);
             BSFaceGenUtils_DuplicateFaceTintData(v18, (char*)&holder.base);
             Struct_1403be3c0_v19* v19 = (Struct_1403be3c0_v19*)*(char**)holder.base.ptr;
-            int v20 = ::sub_1403afeb0(this);
+            int v20 = ::GetSex(this);
             uint32_t count = 0;
             Struct_1403be3c0_v21* v21 = nullptr;
             Struct_1403be3c0_v22* v22 = (Struct_1403be3c0_v22*)*(char**)(v2 + 8LL * v20 + 0x4A8);
@@ -2741,7 +2741,7 @@ long long TESNPC::GetObjectVoiceType_1403c6630() {
     SKD_FN(1403c6630);
     char* objectRef = (char*)(g_pPlayer)->data.objectReference;  // src: GUESS (low)
     if ((char*)this == objectRef) {
-        int variant = ::sub_1403afeb0(this);  // src: GUESS (low) (result only used as a branch flag)
+        int variant = ::GetSex(this);  // src: GUESS (low) (result only used as a branch flag)
         char* vtblRaw = *(char**)objectRef;  // src: GUESS (low)
         int voiceIndex;  // src: GUESS (medium) (index passed to sub_140154440)
         if (variant) {
@@ -2761,7 +2761,7 @@ long long TESNPC::GetObjectVoiceType_1403c6630() {
     if (!cachedVoice) {
         char* raceRef = (char*)this->race;  // src: GUESS (medium) (race of this NPC)
         if (raceRef)
-            return (&((Struct_1403c6630_raceRef*)raceRef)->unk258)[(int)::sub_1403afeb0(this)];
+            return (&((Struct_1403c6630_raceRef*)raceRef)->unk258)[(int)::GetSex(this)];
         else
             return 0;
     }
@@ -2843,37 +2843,37 @@ char* TESNPC::GetTextForParsedSubTag(long long* tag /* src: GUESS (medium) */, l
     SKD_FN(1403c74a0);
     long long tagType = *tag;  // src: GUESS (medium) (type-tag value read from *tag)
     if (tagType == PronounSubTag) {
-        int flag = ::sub_1403afeb0(this);  // src: GUESS (medium) (boolean-like selector)
+        int flag = ::GetSex(this);  // src: GUESS (medium) (boolean-like selector)
         void* text = sPronounFemale;  // src: GUESS (medium) (cached string pointer)
         if (!flag) text = sPronounMale;
         return (char*)text;
     }
     if (tagType == PronounObjSubTag) {
-        int flag = ::sub_1403afeb0(this);  // src: GUESS (medium) (boolean-like selector)
+        int flag = ::GetSex(this);  // src: GUESS (medium) (boolean-like selector)
         void* text = sPronounObjFemale;  // src: GUESS (medium) (cached string pointer)
         if (!flag) text = sPronounObjMale;
         return (char*)text;
     }
     if (tagType == PronounPosSubTag) {
-        int flag = ::sub_1403afeb0(this);  // src: GUESS (medium) (boolean-like selector)
+        int flag = ::GetSex(this);  // src: GUESS (medium) (boolean-like selector)
         void* text = sPronounPosFemale;  // src: GUESS (medium) (cached string pointer)
         if (!flag) text = sPronounPosMale;
         return (char*)text;
     }
     if (tagType == PronounPosObjSubTag) {
-        int flag = ::sub_1403afeb0(this);  // src: GUESS (medium) (boolean-like selector)
+        int flag = ::GetSex(this);  // src: GUESS (medium) (boolean-like selector)
         void* text = sPronounPosObjFemale;  // src: GUESS (medium) (cached string pointer)
         if (!flag) text = sPronounPosObjMale;
         return (char*)text;
     }
     if (tagType == PronounRefSubTag) {
-        int flag = ::sub_1403afeb0(this);  // src: GUESS (medium) (boolean-like selector)
+        int flag = ::GetSex(this);  // src: GUESS (medium) (boolean-like selector)
         void* text = sPronounRefFemale;  // src: GUESS (medium) (cached string pointer)
         if (!flag) text = sPronounRefMale;
         return (char*)text;
     }
     if (tagType == PronounIntSubTag) {
-        int flag = ::sub_1403afeb0(this);  // src: GUESS (medium) (boolean-like selector)
+        int flag = ::GetSex(this);  // src: GUESS (medium) (boolean-like selector)
         void* text = sPronounIntFemale;  // src: GUESS (medium) (cached string pointer)
         if (!flag) text = sPronounIntMale;
         return (char*)text;
@@ -2883,7 +2883,7 @@ char* TESNPC::GetTextForParsedSubTag(long long* tag /* src: GUESS (medium) */, l
         return (char*)TESForm_GetFullName(this->race);
     }
     if (tagType == GenderSubTag) {
-        int flag = ::sub_1403afeb0(this);  // src: GUESS (medium) (boolean-like selector)
+        int flag = ::GetSex(this);  // src: GUESS (medium) (boolean-like selector)
         void* text = sGenderFemale;  // src: GUESS (medium) (cached string pointer)
         if (!flag) text = sGenderMale;
         return (char*)text;
@@ -3115,7 +3115,7 @@ LABEL_14:
 // gets weight * floor(total / p5) points added to its counter (bytes at self+0x190+(type-6) for types 6..0x17, words at
 // +0x1b4/+0x1b6/+0x1b8 for 0x18..0x1a); overflow past the cap (DAT_14209ca2c) is redistributed over the nodes that are
 // not capped (cap checked through the object at +0xe8, vfunc +8), and the remainder is handed out one point at a time.
-void TESNPC::sub_1403cc200(int points /* src: GUESS (medium) */, Opaque_1403cc200_list__p* list__p, int numSlots /* src: GUESS (medium) */, int totalWeight /* src: GUESS (medium) */, int scale /* src: GUESS (low) */) {
+void TESNPC::DistributePoints(int points /* src: GUESS (medium) */, Opaque_1403cc200_list__p* list__p, int numSlots /* src: GUESS (medium) */, int totalWeight /* src: GUESS (medium) */, int scale /* src: GUESS (low) */) {
     SKD_FN(1403cc200);
     Node** list /* src: GUESS (medium) */ = (Node**)list__p;
     int cap = g_TESNPC_AutoCalcSkillsAttributes_int;  // src: GUESS (medium)

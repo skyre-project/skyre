@@ -36,7 +36,7 @@ struct hkXmlLexAnalyzer : public hkReferencedObject {
     unsigned char _pad_54[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char* sub_140cc79d0(hkStreamReader* reader /* src: FO4_PDB */ /* name src: FO4_PDB */); // sub_140cc79d0
+    SKD_METHOD char* ctor(hkStreamReader* reader /* src: FO4_PDB */ /* name src: FO4_PDB */); // sub_140cc79d0
     SKD_METHOD unsigned int _matchInBrackets();         // sub_140cc7b00
     SKD_METHOD unsigned int _matchOutsideBrackets();    // sub_140cc7e20
 };

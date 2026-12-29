@@ -61,7 +61,7 @@ static_assert(sizeof(Struct_140926ce0_menu) == 0x168, "Struct_140926ce0_menu lay
 }
 extern "C" Inventory3DManager* DAT_1432309f8;  // Inventory3DManager (callee dir)
 extern "C" void Inventory3DManager_LoadInventoryItem_3ddd0(Inventory3DManager* mgr, InventoryEntryData* item);  // 14093ddd0
-extern "C" void sub_14093e1c0(Inventory3DManager* mgr);  // 14093e1c0
+extern "C" void Inventory3DManager_UnloadInventoryItem(Inventory3DManager* mgr);  // 14093e1c0
 
 // body: MUDCRAB (unmapped/support/FreeFunction_926ce0.cpp)
 extern "C" void sub_140926ce0(Struct_140926ce0_params* params /* src: GUESS (medium) */) {
@@ -73,7 +73,7 @@ extern "C" void sub_140926ce0(Struct_140926ce0_params* params /* src: GUESS (med
         if (params->unk28->unk10) {
             sel = menu->unk150;
         } else {
-            sub_14093e1c0(g_pInventory3DManager);
+            Inventory3DManager_UnloadInventoryItem(g_pInventory3DManager);
             return;
         }
     } else {

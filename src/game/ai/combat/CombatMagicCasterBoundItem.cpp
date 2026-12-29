@@ -71,7 +71,7 @@ extern "C" char CombatMagicCaster_CheckCost(void* a, CombatInventoryItemMagicT* 
 extern "C" TESAmmo* sub_140825150(void* a);
 extern "C" float CombatInventory_CalculateItemScore(void* a, TESObjectWEAP* b, TESAmmo* c);  // 140824f90
 extern "C" float sub_140824f60(void* a, int b);
-extern "C" void sub_14086aca0(TESObjectREFR* a, TESForm* b, void* c, void* d, TESAmmo* e);
+extern "C" void CombatUtilities_CalculateItemRanges(TESObjectREFR* a, TESForm* b, void* c, void* d, TESAmmo* e);  // 14086aca0
 extern "C" bool CombatController_IsTargetReachable(CombatController* a, float f);  // 140563540
 extern "C" char DAT_1420a7c28[];
 extern "C" char DAT_1420a2ec0[];
@@ -217,7 +217,7 @@ bool CombatMagicCasterBoundItem::CheckShouldEquip(CombatController* apCombatCont
                 if (ratingDelta > threshold) {
                     unsigned rangeAux = 0;  // src: GUESS (low)
                     float maxRange = 0.0f;  // src: GUESS (low)
-                    sub_14086aca0(handleTarget, weapon, &rangeAux, &maxRange, weaponExtra);
+                    CombatUtilities_CalculateItemRanges(handleTarget, weapon, &rangeAux, &maxRange, weaponExtra);
                     if (owner->unk1B0 < *(float*)fCombatMagicBoundItemDistance + maxRange)
                         result = CombatController_IsTargetReachable(apCombatController, maxRange) != 0;
                 }

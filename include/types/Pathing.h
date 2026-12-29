@@ -107,7 +107,7 @@ struct Pathing {
     SKD_METHOD unsigned char FindClosePointViaNavMesh(PathingQueryObject** managerHandle /* src: GUESS (medium) (deref gives manager) */, unsigned* queryPoint /* src: GUESS (medium) (3 floats written) */); // sub_1404d7ec0
     SKD_METHOD unsigned char FindSafeStraightLinePathPoint(void** request /* src: GUESS (medium) */, float* outPoint /* src: GUESS (medium) */); // sub_1404d8200
     SKD_METHOD unsigned char FindSafeStraightLinePathPoint(TESObjectREFR* startRef /* src: GUESS (medium) */, TESObjectREFR* goalRef /* src: GUESS (medium) */, float padding /* src: GUESS (low) */, void* outPath /* src: GUESS (low) */); // sub_1404d8700
-    SKD_METHOD float sub_1404d9a50(float* start /* src: GUESS (medium) */, float* goal /* src: GUESS (medium) */, float cost /* src: GUESS (medium) */, long long cb /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */); // sub_1404d9a50
+    SKD_METHOD float BuildTeleportDoorPath(float* start /* src: GUESS (medium) */, float* goal /* src: GUESS (medium) */, float cost /* src: GUESS (medium) */, long long cb /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */); // sub_1404d9a50
     SKD_METHOD unsigned char FindFirstDoorToGoal(unsigned* a2, unsigned* a3, long long a4, unsigned* outHandle, unsigned flags, float* outDist); // sub_1404d9fd0
     SKD_METHOD unsigned long long FindTeleportDoorsForLocation(TESWorldSpace* form /* src: GUESS (low) */, void* target /* src: GUESS (low) */, float radius /* src: GUESS (low) */, Struct_1402c31f0* owner /* src: GUESS (low) */); // sub_1404da410
     SKD_METHOD bool ComputeLowPathDistance(void* position /* src: GUESS (low) */, void* filter /* src: GUESS (low) */, float* outValue /* src: GUESS (medium) */); // sub_1404da4d0
@@ -120,8 +120,8 @@ struct Pathing {
     SKD_METHOD void* MakePathingLocation(void* out /* src: GUESS (medium) */, void* pos /* src: GUESS (low) */, TESObjectCELL* dir /* src: GUESS (low) */, TESWorldSpace* flags /* src: GUESS (low) */);          // sub_1404d75a0
     SKD_METHOD bool FindPointOnNavMesh(TESWorldSpace* auxA /* src: GUESS (low) */, TESObjectCELL* auxB /* src: GUESS (low) */, float* pos /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */);         // sub_1404d7ac0
     SKD_METHOD unsigned char GetPathingCell(TESObjectREFR* obj, void* callbackData /* src: GUESS (low) */); // sub_1404dae30
-    SKD_METHOD bool sub_1411be080(char* centreRef /* src: GUESS (medium) (points at the three float centre coordinates) */, float radius /* src: GUESS (high) (xmm2, forwarded to the query) */); // sub_1411be080
-    SKD_METHOD bool sub_1411bc2c0(float* boxAMax /* src: GUESS (high) */, float* boxAMin /* src: GUESS (high) */, float* boxBMin /* src: GUESS (high) */, float* boxBMax /* src: GUESS (high) */); // sub_1411bc2c0
+    SKD_METHOD bool CheckSphere(char* centreRef /* src: GUESS (medium) (points at the three float centre coordinates) */, float radius /* src: GUESS (high) (xmm2, forwarded to the query) */); // sub_1411be080
+    SKD_METHOD bool DoAABBsOverlap(float* boxAMax /* src: GUESS (high) */, float* boxAMin /* src: GUESS (high) */, float* boxBMin /* src: GUESS (high) */, float* boxBMax /* src: GUESS (high) */); // sub_1411bc2c0
     SKD_METHOD bool FindValidPositionOnNavmesh(void* queryPos /* src: GUESS (low) */, void* pathSrc /* src: GUESS (low) */, float* outPos /* src: GUESS (medium) */); // sub_1404d7910
     SKD_METHOD BSPathing* Construct();                  // sub_1404d6b80
     SKD_METHOD void* MakePathingLocation_1404d71a0(void* out__p, Actor* key); // sub_1404d71a0

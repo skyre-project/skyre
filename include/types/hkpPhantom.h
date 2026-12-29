@@ -61,8 +61,8 @@ struct hkpPhantom : public hkpWorldObject {
     clib::hkArrayOf<hkpPhantomListener*> phantomListeners; // E0  // src: HAVOK_SDK (type)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long sub_140b6f5c0(long long listener /* src: GUESS (medium) */); // sub_140b6f5c0
-    SKD_METHOD void sub_140b6f880();                    // sub_140b6f880
+    SKD_METHOD long long addPhantomListener(long long listener /* src: GUESS (medium) */); // sub_140b6f5c0
+    SKD_METHOD void firePhantomAdded();                    // sub_140b6f880
     SKD_METHOD void sub_140b6fe70();                    // sub_140b6fe70
 };
 

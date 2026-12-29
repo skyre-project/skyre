@@ -206,7 +206,7 @@ static_assert(sizeof(Struct_140ffc290_holder) == 0x18, "Struct_140ffc290_holder 
 }
 struct IAllocatorFunctor;
 extern "C" char DAT_1417e16e8[];
-extern "C" unsigned sub_140ffc290(BSMasterParticleSystem*, Struct_140ffc290_ctx* a2);
+extern "C" unsigned BSMasterParticleSystem_RegisterParticleNodesRecursive(BSMasterParticleSystem*, Struct_140ffc290_ctx* a2);
 namespace {
 struct Functor {
     void* vt;
@@ -632,7 +632,7 @@ unsigned BSMasterParticleSystem::RegisterParticleNodesRecursive(void* ctx__p) {
                     unsigned i = 0;  // src: GUESS (low)
                     // walk children; stop early once a child returns 1
                     while (result != 1) {
-                        result = sub_140ffc290((BSMasterParticleSystem*)(*(void**)((char*)asNode->children.data + byteOff)), ctx);
+                        result = BSMasterParticleSystem_RegisterParticleNodesRecursive((BSMasterParticleSystem*)(*(void**)((char*)asNode->children.data + byteOff)), ctx);
                         ++i;
                         byteOff += 8;
                         if (i >= childCount)

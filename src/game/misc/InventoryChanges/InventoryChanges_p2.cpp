@@ -337,7 +337,7 @@ extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* ref, unsigned* out);  /
 extern "C" TESForm* TESObjectREFR_GetOwner(char* ref);  // 140300440
 extern "C" void* TESObjectREFR_GetExtraOwnerForm_ExtraList(char* ref);  // 140300730
 extern "C" void TESObjectREFR_SetOwner(char* ref, char* owner);  // 140300740
-extern "C" int sub_1403afeb0(char* base);
+extern "C" int TESActorBase_GetSex(char* base);  // 1403afeb0
 extern "C" void* Actor_GetActorBase(char* actor);  // 14069dcd0
 extern "C" void ActorEquipManager_EquipObject_dc310(char* mgr, Actor* actor, char* item, BaseExtraList* list, int count, void* slot, bool queue, bool force, bool silent, bool applyNow);  // 1406dc310
 extern "C" bool ActorEquipManager_UnequipObject(char* mgr, Actor* actor, TESBoundObject* item, char* list, int count, void* slot, bool queue, bool force, bool silent, bool applyNow, void* slotToReplace);  // 1406dcb00
@@ -508,7 +508,7 @@ void SetOwnerIfNeeded(char* created, char* ref, bool allowSpecialRef) {
         return;
     }
     char* base = BaseObject(ref);
-    if (FormType(base) == 0x2B && sub_1403afeb0(base) == 1) {
+    if (FormType(base) == 0x2B && TESActorBase_GetSex(base) == 1) {
         TESBipedModelForm* biped = (TESBipedModelForm*)RTDynamicCast_a97da(BaseObject(created), 0, desc_1420dba80, desc_1420ded08, 0);
         if (biped && TESBipedModelForm_GetWorldTESModel(biped, 1) != TESBipedModelForm_GetWorldTESModel(biped, 0))
             TESObjectREFR_SetOwner(created, BaseObject(ref));

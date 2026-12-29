@@ -110,7 +110,7 @@ struct Guard {
     ~Guard() { PathingStreamSaveGame_dtor((void**)buf); }
 };
 }
-extern "C" CombatProjectileAimController* sub_140855090(void* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(void* stream);  // 140855090
 namespace {
 struct LocalRef {
     void* p[4];
@@ -170,7 +170,7 @@ long long CombatPathT_Generic_FindHideCover_Standard_None::LoadGame_1408a4b90(BG
         if (tmpRef && _InterlockedExchangeAdd((volatile long*)tmpRef->unk08, -1) == 1)
             ((PolymorphicObject*)tmpRef)->DeletingDtor(1);
     }
-    CombatProjectileAimController* resolved = sub_140855090(src);  // src: GUESS (medium) lookup result
+    CombatProjectileAimController* resolved = ReadTaggedObject_55090(src);  // src: GUESS (medium) lookup result
     NiRefObject* prev40 = (NiRefObject*)*(char**)&this->unk40;  // src: GUESS (medium) old cached ref
     if ((char*)prev40 != (char*)resolved) {
         if (resolved) _InterlockedIncrement((volatile long*)&resolved->_refCount);

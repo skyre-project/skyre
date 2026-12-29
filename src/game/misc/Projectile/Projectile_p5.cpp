@@ -423,7 +423,7 @@ static_assert(sizeof(Struct_1407f2c00_srcVec) == 0x18, "Struct_1407f2c00_srcVec 
 }
 struct Node1402fa190;
 extern "C" Node1402fa190* bhkCollisionObject_func(bhkCollisionObject* self);
-extern "C" long long sub_140404e40(NiObject* a, float* p, bool flag);
+extern "C" long long TESHavokUtilities_AddVelocity(NiObject* a, float* p, bool flag);  // 140404e40
 extern "C" void sub_140404f90(void* a, float* p, bool flag);
 extern "C" void NiPoint3_Normalize_ece60(float* v);  // 1407ece60
 extern "C" void MissileProjectile_AddCollisionObjectToWorld(TESObjectREFR* self, Node1402fa190* node);  // 1407f4c80

@@ -24,7 +24,7 @@ struct BSPlatform__BSBNETFile__marketplaceDownload : public BSPlatform__BSBNETFi
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSPlatform__BSBNETFile__marketplaceDownload* Destruct_1412945b0(unsigned int flags /* src: GUESS (medium) */); // sub_1412945b0
-    SKD_METHOD void sub_141295180(char* record /* src: GUESS (medium) */); // sub_141295180
+    SKD_METHOD void ParseDelimitedRecord(char* record /* src: GUESS (medium) */); // sub_141295180
     SKD_METHOD uint64_t DownloadFile(const char* basePath /* src: GUESS (medium) */, void* callback__p); // sub_141295360
     SKD_METHOD uint64_t RequestMarketplaceModDownload(uint64_t dataA /* src: GUESS (low) */, uint64_t dataB /* src: GUESS (low) */, void* fnArg__p); // sub_141296270
     SKD_METHOD __int64 GetFolderPaths(char** out /* src: GUESS (medium) */); // sub_141296500

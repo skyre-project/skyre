@@ -58,8 +58,8 @@ static_assert(sizeof(Struct_1409b03c0_rule) == 0x50, "Struct_1409b03c0_rule layo
 }
 struct Stream;
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00: BufferedWriter::EnsureWriteSpace
-extern "C" bool sub_1409cf9b0(BSStorage* s, unsigned int v);  // SkyrimScript_WriteNumericIDRecord
-extern "C" bool sub_1409adfc0(SkyrimScript__Internal__CallbackList* a, void* b, void* c);  // ValidateEntryList
+extern "C" bool GameScript_WriteFormIDToSave(BSStorage* s, unsigned int v);  // 1409cf9b0: SkyrimScript_WriteNumericIDRecord
+extern "C" bool SkyrimScript_Internal_CallbackList_Load(SkyrimScript__Internal__CallbackList* a, void* b, void* c);  // 1409adfc0: ValidateEntryList
 extern "C" unsigned long long sub_1409b03c0(Struct_1409b03c0_ownerBytes* owner /* src: GUESS (medium) */, Struct_1409b03c0_stateBytes* state /* src: GUESS (medium) */) {  // ScriptRuleSet::Serialize
     Struct_1409b03c0_ownerBytes* ownerBytes = owner;  // src: GUESS (medium)
     Struct_1409b03c0_stateBytes* stateBytes = state;  // src: GUESS (medium)
@@ -93,7 +93,7 @@ extern "C" unsigned long long sub_1409b03c0(Struct_1409b03c0_ownerBytes* owner /
             if (!rule) goto fail;
             BSMemStorage* stream = (BSMemStorage*)stateBytes->unk08;  // src: GUESS (medium)
             SkyrimScript__SaveFileHandleReaderWriter* ctx = (SkyrimScript__SaveFileHandleReaderWriter*)stateBytes->unk10;  // src: GUESS (low)
-            if (!sub_1409cf9b0(stream, rule->unk18)) goto fail;
+            if (!GameScript_WriteFormIDToSave(stream, rule->unk18)) goto fail;
             unsigned int value = rule->unk2C - rule->unk30;  // src: GUESS (medium)
             // stream flag at +0xC selects big-endian output
             if (*(char*)&stream->swapBytes != 0) value = _byteswap_ulong(value);
@@ -132,7 +132,7 @@ extern "C" unsigned long long sub_1409b03c0(Struct_1409b03c0_ownerBytes* owner /
                 if (prevOk != 1) break;
                 {
                     SkyrimScript__Internal__CallbackList* sub;  // src: GUESS (medium)
-                    allOk = allOk && (sub = (SkyrimScript__Internal__CallbackList*)subCur->unk08) != 0 && sub_1409adfc0(sub, ctx, stream);
+                    allOk = allOk && (sub = (SkyrimScript__Internal__CallbackList*)subCur->unk08) != 0 && SkyrimScript_Internal_CallbackList_Load(sub, ctx, stream);
                 }
                 prevOk = allOk;
                 do

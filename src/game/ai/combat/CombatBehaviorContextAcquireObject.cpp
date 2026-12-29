@@ -23,12 +23,12 @@ struct Struct_140876280_oldRef {
 static_assert(sizeof(Struct_140876280_oldRef) == 0xC, "Struct_140876280_oldRef layout");
 }
 extern "C" void sub_140875cb0(void* a, BGSLoadGameBuffer* b);
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 struct TESForm;
 struct TESObjectREFR;
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);
-extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);
-extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);
+extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
+extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420de278[];
 extern "C" char DAT_1420dba80[];
@@ -43,8 +43,8 @@ struct Struct_140876240_self {
 static_assert(sizeof(Struct_140876240_self) == 0x20, "Struct_140876240_self layout");
 }
 struct VObj;
-extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);
-extern "C" void CombatBehaviorContextAcquireWeapon_SaveGame(CombatTargetSaveRecord* a, BGSSaveGameBuffer* b);
+extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
+extern "C" void CombatBehaviorContextAcquireWeapon_SaveGame(CombatTargetSaveRecord* a, BGSSaveGameBuffer* b);  // 140875bf0
 
 // sub_140876280  name: CombatBehaviorContextAcquireObject::LoadGame  // src: FO4_PDB (?LoadGame@CombatBehaviorContextAcquireObject@@QEAAXPEAVBGSLoadFormBuffer@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 3.0 above the next one)
 void* CombatBehaviorContextAcquireObject::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
@@ -52,7 +52,7 @@ void* CombatBehaviorContextAcquireObject::LoadGame(BGSLoadGameBuffer* stream /* 
     Struct_140875cb0* self /* src: GUESS (medium) */ = (Struct_140875cb0*)this;
     sub_140875cb0(self, stream);
     sub_140875cb0(&self->unk18[0], stream);
-    CombatProjectileAimController* newRef = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile Struct_140876280_oldRef* oldRef = (Struct_140876280_oldRef*)self->unk30;  // src: GUESS (medium)
     if ((void*)oldRef != newRef) {
         if (newRef)

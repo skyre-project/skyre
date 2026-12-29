@@ -653,7 +653,7 @@ long long TESTopicInfo::GetFavorSkillBonus() {
 // sub_1403f2930  name: BSTHashMap_Find  // src: GUESS (confidence: medium) (hashes 64-bit key, masks power-of-two bucket count, walks chain, returns value or 0)
 // sub_1403f2930 -- global hash-map lookup (buckets DAT_14209e008, count DAT_14209dfec, end DAT_14209dff8, 0x18-byte nodes {key,val,next}); returns the value for `key` or 0.
 // body: MUDCRAB (skyrim_shared/dialogue/TESTopicInfo_3f2930.cpp)
-BGSSoundOutput* TESTopicInfo::sub_1403f2930() {
+BGSSoundOutput* TESTopicInfo::BSTHashMap_Find() {
     SKD_FN(1403f2930);
     BGSSoundOutput* result = 0;  // src: GUESS (medium) (value returned on miss) [retyped result -> BGSSoundOutput: GUESS (confidence: low), read off the code]
     const void* key = this;

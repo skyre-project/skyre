@@ -22,9 +22,9 @@ struct Struct_1408ad160_oldObj {
 };
 static_assert(sizeof(Struct_1408ad160_oldObj) == 0xC, "Struct_1408ad160_oldObj layout");
 }
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 extern "C" long long sub_1408ad160(volatile long** smartPtr /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
-    long long newObj = (long long)sub_140855090(stream);  // src: GUESS (medium)
+    long long newObj = (long long)ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile Struct_1408ad160_oldObj* oldObj = (Struct_1408ad160_oldObj*)*smartPtr;  // src: GUESS (medium)
     if (*smartPtr != (volatile long*)newObj) {
         if (newObj)

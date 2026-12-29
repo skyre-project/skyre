@@ -130,7 +130,7 @@ struct RelForm : BaseForm {
 };
 
 }
-extern "C" int sub_1403afeb0(void* p);
+extern "C" int TESActorBase_GetSex(void* p);  // 1403afeb0
 extern "C" unsigned long long sub_140389790(void* p, int which, int v);
 namespace {
 // Struct_1403a4c00_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -195,7 +195,7 @@ struct HNode {
 extern "C" int DAT_14209a548[];
 struct BGSRelationship;
 struct TESNPC;
-extern "C" const BGSRelationship* BGSRelationship_GetRelationship(void*, const TESNPC*);
+extern "C" const BGSRelationship* BGSRelationship_GetRelationship(void*, const TESNPC*);  // 1403a5290
 namespace {
 // Struct_1403a4e30_DAT_14209a5d0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a4e30_DAT_14209a5d0 {
@@ -567,7 +567,7 @@ unsigned long long BGSRelationship::GetChildAssociationLabel() {
     SKD_FN(1403a4b30);
     TESNPC* npc = this->npc2;  // src: GUESS (low)
     if (npc != 0 && this->assocType != 0) {
-        int flagValue = sub_1403afeb0(npc);  // src: GUESS (low) -- result of the NPC lookup, purpose unclear
+        int flagValue = TESActorBase_GetSex(npc);  // src: GUESS (low) -- result of the NPC lookup, purpose unclear
         return sub_140389790(this->assocType, 1, flagValue);
     }
     return 0;

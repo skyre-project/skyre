@@ -6,5 +6,5 @@ extern "C" void hkbPoseMatchingGenerator_updateInternal(void* a1, void* a2, floa
 
 extern "C" void* sub_140b048a0(hkbPoseMatchingGenerator* a1, hkbContext* context /* name src: FO4_PDB */, float timestep /* name src: FO4_PDB */) {
     hkbPoseMatchingGenerator_updateInternal(a1, context, timestep);
-    return (void*)a1->sub_140b01990((char**)context, timestep);
+    return (void*)a1->update((char**)context, timestep);
 }

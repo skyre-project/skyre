@@ -343,7 +343,7 @@ struct Struct_140166140_newEntry {
 static_assert(sizeof(Struct_140166140_newEntry) == 0x18, "Struct_140166140_newEntry layout");
 }
 extern "C" char vtbl_1417ea0b8[];
-extern "C" void ExtraAnimGraphManager_QAnimationGraphManager(void* param_1, long long* param_2);
+extern "C" void ExtraAnimGraphManager_QAnimationGraphManager(void* param_1, long long* param_2);  // 140180460
 namespace {
 struct RefHold {
     long long p;
@@ -354,9 +354,9 @@ struct RefHold {
     }
 };
 }
-extern "C" char* ExtraActivateRef_GetData_82fb0(BSExtraData*, TESObjectREFR*);
-extern "C" float ExtraLevCreaModifier_GetMultiplier(void* n);
-extern "C" int ExtraLevCreaModifier_GetAllBelowForce(void* n);
+extern "C" char* ExtraActivateRef_GetData_82fb0(BSExtraData*, TESObjectREFR*);  // 140182fb0
+extern "C" float ExtraLevCreaModifier_GetMultiplier(void* n);  // 140184a80
+extern "C" int ExtraLevCreaModifier_GetAllBelowForce(void* n);  // 140184ab0
 namespace {
 // Struct_140169670_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140169670_record {
@@ -527,14 +527,14 @@ void ExtraDataList::UpdateHighProcessData() {
     if (entry)
         ExtraDataList_RemoveExtra(this, (ExtraPersistentCell*)entry, true);
 }
-extern "C" void sub_140ce3520(char* lock) throw(...);  // BSReadWriteLock::UnlockForWrite, may unwind here
+extern "C" void BSReadWriteLock_UnlockForWrite(char* lock) throw(...);  // 140ce3520: BSReadWriteLock::UnlockForWrite, may unwind here
 namespace {
 // holds the list's write lock for the scope
 struct ListWriteGuard14016db40 {
     char* lock;
     explicit ListWriteGuard14016db40(char* l) : lock(l) { BSReadWriteLock_LockForWrite(lock); }
     ~ListWriteGuard14016db40() {
-        if (lock) sub_140ce3520(lock);  // BSReadWriteLock::UnlockForWrite
+        if (lock) BSReadWriteLock_UnlockForWrite(lock);  // BSReadWriteLock::UnlockForWrite
     }
 };
 }
@@ -664,14 +664,14 @@ void ExtraDataList::SetNorthRotation(float rotation /* src: GUESS (high) */) {
     if (lock)
         BSReadWriteLock_UnlockForWrite(lock);
 }
-extern "C" void sub_140ce3520(char* lock) throw(...);  // BSReadWriteLock::UnlockForWrite, may unwind here
+extern "C" void BSReadWriteLock_UnlockForWrite(char* lock) throw(...);  // 140ce3520: BSReadWriteLock::UnlockForWrite, may unwind here
 namespace {
 // holds the list's write lock for the scope
 struct ListWriteGuard14016e9f0 {
     char* lock;
     explicit ListWriteGuard14016e9f0(char* l) : lock(l) { BSReadWriteLock_LockForWrite(lock); }
     ~ListWriteGuard14016e9f0() {
-        if (lock) sub_140ce3520(lock);  // BSReadWriteLock::UnlockForWrite
+        if (lock) BSReadWriteLock_UnlockForWrite(lock);  // BSReadWriteLock::UnlockForWrite
     }
 };
 }

@@ -199,7 +199,7 @@ namespace {
 struct VObj;
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_1408ab2d0  name: CombatBehaviorLand::Enter  // src: FO4_PDB (order: between 1408ab1d0 and 1408ac0e0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 908, here 852)
 // sub_1408ab2d0: resolves target actor/object reference for AI package/dialogue state and updates smart pointers
@@ -427,7 +427,7 @@ void* CombatBehaviorLand::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (medi
 void CombatBehaviorLand::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408ab810);
     volatile long** slots /* src: GUESS (medium) */ = (volatile long**)this;
-    CombatProjectileAimController* newFirst = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newFirst = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldFirst = (NiRefObject*)*slots;  // src: GUESS (medium)
     if ((void*)oldFirst != (void*)newFirst) {
         if (newFirst)
@@ -437,7 +437,7 @@ void CombatBehaviorLand::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (mediu
         if (oldFirst && _InterlockedExchangeAdd((volatile long*)&oldFirst->_refCount, -1) == 1)
             oldFirst->DeleteThis();
     }
-    CombatProjectileAimController* newSecond = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newSecond = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldSecond = (NiRefObject*)slots[1];  // src: GUESS (medium)
     if ((void*)oldSecond != (void*)newSecond) {
         if (newSecond)

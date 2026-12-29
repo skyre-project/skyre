@@ -9,8 +9,8 @@ extern "C" __int64 sub_1410e50c0(hkCpuJobThreadPool* self, int n) {
     if (n >= 0xC)
         v = 0xB;
     while (self->sharedThreadData.numThreads < v)
-        result = self->sub_1410e5130();
+        result = self->addThread();
     while (self->sharedThreadData.numThreads > v)
-        self->sub_1410e51d0();
+        self->removeThread();
     return result;
 }

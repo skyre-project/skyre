@@ -324,7 +324,7 @@ struct LockGuard_1402a25e0 {
     }
 };
 }
-extern "C" void sub_1402a2940(void*);
+extern "C" void ExteriorCellLoader_ClearData(void*);  // 1402a2940
 
 // sub_1402a1d90  name: ExteriorCellLoader::QueueCellLoad  // src: COMMONLIB (CommonLibSSE-po3)
 void ExteriorCellLoader::QueueCellLoad(TESWorldSpace* worldSpace /* src: GUESS (high) */, short cellX /* src: GUESS (medium) */, unsigned short cellY /* src: GUESS (medium) */, char flagArg /* src: GUESS (low) */) {
@@ -778,5 +778,5 @@ void ExteriorCellLoader::UpdateRequestKey(int16_t hiPart /* src: GUESS (low) */,
 void ExteriorCellLoader::CancelAllCellLoads() {
     SKD_FN(1402a2020);
     void* a = (void*)this;
-    sub_1402a2940(a);
+    ExteriorCellLoader_ClearData(a);
 }

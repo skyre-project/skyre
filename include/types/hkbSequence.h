@@ -85,8 +85,8 @@ struct hkbSequence : public hkbModifier {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void calcContentStatistics_140b19fc0(char* a2); // sub_140b19fc0
-    SKD_METHOD long long sub_140b1a240(hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */, unsigned int* e /* name src: FO4_PDB */); // sub_140b1a240
-    SKD_METHOD void* sub_140b1a2c0(void** context, float timestep); // sub_140b1a2c0
+    SKD_METHOD long long handleEvent_1a240(hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */, unsigned int* e /* name src: FO4_PDB */); // sub_140b1a240
+    SKD_METHOD void* Update_1a2c0(void** context, float timestep); // sub_140b1a2c0
     SKD_METHOD void Destruct_140b19c30();               // sub_140b19c30
     SKD_METHOD void Activate_140b1a040();               // sub_140b1a040
 };

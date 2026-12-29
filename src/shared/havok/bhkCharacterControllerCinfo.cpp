@@ -148,17 +148,17 @@ extern "C" char DAT_1420bce08[];
 extern "C" char DAT_14369ac98[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1433376f0[];
-extern "C" char* BSTArrayBase_ctor(char* a);
-extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void* alloc, unsigned cur, unsigned req, int extra);
-extern "C" void sub_141068b20(char* a1, void* a2);
+extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
+extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void* alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
+extern "C" void BSVisit_TraverseScenegraphNPCollision(char* a1, void* a2);  // 141068b20
 extern "C" char* sub_141069be0(bhkRefObject* a1, char* a2, float* a3);
-extern "C" float* BSBound_Find(BSFadeNode* a1);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-extern "C" int hkArrayUtil_reserveMore(void* alloc, void* arr, int elemSize);
-extern "C" long long ClearAndFreeArrayPair(void* a1);
-extern "C" char* CharacterController_BuildCapsuleHullVertices(float* a1, float* a2, float a3, float a4, char a5);
-extern "C" void** NiPointer_assign(void* a1, char* a2);
-extern "C" void hkRefCountedArray_ReleaseEntries(void* a1);
+extern "C" float* BSBound_Find(BSFadeNode* a1);  // 140ff19f0
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" int hkArrayUtil_reserveMore(void* alloc, void* arr, int elemSize);  // 140aa3780
+extern "C" long long ClearAndFreeArrayPair(void* a1);  // 141069160
+extern "C" char* CharacterController_BuildCapsuleHullVertices(float* a1, float* a2, float a3, float a4, char a5);  // 14106a370
+extern "C" void** NiPointer_assign(void* a1, char* a2);  // 141069360
+extern "C" void hkRefCountedArray_ReleaseEntries(void* a1);  // 141068dc0
 // 141068dc0
 namespace {
 
@@ -368,7 +368,7 @@ unsigned bhkCharacterControllerCinfo::Init() {
     BSTArrayBase_SetAllocSize(&f.sSize, &f.fnVtbl, f.sCap, 0xf, 8);
     f.fnVtbl = BSTArrayBase_IAllocatorFunctor_vftable;
 
-    if (self->unk10) sub_141068b20(self->unk10, &f.sAlloc);
+    if (self->unk10) BSVisit_TraverseScenegraphNPCollision(self->unk10, &f.sAlloc);
 
     char** slots = (char**)&self->unk90;  // src: GUESS (high) shape slot array
 

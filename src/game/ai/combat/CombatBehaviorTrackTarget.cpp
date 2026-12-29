@@ -54,7 +54,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 struct CombatBehaviorTreeNode;
 namespace {
 // Struct_1408a6110_node: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -63,7 +63,7 @@ struct Struct_1408a6110_node {
 };
 static_assert(sizeof(Struct_1408a6110_node) == 0x8, "Struct_1408a6110_node layout");
 }
-extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* self /* src: GUESS (medium) */);
+extern "C" CombatBehaviorTreeNode* CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* self /* src: GUESS (medium) */);  // 1408752f0
 extern "C" char DAT_14195f5c8[];
 namespace {
 // Struct_1408bb0c0_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -88,7 +88,7 @@ struct Struct_1408bb0c0_slot {
 };
 static_assert(sizeof(Struct_1408bb0c0_slot) == 0x8, "Struct_1408bb0c0_slot layout");
 }
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_1408baf60  name: CombatBehaviorTrackTarget::CombatBehaviorTrackTarget  // src: FO4_PDB (??0CombatBehaviorTrackTarget@@QEAA@M_N@Z, matched within its source file (tools: small pool), confidence: medium: score 11.8, gap 9.5)
 long long* CombatBehaviorTrackTarget::Construct_1408baf60(float scale /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
@@ -148,7 +148,7 @@ long long CombatBehaviorTrackTarget::LoadGame(BGSLoadGameBuffer* stream /* src: 
     Struct_1408bb0c0_slot* slot /* src: GUESS (high) */ = (Struct_1408bb0c0_slot*)this;
     long long ret;  // src: GUESS (high) return value of the assign
     Struct_1408bb0c0_oldObj* oldObj;  // src: GUESS (high) previous pointer held in *slot
-    ret = (long long)sub_140855090(stream);  // src: GUESS (low)
+    ret = (long long)ReadTaggedObject_55090(stream);  // src: GUESS (low)
     oldObj = (Struct_1408bb0c0_oldObj*)slot->unk00;
     if ((char*)oldObj != (char*)ret) {
         // AddRef the new object before releasing the old one

@@ -15,5 +15,5 @@ extern "C" hkbNode* /* src: FO4_PDB */ sub_140af3220(long long a1, long long roo
     hkMemoryAllocator* mgr = value->heap;
     hkbStateMachine* v5 = (hkbStateMachine*)mgr->blockAlloc(0x108);
     v5->memSizeAndFlags = 0x108;
-    return (hkbNode*)v5->sub_140af1b10((hkbStateMachine*)a1, (char*)rootBehavior);
+    return (hkbNode*)v5->ctor((hkbStateMachine*)a1, (char*)rootBehavior);
 }

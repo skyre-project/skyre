@@ -338,7 +338,7 @@ long long BSFixedString_length(char* p);
 bool sub_14021cb60(char* self, int idx);
 int BSModelDB_Demand_c8fe0(char* path, char** handle, void* args);
 char** BlockPool_AllocateSlot(char* p);
-int sub_1403afeb0(char* npc);
+int TESActorBase_GetSex(char* npc);
 int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
 bool BSModelDB_GetCached(const char* name, char* slot);
 unsigned char sub_140fde7a0(char* p);
@@ -788,7 +788,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                 unsigned addonId = ad->unk14;
                 double pct = w * 100.0f;
                 char* itemName = (char*)((TESForm*)it)->GetFormEditorID();
-                int sex = sub_1403afeb0((char*)b);
+                int sex = TESActorBase_GetSex((char*)b);
                 char* addonName = (char*)((TESForm*)ad)->GetFormEditorID();
                 char buf[0x104];  // rbp+0x1e0
                 crt_sprintf_s_18990(buf, 0x104, "%s (%08X)[%d]/%s (%08X) [%2.0f%%]", addonName, addonId, sex, itemName,
@@ -800,7 +800,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                 } else if (sub_140fde7a0(modelNode)) {
                     clone = 0;
                 } else if (*(char*)bUseBodyMorphs_General && *(char**)&((Struct_140218e50_slot*)slot)->unk18 &&
-                           ((Struct_140218e50_unk18*)((char*)(*(char**)&((Struct_140218e50_slot*)slot)->unk18) + (long long)sub_1403afeb0((char*)base)))->unk42 > 1) {
+                           ((Struct_140218e50_unk18*)((char*)(*(char**)&((Struct_140218e50_slot*)slot)->unk18) + (long long)TESActorBase_GetSex((char*)base)))->unk42 > 1) {
                     // weight-blended model: load the _0 / _1 partner
                     char* mp = ((FnGet)(*(const TESModel_vtbl**)(*(char**)&((Struct_140218e50_slot*)slot)->unk20))->GetModel)(*(char**)&((Struct_140218e50_slot*)slot)->unk20);
                     u64 len = 0;

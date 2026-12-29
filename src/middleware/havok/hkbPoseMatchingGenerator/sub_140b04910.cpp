@@ -12,7 +12,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" unsigned int DAT_14325a844;
 
 extern "C" long long sub_140b04910(hkbPoseMatchingGenerator* a1) {
-    long long result = a1->sub_140b01b00();
+    long long result = a1->Deactivate_01b00();
     HavokPoseMatchEntry* v3 = (HavokPoseMatchEntry*)a1->poseMatchingUtility;
     if (v3) {
         int v4 = v3->flags;

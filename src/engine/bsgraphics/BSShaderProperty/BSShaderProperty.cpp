@@ -211,7 +211,7 @@ struct Struct_1414e81f0_c {
 static_assert(sizeof(Struct_1414e81f0_c) == 0x128, "Struct_1414e81f0_c layout");
 }
 extern "C" char DAT_1433d49d8[];
-extern "C" unsigned char sub_1414e81f0(NiAVObject* self, unsigned idx, unsigned char set, unsigned char strict);
+extern "C" unsigned char BSShaderProperty_SetFlagRecurse(NiAVObject* self, unsigned idx, unsigned char set, unsigned char strict);  // 1414e81f0
 extern "C" float DAT_141b5be28;
 extern "C" void sub_1414e80d0(NiObject* obj /* src: GUESS (high) */);
 namespace {
@@ -232,8 +232,8 @@ struct Struct_1414e8390_entry {
 };
 static_assert(sizeof(Struct_1414e8390_entry) == 0x10, "Struct_1414e8390_entry layout");
 }
-extern "C" void BSCRC32_CRC_4Bytes(unsigned* hashOut, unsigned key);
-extern "C" bool BSTScatterTable_int_int_InsertOrAssign(void* map, unsigned* key, unsigned* value, unsigned* hash);
+extern "C" void BSCRC32_CRC_4Bytes(unsigned* hashOut, unsigned key);  // 140ce2570
+extern "C" bool BSTScatterTable_int_int_InsertOrAssign(void* map, unsigned* key, unsigned* value, unsigned* hash);  // 140293160
 extern "C" unsigned char DAT_1420d6ce8;
 
 // sub_1414e72d0  name: BSShaderProperty::CopyMembers  // src: FO4_PDB (BSShaderProperty::CopyMembers, name bridge: our GUESS name, sim 0.71, call graph consistent)
@@ -606,7 +606,7 @@ unsigned char BSShaderProperty::SetFlagRecurse(NiAVObject* self, unsigned idx, u
           do {
             NiAVObject* child = (NiAVObject*)*(void***)(off + (char*)c->unk118);
             if (child != nullptr) {
-              r |= sub_1414e81f0(child, idx, set, strict);
+              r |= BSShaderProperty_SetFlagRecurse(child, idx, set, strict);
             }
             off += 8;
             cnt -= 1;

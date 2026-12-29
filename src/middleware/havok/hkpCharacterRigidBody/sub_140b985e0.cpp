@@ -101,7 +101,7 @@ extern "C" hkpCharacterRigidBody* sub_140b985e0(hkpCharacterRigidBody* a1, Struc
     hkMemoryAllocator* mm = tls->heap;
     hkpRigidBody* v9 = (hkpRigidBody*)mm->blockAlloc(0x2D0);
     v9->memSizeAndFlags = 0x2D0;
-    char* v10 = v9->sub_140b4c880(info);
+    char* v10 = v9->ctor(info);
     *(char**)&a1->character = v10;
     // hkfix: retail passes a zeroed 0x30-byte stack block (rsp+0x20..0x50) in rdx.
     __declspec(align(16)) __m128 zero3[3];

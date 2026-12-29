@@ -16,7 +16,7 @@ extern "C" unsigned char DAT_1420795c8;
 
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" LocalizedStringTable* BGSLocalizedStrings_GetOrCreateStringTable(void* map, void* name, const char* ext, unsigned char cache);  // 1402102a0
-extern "C" void sub_140211cf0(LocalizedStringTable* entry /* src: GUESS (low) */, int id /* src: GUESS (low) */, void* out /* src: GUESS (low) */);
+extern "C" void StringFileInfo_ResolveID(LocalizedStringTable* entry /* src: GUESS (low) */, int id /* src: GUESS (low) */, void* out /* src: GUESS (low) */);  // 140211cf0
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
@@ -40,7 +40,7 @@ extern "C" void sub_14020dc20(char** out /* src: GUESS (medium) */, const char* 
     } else {
         FixedStr name(src + 0x58);  // src: GUESS (medium)
         LocalizedStringTable* entry = BGSLocalizedStrings_GetOrCreateStringTable(g_TESFile_ReadLocalizedString_data, &name.p, g_pszILSTRINGS, bKeepILStringBlocksLoaded_General);  // src: GUESS (medium)
-        sub_140211cf0(entry, id, out);
+        StringFileInfo_ResolveID(entry, id, out);
     }
 
     *tagPtr = oldTag;

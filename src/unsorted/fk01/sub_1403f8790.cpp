@@ -173,7 +173,7 @@ extern "C" int DAT_1431e0b10;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void DebugPrint_Stripped_1fe70(const char* fmt, ...);  // 14021fe70
 extern "C" Node1402fa190* bhkCollisionObject_func(bhkCollisionObject* self);
-extern "C" void sub_1403f9650(char* a1, char* a2);
+extern "C" void ConstrainCartToHorse_f9650(char* a1, char* a2);  // 1403f9650
 extern "C" void AttachWheelActions(Obj* a1);  // 1403f9c70
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
@@ -428,7 +428,7 @@ extern "C" void sub_1403f8790(bhkCartTether* a1, Obj* a2, Obj* a3) {
 
             a1->SetBody((bhkSimpleShapePhantom*)newRb);
             AttachWheelActions(a2);
-            sub_1403f9650((char*)frontBarCo, (char*)a1);
+            ConstrainCartToHorse_f9650((char*)frontBarCo, (char*)a1);
             a1->SetSceneGraphObject(targetBone);
 
             if (bhkCartTether_Init_guard > boot_tls2a08) {

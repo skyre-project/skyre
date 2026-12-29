@@ -25,7 +25,7 @@ struct SkyrimScript___A0xbceaf3ce__ScrollCastFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long* Cast(unsigned long long* result /* src: GUESS (medium) */); // sub_140a31a70
-    SKD_METHOD bool sub_140a31d10(SaveStorageWrapper* target /* src: GUESS (low) */); // sub_140a31d10
+    SKD_METHOD bool Save(SaveStorageWrapper* target /* src: GUESS (low) */); // sub_140a31d10
     SKD_METHOD unsigned int Load(BSMemStorage* source /* src: GUESS (low) */); // sub_140a31d90
     SKD_METHOD SkyrimScript___A0xbceaf3ce__ScrollCastFunctor* Destruct_140a32160(unsigned int flags /* src: GUESS (medium) */); // sub_140a32160
 };

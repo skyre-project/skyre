@@ -646,10 +646,10 @@ struct Obj_140697d10;
 extern "C" bool sub_14018ff80(unsigned* handle, char** out);
 extern "C" void NiPoint3_Unitize(float* v);  // 1402b6540
 extern "C" Node1402fa190* bhkCollisionObject_func(bhkCollisionObject* self);
-extern "C" long long sub_140404e40(NiObject* a, float* p, bool flag);
+extern "C" long long TESHavokUtilities_AddVelocity(NiObject* a, float* p, bool flag);  // 140404e40
 extern "C" void sub_140404f90(void* a, float* p, bool flag);
 extern "C" void Actor_SpawnExplosionSpecialDebris3D(Actor* a1, unsigned a2, char* a3, char** a4, char a5);  // 140697870
-extern "C" unsigned long long sub_1406b8be0(NiAVObject* p1, void* p2);
+extern "C" unsigned long long ClearNodeFlagRecursive_b8be0(NiAVObject* p1, void* p2);  // 1406b8be0
 extern "C" void AIProcess_Update3DModel_Impl(long long param_1, long long* param_2);  // 1406f6720
 extern "C" unsigned char AIProcess_Test3DUpdateFlags(char* a, unsigned int b);  // 140724660
 extern "C" void AIProcess_StoreDismemberedLimbNode(AIProcess* a, unsigned int b, NiNode* c);  // 1407273d0
@@ -1283,7 +1283,7 @@ extern "C" void TESObjectREFR_SetPackageStartLocation(Actor* self, TESWorldSpace
 extern "C" void* ExtraDataList_GetPackageStartLocation(void*);  // 140164c50
 // Opaque_1406a23c0_obj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a23c0_obj;
-extern "C" void sub_1407c3dc0(ActorKnowledge* self, long long* obj);
+extern "C" void ActorKnowledge_RemoveDetectionListener(ActorKnowledge* self, long long* obj);  // 1407c3dc0
 
 // sub_140691cc0  name: Actor::IsFollowing  // src: FO4_PDB (Actor::IsFollowing, loose hash (mnemonics + operand kinds), unique on both sides)
 bool Actor::IsFollowing() {
@@ -2242,7 +2242,7 @@ __forceinline void Throw(Actor* self, NiNode* head, NiAVObject* copy) {
     NiPoint3_Unitize(&direction.x);
     const float speed = fDecapInitialSpeed_Combat;
     direction = {direction.x * speed, direction.y * speed, direction.z * speed};
-    sub_140404e40((NiObject*)copy, &direction.x, true);  // the speed, and how fast it turns
+    TESHavokUtilities_AddVelocity((NiObject*)copy, &direction.x, true);  // the speed, and how fast it turns
     sub_140404f90(copy, &direction.x, true);
 }
 
@@ -2285,10 +2285,10 @@ void Actor::DismemberHead(bool staysThere /* src: GUESS (medium) */) {
     bhkUtilFunctions_SetLayerAndSync(copy, kUnk20, 1);
     const int kDynamic = 1;  // src: COMMONLIB (hkpMotion::MotionType)
     bhkWorld::SetMotion(copy, kDynamic, 1, 1, 1);
-    sub_140404e40((NiObject*)copy, &NiPoint3_ZERO, true);
+    TESHavokUtilities_AddVelocity((NiObject*)copy, &NiPoint3_ZERO, true);
     ((void (*)(void*, NiAVObject*, bool, void*, int, bool))(*(const bhkWorld_vtbl**)world)->AddObjects)(world, copy, true, nullptr, 0, true);  // adds it
     s64 unused;
-    sub_1406b8be0(copy, &unused);
+    ClearNodeFlagRecursive_b8be0(copy, &unused);
 
     const unsigned kUnk2 = 1 << 2, kHidden = 1 << 0;
     this->AddChange(kUnk2);
@@ -2413,7 +2413,7 @@ void Actor::UpdateDismemberedLimbVel() {
                 scaled[0] = nx * fCombatDismemberedLimbVelocity;
                 scaled[1] = ny * fCombatDismemberedLimbVelocity;
                 scaled[2] = nz * fCombatDismemberedLimbVelocity;
-                ((void (*)(NiObject* node, float* v, unsigned))sub_140404e40)(match, scaled, 0);
+                ((void (*)(NiObject* node, float* v, unsigned))TESHavokUtilities_AddVelocity)(match, scaled, 0);
             }
         }
         byteOffset += 8;
@@ -3225,6 +3225,6 @@ void Actor::RemoveDetectionListener(Actor* target /* src: FO4_PDB */ /* src: GUE
     if (process) {
         ActorKnowledge* result = (ActorKnowledge*)AIProcess_GetActorKnowledge((char*)process, target);  // src: GUESS (medium)
         if (result)
-            sub_1407c3dc0(result, (long long*)apListener);
+            ActorKnowledge_RemoveDetectionListener(result, (long long*)apListener);
     }
 }

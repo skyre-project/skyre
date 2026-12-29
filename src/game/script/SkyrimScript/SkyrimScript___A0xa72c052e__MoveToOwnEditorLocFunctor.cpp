@@ -94,7 +94,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__MoveToOwnEditorLocFunctor::Skyri
 
 // sub_140a424b0  name: SkyrimScript::`anonymous namespace'::MoveToOwnEditorLocFunctor::Save  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 7 of 13 other sourced functions in this slot have the name)
 // sub_140a424b0: returns sub_1409b2680(a1,a2) && sub_1409d1ad0(a2, a1+0x10)
-bool SkyrimScript___A0xa72c052e__MoveToOwnEditorLocFunctor::sub_140a424b0(void* other /* src: GUESS (low) */) {
+bool SkyrimScript___A0xa72c052e__MoveToOwnEditorLocFunctor::Save(void* other /* src: GUESS (low) */) {
     SKD_FN(140a424b0);
     return ((SkyrimScript__DelayFunctor*)this)->Save(other) && sub_1409d1ad0((BSStorage*)other, &this->refHandle[0]);
 }

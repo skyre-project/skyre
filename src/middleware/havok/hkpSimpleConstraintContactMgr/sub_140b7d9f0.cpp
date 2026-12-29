@@ -41,7 +41,7 @@ struct Frame {
 
 extern "C" unsigned sub_140b7d9f0(hkpSimpleConstraintContactMgr* self, hkpCdBody* cdBody /* src: LE_MAP */, hkpCdBody* a3 /* src: LE_MAP */, hkpProcessCollisionInput* processCollisionInput /* src: LE_MAP */, hkpProcessCollisionOutput* processCollisionOutput /* src: LE_MAP */, float toi /* src: GUESS (medium) */, hkContactPoint* contactPoint /* src: LE_MAP */, hkpGskCache* gskCache /* src: LE_MAP */, float* contactPointIdOut /* src: GUESS (medium) */, void* cpi /* src: GUESS (medium) */) {
     Frame f;
-    hkpEntity* r15 = (hkpEntity*)(char*)self->sub_140b7e370((char*)cdBody, (char*)a3, 7, (char*)cpi);
+    hkpEntity* r15 = (hkpEntity*)(char*)self->setContactPointProperties((char*)cdBody, (char*)a3, 7, (char*)cpi);
     Struct_140b7d9f0_v16* entity = (Struct_140b7d9f0_v16*)((uintptr_t)self->constraint.entities[1] ^ (uintptr_t)self->constraint.entities[0] ^ (uintptr_t)((char*)r15));
     f.v19[0] = cdBody;
     f.v19[1] = a3;

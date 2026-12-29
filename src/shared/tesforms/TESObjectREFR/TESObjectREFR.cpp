@@ -2086,7 +2086,7 @@ extern "C" void* bhkCollisionObject_func(void* p);  // 1402fa190
 extern "C" bool ExtraDataList_GetExtraFlag(ExtraDataList* self, unsigned mask);  // 140172810
 extern "C" bool bhkWorld_SetMotion(NiAVObject* self, int value, unsigned char flag, char force, unsigned char extra);  // 14104cb90
 extern "C" char IsDynamicMotionType(int* v);  // 14105a590
-extern "C" void sub_140404e40(void* o, float* v, int z);
+extern "C" void TESHavokUtilities_AddVelocity(void* o, float* v, int z);  // 140404e40
 extern "C" void* DAT_1431df260;
 extern "C" char DAT_1433d3cd8[];
 extern "C" __declspec(align(16)) float DAT_1419ba670[4];
@@ -2120,7 +2120,7 @@ extern "C" void TESModelTextureSwap_SwapTextures(TESModelTextureSwap* a, NiNode*
 extern "C" char Character_FindRagDoll(void* ref, void* o);  // 14073a8f0
 extern "C" void BSBoneMap_Create(void* o);  // 140ff3d10
 extern "C" void TESObjectREFR_RemoveAddonNodes(void* o);  // 1402e5fe0
-extern "C" void sub_1402237f0(void* o);
+extern "C" void RemoveScabbard_237f0(void* o);  // 1402237f0
 extern "C" NiNode* BSUtilities_GetObjectByName(NiAVObject* self, void* key, bool fallback);  // 140fddac0
 extern "C" void bhkWorld_Enable(void* o, bool a, bool b, bool c);  // 14104ccb0
 extern "C" TESForm* DoorTeleportData_GetTeleportCell(int* self);  // 1401918a0
@@ -2586,7 +2586,7 @@ struct RefPtr_1402fc5e0 {
 
 }
 extern "C" void TESObjectREFR_GetModel(TESObjectREFR* self);  // 1402eeb70
-extern "C" char sub_140549600(NiNode* a, void* unused, void* c);
+extern "C" char AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(NiNode* a, void* unused, void* c);  // 140549600
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
 extern "C" void* GetGlobal_f5030();  // 1401f5030
@@ -2682,7 +2682,7 @@ struct RefGuard_1402fdfd0 {
 }
 extern "C" int TESObjectREFR_GetFirstFreeMarkerIndex(TESObjectREFR* self, long long, bool b);  // 1402ff700
 extern "C" void sub_140303cc0(long long, void*);
-extern "C" void* sub_1401820a0(Struct_1401820a0*, void*, int);
+extern "C" void* FindValidHandleByKey_820a0(Struct_1401820a0*, void*, int);
 extern "C" void* sub_1401824d0(long long, void*, int);
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_676c0(void*, long long*);  // 1402676c0
 extern "C" unsigned TESEnchantableForm_GetFormBaseCharge(void* form, void* b);  // 1401e2040
@@ -2809,7 +2809,7 @@ extern "C" TESWorldSpace* TESObjectREFR_GetWorldSpace(void** self);  // 1402f3e0
 extern "C" unsigned BGSListForm_GetItemIndex(char* self, char* e);  // 140320140
 extern "C" char DAT_1418373d8[];
 extern "C" double DAT_141b5be38;
-extern "C" int sub_1403afeb0(void* a);
+extern "C" int TESActorBase_GetSex(void* a);  // 1403afeb0
 extern "C" void* DAT_1431dfb50;
 extern "C" void* DAT_1431dfb48;
 extern "C" char DAT_141837478[];
@@ -2833,7 +2833,7 @@ extern "C" unsigned int PlayerCharacter_RequestPositionPlayer(char* a, char* b);
 extern "C" bool TESActorBaseData_GetTemplateUseFlag(void* p, int k);  // 1401dcaf0
 extern "C" void* ExtraDataList_GetLevCreaTemplate(void* a);  // 1401696a0
 extern "C" unsigned long long TESActorBaseData_QBaseTemplateForm(char* a);  // 1401dcb20
-extern "C" float sub_14041ec50(void*, char*, TESAmmo*);
+extern "C" float CombatFormulas_CalcWeaponDamagePerSecond(void*, char*, TESAmmo*);  // 14041ec50
 extern "C" char* Actor_GetCombatStyle(void*);  // 1406c8000
 extern "C" int sub_14028c260(TESObjectWEAP*);
 extern "C" char TESRace_QCanUseMeleeWeapons(void*);  // 1403e8300
@@ -5119,7 +5119,7 @@ void TESObjectREFR::InitHavok() {
                         offs[0] = g_BSCubeMapCamera_SetFace_float_6 * -1.0f;
                         offs[2] = g_BSCubeMapCamera_SetFace_float_8 * -1.0f;
                         offs[1] = g_BSCubeMapCamera_SetFace_float_7 * -1.0f;
-                        sub_140404e40(obj3d, offs, 0);
+                        TESHavokUtilities_AddVelocity(obj3d, offs, 0);
                       }
                     }
                   }
@@ -5288,7 +5288,7 @@ NiAVObject* TESObjectREFR::Load3D(char publish /* src: GUESS (medium) */) {
         }
         char v31 = baseObj->formType;
         if (v31 == 0x29) {
-          sub_1402237f0(node);
+          RemoveScabbard_237f0(node);
           v31 = baseObj->formType;
         }
         if (v31 == 0x32) {
@@ -7957,7 +7957,7 @@ char TESObjectREFR::PopulateGraphProjectsToLoad(BSFadeNode* name /* src: GUESS (
   Opaque_1402fc9e0_ownerParam* ownerParam = 0;  // src: GUESS (low)
   if (hasFlag)
     ownerParam = (Opaque_1402fc9e0_ownerParam*)((void* (*)(char*))TESObjectREFR_GetModel)((char*)this);
-  if (sub_140549600(name, ownerParam, &str)) {
+  if (AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(name, ownerParam, &str)) {
     ok = 1;
     // BSString::Assign: copies the resolved graph project path into the record
     BSString_Assign_9ebc0(record, str, 0);
@@ -8400,7 +8400,7 @@ unsigned int TESObjectREFR::GetFirstFreeMarkerIndex(Actor* targetRef /* src: GUE
       result = 0;
     } else {
       long long handleBuf;  // src: GUESS (low)
-      void* handleRef = sub_1401820a0(primaryLookup, &handleBuf, 0);  // src: GUESS (low)
+      void* handleRef = FindValidHandleByKey_820a0(primaryLookup, &handleBuf, 0);  // src: GUESS (low)
       BSPointerHandleManagerInterface_GetSmartPointer_676c0(handleRef, (long long*)&tempRef);
       if (tempRef == 0) goto L7f8;
     L82c:

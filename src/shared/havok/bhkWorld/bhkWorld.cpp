@@ -485,7 +485,7 @@ struct TagScope_14104d480 {
 }
 struct Owner;
 extern "C" void bhkWorld_AddBatchedConstraints(Owner* self);  // 14104f0a0
-extern "C" void sub_14104ea60(bhkWorld* self);  // 14104ea60
+extern "C" void bhkWorld_ProcessDeferredQueue(bhkWorld* self);  // 14104ea60
 // Teardown of per-thread task slots: sets TLS tag 0x31, notifies/releases each slot's object, zeroes the slot array, restores tag.
 struct RefObj_14104e760;
 extern "C" void hkpWorld_removeAction(char* w, void* arg);  // 140b55e20
@@ -1119,7 +1119,7 @@ void bhkWorld::ProcessBatchAdds(char mode /* src: GUESS (medium) */, long long p
     if (mode)
         this->AddBatchedEntitiesPartial(0, payload);
     else
-        sub_14104ea60(this);
+        bhkWorld_ProcessDeferredQueue(this);
     this->FlushPendingRemovals();
     this->AddBatchedActions();
     bhkWorld_AddBatchedConstraints((Owner*)this);
@@ -1180,7 +1180,7 @@ __int64 bhkWorld::Teardown() {
 
 // sub_14104e8e0  name: bhkWorld::RemoveBatchedConstraints  // src: LE_MAP (?RemoveBatchedConstraints@bhkWorld@@QAEXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 11.8, 2.4 above the next one)
 // Teardown of the 8-byte entry array at this+0x340 (count at +0xC6EC), guarded by a TLS tag word at +0x768.
-long long bhkWorld::sub_14104e8e0() {
+long long bhkWorld::RemoveBatchedConstraints() {
     SKD_FN(14104e8e0);
     bhkWorld* self /* src: GUESS (medium) */ = this;
     TlsTagGuard g((unsigned int*)((char*)*((char**)__readgsqword(0x58) + g_tls_index) + 0x768));

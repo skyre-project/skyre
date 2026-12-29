@@ -29,7 +29,7 @@ struct SkyrimScript__SavePatcher : public BSScript__ISavePatcherInterface {
     // flat union member was: const SkyrimScript__SavePatcher_vtbl* vtbl;   // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void sub_1409ccc50(uint64_t* frame /* src: GUESS (medium) */, void* vm /* src: GUESS (low) */); // sub_1409ccc50
+    SKD_METHOD void PlayerBookShelfContainerScript_RemoveBooks_FixBookAmount(uint64_t* frame /* src: GUESS (medium) */, void* vm /* src: GUESS (low) */); // sub_1409ccc50
     SKD_METHOD SkyrimScript__SavePatcher* Destruct_1409cd280(char freeFlags /* src: GUESS (low) */); // sub_1409cd280
 };
 

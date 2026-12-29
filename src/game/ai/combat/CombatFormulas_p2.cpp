@@ -35,10 +35,10 @@ struct Struct_14041edd0_owner {
 static_assert(sizeof(Struct_14041edd0_owner) == 0x160, "Struct_14041edd0_owner layout");
 }
 
-extern "C" float sub_14041ec50(void*, char*, TESAmmo*);
-extern "C" char* Actor_GetCombatStyle(void*);
+extern "C" float CombatFormulas_CalcWeaponDamagePerSecond(void*, char*, TESAmmo*);  // 14041ec50
+extern "C" char* Actor_GetCombatStyle(void*);  // 1406c8000
 extern "C" int sub_14028c260(TESObjectWEAP*);
-extern "C" char TESRace_QCanUseMeleeWeapons(void*);
+extern "C" char TESRace_QCanUseMeleeWeapons(void*);  // 1403e8300
 extern "C" float DAT_1420a7100;
 extern "C" float DAT_1420a7c28;
 
@@ -52,12 +52,12 @@ float CombatFormulas::CalcCombatWeaponDPS(TESObjectREFR* self_14041edd0, TESObje
     float magnitude;  // src: GUESS (medium)
     Struct_14041edd0_owner* owner;  // src: GUESS (medium)
     if ((char)self->formType == '+') {
-        magnitude = sub_14041ec50((long long*)self + 0x1d, (char*)actorState, extraForm);  // src: GUESS (low)
+        magnitude = CombatFormulas_CalcWeaponDamagePerSecond((long long*)self + 0x1d, (char*)actorState, extraForm);  // src: GUESS (low)
         owner = (Struct_14041edd0_owner*)(long long*)self;
         if (dataBlock == 0) dataBlock = (TESCombatStyle*)(char*)((TESNPC*)self)->GetCombatStyle();  // class: GUESS (confidence: medium) (read, not recorded)
     } else {
         owner = (Struct_14041edd0_owner*)(long long*)self->data.objectReference;
-        magnitude = sub_14041ec50((long long*)self + 0x17, (char*)actorState, extraForm);  // src: GUESS (low)
+        magnitude = CombatFormulas_CalcWeaponDamagePerSecond((long long*)self + 0x17, (char*)actorState, extraForm);  // src: GUESS (low)
         if (dataBlock == 0) dataBlock = (TESCombatStyle*)Actor_GetCombatStyle(self);
     }
     if (actorState != 0) {

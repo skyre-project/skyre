@@ -55,7 +55,7 @@ struct ChildRelease {
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 // BGSSaveGameBuffer::SaveString at 140639b90: (buffer, text, flags)
-extern "C" void sub_140639b90(BGSSaveGameBuffer* self, const char* text, unsigned int flags);  // 140639b90
+extern "C" void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer* self, const char* text, unsigned int flags);  // 140639b90
 // Sets this->+8 to a new value, first releasing the old object via vtable calls and a lookup (sub_14045d070).
 typedef unsigned long long u64;
 extern "C" void* sub_14045adc0(void) throw(...);  // 14045adc0
@@ -165,12 +165,12 @@ void BGSProcedureTreeOneChildExecState::SaveGame(BGSSaveGameBuffer* apSaveGameBu
     if (child) {
         // slot 5 returns a pointer to the child's name string slot
         Struct_14048b1e0_childNameRef* childNameRef = (Struct_14048b1e0_childNameRef*)((char* (*)(void*))(*(IProcedureTreeExecState_vtbl**)child)->QType)(child);  // src: GUESS (low)
-        sub_140639b90(apSaveGameBuffer, (char*)childNameRef->unk00, 0);
+        BGSSaveGameBuffer_SaveString(apSaveGameBuffer, (char*)childNameRef->unk00, 0);
         IProcedureTreeExecState* child2 = this->childState;  // src: GUESS (medium)
         ((void (*)(void*, char*, char*))(*(IProcedureTreeExecState_vtbl**)child2)->SaveGame)(child2, (char*)apSaveGameBuffer, (char*)apCustomData);
         return;
     }
-    sub_140639b90(apSaveGameBuffer, str_Empty_19, 0);
+    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, str_Empty_19, 0);
 }
 
 // sub_14048b260  name: BGSProcedureTreeOneChildExecState::LoadGame  // src: LE_MAP (?LoadGame@BGSProcedureTreeOneChildExecState@@UAEXPAVBGSLoadFormBuffer@@PAVCustomActorPackageData@@@Z, matched by vtable slot 0x7 of BGSProcedureTreeOneChildExecState +3 more)

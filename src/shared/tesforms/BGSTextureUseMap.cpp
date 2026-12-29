@@ -64,7 +64,7 @@ extern "C" void* vtbl_1418024b0;
 extern "C" unsigned DAT_14219e55c;
 extern "C" void* DAT_1421a3ec8;
 extern "C" void* DAT_1421a3f50;
-extern "C" void sub_140216a40(void** visitorCtx /* src: GUESS (low) */, NiAVObject* node /* src: GUESS (medium) */, bool includeHidden /* src: GUESS (low) */);
+extern "C" void BGSTextureUseMap_CollectTexUseDataRecursive(void** visitorCtx /* src: GUESS (low) */, NiAVObject* node /* src: GUESS (medium) */, bool includeHidden /* src: GUESS (low) */);  // 140216a40
 namespace {
 struct RefGuard {
     char* p;
@@ -147,7 +147,7 @@ void BGSTextureUseMap::CollectTexUseDataRecursive(NiAVObject* node /* src: GUESS
             uint16_t childCount = niNode->children.freeIdx;  // src: GUESS (medium)
             for (uint16_t childIdx = 0; childIdx < childCount; ++childIdx) {  // src: GUESS (medium)
                 char** children = (char**)niNode->children.data;  // src: GUESS (medium)
-                sub_140216a40(((void**)this), (NiAVObject*)(children[childIdx]), includeHidden);  // src: GUESS (low)
+                BGSTextureUseMap_CollectTexUseDataRecursive(((void**)this), (NiAVObject*)(children[childIdx]), includeHidden);  // src: GUESS (low)
             }
         }
         if (pushedRef)

@@ -44,7 +44,7 @@ extern "C" char DAT_1420e04b8[];
 extern "C" char DAT_1420e2a70[];
 extern "C" char DAT_14207e420[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void sub_14041d3f0();
+extern "C" void AIFormulas_GetSoundLevelValue();  // 14041d3f0
 
 // sub_14031d6b0  name: BGSImpactData::BGSImpactData  // src: LE_MAP (??0BGSImpactData@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 BGSImpactData* BGSImpactData::Construct() {
@@ -261,6 +261,6 @@ void BGSImpactData::GetSoundLevelValue() {
     SKD_FN(14031def0);
     char* a = (char*)this;
     unsigned int t1 = *(unsigned int*)(a + 0x58);
-    ((void (*)(unsigned long long))sub_14041d3f0)((unsigned long long)(t1));
+    ((void (*)(unsigned long long))AIFormulas_GetSoundLevelValue)((unsigned long long)(t1));
     return;
 }

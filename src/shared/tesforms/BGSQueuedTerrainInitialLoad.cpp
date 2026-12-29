@@ -72,7 +72,7 @@ static_assert(sizeof(Struct_14051ada0_cur) == 0x48, "Struct_14051ada0_cur layout
 }
 extern "C" void BGSTerrainChunk_Attach(void* p);  // 1405111e0
 extern "C" void BSResource_ReleaseEntryRef_14e00(void* p);  // 140514e00
-extern "C" void sub_140514ca0(char* base, char* val, unsigned int param3);
+extern "C" void BSResource_EntryQueue_Push_14ca0(char* base, char* val, unsigned int param3);  // 140514ca0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1418e3018[];
 extern "C" char* DAT_1431fd0e8;
@@ -139,7 +139,7 @@ struct RefHandle_14051c3e0 {
                 current = _InterlockedCompareExchange((volatile long*)&held->unk0C, 0x40000000, expected);
                 if (current == expected) {
                     Struct_14051c3e0_queue* queue = &manager->unk1F8;
-                    sub_140514ca0((char*)queue, (char*)held, queue->count + 1);
+                    BSResource_EntryQueue_Push_14ca0((char*)queue, (char*)held, queue->count + 1);
                     return;
                 }
                 done = false;

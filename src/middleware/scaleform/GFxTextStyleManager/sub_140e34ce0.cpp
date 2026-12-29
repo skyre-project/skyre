@@ -61,7 +61,7 @@ static_assert(sizeof(Struct_140e34ce0_obj) == 0x50, "Struct_140e34ce0_obj layout
 
 extern "C" void GFxTextFormat_dtor(char* self);  // 140d403b0
 extern "C" void GFxTextParagraphFormat_FreeTabStops(char* self);  // 140dfeaf0
-extern "C" long long sub_140e34980(Struct_140e34760* self);
+extern "C" long long GHashSetBase_Clear_34980(Struct_140e34760* self);  // 140e34980
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140e34ce0(Struct_140e34760* tableHandle /* src: GUESS (low) */) {
@@ -99,5 +99,5 @@ extern "C" long long sub_140e34ce0(Struct_140e34760* tableHandle /* src: GUESS (
             } while (index <= count);
         }
     }
-    return sub_140e34980(tableHandle);
+    return GHashSetBase_Clear_34980(tableHandle);
 }

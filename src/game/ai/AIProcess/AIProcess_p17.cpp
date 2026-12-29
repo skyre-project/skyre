@@ -1056,7 +1056,7 @@ extern "C" char CheckShouldAvoid(Actor*, Actor*);  // 14071d790
 extern "C" char CheckShouldWarnToLeave(Actor*, Actor*);  // 14071db80
 extern "C" char CheckShouldCallTrespassAlarm(Actor*, Actor*);  // 14071d8c0
 extern "C" char CheckShouldReactToDeadBody(Actor*, Actor*);  // 14071d9d0
-extern "C" void sub_1407c3dc0(void*, void*);
+extern "C" void ActorKnowledge_RemoveDetectionListener(void*, void*);  // 1407c3dc0
 extern "C" void BGSAIOperationsMeter_LogUpdateDetection(void*);  // 1404479c0
 extern "C" float DAT_1420a47f0;
 extern "C" float DAT_1420a0e80;
@@ -1175,7 +1175,7 @@ struct RefGuard_140709000 {
 };
 }
 typedef uint64_t u64;
-extern "C" long long sub_1403f2930(TESTopicInfo* key);
+extern "C" long long BSTHashMap_Find_f2930(TESTopicInfo* key);  // 1403f2930
 extern "C" void sub_1405ec770(DialogueItem* self);
 extern "C" void Actor_SetEditorLocCoord(char* a, unsigned long long b);  // 1406ea7e0
 extern "C" void PlaySoundFile(HighProcessData* a1, char* a2, Actor* a3, BSFaceGenAnimationData* a4);  // 14071eb00
@@ -2600,7 +2600,7 @@ void AIProcess::UpdateDetection(Actor* a /* src: GUESS (low) */, Actor* b /* src
         entry->AddDetectionListener((char*)this->high->detectionListener, 3);
     } else {
         if (entry != 0)
-            sub_1407c3dc0(entry, this->high->detectionListener);
+            ActorKnowledge_RemoveDetectionListener(entry, this->high->detectionListener);
     }
 done:
     BGSAIOperationsMeter_LogUpdateDetection(BGSAIOperationsMeter_pInstance);
@@ -3094,7 +3094,7 @@ void AIProcess::ProcessResponse(Opaque_14070abf0_ptrArg__p* ptrArg__p, Actor* re
                 } else if (TestBit32(ref->boolBits, 7)) {
                     TESTopicInfo* v20 = (TESTopicInfo*)((Struct_14070abf0_p*)smartPtr.p)->unk20;
                     if (TestBit16(v20->data.flags, 13)) {
-                        payloadKey = sub_1403f2930(v20);
+                        payloadKey = BSTHashMap_Find_f2930(v20);
                     }
                     Actor_SetEditorLocCoord((char*)this, ((Struct_14070abf0_p*)smartPtr.p)->unk28);  // src: GUESS (low)
                     this->high->StartSpeech(v19, ref, target, payloadKey, flag);
@@ -5032,7 +5032,7 @@ void AIProcess::SetRagdollPenetrationUtil(long long* newRef /* src: GUESS (mediu
 }
 
 // sub_140727440  name: AIProcess::GetHeadNode  // src: FO4_PDB (AIProcess::GetHeadNode, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 1.0; callees same 0, other 0)
-NiAVObject* AIProcess::sub_140727440() {
+NiAVObject* AIProcess::GetHeadNode() {
     SKD_FN(140727440);
     MiddleHighProcessData* middleHigh = this->middleHigh;
     if (middleHigh) return middleHigh->headNode;

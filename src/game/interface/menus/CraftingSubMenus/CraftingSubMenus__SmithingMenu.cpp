@@ -674,7 +674,7 @@ __int64 CraftingSubMenus__SmithingMenu::RegisterUICallbacks(void* obj /* src: GU
 
 // sub_140923630  name: CraftingSubMenus::SmithingMenu::ProcessUserEvent  // src: GUESS (confidence: medium) (by vtable slot: slot 0x5 of CraftingSubMenus::CraftingSubMenu; 1 of 1 other sourced functions in this slot have the name)
 // sub_140923630: compares *a2 with global->[0x300]; if equal, calls sub_140920c30(a1) and returns whether they still match.
-bool CraftingSubMenus__SmithingMenu::sub_140923630(long long* candidateSlot /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */) {
+bool CraftingSubMenus__SmithingMenu::ProcessUserEvent_23630(long long* candidateSlot /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */) {
     SKD_FN(140923630);
     long long candidate = *candidateSlot;  // src: GUESS (medium)
     long long expected = ((long long)g_pUserEvents->xButton.data);  // src: GUESS (medium)

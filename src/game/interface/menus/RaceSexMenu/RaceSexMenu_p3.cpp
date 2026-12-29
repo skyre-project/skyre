@@ -515,7 +515,7 @@ struct TailGuard {
     }
 };
 }
-extern "C" void* sub_140973930(TESForm* self, int slot, int byteValue, int wantedIndex);
+extern "C" void* RaceSexMenu_FindNthEntryByByte_73930(TESForm* self, int slot, int byteValue, int wantedIndex);  // 140973930
 extern "C" void Actor_GetSex(char* a);  // 140675bc0
 extern "C" float sub_1403bf300(char* handle /* src: GUESS (low) */, char* index /* src: GUESS (low) */);
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
@@ -685,7 +685,7 @@ struct Struct_14096d6d0_e {
 };
 static_assert(sizeof(Struct_14096d6d0_e) == 0x20, "Struct_14096d6d0_e layout");
 }
-extern "C" int sub_1403afeb0(char* self);
+extern "C" int TESActorBase_GetSex(char* self);  // 1403afeb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" bool BGSHeadPart_TestFlags(char* a);  // 1403909e0
@@ -699,7 +699,7 @@ extern "C" long long sub_14096c340(char* a1, unsigned a2, unsigned a3);
 extern "C" void RaceSexMenu_SetSliderValue_6c470(char* a1, float a2, unsigned int a3);  // 14096c470
 extern "C" void* sub_14096ca90(char* a1, unsigned int a2, unsigned int a3);
 extern "C" void TESNPC_CalculateBodyTintColor(TESNPC* a, void* b, char*, int d, bool e);  // 1403bfe40
-extern "C" long long sub_14043d430(TESForm* a1, long long a2);
+extern "C" long long BSFaceGenUtils_UpdateBodyTintOnActor(TESForm* a1, long long a2);  // 14043d430
 extern "C" void RaceSexMenu_OnTintingDataChanged(void* self);  // 14096be70
 extern "C" long long sub_1409044c0(void** a1);
 extern "C" char vtbl_1417efb40[];
@@ -921,7 +921,7 @@ static __forceinline void Morph(char* self, char* npc, Rec138& r, int idx, int f
 static __forceinline void Tint(char* self, char* npc, char* race, int sex, Rec138& r, int type, int flag,
                                const char* name, unsigned slot, float* fA, float* fB) {
     RaceSexMenu_FindTintIndex(self, npc, type, fA, fB);
-    char* t = (char*)sub_140973930((TESForm*)race, sex, type, 0);
+    char* t = (char*)RaceSexMenu_FindNthEntryByByte_73930((TESForm*)race, sex, type, 0);
     int n = t ? *(int*)(t + 0x30) : 0;
     Fill(r, flag, 4, name, type, slot, 0, 0, "ChangeTintingMask", 0.0f,
          (float)(unsigned long long)(unsigned)(n - 1), *fB, 1.0f);
@@ -953,9 +953,9 @@ struct Opaque_14096ab10_ctx;
 extern "C" int DAT_1432584b0;
 extern "C" int DAT_1432584e0;
 extern "C" char DAT_1432584a0[];
-extern "C" void sub_14096a860(BGSHeadPart* a);
+extern "C" void RaceSexMenu_PrecacheHeadPartData(BGSHeadPart* a);  // 14096a860
 extern "C" void sub_140972500(BGSHeadPart* a, void* b);
-extern "C" void PreloadTextureStreams();
+extern "C" void PreloadTextureStreams();  // 140971a80
 extern "C" void sub_140971ca0(char a);
 
 // sub_14096af50  name: RaceSexMenu::ShowTextEntryField  // src: LE_MAP (?ShowTextEntryField@RaceSexMenu@@QAEXXZ, matched by unique string "ShowTextEntryField")
@@ -1100,7 +1100,7 @@ long long RaceSexMenu::sub_14096c340(unsigned index /* src: GUESS (low) */, unsi
     RaceSexTintMaskEntry* tintMask = (RaceSexTintMaskEntry*)g_pPlayer->GetTintMask(fieldA, 0);  // GetTintMask (src: GUESS (low))
     TESForm* raceData = (TESForm*)(*(char**)&g_pPlayer->race);  // src: GUESS (low)
     unsigned tintSet = ((unsigned (*)(char*))Actor_GetSex)((char*)g_pPlayer);  // src: GUESS (low)
-    Struct_14096cbd0* presetList = (Struct_14096cbd0*)sub_140973930(raceData, tintSet, fieldA, 0);  // src: GUESS (low)
+    Struct_14096cbd0* presetList = (Struct_14096cbd0*)RaceSexMenu_FindNthEntryByByte_73930(raceData, tintSet, fieldA, 0);  // src: GUESS (low)
     if (tintMask) {
         if (presetList) {
             unsigned count = presetList->unk30;  // src: GUESS (low)
@@ -1277,7 +1277,7 @@ void* RaceSexMenu::SetSliderValue_14096cbd0(float rangeValue /* src: GUESS (medi
     unsigned rangeMax = *(unsigned*)(slotData + slotOffset + 0x12c);  // src: GUESS (low)
     unsigned playerKey = ((unsigned (*)(char*))Actor_GetSex)((char*)g_pPlayer);  // src: GUESS (low)
     RaceSexTintMaskEntry* hiRec = 0;  // src: GUESS (low)
-    Struct_14096cbd0* table = (Struct_14096cbd0*)sub_140973930(race, playerKey, rangeMin, 0);  // src: GUESS (low)
+    Struct_14096cbd0* table = (Struct_14096cbd0*)RaceSexMenu_FindNthEntryByByte_73930(race, playerKey, rangeMin, 0);  // src: GUESS (low)
     float hiValue = *(float*)(*(char**)(*(char**)((char*)this + (size_t)this->sex * 0x18 + 0x140)  // src: GUESS (low)
                                         + (size_t)*(unsigned int*)&this->raceIndex * 0x28 + 8) +
                               slotOffset + 0x130);  // src: GUESS (low)
@@ -1335,7 +1335,7 @@ char* RaceSexMenu::SetEntryValue(unsigned int index /* src: GUESS (medium) */, u
         unsigned int formKey = ((Struct_14096cdc0_cachedPair*)((char*)cachedPair + entryOffset))->unk124;  // src: GUESS (low)
         TESForm* race = (TESForm*)(*(char**)&g_pPlayer->race);  // src: GUESS (medium)
         int raceIndex = ((int (*)(char* a))Actor_GetSex)((char*)g_pPlayer);  // src: GUESS (low)
-        Struct_14096cbd0* lookup = (Struct_14096cbd0*)sub_140973930(race, (unsigned)raceIndex, formKey, (unsigned)slot);  // src: GUESS (low)
+        Struct_14096cbd0* lookup = (Struct_14096cbd0*)RaceSexMenu_FindNthEntryByByte_73930(race, (unsigned)raceIndex, formKey, (unsigned)slot);  // src: GUESS (low)
         RaceSexTintMaskEntry* pairSlot = (RaceSexTintMaskEntry*)g_pPlayer->GetTintMask(formKey, (unsigned)slot);  // src: GUESS (low)
         if (pairSlot && lookup) {
             unsigned int countA = lookup->unk30;  // src: GUESS (low)
@@ -1522,7 +1522,7 @@ void RaceSexMenu::SetUpOptionSliders(TESNPC* preset, bool applyPreset) {
     }
 have_npc:
     TESRace* race = npc->race;
-    int sex = sub_1403afeb0((char*)npc);
+    int sex = TESActorBase_GetSex((char*)npc);
     if (g_RaceSexMenu_flag_2 == 0 || applyPreset) {
         if (preset)
             g_pPlayer->FillTintingTextureArrayFromNPC(preset);
@@ -1741,7 +1741,7 @@ have_npc:
         for (int pass = 0; pass < 2; ++pass) {
             const int type = pass == 0 ? 0xe : 7;
             char* prace = ((char*)g_pPlayer->race);
-            Struct_14096cbd0* t = (Struct_14096cbd0*)sub_140973930((TESForm*)prace, ((int (*)(char* a))Actor_GetSex)((char*)g_pPlayer), type, 0);
+            Struct_14096cbd0* t = (Struct_14096cbd0*)RaceSexMenu_FindNthEntryByByte_73930((TESForm*)prace, ((int (*)(char* a))Actor_GetSex)((char*)g_pPlayer), type, 0);
             float colMax;
             if (t)
                 colMax = (float)(unsigned long long)(unsigned)((int)t->unk30 - 1);
@@ -1811,7 +1811,7 @@ have_npc:
                 char* r2 = (char*)npc->race;
                 col = 0;
                 if (r2) {
-                    int s2 = sub_1403afeb0((char*)npc);
+                    int s2 = TESActorBase_GetSex((char*)npc);
                     Struct_14096d6d0_fd2* fd2 = (Struct_14096d6d0_fd2*)*(char**)(r2 + (long long)s2 * 8 + 0x4a8);
                     if (fd2)
                         col = (char*)fd2->unkB8;
@@ -1991,7 +1991,7 @@ push_sliders: {
         Struct_14075ceb0* skin = (Struct_14075ceb0*)g_pPlayer->GetTintMask(6, 0);
         TESNPC* base = (TESNPC*)Actor_GetActorBase((char*)g_pPlayer);
         TESNPC_CalculateBodyTintColor(base, &tintOut, (char*)skin, 1, false);
-        sub_14043d430(g_pPlayer, (long long)&tintOut);
+        BSFaceGenUtils_UpdateBodyTintOnActor(g_pPlayer, (long long)&tintOut);
     }
     RaceSexMenu_OnTintingDataChanged(this);
     *(unsigned char*)(Cur((char*)this) + 0x20) = 1;
@@ -2009,7 +2009,7 @@ void RaceSexMenu::RefreshHeadParts() {
         TESNPC* npc = (TESNPC*)((TESActorBase * (*)(Actor * a)) Actor_GetActorBase)((Actor*)g_pPlayer);  // src: GUESS (medium)
         if (npc) {
             if (!g_RaceSexMenu_ReleaseGlobalTables_BSTArrayBase && !g_RaceSexMenu_BSTArrayBase) {
-                int mode = ((int (*)(TESNPC* a))sub_1403afeb0)(npc);  // src: GUESS (low)
+                int mode = ((int (*)(TESNPC* a))TESActorBase_GetSex)(npc);  // src: GUESS (low)
                 TESDataHandler* manager = g_pTESDataHandler;  // src: GUESS (low)
                 int preferFlag = mode;  // src: GUESS (low)
                 char** it = manager->formArrays[12].size ? (char**)manager->formArrays[12].data : 0;  // src: GUESS (low)
@@ -2026,7 +2026,7 @@ void RaceSexMenu::RefreshHeadParts() {
                         if (!preferFlag) flagHi = flagLo;
                         if ((flagHi & 1) == 0) {
                             if (((bool (*)(void* a))BGSHeadPart_TestFlags)(entry)) {
-                                sub_14096a860(entry);
+                                RaceSexMenu_PrecacheHeadPartData(entry);
                                 unsigned subCount = entry->extraParts.size;  // src: GUESS (medium)
                                 if (subCount) {
                                     char** subIt = (char**)entry->extraParts.data;  // src: GUESS (medium)
@@ -2035,7 +2035,7 @@ void RaceSexMenu::RefreshHeadParts() {
                                         Opaque_14096ab10_ctx* ctx = (Opaque_14096ab10_ctx*)g_QueueSlotMeshesForPreload_BSTArrayHeapAllocator;  // src: GUESS (low)
                                         do {
                                             BGSHeadPart* sub = (BGSHeadPart*)(*subIt);  // src: GUESS (medium)
-                                            sub_14096a860((BGSHeadPart*)(*subIt));
+                                            RaceSexMenu_PrecacheHeadPartData((BGSHeadPart*)(*subIt));
                                             sub_140972500(sub, &ctx);
                                             ++subIt;
                                         } while (subIt != subEnd);

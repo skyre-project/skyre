@@ -39,7 +39,7 @@ struct BGSLoadGameBuffer {
     uint32_t bufferPosition;                  // 24  std::uint32_t
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bool sub_14017a8e0(void** outRef /* src: GUESS (medium) */); // sub_14017a8e0
+    SKD_METHOD bool ReadTESObjectREFRFromLoadBuffer(void** outRef /* src: GUESS (medium) */); // sub_14017a8e0
     SKD_METHOD void sub_14061efe0(char* self /* src: GUESS (low) */); // sub_14061efe0
     SKD_METHOD void Destruct();                         // sub_140637850
     SKD_METHOD unsigned ReadVarCount();                 // sub_140637e10
@@ -65,9 +65,9 @@ struct BGSLoadGameBuffer {
     SKD_METHOD unsigned int LoadFormID_14017a940(unsigned* outRefHandle /* src: GUESS (medium) */);    // sub_14017a940
     SKD_METHOD bool sub_14017ab00(void** outTopicInfo /* src: GUESS (medium) */); // sub_14017ab00
     SKD_METHOD unsigned int LoadFormID_140442b40(unsigned int* outValue /* src: GUESS (medium) */);    // sub_140442b40
-    SKD_METHOD void sub_14053d3b0(clib::BSTArray<void>* formArray /* src: GUESS (medium) */); // sub_14053d3b0
+    SKD_METHOD void LoadQuestArrayHelper(clib::BSTArray<void>* formArray /* src: GUESS (medium) */); // sub_14053d3b0
     SKD_METHOD void LoadByteFlag();                     // sub_1407d9ca0
-    SKD_METHOD CombatProjectileAimController* sub_140855090(); // sub_140855090
+    SKD_METHOD CombatProjectileAimController* ReadTaggedObject(); // sub_140855090
 };
 
 static_assert(sizeof(BGSLoadGameBuffer) == 0x28, "BGSLoadGameBuffer layout");

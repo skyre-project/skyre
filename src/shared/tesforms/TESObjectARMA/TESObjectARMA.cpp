@@ -262,7 +262,7 @@ struct EhGuard {
 }
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420e3b58[];
-extern "C" int sub_1403afeb0(char* self);
+extern "C" int TESActorBase_GetSex(char* self);  // 1403afeb0
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void TESModelDB_ExistsIn(const void* name);  // 1401d1610
@@ -709,7 +709,7 @@ TESObjectARMA* TESObjectARMA::GetEntryForReference(TESObjectREFR* ref /* src: GU
     TESForm* form = ref->GetOwner();  // src: GUESS (low)
     int npcIndex = 0;  // src: GUESS (medium)
     if (form && form->formType == FormType::kNPC)
-        npcIndex = sub_1403afeb0((char*)form);  // src: GUESS (low)
+        npcIndex = TESActorBase_GetSex((char*)form);  // src: GUESS (low)
     if (!BSFixedString_length((char* const*)((char*)&v4->bipedModels[0].model.data + 0x38LL * npcIndex)) && npcIndex == 1)
         npcIndex = 0;
     return (TESObjectARMA*)((char*)&v4->bipedModels[0] + 0x38LL * npcIndex);

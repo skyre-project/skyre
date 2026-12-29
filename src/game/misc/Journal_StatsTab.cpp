@@ -30,7 +30,7 @@ extern "C" char DAT_141987ef0[];
 extern "C" char DAT_141973850[];
 extern "C" void GRefCountImplCore_dtor_f3100(void* a) throw(...);  // 140cf3100
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
-extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);
+extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);  // 140639cd0
 extern "C" unsigned DAT_1420bc6b0;
 extern "C" unsigned DAT_1420bc6d0;
 extern "C" unsigned DAT_1420bc6f0;
@@ -38,10 +38,10 @@ extern "C" char* DAT_1420bc6a0;
 extern "C" char* DAT_1420bc6c0;
 extern "C" char* DAT_1420bc6e0;
 struct TESForm;
-extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);
-extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);
-extern "C" bool sub_140ce0d50(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);
-extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srcType, void* dstType, int isReference);
+extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
+extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
+extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
+extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srcType, void* dstType, int isReference);  // 1415a97da
 extern "C" unsigned DAT_1420bc6a8;
 extern "C" unsigned DAT_1420bc6c8;
 extern "C" unsigned DAT_1420bc6e8;
@@ -176,7 +176,7 @@ void Journal_StatsTab::LoadGame(BGSLoadGameBuffer* self /* src: GUESS (low) */) 
     int formId;  // src: GUESS (medium)
 
     unsigned weaponCount = self->ReadVarCount();  // src: GUESS (medium)
-    if (!weaponCount || weaponCount == g_Journal_StatsTab_LoadGame_BSTArrayBase || weaponCount <= g_Setting_iFavoriteItemQueueSize_Interface_Init_c3030_int || (g_Setting_iFavoriteItemQueueSize_Interface_Init_c3030_int ? sub_140ce0d50(&g_FavoriteWeaponHandler_StaticInit_data, weaponCount, g_Journal_StatsTab_LoadGame_BSTArrayBase, 0, 0, 8) : BSTArrayHeapAllocator_Allocate(&g_FavoriteWeaponHandler_StaticInit_data, weaponCount, 8))) {
+    if (!weaponCount || weaponCount == g_Journal_StatsTab_LoadGame_BSTArrayBase || weaponCount <= g_Setting_iFavoriteItemQueueSize_Interface_Init_c3030_int || (g_Setting_iFavoriteItemQueueSize_Interface_Init_c3030_int ? BSTArrayHeapAllocator_Reallocate(&g_FavoriteWeaponHandler_StaticInit_data, weaponCount, g_Journal_StatsTab_LoadGame_BSTArrayBase, 0, 0, 8) : BSTArrayHeapAllocator_Allocate(&g_FavoriteWeaponHandler_StaticInit_data, weaponCount, 8))) {
         g_Journal_StatsTab_LoadGame_BSTArrayBase = weaponCount;
     }
     for (unsigned i = 0; i < weaponCount; ++i)  // src: GUESS (low)
@@ -189,7 +189,7 @@ void Journal_StatsTab::LoadGame(BGSLoadGameBuffer* self /* src: GUESS (low) */) 
     }
 
     unsigned magicCount = self->ReadVarCount();  // src: GUESS (medium)
-    if (!magicCount || magicCount == g_Journal_StatsTab_LoadGame_BSTArrayBase_2 || magicCount <= g_Setting_iFavoriteItemQueueSize_Interface_Init_c2f80_int || (g_Setting_iFavoriteItemQueueSize_Interface_Init_c2f80_int ? sub_140ce0d50(&g_FavoriteSpellHandler_StaticInit_data, magicCount, g_Journal_StatsTab_LoadGame_BSTArrayBase_2, 0, 0, 8) : BSTArrayHeapAllocator_Allocate(&g_FavoriteSpellHandler_StaticInit_data, magicCount, 8))) {
+    if (!magicCount || magicCount == g_Journal_StatsTab_LoadGame_BSTArrayBase_2 || magicCount <= g_Setting_iFavoriteItemQueueSize_Interface_Init_c2f80_int || (g_Setting_iFavoriteItemQueueSize_Interface_Init_c2f80_int ? BSTArrayHeapAllocator_Reallocate(&g_FavoriteSpellHandler_StaticInit_data, magicCount, g_Journal_StatsTab_LoadGame_BSTArrayBase_2, 0, 0, 8) : BSTArrayHeapAllocator_Allocate(&g_FavoriteSpellHandler_StaticInit_data, magicCount, 8))) {
         g_Journal_StatsTab_LoadGame_BSTArrayBase_2 = magicCount;
     }
     for (unsigned i = 0; i < magicCount; ++i)  // src: GUESS (low)
@@ -202,7 +202,7 @@ void Journal_StatsTab::LoadGame(BGSLoadGameBuffer* self /* src: GUESS (low) */) 
     }
 
     unsigned shoutCount = self->ReadVarCount();  // src: GUESS (medium)
-    if (!shoutCount || shoutCount == g_Journal_StatsTab_LoadGame_BSTArrayBase_3 || shoutCount <= g_Setting_iFavoriteItemQueueSize_Interface_Init_c2ed0_int || (g_Setting_iFavoriteItemQueueSize_Interface_Init_c2ed0_int ? sub_140ce0d50(&g_InitFavoriteShoutHandlerStatics_data, shoutCount, g_Journal_StatsTab_LoadGame_BSTArrayBase_3, 0, 0, 8) : BSTArrayHeapAllocator_Allocate(&g_InitFavoriteShoutHandlerStatics_data, shoutCount, 8))) {
+    if (!shoutCount || shoutCount == g_Journal_StatsTab_LoadGame_BSTArrayBase_3 || shoutCount <= g_Setting_iFavoriteItemQueueSize_Interface_Init_c2ed0_int || (g_Setting_iFavoriteItemQueueSize_Interface_Init_c2ed0_int ? BSTArrayHeapAllocator_Reallocate(&g_InitFavoriteShoutHandlerStatics_data, shoutCount, g_Journal_StatsTab_LoadGame_BSTArrayBase_3, 0, 0, 8) : BSTArrayHeapAllocator_Allocate(&g_InitFavoriteShoutHandlerStatics_data, shoutCount, 8))) {
         g_Journal_StatsTab_LoadGame_BSTArrayBase_3 = shoutCount;
     }
     for (unsigned i = 0; i < shoutCount; ++i)  // src: GUESS (low)

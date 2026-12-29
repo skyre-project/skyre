@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1410af210_shape) == 0x28, "Struct_1410af210_shape la
 }
 
 extern "C" hkReferencedObject* sub_141083d00(bhkRefObject* a, void* b);
-extern "C" void sub_140c3abd0(void* a, void* b);
+extern "C" void hkpConvexVerticesShape_getOriginalVertices(void* a, void* b);  // 140c3abd0
 extern "C" char* hkpConvexVerticesShape_GetPlaneEquationsAddress(void* a);  // 140c3ac90
 extern "C" char DAT_1420bce08[];
 
@@ -37,7 +37,7 @@ extern "C" void* sub_1410af210(bhkRefObject* self, Struct_1410af210_shape* shape
     __m128i* out = (__m128i*)sub_141083d00(self, shape);  // src: GUESS (medium) return value of base call, written back below
     hkReferencedObject* refObj = self->referencedObject;  // src: GUESS (medium) ref-counted object whose data is copied
     if (refObj) {
-        sub_140c3abd0(refObj, &shape->unk08);
+        hkpConvexVerticesShape_getOriginalVertices(refObj, &shape->unk08);
         Struct_1410af210_info* info = (Struct_1410af210_info*)hkpConvexVerticesShape_GetPlaneEquationsAddress(refObj);  // src: GUESS (low) data block: pointer at +0, count at +8
         int count = info->unk08;  // src: GUESS (medium) number of 16-byte entries
         if ((shape->unk24 & 0x3fffffff) < count) {

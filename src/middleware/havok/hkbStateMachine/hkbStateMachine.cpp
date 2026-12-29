@@ -485,7 +485,7 @@ __int64 hkbStateMachine::Destruct_140ae1850(char a2) {
 
 // sub_140af1b10  name: hkbStateMachine::hkbStateMachine  // src: EXE (RTTI hkbStateMachine; stores its vtable into this last (constructor), in no vtable slot)
 // sub_140af1b10: hkbStateMachine clone constructor
-char* hkbStateMachine::sub_140af1b10(hkbStateMachine* sm /* name src: FO4_PDB */, char* rootBehavior /* name src: FO4_PDB */) {
+char* hkbStateMachine::ctor(hkbStateMachine* sm /* name src: FO4_PDB */, char* rootBehavior /* name src: FO4_PDB */) {
     SKD_FN(140af1b10);
     hkbNode_ctor((void**)this, (char*)sm);
     ArrData* states = (ArrData*)&this->states;
@@ -651,7 +651,7 @@ void hkbStateMachine::Deactivate(void* context /* name src: FO4_PDB */) {
     if (this->isActive) {
         hkbStateMachine_endTransition(self_, self_->activeTransitions.size - 1, context);
         self_->delayedTransitions.size = 0;
-        self_->sub_140af9570(context);
+        self_->sendCurrentStateOnExit(context);
         if ((self_->transitionFlags.capacityAndFlags & 0x3fffffff) < 0)
             ((void (*)(void*** alloc, ArrData_140af2950* d, int count, int elemSize))hkArrayUtil_reserve)((void***)hkContainerHeapAllocator_s_alloc, (ArrData_140af2950*)&this->transitionFlags, 0, 1);
         if ((self_->wildcardTransitionFlags.capacityAndFlags & 0x3fffffff) < 0)
@@ -664,7 +664,7 @@ void hkbStateMachine::Deactivate(void* context /* name src: FO4_PDB */) {
 // Picks the neighbouring state id relative to this+0x80: "previous" when a3 differs from this+0x74, else "next";
 // wraps to the largest / smallest id when none is found. Returns whether the result may be used (always when the
 // wrap flag at +0x84 is set, otherwise only when it did not wrap).
-bool hkbStateMachine::sub_140af50e0(unsigned long long /*unused rdx*/, int a3, int* out) {
+bool hkbStateMachine::isThereNextClosestStateId(unsigned long long /*unused rdx*/, int a3, int* out) {
     SKD_FN(140af50e0);
     int minId = ((Struct_140af50e0_data*)(*(char**)this->states.data))->unk68;
     int maxId = minId;
@@ -714,7 +714,7 @@ bool hkbStateMachine::sub_140af50e0(unsigned long long /*unused rdx*/, int a3, i
 }
 
 // sub_140af51f0  name: hkbStateMachine::canTransition  // src: LE_MAP (?canTransition@hkbStateMachine@@ABE_NABVhkbBehaviorGraph@@@Z, grow rv6 G1)
-bool hkbStateMachine::sub_140af51f0(char* rdx) {
+bool hkbStateMachine::canTransition(char* rdx) {
     SKD_FN(140af51f0);
     int eax = this->activeTransitions.size;
     unsigned char sil = 1;
@@ -804,7 +804,7 @@ void hkbStateMachine::sub_140af7c00(void* a2, bool a3) {
 
 // sub_140af7d10  name: hkbStateMachine::removeTransitionsToState  // src: GUESS (confidence: high) (removes the transitions to it from every state, as sub_140af7da0 does for one list)
 // Removes all transitions that lead to a state.
-long long hkbStateMachine::sub_140af7d10(unsigned int stateId) {
+long long hkbStateMachine::removeTransitionsToState(unsigned int stateId) {
     SKD_FN(140af7d10);
     for (int i = 0; i < this->states.size; ++i) hkbStateMachine_removeTransitionsToState_List(stateId, this->states.items[i]->transitions);
     if (this->wildcardTransitions) hkbStateMachine_removeTransitionsToState_List(stateId, this->wildcardTransitions);
@@ -813,7 +813,7 @@ long long hkbStateMachine::sub_140af7d10(unsigned int stateId) {
 
 // sub_140af8b20  name: hkbStateMachine::setSyncVariable  // src: LE_MAP (?setSyncVariable@hkbStateMachine@@AAEXABVhkbContext@@H@Z, grow rv6 G1)
 // store value into per-index array: idx = sub_140af0420(...); arr[idx] = v (when self+0x7c != -1)
-void hkbStateMachine::sub_140af8b20(long long* p, unsigned v) {
+void hkbStateMachine::setSyncVariable(long long* p, unsigned v) {
     SKD_FN(140af8b20);
     int idx = this->syncVariableIndex;
     if (idx != -1) {
@@ -824,7 +824,7 @@ void hkbStateMachine::sub_140af8b20(long long* p, unsigned v) {
 
 // sub_140af8c70  name: hkbStateMachine::getCurrentActiveChild  // src: HAVOK_SDK (declared in hkbStateMachine.h; the newest transition effect, else the current state's generator)
 // sub_140af8c70: returns active state/entry pointer from stack at +0xB0 or fallback table at +0x90
-void* hkbStateMachine::sub_140af8c70() {
+void* hkbStateMachine::getCurrentActiveChild() {
     SKD_FN(140af8c70);
     int count = (*(clib::hkArray*)&this->activeTransitions).size;
     if (count > 0) {
@@ -839,7 +839,7 @@ void* hkbStateMachine::sub_140af8c70() {
 // sub_140af9070  name: hkbStateMachine::getRandomState  // src: LE_MAP (?getRandomState@hkbStateMachine@@AAEHQBHHABVhkbBehaviorGraph@@@Z, LE les pick agreed by les+leq, LE-FO4 name edge closes with the accepted FO4 pair (lever E))
 // sub_140af9070 - weighted random pick among candidate indices (weight at +0x6c)
 // locals: src: GUESS (confidence: medium) (named from their use)
-int hkbStateMachine::sub_140af9070(int* a2, int a3, char* a4) {
+int hkbStateMachine::getRandomState(int* a2, int a3, char* a4) {
     SKD_FN(140af9070);
     float cumulative = 0.0f;
     long long copy = a3;
@@ -888,7 +888,7 @@ int hkbStateMachine::sub_140af9070(int* a2, int a3, char* a4) {
 
 // sub_140af94f0  name: hkbStateMachine::setCurrentStateID  // src: LE_MAP (?setCurrentStateID@hkbStateMachine@@AAEXH@Z, LE les pick agreed by les+leq, LE-FO4 name edge closes with the accepted FO4 pair (lever D))
 // sub_140af94f0 -- stores dword arg at this+0x80, then this+0x102 (word) = sub_140af4a30() * 2.
-void hkbStateMachine::sub_140af94f0(unsigned int v, void* a3) {
+void hkbStateMachine::setCurrentStateID(unsigned int v, void* a3) {
     SKD_FN(140af94f0);
     this->currentStateID = v;
     short s = hkbStateMachine_getStateIndex(this, v, a3);
@@ -897,7 +897,7 @@ void hkbStateMachine::sub_140af94f0(unsigned int v, void* a3) {
 
 // sub_140af9520  name: hkbStateMachine::sendCurrentStateOnEnter  // src: FO4_PDB (order: between 140af94f0 and 140af9570; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 59, here 59)
 // sub_140af9520 -- lazily apply element [idx] once (idx=(u16@+0x102)>>1; bit0 = done)
-void hkbStateMachine::sub_140af9520(void* a) {
+void hkbStateMachine::sendCurrentStateOnEnter(void* a) {
     SKD_FN(140af9520);
     if ((this->sCurrentStateIndexAndEntered & 1) == 0) {
         hkbStateMachine_StateInfo_enter(((void**)((*(clib::hkArray*)&this->states).data))[(unsigned long long)(this->sCurrentStateIndexAndEntered >> 1)], a, this);
@@ -907,7 +907,7 @@ void hkbStateMachine::sub_140af9520(void* a) {
 
 // sub_140af9570  name: hkbStateMachine::sendCurrentStateOnExit  // src: LE_MAP (?sendCurrentStateOnExit@hkbStateMachine@@AAEXABVhkbContext@@@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2)
 // sub_140af9570 -- if bit 0 of the u16 at +0x102 is set, notify the child selected by (flags >> 1) and clear the bit.
-void hkbStateMachine::sub_140af9570(void* arContext /* name src: FO4_PDB */) {
+void hkbStateMachine::sendCurrentStateOnExit(void* arContext /* name src: FO4_PDB */) {
     SKD_FN(140af9570);
     if ((this->sCurrentStateIndexAndEntered & 1) != 0) {
         hkbStateMachine_StateInfo_exit(((void**)((*(clib::hkArray*)&this->states).data))[(unsigned long long)(this->sCurrentStateIndexAndEntered >> 1)], arContext, this);

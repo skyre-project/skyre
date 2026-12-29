@@ -143,7 +143,7 @@ struct BGSQueuedTerrainUpgrade_14051a840 : Base {
     }
 };
 }
-extern "C" void sub_140514ca0(char* base, char* val, unsigned int param3);
+extern "C" void BSResource_EntryQueue_Push_14ca0(char* base, char* val, unsigned int param3);  // 140514ca0
 extern "C" void BGSTerrainChunk_Attach(void* p);  // 1405111e0
 extern "C" void BGSTerrainNode_UnloadData(void* p, int v);  // 1405186a0
 extern "C" char* DAT_1431fd0e8;
@@ -244,7 +244,7 @@ __int64 BGSQueuedTerrainUpgrade::UpdateHandles() {
                         }
                         refCount = _InterlockedCompareExchange((volatile long*)&oldHandle->unk0C, 0x40000000, 0x30000001);
                     } while (refCount != 0x30000001);
-                    sub_140514ca0((char*)&manager->unk1F8, (char*)oldHandle, manager->unk228 + 1);
+                    BSResource_EntryQueue_Push_14ca0((char*)&manager->unk1F8, (char*)oldHandle, manager->unk228 + 1);
                 }
             }
         LABEL_12:
@@ -288,7 +288,7 @@ void BGSQueuedTerrainUpgrade::ReleaseSlots() {
                 }
                 refCount = _InterlockedCompareExchange((volatile long*)&refObj->unk0C, 0x40000000, 0x30000001);
             } while (refCount != 0x30000001);
-            sub_140514ca0((char*)&manager->unk1F8, (char*)refObj, (long)manager->unk228 + 1);
+            BSResource_EntryQueue_Push_14ca0((char*)&manager->unk1F8, (char*)refObj, (long)manager->unk228 + 1);
         }
     LABEL_7:
         ++slotPtr;

@@ -94,16 +94,16 @@ struct Struct_140882fb0_tbl {
     void* unk30;                        // 30
 };
 }
-extern "C" void** ByteBuffer_ReserveAdvance(void** self, void** out, unsigned n);
-extern "C" char BSTHashMap_Insert_644c0(void* a1, unsigned long long* a2, unsigned* a3);
-extern "C" char CombatTargetLocationSearchResult_GetResult(char* a1, char** a2);
-extern "C" bool CombatBehavior_CheckTargetChanged();
-extern "C" void CombatBehaviorThread_Ascend(char* a);
-extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);
-extern "C" bool CombatBehaviorContextCloseMovement_CheckShouldStop(char* self, float val);
-extern "C" void CombatPath_Update(char* s);
-extern "C" void CombatPath_Stop(long long* self);
-extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);
+extern "C" void** ByteBuffer_ReserveAdvance(void** self, void** out, unsigned n);  // 14055f110
+extern "C" char BSTHashMap_Insert_644c0(void* a1, unsigned long long* a2, unsigned* a3);  // 1405644c0
+extern "C" char CombatTargetLocationSearchResult_GetResult(char* a1, char** a2);  // 14085a890
+extern "C" bool CombatBehavior_CheckTargetChanged();  // 14086d700
+extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
+extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
+extern "C" bool CombatBehaviorContextCloseMovement_CheckShouldStop(char* self, float val);  // 140882730
+extern "C" void CombatPath_Update(char* s);  // 1408d8da0
+extern "C" void CombatPath_Stop(long long* self);  // 1408d91d0
+extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" char DAT_1420b9ff0[];
 extern "C" __declspec(thread) char* core5_tls6a0;
 namespace {
@@ -173,9 +173,9 @@ struct Pair128 {
     unsigned pad;
 };
 }
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 struct VObj;
-extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, VObj* obj);
+extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, VObj* obj);  // 140854fa0
 
 // sub_140882fb0  name: CombatBehaviorAdvance::Update  // src: FO4_PDB (order: between 140882a10 and 1408832b0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 600, here 658)
 void CombatBehaviorAdvance::Update() {
@@ -288,7 +288,7 @@ void CombatBehaviorAdvance::Exit() {
 __int64 CombatBehaviorAdvance::LoadGame(BGSLoadGameBuffer* source /* src: GUESS (medium) */) {
     SKD_FN(140883300);
     volatile signed __int32** slots /* src: GUESS (medium) */ = (volatile signed __int32**)this;
-    CombatProjectileAimController* newRef0 = sub_140855090(source);  // src: GUESS (low)
+    CombatProjectileAimController* newRef0 = ReadTaggedObject_55090(source);  // src: GUESS (low)
     volatile signed __int32* oldRef0 = slots[0];  // src: GUESS (low)
     if (oldRef0 != (volatile signed __int32*)newRef0) {
         if (newRef0)
@@ -298,7 +298,7 @@ __int64 CombatBehaviorAdvance::LoadGame(BGSLoadGameBuffer* source /* src: GUESS 
             ((NiRefObject*)oldRef0)->DeleteThis();
     }
 
-    CombatProjectileAimController* newRef1 = sub_140855090(source);  // src: GUESS (low)
+    CombatProjectileAimController* newRef1 = ReadTaggedObject_55090(source);  // src: GUESS (low)
     volatile signed __int32* oldRef1 = slots[1];  // src: GUESS (low)
     if (oldRef1 != (volatile signed __int32*)newRef1) {
         if (newRef1)
@@ -308,7 +308,7 @@ __int64 CombatBehaviorAdvance::LoadGame(BGSLoadGameBuffer* source /* src: GUESS 
             ((NiRefObject*)oldRef1)->DeleteThis();
     }
 
-    CombatProjectileAimController* newRef2 = sub_140855090(source);  // src: GUESS (low)
+    CombatProjectileAimController* newRef2 = ReadTaggedObject_55090(source);  // src: GUESS (low)
     volatile signed __int32* oldRef2 = slots[2];  // src: GUESS (low)
     if (oldRef2 != (volatile signed __int32*)newRef2) {
         if (newRef2)
@@ -318,7 +318,7 @@ __int64 CombatBehaviorAdvance::LoadGame(BGSLoadGameBuffer* source /* src: GUESS 
             ((NiRefObject*)oldRef2)->DeleteThis();
     }
 
-    CombatProjectileAimController* newRef3 = sub_140855090(source);  // src: GUESS (low)
+    CombatProjectileAimController* newRef3 = ReadTaggedObject_55090(source);  // src: GUESS (low)
     volatile signed __int32* oldRef3 = slots[3];  // src: GUESS (low)
     if (oldRef3 != (volatile signed __int32*)newRef3) {
         if (newRef3)

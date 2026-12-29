@@ -62,7 +62,7 @@ struct CombatBehaviorTreeValueNodeT : public CombatBehaviorTreeValueNode {
     SKD_METHOD unsigned int EvaluateNot();              // sub_1408b3db0
     SKD_METHOD CombatBehaviorTreeValueNodeT* DeletingDtor_UInt_CombatBehaviorContextMagic(unsigned int flag /* src: GUESS (medium) */); // sub_1408b6a70
     SKD_METHOD CombatBehaviorTreeValueNodeT* DeletingDtor_UInt_CastingType(unsigned int flags); // sub_1408b6ab0
-    SKD_METHOD long long sub_1408b7290();               // sub_1408b7290
+    SKD_METHOD long long GetValue_b7290();               // sub_1408b7290
     SKD_METHOD CombatBehaviorTreeValueNodeT* DeletingDtor_1408c3990(unsigned int flags); // sub_1408c3990
     SKD_METHOD CombatBehaviorTreeValueNodeT* DeletingDtor_UInt_CombatInventory(unsigned int flag); // sub_1408c39d0
     SKD_METHOD CombatBehaviorTreeValueNodeT* DeletingDtor_UInt_CombatState_void_Actor(unsigned int freeMemory /* src: GUESS (medium) */); // sub_1408c3a10

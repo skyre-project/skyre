@@ -41,7 +41,7 @@ struct BSAsyncRequest {
     SKD_METHOD BSAsyncRequest* DeletingDtor_BNetResult_UInt64_Char(unsigned int flags /* src: GUESS (medium) */); // sub_1412acff0
     SKD_METHOD long long sub_1412ae420();               // sub_1412ae420
     SKD_METHOD long long sub_1412ae460();               // sub_1412ae460
-    SKD_METHOD long long sub_1412ae4a0();               // sub_1412ae4a0
+    SKD_METHOD long long ReleaseCallback();               // sub_1412ae4a0
     SKD_METHOD long long sub_1412ae4e0();               // sub_1412ae4e0
     SKD_METHOD BSAsyncRequest* DeletingDtor_BNetResult_UInt64_BSUserContentCollection(int flags /* src: GUESS (medium) */); // sub_1412c90c0
     SKD_METHOD long long Shutdown();                    // sub_1412c9ac0

@@ -133,7 +133,7 @@ unsigned long long* SkyrimScript___A0xa72c052e__MoveToFunctor::DelayedMoveTo(uns
 
 // sub_140a41fe0  name: SkyrimScript::`anonymous namespace'::MoveToFunctor::Save  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of SkyrimScript::DelayFunctor; the LE vtable of the class has the same number of slots and this function there; 7 of 13 other sourced functions in this slot have the name)
 // sub_140a41fe0: validates a1 fields against a2 via callees, then writes two bool bytes to stream a2.
-char SkyrimScript___A0xa72c052e__MoveToFunctor::sub_140a41fe0(void* stream /* src: GUESS (medium) */) {
+char SkyrimScript___A0xa72c052e__MoveToFunctor::Save(void* stream /* src: GUESS (medium) */) {
     SKD_FN(140a41fe0);
     SkyrimScript___A0xa72c052e__MoveToFunctor* settingsData = this;  // src: GUESS (medium)
     SaveStorageWrapper* streamBase = (SaveStorageWrapper*)stream;  // src: GUESS (medium)

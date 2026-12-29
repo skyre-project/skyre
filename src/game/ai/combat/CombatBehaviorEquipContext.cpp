@@ -130,7 +130,7 @@ extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 // 140854fa0
 typedef void (*FnWide5)(char*, const void*, unsigned, unsigned, unsigned);
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 // sub_14088ce80 -- behaviour-tree value node (ValNodePtr built by sub_14087a740): look entry {u32 index +0x0} up in
 // the combat context's (thread local +0x6a0) +0x158 -> +0x20 -> +0x10 -> +0xe0 array (data +0x0, count +0x10) and
 // hand a non-null entry to the node object +0x8 (vfunc 0x50); 0 when there is no object or no entry.
@@ -243,7 +243,7 @@ void CombatBehaviorEquipContext::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
     SKD_FN(14088cf60);
     Struct_140399070* self /* src: GUESS (medium) */ = (Struct_140399070*)this;
     Struct_140399070* obj = self;  // src: GUESS (medium)
-    CombatProjectileAimController* newTarget = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newTarget = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldTarget = (NiRefObject*)obj->unk08;  // src: GUESS (medium)
     if (((char*)oldTarget) != (char*)newTarget) {
         if (newTarget)

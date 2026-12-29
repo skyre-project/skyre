@@ -17,7 +17,7 @@ extern "C" float DAT_143435c20[4];
 // sub_14152e220  name: BSBloodSplatterShader::ComputeScreenSpaceLightLoc  // src: LE_MAP (?ComputeScreenSpaceLightLoc@BSBloodSplatterShader@@SAXPAVNiCamera@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // Picks the aim/crosshair target for object a1: traces from a1+0xa0 along its direction (a1+0x7c/0x88/0x94) via sub_141511070,
 // stores cos(angle) to the result globals (DAT_143435c10 / c18 / c20..c2c), and projects the hit through sub_140ef0fb0 (camera). (src: GUESS (low))
-unsigned NiCamera::sub_14152e220() {
+unsigned NiCamera::ComputeScreenSpaceLightLoc() {
     SKD_FN(14152e220);
     NiCamera* floats = this;  // src: GUESS (low)
     g_BSBloodSplatterShader_float = 0.0f;

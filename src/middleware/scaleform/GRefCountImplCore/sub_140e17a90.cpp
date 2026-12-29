@@ -70,7 +70,7 @@ struct Struct_140e17a90_t {
 static_assert(sizeof(Struct_140e17a90_t) == 0x10, "Struct_140e17a90_t layout");
 }
 
-extern "C" void sub_140e20010(long long* self, long long key, long long n);
+extern "C" void GHashSetBase_setRawCapacity_20010(long long* self, long long key, long long n);  // 140e20010
 extern "C" long long GFxResource_AddRef_077d0(void* p);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" long long GHashNode_assign_18470(void* dst, Struct_140e17a90* src, long long v, long long key);  // 140e18470
@@ -109,7 +109,7 @@ extern "C" long long sub_140e17a90(void** object /* src: GUESS (low) */, long lo
     } else {
         v9 = 8;
     }
-    sub_140e20010((long long*)object, a2, v9);
+    GHashSetBase_setRawCapacity_20010((long long*)object, a2, v9);
 LABEL_6:
     slotIndex = *(long long*)&((Struct_140e18470*)(*object))->unk08 & a4;
     ++*(long long*)(*object);

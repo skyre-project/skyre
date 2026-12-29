@@ -23,7 +23,7 @@ struct MiscStatManager__IMiscStatVisitor {
     // flat union member was: const MiscStatManager__IMiscStatVisitor_vtbl* vtbl; // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void sub_14024a510();                    // sub_14024a510
+    SKD_METHOD void VisitStats();                    // sub_14024a510
 };
 
 static_assert(sizeof(MiscStatManager__IMiscStatVisitor) == 0x8, "MiscStatManager__IMiscStatVisitor layout");

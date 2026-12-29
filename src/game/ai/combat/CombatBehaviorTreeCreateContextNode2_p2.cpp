@@ -73,7 +73,7 @@ CombatBehaviorTreeCreateContextNode2* CombatBehaviorTreeCreateContextNode2::Dele
 
 // sub_1408ba5d0  name: CombatBehaviorTreeCreateContextNode2<CombatBehaviorContextMelee,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorEquipContext,NiPointer<CombatInventoryItem> const & (__cdecl CombatBehaviorEquipContext::*)(void)const __ptr64> >,CombatBehaviorContextMelee::ATTACK_TYPE>::Enter  // src: GUESS (confidence: high) (by vtable slot: slot 0x2 of CombatBehaviorTreeNode; 120 of 120 other sourced functions in this slot have the name)
 // Swaps 16-byte state slot at a2+0x128 with a TLS-derived value, then calls sub_1408b8e30 / sub_140872ff0.
-long long CombatBehaviorTreeCreateContextNode2::sub_1408ba5d0(char* ctx /* src: GUESS (medium) */) {
+long long CombatBehaviorTreeCreateContextNode2::Enter_ba5d0(char* ctx /* src: GUESS (medium) */) {
     SKD_FN(1408ba5d0);
     P16 saved;  // src: GUESS (medium) (copy of ctx state taken by sub_14055f110)
     P16 slot;  // src: GUESS (medium) (thread state slot being swapped)

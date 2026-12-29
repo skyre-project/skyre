@@ -24,7 +24,7 @@ extern "C" void BSNavmeshBounds_dtor(void* p);  // 1411ebd60
 extern "C" bool BSNavmeshInfo_GetBounds(void* obj, void* p);  // 1411eaad0
 extern "C" bool BSNavmeshInfo_GetNavMesh(void* self, void* out);  // 1411eaa10
 extern "C" bool BSNavmesh_GetBounds(BSNavmesh* obj, void* a, void* b);  // 1411e22c0
-extern "C" bool sub_1411bc2c0(void* g, void* p, void* q, void* r9, void* s);
+extern "C" bool BSPathing_DoAABBsOverlap(void* g, void* p, void* q, void* r9, void* s);  // 1411bc2c0
 extern "C" bool sub_1404dd310(Struct_1404dcf90* a1, Opaque_1404dd310_ctxA* a2, Opaque_1404dd310_ctxB* a3, void** a4);
 
 extern "C" void* DAT_1431ecc58;
@@ -60,7 +60,7 @@ extern "C" bool sub_1404dd310(Struct_1404dcf90* startNode /* src: GUESS (medium)
             if (visit) {
                 Buf23 b;
                 if (BSNavmeshInfo_GetBounds(visit, b.d)) {
-                    if (sub_1411bc2c0(BSPathing_pInstance, b.d, b.d + 12, ctxA, ctxB))
+                    if (BSPathing_DoAABBsOverlap(BSPathing_pInstance, b.d, b.d + 12, ctxA, ctxB))
                         allOk = allOk && sub_1404dd310((Struct_1404dcf90*)visit, ctxA, ctxB, ctxC);  // src: GUESS (low)
                 } else {
                     BSNavmesh* refObj = 0;  // src: GUESS (medium) [retyped refObj -> BSNavmesh: GUESS (confidence: medium), read off the code]
@@ -68,7 +68,7 @@ extern "C" bool sub_1404dd310(Struct_1404dcf90* startNode /* src: GUESS (medium)
                         Pair pairA = {0, 0};  // src: GUESS (low)
                         Pair pairB = {0, 0};  // src: GUESS (low)
                         if (BSNavmesh_GetBounds(refObj, &pairA, &pairB)) {
-                            if (sub_1411bc2c0(BSPathing_pInstance, &pairA, &pairB, ctxA, ctxB))
+                            if (BSPathing_DoAABBsOverlap(BSPathing_pInstance, &pairA, &pairB, ctxA, ctxB))
                                 allOk = allOk && sub_1404dd310((Struct_1404dcf90*)visit, ctxA, ctxB, ctxC);  // src: GUESS (low)
                         }
                     }

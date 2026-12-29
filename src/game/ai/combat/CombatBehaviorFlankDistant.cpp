@@ -21,19 +21,19 @@ struct Struct_140898ac0_request {
 };
 static_assert(sizeof(Struct_140898ac0_request) == 0x108, "Struct_140898ac0_request layout");
 }
-extern "C" unsigned* TESObjectREFR_GetWorldLocation(char* self, unsigned* out);
-extern "C" void* CombatPath_ctor(void* self, void* src);
-extern "C" void CombatPath_Start(long long* p);
-extern "C" long long CombatPath_AddPathRecord(char* a1, unsigned* a2);
-extern "C" void CombatPath_SetSpeed_d95e0(void* self, int a2);
-extern "C" void CombatPath_BuildRequest(long long* param_1, void* param_2, void* param_3, void* param_4);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
+extern "C" unsigned* TESObjectREFR_GetWorldLocation(char* self, unsigned* out);  // 1402f0b70
+extern "C" void* CombatPath_ctor(void* self, void* src);  // 1408d8ba0
+extern "C" void CombatPath_Start(long long* p);  // 1408d9000
+extern "C" long long CombatPath_AddPathRecord(char* a1, unsigned* a2);  // 1408d9320
+extern "C" void CombatPath_SetSpeed_d95e0(void* self, int a2);  // 1408d95e0
+extern "C" void CombatPath_BuildRequest(long long* param_1, void* param_2, void* param_3, void* param_4);  // 1408da190
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" float DAT_14331c458;
 extern "C" char vtbl_14195c7a8[];
 extern "C" char vtbl_141943fa8[];
-extern "C" float CombatAIFormulas_CalcFlankDistance(void* actor, void* target);
+extern "C" float CombatAIFormulas_CalcFlankDistance(void* actor, void* target);  // 1408f20c0
 // 1408f20c0: how far away to stay from the target; src: GUESS (low)
 namespace {
 
@@ -120,8 +120,8 @@ static_assert(sizeof(Struct_140898fb0_handle) == 0x8, "Struct_140898fb0_handle l
 }
 // Opaque_140898fb0_thread: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140898fb0_thread;
-extern "C" void CombatPath_Update(void* s);
-extern "C" bool CombatBehavior_CheckTargetChanged(void* a);
+extern "C" void CombatPath_Update(void* s);  // 1408d8da0
+extern "C" bool CombatBehavior_CheckTargetChanged(void* a);  // 14086d700
 extern "C" unsigned int DAT_14369a278;
 namespace {
 __forceinline char* tls6a0() {
@@ -131,9 +131,9 @@ __forceinline char* tls6a0() {
     return *(char**)(blk + 0x6a0);
 }
 }
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 struct VObj;
-extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, VObj* obj);
+extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, VObj* obj);  // 140854fa0
 
 // sub_140898ac0  name: CombatBehaviorFlankDistant::Enter  // src: FO4_PDB (?Enter@CombatBehaviorFlankDistant@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 15.3, gap 12.7)
 // sub_140898ac0: a fighter goes around an enemy at a distance: makes the path, that doesn't come nearer than the wanted distance, and lets the weapon
@@ -192,7 +192,7 @@ void CombatBehaviorFlankDistant::Update() {
 void* CombatBehaviorFlankDistant::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140899090);
     volatile long** handles /* src: GUESS (medium) */ = (volatile long**)this;
-    CombatProjectileAimController* newObj = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile long* oldObj = *handles;  // src: GUESS (medium)
     if (oldObj != (volatile long*)newObj) {
         if (newObj)
@@ -201,7 +201,7 @@ void* CombatBehaviorFlankDistant::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
         if (oldObj && _InterlockedExchangeAdd(oldObj + 2, -1) == 1)
             ((NiRefObject*)oldObj)->DeleteThis();
     }
-    CombatProjectileAimController* newObj2 = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newObj2 = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile long* oldObj2 = handles[1];  // src: GUESS (medium)
     if (oldObj2 != (volatile long*)newObj2) {
         if (newObj2)

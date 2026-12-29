@@ -228,9 +228,9 @@ unsigned BGSDynamicPersistenceManager::PromoteReferences(clib::BSTArray<void>* a
 }
 
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void sub_140ce0970(void* self) throw(...);  // BSTArrayBase::BSTArrayBase
-extern "C" void BSTArrayHeapAllocator_dtor(void*);
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
+extern "C" void BSTArrayBase_ctor(void* self) throw(...);  // 140ce0970: BSTArrayBase::BSTArrayBase
+extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope1402043d0 {
@@ -250,7 +250,7 @@ struct StoreBuffer1402043d0 {
 };
 struct StoreSize1402043d0 {
     char bytes[0x8];
-    StoreSize1402043d0() { sub_140ce0970(this); }
+    StoreSize1402043d0() { BSTArrayBase_ctor(this); }
     ~StoreSize1402043d0() { BSTArrayBase_dtor_e0ca0(this); }
 };
 struct StoreArray1402043d0 {

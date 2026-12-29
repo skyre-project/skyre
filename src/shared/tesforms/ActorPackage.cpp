@@ -42,7 +42,7 @@ extern "C" bool BGSSaveLoadGame_AddChangedFormID(long long a1, unsigned int a2, 
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s, void* dst, unsigned n);  // 140637e70
 extern "C" void ActorPackage_NullOut(Struct_1406e01d0* self);  // 1406e0300
 extern "C" void ActorPackage_SetPackageData(Struct_1406e01d0* self, void** n);  // 1406e0f50
-extern "C" void* sub_1406e1000(char* a1);
+extern "C" void* ActorPackageData_CreateActorPackageData(char* a1);  // 1406e1000
 extern "C" void* ActorPackageData_CreateActorPackageDataFromType(int a1);  // 1406e1210
 extern "C" void* RTDynamicCast_a97da(void* p, long offset, void* fromType, void* toType, int isReference);  // 1415a97da
 extern "C" char desc_1420db9f8[];
@@ -155,7 +155,7 @@ void ActorPackage::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium)
         TESPackage* cachedObj = (TESPackage*)((Struct_1406e01d0*)this)->package;  // src: GUESS (low)
         if (cachedObj) {
             cachedObj->SetPackType(cpackDataType);  // src: GUESS (low)
-            void** handler = (void**)sub_1406e1000((char*)((Struct_1406e01d0*)this)->package);  // src: GUESS (low)
+            void** handler = (void**)ActorPackageData_CreateActorPackageData((char*)((Struct_1406e01d0*)this)->package);  // src: GUESS (low)
             ActorPackage_SetPackageData(((Struct_1406e01d0*)this), handler);
             if (handler)
                 (*(void(__fastcall**)(void**, char*))(*(uintptr_t*)handler + 0x30))(handler, (char*)loadBuffer);
@@ -291,7 +291,7 @@ char ActorPackage::FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name sr
                 int targetTypeIdx = (*(int (**)(void*))(*(char**)(self->unk10) + 8))(self->unk10);  // src: GUESS (medium)
                 const char* typeName = (*(TESPackage_vtbl**)dataAlias)->GetFormEditorID(dataAlias);  // src: COMMONLIB (TESForm slot 0x32 GetFormEditorID)
                 SaveGameWarning(str_PackageSXChangedTypeFromSToSSoTheActor, typeName, formId, off_1420B2A50[targetTypeIdx], off_1420B2A50[dataTypeIdx]);
-                void* newPkgData = sub_1406e1000((char*)self->package);  // src: GUESS (medium)
+                void* newPkgData = ActorPackageData_CreateActorPackageData((char*)self->package);  // src: GUESS (medium)
                 ActorPackage_SetPackageData(self, (void**)newPkgData);
             }
         }

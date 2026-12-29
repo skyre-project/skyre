@@ -46,10 +46,10 @@ extern "C" char DAT_1419c09c0[];
 extern "C" int hkbStateMachine_getStateIndex(char* self, unsigned int stateId, unsigned long long a3);  // 140af4a30
 extern "C" void hkbStateMachine_reserveTransitionIntervals(char* self, char* a, char* b);  // 140af4f70
 extern "C" void hkbStateMachine_initTransitionIntervals(void* p1, char* a2, unsigned char** a3);  // 140af83e0
-extern "C" void sub_140af9570(char* self, void* p2);
+extern "C" void hkbStateMachine_sendCurrentStateOnExit(char* self, void* p2);  // 140af9570
 extern "C" char* hkbStateMachine_getNestedStateMachineInfo(void* a, void* b, int idx);  // 140af8bc0
 extern "C" void* hkbBehaviorGraph_getNodeClone_ce3b0(char* self, char* o);  // 140ace3b0
-extern "C" void sub_140af9520(char* self, void* a);
+extern "C" void hkbStateMachine_sendCurrentStateOnEnter(char* self, void* a);  // 140af9520
 
 namespace {
 struct MonStream {
@@ -109,10 +109,10 @@ extern "C" void sub_140af7e60(hkbStateMachine* self, unsigned int stateId, unsig
     hkbStateMachine_initTransitionIntervals(self, ((Struct_140af7e60_idx*)((((char**)self->states.data))[idx]))->unk50, (unsigned char**)&self->transitionFlags);
     if (self->wildcardTransitions) hkbStateMachine_initTransitionIntervals(self, (char*)self->wildcardTransitions, (unsigned char**)&self->wildcardTransitionFlags);
     if (self->isActive) {
-        self->sub_140af9570(context);
+        self->sendCurrentStateOnExit(context);
         if (isGlobalTransition) {
             monitor("Ttchildexitevents");
-            walkChildren<sub_140af9570>((char*)self, context);
+            walkChildren<hkbStateMachine_sendCurrentStateOnExit>((char*)self, context);
             monitor(str_Et);
         }
     }
@@ -120,12 +120,12 @@ extern "C" void sub_140af7e60(hkbStateMachine* self, unsigned int stateId, unsig
         self->previousStateID = stateId;
     else
         self->previousStateID = (unsigned int)self->currentStateID;
-    self->sub_140af94f0(stateId, 0);
+    self->setCurrentStateID(stateId, 0);
     *(unsigned int*)&self->timeInState = 0;
-    self->sub_140af9520(context);
+    self->sendCurrentStateOnEnter(context);
     if (isGlobalTransition) {
         monitor("Ttchildenterevents");
-        walkChildren<sub_140af9520>((char*)self, context);
+        walkChildren<hkbStateMachine_sendCurrentStateOnEnter>((char*)self, context);
         monitor(str_Et);
     }
 }

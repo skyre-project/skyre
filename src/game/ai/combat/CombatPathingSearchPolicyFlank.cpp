@@ -415,7 +415,7 @@ struct Struct_14089b400_self {
 static_assert(sizeof(Struct_14089b400_self) == 0x58, "Struct_14089b400_self layout");
 }
 extern "C" void CombatPathingSearchPolicyStandard_LoadGame(void* self, BGSLoadGameBuffer* s);  // 1408e45b0
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 namespace {
 // Struct_14089b4b0_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14089b4b0_entry_2 {
@@ -1318,7 +1318,7 @@ void* CombatPathingSearchPolicyFlank::LoadGame(BGSLoadGameBuffer* stream /* src:
     SKD_FN(14089b400);
     Struct_14089b400* self /* src: GUESS (medium) */ = (Struct_14089b400*)this;
     CombatPathingSearchPolicyStandard_LoadGame(self, stream);
-    CombatProjectileAimController* newObj10 = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newObj10 = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile long* oldObj10 = (volatile long*)self->unk10;  // src: GUESS (medium)
     if (oldObj10 != (volatile long*)newObj10) {
         if (newObj10)
@@ -1328,7 +1328,7 @@ void* CombatPathingSearchPolicyFlank::LoadGame(BGSLoadGameBuffer* stream /* src:
         if (oldObj10 && _InterlockedExchangeAdd(oldObj10 + 2, -1) == 1)
             ((void (*)(volatile long*))(*(const NiRefObject_vtbl**)oldObj10)->DeleteThis)(oldObj10);
     }
-    CombatProjectileAimController* lastObj18 = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* lastObj18 = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile long* oldObj18 = (volatile long*)self->unk18;  // src: GUESS (medium)
     if (oldObj18 != (volatile long*)lastObj18) {
         if (lastObj18)

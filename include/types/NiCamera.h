@@ -136,7 +136,7 @@ struct NiCamera : public NiAVObject {
     SKD_METHOD void WorldToCameraMatrix();              // sub_140ef1310
     SKD_METHOD void SetPerspectiveFrustum(float fov /* src: GUESS (high) */, float n /* src: GUESS (medium) */, float f /* src: GUESS (medium) */, unsigned int w /* src: GUESS (medium) */, unsigned int h /* src: GUESS (medium) */, bool keepAspect /* src: GUESS (medium) */, bool setLod /* src: GUESS (medium) */, float lodRef /* src: GUESS (medium) */); // sub_140ef17a0
     SKD_METHOD void ScreenSpaceBoundBound(const float* kSBound /* name src: FO4_PDB */, float* kMinBound /* name src: FO4_PDB */, float* kMaxBound /* name src: FO4_PDB */, float fZeroTolerance /* name src: FO4_PDB */);            // sub_140ef04b0
-    SKD_METHOD unsigned sub_14152e220();                // sub_14152e220
+    SKD_METHOD unsigned ComputeScreenSpaceLightLoc();                // sub_14152e220
     static SKD_METHOD NiCamera* CreateObject();         // sub_140eef900
     SKD_METHOD void SetViewFrustum(void* src__p);       // sub_140eefae0
     SKD_METHOD void ViewPointToRay(float x, float y, void* origin__p, void* direction__p); // sub_140ef0300

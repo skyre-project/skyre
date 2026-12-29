@@ -52,7 +52,7 @@ extern "C" long long TESObjectREFR_AddReferenceItem(char* a1, unsigned* a2, int 
 extern "C" void TESObjectREFR_MarkAsPickedUp(char* a1);  // 1402f38a0
 extern "C" void HUDMenu_ShowPlayerItemMessage(TESBoundObject* item, unsigned n, bool added, bool notify, const char* name);  // 140935d60
 extern "C" void BSScrapArray_Clear_05d10(char* a1);  // 140205d10
-extern "C" __int64 sub_140204250(QueuedPromoteReferencesTask* a1);
+extern "C" __int64 QueuedPromoteReferencesTask_QueueMe(QueuedPromoteReferencesTask* a1);  // 140204250
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" volatile long DAT_14331f568;
@@ -339,7 +339,7 @@ unsigned TESQuest::StartUp() {
             if (TESDataHandler_IsFormIDCreated(g_pTESDataHandler, id)) PutIntoContainer(reference.p);
         }
     }
-    if (!IsLoadingGame()) sub_140204250((QueuedPromoteReferencesTask*)this->promoteTask);
+    if (!IsLoadingGame()) QueuedPromoteReferencesTask_QueueMe((QueuedPromoteReferencesTask*)this->promoteTask);
     const unsigned short kRunning = 1 << 0;  // src: COMMONLIB (QuestFlag kEnabled)
     this->data.flags |= kRunning;
     this->AddChange(kFlagsChanged);

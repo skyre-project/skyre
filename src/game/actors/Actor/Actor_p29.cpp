@@ -44,7 +44,7 @@ struct Struct_14068ddc0_voiceFile {
 static_assert(sizeof(Struct_14068ddc0_voiceFile) == 0x18, "Struct_14068ddc0_voiceFile layout");
 }
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
-extern "C" BGSSoundOutput* sub_1403f2930(TESTopicInfo* key);
+extern "C" BGSSoundOutput* BSTHashMap_Find_f2930(TESTopicInfo* key);  // 1403f2930
 extern "C" void sub_1405ec750(DialogueItem* p);
 extern "C" Struct_14068ddc0* sub_1405ec790(DialogueItem* p);
 extern "C" void Actor_SayToCallBack(void* a, char set);  // 1406a1d70
@@ -90,7 +90,7 @@ void Actor::VoiceSoundFunctionEx(int* soundHandle /* src: GUESS (medium) */, TES
         unsigned* outPos = this->GetHandle(&out_val);  // src: GUESS (low)
         voiceData->NotifyTopicInfoChanged(0, (Opaque_1403f2bb0_topicKey*)outPos, 0);
         if (!descPtr && ((voiceData->data.flags >> 13) & 1) != 0) {
-            descPtr = (Struct_14068ddc0_descPtr*)sub_1403f2930(voiceData);
+            descPtr = (Struct_14068ddc0_descPtr*)BSTHashMap_Find_f2930(voiceData);
         }
     }
 

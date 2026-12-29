@@ -109,7 +109,7 @@ extern "C" char* NiObjectNET_GetTypedExtraData(void* obj);  // 140fd2f90
 extern "C" char* sub_1403fca90(char* entity);
 extern "C" float NiAVObject_GetHierarchyMass(char* obj);  // 1404058f0
 extern "C" void bhkRigidBody_SetLinearVelocity(char* body, __m128* v);  // 141058d70
-extern "C" long long sub_140404e40(void* obj, float* v, bool flag);
+extern "C" long long TESHavokUtilities_AddVelocity(void* obj, float* v, bool flag);  // 140404e40
 extern "C" void hkpMouseSpringAction_setMousePosition(char* action, __m128* pos);  // 140b99d80
 namespace {
 static __forceinline char** Elems(char* self /* src: GUESS (high) */) {
@@ -332,7 +332,7 @@ static __forceinline void Body(char* self /* src: GUESS (high) */, char* ref /* 
                     t[0] = diff.m128_f32[0] * K;
                     t[1] = diff.m128_f32[1] * K;
                     t[2] = diff.m128_f32[2] * K;
-                    sub_140404e40(obj, t, false);
+                    TESHavokUtilities_AddVelocity(obj, t, false);
                 }
             }
         }

@@ -34,9 +34,9 @@ extern "C" char DAT_141820b98[];
 struct Alloc140aa66b0;
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(void* arr, void* alloc);  // 140aa66b0
 extern "C" void hkMapBase_dtor(void*);  // 140aa6510
-extern "C" long long sub_1410ebfc0(void*);
+extern "C" long long hkgpAbstractMeshDefinitions_List_reset(void*);  // 1410ebfc0
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor(void*);  // 1410eb7f0
-extern "C" long long sub_1410ec050(void*);
+extern "C" long long hkgpAbstractMeshDefinitions_List_reset_ec050(void*);  // 1410ec050
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor_eb860(void*);  // 1410eb860
 
 namespace {
@@ -99,9 +99,9 @@ extern "C" void** sub_1410eb9a0(Struct_1410eb9a0_self* self /* src: GUESS (mediu
     hkMapBase_clearAndDeallocate_a66b0(&self->unk40, hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor(&self->unk40);
     self->unk00 = hkgpAbstractMesh_hkgpIndexedMeshDefinitions_Triangle_hkContainerHeapAllocator_vftable;
-    sub_1410ebfc0(&self->unk28);
+    hkgpAbstractMeshDefinitions_List_reset(&self->unk28);
     hkGeometryProcessing_PoolAllocator_dtor(&self->unk28);
-    sub_1410ec050(&self->unk10);
+    hkgpAbstractMeshDefinitions_List_reset_ec050(&self->unk10);
     hkGeometryProcessing_PoolAllocator_dtor_eb860(&self->unk10);
     self->unk00 = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;

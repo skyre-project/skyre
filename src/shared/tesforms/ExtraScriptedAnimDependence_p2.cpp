@@ -40,7 +40,7 @@ struct Functor {
 
 // sub_14018cbd0  name: ExtraScriptedAnimDependence::LoadGame  // src: LE_MAP (?LoadGame@ExtraScriptedAnimDependence@@QAEXPAVBGSLoadFormBuffer@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14018cbd0: loop over a dword list, resolve each entry, append (id,value) pairs into a BSTArray at a1+0x10.
-long long ExtraScriptedAnimDependence::sub_14018cbd0(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
+long long ExtraScriptedAnimDependence::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(14018cbd0);
     unsigned count = 0;  // src: GUESS (high) entry count read from stream
     stream->LoadDataEndian(&count, 4);

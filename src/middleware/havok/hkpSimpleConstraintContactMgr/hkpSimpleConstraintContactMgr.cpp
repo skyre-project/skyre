@@ -129,7 +129,7 @@ void* hkpSimpleConstraintContactMgr::Destruct_140b7df70(char flags) {
 // sub_140b7e370  name: hkpSimpleConstraintContactMgr::setContactPointProperties  // src: GUESS (confidence: medium) (the closest library function by code (stage gap, score 0.726))
 // sub_140b7e370: sqrt-scaled float setup into output record, then fills int array from two linked-list walks.
 // locals: src: GUESS (confidence: medium) (named from their use)
-long long hkpSimpleConstraintContactMgr::sub_140b7e370(char* collidableA /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, int a4, char* a5) {
+long long hkpSimpleConstraintContactMgr::setContactPointProperties(char* collidableA /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, int a4, char* a5) {
     SKD_FN(140b7e370);
     hkpEntity* entity = this->constraint.entities[1];
     hkpEntity* otherEntity = this->constraint.entities[0];

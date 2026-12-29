@@ -148,7 +148,7 @@ inline __m128 pack(const float* r /* src: GUESS (medium) row block */, int j /* 
 
 // sub_140c3abd0  name: hkpConvexVerticesShape::getOriginalVertices  // src: GUESS (confidence: high) (the library declares it; unpacks all vertices)
 // All vertices of the shape, one by one; the shape keeps them in blocks of four: x x x x, y y y y, z z z z.
-long long hkpConvexVerticesShape::sub_140c3abd0(char* verticesOut) {
+long long hkpConvexVerticesShape::getOriginalVertices(char* verticesOut) {
     SKD_FN(140c3abd0);
     auto& vertices = *(clib::hkArrayOf<clib::hkVector4f>*)verticesOut;
     const int newSize = this->numVertices;
@@ -169,7 +169,7 @@ long long hkpConvexVerticesShape::sub_140c3abd0(char* verticesOut) {
 
 // sub_140c3aca0  name: hkpConvexVerticesShape::setPlaneEquations  // src: GUESS (confidence: medium) (the closest library function by code (stage callgraph, score 0.736))
 // sub_140c3aca0: grow/realloc 16-byte element buffer at a1+0x78 if needed, copy a2's data into it, call optional callback a1+0x88.
-long long hkpConvexVerticesShape::sub_140c3aca0(char* object /* src: GUESS (low) */) {
+long long hkpConvexVerticesShape::setPlaneEquations(char* object /* src: GUESS (low) */) {
     SKD_FN(140c3aca0);
     if ((this->planeEquations.capacityAndFlags & 0x3FFFFFFF) < ((Struct_140c3aca0_a2*)object)->unk08) {
         if (this->planeEquations.capacityAndFlags >= 0)
@@ -197,7 +197,7 @@ long long hkpConvexVerticesShape::sub_140c3aca0(char* object /* src: GUESS (low)
 
 // sub_140c3ad80  name: hkpConvexVerticesShape::transformVerticesAndPlaneEquations  // src: HAVOK_SDK (declared in hkpConvexVerticesShape.h; transforms the vertices and the planes in place)
 // Reconstruct sub_140c3ad80: transforms convex shape vertices and planes in-place.
-void hkpConvexVerticesShape::sub_140c3ad80(void* a2__p) {
+void hkpConvexVerticesShape::transformVerticesAndPlaneEquations(void* a2__p) {
     SKD_FN(140c3ad80);
     __m128* a2 = (__m128*)a2__p;
     int count = (int)this->getNumCollisionSpheresImpl();
@@ -226,7 +226,7 @@ void hkpConvexVerticesShape::sub_140c3ad80(void* a2__p) {
     arr.m_capacityAndFlags = count | 0x80000000;
     arr.m_localMemory = mem;
 
-    this->sub_140c3abd0((char*)&arr);
+    this->getOriginalVertices((char*)&arr);
 
     __m128 c0 = a2[0];
     __m128 c1 = a2[1];
@@ -245,7 +245,7 @@ void hkpConvexVerticesShape::sub_140c3ad80(void* a2__p) {
         --i;
     } while (i >= 0);
 
-    this->sub_140c3b990((char*)arr.m_data, 0x10, arr.m_size);
+    this->copyVertexData((char*)arr.m_data, 0x10, arr.m_size);
 
     __m128 r1 = a2[1];
     __m128 r2 = a2[2];
@@ -357,7 +357,7 @@ void hkpConvexVerticesShape::getAabbImpl(void* a2__p, float a3, void* a4__p) {
 // Stores the vertex count at this+0x60, packs the points (xyz, byte stride a3) into the
 // 4-wide SoA blocks of the array at this+0x50 (0x30 bytes per block of 4 points, last point replicated
 // into the padding lanes), then derives half-extents (this+0x30) and centre (this+0x40) from the AABB.
-void hkpConvexVerticesShape::sub_140c3b990(char* a2, int a3, int a4) {
+void hkpConvexVerticesShape::copyVertexData(char* a2, int a3, int a4) {
     SKD_FN(140c3b990);
     long long stride = a3;
     int count = a4;
@@ -392,7 +392,7 @@ void hkpConvexVerticesShape::sub_140c3b990(char* a2, int a3, int a4) {
 
 // sub_1410ee650  name: hkpConvexVerticesShape::hkpConvexVerticesShape  // src: EXE (RTTI hkpConvexVerticesShape; stores its vtable into this last (constructor), in no vtable slot)
 // sub_1410ee650: hkpConvexVerticesShape constructor from vertices and build config
-char* hkpConvexVerticesShape::sub_1410ee650(void* a2__p, char* a3) {
+char* hkpConvexVerticesShape::ctor(void* a2__p, char* a3) {
     SKD_FN(1410ee650);
     ArrSrc* a2 = (ArrSrc*)a2__p;
     char res_out[16];
@@ -473,7 +473,7 @@ char* hkpConvexVerticesShape::sub_1410ee650(void* a2__p, char* a3) {
         } while (idx < planeEqs->size);
     }
 
-    this->sub_140c3b990((char*)verts.data, 0x10, verts.size);
+    this->copyVertexData((char*)verts.data, 0x10, verts.size);
 
     bool doShrink = (((Struct_1410ee650_a3*)a3)->unk01 != 0) && (((Struct_1410ee650_a3*)a3)->unk04 > 0.0f);
     if (*(unsigned char*)a3 != 0 || doShrink) {

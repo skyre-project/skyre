@@ -46,7 +46,7 @@ struct BSAnimationGraphManager : public BSTEventSinkT<BSAnimationGraphEvent>, pu
     unsigned char _pad_B4[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char sub_140547a50(int flags /* src: GUESS (low) */, long long scope /* src: GUESS (low) */, Struct_140547a50* outArr /* src: GUESS (medium) */); // sub_140547a50
+    SKD_METHOD char GetClipInfoFromEvent(int flags /* src: GUESS (low) */, long long scope /* src: GUESS (low) */, Struct_140547a50* outArr /* src: GUESS (medium) */); // sub_140547a50
     SKD_METHOD unsigned int sub_140549d10(char* ctx /* src: GUESS (low) */); // sub_140549d10
     SKD_METHOD int sub_14054baf0(char*** a2 /* src: GUESS (medium) */); // sub_14054baf0
     SKD_METHOD void RemoveTypedEntries(long long** ctx /* src: GUESS (low) */); // sub_14054bcd0
@@ -68,12 +68,12 @@ struct BSAnimationGraphManager : public BSTEventSinkT<BSAnimationGraphEvent>, pu
     SKD_METHOD bool AddSubGraphManager(char** handle /* src: GUESS (medium) */, bool lockOnAdd /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */); // sub_140bc1d80
     SKD_METHOD unsigned char ReconcileBoundChannels(char* ptrList__p /* src: GUESS (high) */, clib::BSTArray<void>* a3); // sub_140bc22d0
     SKD_METHOD unsigned char ReconcileBoundChannels_140bc2740(char* inArr__p /* src: GUESS (medium) */, clib::BSTArray<void>* outList /* src: GUESS (medium) */); // sub_140bc2740
-    SKD_METHOD void sub_140bc3190(char* srcList__p /* src: GUESS (medium) */, char* outList__p /* src: GUESS (medium) */); // sub_140bc3190
+    SKD_METHOD void UnregisterChannels(char* srcList__p /* src: GUESS (medium) */, char* outList__p /* src: GUESS (medium) */); // sub_140bc3190
     SKD_METHOD unsigned ForEach_140544260(long long ctx /* src: GUESS (low) */); // sub_140544260
     SKD_METHOD void UpdateChildFlagsFromTable(uint64_t** scatterCtx /* src: GUESS (medium) */); // sub_14054b7b0
     SKD_METHOD void CollectSynchronizedClipGenerators(char** ctxRef /* src: GUESS (low) */); // sub_1405510d0
     SKD_METHOD void Destruct();                         // sub_140bc0280
-    SKD_METHOD unsigned char sub_140bc0560(char* slotSource__p /* src: GUESS (low) */); // sub_140bc0560
+    SKD_METHOD unsigned char SetTargets(char* slotSource__p /* src: GUESS (low) */); // sub_140bc0560
     SKD_METHOD unsigned char QueryAnimations(float f /* src: GUESS (low) */, void* other /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */, int slot /* src: GUESS (low) */); // sub_140bc1770
     SKD_METHOD bool RegisterSubGraph(volatile int** handleSlot /* src: GUESS (medium) */, unsigned char doNotify /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */); // sub_140bc1c10
     SKD_METHOD BSAnimationGraphManager* Construct_140bc00b0(void* ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */); // sub_140bc00b0

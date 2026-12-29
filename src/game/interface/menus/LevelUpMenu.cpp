@@ -94,7 +94,7 @@ void LevelUpMenu::RefreshPlatform() {
     }
 }
 
-extern "C" void sub_14116ed80(void* menu) throw(...);  // IMenu's destructor
+extern "C" void IMenu_dtor_6ed80(void* menu) throw(...);  // 14116ed80: IMenu's destructor
 namespace {
 // the two deletes of a Scaleform-allocated menu: the GFx heap, or the global delete when bit 2 of the flags is set
 struct ScaleformHeapDelete {
@@ -106,7 +106,7 @@ struct GlobalSizedDelete {
     static void operator delete(void* menu, size_t size) { crt_global_delete(menu, (int)size); }
 };
 struct LevelUpMenuBasePart {
-    ~LevelUpMenuBasePart() { sub_14116ed80(this); }
+    ~LevelUpMenuBasePart() { IMenu_dtor_6ed80(this); }
 };
 }
 

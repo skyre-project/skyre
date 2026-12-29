@@ -118,7 +118,7 @@ unsigned long long BGSMaterialType::InitializeData_140322250() {
 // sub_140322a60 -- clear a counted array of 0x18-byte elements (count at +4, storage at +0x20):
 // for each element with a live payload (+0x10) destroy it (sub_140322ca0(elem, elem+8)) and null
 // it, then free the storage through the memory manager and zero the header.
-void BGSMaterialType::sub_140322a60() noexcept {
+void BGSMaterialType::dtor() noexcept {
     SKD_FN(140322a60);
     Struct_140322a60_arr* arr = (Struct_140322a60_arr*)*(long long*)&this->parentType;
     long long zero = 0;

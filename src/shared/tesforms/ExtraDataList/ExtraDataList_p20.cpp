@@ -533,7 +533,7 @@ struct TagScope_1401736d0 {
     ~TagScope_1401736d0() { *slot = old; }
 };
 }
-extern "C" long long* sub_1401c6f30(long long* list, unsigned flags) noexcept;
+extern "C" long long* ExtraDataList_dtor_c6f30(long long* list, unsigned flags) noexcept;  // 1401c6f30
 
 // sub_140157480  name: ExtraDataList::IsCopyableExtra  // src: FO4_PDB (order: between 140157470 and 14015b040; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 280, here 254)
 // sub_140157480 -- true unless the object's vtbl[1]() type id is one of a fixed set (0 for those).
@@ -1951,7 +1951,7 @@ long long* ExtraDataList::Destruct_1401c6f30(unsigned flags /* src: GUESS (high)
             node = *nextLink;
             *nextLink = 0;
             // Detached node's child list is destroyed recursively before reattaching the next node.
-            if (*(long long*)&((ExtraDataList*)list)->_extraData.data != 0) sub_1401c6f30((long long*)*(long long*)&((ExtraDataList*)list)->_extraData.data, 1);
+            if (*(long long*)&((ExtraDataList*)list)->_extraData.data != 0) ExtraDataList_dtor_c6f30((long long*)*(long long*)&((ExtraDataList*)list)->_extraData.data, 1);
             *(long long*)&((ExtraDataList*)list)->_extraData.data = node;
         } while (node != 0);
     }

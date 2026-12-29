@@ -128,7 +128,7 @@ static_assert(sizeof(Struct_140fecf30_self) == 0x18, "Struct_140fecf30_self layo
 extern "C" char DAT_1417f7510[];
 extern "C" void BSTHashMap_Clear_d1450(void** self);  // 1401d1450
 extern "C" char DAT_1417f7c78[];
-extern "C" void sub_1401d6f00(void** self);  // 1401d6f00
+extern "C" void NiTMapBase_RemoveAll_d6f00(void** self);  // 1401d6f00
 namespace {
 struct Guard {
     void** s;
@@ -222,7 +222,7 @@ void NiTMapBase::Destruct_1401d64d0() {
     void** self = (void**)this;
     Guard g(self);
     *self = NiTMapBase_20_6_int_vftable;
-    sub_1401d6f00(self);
+    NiTMapBase_RemoveAll_d6f00(self);
 }
 
 // sub_1402d1660  name: NiTMapBase::~NiTMapBase  // src: GUESS (confidence: medium) (sets vtable, calls base dtor sub_1402d5db0, then releases member at +0x10)
@@ -431,19 +431,19 @@ NiTMapBase* NiTMapBase::DeletingDtor_UInt64_Char_NiObject__cdeclvoid(unsigned in
 
 namespace {
 // the three steps of a hash map's deleting destructor, each run when its scope ends
-extern "C" void sub_140eaca30(void* block) throw(...);                      // NiFree
-extern "C" void sub_1415a743c(void* block, unsigned long long size) throw(...);  // sized delete
+extern "C" void crt_NiFree(void* block) throw(...);  // 140eaca30: NiFree
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c: sized delete
 struct MapClear_140ee9210 {
     void* map;
     ~MapClear_140ee9210() { NiTMapBase_RemoveAll_e9e00(map); }
 };
 struct MapBuckets_140ee9210 {
     char* buckets;  // +0x10
-    ~MapBuckets_140ee9210() { sub_140eaca30(buckets); }
+    ~MapBuckets_140ee9210() { crt_NiFree(buckets); }
 };
 struct MapFree_140ee9210 {
     void* map;
-    ~MapFree_140ee9210() { sub_1415a743c(map, 0x20); }
+    ~MapFree_140ee9210() { operator_delete_sized(map, 0x20); }
 };
 }
 
@@ -468,19 +468,19 @@ NiTMapBase* NiTMapBase::DeletingDtor_UInt64_NiObject(int flags /* src: GUESS (me
 
 namespace {
 // the three steps of a hash map's deleting destructor, each run when its scope ends
-extern "C" void sub_140eaca30(void* block) throw(...);                      // NiFree
-extern "C" void sub_1415a743c(void* block, unsigned long long size) throw(...);  // sized delete
+extern "C" void crt_NiFree(void* block) throw(...);  // 140eaca30: NiFree
+extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c: sized delete
 struct MapClear_140f02a00 {
     void* map;
     ~MapClear_140f02a00() { sub_140f02af0(map); }
 };
 struct MapBuckets_140f02a00 {
     char* buckets;  // +0x10
-    ~MapBuckets_140f02a00() { sub_140eaca30(buckets); }
+    ~MapBuckets_140f02a00() { crt_NiFree(buckets); }
 };
 struct MapFree_140f02a00 {
     void* map;
-    ~MapFree_140f02a00() { sub_1415a743c(map, 0x20); }
+    ~MapFree_140f02a00() { operator_delete_sized(map, 0x20); }
 };
 }
 

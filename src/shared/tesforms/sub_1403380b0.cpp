@@ -8,9 +8,9 @@
 struct Opaque_1403380b0_unusedB;
 
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0: GetGlobalBSFixedString
-extern "C" void sub_14024a510(void* self);  // ForEachGlobalTableRecord
-extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);
-extern "C" void BSFixedString_Release(void* str);  // 14090f1b0: BSFixedString::Release
+extern "C" void MiscStatManager_VisitStats(void* self);  // 14024a510: ForEachGlobalTableRecord
+extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100: 14090f1b0: BSFixedString::Release
 extern "C" bool MiscStatManager_GetValue(void* a, void* b);  // 14024a600: FindKeyedRecordValue
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1431dfb70;
@@ -35,7 +35,7 @@ extern "C" char sub_1403380b0(TESObjectREFR* self /* src: GUESS (high) */, long 
     ctx.cur = 0;
     ctx.id = statId;
     Release releaseGuard = {ctx};  // src: GUESS (medium) RAII cleanup of lookup
-    sub_14024a510(&ctx);
+    MiscStatManager_VisitStats(&ctx);
     if (ctx.cur == *(long long*)InputEvent_QUserEvent_7eed0() || !MiscStatManager_GetValue(&ctx.cur, &ival)) {
         if (*((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x600))
             ConsoleLog_PrintLine(g_pConsoleLog, "Misc stat %d does not exist!", statId);

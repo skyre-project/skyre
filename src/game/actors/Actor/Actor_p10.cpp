@@ -811,7 +811,7 @@ struct Struct_1406b5b80_record {
 static_assert(sizeof(Struct_1406b5b80_record) == 0x30, "Struct_1406b5b80_record layout");
 }
 extern "C" float Actor_UpdateHeight(char* self /* src: GUESS (medium) */);  // 1406a7a80
-extern "C" int sub_1403afeb0(void*);
+extern "C" int TESActorBase_GetSex(void*);  // 1403afeb0
 namespace {
 // Struct_1406859f0_IsBit15Clear_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406859f0_IsBit15Clear_p {
@@ -2248,7 +2248,7 @@ int Actor::GetProcessLevel_140675520() {
 int Actor::GetSex() {
     SKD_FN(140675bc0);
     TESObjectREFR* self = (TESObjectREFR*)this;
-    return sub_1403afeb0(self->data.objectReference);
+    return TESActorBase_GetSex(self->data.objectReference);
 }
 
 // sub_1406859f0  name: Actor::GetCachedScaledBoundExtent  // src: GUESS (confidence: medium) (returns cached float from process cachedValues when flag bit 15 set, else falls back to GetScaledBou)

@@ -277,7 +277,7 @@ unsigned char InstalledContent::HasEntry(char* rec /* src: GUESS (low) */) {
 
 // sub_140608580  name: BSPlatform_AddNameValueEntry  // src: GUESS (confidence: medium) (allocates 0x38 record, fills name/value fixed strings, appends to owner+0x28 array)
 // Allocates a 0x38 record, fills two string slots, and appends it to the array at owner+0x28.
-void* InstalledContent::sub_140608580(const char* name /* src: GUESS (low) */, const char* value /* src: GUESS (low) */) {
+void* InstalledContent::BSPlatform_AddNameValueEntry(const char* name /* src: GUESS (low) */, const char* value /* src: GUESS (low) */) {
     SKD_FN(140608580);
     Struct_140608580_record* record;  // src: GUESS (medium)
     void* entryArgs[4];  // src: GUESS (medium)

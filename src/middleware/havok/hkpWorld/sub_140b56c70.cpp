@@ -52,7 +52,7 @@ extern "C" void sub_140b56c70(hkpWorld* self, PhysicsSystemData* sys) {
                     do {
                         long long* ent = *(long long**)((char*)sys->entities + offset);
                         if (ent) {
-                            self->sub_140b54b70(ent, sys->mode != 0);
+                            self->addEntity(ent, sys->mode != 0);
                         }
                         ++j;
                         offset += 8;

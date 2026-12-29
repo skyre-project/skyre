@@ -438,7 +438,7 @@ CombatBehaviorTreeValueNodeT* CombatBehaviorTreeValueNodeT::DeletingDtor_UInt_Ca
 
 // sub_1408b7290  name: CombatBehaviorTreeValueNodeT<unsigned int,CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextMagic,MagicSystem::CastingType (__cdecl CombatBehaviorContextMagic::*)(void)const __ptr64> > >::GetValue  // src: GUESS (confidence: medium) (by vtable slot: slot 0xa of CombatBehaviorTreeValueNode<unsigned int>; 15 of 16 other sourced functions in this slot have the name)
 // sub_1408b7290: TLS-module thunk; forwards (*(ptr)+off) or 0 to the vfunc at this+0x30 (tail jump).
-long long CombatBehaviorTreeValueNodeT::sub_1408b7290() {
+long long CombatBehaviorTreeValueNodeT::GetValue_b7290() {
     SKD_FN(1408b7290);
     unsigned int moduleIndex = g_tls_index;  // src: GUESS (medium) TLS slot index global
     char* threadLocal = (char*)__readgsqword(0x58);  // src: GUESS (medium) TEB->ThreadLocalStoragePointer

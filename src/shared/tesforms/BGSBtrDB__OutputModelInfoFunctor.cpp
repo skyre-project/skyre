@@ -66,9 +66,9 @@ static_assert(sizeof(Struct_140511e10_owner) == 0x20, "Struct_140511e10_owner la
 }
 namespace {
 }
-extern "C" void sub_140514ca0(char* base, char* val, unsigned int param3);
-extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
-extern "C" unsigned int NiBinaryStream_PutS(void* a1, char* a2);
+extern "C" void BSResource_EntryQueue_Push_14ca0(char* base, char* val, unsigned int param3);  // 140514ca0
+extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
+extern "C" unsigned int NiBinaryStream_PutS(void* a1, char* a2);  // 140eae250
 extern "C" char DAT_1420b3360[];
 extern "C" char* DAT_1431fd0e8;
 namespace {
@@ -87,7 +87,7 @@ struct EntryPtr {
                     curCount = _InterlockedCompareExchange((volatile long*)(p + 0xC), 0x40000000, 0x30000001);
                     if (curCount == 0x30000001) {
                         char* base = mgr + 0x1F8;  // src: GUESS (low)
-                        sub_140514ca0(base, p, *(unsigned int*)(base + 0x30) + 1);
+                        BSResource_EntryQueue_Push_14ca0(base, p, *(unsigned int*)(base + 0x30) + 1);
                         break;
                     }
                 } else {

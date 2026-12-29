@@ -117,7 +117,7 @@ static_assert(sizeof(Struct_140813f00_self) == 0x58, "Struct_140813f00_self layo
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
 extern "C" void ZeroInitArrayRange_f8890(void* arr, unsigned int start, unsigned int count);  // 1404f8890
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 namespace {
 // Struct_1408137c0_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408137c0_subObj {
@@ -280,7 +280,7 @@ read_loop:
         } while (count);
     }
 
-    CombatProjectileAimController* newObj = sub_140855090(stream);  // src: GUESS (medium) (ref-counted object read from stream)
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium) (ref-counted object read from stream)
     NiRefObject* oldObj = (NiRefObject*)self->unk50;  // src: GUESS (medium) (previously held smart pointer)
     if (oldObj != (void*)newObj) {
         if (newObj)

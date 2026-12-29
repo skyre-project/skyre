@@ -850,7 +850,7 @@ extern "C" void* DAT_1431df280;
 extern "C" int DAT_1420a8588;
 extern "C" float DAT_141b5bdc4;
 extern "C" float DAT_1417eab78;
-extern "C" int sub_1401f3560(void*);
+extern "C" int TESValueForm_GetFormValue(void*);  // 1401f3560
 struct NiAVObject;
 struct NiNode;
 namespace {
@@ -2176,7 +2176,7 @@ float TESObjectREFR::GetMagnitude() {
 // sub_140300ed0  name: TESObjectREFR::CallObjectReference  // src: GUESS (confidence: medium) (passes on the field at that offset; nothing else happens)
 int TESObjectREFR::CallObjectReference() {
     SKD_FN(140300ed0);
-    return sub_1401f3560(this->data.objectReference);
+    return TESValueForm_GetFormValue(this->data.objectReference);
 }
 
 // sub_1407e8440  name: TESObjectREFR::RefreshSounds  // src: GUESS (confidence: low) (stops two handles on self, then for each of two base-object sound slots gets a handle from BSAudioMa)

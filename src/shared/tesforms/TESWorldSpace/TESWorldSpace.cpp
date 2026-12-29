@@ -2315,7 +2315,7 @@ __int64 TESWorldSpace::ForEachFixedPersistentRef(Opaque_1403dbec0_filter* filter
 // bucket mask this+0x64, end marker this+0x70) under the global lock DAT_1431df4d0.  A form found
 // that is not "no-load" (flags bit 3 clear) is only returned while the thread's loading flag
 // (TLS +0x5d8) is set.
-char* TESWorldSpace::sub_1404e08c0(unsigned id /* src: GUESS (high) */) {
+char* TESWorldSpace::LookupFormByID_e08c0(unsigned id /* src: GUESS (high) */) {
     SKD_FN(1404e08c0);
     Struct_1404e08c0_found* found = 0;  // src: GUESS (medium) -- matched form, returned to caller
     {

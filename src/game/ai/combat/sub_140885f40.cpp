@@ -4,11 +4,11 @@
 #include "types/CombatProjectileAimController.h"
 #include <intrin.h>
 
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // Replaces the refcounted pointer in *handle with the object resolved from stream.
 extern "C" __int64 sub_140885f40(volatile signed __int32** handle /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
-    __int64 newObj = (__int64)sub_140855090(stream);  // src: GUESS (medium)
+    __int64 newObj = (__int64)ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile signed __int32* oldObj = *handle;  // src: GUESS (medium)
     if (oldObj != (volatile signed __int32*)newObj) {
         // Take a reference on the new object before dropping the old one.

@@ -161,7 +161,7 @@ extern "C" void ProcessLists_SaveGame(char* a1, BGSSaveGameBuffer* a2);  // 1407
 extern "C" void ProcessLists_SaveTempEffects(char* a1, BGSSaveGameBuffer* a2);  // 140786d80
 extern "C" void PlayerControls_SaveGame(char* self, BGSSaveGameBuffer* buf);  // 1407af8c0
 extern "C" void AnimationObjects_SaveGame(char* a1, BGSSaveGameBuffer* a2);  // 1407d8c40
-extern "C" void* sub_1407d9c60(BGSSaveGameBuffer* a1);
+extern "C" void* BGSAnimationSystemUtils_GlobalSaveGame(BGSSaveGameBuffer* a1);  // 1407d9c60
 extern "C" void* VATS_SaveGame(char* a1, BGSSaveGameBuffer* a2);  // 140809080
 extern "C" void CombatManager_SaveGame(char* a1, BGSSaveGameBuffer* a2);  // 140853970
 extern "C" void MagicFavorites_SaveGame(char* a1, BGSSaveGameBuffer* a2);  // 140951590
@@ -914,7 +914,7 @@ bool BGSSaveLoadGlobalData::SaveGlobalData(unsigned int auiGlobalDataType /* nam
         BGSStoryTeller_SaveGame(BGSStoryTeller_pInstance, apSaveGameBuffer);
         return true;
     case 108:
-        sub_1407d9c60(apSaveGameBuffer);
+        BGSAnimationSystemUtils_GlobalSaveGame(apSaveGameBuffer);
         return true;
     case 109:
         MagicFavorites_SaveGame(g_pMagicFavorites, apSaveGameBuffer);

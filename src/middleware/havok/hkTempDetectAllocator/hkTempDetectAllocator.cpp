@@ -33,7 +33,7 @@ extern "C" long long hkMapBase_remove_ByKey_78ab0(void* self, long long a2);  //
 
 // sub_140c76fc0  name: hkTempDetectAllocator::hkTempDetectAllocator  // src: EXE (RTTI hkTempDetectAllocator; stores its vtable into this last (constructor), in no vtable slot)
 // sub_140c76fc0: hkTempDetectAllocator constructor (vtable, critical section, embedded buffers, field init)
-void* hkTempDetectAllocator::sub_140c76fc0() {
+void* hkTempDetectAllocator::ctor() {
     SKD_FN(140c76fc0);
     *(void**)this = DAT_141a194f8;
     hkCriticalSection_ctor(&this->lock, 0);
@@ -57,7 +57,7 @@ void* hkTempDetectAllocator::sub_140c76fc0() {
 // sub_140c77890  name: hkTempDetectAllocator::internalFree  // src: LE_MAP (?internalFree@hkTempDetectAllocator@@IAEXPAXH@Z, matched by call graph: the one unmatched callee of a matched caller)
 // sub_140c77890: keyed interval-record update (range merge into a record table), tail-calls sub_140c78ab0.
 // locals: src: GUESS (confidence: medium) (named from their use)
-long long hkTempDetectAllocator::sub_140c77890(long long a2, int a3) {
+long long hkTempDetectAllocator::internalFree(long long a2, int a3) {
     SKD_FN(140c77890);
     long long copy = a3;
     Key key;

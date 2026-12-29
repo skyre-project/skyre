@@ -29,7 +29,7 @@ extern "C" int DAT_1431a4fa8;
 // sub_14024a510  name: MiscStatManager::VisitStats  // src: FO4_PDB (MiscStatManager::VisitStats, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.745), agrees with candidate rank 1)
 // sub_14024a510 -- walk a global table (ptr DAT_1431a4f98, count DAT_1431a4fa8, 0x20-byte records);
 // for each record call vtbl[0](self, base, base+8, u32@+4, u32@+0, u8@+8); stop early when result != 1.
-void MiscStatManager__IMiscStatVisitor::sub_14024a510() {
+void MiscStatManager__IMiscStatVisitor::VisitStats() {
     SKD_FN(14024a510);
     int recordCount = g_MiscStatManager_KillSDM_BSTArrayBase;  // src: GUESS (medium)
     if (recordCount != 0) {

@@ -59,7 +59,7 @@ struct Struct_14038ce30_entry {
 };
 static_assert(sizeof(Struct_14038ce30_entry) == 0x38, "Struct_14038ce30_entry layout");
 }
-extern "C" Struct_14038ce30* sub_1403daea0(TESQuest* p, int z, BGSDialogueBranch* self);
+extern "C" Struct_14038ce30* TESQuest_GetTopicArray(TESQuest* p, int z, BGSDialogueBranch* self);  // 1403daea0
 
 // sub_14038ca10  name: BGSDialogueBranch::BGSDialogueBranch  // src: FO4_PDB (order: between 14038c210 and 14038caf0; same size, bytes alike, no other candidate close; FO4 size 57, here 57)
 long long* BGSDialogueBranch::Construct() {
@@ -224,7 +224,7 @@ BGSDialogueBranch* BGSDialogueBranch::DeletingDtor(unsigned int flags /* src: GU
 unsigned char BGSDialogueBranch::GetContainsDialogueOfSubtype(int key /* src: GUESS (low) */) {
     SKD_FN(14038ce30);
     unsigned char entryIndex = 0;  // src: GUESS (medium)
-    Struct_14038ce30* entries = sub_1403daea0(this->quest, 0, this);  // src: GUESS (low)
+    Struct_14038ce30* entries = TESQuest_GetTopicArray(this->quest, 0, this);  // src: GUESS (low)
     if (entries) {
         unsigned int index = 0;  // src: GUESS (medium)
         do {

@@ -26,8 +26,8 @@ struct SkyrimScript___A0xa72c052e__AddItemFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long* AddItem(unsigned long long* out /* src: GUESS (medium) */); // sub_140a415c0
-    SKD_METHOD char sub_140a41720(BSMemStorage* writer /* src: GUESS (low) */); // sub_140a41720
-    SKD_METHOD unsigned int sub_140a417f0(BSMemStorage* stream /* src: GUESS (medium) */); // sub_140a417f0
+    SKD_METHOD char Save(BSMemStorage* writer /* src: GUESS (low) */); // sub_140a41720
+    SKD_METHOD unsigned int Load(BSMemStorage* stream /* src: GUESS (medium) */); // sub_140a417f0
     SKD_METHOD SkyrimScript___A0xa72c052e__AddItemFunctor* Destruct_140a4fa30(unsigned int flags /* src: GUESS (low) */); // sub_140a4fa30
 };
 

@@ -44,8 +44,8 @@ struct Struct_1401488a0_sub {
 static_assert(sizeof(Struct_1401488a0_sub) == 0x70, "Struct_1401488a0_sub layout");
 }
 extern "C" char DAT_142076030[];
-extern "C" int EffectItem_GetDuration(void* obj /* src: GUESS (low) */);
-extern "C" void sub_1404a6940();
+extern "C" int EffectItem_GetDuration(void* obj /* src: GUESS (low) */);  // 140148960
+extern "C" void TESCondition_InitItem();  // 1404a6940
 
 // sub_140148960  name: EffectItem::GetDuration  // src: FO4_PDB (EffectItem::GetDuration, Diaphora partial match (Local affinity, ratio 0.911), agrees with candidate rank 1)
 // Returns the uint32 field at +0x08 unless bit 9 of the flags at (*(+0x10))+0x68 is set.
@@ -119,7 +119,7 @@ unsigned int EffectItem::InitItem(char* b) {
         return (unsigned int)(t1 >> 3);
     }
     if ((unsigned long long)(unsigned long long)((a + 0x20)) != 0) {
-        return ((unsigned int (*)(char*))sub_1404a6940)((a + 0x20));
+        return ((unsigned int (*)(char*))TESCondition_InitItem)((a + 0x20));
     }
     return (unsigned int)(t1 >> 3);
 }

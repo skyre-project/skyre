@@ -67,7 +67,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 
 // sub_140a48fd0  name: SkyrimScript::`anonymous namespace'::SetMotionTypeFunctor::Save  // src: LE_MAP (order: between 140a48f50 and 140a491d0, callees or strings agree)
 // sub_140a48fd0: conditional byte writes to a2 stream via sub_1402fec00 or vtable slot 0x28.
-char SkyrimScript___A0xa72c052e__SetMotionTypeFunctor::sub_140a48fd0(void* stream /* src: GUESS (low) */) {
+char SkyrimScript___A0xa72c052e__SetMotionTypeFunctor::Save(void* stream /* src: GUESS (low) */) {
     SKD_FN(140a48fd0);
     char flag;  // src: GUESS (medium) (byte copied from rec+0x14, then rec+0x20 flag)
     // Both checks must pass before anything is written.

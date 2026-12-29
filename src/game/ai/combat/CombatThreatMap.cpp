@@ -310,7 +310,7 @@ static_assert(sizeof(Struct_140864a40_refHolder) == 0x20, "Struct_140864a40_refH
 extern "C" unsigned int CombatMathUtilities_CreateCapsule(Actor* a, void* b, void* c);  // 140566b20
 extern "C" double CombatThreatMap_CheckLocationForThreats(CombatThreatMap* a, TESObjectREFR* b, void* c, float d, void* e);  // 140864b70
 struct BGSLoadGameBuffer;
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream /* src: GUESS (low) */);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream /* src: GUESS (low) */);  // 140855090
 extern "C" char BSTHashMap_Insert_65990(void*, void*, void*, void*);  // 140865990
 extern "C" void AITimeStamp_LoadGame(void* self /* src: GUESS (low) */, BGSLoadGameBuffer* p /* src: GUESS (low) */);  // 140736ff0
 // 140736ff0: LoadGameFloatWithOffset
@@ -710,7 +710,7 @@ void CombatThreatMap::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (low) */)
             int index;  // src: GUESS (low)
             char outFlag;  // src: GUESS (low)
             stream->ReadTag3(&index);
-            CombatProjectileAimController* ref = sub_140855090(stream);  // src: GUESS (medium)
+            CombatProjectileAimController* ref = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
             RefRel g;  // src: GUESS (low)
             g.p = nullptr;
             if (ref) {

@@ -876,7 +876,7 @@ struct Struct_140509980_owner {
 static_assert(sizeof(Struct_140509980_owner) == 0x200, "Struct_140509980_owner layout");
 }
 extern "C" char* DAT_1431eeb80;
-extern "C" void sub_140509820(void* base, void* val, unsigned int count);
+extern "C" void BSResource_EntryQueue_Push(void* base, void* val, unsigned int count);  // 140509820
 namespace {
 // Struct_14050a490_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050a490_manager {
@@ -1087,7 +1087,7 @@ struct Struct_140512840_handle {
 static_assert(sizeof(Struct_140512840_handle) == 0x8, "Struct_140512840_handle layout");
 }
 extern "C" char* DAT_1431fd0e8;
-extern "C" void sub_140514ca0(void* cache, void* entry, unsigned int stamp);
+extern "C" void BSResource_EntryQueue_Push_14ca0(void* cache, void* entry, unsigned int stamp);  // 140514ca0
 struct BGSTerrainChunk;
 struct BSResourceCacheSlot;
 struct NiRefObject;
@@ -2738,7 +2738,7 @@ void BSResource::ReleaseEntry(Struct_14051b2f0* entry /* src: GUESS (high) (entr
                 state = old;
                 continue;
             }
-            sub_140509820(&owner->unk1F8, entry, ((Struct_140509980_unk1F8*)(((Struct_140509980_owner_2*)owner)->unk1F8))->unk30 + 1);
+            BSResource_EntryQueue_Push(&owner->unk1F8, entry, ((Struct_140509980_unk1F8*)(((Struct_140509980_owner_2*)owner)->unk1F8))->unk30 + 1);
             return;
         }
         long old = _InterlockedCompareExchange(refcount, state - 1, state);  // src: GUESS (low) (value returned by compare-exchange)
@@ -2889,7 +2889,7 @@ void BSResource::ReleaseEntryRef(void* handle__p) {
             current = _InterlockedCompareExchange(state, 0x40000000, expected);
             if (current == expected) {
                 Slot_140512840* slot = (Slot_140512840*)&cache->unk1F8;
-                sub_140514ca0(slot, entry, slot->stamp + 1);
+                BSResource_EntryQueue_Push_14ca0(slot, entry, slot->stamp + 1);
                 return;
             }
             done = false;
@@ -3085,7 +3085,7 @@ void BSResource::ReleaseEntryRef_140514e00(QueuedTerrainDowngradeLink* entry /* 
             if (current == expected) {
                 // queue the entry behind everything already counted
                 void* queue = &mgr->unk1F8;
-                ((void (*)(void* base /* src: GUESS (low) */, void* val /* src: GUESS (low) */, unsigned int count /* src: GUESS (low) */))sub_140514ca0)(queue, entry, ((Struct_140514e00_unk1F8*)queue)->unk30 + 1);
+                ((void (*)(void* base /* src: GUESS (low) */, void* val /* src: GUESS (low) */, unsigned int count /* src: GUESS (low) */))BSResource_EntryQueue_Push_14ca0)(queue, entry, ((Struct_140514e00_unk1F8*)queue)->unk30 + 1);
                 return;
             }
             done = false;

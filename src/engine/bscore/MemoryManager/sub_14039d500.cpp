@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_14039d500_src) == 0x38, "Struct_14039d500_src layout
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
-extern "C" bool sub_140ce0d50(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);
+extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" bool BSTArray_resize_9ed60(void* p, unsigned int n);  // 14039ed60
 extern "C" __declspec(dllimport) int strcpy_s(char*, unsigned long long, const char*);
@@ -84,7 +84,7 @@ extern "C" unsigned long long sub_14039d500(Struct_14039d500_self* self /* src: 
     BSTArray_resize_9ed60(&self->unk20, src->unk30);
     unsigned int srcCount = src->unk18;  // src: GUESS (medium) entry count of source
     unsigned int oldCount = 0, oldCap = 0;  // src: GUESS (medium) old count / capacity
-    if (!srcCount || (oldCount = self->unk18, srcCount == oldCount) || (oldCap = self->unk10, srcCount <= oldCap) || (oldCap ? sub_140ce0d50(&self->unk08, srcCount, oldCount, 0, 0, 8) : BSTArrayHeapAllocator_Allocate(&self->unk08, srcCount, 8))) {
+    if (!srcCount || (oldCount = self->unk18, srcCount == oldCount) || (oldCap = self->unk10, srcCount <= oldCap) || (oldCap ? BSTArrayHeapAllocator_Reallocate(&self->unk08, srcCount, oldCount, 0, 0, 8) : BSTArrayHeapAllocator_Allocate(&self->unk08, srcCount, 8))) {
         self->unk18 = srcCount;
     }
     for (unsigned int entryIdx = 0; entryIdx < src->unk30; ++entryIdx) {  // src: GUESS (medium) entry loop

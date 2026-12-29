@@ -310,7 +310,7 @@ struct Scope {
 };
 }
 extern "C" long long BSScript_ObjectBindPolicy_LoadFromBoundInfoBuffer(BSScript__ObjectBindPolicy* a, long long b, SkyrimScript__DataFileHandleReaderWriter* c, BSMemStorage* d);  // 14148a0c0
-extern "C" void sub_14148ada0(BSMemStorage* a, SkyrimScript__DataFileHandleReaderWriter* b, unsigned short c, long long* d);
+extern "C" void ReadVersionedUInt64_8ada0(BSMemStorage* a, SkyrimScript__DataFileHandleReaderWriter* b, unsigned short c, long long* d);  // 14148ada0
 extern "C" long long sub_1409bdee0(SkyrimScript__ObjectBindPolicy* a, unsigned b, BSMemStorage* c);
 extern "C" long long sub_1409be250(SkyrimScript__ObjectBindPolicy* a, unsigned b, BSMemStorage* c, long long d);
 extern "C" long long sub_1409be660(SkyrimScript__ObjectBindPolicy* a, unsigned b, BSMemStorage* c);
@@ -1044,7 +1044,7 @@ long long SkyrimScript__ObjectBindPolicy::LoadBindingRecord(void* ctx /* src: GU
                     target = (TESForm*)result;
                     if ((unsigned short)swapCount) {
                         do {
-                            sub_14148ada0(cursor, bindCtx, swapKey, (long long*)&target);
+                            ReadVersionedUInt64_8ada0(cursor, bindCtx, swapKey, (long long*)&target);
                             result = BSScript_ObjectBindPolicy_LoadFromBoundInfoBuffer(this, (long long)target, bindCtx, cursor);
                             --swapCount;
                         } while (swapCount);
@@ -1778,7 +1778,7 @@ __int64 SkyrimScript__ObjectBindPolicy::ReadAliases(unsigned short flags /* src:
     if ((unsigned short)count) {
         count = (unsigned short)count;
         do {
-            ((bool (*)(BSMemStorage* reader /* src: GUESS (low) */, SkyrimScript__DataFileHandleReaderWriter* buffer /* src: GUESS (low) */, unsigned short flags /* src: GUESS (low) */, void* out /* src: GUESS (low) */))sub_14148ada0)(reader, buffer, flags, &key);
+            ((bool (*)(BSMemStorage* reader /* src: GUESS (low) */, SkyrimScript__DataFileHandleReaderWriter* buffer /* src: GUESS (low) */, unsigned short flags /* src: GUESS (low) */, void* out /* src: GUESS (low) */))ReadVersionedUInt64_8ada0)(reader, buffer, flags, &key);
             result = ((__int64 (*)(BSScript__ObjectBindPolicy* owner /* src: GUESS (low) */, __int64 key /* src: GUESS (low) */, SkyrimScript__DataFileHandleReaderWriter* buffer /* src: GUESS (low) */, BSMemStorage* reader /* src: GUESS (low) */))BSScript_ObjectBindPolicy_LoadFromBoundInfoBuffer)(owner, key, buffer, reader);
             --count;
         } while (count);

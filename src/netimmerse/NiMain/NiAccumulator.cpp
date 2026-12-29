@@ -11,7 +11,7 @@ extern "C" char vtbl_141a50310[];
 extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" long long sub_140edc750(void*, void*, void*);
+extern "C" long long NiCloningProcess_AddCloneMapping(void*, void*, void*);  // 140edc750
 
 // sub_140f1eda0  name: NiAccumulator::NiAccumulator  // src: LE_MAP (??0NiAccumulator@@QAE@XZ, matched by the vtables it references: NiAccumulator)
 // sub_140f1eda0 -- constructor of NiAccumulator: NiObject base ctor (sub_140edcbc0), install vtable, clear the camera pointer at +0x10.
@@ -38,5 +38,5 @@ NiAccumulator* NiAccumulator::DeletingDtor(unsigned int flags /* src: GUESS (med
 long long NiAccumulator::CopyMembers(void* b, void* c) {
     SKD_FN(140f1ed40);
     void* a = (void*)this;
-    return sub_140edc750(a, b, c);
+    return NiCloningProcess_AddCloneMapping(a, b, c);
 }

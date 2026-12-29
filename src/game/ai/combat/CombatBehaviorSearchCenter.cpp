@@ -126,7 +126,7 @@ struct TempQuery {
     }
 };
 }
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_1408c7f50  name: CombatBehaviorSearchCenter::Enter  // src: FO4_PDB (order: between 1408c7380 and 1408c8990; position, no other candidate close, 2 direct neighbours paired; FO4 size 583, here 536)
 // Resolves actor from TLS+0x6A0, queries pathing/location if far enough, and populates output pointer a1.
@@ -206,7 +206,7 @@ void CombatBehaviorSearchCenter::Enter() {
 long long CombatBehaviorSearchCenter::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (high) */) {
     SKD_FN(1408c8220);
     volatile long** slot /* src: GUESS (high) */ = (volatile long**)this;
-    long long result = (long long)sub_140855090(stream);  // src: GUESS (low)
+    long long result = (long long)ReadTaggedObject_55090(stream);  // src: GUESS (low)
     volatile long* oldObj = *slot;  // src: GUESS (medium)
     if (oldObj != (volatile long*)result) {
         // take a reference on the new object before releasing the old one

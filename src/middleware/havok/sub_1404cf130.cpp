@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1404cf130_r) == 0x438, "Struct_1404cf130_r layout");
 extern "C" void hkpEntity_addEntityListener(char* self, void* p);  // 140b4abb0
 extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
-extern "C" void sub_140b4ad60(char* self, bhkObstacleDeactivationListener* p);
+extern "C" void hkpEntity_addContactListener(char* self, bhkObstacleDeactivationListener* p);  // 140b4ad60
 
 extern "C" void sub_1404cf130(NavMeshObstacleManager* a1, bhkRefObject* a2) {
     ahkpWorld* r = ((bhkSerializable*)a2)->GetWorld2();
@@ -28,7 +28,7 @@ extern "C" void sub_1404cf130(NavMeshObstacleManager* a1, bhkRefObject* a2) {
     }
     char* s = (char*)a2->referencedObject;
     if (s) {
-        sub_140b4ad60(s, a1->deactivationListener);
+        hkpEntity_addContactListener(s, a1->deactivationListener);
         char* s2 = (char*)a2->referencedObject;
         if (s2)
             hkpEntity_addEntityListener(s2, a1->removalListener);

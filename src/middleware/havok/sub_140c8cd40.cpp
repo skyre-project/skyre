@@ -14,7 +14,7 @@ struct Struct_VCall_a3 {
 };
 }
 
-extern "C" void* sub_140c8e460(void* obj, void* a, void* b, void* c, void* d);
+extern "C" void* hkpShapeCollectionAgent_ctor(void* obj, void* a, void* b, void* c, void* d);  // 140c8e460
 extern "C" void* hkpConvexListAgent_ctor(void* a1, long long* a2, long long* a3, long long* a4, void* a5);  // 140c8c8f0
 extern "C" void* hkpGskfAgent_ctor(void* self, void*, void*, void*);  // 140cc3720
 extern "C" unsigned long DAT_14325a844;
@@ -47,7 +47,7 @@ extern "C" void* sub_140c8cd40(void* bodyA, void* bodyB, void* input, void* mgr)
         }
         if (r == 1) {
             char* o = NewAgent(0x68);
-            return sub_140c8e460(o, bodyA, bodyB, input, mgr);
+            return hkpShapeCollectionAgent_ctor(o, bodyA, bodyB, input, mgr);
         }
         if (r != 2)
             return 0;
@@ -58,7 +58,7 @@ extern "C" void* sub_140c8cd40(void* bodyA, void* bodyB, void* input, void* mgr)
         }
         if (r == 1) {
             char* o = NewAgent(0x68);
-            sub_140c8e460(o, bodyB, bodyA, input, mgr);
+            hkpShapeCollectionAgent_ctor(o, bodyB, bodyA, input, mgr);
             *(void**)o = DAT_141a1a088;
             return o;
         }
@@ -70,6 +70,6 @@ extern "C" void* sub_140c8cd40(void* bodyA, void* bodyB, void* input, void* mgr)
         return o;
     } else {
         char* o = NewAgent(0x68);
-        return sub_140c8e460(o, bodyA, bodyB, input, nullptr);
+        return hkpShapeCollectionAgent_ctor(o, bodyA, bodyB, input, nullptr);
     }
 }

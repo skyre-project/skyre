@@ -103,7 +103,7 @@ extern "C" int hkpInertiaTensorComputer_computeBoxVolumeMassProperties(const __m
 extern "C" int hkpInertiaTensorComputer_computeCapsuleVolumeMassProperties(const __m128* startAxis, const __m128* endAxis, float radius, float mass, havok::MassProperties* result);  // 140c365d0: hkpInertiaTensorComputer::computeCapsuleVolumeMassProperties  src: GUESS (high)
 extern "C" int hkpInertiaTensorComputer_computeTriangleSurfaceMassProperties(const __m128* v0, const __m128* v1, const __m128* v2, float mass, float surfaceThickness, havok::MassProperties* result);  // 140c37200: hkpInertiaTensorComputer::computeTriangleSurfaceMassProperties  src: GUESS (high)
 extern "C" int hkpInertiaTensorComputer_computeCylinderVolumeMassProperties(const __m128* startAxis, const __m128* endAxis, float radius, float mass, havok::MassProperties* result);  // 140c37c50: hkpInertiaTensorComputer::computeCylinderVolumeMassProperties  src: GUESS (high)
-extern "C" void sub_140c3abd0(const hkpShape* shape, clib::hkArrayOf<__m128>* vertices);  // hkpConvexVerticesShape::getOriginalVertices  src: GUESS (medium)
+extern "C" void hkpConvexVerticesShape_getOriginalVertices(const hkpShape* shape, clib::hkArrayOf<__m128>* vertices);  // 140c3abd0: hkpConvexVerticesShape::getOriginalVertices  src: GUESS (medium)
 extern "C" int hkpInertiaTensorComputer_combineMassProperties(const clib::hkArrayOf<havok::MassElement>* elements, havok::MassProperties* result);  // 140c39070: hkpInertiaTensorComputer::combineMassProperties  src: HAVOK_SDK
 extern "C" void hkpMassProperties_scaleToMass_ae940(float density, havok::MassProperties* properties);  // 140bae940: hkpMassProperties::scaleToDensity  src: GUESS (medium)
 extern "C" float hkpCylinderShape_GetCylRadius(const hkpShape* cylinder);  // 140b42a40: hkpCylinderShape::getCylinderRadius  src: GUESS (medium)
@@ -161,7 +161,7 @@ extern "C" void sub_140bae020(const hkpShape* shape /* src: GUESS (high) */, con
         vertices.items = nullptr;
         vertices.size = 0;
         vertices.capacityAndFlags = havok::kArrayDontFree;
-        sub_140c3abd0(shape, &vertices);
+        hkpConvexVerticesShape_getOriginalVertices(shape, &vertices);
         StridedVertices strided;
         strided.vertices = (const float*)vertices.items;
         strided.numVertices = vertices.size;

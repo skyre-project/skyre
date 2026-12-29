@@ -116,7 +116,7 @@ static_assert(sizeof(Struct_140b1cff0_self) == 0x90, "Struct_140b1cff0_self layo
 
 // sub_140b1cae0  name: hkbGeneratorTransitionEffect::getChildren  // src: LE_MAP (?getChildren@hkbGeneratorTransitionEffect@@UAEXHAAUChildrenInfo@hkbNode@@@Z, matched by vtable slot 0x9 of hkbGeneratorTransitionEffect)
 // sub_140b1cae0: populates an output array of 16-byte entries from object state at a1
-void hkbGeneratorTransitionEffect::sub_140b1cae0(int a2, void* a3__p) {
+void hkbGeneratorTransitionEffect::getChildren_1cae0(int a2, void* a3__p) {
     SKD_FN(140b1cae0);
     OutParam* a3 = (OutParam*)a3__p;
     if ((uint8_t)this->stage != 1 && (a2 & 1) != 0) {
@@ -191,7 +191,7 @@ void hkbGeneratorTransitionEffect::sub_140b1cae0(int a2, void* a3__p) {
 
 // sub_140b1cd20  name: hkbGeneratorTransitionEffect::isValid  // src: LE_MAP (?isValid@hkbGeneratorTransitionEffect@@UBE_NAAVhkStringPtr@@@Z, matched by vtable slot 0xa of hkbGeneratorTransitionEffect)
 // sub_140b1cd20: returns true if this->+0x50 is set; else reports "A child generator must be provided." via sub_140aa77f0 and returns false.
-char hkbGeneratorTransitionEffect::sub_140b1cd20(void* a) {
+char hkbGeneratorTransitionEffect::isValid_1cd20(void* a) {
     SKD_FN(140b1cd20);
     if ((void*)this->transitionGenerator)
         return 1;
@@ -202,7 +202,7 @@ char hkbGeneratorTransitionEffect::sub_140b1cd20(void* a) {
 // sub_140b1cdd0  name: hkbGeneratorTransitionEffect::updateSync  // src: LE_MAP (?updateSync@hkbGeneratorTransitionEffect@@UAEXABVhkbContext@@AAUhkbNodeInfo@@@Z in bsanimation:hkbGeneratorTransitionEffect.obj, pair by vtable; the FO4 pair, by vttail_head, has the same name; CommonLib: hkbGeneratorTransitionEffect::UpdateSync)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Recomputes per-slot scale/timing state on a1 from the skeleton/animation table at a2 and copies a 0x50-byte record into a3.
-void* hkbGeneratorTransitionEffect::sub_140b1cdd0(char* contextPtr /* src: GUESS (medium) */, char* context) {
+void* hkbGeneratorTransitionEffect::updateSync(char* contextPtr /* src: GUESS (medium) */, char* context) {
     SKD_FN(140b1cdd0);
     hkbBehaviorGraph* rootBehaviorGraph = (hkbBehaviorGraph*)*(char**)&((hkbCharacter*)(*(char**)contextPtr))->behaviorGraph;
     Struct_140b1cdd0_v6* transitionGenerator = (Struct_140b1cdd0_v6*)this->transitionGenerator;
@@ -232,7 +232,7 @@ void* hkbGeneratorTransitionEffect::sub_140b1cdd0(char* contextPtr /* src: GUESS
         this->justActivated = 0;
         if (f89)
             hkbBehaviorGraph_startEchoOnSubgraph_ce230((char*)rootBehaviorGraph, this->duration - object->unk44, (char*)this->transitionGenerator);
-        this->sub_140b1d080((long long)(char*)rootBehaviorGraph);
+        this->updateInternal((long long)(char*)rootBehaviorGraph);
     }
 
     if ((unsigned char)this->toGeneratorState == 1) {
@@ -276,7 +276,7 @@ void* hkbGeneratorTransitionEffect::sub_140b1cdd0(char* contextPtr /* src: GUESS
 
 // sub_140b1d080  name: hkbGeneratorTransitionEffect::updateInternal  // src: LE_MAP (?updateInternal@hkbGeneratorTransitionEffect@@AAEXABVhkbBehaviorGraph@@@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (name key); FO4 side agrees: Diaphora SE-FO4 run 2)
 // sub_140b1d080: state machine on this+0x88 (0 -> threshold check -> 1; 2 -> sub_140b00220 -> 3)
-long long hkbGeneratorTransitionEffect::sub_140b1d080(long long a2) {
+long long hkbGeneratorTransitionEffect::updateInternal(long long a2) {
     SKD_FN(140b1d080);
     unsigned char st = (unsigned char)this->toGeneratorState;
     long long result = st;

@@ -78,7 +78,7 @@ struct RecRef {
     }
 };
 }
-extern "C" char sub_1409cf9b0(SaveStorageWrapper* a, unsigned b);
+extern "C" char GameScript_WriteFormIDToSave(SaveStorageWrapper* a, unsigned b);  // 1409cf9b0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" bool SkyrimScript_DelayFunctor_Load(void* a, void* b);  // 1409b2890
 extern "C" void SkyrimScript_ReadFormIDFromSave(BSMemStorage* a, unsigned* out);  // 1409cfa00
@@ -122,7 +122,7 @@ char SkyrimScript___A0x0d8d4b7e__MoveToPackLocFunctor::MatchEventForHandle(SaveS
         RecRef recGuard(((char*)record));  // src: GUESS (high) RAII refcount release
         if (record)
             key = record->unk14;
-        char matched = sub_1409cf9b0(query, key);  // src: GUESS (medium) match result
+        char matched = GameScript_WriteFormIDToSave(query, key);  // src: GUESS (medium) match result
         return matched;  // src: GUESS (low)
     }
     return found;  // src: GUESS (low)

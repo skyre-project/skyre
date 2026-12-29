@@ -156,7 +156,7 @@ extern "C" long long sub_140c09300(hkp3AxisSweep* a1, int* a2, ArrData* a3) {
         n = bytes / 4;
     }
     int cap = n ? n : (int)0x80000000;
-    a1->sub_140c11660((int)count, (int)*(uint16_t*)&((Struct_140c09300_data_el_b*)a1->axis[0].endPoints.data)[(long long)((uint16_t*)node)[4]].unk00, (char*)node, (uint16_t)id, (unsigned int*)buf);
+    a1->setBitsBasedOnXInterval((int)count, (int)*(uint16_t*)&((Struct_140c09300_data_el_b*)a1->axis[0].endPoints.data)[(long long)((uint16_t*)node)[4]].unk00, (char*)node, (uint16_t)id, (unsigned int*)buf);
 
     unsigned int* w = (unsigned int*)buf;
     unsigned int* wend = (unsigned int*)((char*)&((unsigned int*)buf)[(((long long)a1->nodes.size >> 5) + 1)]);

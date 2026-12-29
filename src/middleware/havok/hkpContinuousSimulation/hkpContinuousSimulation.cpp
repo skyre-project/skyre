@@ -235,7 +235,7 @@ struct Outer {
 
 // sub_1410d63d0  name: hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly  // src: LE_MAP (?collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly@hkpContinuousSimulation@@MAEXPAPAVhkpEntity@@HABUhkpProcessCollisionInput@@AAV?$hkPointerMap@IPAVhkpEntity@@UhkContainerHeapAllocator@@@@@Z, matched by vtable slot 0x13 of hkpContinuousSimulation)
 // sub_1410d63d0: hkpContinuousSimulation narrow-phase TOI processing ("TtNarrowPhaseTOI")
-void hkpContinuousSimulation::sub_1410d63d0(char** a2, int a3, __int64 a4, void* a5__p) {
+void hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly_d63d0(char** a2, int a3, __int64 a4, void* a5__p) {
     SKD_FN(1410d63d0);
     Map* a5 = (Map*)a5__p;
     int64_t count = a3;

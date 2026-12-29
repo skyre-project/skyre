@@ -234,8 +234,8 @@ struct Struct_1408aa490_block {
 static_assert(sizeof(Struct_1408aa490_block) == 0x18, "Struct_1408aa490_block layout");
 }
 struct VObj;
-extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);
-extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);
+extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140736e90
+extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 struct BGSLoadGameBuffer;
 namespace {
 // Struct_1408aa4e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -246,8 +246,8 @@ struct Struct_1408aa4e0_self {
 };
 static_assert(sizeof(Struct_1408aa4e0_self) == 0x18, "Struct_1408aa4e0_self layout");
 }
-extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 // sub_1408a9a40  name: CombatBehaviorHover::Enter  // src: FO4_PDB (?Enter@CombatBehaviorHover@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 18.5, gap 10.9)
 // Retail 0x1408a9a40 (1962 B), entered through sub_1408b05a0. With the combat context in TLS (+0x6a0): actor and
@@ -499,7 +499,7 @@ void CombatBehaviorHover::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medi
     SKD_FN(1408aa4e0);
     Struct_1408aa4e0_self* holder /* src: GUESS (medium) */ = (Struct_1408aa4e0_self*)this;
     Struct_1408aa4e0_self* self = holder;  // src: GUESS (high)
-    CombatProjectileAimController* newFirst = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newFirst = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldFirst = (NiRefObject*)self->unk00;  // src: GUESS (medium)
     if (((char*)oldFirst) != (char*)newFirst) {
         if (newFirst)
@@ -509,7 +509,7 @@ void CombatBehaviorHover::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medi
         if (oldFirst && _InterlockedExchangeAdd((volatile long*)&oldFirst->_refCount, -1) == 1)
             oldFirst->DeleteThis();
     }
-    CombatProjectileAimController* newSecond = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newSecond = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldSecond = (NiRefObject*)self->unk08;  // src: GUESS (medium)
     if (((char*)oldSecond) != (char*)newSecond) {
         if (newSecond)

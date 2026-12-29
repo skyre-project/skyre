@@ -156,7 +156,7 @@ struct BSFadeNode : public NiNode {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void UpdateFadeRange(float timeScale /* src: GUESS (low) */, bool clampToLimit /* src: GUESS (low) */); // sub_140224ae0
-    SKD_METHOD void sub_140ef6820(const char* name /* src: GUESS (medium) */); // sub_140ef6820
+    SKD_METHOD void EnableAllParts(const char* name /* src: GUESS (medium) */); // sub_140ef6820
     SKD_METHOD BSFadeNode* Construct_1414e5a20();       // sub_1414e5a20
     SKD_METHOD void* Construct_1414e5a60(Opaque_1414e5a60_src__p* src__p); // sub_1414e5a60
     SKD_METHOD bool ShouldUpdate(NiCamera* other /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */);         // sub_1414e68f0
@@ -168,7 +168,7 @@ struct BSFadeNode : public NiNode {
     SKD_METHOD void DetermineMeshLODLevel(float lodDistance /* src: GUESS (low) */); // sub_1414e6440
     SKD_METHOD char CheckFadeRadius(float* camera /* src: GUESS (low) (shape only: float array, offsets match world transform) */); // sub_1414e6a30
     SKD_METHOD unsigned int sub_1415343e0(Struct_1415343e0* ctx /* src: GUESS (medium) */); // sub_1415343e0
-    SKD_METHOD int sub_140223d10(long long data /* src: GUESS (low) */, char flagA /* src: GUESS (low) */, char flagB /* src: GUESS (low) */, char flagC /* src: GUESS (low) */); // sub_140223d10
+    SKD_METHOD int GetCollisionObjectIndexInSceneGraph(long long data /* src: GUESS (low) */, char flagA /* src: GUESS (low) */, char flagB /* src: GUESS (low) */, char flagC /* src: GUESS (low) */); // sub_140223d10
     SKD_METHOD bool sub_14021f1d0(int flags /* src: GUESS (medium) */); // sub_14021f1d0
     SKD_METHOD unsigned int sub_141061340(void* p2);    // sub_141061340
     SKD_METHOD long long sub_14026eb30(unsigned idx /* src: GUESS (medium) */); // sub_14026eb30

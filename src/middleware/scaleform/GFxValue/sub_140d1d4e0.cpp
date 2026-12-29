@@ -22,10 +22,10 @@ static_assert(sizeof(Struct_140d1d4e0_self) == 0x568, "Struct_140d1d4e0_self lay
 extern "C" char DAT_141a28d10[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140d1c880(void* a);
-extern "C" void sub_140d1c910(void* a);
-extern "C" void sub_140d1c9c0(void* a);
-extern "C" void sub_140d1cae0(void* a);
+extern "C" void GHashSetBase_dtor_1c880(void* a);  // 140d1c880
+extern "C" void GHashSetBase_dtor_1c910(void* a);  // 140d1c910
+extern "C" void GHashSetBase_dtor_1c9c0(void* a);  // 140d1c9c0
+extern "C" void GHashSetBase_dtor_1cae0(void* a);  // 140d1cae0
 extern "C" void GASStringBuiltinManager_dtor(void* a);  // 140d77c80
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
@@ -33,7 +33,7 @@ extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" GVClass_141a28d10* sub_140d1d4e0(GVClass_141a28d10* self, char flags) {
     *(void**)self = DAT_141a28d10;
-    sub_140d1c880(((Struct_140d1d4e0_self*)self)->unk560);
+    GHashSetBase_dtor_1c880(((Struct_140d1d4e0_self*)self)->unk560);
     GVClass_141a290c0* unk550 = self->unk550;
     if (unk550) {
         int unk10 = unk550->unk10;
@@ -42,9 +42,9 @@ extern "C" GVClass_141a28d10* sub_140d1d4e0(GVClass_141a28d10* self, char flags)
             GRefCountBaseGC_323_ReleaseInternal((char*)unk550);
         }
     }
-    sub_140d1c910(&self->unk510);
-    sub_140d1c9c0(&self->unk508);
-    sub_140d1cae0(&self->unk500);
+    GHashSetBase_dtor_1c910(&self->unk510);
+    GHashSetBase_dtor_1c9c0(&self->unk508);
+    GHashSetBase_dtor_1cae0(&self->unk500);
     GASStringBuiltinManager_dtor(((Struct_140d1d4e0_self*)self)->unk10);
     GRefCountImplCore_dtor_f3100((void**)self);
     if ((flags & 1) != 0) {

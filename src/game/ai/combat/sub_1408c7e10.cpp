@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_1408c7e10_self) == 0x30, "Struct_1408c7e10_self layo
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" PathingStreamLoadGame* PathingStreamLoadGame_ctor(PathingStreamLoadGame* a, void* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void* a);  // 1407abb00
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 extern "C" TESForm* BGSWorldLocation_LoadGame(void* a, BGSLoadGameBuffer* b);  // 1402a10c0
 extern "C" long long BSPathingLocation_Read(void* a, BSPathingStreamRead* b);  // 1411b81e0
 
@@ -38,7 +38,7 @@ struct Tmp {
 
 // Refcounted shared-pointer swap plus member re-init from a stream object.
 extern "C" void sub_1408c7e10(Struct_1408c7e10_self* self /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
-    CombatProjectileAimController* newObj = sub_140855090(stream);  // src: GUESS (medium) resolved from stream
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium) resolved from stream
     volatile signed __int32* oldObj = (volatile int*)self->unk00;  // src: GUESS (medium) previous holder
     if (self->unk00 != (void*)newObj) {
         if (newObj)

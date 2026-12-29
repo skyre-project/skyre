@@ -1781,7 +1781,7 @@ struct InitFooter_1408799b0 {
     ~InitFooter_1408799b0() { crt_Init_thread_footer(guard); }
 };
 }
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* self);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* self);  // 140855090
 extern "C" void sub_140875cb0(void* self, BGSLoadGameBuffer* stream);
 extern "C" char* CombatBehaviorAcquireResource_ctor_71f20(char* a);  // 140871f20
 extern "C" void* CombatBehaviorAcquireResource_LoadGame(char* p, BGSLoadGameBuffer* a3);  // 140872420
@@ -2824,7 +2824,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorAcquireItem(Comba
     slot->unk20 = 0;
     slot->unk28 = 0;
     Struct_140879be0_refSlot* refSlot = (Struct_140879be0_refSlot*)(*(char**)owner + owner->stackPos);  // src: GUESS (medium) refcounted pointer slot
-    CombatProjectileAimController* newObj = sub_140855090(stream);  // src: GUESS (medium) object returned by sub_140855090
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium) object returned by sub_140855090
     NiRefObject* oldObj = (NiRefObject*)refSlot->unk00;  // src: GUESS (medium) previous referent
     if (refSlot->unk00 != (void*)newObj) {
         if (newObj)
@@ -4084,7 +4084,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorBackoff(void*
     slot->unk08 = 0;
     Struct_14088b990_refSlot* refSlot = (Struct_14088b990_refSlot*)((char*)*owner + ((Struct_14055fb00_slot*)owner)->unk120);  // src: GUESS (medium) shared-ptr slot
     AITimer_LoadGame(&refSlot->unk08, stream);
-    long long newRef = (long long)sub_140855090(stream);  // src: GUESS (medium) new referenced object
+    long long newRef = (long long)ReadTaggedObject_55090(stream);  // src: GUESS (medium) new referenced object
     volatile Struct_14088b990_oldRef* oldRef = (Struct_14088b990_oldRef*)refSlot->unk00;  // src: GUESS (medium) previously held object
     if ((long long)refSlot->unk00 != newRef) {
         if (newRef)
@@ -4111,7 +4111,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorCircle(CombatBeha
     recordSlot->unk08 = 0;
     Struct_14088ba30_slotBytes* slotBytes = (Struct_14088ba30_slotBytes*)((char*)*(void**)owner + owner->stackPos);  // src: GUESS (medium)
     AITimer_LoadGame(&slotBytes->unk08, stream);
-    CombatProjectileAimController* newRef = sub_140855090(stream);  // src: GUESS (medium) [retyped newRef -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
+    CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium) [retyped newRef -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
     Struct_140881f30_tlsSlot* refSlot = (Struct_140881f30_tlsSlot*)slotBytes;  // src: GUESS (medium)
     volatile long* oldRef = (volatile long*)refSlot->unk00;  // src: GUESS (medium)
     if (refSlot->unk00 != newRef) {
@@ -4161,7 +4161,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorCircleDistant(Comb
     ByteBuffer_ReserveAdvance((void**)self, &space, 8);
     *(void**)(self->stack.buffer + (unsigned)space.unk08) = nullptr;
     StackSlotReference* slot = (StackSlotReference*)(self->stack.buffer + self->stackPos);
-    *slot = (NiRefObject*)sub_140855090(stream);
+    *slot = (NiRefObject*)ReadTaggedObject_55090(stream);
 }
 
 // sub_14088bb60  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallback>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFallback@@@@UBEXPAVCombatBehaviorThread@@PAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x7 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFallback@@ +1 more)
@@ -4177,7 +4177,7 @@ __int64 CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFallback(void**
     Struct_140881f30_tlsSlot* slot = (Struct_140881f30_tlsSlot*)((char*)*owner + ((Struct_14055fb00_slot*)owner)->unk120);  // src: GUESS (medium)
     AITimer_LoadGame(&((Struct_14088bb60_slot*)slot)->unk08, stream);
     AITimer_LoadGame(&((Struct_14088bb60_slot*)slot)->unk10, stream);
-    CombatProjectileAimController* newRef = sub_140855090(stream);  // src: GUESS (medium) [retyped newRef -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
+    CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium) [retyped newRef -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
     volatile Struct_14088bb60_oldRef* oldRef = (Struct_14088bb60_oldRef*)slot->unk00;  // src: GUESS (medium)
     if ((long long)slot->unk00 != (__int64)newRef) {
         if (newRef)
@@ -4202,7 +4202,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFallbackToRanged(v
     slot->unk00 = 0;
     slot->unk08 = 0;
     Struct_14088b990_refSlot* refSlot = (Struct_14088b990_refSlot*)((char*)*obj + ((Struct_14055fb00_slot*)obj)->unk120);  // src: GUESS (medium) refcounted ptr slot
-    CombatProjectileAimController* newObj = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldObj = (NiRefObject*)refSlot->unk00;  // src: GUESS (medium)
     if (refSlot->unk00 != (void*)newObj) {
         if (newObj)
@@ -4245,7 +4245,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSurround(CombatBeh
     ByteBuffer_ReserveAdvance((void**)owner, &space, 8);
     *(void**)(owner->stack.buffer + (unsigned)space.unk08) = nullptr;
     StackSlotReference* slot = (StackSlotReference*)(owner->stack.buffer + owner->stackPos);
-    *slot = (NiRefObject*)sub_140855090(stream);
+    *slot = (NiRefObject*)ReadTaggedObject_55090(stream);
 }
 
 // sub_14088bff0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorAdvance>::SaveGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 51 of 51 other sourced functions in this slot have the name)
@@ -4547,7 +4547,7 @@ __int64 CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFindAllyAttackL
     dataSlots->unk08 = 0;
     volatile long** refSlot = (volatile long**)(*(char**)owner + owner->stackPos);  // src: GUESS (medium) (refcounted pointer slot at +0x120)
     // ReadTaggedObject (sub_140855090) yields the replacement object from the stream.
-    CombatProjectileAimController* newObj = sub_140855090(stream);  // src: GUESS (medium) (object acquired from stream) [retyped newObj -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium) (object acquired from stream) [retyped newObj -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
     volatile long* oldObj = *refSlot;  // src: GUESS (high) (previous value, released below)
     if (*refSlot != (volatile long*)newObj) {
         // Take a reference on the new object before swapping it in.
@@ -4574,7 +4574,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFindAttackLoc
     ByteBuffer_ReserveAdvance(self, (Struct_14055f110*)&slotInfo, 8);
     *(void**)((char*)*self + slotInfo.off) = 0;
     volatile long** slot = (volatile long**)((char*)*self + ((Struct_14055fb00_slot*)self)->unk120);  // src: GUESS (medium)
-    long long incoming = (long long)sub_140855090(stream);  // src: GUESS (medium)
+    long long incoming = (long long)ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile long* oldObj = *slot;  // src: GUESS (medium)
     if ((long long)oldObj != incoming) {
         if (incoming)
@@ -4600,7 +4600,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFindLateralAt
     ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)&out, 8);
     // Clear the slot whose offset was just computed.
     *(long long*)(self->stack.buffer + out.off) = 0;
-    CombatProjectileAimController* newObj = sub_140855090(source);  // src: GUESS (medium)
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(source);  // src: GUESS (medium)
     Struct_140881f30_tlsSlot* slotPtr = (Struct_140881f30_tlsSlot*)(self->stack.buffer + self->stackPos);  // src: GUESS (medium)
     Struct_140892dd0_oldObj* oldObj = (Struct_140892dd0_oldObj*)slotPtr->unk00;  // src: GUESS (medium)
     long long result = (long long)newObj;  // src: GUESS (medium)
@@ -4956,7 +4956,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFlankDistant(Comb
     slot->unk00 = 0;
     slot->unk08 = 0;
     volatile long** ptrPair = (volatile long**)(self->stack.buffer + self->stackPos);  // src: GUESS (low)
-    CombatProjectileAimController* newObj = sub_140855090(source);  // src: GUESS (low)
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(source);  // src: GUESS (low)
     NiRefObject* oldObj = (NiRefObject*)*ptrPair;  // src: GUESS (low)
     // Swap the first refcounted slot: addref the new object, release the old one.
     if ((volatile long*)oldObj != (volatile long*)newObj) {
@@ -4966,7 +4966,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFlankDistant(Comb
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
             oldObj->DeleteThis();
     }
-    CombatProjectileAimController* replacement = sub_140855090(source);  // src: GUESS (low)
+    CombatProjectileAimController* replacement = ReadTaggedObject_55090(source);  // src: GUESS (low)
     volatile long* oldObj2 = ptrPair[1];  // src: GUESS (low)
     // Same swap for the second slot; the final release path returns its destructor result.
     if (oldObj2 != (volatile long*)replacement) {
@@ -4996,7 +4996,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorStalk(CombatB
     slot->unk08 = 0;
     Struct_14089e0f0_ptrPair* ptrPair = (Struct_14089e0f0_ptrPair*)(self->stack.buffer + self->stackPos);  // src: GUESS (medium)
     AITimer_LoadGame(&ptrPair->unk08, stream);
-    CombatProjectileAimController* newPtr = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newPtr = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile long* oldPtr = (volatile long*)ptrPair->unk00;  // src: GUESS (medium)
     if (ptrPair->unk00 != (void*)newPtr) {
         if (newPtr)
@@ -5005,7 +5005,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorStalk(CombatB
         if (oldPtr && _InterlockedExchangeAdd(oldPtr + 2, -1) == 1)
             ((NiRefObject*)oldPtr)->DeleteThis();
     }
-    CombatProjectileAimController* acquired = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* acquired = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile long* oldAcquired = (volatile long*)ptrPair->unk10;  // src: GUESS (medium)
     if (oldAcquired != (volatile long*)acquired) {
         if (acquired)
@@ -5373,7 +5373,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFlee(CombatBehavio
     slot->unk00 = 0;
     slot->unk08 = 0x7F7FFFFF;
     volatile long** slotRef = (volatile long**)(self->stack.buffer + self->stackPos);  // src: GUESS (medium) refcounted ptr at +0x120
-    CombatProjectileAimController* newObj = sub_140855090(source);  // src: GUESS (medium) object from source
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(source);  // src: GUESS (medium) object from source
     NiRefObject* oldObj = (NiRefObject*)*slotRef;  // src: GUESS (medium) previous ref held in slot
     // swap in the new ref only if it changed; release the old one when its last ref drops
     if (*slotRef != (volatile long*)newObj) {
@@ -5396,7 +5396,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFleeThroughDoor(C
     ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)&t.b, 8);
     *(void**)(self->stack.buffer + (size_t)t.v) = 0;
     volatile long** slot = (volatile long**)(self->stack.buffer + self->stackPos);  // src: GUESS (medium)
-    CombatProjectileAimController* newPtr = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newPtr = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile long* oldPtr = *slot;  // src: GUESS (medium)
     if (*slot != (volatile long*)newPtr) {
         // take a reference on the new object before publishing it
@@ -5423,7 +5423,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFleeToAlly(Co
     ByteBuffer_ReserveAdvance((void**)slotOwner, (Struct_14055f110*)buf, 8);
     *(void**)(*(char**)slotOwner + ((Struct_140879be0_rec*)buf)->unk08) = 0;
     volatile long** slotPtr /* src: GUESS (medium) */ = (volatile long**)(*(char**)slotOwner + slotOwner->stackPos);
-    long long newRef /* src: GUESS (medium) */ = (long long)sub_140855090(stream);
+    long long newRef /* src: GUESS (medium) */ = (long long)ReadTaggedObject_55090(stream);
     volatile long* oldRef /* src: GUESS (medium) */ = *slotPtr;
     if (oldRef != (volatile long*)newRef) {
         if (newRef)
@@ -5455,7 +5455,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFleeToCover(v
     *(void**)((char*)self->unk00 + ((Struct_140879be0_rec*)record)->unk08 + 8) = 0;
     *(void**)((char*)self->unk00 + ((Struct_140879be0_rec*)record)->unk08 + 0x10) = 0;
     slots = (Struct_1408b22d0_entry*)((char*)self->unk00 + self->unk120);
-    newFirst = sub_140855090(stream);
+    newFirst = ReadTaggedObject_55090(stream);
     oldFirst = (NiRefObject*)slots->unk00;
     if ((void*)oldFirst != newFirst) {
         if (newFirst)
@@ -5464,7 +5464,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFleeToCover(v
         if (oldFirst && _InterlockedExchangeAdd((volatile long*)&oldFirst->_refCount, -1) == 1)
             oldFirst->DeleteThis();
     }
-    newSecond = sub_140855090(stream);
+    newSecond = ReadTaggedObject_55090(stream);
     oldSecond = (NiRefObject*)slots->unk08;
     if (oldSecond != newSecond) {
         if (newSecond)
@@ -5473,7 +5473,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFleeToCover(v
         if (oldSecond && _InterlockedExchangeAdd((volatile long*)&oldSecond->_refCount, -1) == 1)
             oldSecond->DeleteThis();
     }
-    newThird = sub_140855090(stream);
+    newThird = ReadTaggedObject_55090(stream);
     oldThird = slots->unk10;
     if (oldThird != newThird) {
         if (newThird)
@@ -6128,7 +6128,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorDiveBomb(void** bu
     ByteBuffer_ReserveAdvance(buffer, &space, 8);
     *(void**)((char*)*buffer + space.unk08) = 0;
     CountedSlot& slot /* src: GUESS (medium) */ = *(CountedSlot*)((char*)*buffer + ((Struct_14055fb00_slot*)buffer)->unk120);
-    slot = (CountedObjectRef*)sub_140855090(stream);
+    slot = (CountedObjectRef*)ReadTaggedObject_55090(stream);
 }
 
 // sub_1408b1b20  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlyingAttack>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFlyingAttack@@@@UBEXPAVCombatBehaviorThread@@PAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x7 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFlyingAttack@@ +1 more)
@@ -6152,7 +6152,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFlyingAttack(Comba
     Struct_1408b1b20_slots* slots = (Struct_1408b1b20_slots*)(self->stack.buffer + self->stackPos);  // src: GUESS (medium)
 
     // slot 0: swap in new object, release old one
-    CombatProjectileAimController* newObj0 = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newObj0 = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldObj0 = (NiRefObject*)slots->unk00;  // src: GUESS (medium)
     if (slots->unk00 != (void*)newObj0) {
         if (newObj0)
@@ -6163,7 +6163,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFlyingAttack(Comba
     }
 
     // slot 1: swap in new object, release old one
-    CombatProjectileAimController* newObj1 = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newObj1 = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldObj1 = (NiRefObject*)slots->unk08;  // src: GUESS (medium)
     if ((volatile long*)oldObj1 != (volatile long*)newObj1) {
         if (newObj1)
@@ -6174,7 +6174,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFlyingAttack(Comba
     }
 
     // slot 2: swap in new object, release old one
-    CombatProjectileAimController* newObj2 = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newObj2 = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldObj2 = (NiRefObject*)slots->unk10;  // src: GUESS (medium)
     if ((volatile long*)oldObj2 != (volatile long*)newObj2) {
         if (newObj2)
@@ -6201,7 +6201,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorGroundAttack(Comba
     slots->unk10 = 0;
     Struct_1408b1c70_entry* entry = (Struct_1408b1c70_entry*)(*(char**)record + record->stackPos);  // src: GUESS (medium) pointer pair entry
     // First slot: take a ref on the new object, drop the ref on the old one (release when count hits 0).
-    CombatProjectileAimController* newPtrA = sub_140855090(source);  // src: GUESS (medium) resolved object for first slot
+    CombatProjectileAimController* newPtrA = ReadTaggedObject_55090(source);  // src: GUESS (medium) resolved object for first slot
     NiRefObject* oldPtrA = (NiRefObject*)entry->unk00;  // src: GUESS (medium) previous first pointer
     if (entry->unk00 != (void*)newPtrA) {
         if (newPtrA)
@@ -6211,7 +6211,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorGroundAttack(Comba
             oldPtrA->DeleteThis();
     }
     // Second slot: same ref-swap pattern as the first.
-    CombatProjectileAimController* newPtrB = sub_140855090(source);  // src: GUESS (medium) resolved object for second slot
+    CombatProjectileAimController* newPtrB = ReadTaggedObject_55090(source);  // src: GUESS (medium) resolved object for second slot
     NiRefObject* oldPtrB = (NiRefObject*)entry->unk08;  // src: GUESS (medium) previous second pointer
     if (oldPtrB != (void*)newPtrB) {
         if (newPtrB)
@@ -6237,7 +6237,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorHover(CombatBehavi
     slot->unk08 = 0;
     slot->unk10 = 0;
     Struct_1408b1c70_entry* pair = (Struct_1408b1c70_entry*)(self->stack.buffer + self->stackPos);  // src: GUESS (medium) two-pointer pair at +0x120 offset
-    CombatProjectileAimController* newPtrA = sub_140855090(stream);  // src: GUESS (medium) new refcounted object from stream
+    CombatProjectileAimController* newPtrA = ReadTaggedObject_55090(stream);  // src: GUESS (medium) new refcounted object from stream
     NiRefObject* oldPtrA = (NiRefObject*)pair->unk00;  // src: GUESS (medium) previous object in first pair slot
     if (pair->unk00 != (void*)newPtrA) {
         if (newPtrA)
@@ -6246,7 +6246,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorHover(CombatBehavi
         if (oldPtrA && _InterlockedExchangeAdd((volatile long*)&oldPtrA->_refCount, -1) == 1)
             oldPtrA->DeleteThis();
     }
-    CombatProjectileAimController* newPtrB = sub_140855090(stream);  // src: GUESS (medium) new refcounted object from stream
+    CombatProjectileAimController* newPtrB = ReadTaggedObject_55090(stream);  // src: GUESS (medium) new refcounted object from stream
     NiRefObject* oldPtrB = (NiRefObject*)pair->unk08;  // src: GUESS (medium) previous object in second pair slot
     if ((void*)oldPtrB != (void*)newPtrB) {
         if (newPtrB)
@@ -6298,7 +6298,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorOrbit(CombatBehavi
     slot->unk00 = 0;
     slot->unk08 = 0;
     Struct_14088b990_refSlot* slotPtr = (Struct_14088b990_refSlot*)(*(char**)owner + owner->stackPos);  // src: GUESS (medium) pointer slot at +0x120
-    CombatProjectileAimController* newObj = sub_140855090(stream);  // src: GUESS (medium) object returned for the stream
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium) object returned for the stream
     NiRefObject* oldObj = (NiRefObject*)slotPtr->unk00;  // src: GUESS (medium) previously held object
     if (slotPtr->unk00 != (void*)newObj) {
         // Take a reference on the new object before releasing the old one.
@@ -6319,7 +6319,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorOrbitDistant(void*
     ByteBuffer_ReserveAdvance(buffer, &space, 8);
     *(void**)((char*)*buffer + space.unk08) = 0;
     CountedSlot& slot = *(CountedSlot*)((char*)*buffer + ((Struct_14055fb00_slot*)buffer)->unk120);
-    slot = (CountedObjectRef*)sub_140855090(stream);
+    slot = (CountedObjectRef*)ReadTaggedObject_55090(stream);
 }
 
 // sub_1408b2020  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorPerchAttack>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorPerchAttack@@@@UBEXPAVCombatBehaviorThread@@PAVBGSLoadFormBuffer@@@Z, matched by vtable slot 0x7 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorPerchAttack@@ +1 more)
@@ -6335,7 +6335,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorPerchAttack(Combat
     record->unk08 = 0;
     record->unk18 = 0;
     Struct_1408b2020_slot* slot = (Struct_1408b2020_slot*)(*(char**)slots + slots->stackPos);  // src: GUESS (medium)
-    CombatProjectileAimController* newPtr = sub_140855090(source);  // src: GUESS (medium)
+    CombatProjectileAimController* newPtr = ReadTaggedObject_55090(source);  // src: GUESS (medium)
     NiRefObject* oldPtr = (NiRefObject*)slot->unk00;  // src: GUESS (medium)
     // refcounted swap: addref new, release old (last ref calls vfunc +8)
     if (oldPtr != (void*)newPtr) {
@@ -6345,7 +6345,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorPerchAttack(Combat
         if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)
             oldPtr->DeleteThis();
     }
-    CombatProjectileAimController* newPtr2 = sub_140855090(source);  // src: GUESS (medium)
+    CombatProjectileAimController* newPtr2 = ReadTaggedObject_55090(source);  // src: GUESS (medium)
     NiRefObject* oldPtr2 = (NiRefObject*)slot->unk08;  // src: GUESS (medium)
     // same refcounted swap for the second slot
     if (oldPtr2 != (void*)newPtr2) {
@@ -6670,7 +6670,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorPursueTarget(Comba
     ByteBuffer_ReserveAdvance((void**)apThread, &space, 8);
     *(void**)(apThread->stack.buffer + space.unk08) = 0;
     CountedSlot& slot = *(CountedSlot*)(apThread->stack.buffer + apThread->stackPos);  // src: GUESS (medium)
-    slot = (CountedObjectRef*)sub_140855090(stream);
+    slot = (CountedObjectRef*)ReadTaggedObject_55090(stream);
 }
 
 // sub_1408b3ef0  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorPursueTarget>::Update  // src: FO4_PDB (CombatBehaviorTreeNodeObjectBase<CombatBehaviorPursueTarget>::Update, vtable sim 0.93)
@@ -7100,7 +7100,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorCheckUnreacha
     slot->unk08 = 0;
     Struct_14088b990_refSlot* slotBase = (Struct_14088b990_refSlot*)((char*)*owner + ((Struct_14055fb00_slot*)owner)->unk120);  // src: GUESS (medium) refcounted slot
     AITimer_LoadGame(&slotBase->unk08, source);
-    long long refObj = (long long)sub_140855090(source);  // src: GUESS (medium) new object to store
+    long long refObj = (long long)ReadTaggedObject_55090(source);  // src: GUESS (medium) new object to store
     volatile long* oldObj = (volatile long*)slotBase->unk00;  // src: GUESS (medium) previous object
     if ((long long)slotBase->unk00 != refObj) {
         if (refObj)
@@ -7124,7 +7124,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorExitWater(CombatBe
     ByteBuffer_ReserveAdvance((void**)apThread, &space, 8);
     *(void**)(apThread->stack.buffer + space.unk08) = 0;
     CountedSlot& slot = *(CountedSlot*)(apThread->stack.buffer + apThread->stackPos);
-    slot = (CountedObjectRef*)sub_140855090(stream);
+    slot = (CountedObjectRef*)ReadTaggedObject_55090(stream);
 }
 
 // sub_1408c2630  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorReturnToCombatArea>::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x7 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 64 of 64 other sourced functions in this slot have the name)
@@ -7140,7 +7140,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorReturnToComba
 
     unsigned int slotIndex = owner->stackPos;  // src: GUESS (medium)
     volatile long** slotPair = (volatile long**)(*(char**)owner + slotIndex);  // src: GUESS (medium)
-    CombatProjectileAimController* newObj = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldObj = (NiRefObject*)*slotPair;  // src: GUESS (medium)
     if (*slotPair != (volatile long*)newObj) {
         // take a reference on the new object before swapping, release the old one after
@@ -7151,7 +7151,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorReturnToComba
             oldObj->DeleteThis();
     }
 
-    CombatProjectileAimController* newSecond = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newSecond = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile long* oldSecond = slotPair[1];  // src: GUESS (medium)
     if (oldSecond != (volatile long*)newSecond) {
         if (newSecond)
@@ -7312,7 +7312,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorMaintainOptimalRa
     // LoadOffsetPoint2D (sub_140736f20) fills the point at slot2+8
     AITimer_LoadGame(&((Struct_1408931e0_timer*)slot2)->unk08, stream);
     // ReadTaggedObject (sub_140855090) returns the new refcounted object
-    newObj = sub_140855090(stream);  // src: GUESS (low)
+    newObj = ReadTaggedObject_55090(stream);  // src: GUESS (low)
     oldObj = (volatile long*)slot2->unk00;
     if ((void*)oldObj != newObj) {
         if (newObj)
@@ -7337,7 +7337,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorStrafe(void** buff
     ByteBuffer_ReserveAdvance(buffer, &space, 8);
     *(void**)((char*)*buffer + space.unk08) = 0;
     CountedSlot& slot /* src: GUESS (medium) */ = *(CountedSlot*)((char*)*buffer + ((Struct_14055fb00_slot*)buffer)->unk120);
-    slot = (CountedObjectRef*)sub_140855090(stream);
+    slot = (CountedObjectRef*)ReadTaggedObject_55090(stream);
 }
 
 // sub_1408c6400  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorMaintainOptimalRange>::SaveGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of CombatBehaviorTreeNode; the LE vtable of the class has the same number of slots and this function there; 51 of 51 other sourced functions in this slot have the name)
@@ -7564,7 +7564,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSearch(CombatBeha
     resetSlots->unk00 = 0;
     resetSlots->unk08 = 0;
     Struct_14088b990_refSlot* refSlot = (Struct_14088b990_refSlot*)((char*)self->stack.buffer + self->stackPos);  // src: GUESS (medium) refcounted ptr slot
-    CombatProjectileAimController* newPtr = sub_140855090(stream);  // src: GUESS (medium) result of sub_140855090
+    CombatProjectileAimController* newPtr = ReadTaggedObject_55090(stream);  // src: GUESS (medium) result of sub_140855090
     NiRefObject* oldPtr = (NiRefObject*)refSlot->unk00;  // src: GUESS (medium) previous ptr, released after swap
     if (refSlot->unk00 != (void*)newPtr) {
         if (newPtr)
@@ -7598,7 +7598,7 @@ __int64 CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSearchCenter(vo
     refTarget->unk08 = 0;
     *slotPtr = 0;
     Struct_140881f30_tlsSlot* slotHolder = (Struct_140881f30_tlsSlot*)((char*)*slotRef + ((Struct_14055fb00_slot*)slotRef)->unk120);  // src: GUESS (medium) refcounted pointer slot at +0x120
-    CombatProjectileAimController* newObj = sub_140855090(stream);  // src: GUESS (medium) new object for the slot
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium) new object for the slot
     Struct_1408d0300_oldObj* oldObj = (Struct_1408d0300_oldObj*)slotHolder->unk00;  // src: GUESS (medium) previously held object
     if ((char*)oldObj != (char*)newObj) {
         if (newObj)
@@ -7629,7 +7629,7 @@ unsigned CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSearchInvestig
     entry->unk08 = 0;
     entry->unk10 = 0;
     Struct_1408d03d0_slot* slot = (Struct_1408d03d0_slot*)(*(char**)binding + binding->stackPos);  // src: GUESS (medium)
-    CombatProjectileAimController* newRef = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldRef = (NiRefObject*)slot->unk00;  // src: GUESS (high)
     // swap the ref-counted pointer in the slot, releasing the old one
     if (slot->unk00 != (void*)newRef) {
@@ -7665,7 +7665,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSearchLocation(Com
     ByteBuffer_ReserveAdvance((void**)self, (Struct_14055f110*)loc.v10, 0x58);
     sub_1408ce3b0(self->stack.buffer + loc.v11, 0);
     Struct_1408d04d0_slot* slot = (Struct_1408d04d0_slot*)(self->stack.buffer + self->stackPos);  // src: GUESS (medium) shared-ref slot at self+0x120
-    CombatProjectileAimController* newRef = sub_140855090(stream);  // src: GUESS (medium) ref object from stream
+    CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium) ref object from stream
     NiRefObject* oldRef = (NiRefObject*)slot->unk00;  // src: GUESS (medium) previously held ref
     // Swap in the new ref: AddRef the new one, release the old one at refcount 1.
     if (slot->unk00 != (char*)newRef) {
@@ -7702,7 +7702,7 @@ __int64 CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorSearchWander(vo
     dataRec->unk08 = 0;
     *(void**)slotRef = 0;
     volatile long** refSlot = (volatile long**)((char*)self->unk00 + self->unk120);  // src: GUESS (medium)
-    CombatProjectileAimController* newObj = sub_140855090(stream);  // src: GUESS (medium) [retyped newObj -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium) [retyped newObj -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
     volatile Struct_1408d05a0_oldObj* oldObj = (Struct_1408d05a0_oldObj*)*refSlot;  // src: GUESS (medium)
     if (&oldObj->unk00 != (volatile long*)newObj) {
         if (newObj)
@@ -8024,7 +8024,7 @@ void* CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorAttackFromCover(C
     Struct_1408d76f0_slot* slot = (Struct_1408d76f0_slot*)(self->stack.buffer + self->stackPos);  // src: GUESS (low)
     AITimer_LoadGame((float*)slot, stream);
     AITimer_LoadGame((float*)&slot->unk08, stream);
-    CombatProjectileAimController* refHandle = sub_140855090(stream);  // src: GUESS (low)
+    CombatProjectileAimController* refHandle = ReadTaggedObject_55090(stream);  // src: GUESS (low)
     volatile Struct_14088b990_oldRef* oldRef = (Struct_14088b990_oldRef*)slot->unk10;  // src: GUESS (low)
     if (&oldRef->unk00 != (volatile long*)refHandle) {
         if (refHandle)
@@ -8054,7 +8054,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFindCover(CombatBe
     record->unk18 = 0;
     Struct_1408d77a0_slotBase* slotBase = (Struct_1408d77a0_slotBase*)(self->stack.buffer + self->stackPos);  // src: GUESS (medium) block holding three refcounted slots
     // Each slot: swap in a new refcounted object, release the old one.
-    CombatProjectileAimController* newRefA = sub_140855090(stream);  // src: GUESS (medium) new object from stream
+    CombatProjectileAimController* newRefA = ReadTaggedObject_55090(stream);  // src: GUESS (medium) new object from stream
     NiRefObject* oldRefA = (NiRefObject*)slotBase->unk00;  // src: GUESS (medium) previous object in slot 0
     if ((char*)slotBase->unk00 != (char*)newRefA) {
         if (newRefA)
@@ -8063,7 +8063,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFindCover(CombatBe
         if (oldRefA && _InterlockedExchangeAdd((volatile long*)&oldRefA->_refCount, -1) == 1)
             oldRefA->DeleteThis();
     }
-    CombatProjectileAimController* newRefB = sub_140855090(stream);  // src: GUESS (medium) new object from stream
+    CombatProjectileAimController* newRefB = ReadTaggedObject_55090(stream);  // src: GUESS (medium) new object from stream
     NiRefObject* oldRefB = (NiRefObject*)slotBase->unk08;  // src: GUESS (medium) previous object in slot 1
     if ((char*)oldRefB != (char*)newRefB) {
         if (newRefB)
@@ -8072,7 +8072,7 @@ void CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorFindCover(CombatBe
         if (oldRefB && _InterlockedExchangeAdd((volatile long*)&oldRefB->_refCount, -1) == 1)
             oldRefB->DeleteThis();
     }
-    CombatProjectileAimController* newRefC = sub_140855090(stream);  // src: GUESS (medium) new object from stream
+    CombatProjectileAimController* newRefC = ReadTaggedObject_55090(stream);  // src: GUESS (medium) new object from stream
     NiRefObject* oldRefC = (NiRefObject*)slotBase->unk10;  // src: GUESS (medium) previous object in slot 2
     if ((char*)oldRefC != (char*)newRefC) {
         if (newRefC)
@@ -8098,7 +8098,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorWaitBehindCov
     slot->unk10 = 0;
     Struct_1408b1c70_entry* entry = (Struct_1408b1c70_entry*)((char*)self->unk00 + self->unk120);  // src: GUESS (medium)
     AITimer_LoadGame(&entry->unk10, stream);
-    CombatProjectileAimController* newObj = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     NiRefObject* oldObj = (NiRefObject*)entry->unk08;  // src: GUESS (medium)
     if ((volatile long*)oldObj != (volatile long*)newObj) {
         if (newObj)
@@ -8107,7 +8107,7 @@ long long CombatBehaviorTreeNodeObjectBase::LoadGame_CombatBehaviorWaitBehindCov
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
             oldObj->DeleteThis();
     }
-    CombatProjectileAimController* result = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* result = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile long* oldRef = (volatile long*)entry->unk00;  // src: GUESS (medium)
     if (entry->unk00 != (void*)result) {
         if (result)

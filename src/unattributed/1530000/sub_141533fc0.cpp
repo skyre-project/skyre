@@ -13,7 +13,7 @@ struct Struct_141533fc0_node {
 };
 static_assert(sizeof(Struct_141533fc0_node) == 0x38, "Struct_141533fc0_node layout");
 }
-extern "C" long long sub_141534900(BSFadeNode* self, void* data);
+extern "C" long long ApplyEffectShaderDataToNodeTree_34900(BSFadeNode* self, void* data);  // 141534900
 
 namespace {
 struct Pack33fc0 {
@@ -36,5 +36,5 @@ extern "C" long long sub_141533fc0(BSFadeNode* self /* src: GUESS (medium) */, B
     pack.p = (long long)value;
     pack.q = vcallResult;
     pack.c = flag;
-    return sub_141534900(self, &pack);
+    return ApplyEffectShaderDataToNodeTree_34900(self, &pack);
 }

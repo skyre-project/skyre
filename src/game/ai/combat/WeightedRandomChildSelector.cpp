@@ -6,7 +6,7 @@
 struct Opaque_14086ffb0_otherResult;
 extern "C" void* CombatBehaviorTreeValueNode_float_GetClassType();  // 140871420
 extern "C" bool sub_14086fa60(void* self /* src: GUESS (low) */, void* other /* src: GUESS (low) */);
-extern "C" void sub_140637e70();
+extern "C" void BGSLoadGameBuffer_LoadDataEndian();  // 140637e70
 
 // sub_14086ffb0  name: WeightedRandomChildSelector::Validate  // src: FO4_PDB (?Validate@WeightedRandomChildSelector@@SA_NPEBVCombatBehaviorTreeNode@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 7.1)
 // sub_14086ffb0: forwards arg1 and the result of sub_140871420() to sub_14086fa60 (tail call)
@@ -21,6 +21,6 @@ bool WeightedRandomChildSelector::Validate(CombatBehaviorTreeNode* self /* src: 
 void WeightedRandomChildSelector::LoadGame(char* b) {
     SKD_FN(14086ff90);
     char* a = (char*)this;
-    ((void (*)(char*, char*, unsigned long long, unsigned long long))sub_140637e70)(b, a, (unsigned long long)(0x4u), (unsigned long long)(0x4u));
+    ((void (*)(char*, char*, unsigned long long, unsigned long long))BGSLoadGameBuffer_LoadDataEndian)(b, a, (unsigned long long)(0x4u), (unsigned long long)(0x4u));
     return;
 }

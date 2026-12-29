@@ -146,10 +146,10 @@ extern "C" unsigned char* sub_140b4b240(hkpEntity* self, uint8_t* out);
 extern "C" char DAT_141823fe8[];
 extern "C" char DAT_141866678[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void bhkWorld_LockForWrite(void* p);
-extern "C" void bhkWorld_UnlockForWrite(void* p) throw(...);
-extern "C" void hkpWorld_addIslandActivationListener(ahkpWorld* b, void* a);
-extern "C" void sub_140b58e40(ahkpWorld* b, long long a) throw(...);
+extern "C" void bhkWorld_LockForWrite(void* p);  // 14104fce0
+extern "C" void bhkWorld_UnlockForWrite(void* p) throw(...);  // 14104fd00
+extern "C" void hkpWorld_addIslandActivationListener(ahkpWorld* b, void* a);  // 140b58fc0
+extern "C" void hkArray_pushBack_58e40(ahkpWorld* b, long long a) throw(...);  // 140b58e40
 namespace {
 struct Guard {
     char* obj;
@@ -162,8 +162,8 @@ struct Guard {
     }
 };
 }
-extern "C" void hkpWorld_removeContactListener(void*, FOIslandActivationListener*);
-extern "C" void hkpWorld_RemoveListener(void*, void*) throw(...);
+extern "C" void hkpWorld_removeContactListener(void*, FOIslandActivationListener*);  // 140b59020
+extern "C" void hkpWorld_RemoveListener(void*, void*) throw(...);  // 140b58ea0
 // 140b58ea0
 namespace {
 struct Scope {
@@ -443,7 +443,7 @@ void FOIslandActivationListener::AddToWorld(ahkpWorld* owner /* src: GUESS (medi
     if (owner != 0) {
         Guard g((char*)owner);  // src: GUESS (medium) -- RAII scope for the +0x430 notify
         hkpWorld_addIslandActivationListener(owner, this);
-        sub_140b58e40(owner, (long long)(this ? (char*)&static_cast<hkpEntityListener&>(*this) : 0));
+        hkArray_pushBack_58e40(owner, (long long)(this ? (char*)&static_cast<hkpEntityListener&>(*this) : 0));
     }
 }
 

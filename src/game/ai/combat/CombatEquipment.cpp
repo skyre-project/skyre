@@ -29,9 +29,9 @@ struct Struct_140823250_self {
 };
 static_assert(sizeof(Struct_140823250_self) == 0x30, "Struct_140823250_self layout");
 }
-extern "C" char* BSTArrayHeapAllocator_ctor(void* self);
-extern "C" char* BSTArrayBase_ctor(void* arr);
-extern "C" char BSTArrayBase_InitialReserve(void* arr, void* functor, unsigned int n, unsigned int sz);
+extern "C" char* BSTArrayHeapAllocator_ctor(void* self);  // 140ce0cb0
+extern "C" char* BSTArrayBase_ctor(void* arr);  // 140ce0970
+extern "C" char BSTArrayBase_InitialReserve(void* arr, void* functor, unsigned int n, unsigned int sz);  // 140ce09f0
 extern "C" char vtbl_1417e16e8[];
 extern "C" float DAT_1420a15e8;
 namespace {
@@ -53,8 +53,8 @@ struct BGSSaveGameBuffer;
 namespace {
 }
 struct VObj;
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);
-extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
+extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 namespace {
 }
 namespace {
@@ -64,9 +64,9 @@ struct Struct_140823820_slot {
 };
 static_assert(sizeof(Struct_140823820_slot) == 0x8, "Struct_140823820_slot layout");
 }
-extern "C" bool BSTArray_SetSize_2c870(void* a, unsigned int n);
-extern "C" void NiTObjectArray_RemoveRange_2c510(void* a, unsigned int i, unsigned int f);
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" bool BSTArray_SetSize_2c870(void* a, unsigned int n);  // 14082c870
+extern "C" void NiTObjectArray_RemoveRange_2c510(void* a, unsigned int i, unsigned int f);  // 14082c510
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 namespace {
 // Struct_140823470_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140823470_self {
@@ -195,7 +195,7 @@ void CombatEquipment::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
     unsigned i = 0;  // src: GUESS (medium) loop index over entries
     while (i < count) {
         Struct_140823820_slot* slot = (Struct_140823820_slot*)(((void**)self->itemArray.data) + i);  // src: GUESS (medium) entry slot in the array
-        CombatProjectileAimController* newRef = sub_140855090(apLoadGameBuffer);  // src: GUESS (medium) freshly read object pointer
+        CombatProjectileAimController* newRef = ReadTaggedObject_55090(apLoadGameBuffer);  // src: GUESS (medium) freshly read object pointer
         NiRefObject* oldRef = (NiRefObject*)slot->unk00;  // src: GUESS (medium) previously held object
         if (slot->unk00 != (void*)newRef) {
             // refcount lives at +8; take a reference on the new object before swapping

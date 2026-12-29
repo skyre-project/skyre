@@ -88,7 +88,7 @@ static_assert(sizeof(Struct_1406e0420_self) == 0x30, "Struct_1406e0420_self layo
 extern "C" int DAT_14219e55c;
 extern "C" void* DAT_1421a05d0;
 extern "C" float Calendar_GetHour(void*);  // 140645fe0
-extern "C" CustomActorPackageData* sub_1406e1000(TESPackage*);
+extern "C" CustomActorPackageData* ActorPackageData_CreateActorPackageData(TESPackage*);  // 1406e1000
 extern "C" unsigned int* CreateRefHandle(void*, TESObjectREFR*);  // 14017e640
 // 14017e640
 namespace {
@@ -276,7 +276,7 @@ void ActorPackage::InitFromPackage(TESPackage* instance /* src: GUESS (medium) *
             _InterlockedIncrement((volatile long*)&instance->refCount);
             self->package = instance;
         }
-        ((void (*)(ActorPackage*, void*))ActorPackage_SetPackageData)((ActorPackage*)self, sub_1406e1000(instance));
+        ((void (*)(ActorPackage*, void*))ActorPackage_SetPackageData)((ActorPackage*)self, ActorPackageData_CreateActorPackageData(instance));
         self->unk1C = 0;
         int handle;  // src: GUESS (medium)
         if (ref && (ref->_refCount & 0x3ff) == 0)

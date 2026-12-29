@@ -369,7 +369,7 @@ float IMovementState::DenormalizeTurnWhileMovingSpeed(float a) {
 // sub_141226ed0: movement-speed limits: a1 (vtable query object) fills a 0x2c-byte limits record, a2 (vtable scaler)
 // supplies two factors; writes *a5, *a6, *a7 and returns a7. The final scale is a2's vslot 0x20 result times
 // max(|a1 vslot 0x30|, limit) -- NOT a1's value (the call result stays live in xmm0).
-float* IMovementState::sub_141226ed0(MovementParameters* scaler /* src: GUESS (medium) */, char* owner /* src: GUESS (medium) */, Struct_141226ed0* actor /* src: GUESS (medium) */, float* outA /* src: GUESS (low) */, float* outB /* src: GUESS (low) */, float* outC /* src: GUESS (low) */) {
+float* IMovementState::ComputeAccelerationDeceleration(MovementParameters* scaler /* src: GUESS (medium) */, char* owner /* src: GUESS (medium) */, Struct_141226ed0* actor /* src: GUESS (medium) */, float* outA /* src: GUESS (low) */, float* outB /* src: GUESS (low) */, float* outC /* src: GUESS (low) */) {
     SKD_FN(141226ed0);
     float limits[12];  // src: GUESS (medium) limits record, zeroed before the query fills it
     for (int i = 0; i < 5; ++i)  // src: GUESS (high) loop index over the zeroed qwords

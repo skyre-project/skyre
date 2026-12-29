@@ -34,7 +34,7 @@ extern "C" char* hkpWorld_AddPhantom(char* self, char* ent);  // 140b56040
 extern "C" __int64 hkpWorld_lock(__int64 a1);  // 140b58b50
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 extern "C" void* hkpSimpleShapePhantom_ctor_62260(void** self, void* a, void* b, int c);  // 140b62260
-extern "C" char* sub_140b66080(char* a1, void* a2, char* a3, int a4);
+extern "C" char* hkpCachingShapePhantom_ctor(char* a1, void* a2, char* a3, int a4);  // 140b66080
 extern "C" void* hkpCharacterProxy_ctor(void* a1, void* a2);  // 140b9cae0
 
 extern "C" char vtbl_1419e4a80[];
@@ -158,7 +158,7 @@ extern "C" void sub_140b14b50(hkbProxyModifier* a1, void** a2) {
             phantom = (char*)hkpSimpleShapePhantom_ctor_62260((void**)phantomMem, shape, hkTransformIdentity, a1->collisionFilterInfo);
         } else {
             void* phantomMem = hkThreadAlloc(0x1C0);
-            phantom = sub_140b66080((char*)phantomMem, shape, hkTransformIdentity, a1->collisionFilterInfo);
+            phantom = hkpCachingShapePhantom_ctor((char*)phantomMem, shape, hkTransformIdentity, a1->collisionFilterInfo);
         }
 
         bool createdShape = (a1->phantomShape == nullptr);

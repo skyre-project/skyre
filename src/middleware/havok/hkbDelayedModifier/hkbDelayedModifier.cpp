@@ -44,7 +44,7 @@ struct TimerObj {
 // sub_140b07620  name: hkbDelayedModifier::getChildren  // src: LE_MAP (?getChildren@hkbDelayedModifier@@UAEXHAAUChildrenInfo@hkbNode@@@Z, matched by vtable slot 0x9 of hkbDelayedModifier)
 // sub_140b07620: conditional array-grow + store of a1->0x50 through **a3
 // locals: src: GUESS (confidence: medium) (named from their use)
-void hkbDelayedModifier::sub_140b07620(char a2, void** a3) {
+void hkbDelayedModifier::getChildren_07620(char a2, void** a3) {
     SKD_FN(140b07620);
     if ((a2 & 2) == 0 && ((a2 & 1) == 0 || (this->isActive && this->enable))) {
         Struct_140b07620_v5* object = (Struct_140b07620_v5*)*a3;
@@ -62,7 +62,7 @@ void hkbDelayedModifier::sub_140b07620(char a2, void** a3) {
 
 // sub_140b07720  name: hkbDelayedModifier::modifySyncInfo  // src: LE_MAP (?modifySyncInfo@hkbDelayedModifier@@UAEXABVhkbContext@@AAVhkbGeneratorSyncInfo@@@Z, matched by vtable slot 0x18 of hkbDelayedModifier)
 // locals: src: GUESS (confidence: medium) (named from their use)
-void hkbDelayedModifier::sub_140b07720(hkbContext* context /* src: FO4_PDB */, hkbGeneratorSyncInfo* generatorSyncInfo /* src: FO4_PDB */) {
+void hkbDelayedModifier::modifySyncInfo_07720(hkbContext* context /* src: FO4_PDB */, hkbGeneratorSyncInfo* generatorSyncInfo /* src: FO4_PDB */) {
     SKD_FN(140b07720);
     if (this->isActive) {
         hkbModifier* nodeTemplate = this->modifier;

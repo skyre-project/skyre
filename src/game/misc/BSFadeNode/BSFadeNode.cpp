@@ -126,7 +126,7 @@ extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" char DAT_143327880[];
 extern "C" __declspec(dllimport) int _strnicmp(const char*, const char*, size_t);
 extern "C" char DAT_14331d760[];
-extern "C" void sub_140ef6820(BSFadeNode* self, const char* name);
+extern "C" void BSDismemberSkinInstance_EnableAllParts(BSFadeNode* self, const char* name);  // 140ef6820
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b2efb0[];
@@ -386,8 +386,8 @@ extern "C" float DAT_1433d3c68;
 extern "C" float DAT_1433d3c2c;
 extern "C" float DAT_1433d3c5c;
 extern "C" float DAT_1434869a8;
-extern "C" float crt_logf(float);
-extern "C" float crt_powf(float, float);
+extern "C" float crt_logf(float);  // 1415a993c
+extern "C" float crt_powf(float, float);  // 1415a98ca
 namespace {
 // Struct_1414e6c10_alphaProp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414e6c10_alphaProp {
@@ -404,8 +404,8 @@ struct MemoryManager;
 struct NiNode;
 struct NiObjectNET;
 extern "C" void* DAT_1433d3ca0;
-extern "C" NiObjectNET* NiObjectNET_ctor(NiObjectNET* self);
-extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);
+extern "C" NiObjectNET* NiObjectNET_ctor(NiObjectNET* self);  // 140eeb940
+extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);  // 140eb0f90
 namespace {
 inline void* MMAlloc(size_t n) {
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
@@ -465,7 +465,7 @@ struct FadeNode_1414e6c10 {
 }
 // Opaque_1414e6e20_ownerObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414e6e20_ownerObj;
-extern "C" void BSFixedString_Release(void* str);
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 // 1414e5eb0
 namespace {
 struct Node_1414e5990 {
@@ -512,7 +512,7 @@ void BSFadeNode::UpdateFadeRange(float timeScale /* src: GUESS (low) */, bool cl
 
 // sub_140ef6820  name: BSDismemberSkinInstance::EnableAllParts  // src: LE_MAP (?EnableAllParts@BSDismemberSkinInstance@@SAXPAVNiAVObject@@PAD@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.0, 6.9 above the next one)
 // sub_140ef6820 -- recursive scene-graph walk by name (case-insens. prefix compare); flags array on matching leaf
-void BSFadeNode::sub_140ef6820(const char* name /* src: GUESS (medium) */) {
+void BSFadeNode::EnableAllParts(const char* name /* src: GUESS (medium) */) {
     SKD_FN(140ef6820);
     if (!this) return;
     const Struct_140ef51b0* nm = (Struct_140ef51b0*)this->name.data;  // src: GUESS (medium) scene node name
@@ -527,7 +527,7 @@ void BSFadeNode::sub_140ef6820(const char* name /* src: GUESS (medium) */) {
         // kids+0x118: child pointer array, kids+0x122: child count (ushort)
         if (kids->unk122 != 0) {
             do {
-                ::sub_140ef6820((BSFadeNode*)(((void***)kids->unk118)[(unsigned long long)i]), name);
+                ::EnableAllParts((BSFadeNode*)(((void***)kids->unk118)[(unsigned long long)i]), name);
                 i++;
             } while (i < kids->unk122);
             return;

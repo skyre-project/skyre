@@ -45,7 +45,7 @@ extern "C" char DAT_1418e3130[];
 extern "C" unsigned int BGSBtoDB_Request(void* p, void* a2, int r8, short r9, short stk);  // 140504da0
 extern "C" void BGSDistantObjectBlock_Attach(void* p, __int64 a, __int64 b);  // 140505710
 extern "C" void BSResource_ReleaseEntry_09980(void* p);  // 140509980
-extern "C" void sub_140509820(void* base, void* val, unsigned int param3);
+extern "C" void BSResource_EntryQueue_Push(void* base, void* val, unsigned int param3);  // 140509820
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char* DAT_1431eeb80;
 extern "C" char DAT_1418e3018[];
@@ -109,7 +109,7 @@ void BGSQueuedObjectDowngrade::Cancel_14051b3b0() {
 namespace {
 // the queue's own order: the entry gets the count + 1 position
 void Struct_14051c1a0_queue::Enqueue(Struct_14051b2f0* entry) {
-    sub_140509820(this, entry, count + 1);
+    BSResource_EntryQueue_Push(this, entry, count + 1);
 }
 
 // the task handle at +0x18: letting go of the last holder queues the record for release

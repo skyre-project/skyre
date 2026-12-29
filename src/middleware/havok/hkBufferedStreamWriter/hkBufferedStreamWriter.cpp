@@ -14,7 +14,7 @@ extern "C" char DAT_1419bef58[];
 
 // sub_140aac8c0  name: hkBufferedStreamWriter::hkBufferedStreamWriter  // src: EXE (RTTI hkBufferedStreamWriter; stores its vtable into this last (constructor), in no vtable slot)
 // hkBufferedStreamWriter ctor: init fields, acquire TLS-backed buffer via sub_140aa3970(size 0x40).
-char* hkBufferedStreamWriter::sub_140aac8c0(char* a2, int a3) {
+char* hkBufferedStreamWriter::ctor(char* a2, int a3) {
     SKD_FN(140aac8c0);
     *(unsigned int*)&this->memSizeAndFlags = 0x1ffff;
     *(void**)this = DAT_1419beef0;
@@ -59,7 +59,7 @@ long long hkBufferedStreamWriter::calcContentStatistics_140aacc80(void* a2) {
 // sub_140aaccf0  name: hkBufferedStreamWriter::flushBuffer  // src: LE_MAP (?flushBuffer@hkBufferedStreamWriter@@IAEHXZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
 // Writes everything that is in the buffer to the stream behind it. Returns the number of bytes that the stream took; only if it took all
 // of them, the buffer is empty afterwards.
-int hkBufferedStreamWriter::sub_140aaccf0() {
+int hkBufferedStreamWriter::flushBuffer() {
     SKD_FN(140aaccf0);
     if (!this->stream)
         return 0;

@@ -108,7 +108,7 @@ extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420dbc30[];
 extern "C" char DAT_1420dfe48[];
 extern "C" char DAT_1420dff08[];
-extern "C" int sub_1403afeb0(char* self);
+extern "C" int TESActorBase_GetSex(char* self);  // 1403afeb0
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" char DAT_1420ded08[];
 extern "C" BGSSaveLoadGame* DAT_143223e18;

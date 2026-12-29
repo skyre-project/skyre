@@ -80,7 +80,7 @@ static_assert(sizeof(Struct_140d84030_entry) == 0x38, "Struct_140d84030_entry la
 extern "C" void GFxResource_Release_07fb0(void* self);  // 140d07fb0
 extern "C" unsigned long long GString_BernsteinHashFunctionCIS(const void* p, unsigned long long len, unsigned long long seed);  // 140cfe240
 extern "C" unsigned long long Hash_Insert(void* out, void* a2, void* entry20, unsigned long long hash);  // 140d7a290
-extern "C" long long sub_140d7be00(void* a1);
+extern "C" long long GHashSetBase_dtor_7be00(void* a1);  // 140d7be00
 extern "C" float crt_logf(float x);  // 1415a993c
 extern "C" GMemoryHeap* DAT_143275ae0;
 
@@ -167,5 +167,5 @@ extern "C" long long sub_140d84030(Struct_140d84030_table* table /* src: GUESS (
     }
     table->unk00 = newEntries;
     newEntries = nullptr;
-    return sub_140d7be00(&newEntries);  // src: GUESS (low)
+    return GHashSetBase_dtor_7be00(&newEntries);  // src: GUESS (low)
 }

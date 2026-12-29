@@ -221,20 +221,20 @@ struct ZStream {
     unsigned long long reserved;
 };
 }
-extern "C" unsigned TESFile_ReadFirstHeader(void* self);
-extern "C" unsigned TESFile_TESRewind(void* self, bool readFirst);
-extern "C" bool IsPreloadedMaster(const char* name);
-extern "C" int BSString_Format_c9390(void* fs, const char* fmt, ...);
-extern "C" bool BSResource_NormalizePath(const char* src, void* dst, char flag);
-extern "C" unsigned* BSSystemFile_ctor_bfd70(void* self, const void* path, void* a3, void* a4, bool a5, void* a6);
-extern "C" int BSSystemFile_DoGetInfo(void* self, void* out);
-extern "C" void BSSystemFile_dtor(void* self);
-extern "C" int BSResource_GetInfoAndLocation(const void* path, void* out, void* ppLocation, void* a4);
-extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long n);
-extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long n);
-extern "C" void MemoryManager_Free_0bac0(void* p);
-extern "C" void* BSFile_ctor_be730(void* self, const char* name, unsigned mode, unsigned bufSize, char flag);
-extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstsz, const void* src, unsigned long long n);
+extern "C" unsigned TESFile_ReadFirstHeader(void* self);  // 1401cecc0
+extern "C" unsigned TESFile_TESRewind(void* self, bool readFirst);  // 1401cd2b0
+extern "C" bool IsPreloadedMaster(const char* name);  // 1401d0ea0
+extern "C" int BSString_Format_c9390(void* fs, const char* fmt, ...);  // 1401c9390
+extern "C" bool BSResource_NormalizePath(const char* src, void* dst, char flag);  // 140ec1280
+extern "C" unsigned* BSSystemFile_ctor_bfd70(void* self, const void* path, void* a3, void* a4, bool a5, void* a6);  // 140ebfd70
+extern "C" int BSSystemFile_DoGetInfo(void* self, void* out);  // 140ec08f0
+extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
+extern "C" int BSResource_GetInfoAndLocation(const void* path, void* out, void* ppLocation, void* a4);  // 140ecef30
+extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long n);  // 14010b9f0
+extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long n);  // 14010ba30
+extern "C" void MemoryManager_Free_0bac0(void* p);  // 14010bac0
+extern "C" void* BSFile_ctor_be730(void* self, const char* name, unsigned mode, unsigned bufSize, char flag);  // 140ebe730
+extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstsz, const void* src, unsigned long long n);  // 14010c240
 namespace {
 
 struct MemoryTag {
@@ -408,7 +408,7 @@ __forceinline bool ReadWholeFile(TESFile* self) {
 }
 
 }
-extern "C" bool sub_1401ca490(TESFile* handle, const char* folder, const char* name, unsigned mode, bool isForWriting);
+extern "C" bool TESFile_OpenTES_ca490(TESFile* handle, const char* folder, const char* name, unsigned mode, bool isForWriting);  // 1401ca490
 namespace {
 // Struct_1401cbfe0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401cbfe0_owner {
@@ -417,7 +417,7 @@ struct Struct_1401cbfe0_owner {
 };
 static_assert(sizeof(Struct_1401cbfe0_owner) == 0x448, "Struct_1401cbfe0_owner layout");
 }
-extern "C" void TESFile_AddMaster(void* a1, const char* a2);
+extern "C" void TESFile_AddMaster(void* a1, const char* a2);  // 1401cbd60
 // 1401cbd60
 namespace {
 struct TagScope_1401cbfe0 {
@@ -465,8 +465,8 @@ struct Struct_1401ce440_id {
 static_assert(sizeof(Struct_1401ce440_id) == 0x4, "Struct_1401ce440_id layout");
 }
 struct TESFile;
-extern "C" void TESFile_dtor(TESFile* self) noexcept;
-extern "C" unsigned char BSSimpleList_ULARGE_INTEGER_IsEmpty(void* a);
+extern "C" void TESFile_dtor(TESFile* self) noexcept;  // 1401c9d00
+extern "C" unsigned char BSSimpleList_ULARGE_INTEGER_IsEmpty(void* a);  // 1401d0e70
 // 1415a743c
 namespace {
 
@@ -1041,7 +1041,7 @@ void TESFile::RemoveFromOwnedIDMap() {
 
 // sub_1401eba40  name: ReadTripleWordArray  // src: GUESS (confidence: medium) (reads count*12 bytes via TESFile::ReadData, then byteswaps each 3-word group when file+0x2e9 is set;)
 // sub_1401eba40 -- read count x 12 bytes of the current subrecord into dst via the TESFile reader
-bool TESFile::sub_1401eba40(unsigned* dst /* src: GUESS (medium) destination buffer */, unsigned count /* src: GUESS (medium) number of triples */) {
+bool TESFile::ReadTripleWordArray(unsigned* dst /* src: GUESS (medium) destination buffer */, unsigned count /* src: GUESS (medium) number of triples */) {
     SKD_FN(1401eba40);
     // TESFile::ReadData: reads count * 12 bytes into dst
     bool ok = this->ReadData(dst, 12 * count);  // src: GUESS (medium) ReadData result
@@ -1216,7 +1216,7 @@ bool TESFile::OpenTES_1401ca490(const char* folder /* src: GUESS (high) */, cons
         FreeData(self);
         self->isInMemory = false;
     }
-    return sub_1401ca490(this, folder, name, mode, false);
+    return TESFile_OpenTES_ca490(this, folder, name, mode, false);
 }
 
 // sub_1401cbfe0  name: TESFile::AddMasters  // src: FO4_PDB (order: between 1401cac40 and 1401ccd50; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 257, here 239)

@@ -104,14 +104,14 @@ struct hkbClipGenerator : public hkbGenerator {
     unsigned char _pad_107[0x9];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char* sub_140ae7820(hkbClipGenerator* animationControl); // sub_140ae7820
-    SKD_METHOD long long sub_140ae9b60(float beginLocalTime, float endLocalTime, int loops, long long eventQueue, long long context); // sub_140ae9b60
-    SKD_METHOD void sub_140ae9d30(float a2, float a3, void* a4__p, char** a5); // sub_140ae9d30
-    SKD_METHOD void sub_140ae9f10(float a2, float a3, bool a4, void* a5__p, char** a6); // sub_140ae9f10
-    SKD_METHOD void sub_140aea1b0(float self /* src: GUESS (low) */, float* timeOffset /* src: GUESS (medium) */, float* localTime /* src: GUESS (medium) */, uint32_t* time /* src: GUESS (medium) */, bool* numLoops /* src: GUESS (medium) */); // sub_140aea1b0
-    SKD_METHOD long long sub_140aea3c0(char* contextPointer, float time, float nextTime, unsigned int numLoops, char* motionOut); // sub_140aea3c0
-    SKD_METHOD float sub_140aea5c0();                   // sub_140aea5c0
-    SKD_METHOD bool sub_140aeb5c0();                    // sub_140aeb5c0
+    SKD_METHOD char* ctor(hkbClipGenerator* animationControl); // sub_140ae7820
+    SKD_METHOD long long processCyclicTriggers(float beginLocalTime, float endLocalTime, int loops, long long eventQueue, long long context); // sub_140ae9b60
+    SKD_METHOD void processAcyclicTriggers(float a2, float a3, void* a4__p, char** a5); // sub_140ae9d30
+    SKD_METHOD void processCyclicTriggersNoLoop(float a2, float a3, bool a4, void* a5__p, char** a6); // sub_140ae9f10
+    SKD_METHOD void computeBeginAndEndLocalTime(float self /* src: GUESS (low) */, float* timeOffset /* src: GUESS (medium) */, float* localTime /* src: GUESS (medium) */, uint32_t* time /* src: GUESS (medium) */, bool* numLoops /* src: GUESS (medium) */); // sub_140aea1b0
+    SKD_METHOD long long computeExtractedMotion(char* contextPointer, float time, float nextTime, unsigned int numLoops, char* motionOut); // sub_140aea3c0
+    SKD_METHOD float computeSpeed();                   // sub_140aea5c0
+    SKD_METHOD bool checkAtEnd();                    // sub_140aeb5c0
     SKD_METHOD float getDurationLocalTime();            // sub_140ae9710
 };
 

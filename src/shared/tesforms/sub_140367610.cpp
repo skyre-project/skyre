@@ -38,7 +38,7 @@ extern "C" float TESHavokUtilities_ScaleGameplayImpulseForce(float x, bhkRigidBo
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(void* self, void* p, int n);  // 140aa3430
 extern "C" long long hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
-extern "C" void sub_141053330(void* a1, void* a2);
+extern "C" void CollectHavokRefObjectsRecursive_53330(void* a1, void* a2);  // 141053330
 
 extern "C" float DAT_1417fde5c;
 extern "C" void* DAT_1420bce08;
@@ -135,7 +135,7 @@ extern "C" bool sub_140367610(SCRIPT_PARAMETER* params, SCRIPT_FUNCTION__ScriptD
             NiPoint3_Unitize((NiPoint3*)&dir.x);
 
             hkLocalArray arr(0x1E);
-            sub_141053330(target, &arr);
+            CollectHavokRefObjectsRecursive_53330(target, &arr);
 
             int count = arr.m_size;
             if (count > 0) {

@@ -40,7 +40,7 @@ extern "C" long long sub_140b5be80(hkpWorld* self) {
     unsigned entityIndex;
     unsigned lastEntityIndex;
 
-    self->sub_140b56780((long long*)self->phantoms.data, self->phantoms.size);
+    self->removePhantomBatch((long long*)self->phantoms.data, self->phantoms.size);
     index = 0;
     s.p = 0;
     s.n = 0;

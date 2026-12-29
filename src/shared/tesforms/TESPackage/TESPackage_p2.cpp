@@ -926,7 +926,7 @@ float TESPackage::GetPackageRadiusActorToLocation(TESObjectREFR* loadContext /* 
 
 // sub_1406e1000  name: ActorPackageData::CreateActorPackageData  // src: FO4_PDB (ActorPackageData::CreateActorPackageData, confidence: high; stands at the same place in 1 paired function; 3 neighbours of the same source file paired; size 2.16; callees same 2, other 3)
 // sub_1406e1000 - factory: construct a handler object by type tag (byte at +0x24) under allocation tag 0x68
-void* TESPackage::sub_1406e1000() {
+void* TESPackage::CreateActorPackageData() {
     SKD_FN(1406e1000);
     TagScope tag(0x68);
     Opaque_1406e1000_result* result;  // src: GUESS (high)

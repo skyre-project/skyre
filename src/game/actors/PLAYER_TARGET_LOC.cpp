@@ -37,11 +37,11 @@ struct Struct_14073e7b0_effectList {
 };
 static_assert(sizeof(Struct_14073e7b0_effectList) == 0x30, "Struct_14073e7b0_effectList layout");
 }
-extern "C" unsigned int sub_1403afeb0(unsigned long long a);
-extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* s, unsigned long long other, unsigned flags);
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);
-extern "C" void Actor_GetSex(char* a);
-extern "C" unsigned long long Actor_GetActorBase(char* a);
+extern "C" unsigned int TESActorBase_GetSex(unsigned long long a);  // 1403afeb0
+extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* s, unsigned long long other, unsigned flags);  // 140639b00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
+extern "C" void Actor_GetSex(char* a);  // 140675bc0
+extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
 // 14069dcd0
 namespace {
 __forceinline void WriteRef(char* s, unsigned long long other) {
@@ -96,7 +96,7 @@ void PLAYER_TARGET_LOC::SaveData(BGSSaveGameBuffer* saveBuf /* src: GUESS (mediu
     WriteRef((char*)saveBuf, (unsigned long long)actor->race);
 
     unsigned long long actorRef = Actor_GetActorBase((char*)actor);  // src: GUESS (low)
-    unsigned int handle = sub_1403afeb0(actorRef);  // src: GUESS (low)
+    unsigned int handle = TESActorBase_GetSex(actorRef);  // src: GUESS (low)
     WriteData((char*)saveBuf, &handle, 4u);
 
     unsigned int count = effectList->unk10;  // src: GUESS (medium)

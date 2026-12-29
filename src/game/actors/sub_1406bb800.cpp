@@ -67,7 +67,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* 
 extern "C" P TESObjectREFR_FindReferenceFor3D(P node);  // 1402eece0
 extern "C" unsigned long long sub_1403fca90(char* a1);
 extern "C" float TESHavokUtilities_GetDamageForImpact(float a1, float a2);  // 140405310
-extern "C" bool sub_140405c30(char* a1);
+extern "C" bool TESHavokUtilities_IsNonSelfDamagingThrownObject(char* a1);  // 140405c30
 extern "C" void Actor_HitMe(char* self, float* hd);  // 1406ca640
 extern "C" char* AIProcess_GetCharController(AIProcess* a1);  // 140722110
 extern "C" void GrenadeProjectile_ReportCollision(NiAVObject* a1, char* a2, void* a3, void* a4);  // 1407ec1f0
@@ -146,7 +146,7 @@ extern "C" int sub_1406bb800(Struct_1406bb800_hitData* sourceRef /* src: GUESS (
                         hitShape = (bhkCharacterController*)AIProcess_GetCharController(sourceNode);
                     GrenadeProjectile_ReportCollision(targetActor, (char*)hitShape, hitDir, hitPos);
                 }
-            } else if ((char*)sourceRef->unk00 != TESObjectREFR_pPlayerRefr || !sub_140405c30((char*)hitData->unk00)) {
+            } else if ((char*)sourceRef->unk00 != TESObjectREFR_pPlayerRefr || !TESHavokUtilities_IsNonSelfDamagingThrownObject((char*)hitData->unk00)) {
                 float* hitFloats = (float*)hitData;  // src: GUESS (low)
                 float x = hitFloats[8];  // src: GUESS (low)
                 float y = hitFloats[9];  // src: GUESS (low)

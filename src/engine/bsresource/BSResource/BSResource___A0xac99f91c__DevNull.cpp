@@ -76,7 +76,7 @@ BSResource___A0xac99f91c__DevNull* BSResource___A0xac99f91c__DevNull::Destruct_1
 // sub_140ed1450  name: BSResource::`anonymous namespace'::DevNull::DoCreateStream  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of BSResource::Location; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
 // sub_140ed1450 -- assign the smart pointer at *a3 from the slot a1->ref[a5] (+0x18 + 8*a5), with the packed-count atomic
 // retain/release (step 0x1000; last release calls vtable slot 0 with 1), then *a4 = a1. Returns 0. (a2 unused.)
-int BSResource___A0xac99f91c__DevNull::sub_140ed1450(void* unused /* src: GUESS (high) */, long long* slot /* src: GUESS (medium) */, void** outObj /* src: GUESS (medium) */, unsigned char index /* src: GUESS (medium) */) {
+int BSResource___A0xac99f91c__DevNull::DoCreateStream(void* unused /* src: GUESS (high) */, long long* slot /* src: GUESS (medium) */, void** outObj /* src: GUESS (medium) */, unsigned char index /* src: GUESS (medium) */) {
     SKD_FN(140ed1450);
     Struct_140ed1450_oldObj* oldObj = (Struct_140ed1450_oldObj*)*slot;  // src: GUESS (medium)
     long long newObj = ((long long*)((Struct_140ed1450_this_h*)this)->unk18)[index];  // src: GUESS (medium)

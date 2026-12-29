@@ -302,7 +302,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" bool BSScript_Variable_WriteVariable(unsigned* a1, BSMemStorage* a2, char* a3);  // 141490c60
 extern "C" bool BSScript_StackFrame_SaveFrame(void* frame, BSMemStorage* stream, char* a3, void* logger, unsigned int stackId, unsigned int idx);  // 14149cf60
-extern "C" bool sub_1414cf2f0(BSScript__Internal__CodeTasklet* obj, BSMemStorage* stream);
+extern "C" bool BSScript_Internal_CodeTasklet_SaveTasklet(BSScript__Internal__CodeTasklet* obj, BSMemStorage* stream);  // 1414cf2f0
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417efb40[];
 namespace {
@@ -1088,7 +1088,7 @@ after2:
 
     BSScript__Internal__CodeTasklet* obj = (BSScript__Internal__CodeTasklet*)stack->unk88;  // src: GUESS (low)
     if (obj)
-        return sub_1414cf2f0(obj, arkStorage);
+        return BSScript_Internal_CodeTasklet_SaveTasklet(obj, arkStorage);
     return res;
 }
 

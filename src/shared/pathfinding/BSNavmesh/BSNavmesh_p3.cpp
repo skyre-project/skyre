@@ -58,7 +58,7 @@ extern "C" char DAT_14331c460[];
 extern "C" void* DAT_1431ec8d8;
 extern "C" char vtbl_141868420[];
 extern "C" char vtbl_141868408[];
-extern "C" bool sub_1411bc2c0(void* a1, float* a2, float* a3, float* a4, float* a5);
+extern "C" bool BSPathing_DoAABBsOverlap(void* a1, float* a2, float* a3, float* a4, float* a5);  // 1411bc2c0
 extern "C" bool sub_1411f27c0(float* a1, float** a2, float a3, float a4);
 extern "C" char BSNavmeshMath_Find2DIntersection_fb320(float* a1, float* a2, float* a3, float* a4, float* a5);  // 1411fb320
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -329,7 +329,7 @@ void BSNavmesh::QueryTrianglesForObject(float** a2, float* a3, char* a4) {
                         lo[0] = o[0x1F] - a3[0];
                         lo[1] = o[0x20] - a3[1];
                         lo[2] = o[0x21] - a3[2];
-                        if (sub_1411bc2c0(BSPathing_pInstance, lo, hi, mn, mx)) {
+                        if (BSPathing_DoAABBsOverlap(BSPathing_pInstance, lo, hi, mn, mx)) {
                             bool hit = false;  // src: GUESS (medium)
                             cr.filter.vtbl = vtbl_141868420;
                             cr.filter.dz0 = v34;

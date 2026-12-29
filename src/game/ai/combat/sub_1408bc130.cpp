@@ -26,11 +26,11 @@ static_assert(sizeof(Struct_1408bc130_oldPtr) == 0xC, "Struct_1408bc130_oldPtr l
 }
 
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 extern "C" void* sub_1408bc130(Struct_1408bc130_self* self /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (high) */) {
     AITimer_LoadGame(&self->unk08, stream);
-    CombatProjectileAimController* newPtr = sub_140855090(stream);  // src: GUESS (medium)
+    CombatProjectileAimController* newPtr = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile Struct_1408bc130_oldPtr* oldPtr = (Struct_1408bc130_oldPtr*)self->unk00;  // src: GUESS (medium)
     if (self->unk00 != (void*)newPtr) {
         // refcount lives at +8 of the object

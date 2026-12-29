@@ -27,7 +27,7 @@ struct TagScope {
 
 // sub_140961f70  name: QueueKeyEvent  // src: GUESS (confidence: medium) (queues key event to UI message queue, TLS tag 0x46)
 // Queues a key event to the UI message queue under TLS alloc tag 0x46.
-void DirectionHandler::sub_140961f70(int keyCode /* src: GUESS (low) */, int modifiers /* src: GUESS (low) */) {
+void DirectionHandler::QueueKeyEvent(int keyCode /* src: GUESS (low) */, int modifiers /* src: GUESS (low) */) {
     SKD_FN(140961f70);
     (void)((void*)this);
     TagScope scope(0x46);

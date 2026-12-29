@@ -259,7 +259,7 @@ MagicFavorites* MagicFavorites::DeletingDtor(unsigned int flags /* src: GUESS (m
 
 // sub_140951050  name: SortedFormSet_AddSpellOrScroll  // src: GUESS (confidence: medium) (adds a form of type 0x16 (SPEL) or 0x77 to the sorted pointer array at self+0x10 unless sub_140951ab0 already finds it; insertion point by binary search)
 // Retail 0x140951050 (241 B). Callers: the magic menu update (sub_140952080) and sub_140954710 with DAT_143223e50.
-void MagicFavorites::sub_140951050(char* form /* src: GUESS (medium) */) {
+void MagicFavorites::SortedFormSet_AddSpellOrScroll(char* form /* src: GUESS (medium) */) {
     SKD_FN(140951050);
     Struct_140951050_arr* arr = (Struct_140951050_arr*)&this->spells;  // src: GUESS (medium) {T** data, u32 cap +8, u32 size +0x10}
     if (SortedFormSet_Contains(arr, &form)) return;

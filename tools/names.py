@@ -115,7 +115,8 @@ def ident(name):
     s = "_".join(p)
     s = re.sub(r"_14[0-9a-f]{7}(?=_|$)", "", s)
     if len(re.sub(r"[^A-Za-z0-9_]+", "_", s)) > 64:
-        s = re.sub(r"<[^<>]*>", "", re.sub(r"<[^<>]*>", "", s))
+        while re.search(r"<[^<>]*>", s):
+            s = re.sub(r"<[^<>]*>", "", s)
     s = re.sub(r"\(\s*\)$", "", s)
     s = re.sub(r"[^A-Za-z0-9_]+", "_", s).strip("_")
     s = re.sub(r"__+", "_", s)
@@ -265,15 +266,16 @@ def main():
     waiting = {va: n for va, n in line.items() if va not in now and usable(n[1]) and ident(n[0])}
     calls, member = collections.defaultdict(set), set()
     for f, t in text.items():
-        if not any(v in waiting for v in SUB.findall(t)):
+        if not any(v in waiting or v in now for v in SUB.findall(t)):
             continue
         keep, blank = defined_in(t)
         keep |= set(re.findall(r"__declspec\(dllimport\)[^;]*?\bsub_(14[0-9a-f]{7})", blank))
         member |= members(f, blank)
         for va in set(SUB.findall(blank)) - keep - {own_va(f)}:
-            if va in waiting:
+            if va in waiting or va in now:
                 calls[f].add(va)
-    fresh = {va: waiting[va] for vs in calls.values() for va in vs if va not in member}
+    called = {va for vs in calls.values() for va in vs if va not in member}
+    fresh = {va: waiting[va] for va in called if va in waiting}
 
     moves, names = {}, dict(now)                                              # old identifier -> new one
     if renamed or fresh:
@@ -292,6 +294,10 @@ def main():
             if new != old:
                 moves[old] = new
                 print("%s: %s -> %s" % (va, old, new))
+    for va in sorted(called & set(names)):                                    # new code that still calls a named function by its address
+        if "sub_" + va not in moves:
+            moves["sub_" + va] = names[va][0]
+            print("%s: sub_%s -> %s" % (va, va, names[va][0]))
     for va, (i, n, s) in list(names.items()):                                 # new evidence for the same name
         if va in line and line[va][1][:120].rstrip("\\ ") != s:
             names[va] = (i, n, line[va][1])

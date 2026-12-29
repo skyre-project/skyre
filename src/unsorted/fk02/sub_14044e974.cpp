@@ -3,8 +3,8 @@
 #include "types/BGSPackageDataBasicTemplate.h"
 struct BGSPackageDataBasicTemplate;
 struct Opaque_14044e974_a1;
-extern "C" BGSPackageDataBasicTemplate* sub_14044f040(void* a1, char a2);  // 14044f040
+extern "C" BGSPackageDataBasicTemplate* BGSPackageDataBasicTemplate_delete(void* a1, char a2);  // 14044f040
 
 extern "C" BGSPackageDataBasicTemplate* sub_14044e974(Opaque_14044e974_a1* a1, char a2) {
-    return sub_14044f040((char*)a1 - 8, a2);
+    return BGSPackageDataBasicTemplate_delete((char*)a1 - 8, a2);
 }

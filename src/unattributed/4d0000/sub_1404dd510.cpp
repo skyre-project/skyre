@@ -27,7 +27,7 @@ extern "C" void BSNavmeshBounds_dtor(void* p);  // 1411ebd60
 extern "C" bool BSNavmeshInfo_GetBounds(void* self, void* p);  // 1411eaad0
 extern "C" bool BSNavmeshInfo_GetNavMesh(void* self, void* out);  // 1411eaa10
 extern "C" bool BSNavmesh_GetBounds(BSNavmesh* self, void* a, void* b);  // 1411e22c0
-extern "C" bool sub_1411bc2c0(void* g, void* a, void* b, void* c, void* d);
+extern "C" bool BSPathing_DoAABBsOverlap(void* g, void* a, void* b, void* c, void* d);  // 1411bc2c0
 
 namespace {
 struct Guard {
@@ -52,7 +52,7 @@ extern "C" bool sub_1404dd510(Struct_1404dd070* table /* src: GUESS (medium) */,
                 Guard g;  // src: GUESS (low) (RAII guard around the match's handle pair)
                 if (BSNavmeshInfo_GetBounds(match, g.d)) {
                     char& guardTail = g.d[0xc];  // retail: v24 is the guard's +0xc part (rsp0-0x54)  // src: GUESS (low)
-                    if (sub_1411bc2c0(BSPathing_pInstance, g.d, &guardTail, ctxA, ctxB)) {
+                    if (BSPathing_DoAABBsOverlap(BSPathing_pInstance, g.d, &guardTail, ctxA, ctxB)) {
                         if (result)
                             result = sub_1404dd510((Struct_1404dd070*)match, ctxA, ctxB, filter);
                     }
@@ -80,7 +80,7 @@ extern "C" bool sub_1404dd510(Struct_1404dd070* table /* src: GUESS (medium) */,
                         v19 = 0;
                         v20 = 0;
                         if (BSNavmesh_GetBounds(sub, &v21, &v19)) {
-                            if (sub_1411bc2c0(BSPathing_pInstance, &v21, &v19, ctxA, ctxB)) {
+                            if (BSPathing_DoAABBsOverlap(BSPathing_pInstance, &v21, &v19, ctxA, ctxB)) {
                                 if (result)
                                     result = sub_1404dd510((Struct_1404dd070*)match, ctxA, ctxB, filter);
                             }

@@ -184,7 +184,7 @@ extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* ref);  // 1402ebce0
 extern "C" void BGSDestructibleObjectForm_UpdateDamageStageNodes(void* p, unsigned v);  // 1401d4ae0
 extern "C" void* Destructible_QDestructibleObjects();  // 1401d6d50
 extern "C" void NiTMapBase_SetAt(void* g, void* p, unsigned v);  // 1401d70d0
-extern "C" void sub_1401d6fb0(void* g, void* p);  // 1401d6fb0
+extern "C" void NiTMapBase_RemoveAt(void* g, void* p);  // 1401d6fb0
 extern "C" void Script_AddPendingDisabledReference(void* ref, int a);  // 140345830
 extern "C" int BGSDestructibleObjectForm_SpawnDebrisAtDebrisNodes(TESForm* self, void* node, BGSDebris* expl, unsigned stageId, TESObjectREFR* ref, unsigned count);  // 1401d4880
 extern "C" void BGSDebris_SpawnDebris(void* expl, TESObjectCELL* base, float* pos, unsigned count, float f);  // 14025ed00
@@ -349,7 +349,7 @@ static_assert(sizeof(Struct_1401d56a0_root) == 0x128, "Struct_1401d56a0_root lay
 }
 extern "C" char DAT_143337690[];
 extern "C" char DAT_143337678[];
-extern "C" unsigned char sub_1401d56a0(Struct_1401d56a0_refr* refr);
+extern "C" unsigned char BGSDestructibleObjectForm_HideSmallDebris(Struct_1401d56a0_refr* refr);
 struct BGSExplosion;
 namespace {
 struct Struct_1401d5ec0_found;
@@ -629,7 +629,7 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                 } else {
                     unsigned tmp;
                     void* p = ref->GetHandle(&tmp);
-                    sub_1401d6fb0(Destructible_QDestructibleObjects(), p);
+                    NiTMapBase_RemoveAt(Destructible_QDestructibleObjects(), p);
                 }
             }
 
@@ -924,7 +924,7 @@ unsigned char BGSDestructibleObjectForm::HideSmallDebris(void* refr__p) {
         u64 offset = 0;  // src: GUESS (medium)
         do {
             // recurse into each child of root's child array
-            unsigned char childHit = sub_1401d56a0((Struct_1401d56a0_refr*)(*(void***)((char*)root->unk118 + offset)));  // src: GUESS (medium)
+            unsigned char childHit = BGSDestructibleObjectForm_HideSmallDebris((Struct_1401d56a0_refr*)(*(void***)((char*)root->unk118 + offset)));  // src: GUESS (medium)
             offset += 8;
             if (childHit != 0) result = 1;
             remaining--;

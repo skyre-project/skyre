@@ -160,7 +160,7 @@ static __forceinline void JoinTo(Document* self, Paragraph* target, long long in
 // (length at +8 minus a trailing 0 wchar, plus its start at +0x38), creates a record
 // (sub_140e3bf70(sub_140e3e8f0(self))), grows the array by one, shifts the tail up, stores the record, sets its
 // format (sub_140e45450((char*)rec, self+0x10, a3 ? a3 : self+0x30)) and start offset, and returns it.
-char* GFxStyledText::sub_140e42840(void* iter__p, Struct_140dfd750* fmt /* src: GUESS (medium) */) {
+char* GFxStyledText::GFxStyledText_InsertNewParagraph(void* iter__p, Struct_140dfd750* fmt /* src: GUESS (medium) */) {
     SKD_FN(140e42840);
     Struct_140e42840_iter* iter /* src: GUESS (high) */ = (Struct_140e42840_iter*)iter__p;
     Struct_140e42840_arr* arr = (Struct_140e42840_arr*)iter->unk00;  // src: GUESS (medium)

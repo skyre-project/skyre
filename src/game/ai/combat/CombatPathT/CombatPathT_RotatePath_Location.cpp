@@ -36,7 +36,7 @@ extern "C" void CombatPathDestinationLocation_LoadGame(CombatPathT* self, BGSLoa
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void sub_1408f0eb0(void* self, BGSSaveGameBuffer* w);
 extern "C" void sub_1408f0c90(void* slot, BGSLoadGameBuffer* src);
-extern "C" void sub_1408d8c20(CombatPath* self) throw(...);  // 1408d8c20
+extern "C" void CombatPath_dtor_d8c20(CombatPath* self) throw(...);  // 1408d8c20
 extern "C" char DAT_141969e68[];
 
 // sub_1408eb730  name: CombatPathT<CombatPathRequestRotatePath,CombatPathDestinationLocation>::SaveGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0x3 of CombatObject; the LE vtable of the class has the same number of slots and this function there; 47 of 47 other sourced functions in this slot have the name)
@@ -82,7 +82,7 @@ long long CombatPathT_RotatePath_Location::Destruct_1408eb840(unsigned int flags
         // releases the request reference at +0x38 when this was the last one
         RequestRef_1408eb840 ref(this);
     }
-    sub_1408d8c20((CombatPath*)this);
+    CombatPath_dtor_d8c20((CombatPath*)this);
     // bit 0 of the flags selects heap free of the object
     if (flags & 1)
         operator_delete_sized(this, 0x68);

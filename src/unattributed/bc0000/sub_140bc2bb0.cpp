@@ -34,7 +34,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" char DAT_1417efb40[];  // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vtable
 extern "C" char DAT_1417e1408[];  // BSTArrayBase::IAllocatorFunctor vtable
 extern "C" void BSTArray_Remove_c40b0(void* self, unsigned int idx, unsigned int flag);  // 140bc40b0
-extern "C" void sub_140bc3190(void* a, void* b, void* c);
+extern "C" void BSAnimationGraphManager_UnregisterChannels(void* a, void* b, void* c);  // 140bc3190
 
 namespace {
 __forceinline void ReleaseLockGuard(void* g) {
@@ -104,7 +104,7 @@ extern "C" unsigned char sub_140bc2bb0(BSAnimationGraphManager* self /* src: GUE
             v21[1] = v22;
             BSTArrayBase_InitialReserve(scrapCount, v21, n, 8);
             v21[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-            sub_140bc3190((void*)(*key), request, v22);
+            BSAnimationGraphManager_UnregisterChannels((void*)(*key), request, v22);
             remaining = scrapCount[0];
             cur = (void**)v22[1];
             if (scrapCount[0]) {

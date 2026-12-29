@@ -201,7 +201,7 @@ extern "C" char* bhkCollisionObject_func(bhkCollisionObject* self);  // 1402fa19
 extern "C" float* NiTransform_times(float* A, float* out, float* B);  // 1403059a0
 extern "C" void* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, void* obj, ...);  // 14038cff0
-extern "C" void sub_140404ff0(char* self);
+extern "C" void TESHavokUtilities_RemoveHavokFromSceneGraph(char* self);  // 140404ff0
 extern "C" char* NiAVObject_GetCollisionObject(char* p1);  // 140405a50
 extern "C" void TaskQueueInterface_QueueNodeAttach(void* a, char* p1, char* p2, unsigned char b, unsigned char c);  // 140667a80
 extern "C" void sub_14066cea0(char* a, int v);
@@ -568,7 +568,7 @@ extern "C" unsigned BGSProjectile_GetCollisionLayer(void* p);  // 1402660b0
 extern "C" char* TESObjectREFR_FindReferenceFor3D(void* node);  // 1402eece0
 extern "C" void hkConstraintCinfo_SetData(void* cinfo, void* data);  // 141091250
 extern "C" float Projectile_GetSpeed(Projectile* self);  // 1407fbfa0
-extern "C" long long sub_140404e40(NiObject* obj, float* v, bool flag);
+extern "C" long long TESHavokUtilities_AddVelocity(NiObject* obj, float* v, bool flag);  // 140404e40
 extern "C" void BSTArrayBase_ClearAndDeallocate(void* p);  // 14020aea0
 extern "C" void sub_14020ade0(void* p);
 namespace {
@@ -725,7 +725,7 @@ void MissileProjectile::ProcessStick() {
                     sub_14066cea0((char*)collision, filter);
                 }
                 sub_14104ca70(node, 1, 0);
-                sub_140404ff0(node);
+                TESHavokUtilities_RemoveHavokFromSceneGraph(node);
 
                 Xf inv;  // src: GUESS (medium)
                 inv.t[0] = 0.0f;
@@ -1313,7 +1313,7 @@ void MissileProjectile::ProcessImpale() {
                 v[0] = f * this->velocity.x * 0.5f;
                 v[1] = f * this->velocity.y * 0.5f;
                 v[2] = f * this->velocity.z * 0.5f;
-                sub_140404e40(node, v, true);
+                TESHavokUtilities_AddVelocity(node, v, true);
                 VATS* pm = (VATS*)(*(char**)VATS_pInstance);
                 if ((char*)pm->lastProjectile == (char*)this)
                     ((void (*)(VATS* self, Opaque_140808140_newValue* a))VATS_SetLastProjectile)(pm, 0);

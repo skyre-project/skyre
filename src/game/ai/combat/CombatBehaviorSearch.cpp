@@ -378,8 +378,8 @@ struct Struct_1408c7380_self {
 static_assert(sizeof(Struct_1408c7380_self) == 0x10, "Struct_1408c7380_self layout");
 }
 struct VObj;
-extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);
-extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);
+extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140736e90
+extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 struct BGSLoadGameBuffer;
 namespace {
 // Struct_1408c73c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -390,8 +390,8 @@ struct Struct_1408c73c0_self {
 };
 static_assert(sizeof(Struct_1408c73c0_self) == 0x10, "Struct_1408c73c0_self layout");
 }
-extern "C" void AITimer_LoadGame(void* self /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */);
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream /* src: GUESS (medium) */);
+extern "C" void AITimer_LoadGame(void* self /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */);  // 140736f20
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream /* src: GUESS (medium) */);  // 140855090
 
 // sub_1408c69a0  name: CombatBehaviorSearch::Enter  // src: LE_MAP (?Enter@CombatBehaviorSearch@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1408c69a0: updates combat search target / lock data and initializes search controller
@@ -774,7 +774,7 @@ void CombatBehaviorSearch::SaveGame(BGSSaveGameBuffer* stream /* src: GUESS (med
 void CombatBehaviorSearch::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(1408c73c0);
     Struct_1408c73c0_self* self /* src: GUESS (high) */ = (Struct_1408c73c0_self*)this;
-    CombatProjectileAimController* newPtr = sub_140855090(stream);  // src: GUESS (medium) result of the lookup on stream
+    CombatProjectileAimController* newPtr = ReadTaggedObject_55090(stream);  // src: GUESS (medium) result of the lookup on stream
     NiRefObject* oldPtr = (NiRefObject*)self->unk00;  // src: GUESS (medium) previous pointer held at self+0
     if (self->unk00 != (void*)newPtr) {
         if (newPtr)

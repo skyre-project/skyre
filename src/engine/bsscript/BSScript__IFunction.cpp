@@ -43,7 +43,7 @@ extern "C" void BSScript_Internal_VDescTable_RemoveTable(void*);  // 1414dd0d0
 // sub_141496bb0  name: BSScript::`anonymous namespace'::SignaturesMatch  // src: LE_MAP (?SignaturesMatch@?A0xd3dca891@BSScript@@YA_NPAVIFunction@2@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_141496bb0: structural equality of two vtable-based objects: slot 0x48 (kind byte), slot 0x28 (count),
 // per element slot 0x30 (get(i, &name, &value)), then slot 0x20 (get-by-name).
-bool BSScript__IFunction::sub_141496bb0(void** rhs /* src: GUESS (medium) */) {
+bool BSScript__IFunction::SignaturesMatch(void** rhs /* src: GUESS (medium) */) {
     SKD_FN(141496bb0);
     BSScript__NF_util__NativeFunctionBase* self /* src: GUESS (medium) */ = (BSScript__NF_util__NativeFunctionBase*)this;
     unsigned char lhsKind = ((BSScript__IFunction*)self)->GetIsStatic();  // src: GUESS (medium)

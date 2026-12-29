@@ -22,7 +22,7 @@ extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);
 
 // sub_140c5b8f0  name: hkDataWorldDict::hkDataWorldDict  // src: EXE (RTTI hkDataWorldDict; stores its vtable into this last (constructor), in no vtable slot)
 // Ctor: sets vtable/flags, allocates 0xD0 via TLS allocator, inits sub-object (or null).
-void* hkDataWorldDict::sub_140c5b8f0(void* a2) {
+void* hkDataWorldDict::ctor(void* a2) {
     SKD_FN(140c5b8f0);
     *(unsigned int*)&this->memSizeAndFlags = 0x1FFFF;
     *(void**)this = DAT_141a172e0;

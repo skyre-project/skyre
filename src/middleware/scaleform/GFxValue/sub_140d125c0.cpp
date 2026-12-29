@@ -13,8 +13,8 @@ struct Struct_140d125c0_v4 {
 static_assert(sizeof(Struct_140d125c0_v4) == 0x10, "Struct_140d125c0_v4 layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" long long sub_140d11640(char* a);
-extern "C" void sub_140d115b0(char* a);
+extern "C" long long GHashSetBase_dtor_11640(char* a);  // 140d11640
+extern "C" void GHashSetBase_dtor(char* a);  // 140d115b0
 extern "C" void sub_140cf8160(char* a, char* b, char* c, char* d);
 
 extern "C" long long sub_140d125c0(Struct_140d125c0* self) {
@@ -23,10 +23,10 @@ extern "C" long long sub_140d125c0(Struct_140d125c0* self) {
     Struct_140d125c0_v4* unk28;
     char* unk08;
 
-    result = sub_140d11640((char*)&self->unk38);
+    result = GHashSetBase_dtor_11640((char*)&self->unk38);
     unk58 = (char*)self->unk58;
     if (unk58) {
-        sub_140d115b0(unk58);
+        GHashSetBase_dtor(unk58);
         result = ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, self->unk58);
     }
     unk28 = (Struct_140d125c0_v4*)self->unk28;

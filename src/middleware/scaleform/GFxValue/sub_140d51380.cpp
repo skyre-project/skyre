@@ -225,7 +225,7 @@ extern "C" void GASGlobalContext_Init(void* a1, GFxMovieRoot* a2);  // 140d28d60
 extern "C" long long GASGlobalContext_PreClean(char* a1, char a2);  // 140d2c950
 extern "C" void EmptyFunction_2f100(void* a1);  // 140d2f100
 extern "C" void GFxCharacterHandle_dtor(char* p);  // 140d30920
-extern "C" long long sub_140d3f290(long long* a1);
+extern "C" long long GHashSetBase_dtor_3f290(long long* a1);  // 140d3f290
 extern "C" char GFxMovieRoot_ReleaseLevelMovie(char* a1, unsigned int a2);  // 140d4fc80
 extern "C" void GArrayDataBase_Reserve_50380(Struct_140d5f1e0* a1, char* a2, unsigned long long a3);  // 140d50380
 extern "C" void GArrayDataBase_GFxMovieRoot_LevelInfo_Resize(char* self, unsigned long long n);  // 140d50df0
@@ -474,7 +474,7 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
 
             long long* invokeAliases = (long long*)self->pInvokeAliases;
             if (invokeAliases) {
-                sub_140d3f290(invokeAliases);
+                GHashSetBase_dtor_3f290(invokeAliases);
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, invokeAliases);
             }
             self->pInvokeAliases = 0;

@@ -65,7 +65,7 @@ struct hkpBvAgent : public hkpCollisionAgent {
     hkpCollisionAgent* childAgent;            // 20
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char* sub_140c7b510(char* bodyA, char* bodyB, char* input, void* mgr); // sub_140c7b510
+    SKD_METHOD char* ctor(char* bodyA, char* bodyB, char* input, void* mgr); // sub_140c7b510
 };
 
 static_assert(sizeof(hkpBvAgent) == 0x28, "hkpBvAgent layout");

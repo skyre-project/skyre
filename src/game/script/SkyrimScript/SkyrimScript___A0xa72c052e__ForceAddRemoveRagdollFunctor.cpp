@@ -235,7 +235,7 @@ char SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::SaveBoolValue(cha
 }
 
 // sub_140a43bf0  name: SkyrimScript::`anonymous namespace'::ForceAddRemoveRagdollFunctor::Load  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of SkyrimScript::DelayFunctor; the LE vtables of the classes with this slot have it there)
-__int64 SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::sub_140a43bf0(__int64* target /* src: GUESS (low) */) {
+__int64 SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor::Load(__int64* target /* src: GUESS (low) */) {
     SKD_FN(140a43bf0);
     char flag;  // src: GUESS (medium)
     unsigned char ok;  // src: GUESS (medium)

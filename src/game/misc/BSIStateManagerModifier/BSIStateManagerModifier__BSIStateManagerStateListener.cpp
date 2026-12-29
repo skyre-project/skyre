@@ -57,7 +57,7 @@ BSIStateManagerModifier__BSIStateManagerStateListener* BSIStateManagerModifier__
 
 // sub_140bb2d00  name: BSIStateManagerModifier::BSIStateManagerStateListener::onEnterImplementation  // src: LE_MAP (?onEnterImplementation@BSIStateManagerStateListener@BSIStateManagerModifier@@UAEXABVhkbContext@@AAVhkbStateMachine@@@Z, matched by vtable slot 0x3 of BSIStateManagerModifier::BSIStateManagerStateListener)
 // sub_140bb2d00: null-checked dispatch via sub_140ace3b0, then sub_140bb2d60 when obj->+0x42 == 2
-long long BSIStateManagerModifier__BSIStateManagerStateListener::sub_140bb2d00(long long* arContext /* name src: FO4_PDB */, long long arStateMachine /* name src: FO4_PDB */) {
+long long BSIStateManagerModifier__BSIStateManagerStateListener::onEnterImplementation_b2d00(long long* arContext /* name src: FO4_PDB */, long long arStateMachine /* name src: FO4_PDB */) {
     SKD_FN(140bb2d00);
     Struct_140bb2d60* obj = (Struct_140bb2d60*)*arContext;  // src: GUESS (medium) -- object reached through the context pointer
     BGSGamebryoSequenceGenerator* target = (BGSGamebryoSequenceGenerator*)*(int64_t*)&this->stateManager;  // src: GUESS (low) -- second operand passed to sub_140ace3b0 [retyped target -> BGSGamebryoSequenceGenerator: GUESS (confidence: low), read off the code]

@@ -53,7 +53,7 @@ static_assert(sizeof(Struct_140d14ee0_v12) == 0x14, "Struct_140d14ee0_v12 layout
 
 struct Obj;
 
-extern "C" void* sub_140d120c0(void* a1);
+extern "C" void* GHashSetBase_Clear(void* a1);  // 140d120c0
 extern "C" float crt_logf(float x);  // 1415a993c
 extern "C" void GHashSetBase_GHashNode_GASString_GASMember_add(void** out, void* a2, void* p, unsigned long long);  // 140d105d0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
@@ -62,7 +62,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140d14ee0(Struct_140d12070* self /* src: GUESS (medium) */, long long a2, unsigned long long newSize /* src: GUESS (medium) */) {
     if (!newSize)
-        return sub_140d120c0(self);
+        return GHashSetBase_Clear(self);
 
     long long remaining;
     if (newSize >= 8) {

@@ -18,7 +18,7 @@ IMovementHandlerAgent* IMovementHandlerAgent::DeletingDtor(unsigned int flags /*
 
 // sub_141223fe0  name: `anonymous namespace'::FindAgentByType  // src: FO4_PDB (`anonymous namespace'::FindAgentByType, exact hash of the masked bytes, unique on both sides)
 // sub_141223fe0: if (a1) return *(u64*)a1->vfn[1]() == *a2; else return false;
-bool IMovementHandlerAgent::sub_141223fe0(unsigned long long* expected /* src: GUESS (medium) */) {
+bool IMovementHandlerAgent::FindAgentByType(unsigned long long* expected /* src: GUESS (medium) */) {
     SKD_FN(141223fe0);
     if (!this) return false;
     u64* value = (u64*)((void* (*)(void*))(*(const IMovementHandlerAgent_vtbl**)this)->GetHandlerAgentType)(this);  // src: GUESS (medium)

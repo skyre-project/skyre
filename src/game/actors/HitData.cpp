@@ -57,7 +57,7 @@ struct Obj;
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
 extern "C" void TESHavokUtilities_PopTemporaryMass(char* a1);  // 140405b00
 extern "C" void bhkRefObject_UnregisterCollisionListener(char* a1);  // 140405be0
-extern "C" bool sub_140405c30(char* a1);
+extern "C" bool TESHavokUtilities_IsNonSelfDamagingThrownObject(char* a1);  // 140405c30
 extern "C" float TESHavokUtilities_GetNonSelfDamagingThrownObjectSource(char* a1);  // 140405c60
 extern "C" NiNode* Actor_GetClosestBone(void* a1, float* a2, float* a3);  // 140697030
 extern "C" int Actor_GetDamageLocation(char* self, char* p2);  // 1406972a0
@@ -146,7 +146,7 @@ void HitData::InitFromActor(TESObjectREFR* unusedArg /* src: GUESS (high) */, TE
         this->target = *((Actor*)actorRef)->GetActorHandle(&outValue);
     }
     this->totalDamage = value;
-    if (sub_140405c30((char*)targetData->unk00)) {
+    if (TESHavokUtilities_IsNonSelfDamagingThrownObject((char*)targetData->unk00)) {
         // special-case path for targets flagged by the check above
         this->aggressor = hPlayer;
         this->totalDamage = fMagicTelekinesisDamageBase + this->totalDamage;

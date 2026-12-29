@@ -18,10 +18,10 @@ struct SkyrimScript___A0x91892e59__ProfileCallQueryTranslator {
     uint8_t selfVariable[16];                 // 18  std::uint8_t [0x10]  // src: GUESS (confidence: medium) (variable returned by the self variable query)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* sub_1409c57c0();                   // sub_1409c57c0
+    SKD_METHOD void* GetFunctionName();                   // sub_1409c57c0
     SKD_METHOD void* GetEmbeddedState();                // sub_1409c57f0
     SKD_METHOD void GetValue(unsigned long long* dst /* src: GUESS (medium) */); // sub_1409c5820
-    SKD_METHOD char* sub_1409c5860();                   // sub_1409c5860
+    SKD_METHOD char* GetStateName();                   // sub_1409c5860
 };
 
 static_assert(sizeof(SkyrimScript___A0x91892e59__ProfileCallQueryTranslator) == 0x28, "SkyrimScript___A0x91892e59__ProfileCallQueryTranslator layout");

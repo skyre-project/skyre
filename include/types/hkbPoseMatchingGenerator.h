@@ -90,7 +90,7 @@ struct hkbPoseMatchingGenerator : public hkbBlenderGenerator {
     void* poseMatchingUtility;                // E8
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char* sub_140b04210(hkbPoseMatchingGenerator* gen /* src: FO4_PDB */ /* name src: FO4_PDB */); // sub_140b04210
+    SKD_METHOD char* ctor(hkbPoseMatchingGenerator* gen /* src: FO4_PDB */ /* name src: FO4_PDB */); // sub_140b04210
     SKD_METHOD void handleEvent_140b048e0(void* context__p, const uint32_t* event /* src: GUESS (medium) */); // sub_140b048e0
 };
 

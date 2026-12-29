@@ -25,7 +25,7 @@ extern "C" long long sub_140225d30(char* a1, char* a2);
 // sub_140223d10  name: GetCollisionObjectIndexInSceneGraph  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; GetCollisionObjectIndexInSceneGraph: counts through the nodes of a model to a collision object and gives its number; saved data names the object with it; stands next to GetObjectIndexInSceneGraph)
 // sub_140223d10: builds a stack visitor record from flags, calls sub_14104d720, returns its result or -1
 // body: MUDCRAB (gamebryo/nimain/BSFadeNode_223d10.cpp)
-int BSFadeNode::sub_140223d10(long long data /* src: GUESS (low) */, char flagA /* src: GUESS (low) */, char flagB /* src: GUESS (low) */, char flagC /* src: GUESS (low) */) {
+int BSFadeNode::GetCollisionObjectIndexInSceneGraph(long long data /* src: GUESS (low) */, char flagA /* src: GUESS (low) */, char flagB /* src: GUESS (low) */, char flagC /* src: GUESS (low) */) {
     SKD_FN(140223d10);
     Struct_140223d10_record record;  // src: GUESS (medium) visitor record on the stack
     record.flags = 0x13;

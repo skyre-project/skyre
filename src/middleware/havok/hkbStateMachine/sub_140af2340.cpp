@@ -181,7 +181,7 @@ extern "C" void sub_140af2340(hkbStateMachine* self, long long* isReturnToPrevio
     }
     unsigned int stateId = hkbStateMachine_getStartStateId((char*)self, isReturnToPreviousState, 0);
     hkbStateMachine_setStateInternal((char*)self, stateId, 1, (void**)isReturnToPreviousState, false);
-    self_->sub_140af8b20(isReturnToPreviousState, stateId);
+    self_->setSyncVariable(isReturnToPreviousState, stateId);
     *(char*)&self_->isActive = 1;
     *(char*)&self_->echoNextUpdate = 0;
 }

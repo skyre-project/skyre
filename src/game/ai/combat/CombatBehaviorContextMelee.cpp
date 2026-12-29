@@ -385,7 +385,7 @@ struct Struct_1408b8d10_unk18 {
 static_assert(sizeof(Struct_1408b8d10_unk18) == 0x30, "Struct_1408b8d10_unk18 layout");
 }
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 extern "C" void CombatBehaviorContextMelee_GatherAttackData(CellRefRecordEntry* self);  // 1408b8e30
 extern "C" void AITimeStamp_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736ff0
 namespace {
@@ -608,8 +608,8 @@ struct SearchArr {
     uint32_t size;
 };
 }
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
+extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 // 140ce0f30
 namespace {
 struct RefObj {
@@ -763,22 +763,22 @@ struct ActionInput;
 struct IAllocatorFunctor;
 struct ScrapArray;
 }
-extern "C" void* GetSharedRandomGenerator();
-extern "C" void ActionInput_dtor_f3900(ActionInput* self);
-extern "C" float CombatFormulas_CalcAttackActionPointsDrain(char* self, char* rec);
-extern "C" void AnimationSystemUtils_UtilsClipData_dtor(void* p);
-extern "C" unsigned char Actor_IsPathing(void* a);
-extern "C" void CombatAnimation_Ctor0(void* self, void* actor, void* unk);
-extern "C" unsigned char CombatAnimation_Execute(void*** a);
-extern "C" unsigned char CombatUtilities_IsTargetWithinStrikeAngle(long long *param_1, long long *param_2, float *param_3, float *param_4, long long param_5, float param_6, float *param_7, char param_8);
-extern "C" unsigned char CombatBehaviorContextMelee_CheckAttack(void* self, void* entry);
-extern "C" float CombatAIFormulas_CalcAttackChance(char* a1, char* a2, char* a3);
-extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);
-extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);
-extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);
-extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);
-extern "C" float BSFixedString_Release(void* self);
-extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);
+extern "C" void* GetSharedRandomGenerator();  // 1401ea850
+extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
+extern "C" float CombatFormulas_CalcAttackActionPointsDrain(char* self, char* rec);  // 14041f760
+extern "C" void AnimationSystemUtils_UtilsClipData_dtor(void* p);  // 140547760
+extern "C" unsigned char Actor_IsPathing(void* a);  // 1406a6980
+extern "C" void CombatAnimation_Ctor0(void* self, void* actor, void* unk);  // 14080df60
+extern "C" unsigned char CombatAnimation_Execute(void*** a);  // 14080e1c0
+extern "C" unsigned char CombatUtilities_IsTargetWithinStrikeAngle(long long *param_1, long long *param_2, float *param_3, float *param_4, long long param_5, float param_6, float *param_7, char param_8);  // 140867ca0
+extern "C" unsigned char CombatBehaviorContextMelee_CheckAttack(void* self, void* entry);  // 1408b8390
+extern "C" float CombatAIFormulas_CalcAttackChance(char* a1, char* a2, char* a3);  // 1408f2830
+extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
+extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
+extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
+extern "C" float BSFixedString_Release(void* self);  // 140eb1100
+extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 // 140eb11e0
 namespace {
 
@@ -1237,7 +1237,7 @@ void CombatBehaviorContextMelee::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
     stream->LoadDataEndian(((Struct_1408b8d10_self*)self)->unk34, 4u);
     stream->LoadDataEndian(&self->attackFilterMode, 4u);
     AITimeStamp_LoadGame(&self->unk08, stream);
-    newRef = sub_140855090(stream);
+    newRef = ReadTaggedObject_55090(stream);
     oldRef = (NiRefObject*)self->aimController;
     if ((volatile long*)oldRef != (volatile long*)newRef) {
         if (newRef)

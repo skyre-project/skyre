@@ -13,7 +13,7 @@ struct IAllocatorFunctor;
 
 extern "C" void TESFile_GetChunkData(TESFile* a, void* b);  // 1401cdf30
 extern "C" __int64 BSTArray_Reserve_eb9f0(char* a1, int a2);  // 1401eb9f0
-extern "C" bool sub_1401eba40(TESFile* file, unsigned* dst, unsigned count);
+extern "C" bool ReadTripleWordArray_eba40(TESFile* file, unsigned* dst, unsigned count);  // 1401eba40
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
@@ -141,7 +141,7 @@ extern "C" void sub_1401ebe20(clib::BSTArray<void>* ids /* src: GUESS (medium) *
         uint32_t entryCount = byteSize / 0xCu;  // src: GUESS (medium)
         ScrapBuf scrap(byteSize, 8);  // src: GUESS (low)
         char* entries = (char*)scrap.ptr;  // src: GUESS (medium)
-        sub_1401eba40(reader, (unsigned*)entries, entryCount);
+        ReadTripleWordArray_eba40(reader, (unsigned*)entries, entryCount);
         BSTArray_Reserve_eb9f0((char*)ids, entryCount);
         if (entryCount) {
             u64 remaining = entryCount;  // src: GUESS (medium)

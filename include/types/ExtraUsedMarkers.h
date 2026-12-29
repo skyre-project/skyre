@@ -36,7 +36,7 @@ struct ExtraUsedMarkers : public BSExtraData {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char GetMarkerUsed(int key /* src: GUESS (low) */); // sub_140181f20
     SKD_METHOD void SetMarkerUsed(int key /* src: GUESS (high) */, Actor* form /* src: GUESS (high) */, char add /* src: GUESS (high) */); // sub_140181f50
-    SKD_METHOD unsigned* sub_1401820a0(unsigned* out /* src: GUESS (medium) */, int key /* src: GUESS (medium) */); // sub_1401820a0
+    SKD_METHOD unsigned* FindValidHandleByKey(unsigned* out /* src: GUESS (medium) */, int key /* src: GUESS (medium) */); // sub_1401820a0
     SKD_METHOD BSExtraData* DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */);       // sub_140304450
 };
 

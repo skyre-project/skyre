@@ -263,7 +263,7 @@ struct TESNPC : public TESActorBase, public TESRaceForm, public BGSOverridePackC
     SKD_METHOD long long GetBaseOverlays();             // sub_1403c8d00
     SKD_METHOD unsigned GetNumBaseOverlays();           // sub_1403c8d90
     SKD_METHOD TESNPC* DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */);       // sub_1403cbca0
-    SKD_METHOD void sub_1403cc200(int points /* src: GUESS (medium) */, Opaque_1403cc200_list__p* list__p, int numSlots /* src: GUESS (medium) */, int totalWeight /* src: GUESS (medium) */, int scale /* src: GUESS (low) */); // sub_1403cc200
+    SKD_METHOD void DistributePoints(int points /* src: GUESS (medium) */, Opaque_1403cc200_list__p* list__p, int numSlots /* src: GUESS (medium) */, int totalWeight /* src: GUESS (medium) */, int scale /* src: GUESS (low) */); // sub_1403cc200
     SKD_METHOD char Load_1403bc130(TESFile* mod);       // sub_1403bc130
     SKD_METHOD void PrepareHeadGeometry(NiObject* object /* src: GUESS (medium) */, BGSHeadPart* owner /* src: GUESS (low) */, char flag /* src: GUESS (low) */);    // sub_1403c36c0
     SKD_METHOD void* BuildFaceTintEntries(clib::BSTArray<void>* outList /* src: GUESS (medium) */); // sub_1403c8870
@@ -330,7 +330,7 @@ struct TESNPC : public TESActorBase, public TESRaceForm, public BGSOverridePackC
     SKD_METHOD void CopyHeadData(TESNPC* src /* src: GUESS (high) */);       // sub_1403bdfc0
     SKD_METHOD long long InitHead(BSFaceGenNiNode* heldRef__p, Struct_140fcb560* arg /* src: GUESS (low) */); // sub_1403c3b70
     SKD_METHOD void SetAlternateHeadPartList(void **vals, unsigned n); // sub_1403c8e10
-    SKD_METHOD int sub_1403afeb0();                     // sub_1403afeb0
+    SKD_METHOD int GetSex();                     // sub_1403afeb0
     SKD_METHOD void* Destruct();                        // sub_1403bbb40
     SKD_METHOD float GetScaledHeight();                 // sub_1403c65c0
     SKD_METHOD unsigned short CopyFromTemplateForms(TESForm* templateForm /* src: GUESS (medium) */);           // sub_1403c1e30

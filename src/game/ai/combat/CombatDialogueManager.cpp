@@ -69,7 +69,7 @@ extern "C" float* BSAudioManager_GetListenerPosition(long long);  // 140cccf30
 extern "C" char sub_1405ec750(DialogueItem*);
 extern "C" long long* sub_1405ec790(DialogueItem*);
 extern "C" void* AIProcess_GetSoundHandle(AIProcess*, int);  // 1406f6ba0
-extern "C" long long sub_1403f2930(TESTopicInfo*);
+extern "C" long long BSTHashMap_Find_f2930(TESTopicInfo*);  // 1403f2930
 extern "C" void Actor_SpeakSoundFunction(Actor*, long long, void*, int, unsigned int, unsigned int, long long, long long, long long, int, long long, int, int, int);  // 14068d490
 extern "C" void DialogueItem_RunResult(DialogueItem*, int, int);  // 1405ec7b0
 extern "C" void sub_1405ec640(DialogueItem*);
@@ -225,7 +225,7 @@ __forceinline void PlayerSays(Actor* speaker, Actor* target, TESTopicInfo* info)
         const unsigned int length = Length(response);
         const int emotion = (int)response->unk10;  // src: GUESS (low), like the next one
         const unsigned int emotionValue = *((const unsigned int*)&response->unk10 + 1);
-        const long long sound = sub_1403f2930(info);
+        const long long sound = BSTHashMap_Find_f2930(info);
         Actor_SpeakSoundFunction(speaker, (long long)response->unk18, &voice, emotion, emotionValue, length, 0, 0, 0, 0, sound, 0, 0, 1);
         DialogueItem_RunResult(item, 0, 0);
     }

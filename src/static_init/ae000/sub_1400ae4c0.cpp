@@ -3,11 +3,11 @@
 // only the global / descriptor / helper / dtor addresses differ (see tricks.md).
 #include <stdlib.h>
 
-extern "C" void sub_14084c0c0(void* obj);
+extern "C" void CombatInventoryItemMagicT_RegisterFactories_4c0c0(void* obj);  // 14084c0c0
 extern "C" void dtor_1417a1960(void);
 extern "C" char DAT_1432547d0[];
 
 extern "C" void sub_1400ae4c0(void) {
-  sub_14084c0c0(DAT_1432547d0);
+  CombatInventoryItemMagicT_RegisterFactories_4c0c0(DAT_1432547d0);
   atexit((void(*)(void))dtor_1417a1960);
 }

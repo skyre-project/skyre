@@ -65,6 +65,6 @@ extern "C" __int64 sub_140c3a870(hkpConvexVerticesShape* self, Struct_140c3a870_
             --n;
         } while (n);
     }
-    self->sub_140c3b990((char*)vertsIn->unk00, vertsIn->unk0C, vertsIn->unk08);
+    self->copyVertexData((char*)vertsIn->unk00, vertsIn->unk0C, vertsIn->unk08);
     return (__int64)self;
 }

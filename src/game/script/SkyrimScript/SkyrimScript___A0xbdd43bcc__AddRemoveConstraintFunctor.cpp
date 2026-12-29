@@ -70,7 +70,7 @@ char SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor::WriteFlagIfMatching
 
 // sub_140a23590  name: SkyrimScript::`anonymous namespace'::AddRemoveConstraintFunctor::Load  // src: LE_MAP (?Load@AddRemoveConstraintFunctor@?A0xb57ff8e7@SkyrimScript@@MAE_NABVBSStorage@@I@Z, grow rv6 G3)
 // Deserialize transform/flag record from reader a2 into a1; swaps refcounted ref at a1+0x40. Returns success.
-unsigned int SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor::sub_140a23590(char* reader /* src: GUESS (medium) */) {
+unsigned int SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor::Load(char* reader /* src: GUESS (medium) */) {
     SKD_FN(140a23590);
     unsigned char succeeded;  // src: GUESS (medium) return value in al
     unsigned char flagByte;  // src: GUESS (medium) byte read into this+0x48

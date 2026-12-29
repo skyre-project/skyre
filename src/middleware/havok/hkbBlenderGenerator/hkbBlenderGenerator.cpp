@@ -342,7 +342,7 @@ struct TrackState {
 
 // sub_140b01840  name: hkbBlenderGenerator::collectBindables  // src: LE_MAP (?collectBindables@hkbBlenderGenerator@@UAEXAAVhkbBindableCollector@@@Z, matched by vtable slot 0x3 of hkbBlenderGenerator +1 more)
 // sub_140b01840: call a2's vtbl[0], then vtbl[3] on each child in self's array (self+0x60, count at self+0x68).
-long long hkbBlenderGenerator::sub_140b01840(void** collector /* name src: FO4_PDB */) {
+long long hkbBlenderGenerator::collectBindables_01840(void** collector /* name src: FO4_PDB */) {
     SKD_FN(140b01840);
     long long result = (*(Fn2*)(*(char**)collector))(collector, this);
     long long n = this->children.size;
@@ -355,7 +355,7 @@ long long hkbBlenderGenerator::sub_140b01840(void** collector /* name src: FO4_P
 
 // sub_140b018b0  name: hkbBlenderGenerator::Activate  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x4 of hkbNode; the name our header has for it from CommonLib; LE: activate)
 // sub_140b018b0: reset state on a1, grow array at a1+0x70, zero it, call sub_140b027f0, set flag via a2 on success.
-unsigned int hkbBlenderGenerator::sub_140b018b0(hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */) {
+unsigned int hkbBlenderGenerator::Activate_018b0(hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     SKD_FN(140b018b0);
     *(unsigned int*)&this->beginIntervalIndex = 0;
     *(unsigned int*)&this->endIntervalWeight = 0;
@@ -384,7 +384,7 @@ unsigned int hkbBlenderGenerator::sub_140b018b0(hkbContext* context /* src: FO4_
 
 // sub_140b01990  name: hkbBlenderGenerator::update  // src: LE_MAP (?update@hkbBlenderGenerator@@UAEXABVhkbContext@@M@Z in bsanimation:hkbBlenderGenerator.obj, pair by vtable; the FO4 pair, by string, has the same name; CommonLib: hkbBlenderGenerator::Update)
 // sub_140b01990: TthkbBlenderGenerator::update, TLS trace push, accumulate/wrap float timer, set flag, trace end.
-unsigned long long hkbBlenderGenerator::sub_140b01990(char** a2, float a3) {
+unsigned long long hkbBlenderGenerator::update(char** a2, float a3) {
     SKD_FN(140b01990);
     TraceBuf* tb = (TraceBuf*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b01990_cur* cur = (Struct_140b01990_cur*)tb->cur;
@@ -427,7 +427,7 @@ unsigned long long hkbBlenderGenerator::sub_140b01990(char** a2, float a3) {
 
 // sub_140b01b00  name: hkbBlenderGenerator::Deactivate  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x7 of hkbNode; the name our header has for it from CommonLib; LE: deactivate)
 // sub_140b01b00: release buffer at +0x80 via allocator vtbl+0x20, reset fields, zero 2-byte-stride byte array at +0x70.
-__int64 hkbBlenderGenerator::sub_140b01b00() {
+__int64 hkbBlenderGenerator::Deactivate_01b00() {
     SKD_FN(140b01b00);
     int v1 = this->sortedChildren.capacityAndFlags;
     this->sortedChildren.size = 0;
@@ -449,7 +449,7 @@ __int64 hkbBlenderGenerator::sub_140b01b00() {
 
 // sub_140b01cd0  name: hkbBlenderGenerator::isValid  // src: LE_MAP (?isValid@hkbBlenderGenerator@@UBE_NAAVhkStringPtr@@@Z, matched by vtable slot 0xa of hkbBlenderGenerator)
 // sub_140b01cd0: validates blender children (count, unspecified child, motion/non-parametric weights in [0,1]).
-char hkbBlenderGenerator::sub_140b01cd0(void* a2) {
+char hkbBlenderGenerator::isValid_01cd0(void* a2) {
     SKD_FN(140b01cd0);
     int n = (unsigned int)this->children.size;
     if (n == 0) {
@@ -489,7 +489,7 @@ char hkbBlenderGenerator::sub_140b01cd0(void* a2) {
 
 // sub_140b01e50  name: hkbBlenderGenerator::updateSync  // src: LE_MAP (?updateSync@hkbBlenderGenerator@@UAEXABVhkbContext@@AAUhkbNodeInfo@@@Z in bsanimation:hkbBlenderGenerator.obj, pair by vtable; the FO4 pair, by vttail_head, has the same name; CommonLib: hkbBlenderGenerator::UpdateSync)
 // sub_140b01e50: hkbBlenderGenerator::updateSync
-void hkbBlenderGenerator::sub_140b01e50(__int64* a2, char* a3) {
+void hkbBlenderGenerator::updateSync(__int64* a2, char* a3) {
     SKD_FN(140b01e50);
     Struct_140b01e50_outSync* outSync = (Struct_140b01e50_outSync*)a3;
     Struct_140b01e50_mon* mon = (Struct_140b01e50_mon*)TlsGetValue((*(unsigned int*)&hkMonitorStream_m_instance));
@@ -653,7 +653,7 @@ void hkbBlenderGenerator::sub_140b01e50(__int64* a2, char* a3) {
 
 // sub_140b02f20  name: hkbBlenderGenerator::getInternalState  // src: LE_MAP (?getInternalState@hkbBlenderGenerator@@UBEXAAVhkReferencedObject@@@Z, matched by vtable slot 0xe of hkbBlenderGenerator)
 // locals: src: GUESS (confidence: medium) (named from their use)
-__int64 hkbBlenderGenerator::sub_140b02f20(char* internalStateOut /* name src: FO4_PDB */) {
+__int64 hkbBlenderGenerator::getInternalState_02f20(char* internalStateOut /* name src: FO4_PDB */) {
     SKD_FN(140b02f20);
     hkMemoryAllocator* obj = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
     int stateCapacity = ((Struct_140b02f20_internalStateOut*)internalStateOut)->unk1C & 0x3FFFFFFF;
@@ -707,7 +707,7 @@ __int64 hkbBlenderGenerator::sub_140b02f20(char* internalStateOut /* name src: F
 // sub_140b030b0  name: hkbBlenderGenerator::setInternalState  // src: LE_MAP (?setInternalState@hkbBlenderGenerator@@UAEXABVhkReferencedObject@@@Z, matched by vtable slot 0x10 of hkbBlenderGenerator)
 // sub_140b030b0: grow-and-copy two uint16 buffers plus trailing scalar fields from a2 into a1
 // locals: src: GUESS (confidence: medium) (named from their use)
-unsigned int hkbBlenderGenerator::sub_140b030b0(char* internalStateIn /* name src: FO4_PDB */) {
+unsigned int hkbBlenderGenerator::setInternalState_030b0(char* internalStateIn /* name src: FO4_PDB */) {
     SKD_FN(140b030b0);
     int stateCapacity = this->childrenInternalStates.capacityAndFlags & 0x3FFFFFFF;
     if (stateCapacity < ((Struct_140b030b0_internalStateIn*)internalStateIn)->unk18) {

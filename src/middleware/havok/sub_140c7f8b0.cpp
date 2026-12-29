@@ -48,7 +48,7 @@ extern "C" void* sub_140c7f8b0(void* a1, void* a2, Struct_140c7f8b0_a3* a3, void
                 hkMemoryAllocator* mgr = tls->heap;
                 hkpShapeCollectionAgent* p = (hkpShapeCollectionAgent*)mgr->blockAlloc(0x68);
                 p->memSizeAndFlags = 0x68;
-                return p->sub_140c8e460((void**)a1, (char*)a2, (char**)a3, (char*)a4);
+                return p->ctor((void**)a1, (char*)a2, (char**)a3, (char*)a4);
             }
             if (r != 2)
                 return 0;

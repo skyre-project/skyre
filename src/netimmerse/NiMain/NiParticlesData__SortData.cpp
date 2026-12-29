@@ -22,8 +22,8 @@ struct Struct_140f14890_unk08_el {
     unsigned char unk00[0xC];  // 00
 };
 }
-extern "C" char* BSTArrayBase_ctor(void* a);
-extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);
+extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
+extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417efb40[];
 namespace {
@@ -95,10 +95,10 @@ struct Struct_140f14890_matrix {
 static_assert(sizeof(Struct_140f14890_matrix) == 0x18, "Struct_140f14890_matrix layout");
 }
 struct ScrapArr;
-extern "C" bool BSScrapArrayAllocator_Allocate(void* a, int count, int elemSize);
-extern "C" bool BSScrapArrayAllocator_Reallocate(void* a, unsigned int minCap, unsigned int n1, unsigned int gap, unsigned int n2, unsigned int elemSize);
-extern "C" long long NiParticlesData_SortData_QuickSort(void* a, int b, int c);
-extern "C" long long sub_140f14ae0(Struct_140f147a0* a1, int lo_index /* src: GUESS (high) */, int hi_index /* src: GUESS (high) */);
+extern "C" bool BSScrapArrayAllocator_Allocate(void* a, int count, int elemSize);  // 140ce1010
+extern "C" bool BSScrapArrayAllocator_Reallocate(void* a, unsigned int minCap, unsigned int n1, unsigned int gap, unsigned int n2, unsigned int elemSize);  // 140ce10a0
+extern "C" long long NiParticlesData_SortData_QuickSort(void* a, int b, int c);  // 140f14ae0
+extern "C" long long NiParticlesData_SortData_QuickSort(Struct_140f147a0* a1, int lo_index /* src: GUESS (high) */, int hi_index /* src: GUESS (high) */);  // 140f14ae0
 namespace {
 }
 
@@ -228,7 +228,7 @@ long long NiParticlesData__SortData::QuickSort(int lo_index /* src: GUESS (high)
         idx[(unsigned int)i] = pivIdx;
         result = (unsigned int)i;
         if (lo < i)
-            result = sub_140f14ae0(a1, lo, i - 1);
+            result = NiParticlesData_SortData_QuickSort(a1, lo, i - 1);
         if (hi_index <= i)
             break;
         lo = i + 1;

@@ -56,9 +56,9 @@ struct hkCpuJobThreadPool : public hkJobThreadPool {
     unsigned char _pad_33C[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char* sub_1410e4c90(char* cinfo);        // sub_1410e4c90
-    SKD_METHOD __int64 sub_1410e5130();                 // sub_1410e5130
-    SKD_METHOD int sub_1410e51d0();                     // sub_1410e51d0
+    SKD_METHOD char* ctor(char* cinfo);        // sub_1410e4c90
+    SKD_METHOD __int64 addThread();                 // sub_1410e5130
+    SKD_METHOD int removeThread();                     // sub_1410e51d0
     SKD_METHOD unsigned int isProcessing_1410e4fb0();   // sub_1410e4fb0
     SKD_METHOD void clearTimerData_1410e5070();         // sub_1410e5070
 };

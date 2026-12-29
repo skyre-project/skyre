@@ -83,7 +83,7 @@ struct ChildKey {
 // sub_140c8e460: hkpShapeCollectionAgent constructor. Sets up the agent (vtable, inline-storage hkArray of 16-byte
 // entries at +0x18), then iterates the collection shape's child keys, asking the dispatcher whether each child pair
 // is interesting and, if so, appending {key, child-agent created via the per-shape-type create function}.
-char* hkpShapeCollectionAgent::sub_140c8e460(void** a2, char* a3, char** a4, char* a5) {
+char* hkpShapeCollectionAgent::ctor(void** a2, char* a3, char** a4, char* a5) {
     SKD_FN(140c8e460);
     Struct_140c8e460_arr* arr = (Struct_140c8e460_arr*)&this->agents;
     *(char**)&this->contactMgr = a5;

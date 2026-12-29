@@ -50,7 +50,7 @@ struct MarketplaceMenu__InputHandler : public MenuEventHandler {
     void* unk30;                              // 30
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bool sub_140580b90();                    // sub_140580b90
+    SKD_METHOD bool CanProcess_80b90();                    // sub_140580b90
     SKD_METHOD char HandleCursorEvent(Struct_140580bc0* params /* src: GUESS (low) */); // sub_140580bc0
     SKD_METHOD char ProcessInputEvent(Struct_140581480* argBlock /* src: GUESS (low) */); // sub_140581480
     SKD_METHOD MarketplaceMenu__InputHandler* Destruct_140582370(char deleteFlags /* src: GUESS (high) bit 0 selects free-this */); // sub_140582370

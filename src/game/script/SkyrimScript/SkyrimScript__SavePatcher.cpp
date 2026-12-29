@@ -255,7 +255,7 @@ __forceinline bool IsMissing(BSScript__IVirtualMachine* vm, ObjPtr& shelf, const
 // Repairs a saved game: a script of the bookshelves had a bug, and a call of it may still be running. If the book that is taken away does not stand on the
 // shelf (in none of the 18 places), the number of books that the call works with becomes 0. Only the known version of the script is touched.
 // locals: src: GUESS (confidence: high) (named from their use)
-void SkyrimScript__SavePatcher::sub_1409ccc50(uint64_t* frame /* src: GUESS (medium) */, void* vm /* src: GUESS (low) */) {
+void SkyrimScript__SavePatcher::PlayerBookShelfContainerScript_RemoveBooks_FixBookAmount(uint64_t* frame /* src: GUESS (medium) */, void* vm /* src: GUESS (low) */) {
     SKD_FN(1409ccc50);
     using namespace bookshelf_fix;
     const FuncPtr held((char*)((Struct_1409ccc50_a0*)frame)->unk10);

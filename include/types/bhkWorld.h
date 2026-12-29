@@ -173,7 +173,7 @@ struct bhkWorld : public bhkSerializable {
     SKD_METHOD void Destruct();                         // sub_141048e80
     SKD_METHOD void ProcessBatchAdds(char mode /* src: GUESS (medium) */, long long payload /* src: GUESS (low) */); // sub_14104dfe0
     SKD_METHOD __int64 Teardown();                      // sub_14104e760
-    SKD_METHOD long long sub_14104e8e0();               // sub_14104e8e0
+    SKD_METHOD long long RemoveBatchedConstraints();               // sub_14104e8e0
     SKD_METHOD void ProcessDeferredQueue(void* reservedArg2 /* src: GUESS (low) */, void* reservedArg3 /* src: GUESS (low) */, BSLightingShaderProperty* queueArg /* src: GUESS (low) */); // sub_14104ea60
     SKD_METHOD void FlushPendingRemovals();             // sub_14104eca0
     SKD_METHOD bool RemoveEntity(void* entry__p);       // sub_14104f7f0

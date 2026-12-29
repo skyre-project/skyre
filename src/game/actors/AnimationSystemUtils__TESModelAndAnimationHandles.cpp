@@ -59,7 +59,7 @@ extern "C" char DAT_1417e2dc8[];
 extern "C" char DAT_1417e2e68[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1417ef648[];
-extern "C" char sub_140549600(void* a, void* unused, void* c);
+extern "C" char AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(void* a, void* unused, void* c);  // 140549600
 extern "C" char AnimationSystemUtils_QueueAnimationsForProject_466d0(void* a, void* b, void* c);  // 1405466d0
 extern "C" char* sub_14019b980(void* self);
 struct BSStringPool__Entry;
@@ -86,7 +86,7 @@ struct Coll {
 }
 struct AnimationSystemUtils__TESModelAndAnimationHandles;
 struct Opaque_140152454_a1;
-extern "C" AnimationSystemUtils__TESModelAndAnimationHandles* TESModelDB_TESQueuedHandles_dtor_52890(void* a1, char a2);
+extern "C" AnimationSystemUtils__TESModelAndAnimationHandles* TESModelDB_TESQueuedHandles_dtor_52890(void* a1, char a2);  // 140152890
 
 // sub_140151f40  name: AnimationSystemUtils::TESModelAndAnimationHandles::TESModelAndAnimationHandles  // src: FO4_PDB (AnimationSystemUtils::TESModelAndAnimationHandles::TESModelAndAnimationHandles, vtref sim 0.85)
 // sub_140151f40 -- TESModelAndAnimationHandles ctor: base BSQueuedResourceCollection ctor (sub_140fc8380), temporary base
@@ -150,7 +150,7 @@ long long AnimationSystemUtils__TESModelAndAnimationHandles::ProcessQueuedHandle
                     if ((int)lastEntry >= 0)
                         tableBase = (char*)this->entryData;
                     Struct_140546b00_entry2* entry3 = (Struct_140546b00_entry2*)((Struct_AnimationSystemUtils__TESModelAndAnimationHandles_unk60_el*)tableBase)[(size_t)index].unk00;  // src: GUESS (low) (third entry fetch)
-                    if (sub_140549600(entry3->unk28, 0, &resultA) && (AnimationSystemUtils_QueueAnimationsForProject_466d0((void*)resultA, &coll, &resultB) || dispatch))
+                    if (AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(entry3->unk28, 0, &resultA) && (AnimationSystemUtils_QueueAnimationsForProject_466d0((void*)resultA, &coll, &resultB) || dispatch))
                         dispatch = 1;
                 }
             }

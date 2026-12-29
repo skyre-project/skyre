@@ -24,7 +24,7 @@ struct SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long* sub_140a43770(unsigned long long* a2 /* src: GUESS (low) (out result buffer) */); // sub_140a43770
     SKD_METHOD char SaveBoolValue(char* stream /* src: GUESS (medium) */); // sub_140a43b40
-    SKD_METHOD __int64 sub_140a43bf0(__int64* target /* src: GUESS (low) */); // sub_140a43bf0
+    SKD_METHOD __int64 Load(__int64* target /* src: GUESS (low) */); // sub_140a43bf0
     SKD_METHOD SkyrimScript___A0xa72c052e__ForceAddRemoveRagdollFunctor* Reset(unsigned int flags /* src: GUESS (low) */); // sub_140a50fc0
 };
 

@@ -14,5 +14,5 @@ extern "C" void* sub_140ab8590(void) {
     hkMemoryAllocator* obj = tls->heap;
     hkBsdSocket* p = (hkBsdSocket*)obj->blockAlloc(0x48);
     p->memSizeAndFlags = 0x48;
-    return p->sub_140abaa80(0xFFFFFFFFFFFFFFFFull);
+    return p->ctor(0xFFFFFFFFFFFFFFFFull);
 }

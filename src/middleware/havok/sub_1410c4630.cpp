@@ -19,7 +19,7 @@ extern "C" __m128 sub_1410c4630(hkpConvexVerticesShape* a1, void* a2, __m128* a3
     buf.data = 0;
     buf.count = 0;
     buf.cap = 0x80000000;
-    a1->sub_140c3abd0((char*)&buf);
+    a1->getOriginalVertices((char*)&buf);
     __m128 v6 = _mm_setzero_ps();
     if (buf.count >= 4) {
         int i = 0;

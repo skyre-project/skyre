@@ -687,8 +687,8 @@ __forceinline float maxss(float a, float b) {
 }
 
 }
-extern "C" void* sub_1401645d0(void*);
-extern "C" unsigned int sub_1401697f0(void*);
+extern "C" void* ExtraDataList_GetGlobal(void*);  // 1401645d0
+extern "C" unsigned int ExtraDataList_GetDetachTime(void*);  // 1401697f0
 
 // sub_1402bbc80  name: TESObjectCELL::CreateCellData  // src: LE_MAP (?CreateCellData@TESObjectCELL@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1402bbc80 -- under alloc-tag scope 0x6a: (re)create the owner's +0x68 sub-object, whose
@@ -1703,14 +1703,14 @@ LOADED_CELL_DATA* TESObjectCELL::AcquireLightingTemplateRef() {
 void* TESObjectCELL::GetOwnershipGlobal() {
     SKD_FN(1402be5d0);
     char* a = (char*)this;
-    return sub_1401645d0(a + 0x48);
+    return ExtraDataList_GetGlobal(a + 0x48);
 }
 
 // sub_1402be600  name: TESObjectCELL::GetDetachTime  // src: FO4_PDB (TESObjectCELL::GetDetachTime; confidence: high; stands at the same place in 3 paired functions; size 1.0)
 unsigned int TESObjectCELL::GetDetachTime() {
     SKD_FN(1402be600);
     char* a = (char*)this;
-    return sub_1401697f0(a + 0x48);
+    return ExtraDataList_GetDetachTime(a + 0x48);
 }
 
 // sub_1402bf550  name: TESObjectCELL::SetInterior  // src: FO4_PDB (TESObjectCELL::SetInterior; confidence: high; stands at the same place in 3 paired functions; size 1.29)

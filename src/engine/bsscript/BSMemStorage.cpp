@@ -29,7 +29,7 @@ struct TagScope {
 
 // sub_14148ada0  name: ReadVersionedUInt64  // src: GUESS (confidence: medium) (version<2 reads 8 bytes from stream with optional byteswap; otherwise delegates to reader vtable slo)
 // Reconstructs sub_14148ada0: reads a 64-bit value from a stream or delegates to a secondary reader.
-bool BSMemStorage::sub_14148ada0(SkyrimScript__DataFileHandleReaderWriter* reader /* src: GUESS (low) */, uint16_t version /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (high) */) {
+bool BSMemStorage::ReadVersionedUInt64(SkyrimScript__DataFileHandleReaderWriter* reader /* src: GUESS (low) */, uint16_t version /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (high) */) {
     SKD_FN(14148ada0);
     TagScope tag(0x18);  // src: GUESS (low)
     if (version < 2) {

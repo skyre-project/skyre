@@ -269,7 +269,7 @@ extern "C" char DAT_1418292b0[];
 extern "C" char DAT_1420bce08[];
 extern "C" void BSTArrayHeapAllocator_ctor(void* arr);  // 140ce0cb0
 extern "C" void BSTArrayBase_ctor(void* base);  // 140ce0970
-extern "C" void sub_1402f7610(NiObjectNET* water, void* planes);
+extern "C" void BSVisit_TraverseScenegraphAVObjects_CurrentPlaneCollector(NiObjectNET* water, void* planes);  // 1402f7610
 extern "C" void NiAVObject_Update(void* recv, void* x);  // 140ee0930
 extern "C" bhkNiCollisionObject* bhkCollisionObject_GetbhkCollisionObject(void* x);  // 1401900a0
 extern "C" void* bhkCollisionObject_func(bhkCollisionObject* x);  // 1402fa190
@@ -338,7 +338,7 @@ void TESObjectREFR::InitHavokForWaterfall() {
     BSTArrayHeapAllocator_ctor(planes);
     BSTArrayBase_ctor(&((Struct_1402edbb0_planes*)planes)->unk10);
     _InterlockedIncrement((volatile long*)&obj3->_refCount);
-    sub_1402f7610(obj3, planes);
+    BSVisit_TraverseScenegraphAVObjects_CurrentPlaneCollector(obj3, planes);
     unsigned count = ((Struct_1402edbb0_planes*)planes)->unk10;
 
     if (count) {

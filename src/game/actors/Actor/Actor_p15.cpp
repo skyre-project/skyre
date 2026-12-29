@@ -626,7 +626,7 @@ struct Struct_1406d63e0_effects {
 static_assert(sizeof(Struct_1406d63e0_effects) == 0x20, "Struct_1406d63e0_effects layout");
 }
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
-extern "C" void sub_1405d5af0(Actor* self);
+extern "C" void PreloadWornItemEnchants_d5af0(Actor* self);  // 1405d5af0
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420dba18[];
 namespace {
@@ -1556,7 +1556,7 @@ long long Actor::PreloadPermanentMagic() {
         }
     }
 
-    ::sub_1405d5af0(this);
+    ::PreloadWornItemEnchants(this);
     TESForm* obj = BGSDefaultObjectManager_GetDefaultObject(0x18);  // src: GUESS (medium)
     long long result = (long long)obj;  // src: GUESS (low)
     if (obj) {

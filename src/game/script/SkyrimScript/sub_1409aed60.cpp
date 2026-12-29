@@ -30,12 +30,12 @@ struct Struct_1409aed60_self {
 };
 static_assert(sizeof(Struct_1409aed60_self) == 0x50, "Struct_1409aed60_self layout");
 }
-extern "C" bool sub_1409cf9b0(BSStorage* self, unsigned int v);
+extern "C" bool GameScript_WriteFormIDToSave(BSStorage* self, unsigned int v);  // 1409cf9b0
 extern "C" int BSStream_WriteUInt32(void* self, unsigned int value);  // 1409b0ce0
-extern "C" bool sub_1409adfc0(SkyrimScript__Internal__CallbackList* a, void* b, void* c);
+extern "C" bool SkyrimScript_Internal_CallbackList_Load(SkyrimScript__Internal__CallbackList* a, void* b, void* c);  // 1409adfc0
 
 extern "C" bool sub_1409aed60(Struct_1409aed60_self* self /* src: GUESS (medium) */, SkyrimScript__SaveFileHandleReaderWriter* other /* src: GUESS (low) */, SaveStorageWrapper* ctx /* src: GUESS (low) */) {
-    if (!sub_1409cf9b0(ctx, self->unk18))
+    if (!GameScript_WriteFormIDToSave(ctx, self->unk18))
         return 0;
     unsigned checkResult = BSStream_WriteUInt32(ctx, self->unk2C - self->unk30);  // src: GUESS (medium)
     if (checkResult)
@@ -64,7 +64,7 @@ extern "C" bool sub_1409aed60(Struct_1409aed60_self* self /* src: GUESS (medium)
         if (keepGoing != 1)
             break;
         SkyrimScript__Internal__CallbackList* child;  // src: GUESS (medium)
-        allPassed = allPassed && (child = (SkyrimScript__Internal__CallbackList*)cur->unk08) != 0 && sub_1409adfc0(child, other, ctx);  // src: GUESS (low)
+        allPassed = allPassed && (child = (SkyrimScript__Internal__CallbackList*)cur->unk08) != 0 && SkyrimScript_Internal_CallbackList_Load(child, other, ctx);  // src: GUESS (low)
         keepGoing = allPassed;
         do
             ++cur;

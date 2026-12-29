@@ -25,7 +25,7 @@ struct AllocFunctor {
 // sub_140188c70  name: BSTArray_Contains  // src: GUESS (confidence: medium) (linear scan of self's data at +0x10 up to size +0x20 for item, returns found flag)
 // sub_140188c70 -- "does the registry array contain `item`?" under the global spin lock and TLS alloc-tag 0x61.
 // self: BSTArray<void*> {data +0x10, size +0x20}. Returns true when found.
-bool ExtraPromotedRef::sub_140188c70(TESForm* item /* src: GUESS (medium) */) {
+bool ExtraPromotedRef::BSTArray_Contains(TESForm* item /* src: GUESS (medium) */) {
     SKD_FN(140188c70);
     unsigned prevTag = h8_tlsAllocTag;  // src: GUESS (medium) saved TLS tag, restored on exit
     h8_tlsAllocTag = 0x61;

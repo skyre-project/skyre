@@ -56,7 +56,7 @@ struct BSPlatform__BSUserContentCollection {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char* BSUserContentCollection(char* a2); // sub_1405acdb0
-    SKD_METHOD BSPlatform__BSUserContentCollection* sub_1405ad950(unsigned int flags /* src: GUESS (medium) */); // sub_1405ad950
+    SKD_METHOD BSPlatform__BSUserContentCollection* BSPlatform_ScalarDeletingDtor(unsigned int flags /* src: GUESS (medium) */); // sub_1405ad950
     SKD_METHOD BSPlatform__BSUserContentCollection* BSUserContentCollection_141274f70(); // sub_141274f70
     SKD_METHOD BSPlatform__BSUserContentCollection* sub_1412750d0(long long arg /* src: GUESS (low) */); // sub_1412750d0
     SKD_METHOD BSPlatform__BSUserContentCollection* BSUserContentCollectionDerived(long long a2); // sub_141275120

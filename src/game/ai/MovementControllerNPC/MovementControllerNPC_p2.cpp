@@ -285,8 +285,8 @@ extern "C" long long MovementControllerNPC_DoSetKeepOffsetFromActor(MovementCont
 extern "C" long long MovementControllerNPC_DoSetMotionDrivenHorseControls(MovementControllerNPC* a1);  // 1407985d0
 extern "C" long long sub_1406a98a0(void* p1, MovementMessageMovementTypeChange* p2);
 extern "C" int Actor_GetDesiredProcessLevel(void*);  // 140688e40
-extern "C" unsigned char sub_141216030(void* p, void* a2, void* a3);
-extern "C" bool sub_1412160b0(void* obj, void* arg);
+extern "C" unsigned char FindArbiterByNameFunctor_16030(void* p, void* a2, void* a3);  // 141216030
+extern "C" bool FindAgentByNameFunctor_160b0(void* obj, void* arg);  // 1412160b0
 namespace {
 // Struct_1407968e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407968e0_a1 {
@@ -534,7 +534,7 @@ bool MovementControllerNPC::FindMatchingEntry(void* key /* src: GUESS (low) */, 
             // Flag at 0x10 selects an indirect (heap) array instead of inline storage.
             if (this->arbiterCapacity >= 0)
                 entries = *(unsigned long long**)entries;
-            if (sub_141216030((void*)(entries[scanIndex] & ~1ULL), key, resultRef))
+            if (FindArbiterByNameFunctor_16030((void*)(entries[scanIndex] & ~1ULL), key, resultRef))
                 matchIndex = scanIndex;
             scanIndex++;
             if (scanIndex >= entryCount)

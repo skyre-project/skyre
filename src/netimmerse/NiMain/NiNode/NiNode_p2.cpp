@@ -175,7 +175,7 @@ typedef unsigned (*Hash)(void*, unsigned);
 typedef bool (*Eq)(void*, unsigned, unsigned);
 typedef void (*Op)(void*, void*);
 }
-extern "C" bool sub_1401ee0e0(NiNode* node, char* map, unsigned* cursor);
+extern "C" bool SwapTexturesRecurse_ee0e0(NiNode* node, char* map, unsigned* cursor);  // 1401ee0e0
 extern "C" char DAT_14331c660[];
 namespace {
 struct RelPtr {
@@ -315,7 +315,7 @@ struct NiNodeObj : NodeMid {
 // +8 bucket-of-key, +0x10 key-equals, +0x20 free-entry, +0x30 destroy-entry; buckets at +0x10, count +0x18).
 // For a leaf, look up the entry at the running cursor *a3; mark the owner (+0xf4 |= 1) or rewire a
 // proxy object's resource, then erase the entry and return true when the map becomes empty.
-bool NiNode::sub_1401ee0e0(char* map__p /* src: GUESS (medium) */, unsigned* cursor /* src: GUESS (medium) */) {
+bool NiNode::SwapTexturesRecurse(char* map__p /* src: GUESS (medium) */, unsigned* cursor /* src: GUESS (medium) */) {
     BSMapBase* map = (BSMapBase*)map__p;
     SKD_FN(1401ee0e0);
     NiNode* node /* src: GUESS (medium) */ = this;
@@ -328,7 +328,7 @@ bool NiNode::sub_1401ee0e0(char* map__p /* src: GUESS (medium) */, unsigned* cur
         for (long long offset = 0;; offset += 8) {  // src: GUESS (medium) -- byte offset into child array
             NiNode* child = (NiNode*)(*(char**)(offset + (char*)childHost->unk118));  // src: GUESS (medium) -- child node
             if (child) {
-                if (::sub_1401ee0e0(child, (char*)map, cursor)) return true;
+                if (::SwapTexturesRecurse(child, (char*)map, cursor)) return true;
             }
             if (++childIndex >= childCount) return false;
         }

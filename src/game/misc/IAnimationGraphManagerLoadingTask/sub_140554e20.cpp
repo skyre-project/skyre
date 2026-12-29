@@ -13,7 +13,7 @@ struct Blob {
 extern "C" char* BSTArrayBase_ctor(void* a /* src: GUESS (low) */);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr /* src: GUESS (medium) */);  // 140ce11f0
-extern "C" unsigned char sub_140bc0560(BSAnimationGraphManager* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */);
+extern "C" unsigned char BSAnimationGraphManager_SetTargets(BSAnimationGraphManager* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */);  // 140bc0560
 
 extern "C" void sub_140554e20(IAnimationGraphManagerLoadingTask* self /* src: GUESS (high) */) {
     char* heldRef = ((char* (*)(char*))(*(IAnimationGraphManagerLoadingTask_vtbl**)(self))->GetGraphManagerToLoad)((char*)self);  // src: GUESS (medium)
@@ -32,7 +32,7 @@ extern "C" void sub_140554e20(IAnimationGraphManagerLoadingTask* self /* src: GU
     BSTArrayBase_ctor(dataPtr);
     if ((*(bool (**)(char*, Blob*))(*(char**)heldRef + 0x20))(heldRef, &sizeBlk)) {
         BSAnimationGraphManager* tempRef = 0;  // src: GUESS (medium) [retyped tempRef -> BSAnimationGraphManager: GUESS (confidence: low), read off the code]
-        if ((*(bool (**)(char*, BSAnimationGraphManager**))(*(char**)heldRef + 0x10))(heldRef, &tempRef) && sub_140bc0560(tempRef, &sizeBlk))
+        if ((*(bool (**)(char*, BSAnimationGraphManager**))(*(char**)heldRef + 0x10))(heldRef, &tempRef) && BSAnimationGraphManager_SetTargets(tempRef, &sizeBlk))
             (*(void (**)(char*))(*(char**)heldRef + 0x60))(heldRef);
         BSAnimationGraphManager* tempObj = tempRef;  // src: GUESS (medium)
         if (tempObj && _InterlockedExchangeAdd((volatile long*)&tempObj->_refCount, -1) == 1)

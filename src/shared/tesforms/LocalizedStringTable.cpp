@@ -160,7 +160,7 @@ inline void release(void** slot) {
 
 // sub_140211cf0  name: `anonymous namespace'::StringFileInfo::ResolveID  // src: FO4_PDB (?ResolveID@StringFileInfo@?A0x8c85898e@@QEAAXIAEAVBSFixedStringCS@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
 // Reads an indexed string from a table or a locked stream into a3 under TLS alloc-tag 0x64.
-void LocalizedStringTable::sub_140211cf0(int key /* src: GUESS (low) */, char** outStr /* src: GUESS (medium) */) {
+void LocalizedStringTable::ResolveID(int key /* src: GUESS (low) */, char** outStr /* src: GUESS (medium) */) {
     SKD_FN(140211cf0);
     TagScope tag;  // src: GUESS (medium) TLS alloc-tag guard
     if (!key) {

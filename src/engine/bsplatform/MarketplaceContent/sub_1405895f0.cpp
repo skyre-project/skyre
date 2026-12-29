@@ -27,7 +27,7 @@ struct Str {
     ~Str() { FreeBlockAndNull(&p); }
 };
 }
-extern "C" void* sub_1415bde20(void* record, Str name) throw(...);  // 1415bde20: destroys name
+extern "C" void* MarketplaceContent_ctor_bde20(void* record, Str name) throw(...);  // 1415bde20: destroys name
 namespace {
 // the 0x168-byte record read from the content of that name
 struct Buf {
@@ -35,7 +35,7 @@ struct Buf {
     bool flag;       // 0xE5
     char unkE6[0x168 - 0xE6];
     // the name is the object's own string when set, otherwise the global default
-    __forceinline Buf(MarketplaceContent* self) { sub_1415bde20(this, self->unk20 ? (const char*)self->unk20 : str_Empty_19); }
+    __forceinline Buf(MarketplaceContent* self) { MarketplaceContent_ctor_bde20(this, self->unk20 ? (const char*)self->unk20 : str_Empty_19); }
     ~Buf() { MarketplaceContent_dtor_bdb80((MarketplaceContent*)this); }
 };
 }

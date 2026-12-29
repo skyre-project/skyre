@@ -40,7 +40,7 @@ struct Opaque_140511680_a1;
 extern "C" char* DAT_1431fd0e8;
 extern "C" char DAT_1420b3360[];
 
-extern "C" void sub_140514ca0(void* base, void* val, unsigned int param3);
+extern "C" void BSResource_EntryQueue_Push_14ca0(void* base, void* val, unsigned int param3);  // 140514ca0
 
 extern "C" unsigned int sub_140511680(Opaque_140511680_a1* a1 /* src: GUESS (low) (compared against each entry's owner) */) {
     BGSTerrainQueueManager* mgr = (BGSTerrainQueueManager*)BSResource_EntryDB_BGSBtrDB_DB_pInstance;  // src: GUESS (medium) (manager singleton global)
@@ -80,7 +80,7 @@ extern "C" unsigned int sub_140511680(Opaque_140511680_a1* a1 /* src: GUESS (low
                 }
                 rc = _InterlockedCompareExchange((volatile long*)&claimed->unk0C, 0x40000000, 0x30000001);
             } while (rc != 0x30000001);
-            sub_140514ca0(mgrReload->releasedEntryQueue, claimed, mgrReload->activeQueueIndex + 1);
+            BSResource_EntryQueue_Push_14ca0(mgrReload->releasedEntryQueue, claimed, mgrReload->activeQueueIndex + 1);
         }
     LABEL_15:;
     }

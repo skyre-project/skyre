@@ -93,7 +93,7 @@ __forceinline uint8_t PeekChar(char* s) {
 
 // sub_140cc79d0  name: hkXmlLexAnalyzer::hkXmlLexAnalyzer  // src: EXE (RTTI hkXmlLexAnalyzer; stores its vtable into this last (constructor), in no vtable slot)
 // sub_140cc79d0: hkXmlLexAnalyzer ctor (vptr, +8 = 0x1ffff, base init at +0x10, +0x50 = 0)
-char* hkXmlLexAnalyzer::sub_140cc79d0(hkStreamReader* reader /* src: FO4_PDB */ /* name src: FO4_PDB */) {
+char* hkXmlLexAnalyzer::ctor(hkStreamReader* reader /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     SKD_FN(140cc79d0);
     *(unsigned int*)&this->memSizeAndFlags = 0x1ffff;
     *(void**)this = DAT_141a1f1d0;

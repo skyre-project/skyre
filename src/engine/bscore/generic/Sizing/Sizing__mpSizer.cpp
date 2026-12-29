@@ -72,7 +72,7 @@ static_assert(sizeof(Struct_1415f9ba0_record) == 0x30, "Struct_1415f9ba0_record 
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void* __cdecl crt_memmove(void** dst, const void** src, size_t size);  // 1415a97f2
-extern "C" __int64 sub_1415e7470(char* a1, void* a2);
+extern "C" __int64 RemovePointerFromArray_e7470(char* a1, void* a2);  // 1415e7470
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" long long* std_vector_T_Emplace_reallocate_34660(long long* v, long long* pos, long long* val);  // 140134660
@@ -192,7 +192,7 @@ char Sizing__mpSizer::RemoveChild(void* key /* src: GUESS (high) */) {
     long long offset = index * 8;  // src: GUESS (medium) byte offset of the matched slot
     void* pair = entry->unk00;  // src: GUESS (medium) object released below
     void* (*unlinkFn)(void*, void*) = *(void* (**)(void*, void*))(*(char**)this + 0x68);  // src: GUESS (medium) unlink vfunc
-    if ((void*)unlinkFn == (void*)::sub_1415e7470) {
+    if ((void*)unlinkFn == (void*)::RemovePointerFromArray) {
         char* end = (char*)this->childrenEnd;  // src: GUESS (medium) end of inline list
         char* cur = (char*)this->childrenBegin;  // src: GUESS (medium) inline list cursor
         if (cur != end) {
@@ -243,7 +243,7 @@ char Sizing__mpSizer::RemoveObject(void* obj /* src: GUESS (medium) */) {
             return 0;
     }
     void* hook = (*(const Sizing__mpSizer_vtbl**)this)->vfD;  // vtable slot 0x68 (src: GUESS (low))
-    if (hook == (void*)::sub_1415e7470) {
+    if (hook == (void*)::RemovePointerFromArray) {
         char* listEnd = (char*)this->childrenEnd;  // src: GUESS (low)
         char* pos = (char*)this->childrenBegin;  // src: GUESS (low)
         if (pos != listEnd) {
@@ -286,7 +286,7 @@ void Sizing__mpSizer::sub_1415f96c0() {
         void* payload = wrapper->unk00;  // src: GUESS (medium) object owned by the wrapper
         if (payload) {
             auto virtFn68 = *reinterpret_cast<__int64 (**)(char*, void*)>(*reinterpret_cast<char**>(self) + 0x68);  // src: GUESS (medium) vtable slot 0x68
-            if (virtFn68 == &::sub_1415e7470) {
+            if (virtFn68 == &::RemovePointerFromArray) {
                 void** listEnd = (void**)self->childrenEnd;  // src: GUESS (medium) list end
                 void** listCur = (void**)self->childrenBegin;  // src: GUESS (medium) list cursor
                 if (listCur != listEnd) {

@@ -24,7 +24,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141805898[];
 
 // sub_1409bac30  name: SkyrimScript::`anonymous namespace'::FindRefrObjVisitor::Visit  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of InventoryChanges::IItemChangeVisitor; the LE vtable of the class has the same number of slots and this function there; 10 of 10 other sourced functions in this slot have the name)
-int SkyrimScript___A0x74852251__FindRefrObjVisitor::sub_1409bac30(char* container__p /* src: GUESS (low) */) {
+int SkyrimScript___A0x74852251__FindRefrObjVisitor::Visit(char* container__p /* src: GUESS (low) */) {
     InventoryEntryData* container = (InventoryEntryData*)container__p;
     SKD_FN(1409bac30);
     __int64 smartPtr[2];  // src: GUESS (medium)

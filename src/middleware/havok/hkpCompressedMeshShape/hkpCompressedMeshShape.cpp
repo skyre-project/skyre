@@ -251,7 +251,7 @@ __forceinline void FillFromChunk(const hkpCompressedMeshShape& mesh, int chunkIn
 
 // sub_1410e55b0  name: hkpCompressedMeshShape::hkpCompressedMeshShape  // src: EXE (RTTI hkpCompressedMeshShape; stores its vtable into this last (constructor), in no vtable slot)
 // Constructor for hkpCompressedMeshShape-like object: base init, vtables, field defaults.
-char* hkpCompressedMeshShape::sub_1410e55b0(int a2, float value /* src: GUESS (low) */) {
+char* hkpCompressedMeshShape::ctor(int a2, float value /* src: GUESS (low) */) {
     SKD_FN(1410e55b0);
     hkpShapeCollection_ctor((char*)this, (char*)(intptr_t)0x10, (char*)(intptr_t)6);
     this->bitsPerWIndex = a2 + 1;

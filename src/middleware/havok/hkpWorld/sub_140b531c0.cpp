@@ -982,9 +982,9 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* a1, const Cinfo* a2, unsigne
     *(uint32_t*)&((Struct_140b531c0_bodyCinfo*)bodyCinfo)->unkA0 = 0;
     hkpRigidBody* p2d0 = (hkpRigidBody*)hkThreadAlloc(0x2d0);
     p2d0->memSizeAndFlags = 0x2d0;
-    char* v138 = p2d0->sub_140b4c880(bodyCinfo);
+    char* v138 = p2d0->ctor(bodyCinfo);
     *(char**)&self_->fixedRigidBody = v138;
-    self_->sub_140b54b70((long long*)v138, 1);
+    self_->addEntity((long long*)v138, 1);
     hkReferencedObject_RemoveReference((RefObj*)self_->fixedRigidBody);
 
     int8_t v139 = (int8_t)cinfo->unk28;

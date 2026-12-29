@@ -132,7 +132,7 @@ struct RefObj_140433120 {
 }
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void TES_CreateTextureImage(void* a, void* b, void** pp, void* c, unsigned char flag);  // 1401a44d0
-extern "C" int sub_1403afeb0(char* self);
+extern "C" int TESActorBase_GetSex(char* self);  // 1403afeb0
 extern "C" void TESNPC_CalculateBodyTintColor(char* self, float* out, char* effect, bool recompute);  // 1403bfe40
 extern "C" void* sub_1403c8870(char* a1, char* a2);
 extern "C" void BSFaceGenManager_GetFaceGenModel(BSFaceGenManager* self, void* key, void* src, RefObj_140433120** out, bool load, bool flag);  // 140432630
@@ -169,7 +169,7 @@ namespace {
 // Opaque_1404327b0_queue: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404327b0_queue;
 extern "C" char* DAT_1431e1180;
-extern "C" void BSFaceGenModelMap_RemoveAllUnusedModels(void*);
+extern "C" void BSFaceGenModelMap_RemoveAllUnusedModels(void*);  // 140436230
 extern "C" char sub_140434470(void*, void*);
 namespace {
 // Struct_140432820_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -181,15 +181,15 @@ static_assert(sizeof(Struct_140432820_self) == 0x20, "Struct_140432820_self layo
 }
 // Opaque_140432820_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140432820_self;
-extern "C" void BSFaceGenDB_FlushReleases(unsigned char b);
-extern "C" void BSFaceGenModelMap_UnloadAllMeshData(void* p);
+extern "C" void BSFaceGenDB_FlushReleases(unsigned char b);  // 1404290e0
+extern "C" void BSFaceGenModelMap_UnloadAllMeshData(void* p);  // 140436400
 struct BSDynamicTriShape;
 extern "C" char DAT_1431e76a8[];
-extern "C" long long NiObjectNET_GetExtraData(NiObjectNET*, void*);
-extern "C" char* CompactingStore_Accessor_ctor_e4800(void*);
-extern "C" void* CompactingStore_Accessor_dtor(void*);
-extern "C" long long BSFaceGenBaseMorphExtraData_AccessBaseVerts(long long, void*);
-extern "C" void BSDynamicTriShape_UpdateDynamicPositions(BSDynamicTriShape*, void*, char);
+extern "C" long long NiObjectNET_GetExtraData(NiObjectNET*, void*);  // 140eeae90
+extern "C" char* CompactingStore_Accessor_ctor_e4800(void*);  // 140ce4800
+extern "C" void* CompactingStore_Accessor_dtor(void*);  // 140ce48c0
+extern "C" long long BSFaceGenBaseMorphExtraData_AccessBaseVerts(long long, void*);  // 140438cd0
+extern "C" void BSDynamicTriShape_UpdateDynamicPositions(BSDynamicTriShape*, void*, char);  // 140efd7c0
 #define VT(obj, off) ((*(void***)(obj))[(off) / 8])
 namespace {
 struct Tmp {
@@ -287,11 +287,11 @@ struct RefObj_140432ca0 {
     unsigned char unk98[0x1];           // 98 only its address is used: extent unknown
 };
 }
-extern "C" char BSFaceGenModel_CreateNewMesh(char* a1, char** a2);
+extern "C" char BSFaceGenModel_CreateNewMesh(char* a1, char** a2);  // 1404352c0
 extern "C" char sub_1404354b0(char* a1, long long a2, char* a3, char** a4, float a5);
-extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);
-extern "C" float BSFixedString_Release(void*);
-extern "C" void NiObjectNET_SetName(char* a, void* b);
+extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
+extern "C" float BSFixedString_Release(void*);  // 140eb1100
+extern "C" void NiObjectNET_SetName(char* a, void* b);  // 140eeac80
 extern "C" float DAT_141b5be28;
 extern "C" unsigned char DAT_1420b0748;
 extern "C" char DAT_14331d760[];
@@ -372,18 +372,18 @@ struct ScrapArray {
 };
 static_assert(sizeof(ScrapArray) == 0x20, "retail BSScrapArray size");
 }
-extern "C" void* TESModelDB_TESQueuedHandles_dtor_528e0(void* a1, char a2);
+extern "C" void* TESModelDB_TESQueuedHandles_dtor_528e0(void* a1, char a2);  // 1401528e0
 extern "C" void sub_1401d1790(void* self, void* obj, void* x);
-extern "C" unsigned long long TESModel_QueueTextures(char* a1, char* a2, int a3);
-extern "C" void BGSTextureSet_QueueTextureSet(BGSTextureSet* self, unsigned id, QueuedFile* extra, bool flag);
+extern "C" unsigned long long TESModel_QueueTextures(char* a1, char* a2, int a3);  // 1401eb7e0
+extern "C" void BGSTextureSet_QueueTextureSet(BGSTextureSet* self, unsigned id, QueuedFile* extra, bool flag);  // 14032dad0
 extern "C" void sub_1403c39c0(TESNPC* param_1, void** param_2);
-extern "C" long long BSFaceGenDB_TRI_QueuedHandles_AddRequest(char* a1, char* a2, void* a3);
-extern "C" char* BSAutoQueuedResourceCollection_arrow_34850(char* a1);
-extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);
-extern "C" void QueuedFile_QueueMe(char* self);
-extern "C" void* BSQueuedResourceCollectionBase_ctor_c8380(char* self, unsigned int a2, QueuedFile* a3);
-extern "C" void BSTextureDB_QueuedHandles_AddRequest_d6990(char* a1, const char* a2, bool a3, char a4, unsigned a5, unsigned char a6);
+extern "C" long long BSFaceGenDB_TRI_QueuedHandles_AddRequest(char* a1, char* a2, void* a3);  // 140428340
+extern "C" char* BSAutoQueuedResourceCollection_arrow_34850(char* a1);  // 140434850
+extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
+extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
+extern "C" void QueuedFile_QueueMe(char* self);  // 140fc7a60
+extern "C" void* BSQueuedResourceCollectionBase_ctor_c8380(char* self, unsigned int a2, QueuedFile* a3);  // 140fc8380
+extern "C" void BSTextureDB_QueuedHandles_AddRequest_d6990(char* a1, const char* a2, bool a3, char a4, unsigned a5, unsigned char a6);  // 140fd6990
 extern "C" char vtbl_1417e2c48[];
 extern "C" char vtbl_1417e2ce8[];
 extern "C" char vtbl_1417e2dc8[];
@@ -629,7 +629,7 @@ struct RaceFaceData {
     unsigned char _pad_A8[0x10];
     BGSColorForm* hairColor;  // B8
 };
-__forceinline RaceFaceData* FaceDataOf(TESNPC* person) { return *(RaceFaceData**)&((Struct_140432630_FaceDataOf_race_a*)person->race)->unk4A8[sub_1403afeb0((char*)person)]; }
+__forceinline RaceFaceData* FaceDataOf(TESNPC* person) { return *(RaceFaceData**)&((Struct_140432630_FaceDataOf_race_a*)person->race)->unk4A8[TESActorBase_GetSex((char*)person)]; }
 struct HeadData {  // HeadRelatedData
     BGSColorForm* hairColor;
     BGSTextureSet* textures;

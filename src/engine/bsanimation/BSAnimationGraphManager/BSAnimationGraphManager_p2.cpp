@@ -677,7 +677,7 @@ void BSAnimationGraphManager::Destruct() {
 
 // sub_140bc0560  name: BSAnimationGraphManager::SetTargets  // src: FO4_PDB (?SetTargets@BSAnimationGraphManager@@QEAA_NAEBV?$BSScrapArray@PEAVNiAVObject@@@@_N@Z, matched within its source file (tools: small pool), confidence: medium: score 13.3, gap 5.9)
 // sub_140bc0560: lock guard around per-slot validation loop; returns 1 if all slots pass.
-unsigned char BSAnimationGraphManager::sub_140bc0560(char* slotSource__p /* src: GUESS (low) */) {
+unsigned char BSAnimationGraphManager::SetTargets(char* slotSource__p /* src: GUESS (low) */) {
     clib::BSScrapArray<void>* slotSource = (clib::BSScrapArray<void>*)slotSource__p;
     SKD_FN(140bc0560);
     LockGuard_140bc0560 guard((volatile unsigned long*)&this->updateLock);  // src: GUESS (medium) lock at +0xA0 held for the whole validation

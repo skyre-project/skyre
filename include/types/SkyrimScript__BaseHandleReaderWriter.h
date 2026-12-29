@@ -40,8 +40,8 @@ struct SkyrimScript__BaseHandleReaderWriter : public BSScript__IHandleReaderWrit
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD SkyrimScript__BaseHandleReaderWriter* Destruct_1401e77c0(unsigned int flags /* src: GUESS (low) */); // sub_1401e77c0
-    SKD_METHOD bool sub_1409ba880(SaveStorageWrapper* ctx /* src: GUESS (low) */, unsigned long long packed /* src: GUESS (low) */); // sub_1409ba880
-    SKD_METHOD bool sub_1409ba920(BSMemStorage* reader /* src: GUESS (medium) */, unsigned __int64* outHandle /* src: GUESS (medium) */); // sub_1409ba920
+    SKD_METHOD bool WriteHandle_ba880(SaveStorageWrapper* ctx /* src: GUESS (low) */, unsigned long long packed /* src: GUESS (low) */); // sub_1409ba880
+    SKD_METHOD bool ReadHandle_ba920(BSMemStorage* reader /* src: GUESS (medium) */, unsigned __int64* outHandle /* src: GUESS (medium) */); // sub_1409ba920
 };
 
 static_assert(sizeof(SkyrimScript__BaseHandleReaderWriter) == 0x8, "SkyrimScript__BaseHandleReaderWriter layout");

@@ -150,12 +150,12 @@ extern "C" __int64 hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefaul
 extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* a2);  // 140c03870
 extern "C" void sub_1410db270(char* self, void* arr, int count, void* a4, OutInfo* info, int zero);
-extern "C" void sub_1410d63d0(char* self, char** a2, int a3, void* a4, void* a5);
+extern "C" void hkpContinuousSimulation_collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly(char* self, char** a2, int a3, void* a4, void* a5);  // 1410d63d0
 
 extern "C" void sub_1410dbf30(hkpMultiThreadedSimulation* a1, char** a2, int a3, hkpProcessCollisionInput* a4, Map* a5) {
     intptr_t count = a3;
     if (a1->unk128 == nullptr) {
-        sub_1410d63d0((char*)a1, a2, count, a4, &a1->unk50);
+        hkpContinuousSimulation_collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly((char*)a1, a2, count, a4, &a1->unk50);
         return;
     }
 

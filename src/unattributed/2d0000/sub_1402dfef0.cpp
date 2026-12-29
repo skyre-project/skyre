@@ -53,7 +53,7 @@ extern "C" char DAT_141b58020[];
 extern "C" float DAT_1420adbe0;
 extern "C" char str_141806250[];
 extern "C" long long sub_14016e0c0(void*);
-extern "C" long long sub_1403f2930(TESTopicInfo*);
+extern "C" long long BSTHashMap_Find_f2930(TESTopicInfo*);  // 1403f2930
 extern "C" void CreateRefHandle(int*, TESObjectREFR*);  // 14017e640
 extern "C" long long* sub_1405ec790(long long);
 extern "C" void sub_1405ec770(long long);
@@ -80,7 +80,7 @@ extern "C" void sub_1402dfef0(TESObjectREFR* self, int* soundHandle /* src: GUES
     }
     TESTopicInfo* topic = entry->info;  // src: GUESS (medium) descriptor owner
     if (topic != nullptr) {
-        if (descriptor == 0 && ((topic->data.flags >> 0xd) & 1) != 0) descriptor = (Struct_1402dfef0_descriptor*)sub_1403f2930(topic);
+        if (descriptor == 0 && ((topic->data.flags >> 0xd) & 1) != 0) descriptor = (Struct_1402dfef0_descriptor*)BSTHashMap_Find_f2930(topic);
         int handle;  // src: GUESS (medium) object id for the position update
         if (self == nullptr || (*(unsigned*)((long long*)self + 5) & 0x3ff) != 0)
             CreateRefHandle(&handle, self);  // src: GUESS (low)

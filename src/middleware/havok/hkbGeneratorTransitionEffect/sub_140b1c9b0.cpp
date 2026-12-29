@@ -13,7 +13,7 @@ extern "C" unsigned int sub_140b1c9b0(hkbGeneratorTransitionEffect* self, hkbCon
     hkbGeneratorTransitionEffect* p = self;
     char stage = p->stage;
     p->timeInTransition = timestep + p->timeInTransition;
-    self->sub_140b1d080((long long)context->character->behaviorGraph);
+    self->updateInternal((long long)context->character->behaviorGraph);
     if (p->duration == 0.0f) {
         p->stage = (p->effectiveBlendInDuration == 0.0f) ? 1 : 0;
     } else {

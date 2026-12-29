@@ -79,7 +79,7 @@ struct hkpSimpleConstraintContactMgr : public hkpDynamicsContactMgr {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD __int64 createContactMgr(__int64 collidableA /* src: GUESS (medium) */, __int64 collidableB /* src: GUESS (medium) */); // sub_140b7de60
     SKD_METHOD void* Destruct_140b7df70(char flags);    // sub_140b7df70
-    SKD_METHOD long long sub_140b7e370(char* collidableA /* src: GUESS (medium) */, char* unk18, int maxNumExtraDataInEvent, char* cpi); // sub_140b7e370
+    SKD_METHOD long long setContactPointProperties(char* collidableA /* src: GUESS (medium) */, char* unk18, int maxNumExtraDataInEvent, char* cpi); // sub_140b7e370
 };
 
 static_assert(sizeof(hkpSimpleConstraintContactMgr) == 0xF0, "hkpSimpleConstraintContactMgr layout");

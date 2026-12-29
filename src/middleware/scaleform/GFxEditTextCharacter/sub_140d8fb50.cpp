@@ -17,14 +17,14 @@ static_assert(sizeof(Struct_140d8fb50_self) == 0x1C0, "Struct_140d8fb50_self lay
 }
 
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void sub_140d8e070(void* p);
+extern "C" void GHashSetBase_dtor_8e070(void* p);  // 140d8e070
 
 extern "C" long long sub_140d8fb50(GFxEditTextCharacter* self /* src: GUESS (high) */) {
     s64 ret;  // src: GUESS (medium)
     // +0x1b8 is past the known header prefix, so it is accessed by raw offset
     Opaque_140d8fb50_slot* slot = (Opaque_140d8fb50_slot*)(self->unk1B8);  // src: GUESS (medium)
     if (slot) {
-        sub_140d8e070(slot);
+        GHashSetBase_dtor_8e070(slot);
         ret = ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, slot);
         self->unk1B8 = 0;
     } else {

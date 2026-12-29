@@ -33,14 +33,14 @@ extern "C" __declspec(dllimport) void LeaveCriticalSection(void*);
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void GLock_dtor();  // 140d6eb90
 extern "C" void GFxTimelineDef_Frame_DestroyTags(void* p);  // 140e03140
-extern "C" void sub_140d7bcc0(void* p);
-extern "C" void sub_140d7be00(void* p);
+extern "C" void GHashSetBase_dtor_7bcc0(void* p);  // 140d7bcc0
+extern "C" void GHashSetBase_dtor_7be00(void* p);  // 140d7be00
 extern "C" void GFxMovieDataDef_LoadTaskData_dtor_7bc30(void* p);  // 140d7bc30
 extern "C" void GFxPathAllocator_dtor(void* p);  // 140e253b0
 extern "C" void GFxMovieDataDef_DefBindingData_dtor_7bfe0(void* p);  // 140d7bfe0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GFxExporterInfoImpl_dtor(void* p);  // 140d7c140
-extern "C" void sub_140d5aa30(void* p);
+extern "C" void GHashSetBase_dtor_5aa30(void* p);  // 140d5aa30
 
 extern "C" void sub_140d7c4f0(void** loadTaskData /* src: GUESS (medium) */) {
     GFxMovieDataDef__LoadTaskData* self = (GFxMovieDataDef__LoadTaskData*)loadTaskData;
@@ -77,12 +77,12 @@ extern "C" void sub_140d7c4f0(void** loadTaskData /* src: GUESS (medium) */) {
     }
     if (curSelf)
         LeaveCriticalSection(&curSelf->ResourceLock);
-    sub_140d5aa30(&self->NamedFrames);
+    GHashSetBase_dtor_5aa30(&self->NamedFrames);
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(*(uint64_t*)self->InitActionList));
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *(void**)self->Playlist);
     ((void (*)(void*))GLock_dtor)(self->PlaylistLock);
-    sub_140d7bcc0(&self->InvExports);
-    sub_140d7be00(&self->Exports);
+    GHashSetBase_dtor_7bcc0(&self->InvExports);
+    GHashSetBase_dtor_7be00(&self->Exports);
     GFxMovieDataDef_LoadTaskData_dtor_7bc30(&self->Resources);
     ((void (*)(void*))GLock_dtor)(self->ResourceLock);
     GFxMovieDataDef_DefBindingData_dtor_7bfe0(self->BindData);

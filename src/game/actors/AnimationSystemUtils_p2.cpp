@@ -44,11 +44,11 @@ struct Struct_1405485a0_entries {
     signed char unk18;                  // 18
 };
 }
-extern "C" float AnimationSystemUtils_GetAnimationEndTime(MovementWeightedPoseTrack*);
-extern "C" unsigned char AnimationSystemUtils_GetAnimationDataAtTime(MovementWeightedPoseTrack*, float, float*, float*);
-extern "C" void NiQuaternion_ToRotation(float*, float*);
-extern "C" void NiMatrix3_ToEulerAnglesZXY(float*, float*, float*, float*);
-extern "C" float* NiMatrix3_TransposeTimes(float*, float*, float*);
+extern "C" float AnimationSystemUtils_GetAnimationEndTime(MovementWeightedPoseTrack*);  // 140548290
+extern "C" unsigned char AnimationSystemUtils_GetAnimationDataAtTime(MovementWeightedPoseTrack*, float, float*, float*);  // 140547cf0
+extern "C" void NiQuaternion_ToRotation(float*, float*);  // 1402fbdf0
+extern "C" void NiMatrix3_ToEulerAnglesZXY(float*, float*, float*, float*);  // 140edf800
+extern "C" float* NiMatrix3_TransposeTimes(float*, float*, float*);  // 140edebf0
 namespace {
 struct M9 {
     float f[9];
@@ -61,14 +61,14 @@ extern "C" float DAT_1418e9938;
 struct Opaque_1405477a0_param_2;
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
-extern "C" char* BSTArrayBase_ctor(void*);
-extern "C" char BSTArrayBase_InitialReserve(void*, void*, unsigned int, unsigned int);
-extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);
-extern "C" void* BSFixedString_ctor_b1040(void*, void*);
-extern "C" unsigned char sub_140547a50(BSAnimationGraphManager*, unsigned, void*, void*);
-extern "C" void BSFixedString_Release(void*);
-extern "C" void BSScrapArrayAllocator_Deallocate(void*);
-extern "C" void BSTArrayBase_dtor_e0ca0(void*);
+extern "C" char* BSTArrayBase_ctor(void*);  // 140ce0970
+extern "C" char BSTArrayBase_InitialReserve(void*, void*, unsigned int, unsigned int);  // 140ce09f0
+extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
+extern "C" void* BSFixedString_ctor_b1040(void*, void*);  // 140eb1040
+extern "C" unsigned char AnimationSystemUtils_GetClipInfoFromEvent(BSAnimationGraphManager*, unsigned, void*, void*);  // 140547a50
+extern "C" void BSFixedString_Release(void*);  // 140eb1100
+extern "C" void BSScrapArrayAllocator_Deallocate(void*);  // 140ce11f0
+extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 // sub_1405485a0 -- accumulate weighted vec3 from each entry (stride 0x20, weight at +0x14, optional x-negate at +0x18)
 namespace {
 // Struct_1405485a0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -90,7 +90,7 @@ struct Struct_1405485a0_self {
 static_assert(sizeof(Struct_1405485a0_self) == 0x20, "Struct_1405485a0_self layout");
 }
 extern "C" float DAT_14331c458, DAT_14331c45c, DAT_14331c460;
-extern "C" float* GetNiPoint3_ZERO(void*);
+extern "C" float* GetNiPoint3_ZERO(void*);  // 14053fff0
 
 // sub_140548ec0  name: AnimationSystemUtils::GetAnimationEndpoint  // src: LE_MAP (?GetAnimationEndpoint@AnimationSystemUtils@@YA_NABVTESObjectREFR@@ABV?$BSScrapArray@UUtilsClipData@AnimationSystemUtils@@@@AAVNiPoint3@@2AAM2222@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // static
@@ -197,7 +197,7 @@ unsigned char AnimationSystemUtils::GetClipInfoFromEvent(Actor* self /* src: GUE
     BSAnimationGraphManager* target = 0;  // src: GUESS (medium) fetched refcounted target
     ((IAnimationGraphManagerHolder*)&((Struct_VATS_target*)self)->unk38[0])->GetAnimationGraphManagerImpl((void*)&target);
     if (target != 0) {
-        verdict = sub_140547a50(target, 0xffffffff, &sa, param_3);  // src: GUESS (low)
+        verdict = AnimationSystemUtils_GetClipInfoFromEvent(target, 0xffffffff, &sa, param_3);  // src: GUESS (low)
     }
     if (target != 0) {
         int prevRefs = target->_refCount;  // src: GUESS (high) refcount before release

@@ -61,7 +61,7 @@ struct hkpShapeCollectionAgent : public hkpCollisionAgent {
     clib::hkInplaceArrayOf<hkpShapeCollectionAgent__KeyAgentPair, 64> agents; // 18
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char* sub_140c8e460(void** a2, char* a3, char** a4, char* a5); // sub_140c8e460
+    SKD_METHOD char* ctor(void** a2, char* a3, char** a4, char* a5); // sub_140c8e460
 };
 
 static_assert(sizeof(hkpShapeCollectionAgent) == 0x68, "hkpShapeCollectionAgent layout");

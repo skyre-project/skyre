@@ -134,7 +134,7 @@ extern "C" void CombatAimController_ClearAim(char* a);  // 14080a280
 extern "C" CombatTrackTargetAimController* CombatTrackTargetAimController_ctor(void* a1, void* a2, int a3, float a4, char a5);  // 14080ab90
 extern "C" char* CombatTargetLocationSearch_ctor(char* a1, char* a2, char* a3, float a4);  // 140858db0
 extern "C" CombatTargetLocationSearchResult* CombatTargetLocationSearchResult_ctor(void* a1, void* a2);  // 14085a770
-extern "C" void* sub_1408875c0(void* a1, void* a2, void* a3, void* a4, int a5);
+extern "C" void* CreateFindTargetLocationCombatPath_875c0(void* a1, void* a2, void* a3, void* a4, int a5);  // 1408875c0
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" void NiPointerAssign_d9500(void* a1, void* a2);  // 1408d9500
 extern "C" char* CombatPathDestinationRef_ctor(char* a1, char* a2, float a3);  // 1408dbce0
@@ -328,7 +328,7 @@ void CombatBehaviorAdvance::Enter() {
         arg3.f0 = 0;
         arg3.f8 = 0;
         arg3.fb = 0;
-        RefObj* path = (RefObj*)sub_1408875c0(hg1.ptr, &arg2, &arg3, dirBuf, 1);  // src: GUESS (medium) combat path
+        RefObj* path = (RefObj*)CreateFindTargetLocationCombatPath_875c0(hg1.ptr, &arg2, &arg3, dirBuf, 1);  // src: GUESS (medium) combat path
         SetRef(&slots[0], path);
     }
 

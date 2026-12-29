@@ -207,7 +207,7 @@ void UI_Button3::sub_1415f16e0(char enable /* src: GUESS (medium) */) {
 
 // sub_1415f1880  name: SetRectCenter  // src: GUESS (confidence: medium) (translates a left/top/right/bottom rect so its midpoint lands on the given x,y)
 // Recenters rect (left,top,right,bottom at +0xC..+0x18) so its center becomes (x,y)
-void UI_Button3::sub_1415f1880(float centerX /* src: GUESS (medium) */, float centerY /* src: GUESS (medium) */) {
+void UI_Button3::SetRectCenter(float centerX /* src: GUESS (medium) */, float centerY /* src: GUESS (medium) */) {
     SKD_FN(1415f1880);
     UI_Button3* rect /* src: GUESS (medium) */ = this;
     float left = rect->left;  // src: GUESS (medium)

@@ -131,7 +131,7 @@ done:
 
 // sub_140a443e0  name: SkyrimScript::`anonymous namespace'::ResetFunctor::Save  // src: LE_MAP (order: between 140a44130 and 140a446e0, callees or strings agree)
 // sub_140a443e0: short-circuit check: sub_1409b2680(a1,a2), then sub_1409d1ad0(a2,a1+0x10) and sub_1409d1ad0(a2,a1+0x14).
-bool SkyrimScript___A0xa72c052e__ResetFunctor::sub_140a443e0(void* other /* src: GUESS (low) */) {
+bool SkyrimScript___A0xa72c052e__ResetFunctor::Save(void* other /* src: GUESS (low) */) {
     SKD_FN(140a443e0);
     // Each check short-circuits: any failure returns false immediately.
     if (!((SkyrimScript__DelayFunctor*)this)->Save(other))

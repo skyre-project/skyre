@@ -304,7 +304,7 @@ __forceinline void release_ref(NiRefObject* o) {
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void BSGeometry_SetShaderProperty(char* self, char* obj);  // 140226a00
 extern "C" char* BGSTextureSet_GetAsShaderTextureSet(BGSTextureSet* a1);  // 14032d700
-extern "C" void sub_140404ff0(void** self);
+extern "C" void TESHavokUtilities_RemoveHavokFromSceneGraph(void** self);  // 140404ff0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
@@ -692,9 +692,9 @@ struct ScrapHeap;
 struct IAllocatorFunctor_1404b2b90;
 extern "C" __m128 DAT_141835a30;
 extern "C" void* vtbl_1417e1408;
-extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
-extern "C" long long crt_NiMalloc(long long id);
-extern "C" void* crt_memset(void* a1, int Val, unsigned long long Size);
+extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
+extern "C" long long crt_NiMalloc(long long id);  // 140eac790
+extern "C" void* crt_memset(void* a1, int Val, unsigned long long Size);  // 1415a97f8
 // 1415a97f8
 namespace {
 struct Functor {
@@ -1023,7 +1023,7 @@ void BSTempEffectSimpleDecal::Finalize3D(NiAVObject* geomNode /* src: GUESS (med
         globalPtr = (char*)&FixedStrings_GetSingleton()->decal;
 
     NiObjectNET_SetName((char*)geomNode, globalPtr);
-    sub_140404ff0((void**)geomNode);
+    TESHavokUtilities_RemoveHavokFromSceneGraph((void**)geomNode);
 }
 
 // sub_1404b3210  name: BSTempEffectSimpleDecal::ProcessShapeTriangles  // src: GUESS (confidence: medium) (Method on decal taking BSTriShape; loops triangles, computes face/unpacked normals, feeds per-triang)

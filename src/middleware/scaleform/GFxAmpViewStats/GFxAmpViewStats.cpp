@@ -29,7 +29,7 @@ struct Struct_140de8470_base {
 static_assert(sizeof(Struct_140de8470_base) == 0x78, "Struct_140de8470_base layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */, unsigned long long flags /* src: GUESS (low) */);
+extern "C" void GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */, unsigned long long flags /* src: GUESS (low) */);  // 140deb630
 namespace {
 // Struct_140de85f0_curNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de85f0_curNode {
@@ -76,7 +76,7 @@ static_assert(sizeof(Struct_140de86b0_self) == 0x100, "Struct_140de86b0_self lay
 }
 // Opaque_140de86b0_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140de86b0_self;
-extern "C" long long sub_140de83d0(void* stateBlock /* src: GUESS (low) */);
+extern "C" long long GHashSetBase_Clear_e83d0(void* stateBlock /* src: GUESS (low) */);  // 140de83d0
 namespace {
 // Struct_140de9a10_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140de9a10_self {
@@ -118,7 +118,7 @@ struct Struct_140de9a10_node_ptr {
 };
 static_assert(sizeof(Struct_140de9a10_node_ptr) == 0x40, "Struct_140de9a10_node_ptr layout");
 }
-extern "C" void FuncTreeItem_Visit_FuncStatsVisitor(void*, long long*);
+extern "C" void FuncTreeItem_Visit_FuncStatsVisitor(void*, long long*);  // 140de6330
 extern "C" void sub_140debb00(void*, void*, unsigned int, long long);
 
 // sub_140de8470  name: GFxAmpViewStats::ClearAmpFunctionStats  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.831; declared void GFxAmpViewStats::ClearAmpFunctionStats(void))
@@ -194,7 +194,7 @@ void GFxAmpViewStats::ClearMarkers() {
     Opaque_140de86b0_self* self = (Opaque_140de86b0_self*)this;
     // Lock at +0x70 guards the state at +0xF8 passed to sub_140de83d0.
     EnterCriticalSection((LPCRITICAL_SECTION)((Struct_140de86b0_self*)self)->unk70);
-    sub_140de83d0(((Struct_140de86b0_self*)self)->unkF8);
+    GHashSetBase_Clear_e83d0(((Struct_140de86b0_self*)self)->unkF8);
     LeaveCriticalSection((LPCRITICAL_SECTION)((Struct_140de86b0_self*)self)->unk70);
 }
 

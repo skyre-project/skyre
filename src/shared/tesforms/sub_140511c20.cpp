@@ -114,7 +114,7 @@ struct Struct_140511c20_table {
 static_assert(sizeof(Struct_140511c20_table) == 0x20, "Struct_140511c20_table layout");
 }
 
-extern "C" void sub_140514ca0(char* base, char* val, unsigned int param3);
+extern "C" void BSResource_EntryQueue_Push_14ca0(char* base, char* val, unsigned int param3);  // 140514ca0
 
 extern "C" char DAT_1420b3360[];
 extern "C" TESWaterSystem* DAT_1421a05e8;
@@ -136,7 +136,7 @@ struct EntryRef {
                 cur = _InterlockedCompareExchange((volatile long*)&((BSResourceEntry*)p)->refCount, 0x40000000, 0x30000001);
                 if (cur == 0x30000001) {
                     char* base = mgr + 0x1F8;  // src: GUESS (medium)
-                    sub_140514ca0(base, p, *(unsigned int*)&((Struct_140511c20_EntryRef_base*)base)->unk30 + 1);
+                    BSResource_EntryQueue_Push_14ca0(base, p, *(unsigned int*)&((Struct_140511c20_EntryRef_base*)base)->unk30 + 1);
                     break;
                 }
             } else {

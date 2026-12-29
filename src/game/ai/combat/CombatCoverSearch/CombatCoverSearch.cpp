@@ -22,7 +22,7 @@ struct VObj;
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 extern "C" void CombatObject_SaveGame();  // 140854f80
 extern "C" void CombatObject_LoadGame(void*);  // 140854f90
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 extern "C" void CombatCoverSearchData_LoadGame(void* p, BGSLoadGameBuffer* q);  // 140813f00
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
@@ -83,12 +83,12 @@ __int64 CombatCoverSearch::LoadFromBuffer(BGSLoadGameBuffer* stream /* src: GUES
     CombatProjectileAimController* refHeld;  // src: GUESS (medium)
     CombatObject_LoadGame(this);
     CombatCoverSearchData_LoadGame(&this->searchDataActorHandle, stream);
-    this->coverSearchResult = sub_140855090(stream);
+    this->coverSearchResult = ReadTaggedObject_55090(stream);
     stream->LoadDataEndian(&this->result[0], 4);
     stream->LoadDataEndian(&this->unk74[0], 12);
     refToRelease = 0;
     refHeld = 0;
-    ret = sub_140855090(stream);  // src: GUESS (low)
+    ret = ReadTaggedObject_55090(stream);  // src: GUESS (low)
     if (ret) {
         _InterlockedIncrement((volatile long*)&ret->_refCount);
         refToRelease = ret;

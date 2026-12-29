@@ -241,7 +241,7 @@ BSEventNotifyControl LoadWaitSpinner::ProcessEvent(const BSSystemEvent* event_ /
 }
 
 // sub_1405b9090  name: LoadWaitSpinner::ProcessEvent  // src: GUESS (confidence: medium) (by vtable slot: slot 0x1 of BSTEventSink<BSGamerProfileEvent>; 1 of 1 other sourced functions in this slot have the name)
-BSEventNotifyControl LoadWaitSpinner::sub_1405b9090(Opaque_1405b9090_form* form /* src: GUESS (medium) */) {
+BSEventNotifyControl LoadWaitSpinner::ProcessEvent_b9090(Opaque_1405b9090_form* form /* src: GUESS (medium) */) {
     SKD_FN(1405b9090);
     Struct_1405b9090_self* self /* src: GUESS (high) */ = (Struct_1405b9090_self*)this;
     int messageType;  // src: GUESS (medium)
@@ -262,7 +262,7 @@ BSEventNotifyControl LoadWaitSpinner::sub_1405b9090(Opaque_1405b9090_form* form 
 
 // sub_1405b9100  name: LoadWaitSpinner::ProcessEvent  // src: GUESS (confidence: medium) (by vtable slot: slot 0x1 of BSTEventSink<BGSSaveLoadManagerEvent>; 1 of 1 other sourced functions in this slot have the name)
 // Refcount transition on object at +0x20; on 0<->1 edge calls sub_1401b47f0 with type 3 or 1.
-BSEventNotifyControl LoadWaitSpinner::sub_1405b9100(Struct_1405b9100* info /* src: GUESS (medium) */) {
+BSEventNotifyControl LoadWaitSpinner::ProcessEvent_b9100(Struct_1405b9100* info /* src: GUESS (medium) */) {
     SKD_FN(1405b9100);
     LoadWaitSpinner* obj /* src: GUESS (medium) */ = this;
     int msgType;  // src: GUESS (medium)

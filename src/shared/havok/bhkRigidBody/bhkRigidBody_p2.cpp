@@ -344,7 +344,7 @@ extern "C" float DAT_1417f423c;
 extern "C" float DAT_14333651c;
 extern "C" float DAT_141b5be14;
 extern "C" float DAT_141895364;
-extern "C" char* sub_140b4c880(void* mem, void* src);
+extern "C" char* hkpRigidBody_ctor(void* mem, void* src);  // 140b4c880
 extern "C" void hkpRigidBody_setMotionType(void* obj, int mode, int a, int b);  // 140b4d3f0
 extern "C" void hkReferencedObject_RemoveReference(void* obj);  // 140aa2770
 namespace {
@@ -540,7 +540,7 @@ long long bhkRigidBody::Init(char* stateRecord /* src: GUESS (medium) */) {
     hkMemoryAllocator* stateAlloc = *(hkMemoryAllocator**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low)
     hkReferencedObject* stateMem = (hkReferencedObject*)stateAlloc->blockAlloc(0x2d0);  // src: GUESS (medium)
     stateMem->memSizeAndFlags = 0x2d0;
-    hkReferencedObject* stateObj = (hkReferencedObject*)sub_140b4c880(stateMem, (char*)&((Struct_1410572a0_stateRecord*)stateRecord)->unk30);  // src: GUESS (medium)
+    hkReferencedObject* stateObj = (hkReferencedObject*)hkpRigidBody_ctor(stateMem, (char*)&((Struct_1410572a0_stateRecord*)stateRecord)->unk30);  // src: GUESS (medium)
     if (savedMode != 8) {
         ((Struct_1410572a0_stateRecord*)stateRecord)->unkFC = savedMode;
         hkpRigidBody_setMotionType(stateObj, savedMode, 1, 0);

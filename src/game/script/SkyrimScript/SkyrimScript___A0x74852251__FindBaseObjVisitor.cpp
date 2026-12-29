@@ -19,7 +19,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 
 // sub_1409babb0  name: SkyrimScript::`anonymous namespace'::FindBaseObjVisitor::Visit  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of InventoryChanges::IItemChangeVisitor; the LE vtable of the class has the same number of slots and this function there; 10 of 10 other sourced functions in this slot have the name)
 // sub_1409babb0: walk a2 list; on match of 16-bit key at a1+0x10 store *a2 into a1+8; returns continue flag
-unsigned int SkyrimScript___A0x74852251__FindBaseObjVisitor::sub_1409babb0(char* list__p /* src: GUESS (medium) */) {
+unsigned int SkyrimScript___A0x74852251__FindBaseObjVisitor::Visit(char* list__p /* src: GUESS (medium) */) {
     InventoryEntryData* list = (InventoryEntryData*)list__p;
     SKD_FN(1409babb0);
     Struct_140231280* node = (Struct_140231280*)list->extraLists;  // src: GUESS (medium)

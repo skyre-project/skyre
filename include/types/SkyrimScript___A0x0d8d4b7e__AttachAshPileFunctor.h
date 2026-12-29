@@ -24,7 +24,7 @@ struct SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor {
     void* vm;                                 // 20  // src: EXE +0x20 (old: unk20)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD unsigned int sub_1409ff330(SaveStorageWrapper* other /* src: GUESS (low) */); // sub_1409ff330
+    SKD_METHOD unsigned int Save(SaveStorageWrapper* other /* src: GUESS (low) */); // sub_1409ff330
     SKD_METHOD unsigned int ResolveFromHandle(BSMemStorage* handle /* src: GUESS (low) */); // sub_1409ff400
     SKD_METHOD SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor* Destruct_140a09030(unsigned int freeFlag /* src: GUESS (medium) */); // sub_140a09030
 };

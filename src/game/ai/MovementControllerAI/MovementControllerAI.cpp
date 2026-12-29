@@ -546,8 +546,8 @@ extern "C" char DAT_14324f730[];
 extern "C" char DAT_1420b80b4[];
 extern "C" void BSTSmallArrayHeapAllocatorCore_Adopt(char* dst, void* src, int count, int elemSize, unsigned inlineBytes);  // 140ce2970
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" bool sub_141216030(void* entry, unsigned long long* id);
-extern "C" bool sub_1412160b0(void* entry, unsigned long long* id);
+extern "C" bool FindArbiterByNameFunctor_16030(void* entry, unsigned long long* id);  // 141216030
+extern "C" bool FindAgentByNameFunctor_160b0(void* entry, unsigned long long* id);  // 1412160b0
 extern "C" void sub_14179da60();
 extern "C" void AtExit_MovementHandlerAgentTable();  // 14179da50
 namespace {
@@ -1329,7 +1329,7 @@ bool MovementControllerAI::LoadSet(int* a2) {
             if (n) {
                 do {
                     if (found != 0xFFFFFFFFu) break;
-                    if (sub_141216030((void*)(elems((char*)&self->arbiterCapacity)[k] & ~1ull), &ids[i])) found = k;
+                    if (FindArbiterByNameFunctor_16030((void*)(elems((char*)&self->arbiterCapacity)[k] & ~1ull), &ids[i])) found = k;
                     ++k;
                 } while (k < n);
             }
@@ -1435,7 +1435,7 @@ phase2: {
             if (n) {
                 do {
                     if (found != 0xFFFFFFFFu) break;
-                    if (sub_1412160b0((void*)(elems((char*)&self->unk30)[k] & ~1ull), &ids[j])) found = k;
+                    if (FindAgentByNameFunctor_160b0((void*)(elems((char*)&self->unk30)[k] & ~1ull), &ids[j])) found = k;
                     ++k;
                 } while (k < n);
             }
@@ -1548,7 +1548,7 @@ bool MovementControllerAI::GetMovementAgent(uint64_t* target /* src: GUESS (medi
             char* slotBase = (char*)&self->movementAgents;  // src: GUESS (medium)
             if (*(int*)&self->unk30 >= 0)
                 slotBase = *(char**)slotBase;
-            if (((bool (*)(void* obj, void* arg))sub_1412160b0)((void*)(((unsigned long long*)slotBase)[i] & 0xFFFFFFFFFFFFFFFEULL), target))
+            if (((bool (*)(void* obj, void* arg))FindAgentByNameFunctor_160b0)((void*)(((unsigned long long*)slotBase)[i] & 0xFFFFFFFFFFFFFFFEULL), target))
                 matchIndex = i;
             i = i + 1;
             if (i >= count) break;

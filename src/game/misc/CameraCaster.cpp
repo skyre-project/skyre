@@ -184,14 +184,14 @@ struct Struct_1405574f0_src {
 };
 static_assert(sizeof(Struct_1405574f0_src) == 0x40, "Struct_1405574f0_src layout");
 }
-extern "C" void bhkWorld_LockForRead(char* a);
-extern "C" void bhkWorld_UnlockForRead(char* a);
-extern "C" void hkpWorld_LinearCast(hkpWorld* world, void* collidable, void* input, void* castCollector, void* startCollector);
-extern "C" void QuickSortRecords_96300(void* collector);
-extern "C" Struct_14032f6c0* VATS_GetFirstQueuedCommand(Struct_14067d590* p);
-extern "C" unsigned* CreateRefHandle(unsigned* out, long long a2);
-extern "C" char* bhkUtilFunctions_GetNiAVObject(char* p);
-extern "C" char* TESObjectREFR_FindReferenceFor3D(char* node);
+extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
+extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
+extern "C" void hkpWorld_LinearCast(hkpWorld* world, void* collidable, void* input, void* castCollector, void* startCollector);  // 140b59d80
+extern "C" void QuickSortRecords_96300(void* collector);  // 141096300
+extern "C" Struct_14032f6c0* VATS_GetFirstQueuedCommand(Struct_14067d590* p);  // 140806d70
+extern "C" unsigned* CreateRefHandle(unsigned* out, long long a2);  // 14017e640
+extern "C" char* bhkUtilFunctions_GetNiAVObject(char* p);  // 141051de0
+extern "C" char* TESObjectREFR_FindReferenceFor3D(char* node);  // 1402eece0
 extern "C" char DAT_1431a5720[];
 extern "C" char DAT_1417fde5c[];
 extern "C" char DAT_141867468[];
@@ -251,9 +251,9 @@ struct Struct_140557ad0_agentRecord {
 };
 static_assert(sizeof(Struct_140557ad0_agentRecord) == 0x28, "Struct_140557ad0_agentRecord layout");
 }
-extern "C" void* Actor_GetCharController(char* a);
-extern "C" NiAVObject* sub_140727440(AIProcess* a);
-extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);
+extern "C" void* Actor_GetCharController(char* a);  // 140675310
+extern "C" NiAVObject* AIProcess_GetHeadNode(AIProcess* a);  // 140727440
+extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
 extern "C" float DAT_1420b3c18;
 namespace {
 
@@ -528,8 +528,8 @@ bool CameraCaster::KeepOutOfCharacter(Actor* actor /* src: GUESS (medium) */, fl
     // flag 0x800 on the probe object: use the actor's current process position instead
     if ((probeObj->flags & 0x800) != 0) {
         AIProcess* process = actor->currentProcess;  // src: GUESS (medium)
-        if (process && sub_140727440(process)) {
-            float* processData = (float*)sub_140727440((AIProcess*)(*(void**)&actor->currentProcess));  // src: GUESS (medium)
+        if (process && AIProcess_GetHeadNode(process)) {
+            float* processData = (float*)AIProcess_GetHeadNode((AIProcess*)(*(void**)&actor->currentProcess));  // src: GUESS (medium)
             float dx = point[0] - ((NiAVObject*)processData)->world.translate.x;
             float dy = point[1] - ((NiAVObject*)processData)->world.translate.y;
             float dz = point[2] - ((NiAVObject*)processData)->world.translate.z;

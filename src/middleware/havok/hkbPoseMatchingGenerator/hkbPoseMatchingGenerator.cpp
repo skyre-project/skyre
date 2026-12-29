@@ -9,7 +9,7 @@ struct Opaque_140b048e0_a2;
 
 // sub_140b04210  name: hkbPoseMatchingGenerator::hkbPoseMatchingGenerator  // src: EXE (RTTI hkbPoseMatchingGenerator; stores its vtable into this last (constructor), in no vtable slot)
 // hkbPoseMatchingGenerator copy-style ctor: base init, vptr store, zero fields, copy 0x31 bytes at +0xA0.
-char* hkbPoseMatchingGenerator::sub_140b04210(hkbPoseMatchingGenerator* gen /* src: FO4_PDB */ /* name src: FO4_PDB */) {
+char* hkbPoseMatchingGenerator::ctor(hkbPoseMatchingGenerator* gen /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     SKD_FN(140b04210);
     hkbBlenderGenerator_ctor(this, gen);
     *(long long*)&this->currentMatch = -1;

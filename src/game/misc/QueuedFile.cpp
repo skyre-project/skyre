@@ -113,8 +113,8 @@ struct Struct_140fc7a60_self {
 };
 static_assert(sizeof(Struct_140fc7a60_self) == 0x34, "Struct_140fc7a60_self layout");
 }
-extern "C" long long QueuedFile_CheckFinished(void*);
-extern "C" long long sub_140fc7ab0(QueuedFile* self /* src: GUESS (high) */);
+extern "C" long long QueuedFile_CheckFinished(void*);  // 140fc7ab0
+extern "C" long long QueuedFile_CheckFinished(QueuedFile* self /* src: GUESS (high) */);  // 140fc7ab0
 // Checks whether the 32-bit field at +0x30 equals 1.
 namespace {
 // Struct_140fc7a50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -363,7 +363,7 @@ long long QueuedFile::CheckFinished() {
                     if (this->parent) {
                         _InterlockedIncrement((volatile long*)&this->refCount);
                         _InterlockedIncrement((*(volatile long**)&this->parent->children));  // swapfixA: counter POINTED TO by child+0x28
-                        ret = sub_140fc7ab0(this->parent);  // src: GUESS (low)
+                        ret = QueuedFile_CheckFinished(this->parent);  // src: GUESS (low)
                         QueuedFile* heldChild = this->parent;  // src: GUESS (medium)
                         if (heldChild) {
                             this->parent = 0;

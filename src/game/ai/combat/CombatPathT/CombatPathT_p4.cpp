@@ -148,7 +148,7 @@ extern "C" char DAT_14195b918[];
 extern "C" void sub_140891df0(void* self);
 extern "C" char DAT_14195e298[];
 extern "C" char DAT_14195e228[];
-extern "C" CombatProjectileAimController* sub_140855090(void* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(void* stream);  // 140855090
 extern "C" char DAT_14195e378[];
 extern "C" char DAT_14195e308[];
 extern "C" char DAT_141962be0[];

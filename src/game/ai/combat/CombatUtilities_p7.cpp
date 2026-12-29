@@ -215,7 +215,7 @@ extern "C" float Actor_GetHeight(Actor* self);  // 140685a30
 extern "C" char* DAT_1431a5728;
 // Opaque_14086afe0_params: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14086afe0_params;
-extern "C" void sub_14086aca0(Actor* a1, void* a2, float* a3, float* a4, void* a5);
+extern "C" void CombatUtilities_CalculateItemRanges(Actor* a1, void* a2, float* a3, float* a4, void* a5);  // 14086aca0
 struct MagicItem;
 struct MagicItemTraversalFunctor;
 struct TESAmmo;
@@ -239,7 +239,7 @@ static_assert(sizeof(Struct_14086b020_target) == 0x98, "Struct_14086b020_target 
 }
 extern "C" int TESShout_GetHighestVariation(TESShout* p);  // 140387e20
 extern "C" void MagicItem_Traverse(MagicItem* param_1, MagicItemTraversalFunctor* param_2);  // 140151d10
-extern "C" float sub_14041ec50(void* p1, TESObjectWEAP* obj, TESAmmo* p3);
+extern "C" float CombatFormulas_CalcWeaponDamagePerSecond(void* p1, TESObjectWEAP* obj, TESAmmo* p3);  // 14041ec50
 extern "C" char DAT_1419430f8[];
 typedef float (*Fn3)(char*, char*, char*);
 namespace {
@@ -957,7 +957,7 @@ float CombatUtilities::CalculateItemMaxRange(Actor* self /* src: GUESS (low) */,
     float result;  // src: GUESS (medium) out-value returned to the caller
     extra[0] = 0.0f;
     result = 0.0f;
-    sub_14086aca0(self, query, extra, &result, params);
+    CombatUtilities_CalculateItemRanges(self, query, extra, &result, params);
     return result;
 }
 
@@ -971,7 +971,7 @@ float CombatUtilities::CalculateItemDPS(TESObjectREFR* ref /* src: GUESS (medium
     if (!weapon) {
         char* c = (char*)((Struct_14086b020_ref*)ref)->unkB8;  // src: GUESS (low)
         if (!ref) c = 0;
-        return sub_14041ec50(c, 0, 0);
+        return CombatFormulas_CalcWeaponDamagePerSecond(c, 0, 0);
     }
     unsigned char formTypeId = weapon->formType;  // src: GUESS (high)
     if (formTypeId < 0x15) return 0.0f;
@@ -995,7 +995,7 @@ float CombatUtilities::CalculateItemDPS(TESObjectREFR* ref /* src: GUESS (medium
     {
         char* refSubObject = (char*)((Struct_14086b020_ref*)ref)->unkB8;  // src: GUESS (low)
         if (!ref) refSubObject = 0;
-        return ((Fn3)sub_14041ec50)(refSubObject, target, (char*)ammo);
+        return ((Fn3)CombatFormulas_CalcWeaponDamagePerSecond)(refSubObject, target, (char*)ammo);
     }
 L10:
     if (!target) return 0.0f;
@@ -1040,7 +1040,7 @@ bool CombatUtilities::IsInAttackRange(Actor* actor /* src: GUESS (high) */, TESO
                 if (sub_14086b1b0((TESForm*)form)) {
                     int outInt = 0;  // src: GUESS (low)
                     float range = 0.0f;  // src: GUESS (medium)
-                    ((void (*)(TESObjectREFR* a1, TESForm* a2, void* a3, void* a4, TESAmmo* a5))sub_14086aca0)(self_, (TESForm*)form, &outInt, &range, nullptr);
+                    ((void (*)(TESObjectREFR* a1, TESForm* a2, void* a3, void* a4, TESAmmo* a5))CombatUtilities_CalculateItemRanges)(self_, (TESForm*)form, &outInt, &range, nullptr);
                     if (!(bestRange > range))
                         bestRange = range;
                 }
@@ -1089,13 +1089,13 @@ float CombatUtilities::CalculateDesiredAttackRange(Actor* self /* src: GUESS (me
         if (navA && sub_14086b1b0(navA)) {
             sampleIdx = 0;
             sampleOut = 0.0f;
-            ((void (*)(TESObjectREFR* a, TESForm* b, void* c, void* d, TESAmmo* e))sub_14086aca0)(self, navA, &sampleIdx, &sampleOut, 0);
+            ((void (*)(TESObjectREFR* a, TESForm* b, void* c, void* d, TESAmmo* e))CombatUtilities_CalculateItemRanges)(self, navA, &sampleIdx, &sampleOut, 0);
             valueA = sampleOut;
         }
         if (navB && sub_14086b1b0(navB)) {
             sampleIdx = 0;
             sampleOut = 0.0f;
-            ((void (*)(TESObjectREFR* a, TESForm* b, void* c, void* d, TESAmmo* e))sub_14086aca0)(self, navB, &sampleIdx, &sampleOut, 0);
+            ((void (*)(TESObjectREFR* a, TESForm* b, void* c, void* d, TESAmmo* e))CombatUtilities_CalculateItemRanges)(self, navB, &sampleIdx, &sampleOut, 0);
             result = sampleOut;
         }
         result = result < valueA ? result : valueA;  // clamp to the smaller sample

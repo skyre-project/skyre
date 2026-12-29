@@ -23,7 +23,7 @@ struct ContainerEntryRecord {
     unsigned char _pad_14[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD bool sub_140155ea0(const ContainerEntryRecord* rhs /* src: GUESS (medium) */); // sub_140155ea0
+    SKD_METHOD bool Compare(const ContainerEntryRecord* rhs /* src: GUESS (medium) */); // sub_140155ea0
 };
 
 static_assert(sizeof(ContainerEntryRecord) == 0x18, "ContainerEntryRecord layout");

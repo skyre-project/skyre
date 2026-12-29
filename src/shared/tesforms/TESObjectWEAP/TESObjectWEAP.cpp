@@ -543,7 +543,7 @@ struct TagScope_14028be50 {
     ~TagScope_14028be50() { *slot = old; }
 };
 }
-extern "C" float sub_14041ec50(int a, void* p, int b);
+extern "C" float CombatFormulas_CalcWeaponDamagePerSecond(int a, void* p, int b);  // 14041ec50
 extern "C" float crt_powf(float, float);  // 1415a98ca
 extern "C" float DAT_1420aab20;
 extern "C" float DAT_1420aab08;
@@ -566,7 +566,7 @@ extern "C" float DAT_1420a7928;
 extern "C" float DAT_1420a78e0;
 extern "C" float* DAT_14207b2a0[];
 struct TESModel;
-extern "C" TESModel* TESModel_ctor(TESModel* self);
+extern "C" TESModel* TESModel_ctor(TESModel* self);  // 1401ea8e0
 
 // sub_140288f40  name: TESObjectWEAP::TESObjectWEAP  // src: LE_MAP (??0TESObjectWEAP@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 TESObjectWEAP* TESObjectWEAP::Construct() {
@@ -1394,7 +1394,7 @@ long long TESObjectWEAP::SetNumProjectiles(unsigned int key /* src: GUESS (low) 
 // sub_14028c120 -- return (int)sub_14041ec50(0, p, 0) (float result truncated).
 int TESObjectWEAP::GetOwnerScaledWeightInt() {
     SKD_FN(14028c120);
-    float f = sub_14041ec50(0, this, 0);
+    float f = CombatFormulas_CalcWeaponDamagePerSecond(0, this, 0);
     return f;
 }
 

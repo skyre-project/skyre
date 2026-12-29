@@ -8,12 +8,12 @@ struct hkpCollisionInput;
 struct hkpContactMgr;
 
 extern "C" void* vtbl_141a19c68[];  // hkpSymmetricAgent<hkpBvAgent>
-extern "C" void sub_140c7b510(void* self, const hkpCdBody* bodyA, const hkpCdBody* bodyB, const hkpCollisionInput* input, hkpContactMgr* contactMgr);  // hkpBvAgent()
+extern "C" void hkpBvAgent_ctor(void* self, const hkpCdBody* bodyA, const hkpCdBody* bodyB, const hkpCollisionInput* input, hkpContactMgr* contactMgr);  // 140c7b510: hkpBvAgent()
 
 extern "C" void* sub_140c7b660(const hkpCdBody* bodyA, const hkpCdBody* bodyB, const hkpCollisionInput* input, hkpContactMgr* contactMgr) {
     constexpr int kAgentBytes = 0x28;
     auto* agent = (havok::ObjectHeader*)havok::AllocateObject<kAgentBytes>();
-    sub_140c7b510(agent, bodyB, bodyA, input, contactMgr);
+    hkpBvAgent_ctor(agent, bodyB, bodyA, input, contactMgr);
     havok::SetVtbl(agent, vtbl_141a19c68);
     return agent;
 }

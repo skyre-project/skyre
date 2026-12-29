@@ -21,7 +21,7 @@ __forceinline int vf18(__int64 o) {
 struct Opaque_140f25dc0_arg3;
 // Opaque_140f25dc0_arg4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f25dc0_arg4;
-extern "C" __int64 sub_140f25dc0(float unused /* src: GUESS (low) */, void* self /* src: GUESS (medium) */, Opaque_140f25dc0_arg3* arg3 /* src: GUESS (low) */, Opaque_140f25dc0_arg4* arg4 /* src: GUESS (low) */);
+extern "C" __int64 NiBoundingVolume_TestTriIntersect(float unused /* src: GUESS (low) */, void* self /* src: GUESS (medium) */, Opaque_140f25dc0_arg3* arg3 /* src: GUESS (low) */, Opaque_140f25dc0_arg4* arg4 /* src: GUESS (low) */);
 extern "C" void** DAT_14331dce8;
 // sub_140f25e20: calls the test for the kind of bounding volume (virtual slot 0x18 says which) with all of its own arguments
 namespace {

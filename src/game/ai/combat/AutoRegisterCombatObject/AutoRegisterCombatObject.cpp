@@ -1351,7 +1351,7 @@ AutoRegisterCombatObject* AutoRegisterCombatObject::sub_14084aac0() {
 
 // sub_14084aec0  name: CombatMagicCaster_AutoRegisterFactories  // src: GUESS (confidence: medium) (fills six factory slots, registers each key in a global map, then sets vtable pointers)
 // sub_14084aec0: AutoRegister combat-object table init (6 factory slots + CombatMagicCaster vtables)
-AutoRegisterCombatObject* AutoRegisterCombatObject::sub_14084aec0() {
+AutoRegisterCombatObject* AutoRegisterCombatObject::CombatMagicCaster_AutoRegisterFactories() {
     SKD_FN(14084aec0);
     Guard guard = { ((void**)this) };  // src: GUESS (medium)
     void** slot0 = (void**)this;  // src: GUESS (medium)
@@ -1480,7 +1480,7 @@ void** AutoRegisterCombatObject::InitSlots() {
 
 // sub_14084c0c0  name: CombatInventoryItemMagicT_RegisterFactories  // src: GUESS (confidence: medium) (registers six factory slots keyed by per-type hash callees, including CombatInventoryItemMagicT_Hash)
 // AutoRegister combat-magic caster summon: registers six factory slots in slots[0..5] and returns slots.
-AutoRegisterCombatObject* AutoRegisterCombatObject::sub_14084c0c0() {
+AutoRegisterCombatObject* AutoRegisterCombatObject::CombatInventoryItemMagicT_RegisterFactories() {
     SKD_FN(14084c0c0);
     Guard_14084c0c0 guard = { ((void**)this) };  // src: GUESS (medium)
     unsigned int key;         // src: GUESS (medium)

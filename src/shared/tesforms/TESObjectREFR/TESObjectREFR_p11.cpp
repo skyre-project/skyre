@@ -262,7 +262,7 @@ struct StrGuard {
 };
 }
 extern "C" void* ExtraDataList_GetEmittanceSource(void* extraList /* src: GUESS (medium) */);  // 14016a4c0
-extern "C" char sub_140303bf0(NiNode* obj /* src: GUESS (medium) */);
+extern "C" char FindEmittanceProperty_03bf0(NiNode* obj /* src: GUESS (medium) */);  // 140303bf0
 extern "C" long long ExtraDataList_GetLinkedRef(char* self, long long param_2);  // 140167450
 namespace {
 // Struct_1403020c0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -816,8 +816,8 @@ struct Struct_1402e63f0_childOwner {
     unsigned char _pad_124[0x4];
 };
 }
-extern "C" void* sub_1401e8460(void*);
-extern "C" float sub_1401f37b0(void*);
+extern "C" void* TESForm_GetFullName(void*);  // 1401e8460
+extern "C" float TESWeightForm_GetFormWeight(void*);  // 1401f37b0
 namespace {
 // Struct_1408668e0_controller: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408668e0_controller {
@@ -1240,7 +1240,7 @@ char TESObjectREFR::CheckUsesExternalEmittance() {
     // slot 0x380/8 is not in the shown vtbl struct, so the raw call stays
     if (this->Get3D2() != 0) {
         NiNode* obj = (NiNode*)(this->Get3D2());  // src: GUESS (medium)
-        char result = sub_140303bf0(obj);  // src: GUESS (low)
+        char result = FindEmittanceProperty_03bf0(obj);  // src: GUESS (low)
         if (result == 0) ExtraDataList_GetEmittanceSource(&this->extraList);
         return result;
     }
@@ -2205,13 +2205,13 @@ void TESObjectREFR::RandomizeAddons(NiObjectNET* self_1402e63f0, float value /* 
 // sub_1402f0b30  name: TESObjectREFR::GetCalcLevel  // src: GUESS (confidence: high) (full name of the base object (+0x40); used for console messages)
 void* TESObjectREFR::GetCalcLevel_1402f0b30() {
     SKD_FN(1402f0b30);
-    return sub_1401e8460(this->data.objectReference);
+    return TESForm_GetFullName(this->data.objectReference);
 }
 
 // sub_140300ee0  name: TESObjectREFR::GetWeight  // src: GUESS (confidence: high) (TESForm::GetWeight of the base object)
 float TESObjectREFR::GetWeight() {
     SKD_FN(140300ee0);
-    return sub_1401f37b0(this->data.objectReference);
+    return TESWeightForm_GetFormWeight(this->data.objectReference);
 }
 
 // sub_1408668e0  name: TESObjectREFR::GetHeight  // src: GUESS (confidence: medium) (returns controller height offsets or bounds Y times GetScale; height-like result)

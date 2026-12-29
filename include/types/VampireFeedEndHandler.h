@@ -20,7 +20,7 @@ struct VampireFeedEndHandler : public IHandlerFunctor {
     virtual ~VampireFeedEndHandler();            // slot 000 (no vtable struct)
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char sub_1407cf4a0(Struct_1407cf4a0* ref /* src: GUESS (medium) */); // sub_1407cf4a0
+    SKD_METHOD char executeHandler_cf4a0(Struct_1407cf4a0* ref /* src: GUESS (medium) */); // sub_1407cf4a0
     SKD_METHOD void* DeletingDtor(unsigned int flag /* src: GUESS (high) */);       // sub_1407d4720
 };
 

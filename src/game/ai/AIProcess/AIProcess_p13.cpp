@@ -1068,7 +1068,7 @@ struct Obj_140720740;
 }
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void ReleaseRefCountedBuffer(char* self);  // 140222700
-extern "C" bool sub_1402237f0(long long* node);
+extern "C" bool RemoveScabbard_237f0(long long* node);  // 1402237f0
 extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
 extern "C" long long* IntrusivePtr_Assign(long long* self, long long* p);  // 1402b60c0
 extern "C" void sub_14064e660(char* self, char** pp);
@@ -1201,7 +1201,7 @@ __forceinline void SetModel(AIProcess* process, Obj_140720740* model, bool isPla
         if (isPlayer) p1stPersonWeaponBone = 0;
     } else if (process->middleHigh) {
         *(unsigned long long*)&process->middleHigh->weaponNode = BSUtilities_GetObjectByName(model, (char*)&FixedStrings_GetSingleton()->weapon, true);
-        sub_1402237f0(*(long long**)&process->middleHigh->weaponNode);  // the scabbard goes
+        RemoveScabbard_237f0(*(long long**)&process->middleHigh->weaponNode);  // the scabbard goes
     }
 }
 

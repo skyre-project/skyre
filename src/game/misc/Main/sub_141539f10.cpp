@@ -31,7 +31,7 @@ extern "C" void BSGraphics_Renderer_FinishAccumulatingPostResolveDepth(char* a, 
 extern "C" void NiBackToFrontAccumulator_ClearItemsList(NiBackToFrontAccumulator* a1);  // 141520990
 extern "C" void BSCullingProcess_CullingContext_ctor(void* a1);  // 14152b6d0
 extern "C" void BSCullingProcess_Process_2b740(void* a1, void* a2, void* a3);  // 14152b740
-extern "C" void sub_14152e220(void* a1);
+extern "C" void BSBloodSplatterShader_ComputeScreenSpaceLightLoc(void* a1);  // 14152e220
 extern "C" void sub_141540ef0(char* a, char* b, char* c, char* d);
 extern "C" void sub_141540f70(void* a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, unsigned int a7);
 extern "C" int BSImagespaceShader_RenderSnowSSS(long long* a1, int a2, unsigned a3);  // 141544ab0
@@ -210,7 +210,7 @@ extern "C" void sub_141539f10(unsigned char isFirstPersonDrawn /* src: GUESS (lo
     accumulator->RenderFirstPersonView_End(false);
 
     NiCamera* const secondCamera = ((const SecondScene*)g_ScreenSplatter_Init_pScreenSplatter)->camera;
-    sub_14152e220(sceneGraph->camera);
+    BSBloodSplatterShader_ComputeScreenSpaceLightLoc(sceneGraph->camera);
     DrawSecondScene(secondCamera);
 
     if (g_Main_RenderWorld_flag) NoticeCameraMove(sceneGraph->camera);

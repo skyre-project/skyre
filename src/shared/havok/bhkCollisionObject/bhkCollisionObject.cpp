@@ -400,7 +400,7 @@ bhkCollisionObject* bhkCollisionObject::DeletingDtor(unsigned int a2) {
 
 // sub_1403f9650  name: `anonymous namespace'::ConstrainCartToHorse  // src: LE_MAP (?ConstrainCartToHorse@?A0x4eb6e9a9@@YAXPAVbhkCollisionObject@@0@Z, matched by call graph: the one unmatched caller of a matched callee)
 // Reconstruct sub_1403f9650: create and attach a bhkPrismaticConstraint between two rigid bodies
-void bhkCollisionObject::sub_1403f9650(bhkCollisionObject* ownerB /* src: GUESS (medium) */) {
+void bhkCollisionObject::ConstrainCartToHorse(bhkCollisionObject* ownerB /* src: GUESS (medium) */) {
     SKD_FN(1403f9650);
     if (!this || !ownerB)
         return;

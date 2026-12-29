@@ -197,7 +197,7 @@ __forceinline void Release(char* p) {
 
 // sub_1411bc2c0  name: BSPathing::DoAABBsOverlap  // src: FO4_PDB (order: between 1411b9360 and 1411c0a10; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 78, here 79)
 // sub_1411bc2c0: AABB overlap test: box (a3 = min, a2 = max) vs box (a4 = min, a5 = max); strict compares on x/y/z.
-bool Pathing::sub_1411bc2c0(float* boxAMax /* src: GUESS (high) */, float* boxAMin /* src: GUESS (high) */, float* boxBMin /* src: GUESS (high) */, float* boxBMax /* src: GUESS (high) */) {
+bool Pathing::DoAABBsOverlap(float* boxAMax /* src: GUESS (high) */, float* boxAMin /* src: GUESS (high) */, float* boxBMin /* src: GUESS (high) */, float* boxBMax /* src: GUESS (high) */) {
     SKD_FN(1411bc2c0);
     // Strict comparisons: boxes that merely touch on a face do not count as overlapping.
     return boxAMin[0] > boxBMin[0] && boxAMax[0] < boxBMax[0] && boxAMin[1] > boxBMin[1] && boxAMax[1] < boxBMax[1] && boxAMin[2] > boxBMin[2] && boxAMax[2] < boxBMax[2];

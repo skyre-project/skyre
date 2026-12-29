@@ -224,7 +224,7 @@ struct Struct_140277e20_node {
 static_assert(sizeof(Struct_140277e20_node) == 0xF8, "Struct_140277e20_node layout");
 }
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
-extern "C" int sub_1403afeb0(void*);
+extern "C" int TESActorBase_GetSex(void*);  // 1403afeb0
 extern "C" void* TESBipedModelForm_GetWorldTESModel(TESBipedModelForm*, int);  // 1401df8d0
 extern "C" char desc_1420dba80[];
 extern "C" char desc_1420dbb20[];
@@ -265,7 +265,7 @@ extern "C" void TESForm_SetFlag0x10(void* ref, char flag);  // 1401e6030
 extern "C" char sub_140fde7a0(void* node);
 extern "C" char TESHavokUtilities_Should3DRagDoll(void* ref, void* node);  // 1404059c0
 extern "C" char sub_1401edbc0(TESForm* form, void* ref);
-extern "C" char sub_140303bf0(void* node);
+extern "C" char FindEmittanceProperty_03bf0(void* node);  // 140303bf0
 extern "C" char* NiDynamicCast(void* table, BSDismemberSkinInstance* key);  // 1402163f0
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void* BSFixedString_ctor_b1040(void** dst, const void* src);  // 140eb1040
@@ -428,7 +428,7 @@ struct NiPoint3 {
     float z;
 };
 }
-extern "C" void TESBoundObject_CalcBoundingBoxRecursive(NiAVObject* node, NiPoint3* minBounds, NiPoint3* maxBounds, void* hasBounds, void* hasSkinned, NiPoint3* pos, const void* rot, const void* scale, bool ignoreCollision);
+extern "C" void TESBoundObject_CalcBoundingBoxRecursive(NiAVObject* node, NiPoint3* minBounds, NiPoint3* maxBounds, void* hasBounds, void* hasSkinned, NiPoint3* pos, const void* rot, const void* scale, bool ignoreCollision);  // 140276de0
 extern "C" float DAT_141814ea8;
 extern "C" float DAT_141814eac;
 extern "C" char DAT_14332e3a0[];
@@ -446,7 +446,7 @@ TESModel* TESBoundObject::ResolveBoundTarget(TESObjectREFR* ref /* src: GUESS (m
             int id = 0;  // src: GUESS (low)
             if (ref != 0) {
                 TESForm* owner = ref->GetOwner();  // src: GUESS (low)
-                if (owner != 0 && (char)owner->formType == 0x2b) id = sub_1403afeb0(owner);
+                if (owner != 0 && (char)owner->formType == 0x2b) id = TESActorBase_GetSex(owner);
             }
             castResult = (TESModel*)TESBipedModelForm_GetWorldTESModel(altCast, id);  // src: GUESS (low)
         }
@@ -639,7 +639,7 @@ NiAVObject* TESBoundObject::Clone3D(char* ref /* src: GUESS (high) */, char a3) 
     L39: {
         NiExtraData* v21 = baseNode->GetExtraData((long long*)BSXFlags_TagS);
         if ((!v21 || !(((Struct_140277e20_v21*)v21)->unk18 & 0x10)) &&
-            !sub_1401edbc0(this, ref) && !sub_140303bf0(baseNode)) {
+            !sub_1401edbc0(this, ref) && !FindEmittanceProperty_03bf0(baseNode)) {
             if (!ref || ((TESObjectREFR*)ref)->GetScale() == baseNode->local.scale) {
                 node = (Struct_140277e20_node*)baseNode;
                 goto L142;

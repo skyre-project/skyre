@@ -222,7 +222,7 @@ extern "C" unsigned char AIProcess_ProcessGreet_f45c0(long long p1, Actor* p2, u
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" void** BaseExtraList_GetComponentByTypeId(char* self, int id);  // 1401571c0
-extern "C" unsigned* sub_1401820a0(char* self, unsigned* out, int key);
+extern "C" unsigned* FindValidHandleByKey_820a0(char* self, unsigned* out, int key);  // 1401820a0
 extern "C" unsigned* sub_1401824d0(ExtraReservedMarkers* self, unsigned* out, int key);
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" unsigned long long TESFurniture_FindEntryPointValue(char* self, int key);  // 14026edc0
@@ -790,7 +790,7 @@ TESFurniture* TESFurniture::FindOccupiedEntryPoint(Struct_140303cc0* ctx) {
                     BaseExtraList_GetComponentByTypeId((char*)&owner->unk70, 0x7e);
                 }
                 if (src && owner->unk40->unk1A == 0x28)
-                    handle = *sub_1401820a0(src, &dummy, slot);
+                    handle = *FindValidHandleByKey_820a0(src, &dummy, slot);
             }
             obj = nullptr;
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &obj);

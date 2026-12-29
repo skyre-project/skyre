@@ -97,7 +97,7 @@ struct RectF {
 extern "C" char* DAT_14369ade0;
 extern "C" float* MeasureTextExtent(char* self, float* out, void* p3, float p4, const TC* p5);  // 141182970
 extern "C" float sub_1415f5080(char* a1);
-extern "C" float sub_1415f50e0(char* a1);
+extern "C" float UIText_MeasureSelectedString_f50e0(char* a1);  // 1415f50e0
 
 extern "C" void sub_14160e350(Struct_14160e350_a1* a1) {
     uint32_t state = a1->unk00;
@@ -190,7 +190,7 @@ extern "C" void sub_14160e350(Struct_14160e350_a1* a1) {
 
         vtbl[8](first, &rect);
 
-        float w = sub_1415f50e0(*(char**)a1->unk28);
+        float w = UIText_MeasureSelectedString_f50e0(*(char**)a1->unk28);
         float fx1 = w + a1->unk14;
         float fx2 = w + a1->unk1C;
         a1->unk14 = fx1;

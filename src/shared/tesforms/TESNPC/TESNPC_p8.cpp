@@ -58,7 +58,7 @@ extern "C" void sub_1403cd9e0(void* a, void* b);
 
 // sub_1403afeb0  name: TESActorBase::GetSex  // src: FO4_PDB (TESActorBase::GetSex, confidence: high; stands at the same place in 4 paired functions; 3 neighbours of the same source file paired; size 1.0; callees same 0, other 0)
 // sub_1403afeb0: returns bit 0 of byte at +0x38 if form type at +0x1A is 0x2B, else -1
-int TESNPC::sub_1403afeb0() {
+int TESNPC::GetSex() {
     SKD_FN(1403afeb0);
     // +0x1A holds the this type byte; 0x2B gates the flag read at +0x38
     if ((const uint8_t)this->formType == 0x2B)

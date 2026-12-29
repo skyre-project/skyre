@@ -234,7 +234,7 @@ static __forceinline __m128 SurfaceVelocity(const hkpMaxSizeMotion& motion, cons
 // locals: src: GUESS (confidence: medium) (named from their use)
 // rigid body at +0x30, compute the depenetration impulse and either hand it to sub_140ba0a70 (tag 0x1300 case),
 // append it to the a4 output list (stride 0x30), or apply it directly through the entity's virtual hooks.
-void hkpCharacterProxy::sub_140b9ffa0(char* object /* src: GUESS (low) */, void* a3__p, char* triggerInfo /* src: GUESS (medium) */, char* a5) {
+void hkpCharacterProxy::resolveContacts(char* object /* src: GUESS (low) */, void* a3__p, char* triggerInfo /* src: GUESS (medium) */, char* a5) {
     SKD_FN(140b9ffa0);
     const __m128* a3 = (const __m128*)a3__p;
     bool hasTrigger = triggerInfo != 0;
@@ -521,7 +521,7 @@ long long* hkpCharacterProxy::EntityRemovedCallback(hkpWorldObject* a2, void* a3
 
 // sub_140ba0ff0  name: hkpCharacterProxy::processTriggerVolumes  // src: GUESS (confidence: medium) (the closest library function by code (stage callgraph, score 0.728))
 // sub_140ba0ff0: drain tagged-pointer list against a1's child array, dispatching per-entry vtable hooks, then free the scratch buffer.
-void hkpCharacterProxy::sub_140ba0ff0(uintptr_t* a2, int a3) {
+void hkpCharacterProxy::processTriggerVolumes(uintptr_t* a2, int a3) {
     SKD_FN(140ba0ff0);
     ArrData arr;
     int v4 = 0;

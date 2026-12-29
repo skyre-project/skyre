@@ -19,7 +19,7 @@ struct Struct_14089d8a0_tlsBlock {
 }
 struct BGSLoadGameBuffer;
 extern "C" long long CombatPathingGoalPolicyFindTargetLocation_LoadGame(void* a1, BGSLoadGameBuffer* a2);  // 14085d210
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 struct BSTArrayAllocatorFunctor;
 namespace {
 // Struct_14089c9f0_newPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -58,7 +58,7 @@ __int64 CombatPathingGoalPolicyFlank::LoadGame(BGSLoadGameBuffer* stream /* src:
     Struct_14085d210* self /* src: GUESS (medium) */ = (Struct_14085d210*)this;
     CombatPathingGoalPolicyFindTargetLocation_LoadGame(self, stream);
     // Swap the refcounted pointer at +0x30 for the one read from stream (ReadTaggedObject).
-    __int64 newPtr = (__int64)sub_140855090(stream);  // src: GUESS (medium)
+    __int64 newPtr = (__int64)ReadTaggedObject_55090(stream);  // src: GUESS (medium)
     volatile long* oldPtr = (volatile long*)self->unk30;  // src: GUESS (medium)
     if (oldPtr != (volatile long*)newPtr) {
         // AddRef the new object (refcount at +8) before storing it.

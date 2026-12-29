@@ -38,7 +38,7 @@ extern "C" Alloc* qword_143275AE0;  // global memory-heap object (vtbl +0x60 fre
 extern "C" long long BSScatterTable_CheckGrow(void* tbl, void* heap);  // 140de82d0
 extern "C" unsigned long long* GString_ctor_fc640(GString* dst, void* src);  // 140cfc640: string handle copy-construct (2 args in retail)
 extern "C" void GString_assign_fd1f0(void* dst, void* src);  // 140cfd1f0: string handle assign (2 args in retail)
-extern "C" long long sub_140de7450(void* tbl);
+extern "C" long long GHashSetBase_dtor_e7450(void* tbl);  // 140de7450
 
 typedef void* (*AllocFn)(Alloc*, void*, unsigned long long, int*);
 typedef void (*FreeFn)(Alloc*, void*);
@@ -150,5 +150,5 @@ extern "C" long long sub_140dec690(Struct_140deb840* table /* src: GUESS (medium
     }
     *(long long**)&table->unk00 = tmp;
     tmp = 0;
-    return sub_140de7450(&tmp);
+    return GHashSetBase_dtor_e7450(&tmp);
 }

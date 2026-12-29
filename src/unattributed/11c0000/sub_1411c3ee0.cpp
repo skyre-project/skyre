@@ -10,7 +10,7 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* functor,
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* sizeOut /* src: GUESS (low) */, void* functor /* src: GUESS (low) */, unsigned cur /* src: GUESS (low) */, unsigned req /* src: GUESS (low) */, int extra /* src: GUESS (low) */);  // 140ce0c10
 extern "C" bool BSScrapArrayAllocator_Allocate(void* arr /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, int elemSize /* src: GUESS (medium) */);  // 140ce1010
 // sub_140ce10a0 = BSScrapArray::Grow
-extern "C" bool sub_140ce10a0(void* arr /* src: GUESS (medium) */, unsigned minCap /* src: GUESS (medium) */, unsigned n1 /* src: GUESS (low) */, unsigned gap /* src: GUESS (low) */, unsigned n2 /* src: GUESS (low) */, unsigned elemSize /* src: GUESS (medium) */);
+extern "C" bool BSScrapArrayAllocator_Reallocate(void* arr /* src: GUESS (medium) */, unsigned minCap /* src: GUESS (medium) */, unsigned n1 /* src: GUESS (low) */, unsigned gap /* src: GUESS (low) */, unsigned n2 /* src: GUESS (low) */, unsigned elemSize /* src: GUESS (medium) */);  // 140ce10a0
 
 namespace {
 struct Arr {
@@ -38,7 +38,7 @@ extern "C" char sub_1411c3ee0(Arr* src /* src: GUESS (medium) */, Arr* dst /* sr
             count = src->size;
         }
         unsigned dstSize, dstCap;  // src: GUESS (low)
-        if (!count || (dstSize = dst->size, count == dstSize) || (dstCap = dst->cap, count <= dstCap) || (dstCap ? sub_140ce10a0(dst, count, dstSize, 0, 0, 8) : BSScrapArrayAllocator_Allocate(dst, (int)count, 8))) {
+        if (!count || (dstSize = dst->size, count == dstSize) || (dstCap = dst->cap, count <= dstCap) || (dstCap ? BSScrapArrayAllocator_Reallocate(dst, count, dstSize, 0, 0, 8) : BSScrapArrayAllocator_Allocate(dst, (int)count, 8))) {
             dst->size = count;
         }
         return 1;

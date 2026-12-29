@@ -51,7 +51,7 @@ struct RelGuard {
 };
 }
 extern "C" bool sub_1409d1ad0(void* ctx /* src: GUESS (low) */, char* field /* src: GUESS (low) */);
-extern "C" bool sub_1409cf9b0(SaveStorageWrapper* ctx /* src: GUESS (low) */, unsigned value /* src: GUESS (low) */);
+extern "C" bool GameScript_WriteFormIDToSave(SaveStorageWrapper* ctx /* src: GUESS (low) */, unsigned value /* src: GUESS (low) */);  // 1409cf9b0
 extern "C" int BSStream_WriteUInt32(SaveStorageWrapper* self, unsigned value);  // 1409b0ce0
 extern "C" char SkyrimScript_LoadObjectReferenceHandle(void* a, void* b);  // 1409d1b80
 extern "C" char SkyrimScript_ReadFormIDFromSave(BSMemStorage* a, void* b);  // 1409cfa00
@@ -105,7 +105,7 @@ bool SkyrimScript___A0xa72c052e__DropObjectFunctor::Compile(SaveStorageWrapper* 
     SKD_FN(140a43640);
     // Each stage validates one field of this against ctx; any failure short-circuits to false.
     if (((SkyrimScript__DelayFunctor*)this)->Save(ctx) && sub_1409d1ad0(ctx, (char*)&this->dropperHandle[0]) &&
-        sub_1409cf9b0(ctx, this->itemToDropFormID)) {
+        GameScript_WriteFormIDToSave(ctx, this->itemToDropFormID)) {
         unsigned status = BSStream_WriteUInt32(ctx, this->count);  // src: GUESS (low)
         if (status == 0)
             return true;

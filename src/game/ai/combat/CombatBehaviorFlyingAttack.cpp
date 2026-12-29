@@ -140,7 +140,7 @@ struct Struct_1408acd10_self_2 {
 static_assert(sizeof(Struct_1408acd10_self_2) == 0x8, "Struct_1408acd10_self_2 layout");
 }
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 namespace {
 struct RefObj_1408acd10 {
     void** vt;
@@ -235,7 +235,7 @@ struct Struct_1408ac9f0_target {
 };
 static_assert(sizeof(Struct_1408ac9f0_target) == 0x60, "Struct_1408ac9f0_target layout");
 }
-extern "C" void CombatPath_Update(char* s);
+extern "C" void CombatPath_Update(char* s);  // 1408d8da0
 extern "C" float DAT_1420a29f8;
 extern "C" __declspec(thread) char* tls_6a0;
 // the running combat behaviour thread
@@ -286,8 +286,8 @@ struct Struct_1408acca0_self {
 static_assert(sizeof(Struct_1408acca0_self) == 0x28, "Struct_1408acca0_self layout");
 }
 struct VObj;
-extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);
-extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);
+extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140736e90
+extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 
 // sub_1408ac6e0  name: CombatBehaviorFlyingAttack::Enter  // src: FO4_PDB (order: between 1408aa8e0 and 1408acd10; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 744, here 774)
 // sub_1408ac6e0: initializes combat/target controller state from TLS combat context handles
@@ -382,9 +382,9 @@ void CombatBehaviorFlyingAttack::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /*
     SKD_FN(1408acd10);
     CombatBehaviorFlyingAttack* self = (CombatBehaviorFlyingAttack*)this;
     // Three refcounted slots at +0x0, +0x8, +0x10, read in order from the stream.
-    AssignRef((RefObj_1408acd10**)&((Struct_1408acd10_self_2*)self)->unk00, (RefObj_1408acd10*)sub_140855090(apLoadGameBuffer));
-    AssignRef((RefObj_1408acd10**)&self->targetSelector, (RefObj_1408acd10*)sub_140855090(apLoadGameBuffer));
-    AssignRef((RefObj_1408acd10**)&self->disableActionController, (RefObj_1408acd10*)sub_140855090(apLoadGameBuffer));
+    AssignRef((RefObj_1408acd10**)&((Struct_1408acd10_self_2*)self)->unk00, (RefObj_1408acd10*)ReadTaggedObject_55090(apLoadGameBuffer));
+    AssignRef((RefObj_1408acd10**)&self->targetSelector, (RefObj_1408acd10*)ReadTaggedObject_55090(apLoadGameBuffer));
+    AssignRef((RefObj_1408acd10**)&self->disableActionController, (RefObj_1408acd10*)ReadTaggedObject_55090(apLoadGameBuffer));
     AITimer_LoadGame(&self->checkTargetTimerStartTime, apLoadGameBuffer);
     apLoadGameBuffer->LoadDataEndian(&self->targetLocation, 0xC);  // BGSLoadGameBuffer::LoadDataEndian
 }

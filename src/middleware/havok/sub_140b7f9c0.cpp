@@ -133,7 +133,7 @@ extern "C" void* hkAlgorithm_quickSort(char* arr, int lo, int hi, void* cmp);  /
 extern "C" void* sub_140b80500(void* out, void* a, void* b);
 extern "C" void hkpWorldOperationUtil_mergeIslands(hkpWorld* w, char* a, char* b);  // 140b5eea0
 extern "C" void hkReferencedObject_RemoveReference(void* obj);  // 140aa2770
-extern "C" long long* sub_140b54b70(char* w, void* p, unsigned int n);
+extern "C" long long* hkpWorld_addEntity(char* w, void* p, unsigned int n);  // 140b54b70
 extern "C" unsigned char* hkpWorld_RemoveEntity(char* w, unsigned char* out, char* o);  // 140b54d10
 extern "C" void hkpWorldOperationUtil_updateEntityBP(char* w, hkpRigidBody* o);  // 140b5e070
 extern "C" long long hkpRigidBody_setMotionType(char* a1, int a2, int a3, int a4);  // 140b4d3f0
@@ -145,7 +145,7 @@ extern "C" void hkpWorld_removeAction(char* w, void* arg);  // 140b55e20
 extern "C" char* hkpWorld_AddPhantom(char* w, hkpWorldObject* ent);  // 140b56040
 extern "C" void hkpWorld_RemovePhantom(char* w, hkpWorldObject* ent);  // 140b56640
 extern "C" void hkpWorld_addPhantomBatch(char* w, void* arr, unsigned int n);  // 140b56160
-extern "C" void sub_140b56780(char* w, void* ents, unsigned int n);
+extern "C" void hkpWorld_removePhantomBatch(char* w, void* ents, unsigned int n);  // 140b56780
 extern "C" void hkReferencedObject_removeReferences(char* a1, int a2, int a3);  // 140aa29b0
 extern "C" void hkpPhantom_updateBroadPhase(hkpWorldObject* self, void* arg);  // 140b6f9f0
 extern "C" void hkpWorld_updateCollisionFilterOnEntity(char* w, hkpEntity* obj, int p3, int p4);  // 140b56fd0
@@ -231,7 +231,7 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* a1) {
             int rel = 0;
             switch (op) {
             case 1:
-                if (!p0->world) sub_140b54b70(world, p0, *(unsigned int*)&e->unk10);
+                if (!p0->world) hkpWorld_addEntity(world, p0, *(unsigned int*)&e->unk10);
                 break;
             case 2: {
                 unsigned char out[8];
@@ -307,7 +307,7 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* a1) {
                 hkpWorld_addPhantomBatch(world, p0, *(unsigned short*)&e->unk10);
                 goto free_array;
             case 0x11:
-                sub_140b56780(world, p0, *(unsigned short*)&e->unk10);
+                hkpWorld_removePhantomBatch(world, p0, *(unsigned short*)&e->unk10);
             free_array:
                 hkReferencedObject_removeReferences((char*)p0, *(unsigned short*)&e->unk10, 8);
                 tlsFree(p0, (unsigned int)*(unsigned short*)&e->unk10 * 8);

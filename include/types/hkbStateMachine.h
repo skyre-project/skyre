@@ -117,17 +117,17 @@ struct hkbStateMachine : public hkbGenerator {
     SKD_METHOD void* Destruct_140ae1750(char a2);       // sub_140ae1750
     SKD_METHOD void* Destruct_140ae17d0(unsigned int a2, void* a3, void* a4); // sub_140ae17d0
     SKD_METHOD __int64 Destruct_140ae1850(char a2);     // sub_140ae1850
-    SKD_METHOD char* sub_140af1b10(hkbStateMachine* sm /* name src: FO4_PDB */, char* rootBehavior /* name src: FO4_PDB */); // sub_140af1b10
-    SKD_METHOD bool sub_140af50e0(unsigned long long /*unused rdx*/, int a3, int* out); // sub_140af50e0
-    SKD_METHOD bool sub_140af51f0(char* rdx);           // sub_140af51f0
+    SKD_METHOD char* ctor(hkbStateMachine* sm /* name src: FO4_PDB */, char* rootBehavior /* name src: FO4_PDB */); // sub_140af1b10
+    SKD_METHOD bool isThereNextClosestStateId(unsigned long long /*unused rdx*/, int a3, int* out); // sub_140af50e0
+    SKD_METHOD bool canTransition(char* rdx);           // sub_140af51f0
     SKD_METHOD void sub_140af7c00(void* a2, bool a3);   // sub_140af7c00
-    SKD_METHOD long long sub_140af7d10(unsigned int stateId); // sub_140af7d10
-    SKD_METHOD void sub_140af8b20(long long* p, unsigned v); // sub_140af8b20
-    SKD_METHOD void* sub_140af8c70();                   // sub_140af8c70
-    SKD_METHOD int sub_140af9070(int* stateIndices, int numStates, char* behaviorGraph); // sub_140af9070
-    SKD_METHOD void sub_140af94f0(unsigned int v, void* a3); // sub_140af94f0
-    SKD_METHOD void sub_140af9520(void* a);             // sub_140af9520
-    SKD_METHOD void sub_140af9570(void* arContext /* name src: FO4_PDB */); // sub_140af9570
+    SKD_METHOD long long removeTransitionsToState(unsigned int stateId); // sub_140af7d10
+    SKD_METHOD void setSyncVariable(long long* p, unsigned v); // sub_140af8b20
+    SKD_METHOD void* getCurrentActiveChild();                   // sub_140af8c70
+    SKD_METHOD int getRandomState(int* stateIndices, int numStates, char* behaviorGraph); // sub_140af9070
+    SKD_METHOD void setCurrentStateID(unsigned int v, void* a3); // sub_140af94f0
+    SKD_METHOD void sendCurrentStateOnEnter(void* a);             // sub_140af9520
+    SKD_METHOD void sendCurrentStateOnExit(void* arContext /* name src: FO4_PDB */); // sub_140af9570
     SKD_METHOD void Destruct_140af1fb0();               // sub_140af1fb0
     SKD_METHOD int getMaxNumChildren_140af29f0(char flags /* src: GUESS (low) */); // sub_140af29f0
     SKD_METHOD bool isValid_140af2d60(void* a2__p);     // sub_140af2d60

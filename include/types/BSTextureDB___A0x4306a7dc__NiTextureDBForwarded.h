@@ -16,7 +16,7 @@ struct BSTextureDB___A0x4306a7dc__NiTextureDBForwarded {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BSTextureDB___A0x4306a7dc__NiTextureDBForwarded* sub_140fd78b0(char flags /* src: GUESS (medium) */); // sub_140fd78b0
-    SKD_METHOD int sub_140fd7dd0(char* target /* src: GUESS (low) */, long long* source /* src: GUESS (low) */, unsigned char flags /* src: GUESS (low) */, char mode /* src: GUESS (low) */, unsigned int count /* src: GUESS (low) */, unsigned char extra /* src: GUESS (low) */); // sub_140fd7dd0
+    SKD_METHOD int Demand(char* target /* src: GUESS (low) */, long long* source /* src: GUESS (low) */, unsigned char flags /* src: GUESS (low) */, char mode /* src: GUESS (low) */, unsigned int count /* src: GUESS (low) */, unsigned char extra /* src: GUESS (low) */); // sub_140fd7dd0
 };
 
 static_assert(sizeof(BSTextureDB___A0x4306a7dc__NiTextureDBForwarded) == 0x8, "BSTextureDB___A0x4306a7dc__NiTextureDBForwarded layout");

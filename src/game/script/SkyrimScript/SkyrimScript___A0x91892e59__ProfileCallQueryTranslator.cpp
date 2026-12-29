@@ -33,7 +33,7 @@ extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 
 // sub_1409c57c0  name: SkyrimScript::`anonymous namespace'::ProfileCallQueryTranslator::GetFunctionName  // src: FO4_PDB (order: GameScript::`anonymous namespace'::ProfileCallQueryTranslator::GetFunctionName; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 24, here 24)
 // sub_1409c57c0: calls sub_1409c5620(self) then returns self + 0x38
-void* SkyrimScript___A0x91892e59__ProfileCallQueryTranslator::sub_1409c57c0() {
+void* SkyrimScript___A0x91892e59__ProfileCallQueryTranslator::GetFunctionName() {
     SKD_FN(1409c57c0);
     sub_1409c5620(this);
     return ((Struct_1409c57c0_this*)this)->unk38;
@@ -57,7 +57,7 @@ void SkyrimScript___A0x91892e59__ProfileCallQueryTranslator::GetValue(unsigned l
 
 // sub_1409c5860  name: SkyrimScript::`anonymous namespace'::ProfileCallQueryTranslator::GetStateName  // src: FO4_PDB (order: GameScript::`anonymous namespace'::ProfileCallQueryTranslator::GetStateName; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 24, here 24)
 // Calls sub_1409c5620 on the object, then returns the address of its +0x30 sub-object.
-char* SkyrimScript___A0x91892e59__ProfileCallQueryTranslator::sub_1409c5860() {
+char* SkyrimScript___A0x91892e59__ProfileCallQueryTranslator::GetStateName() {
     SKD_FN(1409c5860);
     sub_1409c5620(this);
     return (char*)((Struct_1409c5860_this*)this)->unk30;

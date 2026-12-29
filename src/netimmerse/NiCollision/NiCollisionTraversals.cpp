@@ -162,7 +162,7 @@ __forceinline float rsqrt_(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_s
 }
 using nicollide::Side;
 extern "C" int NiCollisionTraversals_TestCollisions_20ec0(float time, Side* first, Side* second, bool* hit);  // 140f20ec0
-extern "C" int sub_140f20b20(float time, Side* first, Side* second, bool* hit);
+extern "C" int NiCollisionTraversals_TestPropagateCollisions(float time, Side* first, Side* second, bool* hit);  // 140f20b20
 namespace {
 // Struct_140f20e00_collA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f20e00_collA {
@@ -183,7 +183,7 @@ extern "C" unsigned int NiCollision_ProcessCollisionPair(float a1, void* a2, voi
 extern "C" int NiCollisionTraversals_TestPropagateCollisions(float a1, void* a2, void* a3, void* a4);  // 140f20b20
 extern "C" int NiCollisionTraversals_TestCollisionDataAndCollisions(float a1, void* a2, void* a3, void* a4);  // 140f21b60
 extern "C" int NiCollisionTraversals_FindCollisions(float time, Side* first, Side* second);  // 140f21690
-extern "C" int sub_140f213a0(float time, Side* first, Side* second, bool hit);
+extern "C" int NiCollisionTraversals_PropagateCollisions(float time, Side* first, Side* second, bool hit);  // 140f213a0
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -607,7 +607,7 @@ int NiCollisionTraversals::TestPropagateCollisions(float time, void* first__p, v
     Side* first = (Side*)first__p;
     Side* second = (Side*)second__p;
     return nicollide::TestBothSides<false>(
-        first, second, [=](Side* a, Side* b) { return NiCollisionTraversals_TestCollisions_20ec0(time, a, b, hit); }, [=] { return sub_140f20b20(time, first, second, hit); }, [=] { return *hit; });
+        first, second, [=](Side* a, Side* b) { return NiCollisionTraversals_TestCollisions_20ec0(time, a, b, hit); }, [=] { return NiCollisionTraversals_TestPropagateCollisions(time, first, second, hit); }, [=] { return *hit; });
 }
 
 // sub_140f20e00  name: NiCollisionTraversals::TestCollisions  // src: FO4_PDB (order: between 140f206b0 and 140f22f30; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 203, here 185)
@@ -670,7 +670,7 @@ int NiCollisionTraversals::PropagateCollisions(float time, void* first__p, void*
     Side* first = (Side*)first__p;
     Side* second = (Side*)second__p;
     return nicollide::TestBothSides<true>(
-        first, second, [=](Side* a, Side* b) { return NiCollisionTraversals_FindCollisions(time, a, b); }, [=] { return sub_140f213a0(time, first, second, hit); }, [=] { return hit; });
+        first, second, [=](Side* a, Side* b) { return NiCollisionTraversals_FindCollisions(time, a, b); }, [=] { return NiCollisionTraversals_PropagateCollisions(time, first, second, hit); }, [=] { return hit; });
 }
 
 // sub_140f21690  name: NiCollisionTraversals::FindCollisions  // src: FO4_PDB (order: between 140f206b0 and 140f22f30; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 332, here 323)

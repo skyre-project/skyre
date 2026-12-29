@@ -88,7 +88,7 @@ struct LockGuard {
 extern "C" bool IOManager_Shutdown(char* self);  // 140fc34a0
 extern "C" bool sub_140fc3840(BSTaskManager* self);
 extern "C" bool LockFreeHashMapIterator_Next(char* self, void* it, void* r, void* out, bool flag);  // 140fc5040
-extern "C" void sub_140ecd7c0(long long* self, unsigned int param2, unsigned int param3);
+extern "C" void BSResource_IEntryDB_FlushLoads(long long* self, unsigned int param2, unsigned int param3);  // 140ecd7c0
 extern "C" char DAT_141a68bd0[];
 extern "C" void (*DAT_141a68bd8)(void*);
 namespace {
@@ -226,7 +226,7 @@ void IOManager::RequeuePrioritiesToNewPriority(int priority /* src: GUESS (low) 
             count = 0;
         if (count) {
             do {
-                sub_140ecd7c0(*begin++, priority, slot);
+                BSResource_IEntryDB_FlushLoads(*begin++, priority, slot);
                 ++i;
             } while (i != count);
         }

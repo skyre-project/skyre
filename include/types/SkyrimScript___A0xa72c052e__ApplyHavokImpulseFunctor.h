@@ -24,7 +24,7 @@ struct SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD unsigned long long* sub_140a43ca0(unsigned long long* a2); // sub_140a43ca0
-    SKD_METHOD bool sub_140a43f50(void* target /* src: GUESS (low) */); // sub_140a43f50
+    SKD_METHOD bool Save(void* target /* src: GUESS (low) */); // sub_140a43f50
     SKD_METHOD unsigned int Load(char* stream /* src: GUESS (medium) */); // sub_140a43fe0
     SKD_METHOD SkyrimScript___A0xa72c052e__ApplyHavokImpulseFunctor* Destruct_140a51190(unsigned int freeSelf /* src: GUESS (medium) */); // sub_140a51190
 };

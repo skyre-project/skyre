@@ -44,7 +44,7 @@ extern "C" NavmeshInfo* BSNavmesh_QNavmeshInfo(BSNavmesh* navmesh);  // 1411deea
 extern "C" BSPathingCell** BSNavmesh_QParentCell(BSNavmesh* navmesh);  // 1411dee90: the address of its cell
 extern "C" unsigned int BSTArray_AppendRefCounted(clib::BSTArray<BSNavmesh*>* array, BSNavmesh** navmesh);  // 1404df1f0: adds a smart pointer
 extern "C" unsigned int TESObjectCELL_GetDataXandY(TESObjectCELL* cell, int* x, int* y);  // 1402bc660: TESObjectCELL::GetCoordinates
-extern "C" bool sub_1411bc2c0(PathSmoother* self, const clib::NiPoint3* min1, const clib::NiPoint3* max1, const clib::NiPoint3* min2,
+extern "C" bool BSPathing_DoAABBsOverlap(PathSmoother* self, const clib::NiPoint3* min1, const clib::NiPoint3* max1, const clib::NiPoint3* min2,
                               const clib::NiPoint3* max2);  // src: GUESS (confidence: high) (whether two boxes meet)
 extern "C" TESWorldSpace* TESObjectCELL_GetWorldSpace(TESObjectCELL* cell);  // 140294230: TESObjectCELL::GetWorldSpace
 extern "C" void BSCRC32_CRC_4Bytes(unsigned int* hash, unsigned int key);  // 140ce2570: the hash of a key
@@ -163,7 +163,7 @@ __forceinline void CollectGridCells(TESObjectCELL* cell, const Box& search, Cell
             square.max.x = kCellSize + square.min.x;
             square.max.y = kCellSize + square.min.y;
             square.max.z = FLT_MAX;
-            if (sub_1411bc2c0(BSPathing_pInstance, &square.min, &square.max, &search.min, &search.max))
+            if (BSPathing_DoAABBsOverlap(BSPathing_pInstance, &square.min, &square.max, &search.min, &search.max))
                 cells.Push(CellAt(TESObjectCELL_GetWorldSpace(cell), x, y));
         }
     }
@@ -238,7 +238,7 @@ __forceinline void AddLinkedNavmeshes(BSNavmesh* navmesh, TESObjectCELL* cell, c
             Box bounds;  // src: GUESS (high)
             bounds.min = {};
             bounds.max = {};
-            if (BSNavmesh_GetBounds(linked, &bounds.min, &bounds.max) && sub_1411bc2c0(BSPathing_pInstance, &bounds.min, &bounds.max, &search.min, &search.max)) {
+            if (BSNavmesh_GetBounds(linked, &bounds.min, &bounds.max) && BSPathing_DoAABBsOverlap(BSPathing_pInstance, &bounds.min, &bounds.max, &search.min, &search.max)) {
                 unsigned int index;  // src: GUESS (high)
                 {
                     bstarray::AllocatorFunctor functor(vtbl_1417e16e8, navmeshes);

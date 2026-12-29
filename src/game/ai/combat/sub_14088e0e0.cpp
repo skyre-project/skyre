@@ -15,10 +15,10 @@ struct Struct_14088e0e0_oldObj {
 static_assert(sizeof(Struct_14088e0e0_oldObj) == 0xC, "Struct_14088e0e0_oldObj layout");
 }
 
-extern "C" CombatProjectileAimController* sub_140855090(BGSLoadGameBuffer* stream);
+extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 
 extern "C" int64_t sub_14088e0e0(volatile signed __int32** slot /* src: GUESS (medium) */, BGSLoadGameBuffer* stream /* src: GUESS (low) */) {
-    CombatProjectileAimController* newObj = sub_140855090(stream);  // src: GUESS (medium) [retyped newObj -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
+    CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium) [retyped newObj -> CombatProjectileAimController: GUESS (confidence: medium), read off the code]
     volatile Struct_14088e0e0_oldObj* oldObj = (Struct_14088e0e0_oldObj*)*slot;  // previously held refcounted object (src: GUESS (medium))
     if (&oldObj->unk00 != (volatile signed __int32*)newObj) {
         // take a reference on the new object before dropping the old one

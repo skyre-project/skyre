@@ -25,7 +25,7 @@ struct Struct_1407ec990_objRef {
 };
 static_assert(sizeof(Struct_1407ec990_objRef) == 0x8C, "Struct_1407ec990_objRef layout");
 }
-extern "C" long long sub_140404e40(NiObject* a, void* p, bool flag);
+extern "C" long long TESHavokUtilities_AddVelocity(NiObject* a, void* p, bool flag);  // 140404e40
 extern "C" void NiPoint3_Normalize_ece60(void* v);  // 1407ece60
 extern "C" bool Projectile_IsValidImpact(TESObjectREFR* a, void* eff, void* p3, void* p4);  // 1408002d0
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930
@@ -117,8 +117,8 @@ struct Struct_1407ebe00_self {
 static_assert(sizeof(Struct_1407ebe00_self) == 0x1B0, "Struct_1407ebe00_self layout");
 }
 typedef void* P;
-extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);
-extern "C" P TESObjectREFR_FindReferenceFor3D(P node);
+extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
+extern "C" P TESObjectREFR_FindReferenceFor3D(P node);  // 1402eece0
 extern "C" unsigned long long sub_1403fca90(char* a1);
 extern "C" float sub_1404202f0();
 extern "C" float DAT_1417e2820;
@@ -179,7 +179,7 @@ long long GrenadeProjectile::AddImpact(TESObjectREFR* ref, int* a3, int* a4, cha
             TESObjectREFR* hitRef = (TESObjectREFR*)((((char*)ref)[0x1A] == 0x3E) ? ((char*)ref) : nullptr);  // src: GUESS (medium)
             if (hitRef) {
                 NiObject* node = self_->Get3D2();  // src: GUESS (medium)
-                sub_140404e40(node, &NiPoint3_ZERO, true);
+                TESHavokUtilities_AddVelocity(node, &NiPoint3_ZERO, true);
                 return res;
             }
         }
@@ -238,7 +238,7 @@ long long GrenadeProjectile::AddImpact(TESObjectREFR* ref, int* a3, int* a4, cha
                 vecA.y = ry * mult;
                 vecA.z = rz * mult;
 
-                sub_140404e40(node, &vecA.x, true);
+                TESHavokUtilities_AddVelocity(node, &vecA.x, true);
             }
             self_->flags |= 0x400000u;
             return res;
