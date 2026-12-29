@@ -152,7 +152,6 @@ static_assert(sizeof(Struct_1403b5750_nextNode) == 0x10, "Struct_1403b5750_nextN
 }
 extern "C" void TESTexture_dtor_f2a20(void** self);  // 1401f2a20
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void* sub_1403b66a0(void* a1, void* (*a2)(void*, long long), long long a3);
 extern "C" void sub_1403b6330(SimpleListNode* node, void** pp, void*, unsigned long long);
 namespace {

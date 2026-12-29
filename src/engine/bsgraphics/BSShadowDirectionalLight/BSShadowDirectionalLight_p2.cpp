@@ -456,7 +456,7 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
                 dir.z = stored[2];
             }
         } else {
-            ::BSShadowDirectionalLight_BlendSunDirection(this, &dir.x, oldMoving);
+            ::BSShadowDirectionalLight_BlendSunDirection_81730(this, &dir.x, oldMoving);
         }
     }
 

@@ -160,7 +160,7 @@ struct Struct_14024b4e0_rec {
 static_assert(sizeof(Struct_14024b4e0_rec) == 0x128, "Struct_14024b4e0_rec layout");
 }
 extern "C" void RagDollData_CreateRagDollBoneArray(unsigned char* p1, void** p2);  // 14024bca0
-extern "C" unsigned char RagDollData_UpdateRagDollDataFromNode(void* p1, void* p, void* out, char flag);  // 14024bdd0
+extern "C" unsigned char RagDollData_UpdateRagDollDataFromNode(void* ctx, void* node, void* index, char flag);  // 14024bdd0
 extern "C" char NiMatrix3_ToEulerAnglesXYZ(void* a, void* b, void* c, void* d);  // 140eddc30
 namespace {
 // Struct_14024b620_releaseObj_o: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -199,7 +199,7 @@ struct M3 {
 };
 extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* ref);  // 1402ebce0
 extern "C" void NiMatrix3_FromEulerAnglesXYZ(M3* out, float x, float y, float z);  // 140ede280
-extern "C" char RagDollData_UpdateNodeFromRagDollData(void* settings, void* node3d, int* outv);  // 14024bfb0
+extern "C" char RagDollData_UpdateNodeFromRagDollData(const void* settings, void* node3d, void* outv);  // 14024bfb0
 extern "C" void bhkNiCollisionObject_ResetSim(void* node, unsigned char flag);  // 14106b550
 extern "C" void NiAVObject_Update(NiAVObject* node, void* arg);  // 140ee0930
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
@@ -348,7 +348,6 @@ static_assert(sizeof(Struct_14024bdd0_baseForm) == 0x28, "Struct_14024bdd0_baseF
 }
 typedef long long (*VFq)(void*);
 typedef char (*VFc)(void*);
-extern "C" unsigned char RagDollData_UpdateRagDollDataFromNode(Struct_14024b4e0* ctx, Struct_14024bdd0_node* node, unsigned* index, char mode);
 namespace {
 // Struct_14024bfb0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14024bfb0_inner {
@@ -423,7 +422,6 @@ struct UpdateData {
     uint32_t flags;
 };
 }
-extern "C" bool RagDollData_UpdateNodeFromRagDollData(const uint8_t* table, BSFadeNode* nodeObj, uint32_t* index);  // 14024bfb0
 namespace {
 // Struct_14024c1e0_DAT_14331c458: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14024c1e0_DAT_14331c458 {

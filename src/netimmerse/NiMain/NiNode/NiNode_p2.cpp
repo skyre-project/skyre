@@ -328,7 +328,7 @@ bool NiNode::SwapTexturesRecurse(char* map__p /* src: GUESS (medium) */, unsigne
         for (long long offset = 0;; offset += 8) {  // src: GUESS (medium) -- byte offset into child array
             NiNode* child = (NiNode*)(*(char**)(offset + (char*)childHost->unk118));  // src: GUESS (medium) -- child node
             if (child) {
-                if (::SwapTexturesRecurse(child, (char*)map, cursor)) return true;
+                if (::SwapTexturesRecurse_ee0e0(child, (char*)map, cursor)) return true;
             }
             if (++childIndex >= childCount) return false;
         }

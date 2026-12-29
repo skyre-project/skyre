@@ -1140,7 +1140,7 @@ static_assert(sizeof(Struct_14021dae0_node) == 0x10, "Struct_14021dae0_node layo
 extern "C" unsigned char BGSBipedObjectForm_FillsBipedSlot(char* a1, int a2);  // 1401d2170
 extern "C" unsigned char Actor_IsLimbGone(char* self, int arg);  // 1402ef760
 extern "C" void sub_1403c3ec0(long long key, long long** pout);
-extern "C" void BipedAnim_HideHeadTri(void* a1, char* a2, unsigned int a3);  // 14021df20
+extern "C" void BipedAnim_HideHeadTri(void* biped, void* object, unsigned int a3);  // 14021df20
 extern "C" __declspec(dllimport) int _stricmp(const char*, const char*);
 namespace {
 __forceinline void releaseHandle(TESObjectREFR* p) {
@@ -1167,7 +1167,6 @@ static __forceinline unsigned short BipedNumber(unsigned short bodyPart) {
         return bodyPart - 200;
     return bodyPart;
 }
-extern "C" void BipedAnim_HideHeadTri(BipedAnim* biped, NiAVObject* object, unsigned int slot);  // 14021df20
 namespace {
 // Struct_14021e080_MakeGraph_form: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14021e080_MakeGraph_form {

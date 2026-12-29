@@ -189,7 +189,7 @@ void* BSTweenerModifier::modify(hkbContext* unusedArg /* src: FO4_PDB */ /* src:
     }
     if (this->tweenRotation) {
         __m128 blendOut;  // src: GUESS (medium) (secondary blend result)
-        ::QuaternionNlerp(this, (char*)&this->startTransformRotation[0], (char*)&this->targetRotation[0], _mm_cvtss_f32(blend), &blendOut);  // retail: the blend factor in xmm3 (was the TLS pointer)
+        ::QuaternionNlerp_bc2e0(this, (char*)&this->startTransformRotation[0], (char*)&this->targetRotation[0], _mm_cvtss_f32(blend), &blendOut);  // retail: the blend factor in xmm3 (was the TLS pointer)
         Struct_140bbc1b0_buf* buf = (Struct_140bbc1b0_buf*)*(char**)inOut;  // src: GUESS (low)
         *(__m128*)&((Struct_140bbc1b0_buf_b*)((char*)buf + buf->unk14))->unk10[0] = blendOut;
     }

@@ -79,7 +79,7 @@ struct Entry {
     Entry* next;
 };
 }
-extern "C" void BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(BSBoneMap* a, void** out);  // 140ff3ea0
+extern "C" int BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(BSBoneMap* a, void* ctx);  // 140ff3ea0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void NiExtraData_dtor_f9b00(NiExtraData* self);  // 140ef9b00
 extern "C" void EmptyFunction_00b30();  // 140f00b30
@@ -172,7 +172,6 @@ struct Struct_140ff3ea0_ctx {
 static_assert(sizeof(Struct_140ff3ea0_ctx) == 0x8, "Struct_140ff3ea0_ctx layout");
 }
 extern "C" char NiDefaultAVObjectPalette_Insert(void* a, void* b, void* c, void* d);  // 140f004d0
-extern "C" int BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(BSBoneMap* node, Struct_140ff3ea0_ctx* ctx);
 extern "C" unsigned char HashMap_lookup_by_64_bit_key_CRC32_hashed_bucket_chain(void*, void*, void*);  // 140ff4050
 
 namespace {

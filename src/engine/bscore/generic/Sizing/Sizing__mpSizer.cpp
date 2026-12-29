@@ -192,7 +192,7 @@ char Sizing__mpSizer::RemoveChild(void* key /* src: GUESS (high) */) {
     long long offset = index * 8;  // src: GUESS (medium) byte offset of the matched slot
     void* pair = entry->unk00;  // src: GUESS (medium) object released below
     void* (*unlinkFn)(void*, void*) = *(void* (**)(void*, void*))(*(char**)this + 0x68);  // src: GUESS (medium) unlink vfunc
-    if ((void*)unlinkFn == (void*)::RemovePointerFromArray) {
+    if ((void*)unlinkFn == (void*)::RemovePointerFromArray_e7470) {
         char* end = (char*)this->childrenEnd;  // src: GUESS (medium) end of inline list
         char* cur = (char*)this->childrenBegin;  // src: GUESS (medium) inline list cursor
         if (cur != end) {
@@ -243,7 +243,7 @@ char Sizing__mpSizer::RemoveObject(void* obj /* src: GUESS (medium) */) {
             return 0;
     }
     void* hook = (*(const Sizing__mpSizer_vtbl**)this)->vfD;  // vtable slot 0x68 (src: GUESS (low))
-    if (hook == (void*)::RemovePointerFromArray) {
+    if (hook == (void*)::RemovePointerFromArray_e7470) {
         char* listEnd = (char*)this->childrenEnd;  // src: GUESS (low)
         char* pos = (char*)this->childrenBegin;  // src: GUESS (low)
         if (pos != listEnd) {
@@ -286,7 +286,7 @@ void Sizing__mpSizer::sub_1415f96c0() {
         void* payload = wrapper->unk00;  // src: GUESS (medium) object owned by the wrapper
         if (payload) {
             auto virtFn68 = *reinterpret_cast<__int64 (**)(char*, void*)>(*reinterpret_cast<char**>(self) + 0x68);  // src: GUESS (medium) vtable slot 0x68
-            if (virtFn68 == &::RemovePointerFromArray) {
+            if (virtFn68 == &::RemovePointerFromArray_e7470) {
                 void** listEnd = (void**)self->childrenEnd;  // src: GUESS (medium) list end
                 void** listCur = (void**)self->childrenBegin;  // src: GUESS (medium) list cursor
                 if (listCur != listEnd) {

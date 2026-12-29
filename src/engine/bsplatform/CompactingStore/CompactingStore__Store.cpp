@@ -345,7 +345,6 @@ struct Struct_140ce6c70_merged {
 };
 static_assert(sizeof(Struct_140ce6c70_merged) == 0x18, "Struct_140ce6c70_merged layout");
 }
-extern "C" unsigned long long* CompactingStore_Store_MergeBlockList(Struct_140ce4c40*, Struct_140ce6c70_head* head /* src: GUESS (medium) */, unsigned long long* lim /* src: GUESS (medium) */);
 namespace {
 // Struct_140ce6fd0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ce6fd0_v8 {

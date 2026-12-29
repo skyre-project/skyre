@@ -614,7 +614,6 @@ extern "C" bool ExtraDataList_HasQuestObjectAlias(void*);  // 140172d30
 extern "C" bool ExtraDataList_GetAction(void*, unsigned int);  // 140170940
 extern "C" unsigned long long ExtraDataList_GetActionRef(void*);  // 140170c20
 extern "C" char DAT_141b5be28[];
-extern "C" void TESBoundObject_GetBoundSize();  // 140277a80
 extern "C" void* ExtraDataList_GetLock(void*);  // 140164480
 extern "C" void* ExtraDataList_GetMultiBoundRef(void*);  // 14016a610
 extern "C" unsigned long long ExtraDataList_GetEmittanceSource(void*);  // 14016a4c0

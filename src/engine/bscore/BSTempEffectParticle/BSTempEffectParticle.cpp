@@ -118,7 +118,7 @@ extern "C" int TES_GetUnusedCachedParticleObject(TES* self, long long key, long 
 extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" unsigned char TESObjectREFR_AddMasterParticleAddonNodes(char* p1);  // 1402e5e10
-extern "C" float BSTempEffectParticle_GetControllerLifetime(BSTempEffectParticle* a, long long* obj);  // 1404af850
+extern "C" float BSTempEffectParticle_GetControllerLifetime(BSTempEffectParticle* a, void* obj);  // 1404af850
 extern "C" void sub_1404afc70(BSTempEffectParticle* param_1, long long* param_2, long long param_3, unsigned int* param_4);
 extern "C" void TaskQueueInterface_QueueNodeAttach(void* a, NiAVObject* p1, NiNode* p2, unsigned char b, unsigned char c);  // 140667a80
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
@@ -303,7 +303,6 @@ struct Struct_1404af850_cur {
 static_assert(sizeof(Struct_1404af850_cur) == 0x48, "Struct_1404af850_cur layout");
 }
 #define VT(obj, off) ((*(void***)(obj))[(off) / 8])
-extern "C" float BSTempEffectParticle_GetControllerLifetime(BSTempEffectParticle* self, Struct_1404af850_obj* obj);
 struct BGSImpactManager;
 extern "C" long long BSTempEffectParticle_StopSounds(BSTempEffectParticle* p);  // 1404afa60
 extern "C" char BGSImpactManager_PlayImpactDataSounds(BGSImpactManager*, void*, void*);  // 140642610

@@ -1897,7 +1897,7 @@ void* TESNPC::BuildFaceTintEntries(clib::BSTArray<void>* outList /* src: GUESS (
             scale = *(float*)kFloat_0p01_copy3;
             for (i = 0;; ++i) {
                 raceSlots = (char*)self->race;
-                entry = (Struct_1403c8870_entry_1403c8870*)*(char**)(raceSlots + 8LL * (long long)::GetSex((char*)this) + 0x4a8);
+                entry = (Struct_1403c8870_entry_1403c8870*)*(char**)(raceSlots + 8LL * (long long)::TESActorBase_GetSex((char*)this) + 0x4a8);
                 result = entry;
                 if (!entry)
                     break;
@@ -1906,7 +1906,7 @@ void* TESNPC::BuildFaceTintEntries(clib::BSTArray<void>* outList /* src: GUESS (
                 if (!entry || i >= entry->unk10)
                     break;
                 race2 = (char*)self->race;
-                slotEntry = (Struct_1403c8870_slotEntry*)*(char**)(race2 + 8LL * (long long)::GetSex((char*)this) + 0x4a8);
+                slotEntry = (Struct_1403c8870_slotEntry*)*(char**)(race2 + 8LL * (long long)::TESActorBase_GetSex((char*)this) + 0x4a8);
                 if (slotEntry) {
                     entryTable = (Struct_1403c8870_entryTable*)slotEntry->unk90;
                     if (entryTable) {
@@ -2152,7 +2152,7 @@ bool TESNPC::AddHeadPart(BGSHeadPart* headPart, bool addExtraParts /* src: GUESS
         changed = false;
     }
 
-    if (checkRace && TESRace_GetHasDefaultHeadPart(((Struct_14043d490*)this)->unk158, ((int (*)(TESNPC* a1))::GetSex)((TESNPC*)((Struct_14043d490*)this)), headPart)) {
+    if (checkRace && TESRace_GetHasDefaultHeadPart(((Struct_14043d490*)this)->unk158, ((int (*)(TESNPC* a1))::TESActorBase_GetSex)((TESNPC*)((Struct_14043d490*)this)), headPart)) {
         if (!alreadyPresent)
             return changed;
     } else {
@@ -2257,7 +2257,7 @@ long long TESNPC::FillCharGenPresetList(TESRace* baseForm /* src: GUESS (low) */
             if (it == (long long*)listEnd)
                 break;
             TESNPC* ref = (TESNPC*)*it;  // src: GUESS (medium) handle entry object
-            if ((void*)ref->race == baseForm && ((int (*)(TESNPC* obj))::GetSex)(ref) == expectedValue && (!firstPass || (ref->actorData.actorBaseFlags & 4) != 0) && (char*)ref != (char*)g_pPlayer->data.objectReference) {
+            if ((void*)ref->race == baseForm && ((int (*)(TESNPC* obj))::TESActorBase_GetSex)(ref) == expectedValue && (!firstPass || (ref->actorData.actorBaseFlags & 4) != 0) && (char*)ref != (char*)g_pPlayer->data.objectReference) {
                 ScrapFunctor functor;  // src: GUESS (medium) allocator functor
                 functor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 functor.src = (char*)scrapArray;
@@ -2290,7 +2290,7 @@ void TESNPC::ExportChargenData(const char* a1) {
     BSFile_Open((char*)fp, nullptr, 0);
 
     char Buffer[256];
-    int sex = ((int (*)(const uint8_t* a1))::GetSex)(reinterpret_cast<const uint8_t*>((char*)v1));
+    int sex = ((int (*)(const uint8_t* a1))::TESActorBase_GetSex)(reinterpret_cast<const uint8_t*>((char*)v1));
     crt_sprintf_s_18990(Buffer, 0x100u, "Sex:%s\r\n", sex ? "F" : "M");
     BSFile_WriteF((char*)fp, Buffer, strlen(Buffer));
 
@@ -2326,7 +2326,7 @@ void TESNPC::ExportChargenData(const char* a1) {
     float hNum = 1.0f;
     char* race1 = (char*)v1->race;
     if (race1) {
-        unsigned int s1 = ((int (*)(const uint8_t* a1))::GetSex)(reinterpret_cast<const uint8_t*>((char*)v1));
+        unsigned int s1 = ((int (*)(const uint8_t* a1))::TESActorBase_GetSex)(reinterpret_cast<const uint8_t*>((char*)v1));
         if (s1 > 1)
             hNum = 0.0f;
         else
@@ -2336,7 +2336,7 @@ void TESNPC::ExportChargenData(const char* a1) {
 
     char* race2 = (char*)v1->race;
     if (race2) {
-        unsigned int s2 = ((int (*)(const uint8_t* a1))::GetSex)(reinterpret_cast<const uint8_t*>((char*)v1));
+        unsigned int s2 = ((int (*)(const uint8_t* a1))::TESActorBase_GetSex)(reinterpret_cast<const uint8_t*>((char*)v1));
         if (s2 > 1)
             hDenom = 0.0f;
         else

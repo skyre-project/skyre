@@ -664,7 +664,6 @@ void ExtraDataList::SetNorthRotation(float rotation /* src: GUESS (high) */) {
     if (lock)
         BSReadWriteLock_UnlockForWrite(lock);
 }
-extern "C" void BSReadWriteLock_UnlockForWrite(char* lock) throw(...);  // 140ce3520: BSReadWriteLock::UnlockForWrite, may unwind here
 namespace {
 // holds the list's write lock for the scope
 struct ListWriteGuard14016e9f0 {

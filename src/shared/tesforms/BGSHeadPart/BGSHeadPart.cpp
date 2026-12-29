@@ -680,7 +680,7 @@ void BGSHeadPart::sub_140972500(long long* ctx /* src: GUESS (low) */) {
         if (child != childEnd) {
             do {
                 BGSHeadPart* childNode = (BGSHeadPart*)(*child);  // src: GUESS (medium)
-                ::PrecacheHeadPartData(childNode);
+                ::RaceSexMenu_PrecacheHeadPartData(childNode);
                 // each child gets a fresh copy of the context value
                 long long childCtx = *ctx;  // src: GUESS (low)
                 ::sub_140972500(childNode, &childCtx);

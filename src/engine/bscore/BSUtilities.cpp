@@ -135,9 +135,9 @@ void BSUtilities::GenerateConvexHull2D(ScrapHeap* self, unsigned int pointCount 
 
     unsigned cornerCount = 2;  // src: GUESS (high)
     if (aboveCount)
-        ::QuickHull2D(self, pointCount, (long long)points, &cornerCount, (long long)corners, 0, 1, &line.a, &aboveCount, above);
+        ::QuickHull2D_df4e0(self, pointCount, (long long)points, &cornerCount, (long long)corners, 0, 1, &line.a, &aboveCount, above);
     if (belowCount)
-        ::QuickHull2D(self, pointCount, (long long)points, &cornerCount, (long long)corners, 1, 0, &line.a, &belowCount, below);
+        ::QuickHull2D_df4e0(self, pointCount, (long long)points, &cornerCount, (long long)corners, 1, 0, &line.a, &belowCount, below);
 
     out[(*hullCount)++] = leftmost.point;
     for (unsigned i = leftmost.next; i != 0; i = corners[i].next)

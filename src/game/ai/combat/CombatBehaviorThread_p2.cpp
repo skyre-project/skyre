@@ -200,7 +200,7 @@ struct Struct_1408730d0_p {
 static_assert(sizeof(Struct_1408730d0_p) == 0x168, "Struct_1408730d0_p layout");
 }
 struct CombatBehaviorThread;
-extern "C" void CombatBehaviorThread_SetAborted(CombatBehaviorThread*);  // 140873530
+extern "C" void CombatBehaviorThread_SetAborted(void* self /* src: GUESS (medium) */);  // 140873530
 extern "C" void CombatBehaviorController_QueueThread(void*, void*);  // 14086e1c0
 extern "C" void CombatBehaviorThread_Unsuspend(CombatBehaviorThread* self);  // 140873220
 // sub_140873530: set the state word at +0x148 to 2, then recurse over the
@@ -221,7 +221,6 @@ struct Struct_140873530_self {
 };
 static_assert(sizeof(Struct_140873530_self) == 0x198, "Struct_140873530_self layout");
 }
-extern "C" void CombatBehaviorThread_SetAborted(Struct_140873530_self* self /* src: GUESS (medium) */);
 namespace {
 // Struct_1408735a0_unk138: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408735a0_unk138 {

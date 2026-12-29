@@ -519,8 +519,8 @@ float CombatUtilities::CalculateAttackRange(Actor* self_14086b240, Actor* a2 /* 
     char** entryEnd;  // src: GUESS (medium) -- one past last entry
     Opaque_14086b240_candidate* candidate;  // src: GUESS (medium) -- object stored in entry
     char* proc;  // src: GUESS (medium) -- process re-read for the fallback check
-    int outInt;  // src: GUESS (low) -- out param of ::sub_14086aca0
-    float outFloat;  // src: GUESS (low) -- out param of ::sub_14086aca0
+    int outInt;  // src: GUESS (low) -- out param of ::CombatUtilities_CalculateItemRanges
+    float outFloat;  // src: GUESS (low) -- out param of ::CombatUtilities_CalculateItemRanges
     float scale;  // src: GUESS (medium) -- TESObjectREFR scale
     float bonus;  // src: GUESS (low) -- additive term
     if (!self_14086b240)
@@ -541,7 +541,7 @@ float CombatUtilities::CalculateAttackRange(Actor* self_14086b240, Actor* a2 /* 
                 if (CombatUtilities_IsOffensiveItem((char*)candidate)) {
                     outInt = 0;
                     outFloat = 0.0f;
-                    ::CalculateItemRanges(self, (char*)candidate, &outInt, &outFloat, (void*)0);
+                    ::CombatUtilities_CalculateItemRanges(self, (char*)candidate, &outInt, &outFloat, (void*)0);
                     if (!(result > outFloat))
                         result = outFloat;
                 }

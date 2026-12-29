@@ -126,7 +126,7 @@ extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int* BSReadWriteLock_ctor(void* p);  // 140ce3230
 extern "C" void* DAT_1431a57b8;
-extern "C" void ExteriorCellLoader_ClearData(ExteriorCellLoader*);  // 1402a2940
+extern "C" void ExteriorCellLoader_ClearData(void*);  // 1402a2940
 extern "C" void BSScatterTable_Clear_a2c10(void*);  // 1402a2c10
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // sub_1402a1950: lock-guarded hash-bucket lookup of (int16 hi, uint16 lo) key; returns found flag
@@ -324,7 +324,6 @@ struct LockGuard_1402a25e0 {
     }
 };
 }
-extern "C" void ExteriorCellLoader_ClearData(void*);  // 1402a2940
 
 // sub_1402a1d90  name: ExteriorCellLoader::QueueCellLoad  // src: COMMONLIB (CommonLibSSE-po3)
 void ExteriorCellLoader::QueueCellLoad(TESWorldSpace* worldSpace /* src: GUESS (high) */, short cellX /* src: GUESS (medium) */, unsigned short cellY /* src: GUESS (medium) */, char flagArg /* src: GUESS (low) */) {

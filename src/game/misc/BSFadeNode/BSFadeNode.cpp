@@ -527,7 +527,7 @@ void BSFadeNode::EnableAllParts(const char* name /* src: GUESS (medium) */) {
         // kids+0x118: child pointer array, kids+0x122: child count (ushort)
         if (kids->unk122 != 0) {
             do {
-                ::EnableAllParts((BSFadeNode*)(((void***)kids->unk118)[(unsigned long long)i]), name);
+                ::BSDismemberSkinInstance_EnableAllParts((BSFadeNode*)(((void***)kids->unk118)[(unsigned long long)i]), name);
                 i++;
             } while (i < kids->unk122);
             return;

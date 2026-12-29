@@ -212,9 +212,9 @@ void ScrapHeap::QuickHull2D(unsigned int param_2, long long points /* src: GUESS
             outsideSecond[secondCount++] = point;
     }
     if (firstCount)
-        ::QuickHull2D(this, param_2, points, hullCount, hullLinks, edgeStart, corner, &firstEdge.a, &firstCount, outsideFirst);
+        ::QuickHull2D_df4e0(this, param_2, points, hullCount, hullLinks, edgeStart, corner, &firstEdge.a, &firstCount, outsideFirst);
     if (secondCount)
-        ::QuickHull2D(this, param_2, points, hullCount, hullLinks, corner, edgeEnd, &secondEdge.a, &secondCount, outsideSecond);
+        ::QuickHull2D_df4e0(this, param_2, points, hullCount, hullLinks, corner, edgeEnd, &secondEdge.a, &secondCount, outsideSecond);
     this->Deallocate((unsigned long long)outsideFirst);
     this->Deallocate((unsigned long long)outsideSecond);
 }

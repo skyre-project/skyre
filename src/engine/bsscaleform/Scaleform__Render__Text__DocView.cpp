@@ -163,7 +163,7 @@ namespace {
 }
 extern "C" char sub_140e06f20(void* a1, void* a2, void* a3, const void* a4, int a5, unsigned char a6);
 extern "C" unsigned int GFxTextLineBuffer_GetVScrollOffsetInTwips(const void* a1);  // 140e332c0
-extern "C" void Scaleform_Render_Text_DocView_Format(void* param_1);  // 140e4b740
+extern "C" void Scaleform_Render_Text_DocView_Format(void* self);  // 140e4b740
 extern "C" bool sub_140e763a0(void* a1, void* a2, void* a3, void* a4, unsigned long long a5, float a6, float a7);
 extern "C" void Scaleform_Render_Text_Highlighter_UpdateGlyphIndices(void* self, void* other);  // 140e77c00
 // 140e77c00
@@ -479,7 +479,6 @@ static_assert(offsetof(ParagraphFormatter, temporaryLine) == 0xB00, "ParagraphFo
 static_assert(offsetof(ParagraphFormatter, needsHorizontalAlign) == 0xB24, "ParagraphFormatter layout");
 
 }
-extern "C" void Scaleform_Render_Text_DocView_Format(TextDocView* self);  // 140e4b740
 extern "C" unsigned Scaleform_Render_Text_DocView_GetMaxHScrollValue(TextDocView* view);  // 140e4dab0
 extern "C" unsigned GFxTextDocView_GetMaxVScroll(TextDocView* view);  // 140e4db20
 extern "C" void Scaleform_Render_Text_LineBuffer_RemoveLines(TextLines* lines, size_t first, unsigned count);  // 140e33810

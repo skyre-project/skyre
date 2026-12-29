@@ -961,7 +961,7 @@ bool TESNPC::GetRootBehaviorGraphName(clib::BSFixedString* x /* src: GUESS (medi
     // race table is indexed by bytes (8-byte entries), so keep it as char*
     TESRace* race = this->race;  // src: GUESS (medium)
     if (race) {
-        int slotIndex = ::GetSex(this);  // src: GUESS (medium)
+        int slotIndex = ::TESActorBase_GetSex(this);  // src: GUESS (medium)
         BSFixedString_assign_b11e0(x, &race->rootBehaviorGraphNames[slotIndex]);
         return BSFixedString_length(x) != 0;
     }
@@ -1453,7 +1453,7 @@ void TESNPC::FixDisplayedHeadParts(TESObjectREFR* obj, char* own) {
                     ++i;
                 } while (slot == 0);
                 if (slot == 0) {
-                    unsigned t = ((unsigned (*)(void*))::GetSex)(this);  // src: GUESS (low) new slot index
+                    unsigned t = ((unsigned (*)(void*))::TESActorBase_GetSex)(this);  // src: GUESS (low) new slot index
                     slot = (BGSHeadPart*)sub_1403e6620(limb, t, 3);
                     if (slot == 0) return;
                 }
@@ -1551,7 +1551,7 @@ void TESNPC::GatherActiveRaceParts(Opaque_1403c39c0_scrapArray__p* scrapArray__p
     }
     char* race = (char*)this->race;  // src: GUESS (medium)
     if (!race) return;
-    int idx_slot = ::GetSex(this);  // src: GUESS (low)
+    int idx_slot = ::TESActorBase_GetSex(this);  // src: GUESS (low)
     Struct_1403c39c0_subTable* subTable = (Struct_1403c39c0_subTable*)((char**)((Struct_1403c39c0_race_h*)race)->unk4A8)[idx_slot];  // src: GUESS (low)
     if (!subTable) return;
     Struct_1403c39c0_nodeArray* nodeArray = subTable->unkC0;  // src: GUESS (low)
@@ -1972,7 +1972,7 @@ void TESNPC::AutoCalcSkillsAttributes() {
     int statTotal = 0;  // src: GUESS (medium) sum of the 18 skill values
     for (unsigned i = 0; i < 0x12; ++i)
         statTotal += InsertNodeByPriority(&head, (char*)ARRAY_ELEMENT(Struct_1403c66f0_a1_el, statBuf, i), i + 6, npcClassData);
-    ::DistributePoints(this, level, &head, 0x12, statTotal, iAVDSkillsLevelUp);
+    ::NPCAutoCalc_DistributePoints(this, level, &head, 0x12, statTotal, iAVDSkillsLevelUp);
 
     float scale = (this->formID == 7) ? fPCHealthLevelBonus : fNPCHealthLevelBonus;  // src: GUESS (low) per-level scale
     int levelBonus = (float)level * scale;  // src: GUESS (low) level-scaled bonus
@@ -2013,7 +2013,7 @@ void TESNPC::AutoCalcSkillsAttributes() {
         nodeC->unk10 = nullptr;
     }
     totalValue += nodeC->unk04;
-    ::DistributePoints(this, level, &head, 3, totalValue, iAVDhmsLevelUp);
+    ::NPCAutoCalc_DistributePoints(this, level, &head, 3, totalValue, iAVDhmsLevelUp);
 }
 
 // sub_1403c8700  name: TESNPC::GetTintLayerValue  // src: GUESS (confidence: medium) (searches tintLayers, then race lookup)
@@ -2270,7 +2270,7 @@ const char* TESNPC::GetRaceNameForSex() {
     TESRace* race = this->race;
     if (!race)
         return str_Empty_19;
-    unsigned key = ((unsigned (*)(void* self))::GetSex)(this);  // src: GUESS (medium) key returned by ::sub_1403afeb0
+    unsigned key = ((unsigned (*)(void* self))::TESActorBase_GetSex)(this);  // src: GUESS (medium) key returned by ::TESActorBase_GetSex
     return TESRace_GetModel(race, key);
 }
 
@@ -2280,7 +2280,7 @@ void TESNPC::GetRaceEditorID(char* out /* src: GUESS (medium) */) {
     SKD_FN(1403be2e0);
     char* table = (char*)this->race;  // src: GUESS (medium) race slot at +0x158 used as an entry table
     if (table) {
-        int index = ::GetSex(this);  // src: GUESS (medium)
+        int index = ::TESActorBase_GetSex(this);  // src: GUESS (medium)
         int64_t slot = (int64_t)index + 4 * (int64_t)index + 0x3d;  // src: GUESS (low)
         char* entry = table + 8 * slot;  // src: GUESS (low)
         char* str = (*(char* (**)(char*))(*(char**)entry + 0x20))(entry);  // src: GUESS (low)
@@ -2348,7 +2348,7 @@ unsigned long long TESNPC::GetWorstRelationship() {
 // sub_1403bf5b0: returns float selected by sub_1403afeb0(a1) (nonzero -> DAT_141b5be44, else DAT_14185f4d4).
 float TESNPC::GetSexFaceOffset() {
     SKD_FN(1403bf5b0);
-    if (::GetSex(this))
+    if (::TESActorBase_GetSex(this))
         return kFloat_2_copy2;
     return kFloat_Neg2;
 }
@@ -2374,7 +2374,7 @@ void* TESNPC::FindEntryByKey(unsigned int key /* src: GUESS (medium) */) {
     if (this->originalRace != nullptr) {
         if ((void*)this != (void*)g_pPlayer->data.objectReference) {
             TESRace* manager = this->race;  // src: GUESS (low)
-            unsigned int handle = ((unsigned int (*)(void* self))::GetSex)(this);  // src: GUESS (low)
+            unsigned int handle = ((unsigned int (*)(void* self))::TESActorBase_GetSex)(this);  // src: GUESS (low)
             return ((void* (*)(TESForm* mgr, unsigned int handle, unsigned int key))sub_1403e6620)(manager, handle, key);
         }
     }
@@ -2393,7 +2393,7 @@ unsigned int TESNPC::GetHeadDataFormID() {
     // No cached head data: fall back to the race's head entry for this NPC.
     char* race = (char*)this->race;  // src: GUESS (medium)
     if (race) {
-        long long idx = ::GetSex(this);  // src: GUESS (low)
+        long long idx = ::TESActorBase_GetSex(this);  // src: GUESS (low)
         Struct_1403bf670_raceEntry* raceEntry = (Struct_1403bf670_raceEntry*)*(char**)(race + idx * 8 + 0x4a8);  // src: GUESS (low)
         if (raceEntry) {
             Struct_1403bf670_charInfo_1403bf670* charInfo = raceEntry->unkB8;  // src: GUESS (low)
@@ -2412,7 +2412,7 @@ bool TESNPC::CanUseHeadPart(BGSHeadPart* target /* src: GUESS (low) */) {
         return false;
     if (!BGSHeadPart_GetIsValidForRace(target, this->race))
         return false;
-    int mode = ::GetSex(this);  // src: GUESS (low)
+    int mode = ::TESActorBase_GetSex(this);  // src: GUESS (low)
     // flag byte is read as signed char and widened; keep the sign extension
     unsigned int flags = (unsigned int)(int)(signed char)target->flags;  // src: GUESS (low)
     unsigned int bit1 = flags >> 1;  // src: GUESS (low)
@@ -2553,7 +2553,7 @@ void TESNPC::CollectInheritedEntries(Struct_14027eb80* a2, bool a3, bool a4) {
     char* v16;
     TESRace* r = (TESRace*)(*(void**)&self_->race);
     if (r) {
-        unsigned id = ((unsigned (*)(void* self))::GetSex)(this);
+        unsigned id = ((unsigned (*)(void* self))::TESActorBase_GetSex)(this);
         v16 = (char*)((void* (*)(TESRace* obj, unsigned id))TESRace_GetModel)(r, id);
         if (!v16)
             return;

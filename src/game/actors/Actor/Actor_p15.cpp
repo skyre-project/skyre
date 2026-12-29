@@ -1556,7 +1556,7 @@ long long Actor::PreloadPermanentMagic() {
         }
     }
 
-    ::PreloadWornItemEnchants(this);
+    ::PreloadWornItemEnchants_d5af0(this);
     TESForm* obj = BGSDefaultObjectManager_GetDefaultObject(0x18);  // src: GUESS (medium)
     long long result = (long long)obj;  // src: GUESS (low)
     if (obj) {

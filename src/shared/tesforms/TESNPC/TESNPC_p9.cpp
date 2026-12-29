@@ -12,7 +12,7 @@ float TESNPC::GetScaledHeight() {
     TESRace* c = this->race;
     float k = 1.0f;
     if (c != 0) {
-        unsigned u = ::GetSex(this);
+        unsigned u = ::TESActorBase_GetSex(this);
         if (u < 2) return ((float*)(&c->data.height[0]))[(long long)(int)u] * this->height;
         k = 0.0f;
     }

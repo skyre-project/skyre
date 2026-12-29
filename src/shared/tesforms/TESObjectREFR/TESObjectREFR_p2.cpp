@@ -2491,7 +2491,7 @@ void TESObjectREFR::CalculateItemRanges(char* form /* src: GUESS (medium) */, fl
                 if ((char)k == 8) {
                     char* child = ((Struct_14086aca0_form*)form)->unk90;
                     if (child)
-                        ::CalculateItemRanges(self, child, outFloor, outClamp, 0);
+                        ::CombatUtilities_CalculateItemRanges(self, child, outFloor, outClamp, 0);
                 }
                 break;
             }
@@ -2549,7 +2549,7 @@ void TESObjectREFR::CalculateItemRanges(char* form /* src: GUESS (medium) */, fl
         case 0x77: {
             int slot = TESShout_GetHighestVariation(form);
             char* child = ((Struct_14086aca0_form_el*)((Struct_14086aca0_form_h*)form)->unk68)[slot].unk00;
-            ::CalculateItemRanges(self, child, outFloor, outClamp, 0);
+            ::CombatUtilities_CalculateItemRanges(self, child, outFloor, outClamp, 0);
             break;
         }
         default:

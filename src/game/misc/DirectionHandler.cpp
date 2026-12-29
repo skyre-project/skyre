@@ -66,7 +66,7 @@ bool DirectionHandler::ProcessDirectionalButtonEvent(ButtonEvent* event__p /* sr
     ButtonEvent* event = event__p;
     SKD_FN(140960e50);
     if (!this->isBlockedUntilRelease) {
-        int state = 0;  // src: GUESS (medium) (action state passed to ::sub_140961f70)
+        int state = 0;  // src: GUESS (medium) (action state passed to ::QueueKeyEvent_61f70)
         int key = 0;  // src: GUESS (medium) (directional key code)
         // The global table pointer is reloaded before each compare, matching the retail code.
         UserEvents* cfg = g_pUserEvents;  // src: GUESS (medium) (direction-name table)
@@ -102,7 +102,7 @@ bool DirectionHandler::ProcessDirectionalButtonEvent(ButtonEvent* event__p /* sr
             state = 6;
         }
 
-        ::QueueKeyEvent(this, state, key);
+        ::QueueKeyEvent_61f70(this, state, key);
         this->pad2A = 1;
         return true;
     }
@@ -175,8 +175,8 @@ bool DirectionHandler::ProcessThumbstick_140960fc0(void* ev__p) {
 
         unsigned int prevKey = g_DirectionHandler_ProcessThumbstick_int;
         if (dirKey != prevKey) {
-            ::QueueKeyEvent((DirectionHandler*)self, 6, prevKey);
-            ::QueueKeyEvent((DirectionHandler*)self, 5, dirKey);
+            ::QueueKeyEvent_61f70((DirectionHandler*)self, 6, prevKey);
+            ::QueueKeyEvent_61f70((DirectionHandler*)self, 5, dirKey);
             g_DirectionHandler_ProcessThumbstick_int = dirKey;
             self->nextRepeatDelay = self->initialRepeatDelay;
             self->repeatCount = 0;
@@ -192,7 +192,7 @@ bool DirectionHandler::ProcessThumbstick_140960fc0(void* ev__p) {
             float clamped = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(ratio), _mm_set_ss(1.0f)));
             self->nextRepeatDelay =
                 clamped * (self->initialRepeatDelay - self->minRepeatDelay) + self->minRepeatDelay + curDelay;
-            ::QueueKeyEvent((DirectionHandler*)self, 5, dirKey);
+            ::QueueKeyEvent_61f70((DirectionHandler*)self, 5, dirKey);
         }
         self->handled = true;
         return true;

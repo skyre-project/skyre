@@ -1347,7 +1347,7 @@ char TESNPC::SwitchRace(char* a2) {
         pair_ctx.a = &scope.arr;
         pair_ctx.b = &Pair_val;
 
-        int idx = ::GetSex(this);
+        int idx = ::TESActorBase_GetSex(this);
         Struct_1403be3c0_v10* v10 = (Struct_1403be3c0_v10*)*(char**)(v2 + 8LL * idx + 0x4A8);
         if (v10) {
             Struct_1403be3c0_v12* v12 = v10->unkC0;
@@ -1387,7 +1387,7 @@ char TESNPC::SwitchRace(char* a2) {
             Struct_1403be3c0* v18 = (Struct_1403be3c0*)sub_14073f650((char*)&g_pPlayer->tintMasks);
             BSFaceGenUtils_DuplicateFaceTintData(v18, (char*)&holder.base);
             Struct_1403be3c0_v19* v19 = (Struct_1403be3c0_v19*)*(char**)holder.base.ptr;
-            int v20 = ::GetSex(this);
+            int v20 = ::TESActorBase_GetSex(this);
             uint32_t count = 0;
             Struct_1403be3c0_v21* v21 = nullptr;
             Struct_1403be3c0_v22* v22 = (Struct_1403be3c0_v22*)*(char**)(v2 + 8LL * v20 + 0x4A8);
@@ -2741,7 +2741,7 @@ long long TESNPC::GetObjectVoiceType_1403c6630() {
     SKD_FN(1403c6630);
     char* objectRef = (char*)(g_pPlayer)->data.objectReference;  // src: GUESS (low)
     if ((char*)this == objectRef) {
-        int variant = ::GetSex(this);  // src: GUESS (low) (result only used as a branch flag)
+        int variant = ::TESActorBase_GetSex(this);  // src: GUESS (low) (result only used as a branch flag)
         char* vtblRaw = *(char**)objectRef;  // src: GUESS (low)
         int voiceIndex;  // src: GUESS (medium) (index passed to sub_140154440)
         if (variant) {
@@ -2761,7 +2761,7 @@ long long TESNPC::GetObjectVoiceType_1403c6630() {
     if (!cachedVoice) {
         char* raceRef = (char*)this->race;  // src: GUESS (medium) (race of this NPC)
         if (raceRef)
-            return (&((Struct_1403c6630_raceRef*)raceRef)->unk258)[(int)::GetSex(this)];
+            return (&((Struct_1403c6630_raceRef*)raceRef)->unk258)[(int)::TESActorBase_GetSex(this)];
         else
             return 0;
     }
@@ -2843,37 +2843,37 @@ char* TESNPC::GetTextForParsedSubTag(long long* tag /* src: GUESS (medium) */, l
     SKD_FN(1403c74a0);
     long long tagType = *tag;  // src: GUESS (medium) (type-tag value read from *tag)
     if (tagType == PronounSubTag) {
-        int flag = ::GetSex(this);  // src: GUESS (medium) (boolean-like selector)
+        int flag = ::TESActorBase_GetSex(this);  // src: GUESS (medium) (boolean-like selector)
         void* text = sPronounFemale;  // src: GUESS (medium) (cached string pointer)
         if (!flag) text = sPronounMale;
         return (char*)text;
     }
     if (tagType == PronounObjSubTag) {
-        int flag = ::GetSex(this);  // src: GUESS (medium) (boolean-like selector)
+        int flag = ::TESActorBase_GetSex(this);  // src: GUESS (medium) (boolean-like selector)
         void* text = sPronounObjFemale;  // src: GUESS (medium) (cached string pointer)
         if (!flag) text = sPronounObjMale;
         return (char*)text;
     }
     if (tagType == PronounPosSubTag) {
-        int flag = ::GetSex(this);  // src: GUESS (medium) (boolean-like selector)
+        int flag = ::TESActorBase_GetSex(this);  // src: GUESS (medium) (boolean-like selector)
         void* text = sPronounPosFemale;  // src: GUESS (medium) (cached string pointer)
         if (!flag) text = sPronounPosMale;
         return (char*)text;
     }
     if (tagType == PronounPosObjSubTag) {
-        int flag = ::GetSex(this);  // src: GUESS (medium) (boolean-like selector)
+        int flag = ::TESActorBase_GetSex(this);  // src: GUESS (medium) (boolean-like selector)
         void* text = sPronounPosObjFemale;  // src: GUESS (medium) (cached string pointer)
         if (!flag) text = sPronounPosObjMale;
         return (char*)text;
     }
     if (tagType == PronounRefSubTag) {
-        int flag = ::GetSex(this);  // src: GUESS (medium) (boolean-like selector)
+        int flag = ::TESActorBase_GetSex(this);  // src: GUESS (medium) (boolean-like selector)
         void* text = sPronounRefFemale;  // src: GUESS (medium) (cached string pointer)
         if (!flag) text = sPronounRefMale;
         return (char*)text;
     }
     if (tagType == PronounIntSubTag) {
-        int flag = ::GetSex(this);  // src: GUESS (medium) (boolean-like selector)
+        int flag = ::TESActorBase_GetSex(this);  // src: GUESS (medium) (boolean-like selector)
         void* text = sPronounIntFemale;  // src: GUESS (medium) (cached string pointer)
         if (!flag) text = sPronounIntMale;
         return (char*)text;
@@ -2883,7 +2883,7 @@ char* TESNPC::GetTextForParsedSubTag(long long* tag /* src: GUESS (medium) */, l
         return (char*)TESForm_GetFullName(this->race);
     }
     if (tagType == GenderSubTag) {
-        int flag = ::GetSex(this);  // src: GUESS (medium) (boolean-like selector)
+        int flag = ::TESActorBase_GetSex(this);  // src: GUESS (medium) (boolean-like selector)
         void* text = sGenderFemale;  // src: GUESS (medium) (cached string pointer)
         if (!flag) text = sGenderMale;
         return (char*)text;

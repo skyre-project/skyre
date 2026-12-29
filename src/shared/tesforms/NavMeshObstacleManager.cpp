@@ -1802,13 +1802,13 @@ void NavMeshObstacleManager::Update() {
         this->ProcessPendingNavmeshObstacles();
         sub_1404cda60((char*)this);
         if ((char)this->updateAllObstacles != 0) {
-            ::ProcessAllObstacles((char*)this);
+            ::NavMeshObstacleManager_ProcessAllObstacles((char*)this);
             this->updateAllObstacles = 0;
         } else {
             NavMeshObstacleManager_ProcessDeactivatedObstacles((char*)this);
             NavMeshObstacleManager_ProcessActivatedObstacles((char*)this);
         }
-        ::ProcessMovingReferences(this);
+        ::NavMeshObstacleManager_ProcessMovingReferences(this);
         unsigned int idA = ::sub_1404d4510((char*)this);  // src: GUESS (low)
         unsigned int idB = sub_1404d3f50((char*)this);  // src: GUESS (low)
         if (this->currentNavMeshTaskMap.capacity == this->currentNavMeshTaskMap.free) {
@@ -1863,8 +1863,8 @@ void NavMeshObstacleManager::ForceUpdateAllObstacles() {
     NavMeshObstacleManager_DeleteCurrentTasks(this);
     ((void (*)(NavMeshObstacleManager* a1))::NavMeshObstacleManager_ProcessRemovedReferences)(this);
     ((void (*)(NavMeshObstacleManager* a1))::NavMeshObstacleManager_ProcessNewReferences)(this);
-    ((void (*)(NavMeshObstacleManager* a1))::ProcessAllObstacles)(this);
-    ::ProcessMovingReferences(this);
+    ((void (*)(NavMeshObstacleManager* a1))::NavMeshObstacleManager_ProcessAllObstacles)(this);
+    ::NavMeshObstacleManager_ProcessMovingReferences(this);
     ((void (*)(NavMeshObstacleManager* a1))sub_1404cd200)(this);
     this->ProcessPendingNavmeshObstacles();
     ((void (*)(NavMeshObstacleManager* a1))sub_1404cda60)(this);

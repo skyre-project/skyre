@@ -2500,7 +2500,7 @@ long long TESQuest::AddTopic(TESTopic* topic /* src: GUESS (medium) */) {
     {
         unsigned short subtype = topic->data.subtype;
         kind = ((Struct_1403daa10_DAT_14209ce50_el*)g_pszCustom)[(unsigned long long)subtype].unk08;
-        found = ::GetTopicArray(this, kind, topic->ownerBranch);
+        found = ::TESQuest_GetTopicArray(this, kind, topic->ownerBranch);
         container = found;
     }
     if ((int)kind >= 2)

@@ -5928,7 +5928,7 @@ void Actor::CalculateDetectionFormula(Actor* target /* src: GUESS (high) */, int
         float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
         int av54 = static_cast<ActorValueOwner&>(*this).GetActorValue(0x54);
 
-        resultVal = ::GetActorDetectedTarget(this, target, sneakSkill, a2Skill, soundLevel, bHasLOS, bInFront, dist, finalLight, av54, isBlind, moveWeight, bAefa0, b3ccaa0, av5C, b742a0, isState1C000, vfunc718, field11C, isInterior, diffTarget, idx, outScratch0, outScratch1, outScratch2);
+        resultVal = ::AiFormulas_GetActorDetectedTarget(this, target, sneakSkill, a2Skill, soundLevel, bHasLOS, bInFront, dist, finalLight, av54, isBlind, moveWeight, bAefa0, b3ccaa0, av5C, b742a0, isState1C000, vfunc718, field11C, isInterior, diffTarget, idx, outScratch0, outScratch1, outScratch2);
 
         if (resultVal != 0) {
             if (resultVal >= 0)

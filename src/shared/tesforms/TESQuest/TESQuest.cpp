@@ -2846,7 +2846,7 @@ void TESQuest::RemoveTypedListEntry(Struct_1403dab70* entry /* src: GUESS (mediu
     if (entry) {
         // entry type id at +0x32 indexes a table of 10-int rows
         int listKind = ((int*)g_BGSTopicSubtypeUnion_GetTopicInfo_pTopicSubtype)[entry->unk32 * 10];  // src: GUESS (medium)
-        Struct_14038ce30* list = (Struct_14038ce30*)::GetTopicArray(this, listKind, entry->unk38);  // src: GUESS (medium)
+        Struct_14038ce30* list = (Struct_14038ce30*)::TESQuest_GetTopicArray(this, listKind, entry->unk38);  // src: GUESS (medium)
         Struct_14038ce30* listCopy = list;  // src: GUESS (medium)
         if (list) {
             unsigned int count = list->unk10;  // src: GUESS (medium)

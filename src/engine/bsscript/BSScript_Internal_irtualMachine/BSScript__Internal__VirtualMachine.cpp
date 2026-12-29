@@ -1953,7 +1953,6 @@ struct SpinLockGuard_1414b7d90 {
 extern "C" unsigned char sub_1414ca460(clib::BSTScatterTable* self, __int64* ref, void** out);
 extern "C" void ReleaseRefCountedObject_cc9e0(__int64 p);  // 1414cc9e0
 extern "C" unsigned char BSTHashMap_Find_ca3b0(clib::BSTScatterTable* self, __int64* key, __int64* out);  // 1414ca3b0
-extern "C" void* BSScript_Internal_CodeTasklet_ctor(void* p, void* a, void* b, void* c, long long st);  // 1414ce5e0
 namespace {
 struct TagScope_1414b8eb0 {
     int* p;  // src: GUESS (medium)
@@ -2816,7 +2815,7 @@ unsigned int BSScript__Internal__VirtualMachine::ResolveHandleAndDispatch(unsign
     }
 
     SpinLockGuard_1414b1de0 guard((unsigned*)&this->arraysLock);
-    success = ::CreateArrayImpl(this, &objOrHandle, flags, out);
+    success = ::BSScript_Internal_VirtualMachine_CreateArrayImpl(this, &objOrHandle, flags, out);
     return (unsigned int)(bool)(success);
 }
 
@@ -2850,7 +2849,7 @@ L5f:
         normalized = keyValue & 0xFFFFFFFFFFFFFFFEull;
     }
 L8:
-    unsigned char result = ((unsigned char (*)(void* self, unsigned long long* v, unsigned a3, void* a4))::CreateArrayImpl)(this, &normalized, a3, a4);  // src: GUESS (medium) callee return value
+    unsigned char result = ((unsigned char (*)(void* self, unsigned long long* v, unsigned a3, void* a4))::BSScript_Internal_VirtualMachine_CreateArrayImpl)(this, &normalized, a3, a4);  // src: GUESS (medium) callee return value
     return (unsigned int)(unsigned char)(result);
 }
 

@@ -977,7 +977,6 @@ static_assert(sizeof(Struct_1408269a0_bucket) == 0x18, "Struct_1408269a0_bucket 
 extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
 extern "C" int sub_14082a100(void* pp, void* elem);
 extern "C" char DAT_1417e16e8[];
-extern "C" bool CombatInventory_AddItem_269a0(char* self, volatile int* obj, BGSEquipSlot* node);  // 1408269a0
 namespace {
 struct RefGuard_1408269a0 {
     volatile int* p;

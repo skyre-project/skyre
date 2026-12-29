@@ -424,8 +424,8 @@ struct LockGuard_140fefca0 {
 }
 struct MemoryManager;
 struct NiParticleSystem;
-extern "C" char BSParticleSystemManager_CheckEmitterRecurse(void* a1, NiAVObject* a2);  // 140ff0530
-extern "C" char BSParticleSystemManager_ReplaceEmitterRecurse(NiParticleSystem* self, void* obj);  // 140ff0440
+extern "C" char BSParticleSystemManager_CheckEmitterRecurse(void* node, NiAVObject* a2);  // 140ff0530
+extern "C" char BSParticleSystemManager_ReplaceEmitterRecurse(NiParticleSystem* self, void* value);  // 140ff0440
 extern "C" int BSMasterParticleSystem_UpdateParticleSystemList(BSMasterParticleSystem* obj);  // 140ffb9f0
 extern "C" char DAT_14332fe20[];
 namespace {
@@ -552,7 +552,6 @@ static_assert(sizeof(Struct_140ff0530_obj) == 0x198, "Struct_140ff0530_obj layou
 extern "C" char DAT_14331f120[];
 extern "C" char DAT_14332e418[];
 extern "C" char DAT_14331f510[];
-extern "C" char BSParticleSystemManager_CheckEmitterRecurse(NiAVObject* node, NiAVObject* target);  // 140ff0530
 namespace {
 // Struct_140fef9a0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fef9a0_vtbl {
@@ -599,7 +598,6 @@ struct Struct_140ff0440_vtbl {
 };
 static_assert(sizeof(Struct_140ff0440_vtbl) == 0x20, "Struct_140ff0440_vtbl layout");
 }
-extern "C" char BSParticleSystemManager_ReplaceEmitterRecurse(NiParticleSystem* self, char* value);  // 140ff0440
 
 // sub_140fef310  name: BSParticleSystemManager::CreateClone  // src: LE_MAP (?CreateClone@BSParticleSystemManager@@UAEPAVNiObject@@AAVNiCloningProcess@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
 // Allocates and initializes a BSParticleSystemManager (0x148 bytes) under a TLS tag scope; returns it or null.

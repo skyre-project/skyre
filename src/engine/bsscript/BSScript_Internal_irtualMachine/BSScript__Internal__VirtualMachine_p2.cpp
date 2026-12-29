@@ -908,7 +908,7 @@ unsigned int BSScript__Internal__VirtualMachine::DispatchMethodCall(long long* s
         }
         TypeInfoPtr v29;
         FuncPtr v25;
-        unsigned char ok = ::GetMethod(this, &v26.p, (void*)funcName, (void**)&boundObj->unk10, &v29.p, &v25.p);
+        unsigned char ok = ::BSScript_Internal_VirtualMachine_GetMethod(this, &v26.p, (void*)funcName, (void**)&boundObj->unk10, &v29.p, &v25.p);
         void* f = v25.p;
         if (ok && f) {
             if (((BSScript__IFunction*)f)->GetIsEmpty()) {  // class: RECORDED (receiver seen in the original game)

@@ -489,7 +489,7 @@ int BSWin32SaveDataSystemUtility::CreateSaveDirectory_14159ca60(char* pathBuf /*
 int BSWin32SaveDataSystemUtility::PrepareFileSavePath(const char* fileName /* src: GUESS (high) */, char* dstPath /* src: GUESS (high) */, char tmpSave /* src: GUESS (medium) */, char ignoreINI /* src: GUESS (medium) */) {
     SKD_FN(14159cac0);
     char tmpPath[272];  // src: GUESS (medium) directory prefix buffer
-    char sourcePath[280];  // src: GUESS (medium) built by ::sub_14159aa60 from fileName
+    char sourcePath[280];  // src: GUESS (medium) built by ::BGSSaveLoadManager_GetFullFileName from fileName
     ::BGSSaveLoadManager_GetFullFileName(this, fileName, sourcePath);
     strcpy_s(tmpPath, 0x104, BSUtilities_pPersonalPath);
     const char* pathSuffix /* src: GUESS (medium) */ = sLocalSavePath_General;

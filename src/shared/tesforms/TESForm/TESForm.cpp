@@ -2368,7 +2368,7 @@ bool TESForm::CheckSuspicionsVsForm(Actor* other) {
                 else
                     end = (long long*)(((Struct_140447270_this*)this)->unk20 + count * 8);  // src: GUESS (low)
                 if (cursor == end) break;
-                char childHit = ::CheckSuspicionsVsForm((char*)*cursor, other);  // src: GUESS (medium) (recursive child test)
+                char childHit = ::GuardUtils_CheckSuspicionsVsForm((char*)*cursor, other);  // src: GUESS (medium) (recursive child test)
                 if (childHit == 0) {
                     count = ((Struct_140447270_this*)this)->unk30;
                     cursor = cursor + 1;

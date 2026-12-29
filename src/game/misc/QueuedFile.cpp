@@ -113,8 +113,7 @@ struct Struct_140fc7a60_self {
 };
 static_assert(sizeof(Struct_140fc7a60_self) == 0x34, "Struct_140fc7a60_self layout");
 }
-extern "C" long long QueuedFile_CheckFinished(void*);  // 140fc7ab0
-extern "C" long long QueuedFile_CheckFinished(QueuedFile* self /* src: GUESS (high) */);  // 140fc7ab0
+extern "C" long long QueuedFile_CheckFinished(void* self /* src: GUESS (high) */);  // 140fc7ab0
 // Checks whether the 32-bit field at +0x30 equals 1.
 namespace {
 // Struct_140fc7a50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)

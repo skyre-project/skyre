@@ -302,9 +302,9 @@ long long hkbClipGenerator::processCyclicTriggers(float value0 /* src: GUESS (lo
                 } while (n);
             }
             s = this->computeSpeed();
-            result = (Struct_140ae9b60_result*)::processCyclicTriggersNoLoop((char*)this, s > 0.0f ? 0.0f : r, endLocalTime, *(unsigned char*)&this->atEnd != 0, eventQueue, context);
+            result = (Struct_140ae9b60_result*)::hkbClipGenerator_processCyclicTriggersNoLoop((char*)this, s > 0.0f ? 0.0f : r, endLocalTime, *(unsigned char*)&this->atEnd != 0, eventQueue, context);
         } else {
-            result = (Struct_140ae9b60_result*)::processCyclicTriggersNoLoop((char*)this, value0, endLocalTime, *(unsigned char*)&this->atEnd != 0, eventQueue, context);
+            result = (Struct_140ae9b60_result*)::hkbClipGenerator_processCyclicTriggersNoLoop((char*)this, value0, endLocalTime, *(unsigned char*)&this->atEnd != 0, eventQueue, context);
         }
         *(unsigned char*)&this->pingPongBackward = ch;
     }
@@ -629,7 +629,7 @@ bool hkbClipGenerator::checkAtEnd() {
     SKD_FN(140aeb5c0);
     bool result;
     if (((char*)this)[0x104]) {
-        __m128 x = ((__m128(*)(hkbClipGenerator * self))::computeSpeed)(this);
+        __m128 x = ((__m128(*)(hkbClipGenerator * self))::hkbClipGenerator_computeSpeed)(this);
         float v = x.m128_f32[0];
         if (this->animationControl->cropStartAmountLocalTime < this->localTime) {
             result = (v >= 0.0f);

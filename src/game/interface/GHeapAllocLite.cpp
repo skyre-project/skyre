@@ -103,7 +103,7 @@ extern "C" uint64_t* GHeapAllocLite_Free(Struct_1411b1190* block /* src: GUESS (
 extern "C" void GHeapAllocLite_splitNode(void* self, Struct_1411b1340* first /* src: GUESS (low) */, char* last /* src: GUESS (low) */, unsigned long long size /* src: GUESS (low) */);  // 1411b18a0
 // Opaque_1411b16a0_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411b16a0_target;
-extern "C" long long GHeapAllocLite_TraverseSceneGraph(Struct_1411b16a0* a1, void* a2, void* a3, long long a4, int a5);  // 1411b1a00
+extern "C" long long GHeapAllocLite_TraverseSceneGraph(Struct_1411b16a0* ctx /* src: GUESS (low) */, void* node /* src: GUESS (medium) */, void* state /* src: GUESS (medium) */, long long visitor, int flags /* src: GUESS (low) */);  // 1411b1a00
 namespace {
 // Struct_1411b16f0_found: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b16f0_found {
@@ -175,7 +175,6 @@ struct Struct_1411b1a00_cur {
 };
 static_assert(sizeof(Struct_1411b1a00_cur) == 0x50, "Struct_1411b1a00_cur layout");
 }
-extern "C" long long GHeapAllocLite_TraverseSceneGraph(Struct_1411b16a0* ctx /* src: GUESS (low) */, Struct_1411b1a00_node* node /* src: GUESS (medium) */, Struct_1411b1a00_state* state /* src: GUESS (medium) */, void* visitor /* src: GUESS (medium) */, int flags /* src: GUESS (low) */);
 namespace {
 struct Struct_1411b1ab0_chainNode;
 }
@@ -663,7 +662,7 @@ long long GHeapAllocLite::TraverseSceneGraph(void* node__p, void* state__p, void
         Struct_1411b1a00_cur* head = (Struct_1411b1a00_cur*)node;  // src: GUESS (medium)
         do {
             // Recurse into the first-child list before handling this level's siblings.
-            GHeapAllocLite_TraverseSceneGraph(ctx, (Struct_1411b1a00_node*)(head->unk18), state, visitor, flags);  // src: GUESS (low)
+            GHeapAllocLite_TraverseSceneGraph(ctx, (Struct_1411b1a00_node*)(head->unk18), state, (long long)visitor, flags);  // src: GUESS (low)
             Struct_1411b1a00_cur* cur = head;  // src: GUESS (medium)
             do {
                 state->unk30 = cur->unk40->unk28;

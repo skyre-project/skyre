@@ -250,7 +250,7 @@ extern "C" float sub_140300250(long long*);
 extern "C" void sub_1401e6230(long long*, int);
 extern "C" float TESObjectREFR_GetFOV(long long*);  // 1402fff70
 extern "C" float TESObjectREFR_GetRadius(long long*);  // 1402ffd70
-extern "C" void TESObjectLIGH_StopParticlesRecursive(long long*);  // 140274ae0
+extern "C" void TESObjectLIGH_StopParticlesRecursive(void* node);  // 140274ae0
 extern "C" void TESObjectREFR_RemoveMasterParticleAddonNodes(long long*);  // 1402e5f10
 extern "C" void ShadowSceneNode_AddLight_0c810(long long, long long*, void*);  // 14150c810
 extern "C" FixedStrings* FixedStrings_GetSingleton();  // 1401544f0
@@ -356,7 +356,6 @@ struct Struct_140274ae0_child {
 static_assert(sizeof(Struct_140274ae0_child) == 0x130, "Struct_140274ae0_child layout");
 }
 extern "C" char DAT_1433d49d8[];
-extern "C" void TESObjectLIGH_StopParticlesRecursive(LightAttachParentNode* node);  // 140274ae0
 struct TESObjectREFR;
 struct TESBoundObject;
 namespace {

@@ -147,7 +147,6 @@ struct Cl {
     __forceinline ~Cl() { ((void (*)(void* p))sub_1414af1d0)((void*)p); }
 };
 }
-extern "C" unsigned char BSScript_Internal_ReadableTypeTable_BuildTypeIndexArrayRecursive(void** keyPtr, __int64 outerKey, Struct_1414ac550_dstArray* dstArray);
 namespace {
 // Struct_1414ac200_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ac200_block {
@@ -287,7 +286,7 @@ unsigned char BSScript__Internal__ReadableTypeTable::BuildTypeIndexArrayRecursiv
         guard.p = (__int64)node;
         if (found_ok && node &&
             (node->unk08 == *(__int64*)GetEmptyUserEvent() ||
-             BSScript_Internal_ReadableTypeTable_BuildTypeIndexArrayRecursive(keyPtr, (long long)&node->unk08, dstArray))) {
+             BSScript_Internal_ReadableTypeTable_BuildTypeIndexArrayRecursive(keyPtr, &node->unk08, dstArray))) {
             unsigned needed = dstArray->unk18 + node->unk28;  // src: GUESS (medium)
             unsigned curCount = dstArray->unk10;  // src: GUESS (medium)
             unsigned char grown = 1;  // src: GUESS (medium) — capacity-ensure succeeded

@@ -206,7 +206,6 @@ static_assert(sizeof(Struct_140ffc290_holder) == 0x18, "Struct_140ffc290_holder 
 }
 struct IAllocatorFunctor;
 extern "C" char DAT_1417e16e8[];
-extern "C" unsigned BSMasterParticleSystem_RegisterParticleNodesRecursive(BSMasterParticleSystem*, Struct_140ffc290_ctx* a2);
 namespace {
 struct Functor {
     void* vt;

@@ -620,7 +620,7 @@ unsigned long long NiObject::TraverseScenegraphAVObjects(unsigned long long ctx 
                 if ((int)curResult == 1) return curResult;
                 char* childArray = (char*)node->unk118;  // src: GUESS (medium) child pointer array
                 NiObject* childObj = (NiObject*)*(void***)(childArray + byteOff);  // src: GUESS (medium) current child
-                result = ::TraverseScenegraphAVObjects((NiNode*)childObj, ctx);
+                result = ::BSVisit_TraverseScenegraphAVObjects_DoAddDecal((NiNode*)childObj, ctx);
                 unsigned int nextIdx = idx + 1;  // src: GUESS (low) next loop index
                 byteOff += 8;
                 curResult = result & 0xffffffffu;
@@ -794,7 +794,7 @@ void NiObject::NiAVObject_UpdateTreeRecursive() {
                 u64 remaining = childCount;  // src: GUESS (high)
                 do {
                     NiObject* child = (NiObject*)*(void**)((uintptr_t)niNode->children.data + childOffset);
-                    ::NiAVObject_UpdateTreeRecursive(child);
+                    ::NiAVObject_UpdateTreeRecursive_d67d0(child);
                     childOffset += 8;
                     --remaining;
                 } while (remaining);
@@ -881,7 +881,7 @@ int NiObject::TraverseScenegraphNodes(char* flagPtr /* src: GUESS (medium) */) {
             return 1;  // early out once a child reports success
         BSFadeNode* kid = (BSFadeNode*)((char**)target->unk118)[(size_t)idx];  // src: GUESS (medium) child array at +0x118
         if (kid)
-            result = ::TraverseScenegraphNodes(kid, flagPtr);
+            result = ::BSVisit_TraverseScenegraphNodes_CullAddonsFunctor(kid, flagPtr);
     }
     return result;
 }
@@ -905,7 +905,7 @@ bool NiObject::FindEmittanceProperty() {
             if (childCount != 0) {
                 long long byteOff = 0;  // src: GUESS (medium) (byte offset into child array)
                 do {
-                    if (::FindEmittanceProperty((NiNode*)(*(void***)(byteOff + (long long)parent->children.data)))) return true;
+                    if (::FindEmittanceProperty_03bf0((NiNode*)(*(void***)(byteOff + (long long)parent->children.data)))) return true;
                     idx++;
                     byteOff += 8;
                 } while (idx < childCount);
@@ -1385,7 +1385,7 @@ void NiObject::CollectHavokRefObjectsRecursive(char* out__p /* src: GUESS (low) 
             if (node->children.freeIdx) {
                 do {
                     char** children = (char**)node->children.data;  // src: GUESS (medium)
-                    ::CollectHavokRefObjectsRecursive((NiAVObject*)(children[i]), (char*)out);  // src: GUESS (low)
+                    ::CollectHavokRefObjectsRecursive_53330((NiAVObject*)(children[i]), (char*)out);  // src: GUESS (low)
                     i = i + 1;
                 } while (i < node->children.freeIdx);
             }
@@ -1470,7 +1470,7 @@ unsigned int NiObject::TraverseScenegraphNPCollision(void* ctx /* src: GUESS (lo
                 unsigned int childStatus;  // src: GUESS (medium)
                 size_t childOffset = 0;  // src: GUESS (medium)
                 while (status != 1) {
-                    childStatus = ::TraverseScenegraphNPCollision((NiNode*)(*(void**)((char*)target->children.data + childOffset)), ctx);  // src: GUESS (low)
+                    childStatus = ::BSVisit_TraverseScenegraphNPCollision((NiNode*)(*(void**)((char*)target->children.data + childOffset)), ctx);  // src: GUESS (low)
                     ++visited;
                     childOffset += 8;
                     status = childStatus;
@@ -1804,7 +1804,7 @@ unsigned NiObject::VisitNodeTreeRecursive(void* ctx /* src: GUESS (medium) */) {
             char* childArray = (char*)node->children.data;  // src: GUESS (medium)
             BSFadeNode* child = (BSFadeNode*)*(void**)(childArray + byteOffset);  // src: GUESS (medium)
             if (child)
-                status = ::VisitNodeTreeRecursive(child, ctx);  // src: GUESS (low)
+                status = ::VisitNodeTreeRecursive_21890(child, ctx);  // src: GUESS (low)
             ++childIdx;
             byteOffset += 8;
         } while (childIdx < childCount);
@@ -1866,7 +1866,7 @@ unsigned int NiObject::ApplyEffectShaderDataToNodeTree(char** ctx /* src: GUESS 
             return matched;  // src: GUESS (low)
         unsigned long long offset = 0;  // src: GUESS (low)
         while (matched != 1) {
-            unsigned int childResult = ::ApplyEffectShaderDataToNodeTree((BSFadeNode*)(*(char**)((char*)container->children.data + offset)), ctx);  // src: GUESS (medium)
+            unsigned int childResult = ::ApplyEffectShaderDataToNodeTree_34900((BSFadeNode*)(*(char**)((char*)container->children.data + offset)), ctx);  // src: GUESS (medium)
             ++index;
             offset += 8;
             matched = childResult;

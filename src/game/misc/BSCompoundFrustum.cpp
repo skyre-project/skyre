@@ -357,11 +357,10 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" char BSOcclusionPlane_WithinFrustum(BSOcclusionPlane* p2, void* entry, int z, void* dflt);  // 140fe8e60
 extern "C" char BSOcclusionPlane_CompletelyWithinFrustum(BSOcclusionPlane* p2, void* entry);  // 140fe93c0
-extern "C" bool BSCompoundFrustum_ProcessMultiBound(Struct_140ff79c0*, BSMultiBoundOBB* visitor /* src: GUESS (low) */);  // 140ff7ae0
+extern "C" bool BSCompoundFrustum_ProcessMultiBound(void* self, BSMultiBoundOBB* visitor /* src: GUESS (low) */);  // 140ff7ae0
 struct BSMultiBoundOBB;
 struct BSOcclusionPlane;
 extern "C" bool BSCompoundFrustum_ProcessPlane(BSCompoundFrustum* self, BSOcclusionPlane* p2);  // 140ff79c0
-extern "C" bool BSCompoundFrustum_ProcessMultiBound(void* self, BSMultiBoundOBB* p2);  // 140ff7ae0
 namespace {
 // Struct_140ff7c60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ff7c60_self {

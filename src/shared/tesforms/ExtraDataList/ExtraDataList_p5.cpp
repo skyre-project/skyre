@@ -410,7 +410,6 @@ char ExtraDataList::HasExtra(unsigned query /* src: GUESS (low) */) {
     char result = BaseExtraList_HasExtra(((BaseExtraList*)this), query);  // src: GUESS (medium)
     return result;
 }
-extern "C" void BSReadWriteLock_UnlockForWrite(char* lock) throw(...);  // 140ce3520: BSReadWriteLock::UnlockForWrite, may unwind here
 namespace {
 // holds the list's write lock for the scope
 struct ListWriteGuard140242020 {

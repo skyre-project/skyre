@@ -15534,7 +15534,7 @@ float Actor::CalculateCachedDPS() {
     SKD_FN(1406cc570);
     AIProcess* v1 = this->currentProcess;
     if (!v1)
-        return ::CalcWeaponDamagePerSecond(&static_cast<ActorValueOwner&>(*this), 0, 0);
+        return ::CombatFormulas_CalcWeaponDamagePerSecond(&static_cast<ActorValueOwner&>(*this), 0, 0);
     void** v3 = (void**)&v1->equippedForms;
     float v4 = 0.0f;
     if (v3 == 0)
@@ -15558,7 +15558,7 @@ L6:
     if (v4 > 0.0f)
         goto L8;
 L7:
-    v4 = ::CalcWeaponDamagePerSecond(&static_cast<ActorValueOwner&>(*this), 0, 0);
+    v4 = ::CombatFormulas_CalcWeaponDamagePerSecond(&static_cast<ActorValueOwner&>(*this), 0, 0);
 L8:
     {
         CombatController* v9 = this->combatController;

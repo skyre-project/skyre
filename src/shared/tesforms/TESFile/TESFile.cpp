@@ -103,7 +103,6 @@ struct Struct_1401cc730_list_head {
 };
 static_assert(sizeof(Struct_1401cc730_list_head) == 0x10, "Struct_1401cc730_list_head layout");
 }
-extern "C" bool TESFile_OpenTES_ca490(void*, void*, void*, unsigned int, unsigned char);  // 1401ca490
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" char DAT_1417f7594[];
 extern "C" char DAT_1417f7598[];

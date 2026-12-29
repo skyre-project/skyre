@@ -1873,7 +1873,7 @@ void TESRace::LoadArmorAddonMorphNodes(int slotIndex /* src: GUESS (medium) */) 
                 Node_1403e7930* nd = new Node_1403e7930();  // src: GUESS (medium)
                 NiPointer_BipedAnim_MorphNode_assign(morph0Slot, (volatile signed __int32*)nd);
             }
-            ::StripFacegenTextures(this, node0.p);
+            ::TESRace_StripFacegenTextures(this, node0.p);
             void* target = (void*)*morph0Slot;  // src: GUESS (medium)
             (*(void (**)(void*, RefObj_1403e7930*, bool))(*(char**)target + 0x1A8))(target, node0.p, true);
         }
@@ -1884,7 +1884,7 @@ void TESRace::LoadArmorAddonMorphNodes(int slotIndex /* src: GUESS (medium) */) 
                 Node_1403e7930* nd = new Node_1403e7930();  // src: GUESS (medium)
                 NiPointer_BipedAnim_MorphNode_assign(morph1Slot, (volatile signed __int32*)nd);
             }
-            ::StripFacegenTextures(this, node1.p);
+            ::TESRace_StripFacegenTextures(this, node1.p);
             void* target = (void*)*morph1Slot;  // src: GUESS (medium)
             (*(void (**)(void*, RefObj_1403e7930*, bool))(*(char**)target + 0x1A8))(target, node1.p, true);
         }
@@ -1902,7 +1902,7 @@ void TESRace::StripFacegenTextures(void* node /* src: GUESS (medium) */) {
         unsigned index = 0;  // src: GUESS (high)
         if (container->unk122) {
             do {
-                ((void (*)(TESRace*, void* node /* src: GUESS (medium) */))::StripFacegenTextures)(this, *(void**)((char*)container->unk118 + 8 * index));
+                ((void (*)(TESRace*, void* node /* src: GUESS (medium) */))::TESRace_StripFacegenTextures)(this, *(void**)((char*)container->unk118 + 8 * index));
                 index = index + 1;
             } while (index < container->unk122);
         }

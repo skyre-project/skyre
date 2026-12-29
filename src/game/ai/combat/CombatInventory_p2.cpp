@@ -185,7 +185,7 @@ struct Struct_140824f60_p {
 };
 static_assert(sizeof(Struct_140824f60_p) == 0x8, "Struct_140824f60_p layout");
 }
-extern "C" bool CombatInventory_CheckSlot(Struct_140825340* owner, BGSEquipSlot* group);  // 140825220
+extern "C" bool CombatInventory_CheckSlot(void* a1, void* slot);  // 140825220
 extern "C" unsigned sub_140825340(Struct_140825340* owner, BGSEquipSlot* node);
 namespace {
 // Struct_140826ba0_form_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -234,7 +234,6 @@ extern "C" char DAT_14219dd57;
 extern "C" void* DAT_14219d258;
 extern "C" __declspec(thread) int boot_tls2a08;
 extern "C" void* BGSEquipType_GetEquipSlotForForm(char* form);  // 1401d7470
-extern "C" bool CombatInventory_CheckSlot(char* a1, void* slot);  // 140825220
 extern "C" void* CombatInventory_CreateMagicInventoryItem(char* a1, int kind, char* form, MagicItem* data);  // 140828180
 extern "C" bool CombatInventory_AddItem_269a0(char* a1, void* item, void* slot);  // 1408269a0
 extern "C" void CombatMagicItemSkillChecker_ctor(void* functor, char* actor, char* spell);  // 140833340

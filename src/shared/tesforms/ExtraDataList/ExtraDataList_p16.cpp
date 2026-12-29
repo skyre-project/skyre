@@ -450,8 +450,6 @@ struct RefRelease {
 // Opaque_140174460_child: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140174460_child;
 extern "C" void BSCurrent_ActionArray_dtor(void* obj);  // 140fcc500
-extern "C" void BaseExtraList_GetExtraByType();  // 14017e840
-extern "C" void BaseExtraList_RemoveExtraByType();  // 14017f8b0
 
 // sub_140167450  name: ExtraDataList::GetLinkedRef  // src: LE_MAP (?GetLinkedRef@ExtraDataList@@QBEPAVTESObjectREFR@@PAVBGSKeyword@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.5, gap 5.0)
 TESObjectREFR* ExtraDataList::GetLinkedRef(BGSKeyword* key /* src: GUESS (low) */) {

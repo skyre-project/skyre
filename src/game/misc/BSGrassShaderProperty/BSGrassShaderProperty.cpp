@@ -31,7 +31,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned int BSLightingShaderProperty_CopyMembers(BSLightingShaderProperty* a1, BSLightingShaderProperty* a2, NiCloningProcess* a3);  // 141518700
-extern "C" BSGrassShaderProperty* BSGrassShaderProperty_ctor(char* a1);  // 14151d790
+extern "C" void* BSGrassShaderProperty_ctor(void* self) throw(...);  // 14151d790
 namespace {
 struct TagScope {
     unsigned old;
@@ -289,7 +289,6 @@ BSGrassShaderProperty* BSGrassShaderProperty::DeletingDtor(unsigned int freeFlag
     return this;
 }
 
-extern "C" void* BSGrassShaderProperty_ctor(void* self) throw(...);  // 14151d790: BSGrassShaderProperty::BSGrassShaderProperty
 namespace {
 // The new-expression: memory from the MemoryManager singleton, then the constructor if there is memory; the block is
 // given back if the constructor throws.

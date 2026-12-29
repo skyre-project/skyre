@@ -1581,7 +1581,7 @@ unsigned char BSScript__Internal__VirtualMachine::GetMethod(volatile long** srcS
     LABEL_21:
         // Global slot not yet swapped in: recurse once on the global default.
         if (*ctxB != sEmptyStateNameC_2)
-            finished = ::GetMethod(this, srcSlot, ctxA, &sEmptyStateNameC_2, globalSlot, outFlag);  // src: GUESS (low)
+            finished = ::BSScript_Internal_VirtualMachine_GetMethod(this, srcSlot, ctxA, &sEmptyStateNameC_2, globalSlot, outFlag);  // src: GUESS (low)
     }
     return finished;  // src: GUESS (low)
 }
@@ -1725,7 +1725,7 @@ char BSScript__Internal__VirtualMachine::GetOrCreateTasklet(char* holder /* src:
         }
         result->resumeReason = 2;
     }
-    ::PushTask(this, (void*)result);
+    ::BSScript_Internal_VirtualMachine_PushTask(this, (void*)result);
     if (_InterlockedExchangeAdd((volatile long*)&result->_refCount, -1) == 1)
         ((PolymorphicObject*)owned)->DeletingDtor(1);
     return 1;
@@ -1848,7 +1848,7 @@ unsigned BSScript__Internal__VirtualMachine::DispatchMethodCall_1414ba380(Struct
             FuncPtr func;
             if (callType == 0) {
                 TypeInfoPtr ownerType;
-                if (::GetMethod(this, &typeInfo.ptr, &funcName.data, (void**)(objPtr.ptr + 0x10), &ownerType.ptr, (void**)&func.ptr)) {
+                if (::BSScript_Internal_VirtualMachine_GetMethod(this, &typeInfo.ptr, &funcName.data, (void**)(objPtr.ptr + 0x10), &ownerType.ptr, (void**)&func.ptr)) {
                     BSScript_Variable_FromObject_908f0((long long*)&selfVar, (long long*)&objPtr.ptr, (long long*)&ownerType.ptr);
                 } else {
                     crt_sprintf_s_18990(fmtBuf6, 0x400, "Method %s not found on %s. Aborting call and returning None", funcName.data, ((Struct_1414ba380_typeInfo_ptr*)typeInfo.ptr)->unk08);
@@ -2070,7 +2070,7 @@ bool BSScript__Internal__VirtualMachine::ResumeStackFrame(Struct_14149c7d0* fram
     }
     if (!defer) {
         tasklet->resumeReason = 3;
-        ::PushTask(this, tasklet);
+        ::BSScript_Internal_VirtualMachine_PushTask(this, tasklet);
         return false;
     }
     return true;
@@ -2155,7 +2155,7 @@ void BSScript__Internal__VirtualMachine::UpdateStacks(float budgetScale /* src: 
                     BSScript__Internal__CodeTasklet* tasklet = (BSScript__Internal__CodeTasklet*)cur->owningTasklet;
                     if (tasklet) {
                         tasklet->resumeReason = 4;
-                        ::PushTask(this, tasklet);
+                        ::BSScript_Internal_VirtualMachine_PushTask(this, tasklet);
                     } else {
                         char buf[1024];
                         BSScript_FormatError_9ab10((Struct_14149e920*)cur, "Unable to thaw stack (missing tasklet information)", 2, buf, 0x400);
@@ -2669,7 +2669,7 @@ void BSScript__Internal__VirtualMachine::SendOnInitEvent(ScriptBoundObjectRef** 
         objPtr = *src;
     }
 
-    if (::GetMethod(this, &objRefGuard.p, &g_strOnInit, (void**)&(*(unsigned char(*)[8])((Struct_1414bd180_objPtr_2*)objPtr)->unk10), &scriptRefGuard.p, (void**)&scriptObj.p) &&
+    if (::BSScript_Internal_VirtualMachine_GetMethod(this, &objRefGuard.p, &g_strOnInit, (void**)&(*(unsigned char(*)[8])((Struct_1414bd180_objPtr_2*)objPtr)->unk10), &scriptRefGuard.p, (void**)&scriptObj.p) &&
         scriptObj.p &&
         !((BSScript__IFunction*)scriptObj.p)->GetIsEmpty()) {
         // Tag slot is thread-local; saved and restored around the dispatch

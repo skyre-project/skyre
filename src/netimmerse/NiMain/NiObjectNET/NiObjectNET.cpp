@@ -397,7 +397,7 @@ unsigned NiObjectNET::TraverseScenegraphAVObjects(char* out__p /* src: GUESS (me
             unsigned long long off = 0;  // src: GUESS (low) -- byte offset into child array
             unsigned i = 0;  // src: GUESS (medium) -- children visited
             while (st != 1) {
-                st = ::TraverseScenegraphAVObjects(*(char**)(off + (char*)v->children.data), (char*)out);
+                st = ::BSVisit_TraverseScenegraphAVObjects_CurrentPlaneCollector(*(char**)(off + (char*)v->children.data), (char*)out);
                 ++i;
                 off += 8;
                 if (i >= n) return st;

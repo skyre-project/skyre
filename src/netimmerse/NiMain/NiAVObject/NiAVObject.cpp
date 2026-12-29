@@ -1125,7 +1125,7 @@ void NiAVObject::RemoveHavokFromSceneGraph() {
     if (children != 0 && ((NiNode*)this)->children.freeIdx != 0) {
       unsigned int index = 0;  // src: GUESS (medium) loop index
       do {
-        ::RemoveHavokFromSceneGraph(((void***)((NiNode*)this)->children.data)[index]);
+        ::TESHavokUtilities_RemoveHavokFromSceneGraph(((void***)((NiNode*)this)->children.data)[index]);
         index = index + 1;
       } while (index < ((NiNode*)this)->children.freeIdx);
     }
@@ -1230,7 +1230,7 @@ unsigned long long NiAVObject::ClearNodeFlagRecursive(void* ctx /* src: GUESS (l
         // stop walking once a child reports 1
         if ((unsigned int)ret == 1) return ret;
         NiAVObject* child = (NiAVObject*)*(void**)((char*)node->unk118 + off);  // src: GUESS (low)
-        ret = ::ClearNodeFlagRecursive((char*)child, ctx);
+        ret = ::ClearNodeFlagRecursive_b8be0((char*)child, ctx);
         off += 8;
         ++i;
       } while (i < n);

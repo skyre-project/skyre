@@ -90,7 +90,6 @@ __forceinline bool WriteU32(Stream* s /* src: GUESS (medium) */, uint32_t val /*
 }
 }  // namespace
 
-extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
 extern "C" unsigned char sub_1409c94f0(void* val8, void* okOut);  // src: GUESS (low)
 extern "C" bool GameScript_WriteFormIDToSave(BSStorage* stream, unsigned int key);  // 1409cf9b0: src: GUESS (low)
 

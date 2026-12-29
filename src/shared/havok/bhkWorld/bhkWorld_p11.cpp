@@ -168,7 +168,7 @@ void bhkWorld::EndDeferredOperation(bool full /* src: GUESS (medium) */) {
 // Finally chains to sub_14104e3f0 / sub_14104e210 depending on `full`.
 void* bhkWorld::ReleasePendingObjects(bool full /* src: GUESS (high) */) {
     SKD_FN(14104e070);
-    ::RemoveBatchedConstraints(this);
+    ::bhkWorld_RemoveBatchedConstraints(this);
     TaskSlots_Teardown(this);
     {
         TagScope tag(0x34);  // src: GUESS (medium) alloc tag scope for the teardown
