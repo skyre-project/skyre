@@ -29,6 +29,7 @@ HASH_CHARS = 12                                    # 48 bits: enough to tell fun
 IMAGE = 0x140000000
 IMAGE_END = IMAGE + 0x3A00000
 DATA = IMAGE + 0x17C8000                           # code ends before this address
+IMPORTS_END = IMAGE + 0x17C93E0                    # the data begins with the table of functions that Windows fills in
 ALT_RE = re.compile(r"/alternatename:sub_(14[0-9a-f]{7})=(\S+)", re.I)
 _md = None
 
@@ -212,7 +213,7 @@ class Names:
     """which addresses the names in our object files stand for, by what the source says"""
 
     def __init__(self, root):
-        self.names, self.methods = {}, {}
+        self.names, self.methods, self.imports = {}, {}, {}
 
         def lines(pattern, where):
             r = subprocess.run(["git", "-C", root, "grep", "-hE", pattern, "--", where], capture_output=True)
@@ -220,6 +221,7 @@ class Names:
 
         for n, a in re.findall(r"/alternatename:([^\s=\"]+)=(?:sub|DAT|vtbl)_(14[0-9a-f]{7})", "\n".join(lines("alternatename:", "src/names"))):
             self.names.setdefault(n, set()).add(int(a, 16))
+        self.imports.update(re.findall(r"/alternatename:__imp_([^\s=\"]+)=__imp_([^\s\"]+)", "\n".join(lines("alternatename:__imp_", "src"))))
         at = None                                                  # SKD_FN names the function whose head came last
         for ln in lines(r"^[A-Za-z_].*::~?[A-Za-z0-9_]+\(|SKD_FN\(14", "src"):
             f = re.search(r"SKD_FN\((14[0-9a-f]{7})\)", ln)
@@ -248,12 +250,15 @@ class Names:
         """(name, distance) -> the addresses it can stand for; empty if not known"""
         n, add = ref
         if n.startswith("__imp_"):
-            return ["import " + n[6:]]
+            n = self.imports.get(n[6:], n[6:])
+            # a pointer that the linker makes for one of our own functions: where the original keeps it is not known
+            return [] if n in self.names or re.match(r"(?:sub|DAT)_14", n) else ["import " + n]
         if re.match(r"\?\?(?:[23]|_[UV])@YA", n):                    # C++ new and delete: the game has its own, with its own memory
             return ["the C++ runtime"]
         m = re.fullmatch(r"(?:sub|DAT|vtbl)_(14[0-9a-f]{7})", n)
         if m:
-            return [int(m.group(1), 16) + add]
+            a = int(m.group(1), 16) + add
+            return [] if DATA <= a < IMPORTS_END else [a]         # the original's side has the names of imports, not their place
         s = self.names.get(n)
         if s is None and n[:1] == "?":
             m = re.match(r"\?(\w+)@(\w+)@", n)
